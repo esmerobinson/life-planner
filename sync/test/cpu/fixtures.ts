@@ -2,6 +2,7 @@
 // year of use, with ids that DO match the days searched (re-review R-I1).
 
 import { DEFAULT_DUE_PREFS, type DuePrefs } from "../../src/due/prefs";
+import type { DueMeeting } from "../../src/due/meetings";
 import type { DueItem } from "../../src/due/rules";
 
 export interface Case {
@@ -84,3 +85,21 @@ export function bigItems(n = 5000): DueItem[] {
 export const FILL = { ids: Array.from({ length: 50 }, (_, i) => `0190a1b2-c3d4-7e5f-8a9b-${pad(i * 3, 12)}`), dues: { x: "2026-11-20" } };
 
 export const PREFS: DuePrefs = { ...DEFAULT_DUE_PREFS, on: true, lines: ["One", "Two"], lat: 40.7128, lon: -74.006 };
+
+/**
+ * Meetings as many as the cron's SQL hands the rules (MAX_MEETING_ROWS, 60): spread over the
+ * searched days, half in person, some 5 minutes apart (so alerts are joined), some with alerts off.
+ */
+export function bigMeetings(c: Case, n = 60): DueMeeting[] {
+  const dates = c.days.map((d) => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`);
+  return Array.from({ length: n }, (_, i) => ({
+    id: `0190a1b2-c3d4-7e5f-8a9b-m${pad(i, 11)}`,
+    title: `A pretend meeting title number ${i}`,
+    date: dates[1 + (i % 2)]!,
+    start: `${pad(14 + Math.floor((i % 40) / 4), 2)}:${pad((i % 4) * 5, 2)}`,
+    how: i % 2 ? "in-person" : "call",
+    status: "on",
+    ...(i % 3 ? { travelMin: 10 + i, readyMin: 30 } : {}),
+    ...(i % 13 === 0 ? { alerts: "off" } : {}),
+  }));
+}

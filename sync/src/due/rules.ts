@@ -13,6 +13,9 @@
 //   esmeworld-<day>-count         ONE count of what is left on Today ("N to-dos left today, pick
 //                                 one") at her count time (14:00), if anything is left
 //   esmeworld-<day>-nudge         the motivation nudge, if nothing was ticked off today
+//   esmeworld-<date>-m-<meeting>-a / -b   a meeting's Get ready / Leave now, or a call's one
+//                                 alert (Meetings Phase 1, due/meetings.ts). Plan and Review
+//                                 name the day's meetings in their titles.
 //
 // Untimed to-dos and habits get no reminder of their own (Esme, 20 Nov 2026: one reminder per
 // item at 11:00 and 17:00 was "too many to dos at once"; the old -d1-/-d2- keys are no longer
@@ -31,6 +34,7 @@
 // never notes, pages or anything from the journal (the Worker can't read the journal).
 // WORDING IS PROVISIONAL (hers to change).
 
+import { meetingAlerts, planTitle, reviewTitle, type DueMeeting } from "./meetings";
 import type { DuePrefs } from "./prefs";
 import { placeFor, sunsetUtc } from "./sun";
 import { addDays, appDay, HHMM, instantOf, settingsInstant, weekdayOf } from "./time";
@@ -90,7 +94,7 @@ export interface TodayPicks {
   dues?: Readonly<Record<string, string>>;
 }
 
-export type WantedKind = "plan" | "review" | "timed" | "own" | "count" | "nudge";
+export type WantedKind = "plan" | "review" | "timed" | "own" | "count" | "nudge" | "meeting";
 
 export interface Wanted {
   /** What it is and for which day (reconcile.ts adds the version). */
@@ -116,6 +120,8 @@ export interface RulesInput {
   tickedToday?: boolean;
   /** Today's kept picks, when a device has shown Today today. */
   fill?: TodayPicks;
+  /** Her meetings on today's and tomorrow's dates (and the next, for an early one): never to-dos. */
+  meetings?: readonly DueMeeting[];
 }
 
 const REMIND_AT = /^(?:(([01]\d|2[0-3]):[0-5]\d)|sunset-(\d{1,3}))$/;
@@ -169,15 +175,22 @@ function tickedToday(items: readonly DueItem[], day: string): boolean {
   );
 }
 
-export function wantedReminders({ items, prefs, now, tickedToday: ticked, fill }: RulesInput): Wanted[] {
+export function wantedReminders({ items, prefs, now, tickedToday: ticked, fill, meetings = [] }: RulesInput): Wanted[] {
   if (!prefs.on) return [];
   const tz = prefs.timeZone;
   const day = appDay(now, tz);
   const prefix = `esmeworld-${dayToken(day)}`;
+  // Plan and Review name the meetings (her answer, 25 Nov 2026), so their words may change several
+  // times before they go off; once gone off they are left as they are (reconcile.ts).
+  const plan = planTitle(PLAN_TITLE, meetings, day, tz, MAX_TITLE, shortTitle);
+  const review = reviewTitle(REVIEW_TITLE, meetings, day, tz, shortTitle);
+  const named = (title: string, base: string) => (title === base ? {} : { maxCancels: COUNT_MAX_CANCELS });
   const out: Wanted[] = [
-    { key: `${prefix}-plan`, kind: "plan", title: PLAN_TITLE, at: settingsInstant(day, prefs.plan, tz) },
-    { key: `${prefix}-review`, kind: "review", title: REVIEW_TITLE, at: settingsInstant(day, prefs.review, tz) },
+    { key: `${prefix}-plan`, kind: "plan", title: plan, at: settingsInstant(day, prefs.plan, tz), ...named(plan, PLAN_TITLE) },
+    { key: `${prefix}-review`, kind: "review", title: review, at: settingsInstant(day, prefs.review, tz), ...named(review, REVIEW_TITLE) },
   ];
+  // A meeting's own alerts (due/meetings.ts): never in the count below, never stop the nudge.
+  out.push(...meetingAlerts(meetings, { day, now, tz, leadMinutes: prefs.leadMinutes, short: shortTitle, safe: safeId }));
 
   // Timed to-dos whose meeting or alert falls in today (a 1am meeting on tomorrow's date is
   // tonight's; a 03:05 meeting's 02:50 alert is wanted before 3am, under the meeting's date).

@@ -1,0 +1,226 @@
+import { env } from "cloudflare:workers";
+import { beforeEach, describe, expect, it } from "vitest";
+import { DEFAULT_DUE_PREFS, type DuePrefs } from "../../../src/due/prefs";
+import { keyOf } from "../../../src/due/reconcile";
+import { MAX_MEETING_ALERTS, type DueMeeting } from "../../../src/due/meetings";
+import { MAX_TITLE, wantedReminders, type DueItem, type Wanted } from "../../../src/due/rules";
+import type { Env } from "../../../src/env";
+import { scheduled } from "../../../src/index";
+import { change, DEVICE_A, syncOk } from "../helpers";
+import { FAKE_DUE_TOKEN, FAKE_DUE_URL, FakeDue } from "./fakeDue";
+
+// Monday 16 November 2026, New York (UTC-5).
+const at = (local: string) => Date.parse(`${local}-05:00`);
+const MORNING = at("2026-11-16T08:00:00");
+const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, ...p });
+const meeting = (id: string, p: Partial<DueMeeting> = {}): DueMeeting => ({
+  id, title: `Pretend ${id}`, date: "2026-11-16", start: "11:00", how: "in-person", status: "on", ...p,
+});
+const run = (meetings: DueMeeting[], now = MORNING, items: DueItem[] = [], p: Partial<DuePrefs> = {}) =>
+  wantedReminders({ items, meetings, prefs: prefs(p), now });
+const mine = (list: Wanted[]) => list.filter((r) => r.kind === "meeting");
+
+describe("Due: meetings (Meetings Phase 1)", () => {
+  describe("in person: Get ready, then Leave now", () => {
+    it("leave by = start − travel − 5 minutes; Get ready its own lead before that", () => {
+      const list = mine(run([meeting("dentist", { travelMin: 25, readyMin: 45 })]));
+      // 11:00 − 25 − 5 = 10:30 leave; 10:30 − 45 = 9:45 get ready.
+      expect(list).toEqual([
+        expect.objectContaining({ key: "esmeworld-20261116-m-dentist-a", title: "Get ready: Pretend dentist, leave at 10:30am", at: at("2026-11-16T09:45:00") }),
+        expect.objectContaining({ key: "esmeworld-20261116-m-dentist-b", title: "Leave now for Pretend dentist (11:00am)", at: at("2026-11-16T10:30:00") }),
+      ]);
+    });
+
+    it("defaults: 20 minutes' travel and 45 minutes to get ready", () => {
+      const list = mine(run([meeting("x")]));
+      expect(list.map((r) => r.at)).toEqual([at("2026-11-16T09:50:00"), at("2026-11-16T10:35:00")]);
+    });
+
+    it("no get-ready time (0): only Leave now", () => {
+      expect(mine(run([meeting("x", { readyMin: 0 })])).map((r) => r.key)).toEqual(["esmeworld-20261116-m-x-b"]);
+    });
+
+    it("no travel (0): one alert its lead before, like a call", () => {
+      const list = mine(run([meeting("home", { travelMin: 0 })]));
+      expect(list).toEqual([expect.objectContaining({ key: "esmeworld-20261116-m-home-a", title: "Pretend home at 11:00am", at: at("2026-11-16T10:45:00") })]);
+    });
+  });
+
+  it("a call or video: one alert 15 minutes before (her lead setting)", () => {
+    expect(mine(run([meeting("ana", { how: "call", start: "15:00" })]))).toEqual([
+      expect.objectContaining({ key: "esmeworld-20261116-m-ana-a", title: "Pretend ana at 3:00pm", at: at("2026-11-16T14:45:00") }),
+    ]);
+    expect(mine(run([meeting("ana", { how: "call", start: "15:00" })], MORNING, [], { leadMinutes: 10 }))[0]!.at).toBe(at("2026-11-16T14:50:00"));
+  });
+
+  it("never for a cancelled, deleted or purged meeting, or one with alerts off", () => {
+    const list = run([
+      meeting("c", { status: "cancelled" }), meeting("d", { status: "deleted" }), meeting("p", { status: "purged" }), meeting("o", { alerts: "off" }),
+    ]);
+    expect(mine(list)).toEqual([]);
+  });
+
+  it("only today's (her 3am day) and the early hours of tomorrow's; nothing for other days", () => {
+    const list = mine(run([meeting("tomorrow", { date: "2026-11-17", start: "10:00" }), meeting("late", { date: "2026-11-17", start: "01:00", how: "call" }), meeting("before", { date: "2026-11-15" })]));
+    expect(list.map((r) => r.key)).toEqual(["esmeworld-20261117-m-late-a"]);
+  });
+
+  it("an alert before 3am for a meeting just after it is tonight's, under the meeting's own date", () => {
+    const list = mine(run([meeting("early", { date: "2026-11-17", start: "03:30", travelMin: 20, readyMin: 45 })], at("2026-11-16T23:00:00")));
+    // Leave 03:05 (tomorrow's day); get ready 02:20 (still tonight).
+    expect(list.map((r) => r.key)).toEqual(["esmeworld-20261117-m-early-a"]);
+  });
+
+  it("added late: what has passed goes off a minute from now, once; nothing once the meeting has started", () => {
+    // 10:40: get ready (9:50) and leave (10:35) have both passed; the meeting is at 11:00.
+    const now = at("2026-11-16T10:40:00");
+    const list = mine(run([meeting("x")], now));
+    expect(list).toEqual([expect.objectContaining({ key: "esmeworld-20261116-m-x-b", sendAt: now + 60_000 })]);
+    // 10:00: get ready has passed, leave hasn't.
+    const ten = at("2026-11-16T10:00:00");
+    expect(mine(run([meeting("x")], ten)).map((r) => [r.key, r.sendAt])).toEqual([
+      ["esmeworld-20261116-m-x-a", ten + 60_000],
+      ["esmeworld-20261116-m-x-b", undefined],
+    ]);
+    expect(mine(run([meeting("x")], at("2026-11-16T10:59:30")))).toEqual([]);
+  });
+
+  it("no floods: alerts of different meetings within 10 minutes become one", () => {
+    const list = mine(run([
+      meeting("dentist", { start: "11:00", travelMin: 20, readyMin: 0 }), // leave 10:35
+      meeting("ana", { start: "11:05", travelMin: 20, readyMin: 0 }), // leave 10:40
+    ]));
+    expect(list).toEqual([expect.objectContaining({ title: "Leave now: Pretend dentist 11:00am and Pretend ana 11:05am", at: at("2026-11-16T10:35:00") })]);
+  });
+
+  it("different kinds close together are joined, each in its own words", () => {
+    const list = mine(run([meeting("call", { how: "call", start: "10:50" }), meeting("walk", { start: "11:00", travelMin: 20, readyMin: 0 })]));
+    expect(list).toHaveLength(1);
+    expect(list[0]!.at).toBe(at("2026-11-16T10:35:00"));
+  });
+
+  it(`at most ${MAX_MEETING_ALERTS} meeting alerts a day, the soonest first`, () => {
+    const many = Array.from({ length: 20 }, (_, i) => meeting(`m${i}`, { how: "call", start: `${String(9 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}` }));
+    const list = mine(run(many));
+    expect(list).toHaveLength(MAX_MEETING_ALERTS);
+    expect(list[0]!.key).toBe("esmeworld-20261116-m-m0-a");
+  });
+
+  it("an edit (moved, renamed) changes the reminder's version; a meeting's alerts may move many times a day", () => {
+    const a = mine(run([meeting("x", { start: "11:00" })]))[1]!;
+    const b = mine(run([meeting("x", { start: "12:00" })]))[1]!;
+    expect(a.key).toBe(b.key);
+    expect(a.at).not.toBe(b.at);
+    expect(a.maxCancels).toBeGreaterThanOrEqual(10);
+  });
+
+  it("meetings never count as to-dos left, and never stop the 1pm nudge", () => {
+    const now = at("2026-11-16T13:40:00");
+    const list = run([meeting("x", { start: "16:00" })], now);
+    expect(list.some((r) => r.kind === "count")).toBe(false);
+    expect(list.some((r) => r.kind === "nudge")).toBe(true);
+  });
+
+  describe("Plan your day and Review your day name the meetings", () => {
+    it("Plan lists today's meetings in time order", () => {
+      const list = run([meeting("b", { title: "Ana", start: "15:30", how: "call" }), meeting("a", { title: "Dentist", start: "11:00" })]);
+      expect(list.find((r) => r.kind === "plan")!.title).toBe("Plan your day · 2 meetings: 11:00am Dentist, 3:30pm Ana");
+      expect(run([meeting("a", { title: "Dentist" })]).find((r) => r.kind === "plan")!.title).toBe("Plan your day · 1 meeting: 11:00am Dentist");
+    });
+
+    it("too long for Due: the count and the first", () => {
+      const list = run(["One", "Two", "Three", "Four", "Five", "Six"].map((t, i) => meeting(t, { title: `Pretend ${t} appointment`, start: `1${i}:00` })));
+      const plan = list.find((r) => r.kind === "plan")!.title;
+      expect(plan).toBe("Plan your day · 6 meetings, first 10:00am Pretend One appointment");
+      expect(plan.length).toBeLessThanOrEqual(MAX_TITLE);
+    });
+
+    it("no meetings: the plain words; cancelled ones aren't named", () => {
+      expect(run([]).find((r) => r.kind === "plan")!.title).toBe("Plan your day");
+      expect(run([meeting("c", { status: "cancelled" })]).find((r) => r.kind === "plan")!.title).toBe("Plan your day");
+    });
+
+    it("a meeting with alerts off is still named (she still has it)", () => {
+      expect(run([meeting("a", { title: "Dentist", alerts: "off" })]).find((r) => r.kind === "plan")!.title).toContain("Dentist");
+    });
+
+    it("Review names tomorrow's first meeting, with when to leave for one in person", () => {
+      const list = run([meeting("b", { date: "2026-11-17", start: "10:00", title: "Ana", how: "call" }), meeting("a", { date: "2026-11-17", start: "08:30", title: "Dentist", travelMin: 20 })]);
+      expect(list.find((r) => r.kind === "review")!.title).toBe("Review your day · tomorrow 8:30am Dentist (leave 8:05am)");
+      const call = run([meeting("b", { date: "2026-11-17", start: "10:00", title: "Ana", how: "call" })]);
+      expect(call.find((r) => r.kind === "review")!.title).toBe("Review your day · tomorrow 10:00am Ana");
+    });
+
+    it("named words can change many times before it goes off", () => {
+      expect(run([meeting("a")]).find((r) => r.kind === "plan")!.maxCancels).toBeGreaterThanOrEqual(10);
+    });
+  });
+});
+
+// ---- the cron, with meetings in D1 ----------------------------------------------------------
+
+const dueEnv = () => ({ ...env, DUE_TOKEN: FAKE_DUE_TOKEN, DUE_BASE_URL: FAKE_DUE_URL }) as Env;
+let due: FakeDue;
+beforeEach(() => {
+  due = new FakeDue();
+});
+const activeKeys = () => due.activeIds().map(keyOf).sort();
+const prefsRow = { id: "due", on: true, timeZone: "America/New_York" };
+const row = (id: string, p: Record<string, unknown> = {}) => ({
+  id, title: `Pretend ${id}`, date: "2026-11-16", start: "11:00", how: "in-person", areaId: "admin", status: "on", createdAt: "2026-11-10", ...p,
+});
+async function put(rows: { table: string; data: Record<string, unknown> }[], stamp = MORNING - 1000) {
+  await syncOk(DEVICE_A, 0, rows.map((r) => change(String(r.data.id), stamp, { ...r.data, updatedAt: stamp }, r.table)), { now: Math.max(MORNING, stamp + 1000) });
+}
+const runAt = (now: number) => scheduled(dueEnv(), { now: () => now, dueFetch: due.fetch });
+
+describe("Due cron: meetings from D1", () => {
+  it("reads her meetings and fills Due; the Plan names them; nothing from notes or place goes to Due", async () => {
+    await put([
+      { table: "prefs", data: prefsRow },
+      { table: "meetings", data: row("dentist", { travelMin: 20, notes: "secret meeting notes", place: "Secret Street 1" }) },
+      { table: "meetings", data: row("ana", { how: "call", start: "15:00", link: "https://meet.example.com/x" }) },
+      { table: "meetings", data: row("binned", { status: "deleted", deletedAt: "2026-11-15" }) },
+      { table: "meetings", data: row("friday", { date: "2026-11-20" }) },
+    ]);
+    await runAt(MORNING);
+    expect(activeKeys()).toEqual([
+      "esmeworld-20261116-m-ana-a",
+      "esmeworld-20261116-m-dentist-a",
+      "esmeworld-20261116-m-dentist-b",
+      "esmeworld-20261116-plan",
+      "esmeworld-20261116-review",
+    ]);
+    const plan = [...due.reminders.values()].find((r) => keyOf(r.id) === "esmeworld-20261116-plan");
+    expect(plan!.title).toBe("Plan your day · 2 meetings: 11:00am Pretend dentist, 3:00pm Pretend ana");
+    const text = JSON.stringify(due.calls);
+    expect(text).not.toContain("secret meeting notes");
+    expect(text).not.toContain("Secret Street");
+  });
+
+  it("deleting a meeting cancels its alerts; moving it moves them", async () => {
+    await put([{ table: "prefs", data: prefsRow }, { table: "meetings", data: row("x", { readyMin: 0 }) }]);
+    await runAt(MORNING);
+    const before = due.activeIds().find((id) => keyOf(id) === "esmeworld-20261116-m-x-b")!;
+    await put([{ table: "meetings", data: row("x", { readyMin: 0, start: "12:00" }) }], MORNING);
+    await runAt(MORNING + 60_000);
+    const after = due.activeIds().find((id) => keyOf(id) === "esmeworld-20261116-m-x-b")!;
+    expect(after).not.toBe(before);
+    expect(due.reminders.get(after)!.dueAt).toBe("2026-11-16T11:35:00");
+    await put([{ table: "meetings", data: row("x", { readyMin: 0, start: "12:00", status: "deleted", deletedAt: "2026-11-16" }) }], MORNING + 60_000);
+    await runAt(MORNING + 2 * 60_000);
+    expect(activeKeys()).toEqual(["esmeworld-20261116-plan", "esmeworld-20261116-review"]);
+  });
+
+  it("a meeting is never counted in the 2pm to-dos", async () => {
+    await put([{ table: "prefs", data: prefsRow }, { table: "meetings", data: row("x", { start: "17:00" }) }]);
+    await runAt(at("2026-11-16T13:45:00"));
+    expect(activeKeys().some((k) => k.endsWith("-count"))).toBe(false);
+  });
+
+  it("Due off: meetings are not even read, nothing is made", async () => {
+    await put([{ table: "prefs", data: { ...prefsRow, on: false } }, { table: "meetings", data: row("x") }]);
+    await runAt(MORNING);
+    expect(due.mutations()).toEqual([]);
+  });
+});
