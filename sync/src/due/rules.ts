@@ -8,6 +8,8 @@
 //   esmeworld-<day>-review        "Review your day" at her evening time
 //   esmeworld-<date>-t-<item>     a timed to-do, its lead before; <date> is the meeting's own date,
 //                                 so the alert keeps one key across the 3am change
+//   esmeworld-<date>-a-<item>     the ALARM for a timed to-do (appointment or meeting), its
+//                                 alarmMinutes before (sent with alarm: true; prefs.ts)
 //   esmeworld-<day>-r-<item>      "Remind me" on a to-do or habit (remindAt): at its time, or
 //                                 minutes before sunset, on a day it is on Today and not done
 //   esmeworld-<day>-count         ONE count of what is left on Today ("N to-dos left today, pick
@@ -45,6 +47,8 @@ export const REVIEW_TITLE = "Review your day";
 export const GENERIC_LINE = "One small thing is enough to start.";
 /** The most timed to-do alerts in a day. */
 export const MAX_TIMED = 10;
+/** The most alarms in a day (one per timed to-do). */
+export const MAX_ALARMS = MAX_TIMED;
 /** The most Remind me reminders in a day. */
 export const MAX_OWN = 10;
 /** The longest "Before sunset" (minutes). */
@@ -101,7 +105,7 @@ export interface TodayPicks {
   dues?: Readonly<Record<string, string>>;
 }
 
-export type WantedKind = "plan" | "review" | "timed" | "own" | "count" | "nudge" | "meeting";
+export type WantedKind = "plan" | "review" | "timed" | "alarm" | "own" | "count" | "nudge" | "meeting";
 
 export interface Wanted {
   /** What it is and for which day (reconcile.ts adds the version). */
@@ -207,7 +211,10 @@ export function wantedReminders({ items, prefs, now, tickedToday: ticked, fill, 
 
   // Timed to-dos whose meeting or alert falls in today (a 1am meeting on tomorrow's date is
   // tonight's; a 03:05 meeting's 02:50 alert is wanted before 3am, under the meeting's date).
+  // Each also gets an alarm (alarmMinutes before, when alarms are on): only while its time is
+  // still to come (a late one isn't sent a minute later, as the Due reminder is).
   const timed: (Wanted & { id: string })[] = [];
+  const alarms: Wanted[] = [];
   for (const it of items) {
     const on = timedDay(it, day);
     if (!isOpenTodo(it) || isHabit(it) || !hasTime(it) || !on) continue;
@@ -215,7 +222,10 @@ export function wantedReminders({ items, prefs, now, tickedToday: ticked, fill, 
     const moment = instantOf(on, it.time!, tz);
     const alert = moment - prefs.leadMinutes * 60_000;
     if (appDay(moment, tz) !== day && appDay(alert, tz) !== day) continue;
-    const w: Wanted & { id: string } = { id: it.id, key: `esmeworld-${dayToken(on)}-t-${safeId(it.id)}`, kind: "timed", title: shortTitle(it.title), at: alert };
+    const title = shortTitle(it.title);
+    const ring = moment - prefs.alarmMinutes * 60_000;
+    if (prefs.alarms && ring > now) alarms.push({ key: `esmeworld-${dayToken(on)}-a-${safeId(it.id)}`, kind: "alarm", title, at: ring });
+    const w: Wanted & { id: string } = { id: it.id, key: `esmeworld-${dayToken(on)}-t-${safeId(it.id)}`, kind: "timed", title, at: alert };
     // Added late (the lead has passed, the meeting hasn't): a minute from now.
     if (alert <= now) {
       if (moment <= now + 60_000) continue;
@@ -230,6 +240,8 @@ export function wantedReminders({ items, prefs, now, tickedToday: ticked, fill, 
     own.add(id);
     out.push(w);
   }
+  alarms.sort((a, b) => a.at - b.at || (a.key < b.key ? -1 : 1));
+  out.push(...alarms.slice(0, MAX_ALARMS));
 
   // What is left on Today (see the top of this file).
   const weekday = weekdayOf(day);
