@@ -163,6 +163,11 @@ export function weekdayOf(date: string): (typeof WEEKDAYS)[number] {
   return WEEKDAYS[new Date(utcOf(date, "00:00")).getUTCDay()]!;
 }
 
+/** The Monday of `date`'s week (weeks run Monday to Sunday, in app days). */
+export function mondayOf(date: string): string {
+  return addDays(date, -((new Date(utcOf(date, "00:00")).getUTCDay() + 6) % 7));
+}
+
 /** Esme's "today" at an instant: her local date, the day before until 3am. */
 export function appDay(ms: number, tz: string): string {
   const w = wallClock(ms, tz);
