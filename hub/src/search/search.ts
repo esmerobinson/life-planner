@@ -7,16 +7,18 @@ import { BOOK_STATUS_LABEL, isBook } from "../domain/books";
 import { addDays } from "../domain/dates";
 import { dayLabel, shortDate } from "../domain/display";
 import { isProject } from "../domain/projects";
-import type { Goal, ISODate, Item } from "../domain/types";
+import type { Goal, ISODate, Item, Meeting } from "../domain/types";
+import { timeLabel } from "../domain/display";
 import { MORNING_LOCK_DAYS } from "../journal/entries";
 import { AREA_CHOICES } from "../ui/areas";
 import { didLog, type LogEntry } from "../domain/whatIDid";
 
 /** The result groups, in the order they show. */
-export const GROUPS = ["todos", "projects", "ideas", "books", "goals", "notes", "did", "journal"] as const;
+export const GROUPS = ["todos", "meetings", "projects", "ideas", "books", "goals", "notes", "did", "journal"] as const;
 export type Group = (typeof GROUPS)[number];
 export const GROUP_LABEL: Record<Group, string> = {
   todos: "To-dos",
+  meetings: "Meetings",
   projects: "Projects",
   ideas: "Ideas",
   books: "Books",
@@ -185,9 +187,25 @@ function didDoc(e: LogEntry, today: ISODate): Doc {
   };
 }
 
+/**
+ * A meeting (Meetings Phase 1): found by its title, place and people (its notes put it in Notes),
+ * opening its side panel. Meta: "Meeting · Thu 26 Nov · 11:00am" (WORDING PROVISIONAL).
+ */
+function meetingDoc(m: Meeting, today: ISODate): Doc {
+  const area = areaName(m.areaId);
+  const extra = [...(m.place ? [m.place] : []), ...(m.people ?? [])];
+  const notes = m.notes ?? "";
+  return {
+    id: m.id, group: "meetings", noun: "meeting", title: m.title, extra, notes, tile: m.areaId, areaLabel: area,
+    meta: `Meeting · ${dayLabel(m.date, today)} · ${timeLabel(m.start)}`,
+    lowTitle: fold(m.title), lowExtra: extra.map(fold), lowNotes: fold(notes), made: m.createdAt,
+  };
+}
+
 /** The search index: built once per open (or when the lists change), then queried as she types. */
-export function buildIndex(items: Item[], goals: Goal[], today: ISODate): Doc[] {
+export function buildIndex(items: Item[], goals: Goal[], today: ISODate, meetings: Meeting[] = []): Doc[] {
   return [
+    ...meetings.filter((m) => m.status === "on").map((m) => meetingDoc(m, today)),
     ...items.filter((i) => i.status === "open" || i.status === "done").map((i) => itemDoc(i, today)),
     ...goals.filter((g) => g.status === undefined).map((g) => goalDoc(g, today)),
     ...didLog(items, areaName).map((e) => didDoc(e, today)),

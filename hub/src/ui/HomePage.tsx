@@ -19,6 +19,20 @@ import { HabitsTab } from "./HabitsTab";
 import { useHomeTab, type HomeTab } from "./homeTab";
 import { HOME_WORDS, HomeTabList, panelId, tabId } from "./HomeTabs";
 import { WeekView } from "./WeekView";
+import { AppointmentsSection } from "./AppointmentsSection";
+
+/**
+ * What Today's list starts with on Home: her Appointments/meetings (Meetings Phase 1; placement
+ * provisional, for Esme and Design), then the three Journal rows.
+ */
+function TodayLead({ today }: { today: ISODate }) {
+  return (
+    <>
+      <AppointmentsSection today={today} />
+      <JournalRows today={today} />
+    </>
+  );
+}
 
 export function HomePage({ today }: { today: ISODate }) {
   useAddDefaults("task", "inbox"); // Home: Add opens as a to-do (in the inbox, as before)
@@ -65,7 +79,7 @@ function PhoneHome({ today, tab, tabs }: { today: ISODate; tab: HomeTab; tabs: R
       </nav>
       {tab === "today" ? (
         <>
-          <TodayPanel today={today} headingLevel={2} lead={<JournalRows today={today} />} top={tabs} bodyProps={panelProps("today")} />
+          <TodayPanel today={today} headingLevel={2} lead={<TodayLead today={today} />} top={tabs} bodyProps={panelProps("today")} />
           {/* The phone has no goals column: the routine follows Today, where the goals column
               lands on a narrow window (placement for the Design session to confirm). */}
           <DailyRoutine today={today} headingLevel={2} />
@@ -131,7 +145,7 @@ function DesktopToday({ today, tabs }: { today: ISODate; tabs: ReactNode }) {
     <div className="home-page">
       {/* Esme, 2026-11-04: Home is the Today page; its list starts with the Journal rows. */}
       <div className="home-centre">
-        <TodayPanel today={today} lead={<JournalRows today={today} />} top={tabs} bodyProps={panelProps("today")} />
+        <TodayPanel today={today} lead={<TodayLead today={today} />} top={tabs} bodyProps={panelProps("today")} />
       </div>
       <aside className="home-goals" aria-label="Goals this month">
         <h2>Goals this month</h2>

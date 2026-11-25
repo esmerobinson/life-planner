@@ -44,7 +44,7 @@ const CLOCK_CHECK_MS = 60_000;
 export function AppShell() {
   const [, setClock] = useState(0); // bumped on focus/visibility/interval so `today` is re-read
   const today = todayISO();
-  const { items, goals, refresh } = useHubData(today);
+  const { items, goals, meetings, refresh } = useHubData(today);
   const [adding, setAdding] = useState(false);
   // Where Add opens pre-set, as the current page says (addContext.ts); read when it opens.
   const [addDefaults, setAddDefaults] = useState<AddDefaults | null>(null);
@@ -273,9 +273,9 @@ export function AppShell() {
           <ErrorGuard resetOn={location.pathname} name="page" fallback={<PageProblem />}>
             <Outlet />
           </ErrorGuard>
-          <SidePanel items={items} goals={goals} today={today} onChanged={changed} />
+          <SidePanel items={items} goals={goals} meetings={meetings} today={today} onChanged={changed} />
           {searching && (
-            <SearchDialog items={items} goals={goals} today={today} phone={phone} onClose={() => setSearching(false)} />
+            <SearchDialog items={items} goals={goals} meetings={meetings} today={today} phone={phone} onClose={() => setSearching(false)} />
           )}
           {didAsk && (
             <WhatIDidSheet

@@ -1,17 +1,19 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { emptyBin, listBin, listGoalBin, restoreFromBin, restoreGoalFromBin } from "../data/repo";
-import type { Goal, ISODate, Item } from "../domain/types";
+import { emptyBin, listBin, listGoalBin, listMeetingBin, restoreFromBin, restoreGoalFromBin, restoreMeetingFromBin } from "../data/repo";
+import type { Goal, ISODate, Item, Meeting } from "../domain/types";
+import { MEETING_WORDS } from "./meetingWords";
 import { DATA_ERROR, useSaveError } from "./messages";
 import { ShellContext } from "./shellContext";
 import { useHubData } from "./useHubData";
 
-type Binned = { what: "item"; row: Item } | { what: "goal"; row: Goal };
+type Binned = { what: "item"; row: Item } | { what: "goal"; row: Goal } | { what: "meeting"; row: Meeting };
 
-/** Items and goals together, newest deletion first. */
-function merge(items: Item[], goals: Goal[]): Binned[] {
+/** Items, goals and meetings together, newest deletion first. */
+function merge(items: Item[], goals: Goal[], meetings: Meeting[] = []): Binned[] {
   const all: Binned[] = [
     ...items.map((row) => ({ what: "item" as const, row })),
     ...goals.map((row) => ({ what: "goal" as const, row })),
+    ...meetings.map((row) => ({ what: "meeting" as const, row })),
   ];
   return all.sort(
     (a, b) =>
@@ -25,13 +27,13 @@ function merge(items: Item[], goals: Goal[]): Binned[] {
  */
 export function BinPage({ today }: { today: ISODate }) {
   // The open items change whenever anything is written (here, in another tab, or by sync).
-  const { items, goals, refresh } = useHubData(today);
+  const { items, goals, meetings, refresh } = useHubData(today);
   const shell = useContext(ShellContext);
   const [bin, setBin] = useState<Binned[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [readError, setReadError] = useState(false);
   /** The rows the confirmation names (snapshot when it opens): only these are emptied. */
-  const [asking, setAsking] = useState<{ items: string[]; goals: string[] } | null>(null);
+  const [asking, setAsking] = useState<{ items: string[]; goals: string[]; meetings: string[] } | null>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const { attempt, saveError } = useSaveError();
   const busy = useRef(false);
@@ -39,10 +41,10 @@ export function BinPage({ today }: { today: ISODate }) {
 
   useEffect(() => {
     let live = true;
-    Promise.all([listBin(), listGoalBin()]).then(
-      ([items, goals]) => {
+    Promise.all([listBin(), listGoalBin(), listMeetingBin()]).then(
+      ([items, goals, meetings]) => {
         if (!live) return;
-        setBin(merge(items, goals));
+        setBin(merge(items, goals, meetings));
         setReadError(false);
         setLoaded(true);
       },
@@ -51,7 +53,7 @@ export function BinPage({ today }: { today: ISODate }) {
     return () => {
       live = false;
     };
-  }, [items, goals, reads]);
+  }, [items, goals, meetings, reads]);
 
   async function write(fn: () => Promise<unknown>) {
     if (busy.current) return false;
@@ -70,7 +72,7 @@ export function BinPage({ today }: { today: ISODate }) {
   }
 
   const n = bin.length;
-  const askedN = asking ? asking.items.length + asking.goals.length : 0;
+  const askedN = asking ? asking.items.length + asking.goals.length + asking.meetings.length : 0;
   // The question replaces the focused Empty bin button: focus lands on Cancel, so it is heard.
   useEffect(() => {
     if (asking) cancelRef.current?.focus();
@@ -89,6 +91,7 @@ export function BinPage({ today }: { today: ISODate }) {
             setAsking({
               items: bin.filter((b) => b.what === "item").map((b) => b.row.id),
               goals: bin.filter((b) => b.what === "goal").map((b) => b.row.id),
+              meetings: bin.filter((b) => b.what === "meeting").map((b) => b.row.id),
             })
           }
         >
@@ -130,6 +133,11 @@ export function BinPage({ today }: { today: ISODate }) {
                     <span className="chip">Goal</span>
                   </div>
                 )}
+                {what === "meeting" && (
+                  <div className="strip-meta">
+                    <span className="chip">{MEETING_WORDS.binChip}</span>
+                  </div>
+                )}
               </div>
               <div className="strip-actions">
                 <button
@@ -137,7 +145,9 @@ export function BinPage({ today }: { today: ISODate }) {
                   className="btn-secondary"
                   aria-label={`Restore: ${it.title}`}
                   onClick={() =>
-                    void write(() => (what === "goal" ? restoreGoalFromBin(it.id, today) : restoreFromBin(it.id, today)))
+                    void write(() =>
+                      what === "goal" ? restoreGoalFromBin(it.id, today) : what === "meeting" ? restoreMeetingFromBin(it.id) : restoreFromBin(it.id, today),
+                    )
                   }
                 >
                   Restore
