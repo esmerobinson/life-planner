@@ -45,7 +45,8 @@
    18px area tile with a 13px icon); done ones crossed out as on Home. Stacked on the phone (and
    under 760px, as the mockup), Monday first.
    Builder's calls, for Design: the strips' own 22px tick box at the front of a strip that ticks
-   here; the time and a session's line in the strips' small-line look (.strip-meta: 13px, 0.8);
+   here; the tile at the start of the title's first line (so a long title wraps under it in a
+   ~137px column at 1280); the time and a session's line in the strips' small-line look (.strip-meta: 13px, 0.8);
    the week's title with Previous / Next week as secondary pills above the columns. ---- */
 .week-view {
   display: flex;
@@ -139,6 +140,11 @@
   margin: 0;
 }
 
+/* A strip with a tick box: the box at the top, beside the first line. */
+.week-mini.has-tick {
+  align-items: flex-start;
+}
+
 .week-tile {
   width: 18px;
   height: 18px;
@@ -157,7 +163,16 @@
 .week-text {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-width: 0;
+}
+
+/* The tile starts the title's first line (the title wraps under it in a narrow column). */
+.week-open .week-tile,
+.week-line .week-tile {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: 6px;
 }
 
 .week-time,
@@ -172,6 +187,8 @@
 }
 
 button.week-open {
+  display: block;
+  width: 100%;
   background: none;
   border: 0;
   padding: 0;

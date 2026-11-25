@@ -134,25 +134,31 @@ function Day({
   );
 }
 
-/** One small strip: the tick box (when it ticks here), the area tile, the time, the title, a small line. */
+/** One small strip: the tick box (when it ticks here), the time, the area tile and title, a small line. */
 function Row({
   row, item, today, onTick, onUntick,
 }: { row: WeekRow; item: Item | undefined; today: ISODate; onTick: TickHandler; onUntick: (id: string) => Promise<void> }) {
   const panel = usePanel();
-  const title = <span className="week-title">{row.title}</span>;
-  return (
-    <li className={row.done ? "week-mini crossed" : "week-mini"}>
-      {row.tickable && item && <WeekTick item={item} today={today} done={row.done} onTick={onTick} onUntick={onUntick} />}
+  // The tile sits at the start of the title's first line, so a long title wraps under it and
+  // keeps the narrow column's width.
+  const line = (
+    <>
+      {row.done && !row.tickable && <span className="visually-hidden">{HOME_WORDS.doneLead}</span>}
       {row.areaId && <AreaTile areaId={row.areaId} />}
+      <span className="week-title">{row.title}</span>
+    </>
+  );
+  return (
+    <li className={["week-mini", row.done ? "crossed" : "", row.tickable && item ? "has-tick" : ""].filter(Boolean).join(" ")}>
+      {row.tickable && item && <WeekTick item={item} today={today} done={row.done} onTick={onTick} onUntick={onUntick} />}
       <span className="week-text">
         {row.time && <span className="week-time">{timeLabel(row.time)}</span>}
         {panel && row.itemId ? (
           <button type="button" className="week-open" onClick={() => panel.open(row.itemId!)}>
-            {row.done && !row.tickable && <span className="visually-hidden">{HOME_WORDS.doneLead}</span>}
-            {title}
+            {line}
           </button>
         ) : (
-          title
+          <span className="week-line">{line}</span>
         )}
         {row.detail && <span className="week-detail">{row.detail}</span>}
       </span>
