@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useContext, useEffect, useMemo, type HTMLAttributes, type ReactNode } from "react";
 import { tickItem, untickItem } from "../data/repo";
 import { markTodayTouched, pruneTodayFill, recordTodayFill, shouldRecord } from "../data/todayFillRepo";
 import { tickedOffToday, todayFill, todayList } from "../domain/triage";
@@ -17,9 +17,25 @@ import { useTodayFill } from "./useTodayFill";
  * are two boxes (the heading and .today-body), so Home can line the list up with its goals.
  */
 export function TodayPanel({
-  today, headingLevel = 1, lead,
-}: { today: ISODate; headingLevel?: 1 | 2; lead?: ReactNode }) {
-  const Heading = headingLevel === 2 ? "h2" : "h1";
+  today, headingLevel = 1, lead, top, bodyProps,
+}: {
+  today: ISODate;
+  headingLevel?: 1 | 2;
+  lead?: ReactNode;
+  /** Shown where the heading was (Home: its tabs); the heading then stays for screen readers only. */
+  top?: ReactNode;
+  /** Home's tab panel attributes for the list under the heading. */
+  bodyProps?: HTMLAttributes<HTMLDivElement>;
+}) {
+  const H = headingLevel === 2 ? "h2" : "h1";
+  const heading = top ? (
+    <>
+      <H className="visually-hidden">Today</H>
+      {top}
+    </>
+  ) : (
+    <H>Today</H>
+  );
   const { items, goals, refresh, loaded, error } = useHubData(today);
   const { attempt, saveError } = useSaveError();
   const shell = useContext(ShellContext);
@@ -87,8 +103,8 @@ export function TodayPanel({
   if (error) {
     return (
       <section className="today-panel">
-        <Heading>Today</Heading>
-        <div className="today-body">
+        {heading}
+        <div className="today-body" {...bodyProps}>
           <p>{error}</p>
         </div>
       </section>
@@ -99,8 +115,8 @@ export function TodayPanel({
 
   return (
     <section className="today-panel">
-      <Heading>Today</Heading>
-      <div className="today-body">
+      {heading}
+      <div className="today-body" {...bodyProps}>
         {lead}
         {saveError && <p className="form-message">{saveError}</p>}
         {empty && <p>Nothing planned for today.</p>}

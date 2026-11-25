@@ -80,7 +80,11 @@ async function measure(page: Page) {
       return y;
     };
     const panel = document.querySelector(".today-panel")!;
-    const heading = panel.querySelector("h1, h2")!;
+    // Home's tabs stand where the "Today" title was (25 Nov 2026): they are the heading row now,
+    // and the first tab's words give its baseline.
+    const tabs = panel.querySelector(".home-tabs");
+    const heading = tabs ?? panel.querySelector("h1, h2")!;
+    const headingWords = tabs?.querySelector('[role="tab"]') ?? heading;
     const green = [...panel.querySelectorAll(".journal-rows > li")];
     const todos = [...panel.querySelectorAll('[aria-label="Rhythm"] > li, [aria-label="Today"] > li')];
     const goalsHeading = document.querySelector(".home-goals > h2");
@@ -92,7 +96,7 @@ async function measure(page: Page) {
     return {
       headingBottom: box(heading).bottom,
       headingTop: box(heading).top,
-      headingBaseline: baseline(heading),
+      headingBaseline: baseline(headingWords),
       green: green.map((e) => ({ top: box(e).top, bottom: box(e).bottom })),
       todos: todos.map((e) => ({ top: box(e).top, bottom: box(e).bottom })),
       goalsHeadingBottom: goalsHeading ? box(goalsHeading).bottom : null,

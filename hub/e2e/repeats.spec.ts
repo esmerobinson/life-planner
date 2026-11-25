@@ -99,9 +99,10 @@ for (const width of [1280, 390]) {
 
     test("the Repeating page lists everything by area, Mind first; stop one, delete one", async ({ page }) => {
       await seed(page);
-      // The way there: the footer links (the sidebar's, or the bottom of the phone's Home).
+      // The way there: Home's Habits tab (25 Nov 2026: the footer's underlined link is gone).
       await page.goto("/");
-      await page.getByRole("link", { name: "Repeating" }).click();
+      await page.getByRole("tab", { name: "Habits" }).click();
+      await page.getByRole("link", { name: "Manage repeats" }).click();
       await expect(page).toHaveURL(/\/repeating$/);
       await expect(page.getByRole("heading", { level: 1, name: "Repeating" })).toBeVisible();
       await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Mind", "Art", "Body", "Inbox"]);

@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useAddDefaults } from "./addContext";
 import { isActive } from "../domain/goalCounts";
@@ -15,10 +15,29 @@ import { JournalRows } from "./JournalCard";
 import { TodayPanel } from "./TodayPanel";
 import { useHubData } from "./useHubData";
 import { DailyRoutine } from "./DailyRoutine";
+import { HabitsTab } from "./HabitsTab";
+import { useHomeTab, type HomeTab } from "./homeTab";
+import { HOME_WORDS, HomeTabList, panelId, tabId } from "./HomeTabs";
+import { WeekView } from "./WeekView";
 
 export function HomePage({ today }: { today: ISODate }) {
   useAddDefaults("task", "inbox"); // Home: Add opens as a to-do (in the inbox, as before)
-  return usePhone() ? <PhoneHome today={today} /> : <DesktopHome today={today} />;
+  // Today | This week | Habits (Esme, 25 Nov 2026): remembered on this device for the day.
+  const [tab, choose] = useHomeTab(today);
+  const tabs = <HomeTabList tab={tab} onChoose={choose} />;
+  return usePhone() ? <PhoneHome today={today} tab={tab} tabs={tabs} /> : <DesktopHome today={today} tab={tab} tabs={tabs} />;
+}
+
+/** The open tab's panel: named by its tab. */
+const panelProps = (tab: HomeTab) => ({ role: "tabpanel", id: panelId(tab), "aria-labelledby": tabId(tab) }) as const;
+
+/** This week or Habits: the tab's own page under the tabs. */
+function TabBody({ today, tab }: { today: ISODate; tab: Exclude<HomeTab, "today"> }) {
+  return (
+    <div {...panelProps(tab)} className="home-tab-panel">
+      {tab === "week" ? <WeekView today={today} /> : <HabitsTab today={today} />}
+    </div>
+  );
 }
 
 /**
@@ -27,7 +46,7 @@ export function HomePage({ today }: { today: ISODate }) {
  * as on desktop), then Today's routine, then the quiet footer links (the sidebar's own list). The "Esmeworld" title
  * is in the shell's top bar.
  */
-function PhoneHome({ today }: { today: ISODate }) {
+function PhoneHome({ today, tab, tabs }: { today: ISODate; tab: HomeTab; tabs: ReactNode }) {
   return (
     <div className="phone-home">
       <nav aria-label="Main">
@@ -44,10 +63,19 @@ function PhoneHome({ today }: { today: ISODate }) {
           ))}
         </ul>
       </nav>
-      <TodayPanel today={today} headingLevel={2} lead={<JournalRows today={today} />} />
-      {/* The phone has no goals column: the routine follows Today, where the goals column
-          lands on a narrow window (placement for the Design session to confirm). */}
-      <DailyRoutine today={today} headingLevel={2} />
+      {tab === "today" ? (
+        <>
+          <TodayPanel today={today} headingLevel={2} lead={<JournalRows today={today} />} top={tabs} bodyProps={panelProps("today")} />
+          {/* The phone has no goals column: the routine follows Today, where the goals column
+              lands on a narrow window (placement for the Design session to confirm). */}
+          <DailyRoutine today={today} headingLevel={2} />
+        </>
+      ) : (
+        <div className="home-tab-section">
+          {tabs}
+          <TabBody today={today} tab={tab} />
+        </div>
+      )}
       <nav aria-label="More" className="phone-footer">
         <FooterLinks />
       </nav>
@@ -67,7 +95,22 @@ export function homeGoals(goals: Goal[], items: Item[], today: ISODate): { goals
   return { goals: live.filter((g) => monthlyProgress(g, items, today) !== null), chosen: false };
 }
 
-function DesktopHome({ today }: { today: ISODate }) {
+/**
+ * The Mac (and any wide window): Today is the Home she had (Today's list and the goals column,
+ * the tabs where the "Today" title was); This week and Habits take the whole width.
+ */
+function DesktopHome({ today, tab, tabs }: { today: ISODate; tab: HomeTab; tabs: ReactNode }) {
+  if (tab === "today") return <DesktopToday today={today} tabs={tabs} />;
+  return (
+    <div className="home-page home-wide">
+      <h1 className="visually-hidden">{HOME_WORDS.tabs[tab]}</h1>
+      {tabs}
+      <TabBody today={today} tab={tab} />
+    </div>
+  );
+}
+
+function DesktopToday({ today, tabs }: { today: ISODate; tabs: ReactNode }) {
   const { items, goals, loaded, error, refresh } = useHubData(today);
   const { sources } = useGoalSources(items);
   const shell = useContext(ShellContext);
@@ -88,7 +131,7 @@ function DesktopHome({ today }: { today: ISODate }) {
     <div className="home-page">
       {/* Esme, 2026-11-04: Home is the Today page; its list starts with the Journal rows. */}
       <div className="home-centre">
-        <TodayPanel today={today} lead={<JournalRows today={today} />} />
+        <TodayPanel today={today} lead={<JournalRows today={today} />} top={tabs} bodyProps={panelProps("today")} />
       </div>
       <aside className="home-goals" aria-label="Goals this month">
         <h2>Goals this month</h2>

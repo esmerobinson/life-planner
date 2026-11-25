@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type MouseEvent, type ReactNode } from "react";
 import { tickItem } from "../data/repo";
 import { dueLine } from "../domain/display";
 import { HABIT_WORDS, isHabit } from "../domain/habits";
@@ -125,6 +125,58 @@ export function SeeMore({ item }: { item: Item }) {
 }
 
 /**
+ * A to-do's tick box, as every strip has it: ticking saves through `onTick`, then plays the
+ * sparkle on the box (where it was, if the strip has moved away) and asks "What did you do?"
+ * for a to-do (never a habit); a crossed-off box unticks through `onUntick`. The box shows
+ * ticked until the refresh removes or crosses off the row (a project's only while `crossed`).
+ */
+export function useTickBox(
+  item: Item,
+  today: ISODate,
+  { onTick, onUntick, crossed = false }: { onTick?: TickHandler; onUntick?: (id: string) => void | Promise<unknown>; crossed?: boolean },
+) {
+  const [ticked, setTicked] = useState(false);
+  useEffect(() => {
+    if (!crossed) setTicked(false);
+  }, [crossed]);
+  const askDid = useDidPrompt();
+  const project = isProject(item);
+  const checked = crossed || (ticked && !project);
+  const label = crossed ? `Done: ${item.title}` : project ? `Log a session: ${item.title}` : `Mark done: ${item.title}`;
+  async function onChange(e: ChangeEvent<HTMLInputElement>) {
+    if (crossed) {
+      await onUntick?.(item.id); // unticking plays nothing
+      return;
+    }
+    if (ticked || !onTick) return;
+    // The sparkle plays on this box once the tick is saved; if the strip has left the
+    // list by then, where the box was.
+    const box = e.currentTarget;
+    const was = box.getBoundingClientRect();
+    let played = false;
+    const celebrate = () => {
+      if (played) return;
+      played = true;
+      playTickSparkle(box.isConnected ? box : was);
+    };
+    setTicked(true);
+    const back = focusAfterTick(box); // worked out now, before the row moves
+    // The session this tick logs (a project), worked out before the tick changes it.
+    // Every session already done: the note goes with the last one ticked (review M9).
+    const k = project ? nextSessionIndex(item, today) : -1;
+    const session = k >= 0 ? item.sessions![k]!.id : project ? lastTickedSession(item)?.id : undefined;
+    const ok = await onTick(item.id, celebrate);
+    if (ok === false || project) setTicked(false);
+    if (ok !== false) {
+      celebrate();
+      // "What did you do?" (Esme, 19 Nov 2026): every to-do tick, skippable; never a habit.
+      if (askDid && asksWhatIDid(item)) askDid(item, session, back);
+    }
+  }
+  return { checked, label, onChange };
+}
+
+/**
  * One task (or idea) as a strip: tick box on the left (Done; tasks only), title with the
  * due line under it, and the Schedule for (tasks only) and Move to icons on the right.
  * Compact (2026-11-02): only the title and its due line show; anything more (notes, tags)
@@ -153,9 +205,12 @@ export function TaskRow({
   className,
   onTodayList,
   meta,
+  lead,
 }: {
   /** Small lines under the title (a book's author and page). */
   meta?: ReactNode;
+  /** Before the title, on its line (Home's Habits tab: the area tile). */
+  lead?: ReactNode;
   item: Item;
   today: ISODate;
   /** Marks it done; resolving to false (the save failed) unticks the box again. */
@@ -172,19 +227,13 @@ export function TaskRow({
   /** This strip is on the Today list (offers Remove from today). */
   onTodayList?: boolean;
 }) {
-  // Shows the box ticked until the refresh removes (or crosses off) the row.
-  const [ticked, setTicked] = useState(false);
-  useEffect(() => {
-    if (!crossed) setTicked(false);
-  }, [crossed]);
   const openOnClick = useOpenOnBodyClick(item.id);
-  const askDid = useDidPrompt();
   const isTask = untyped || item.kind === "task";
   const habit = !untyped && isHabit(item);
   // A project (2C) stays on its list after a tick (it logs a session), so its box shows only `crossed`.
   const project = !untyped && isProject(item);
   const tick = !untyped && isTask && onTick !== undefined;
-  const checked = crossed || (ticked && !project);
+  const box = useTickBox(item, today, { onTick, onUntick, crossed });
   return (
     <li
       className={[
@@ -200,42 +249,20 @@ export function TaskRow({
           type="checkbox"
           className="tick"
           data-reload-safe=""
-          aria-label={crossed ? `Done: ${item.title}` : project ? `Log a session: ${item.title}` : `Mark done: ${item.title}`}
-          checked={checked}
-          onChange={async (e) => {
-            if (crossed) {
-              await onUntick?.(item.id); // unticking plays nothing
-              return;
-            }
-            if (ticked) return;
-            // The sparkle plays on this box once the tick is saved; if the strip has left the
-            // list by then, where the box was.
-            const box = e.currentTarget;
-            const was = box.getBoundingClientRect();
-            let played = false;
-            const celebrate = () => {
-              if (played) return;
-              played = true;
-              playTickSparkle(box.isConnected ? box : was);
-            };
-            setTicked(true);
-            const back = focusAfterTick(box); // worked out now, before the row moves
-            // The session this tick logs (a project), worked out before the tick changes it.
-            // Every session already done: the note goes with the last one ticked (review M9).
-            const k = project ? nextSessionIndex(item, today) : -1;
-            const session = k >= 0 ? item.sessions![k]!.id : project ? lastTickedSession(item)?.id : undefined;
-            const ok = await onTick(item.id, celebrate);
-            if (ok === false || project) setTicked(false);
-            if (ok !== false) {
-              celebrate();
-              // "What did you do?" (Esme, 19 Nov 2026): every to-do tick, skippable; never a habit.
-              if (askDid && asksWhatIDid(item)) askDid(item, session, back);
-            }
-          }}
+          aria-label={box.label}
+          checked={box.checked}
+          onChange={box.onChange}
         />
       )}
       <div className="strip-body">
-        <StripTitle item={item} untyped={untyped} />
+        {lead ? (
+          <div className="strip-head">
+            {lead}
+            <StripTitle item={item} untyped={untyped} />
+          </div>
+        ) : (
+          <StripTitle item={item} untyped={untyped} />
+        )}
         {project ? (
           <ProjectLine item={item} today={today} onToday={onTodayList ?? false} />
         ) : (
