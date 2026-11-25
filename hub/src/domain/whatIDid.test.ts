@@ -143,3 +143,25 @@ describe("safeName in bytes (review M3)", () => {
     expect([...cjk].every((c) => c === "漫")).toBe(true);
   });
 });
+
+describe("completedInWeek: N-times-a-week habits (2026-11-25)", () => {
+  const ALL = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as Item["recur"];
+  const weekly = (id: string, extra: Partial<Item>) =>
+    todo(id, { status: "open", completedAt: undefined, recur: ALL, perWeek: 1, ...extra });
+
+  it("one met that week shows once, on the day it was met, with the week's count; habits on set days still never", () => {
+    const items: Item[] = [
+      weekly("art", { title: "Pretend art session", areaId: "admin", doneDates: ["2026-11-15", "2026-11-18", "2026-11-21"] }),
+      weekly("twice", { perWeek: 2, doneDates: ["2026-11-17"] }), // not met: not listed
+      weekly("lastWeek", { doneDates: ["2026-11-14"] }),
+      todo("daily", { status: "open", completedAt: undefined, recur: ALL, doneDates: ["2026-11-17"] }),
+      todo("a", { completedAt: "2026-11-20" }),
+    ];
+    const rows = completedInWeek(items, "2026-11-19", label);
+    // Newest first, as ever. The extra session counts in its line (never a streak).
+    expect(rows.map((r) => [r.todo, r.on, r.count ?? null, r.areaLabel])).toEqual([
+      ["Pretend a", "2026-11-20", null, "Writing"],
+      ["Pretend art session", "2026-11-18", "2 this week", "Admin"],
+    ]);
+  });
+});
