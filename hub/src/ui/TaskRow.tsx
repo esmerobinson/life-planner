@@ -1,7 +1,7 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { tickItem } from "../data/repo";
 import { dueLine } from "../domain/display";
-import { HABIT_WORDS, isHabit } from "../domain/habits";
+import { habitLine, isHabit } from "../domain/habits";
 import type { ISODate, Item } from "../domain/types";
 import { FLAG_GLYPH, REPEAT_GLYPH } from "./IconPopover";
 import { useSaveError } from "./messages";
@@ -137,7 +137,8 @@ export function SeeMore({ item }: { item: Item }) {
  * "Change to").
  * `crossed`: ticked off today and kept in place (a habit done today; a to-do done today on
  * the Today list): ticked box, struck-through title; unticking calls `onUntick`.
- * A habit (recurring to-do) shows the repeat symbol and its schedule, or "Done for today".
+ * A habit (recurring to-do) shows the repeat symbol and its schedule, or "Done for today"; one
+ * done N times a week shows this week's count (domain/habits.ts habitLine).
  */
 export function TaskRow({
   item,
@@ -241,7 +242,8 @@ export function TaskRow({
         ) : (
           isTask && !crossed && <DueLine item={item} today={today} />
         )}
-        {habit && <div className="strip-meta">{crossed ? HABIT_WORDS.doneForToday : HABIT_WORDS.schedule(item.recur)}</div>}
+        {/* Its schedule or "Done for today"; N a week: this week's count ("0 of 1 this week"). */}
+        {habit && <div className="strip-meta">{habitLine(item, today, crossed)}</div>}
         {meta}
         <SeeMore item={item} />
       </div>

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { HABIT_WORDS, isRepeating } from "../domain/habits";
+import { isRepeating, scheduleOf } from "../domain/habits";
 import type { AreaId, ISODate, Item } from "../domain/types";
 import { AREA_CHOICES, GOAL_AREAS_MIND_FIRST } from "./areas";
 import { ShellContext } from "./shellContext";
@@ -52,7 +52,7 @@ export function RepeatingPage({ today }: { today: ISODate }) {
               <li key={it.id} className="strip no-tick">
                 <div className="strip-body">
                   <StripTitle item={it} />
-                  <div className="strip-meta">{HABIT_WORDS.schedule(it.recur)}</div>
+                  <div className="strip-meta">{scheduleOf(it)}</div>
                 </div>
                 {/* On a phone the buttons take the strip's second line (its tray), so the title keeps its width. */}
                 <div className={phone ? "strip-tray" : "strip-actions"}>

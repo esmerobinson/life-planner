@@ -9,6 +9,7 @@ import { BASE_ADD_DEFAULTS, type AddDefaults, type AddType } from "./addContext"
 import { AREA_CHOICES, GOAL_AREAS, GOAL_AREAS_BY_SIDEBAR } from "./areas";
 import { useGrow } from "./ItemPanel";
 import { SAVE_ERROR } from "./messages";
+import { RepeatFields } from "./RepeatFields";
 import { ShellContext } from "./shellContext";
 
 const WEEKDAYS: Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
@@ -38,11 +39,16 @@ export interface AddDraft {
   bookStatus?: BookStatus;
   /** A to-do's time on its due day ("HH:MM"). Optional so a draft kept by an older build still reads. */
   time?: string;
+  /**
+   * "Times a week, any day" chosen, with N (2026-11-25): a habit done N times a week. Absent: on
+   * these days (`recur`). Optional so a draft kept by an older build still reads.
+   */
+  perWeek?: number;
 }
 
 /** Something was typed (a draft worth keeping); only choosing type or area is not. */
 export function draftHasContent(d: AddDraft): boolean {
-  return Boolean(d.title.trim() || d.notes.trim() || d.due || d.deadline || d.target.trim() || d.recur.length || d.author?.trim() || d.time);
+  return Boolean(d.title.trim() || d.notes.trim() || d.due || d.deadline || d.target.trim() || d.recur.length || d.perWeek || d.author?.trim() || d.time);
 }
 
 /**
@@ -81,6 +87,10 @@ export function QuickAdd({
   const [due, setDue] = useState(initial?.due ?? "");
   const [time, setTime] = useState(initial?.time ?? "");
   const [recur, setRecur] = useState<Weekday[]>(initial?.recur ?? []);
+  // "Times a week, any day": `weekly` on, with N. Off: on these days (`recur`).
+  const [weekly, setWeekly] = useState(initial?.perWeek !== undefined);
+  const [perWeekN, setPerWeekN] = useState(initial?.perWeek ?? 1);
+  const repeats = weekly || recur.length > 0;
   const [notes, setNotes] = useState(initial?.notes ?? "");
   const [goalKind, setGoalKind] = useState<Goal["kind"]>(initial?.goalKind ?? "finite");
   const [deadline, setDeadline] = useState(initial?.deadline ?? "");
@@ -95,8 +105,9 @@ export function QuickAdd({
   useEffect(() => {
     draftRef.current?.({
       title, type, areaId, goalId, priority, due, recur, notes, goalKind, deadline, target, sessionCount, author, bookStatus, time,
+      ...(weekly ? { perWeek: perWeekN } : {}),
     });
-  }, [title, type, areaId, goalId, priority, due, recur, notes, goalKind, deadline, target, sessionCount, author, bookStatus, time]);
+  }, [title, type, areaId, goalId, priority, due, recur, weekly, perWeekN, notes, goalKind, deadline, target, sessionCount, author, bookStatus, time]);
   const [message, setMessage] = useState("");
   const [goals, setGoals] = useState<Goal[]>([]);
   const [saving, setSaving] = useState(false);
@@ -122,10 +133,6 @@ export function QuickAdd({
   const isBookType = type === "book";
   const areaGoals = goals.filter((g) => g.areaId === areaId && isActive(g));
   const notesCap = isGoal ? MAX_GOAL_NOTES : MAX_NOTES_TEXT;
-
-  function toggleDay(d: Weekday) {
-    setRecur((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]));
-  }
 
   function changeType(next: FormType) {
     // Leaving Book puts back the area it had before Book set it to Mind (review M-11).
@@ -174,7 +181,7 @@ export function QuickAdd({
       }
       if (!deadline) return setMessage("A project needs a deadline.");
     }
-    if (type === "task" && time && recur.length === 0 && !due) return setMessage("A time needs a due day.");
+    if (type === "task" && time && !repeats && !due) return setMessage("A time needs a due day.");
     if (isBookType && author.trim().length > BOOK_LIMITS.author) {
       return setMessage(`An author is at most ${BOOK_LIMITS.author} characters.`);
     }
@@ -236,8 +243,10 @@ export function QuickAdd({
           ...page,
           ...(goalId ? { goalId } : {}),
           ...(type === "task" && due ? { due } : {}),
-          ...(type === "task" && due && recur.length === 0 && TIME_OF_DAY.test(time.slice(0, 5)) ? { time: time.slice(0, 5) } : {}),
-          ...(type === "task" && recur.length ? { recur: WEEKDAYS.filter((d) => recur.includes(d)) } : {}),
+          ...(type === "task" && due && !repeats && TIME_OF_DAY.test(time.slice(0, 5)) ? { time: time.slice(0, 5) } : {}),
+          // N times a week: every day is kept as its days, for older app versions (types.ts perWeek).
+          ...(type === "task" && weekly ? { recur: [...WEEKDAYS], perWeek: perWeekN } : {}),
+          ...(type === "task" && !weekly && recur.length ? { recur: WEEKDAYS.filter((d) => recur.includes(d)) } : {}),
         },
         today,
       );
@@ -251,6 +260,8 @@ export function QuickAdd({
     setDue("");
     setTime("");
     setRecur([]);
+    setWeekly(false);
+    setPerWeekN(1);
     setNotes("");
     setGoalKind("finite");
     setDeadline("");
@@ -383,23 +394,20 @@ export function QuickAdd({
           </label>
           {/* PROVISIONAL label and placement (Due reminders): a meeting's or appointment's time.
               Not for a repeating to-do (a habit has no day for it). */}
-          {recur.length === 0 && (
+          {!repeats && (
             <label className="form-field">
               <span className="form-label">Time</span>
               <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
             </label>
           )}
-          <fieldset className="form-full">
-            <legend>Repeats on</legend>
-            <div className="form-checks">
-            {WEEKDAYS.map((d) => (
-              <label key={d} className="form-check">
-                <input type="checkbox" checked={recur.includes(d)} onChange={() => toggleDay(d)} />
-                {d}
-              </label>
-            ))}
-            </div>
-          </fieldset>
+          <RepeatFields
+            value={{ weekly, days: recur, perWeek: perWeekN }}
+            onChange={(r) => {
+              setWeekly(r.weekly);
+              setRecur(r.days);
+              setPerWeekN(r.perWeek);
+            }}
+          />
         </>
       )}
       <label className="form-field form-full">
