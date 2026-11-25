@@ -75,4 +75,6 @@ export const INVALID_MEETINGS: [string, Record<string, unknown>][] = [
   ["a source that isn't a calendar row", m({ src: { table: "items", id: "x" } })],
   ["an empty id", m({ id: "" })],
   ["a time zone that isn't one", m({ tz: "not a zone" })],
+  ["a purged row that still carries its words", { id: "m-1", status: "purged", createdAt: "2026-11-25", title: "Pretend dentist" }],
+  ["a purged row that still carries its notes", { id: "m-1", status: "purged", createdAt: "2026-11-25", notes: "x" }],
 ];

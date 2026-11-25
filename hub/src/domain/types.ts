@@ -338,3 +338,53 @@ export interface JournalRow {
   /** Sync stamp, as on Item. */
   updatedAt?: number;
 }
+
+/**
+ * A meeting (Meetings Phase 1, 25 Nov 2026): an appointment, call or plan she must turn up to.
+ * Its own synced table, never a to-do: never done, never overdue, never in the 2pm count. The sync
+ * Worker checks every row (sync/src/meetings.ts) and its Due cron reads them for "Get ready",
+ * "Leave now" and a call's alert. domain/meetings.ts holds the rules. An app version from before
+ * the table keeps the rows in quarantine (unknown table) until it updates.
+ */
+export interface Meeting {
+  id: string;
+  /** At most 120 characters. Absent only on a purged tombstone (as below). */
+  title: string;
+  date: ISODate;
+  /** "HH:MM", 24-hour, her time. */
+  start: string;
+  end?: string;
+  how: "in-person" | "call";
+  /** Free text, at most 200 characters. */
+  place?: string;
+  /** One https address (a video call). */
+  link?: string;
+  /** Up to 8 names, at most 60 characters each. */
+  people?: string[];
+  /** At most 2000 characters. */
+  notes?: string;
+  /** In person: minutes to get there (0–300). Absent: DEFAULT_TRAVEL_MIN. */
+  travelMin?: number;
+  /** In person: "Get ready" this many minutes before leaving (0–240). Absent: DEFAULT_READY_MIN. */
+  readyMin?: number;
+  /** The IANA zone her times are in, when known (her Due zone when it was made). */
+  tz?: string;
+  areaId: AreaId;
+  /** "off": no Due alerts for it (Plan your day still names it). Absent: on. */
+  alerts?: "on" | "off";
+  /**
+   * "on"; "cancelled" (later phases: a calendar said so); "deleted": in the Bin; "purged": emptied
+   * from the Bin, a content-free tombstone (sync never hard-deletes).
+   */
+  status: "on" | "cancelled" | "deleted" | "purged";
+  deletedAt?: ISODate;
+  /** Later phases (calendars, suggestions); never set in Phase 1. */
+  src?: { table: "meetsrc"; id: string };
+  fromSuggestion?: string;
+  keepDespiteCancel?: boolean;
+  allDay?: boolean;
+  privateOnDue?: boolean;
+  createdAt: ISODate;
+  /** Sync stamp, as on Item. */
+  updatedAt?: number;
+}

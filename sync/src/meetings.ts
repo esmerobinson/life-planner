@@ -39,6 +39,9 @@ const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const ZONE = /^[A-Za-z][A-Za-z0-9_+-]*(?:\/[A-Za-z0-9_+-]+){0,2}$/;
 const AREA = /^[a-z]{1,32}$/;
 
+/** What a purged row (emptied from the Bin) never holds. */
+export const TOMBSTONE_EMPTY = ["title", "date", "start", "end", "place", "link", "people", "notes"] as const;
+
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === "string";
 const opt = (v: unknown, ok: (v: unknown) => boolean) => v === undefined || ok(v);
@@ -71,7 +74,8 @@ export function validMeetingRow(r: unknown, id: string): boolean {
   if (!(MEETING_STATUSES as readonly unknown[]).includes(r.status)) return false;
   if (!isMeetingDate(r.createdAt)) return false;
   if (!opt(r.deletedAt, isMeetingDate)) return false;
-  if (r.status === "purged") return true; // a tombstone: nothing else is kept
+  // A tombstone: none of her words or times are kept.
+  if (r.status === "purged") return TOMBSTONE_EMPTY.every((k) => r[k] === undefined);
   return (
     text(MEETING_LIMITS.title)(r.title) &&
     isMeetingDate(r.date) &&
