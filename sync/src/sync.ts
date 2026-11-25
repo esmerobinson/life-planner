@@ -5,6 +5,7 @@
 // nothing does.
 
 import { DUE_PREFS_ID, PREFS_TABLE, validDuePrefsRow } from "./due/prefs";
+import { MEETINGS_TABLE, validMeetingRow } from "./meetings";
 import {
   HttpError,
   MAX_CHANGES,
@@ -30,9 +31,11 @@ export const DEFAULT_CHUNK_BYTES = 1_900_000;
  * `kind`, `date`, `iv` and the ciphertext `ct`; it cannot read them). "farm": Esme's Farm's
  * own state (start day, stickers seen and placed, arrivals, outfits); tiny rows. "prefs":
  * small settings rows the Worker itself reads, NOT encrypted; so far only "due" (Due reminder
- * settings, due/prefs.ts), which is checked here and refused when malformed.
+ * settings, due/prefs.ts), which is checked here and refused when malformed. "meetings": her
+ * appointments and calls (Meetings Phase 1, meetings.ts), plain JSON the Due cron reads; every row
+ * is checked here and refused when malformed.
  */
-const TABLES = new Set(["items", "goals", "files", "journal", "farm", PREFS_TABLE]);
+const TABLES = new Set(["items", "goals", "files", "journal", "farm", PREFS_TABLE, MEETINGS_TABLE]);
 const DEVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
 
 export interface ValidChange {
@@ -50,7 +53,7 @@ export interface SyncRequest {
   changes: ValidChange[];
   /**
    * The request may change today's reminders: something ticked off, binned or archived, a
-   * to-do with a time, Remind me, a day or a deadline, or the Due settings. Due reminders are brought up
+   * to-do with a time, Remind me, a day or a deadline, any meeting, or the Due settings. Due reminders are brought up
    * to date soon after (due/cron.ts), instead of at the next quarter hour (review M2).
    */
   touchesDue: boolean;
@@ -59,6 +62,8 @@ export interface SyncRequest {
 /** An item that may change today's reminders, or the Due settings row. */
 function touchesDue(table: string, id: string, data: Record<string, unknown>): boolean {
   if (table === PREFS_TABLE) return id === DUE_PREFS_ID;
+  // A meeting added, moved, edited or deleted may change today's or tomorrow's alerts.
+  if (table === MEETINGS_TABLE) return true;
   if (table !== "items") return false;
   return (
     (typeof data.status === "string" && data.status !== "open") ||
@@ -99,6 +104,7 @@ export function validateSyncRequest(body: unknown, now: number): SyncRequest {
     }
     if (!isPlainObject(data)) throw new HttpError(400, "bad_change");
     if (table === PREFS_TABLE && id === DUE_PREFS_ID && !validDuePrefsRow(data)) throw new HttpError(400, "bad_change");
+    if (table === MEETINGS_TABLE && !validMeetingRow(data, id)) throw new HttpError(400, "bad_change");
     if (!due && touchesDue(table, id, data)) due = true;
     const entry = JSON.stringify({ t: table, i: id, u: updatedAt, d: JSON.stringify(data) });
     const entryBytes = utf8Length(entry);
