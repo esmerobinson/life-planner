@@ -143,6 +143,14 @@ describe("project sessions", () => {
     expect(rowOf([p], "session:film:s2").tickable).toBe(false);
   });
 
+  it("a project past its deadline is in From before once, even with a session from before too", () => {
+    const p = project({ due: "2026-11-24", sessions: [{ id: "s1", plannedFor: "2026-11-23" }, { id: "s2" }] });
+    expect(fromBefore([p])).toEqual(["session:film:s1"]);
+    expect(fromBefore([project({ due: "2026-11-24", sessions: [{ id: "s1" }] })])).toEqual(["item:film"]);
+    // A session planned today says it already: not in From before as well.
+    expect(fromBefore([project({ due: "2026-11-24", sessions: [{ id: "s1", plannedFor: "2026-11-25" }] })])).toEqual([]);
+  });
+
   it("the project's deadline day shows it as a to-do (not twice when a session is that day too)", () => {
     const due = project({ due: "2026-11-27", sessions: [{ id: "s1" }] });
     expect(keys([due])[4]).toEqual(["item:film"]);

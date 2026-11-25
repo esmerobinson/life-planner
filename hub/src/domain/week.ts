@@ -101,6 +101,7 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
     const base = { title: it.title, areaId: it.areaId, itemId: it.id, priority: it.priority, due: it.due };
     const project = isProject(it);
     const sessionDays = new Set<ISODate>();
+    let sessionBefore = false;
 
     if (project) {
       const all = it.sessions!;
@@ -114,6 +115,7 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
         if (it.status !== "open" || s.plannedFor === undefined) return;
         if (s.plannedFor < today) {
           if (holdsToday && !hiddenToday(it)) {
+            sessionBefore = true;
             rows.push({ ...base, key, kind: "session", date: today, detail, done: false, tickable: true, fromDay: s.plannedFor });
           }
         } else if (inWeek(s.plannedFor) && !(s.plannedFor === today && hiddenToday(it))) {
@@ -135,9 +137,11 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
     if (day === undefined) continue;
     const time = it.time;
     if (day < today) {
-      // A project still open past its deadline: From before too (as on Today), unless a session
-      // of it is already there.
-      if (holdsToday && !hiddenToday(it)) rows.push({ ...base, key, kind: "todo", date: today, done: false, tickable: true, fromDay: day });
+      // A project still open past its deadline: From before too (as on Today), unless one of its
+      // sessions is already there or planned today.
+      if (holdsToday && !hiddenToday(it) && !sessionBefore && !sessionDays.has(today)) {
+        rows.push({ ...base, key, kind: "todo", date: today, done: false, tickable: true, fromDay: day });
+      }
     } else if (inWeek(day) && !sessionDays.has(day) && !(day === today && hiddenToday(it))) {
       // A project's tick logs today's session, so on a later day only a plain to-do ticks.
       rows.push({ ...base, key, kind: "todo", date: day, time, done: false, tickable: day === today || !project });
