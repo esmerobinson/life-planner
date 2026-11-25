@@ -507,3 +507,43 @@ describe("Today's to-dos in order of priority, then deadline", () => {
     expect(order(pickToday([h1, h2], [], TUE, {}).rhythm)).toEqual(["h1", "h2"]);
   });
 });
+
+describe("N times a week, any day, on Today", () => {
+  // Week of Monday 2026-11-23 to Sunday 2026-11-29; Monday 2026-11-30 starts the next.
+  const ALL = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as Item["recur"];
+  const list = (items: Item[], day: string) => todayList(items, [], day);
+
+  it("shows every day until the week's sessions are done", () => {
+    const h = item({ id: "art", recur: ALL, perWeek: 1, priority: 1 });
+    for (const d of ["2026-11-23", "2026-11-26", "2026-11-29"]) expect(ids(list([h], d).rhythm)).toEqual(["art"]);
+    // A habit, never a pick, whatever its priority.
+    expect(list([h], "2026-11-25").picks).toEqual([]);
+  });
+
+  it("ticked: crossed off for the rest of the day; then off Today until next Monday", () => {
+    const h = item({ id: "art", recur: ALL, perWeek: 1, doneDates: ["2026-11-25"] });
+    expect(ids(list([h], "2026-11-25").rhythm)).toEqual(["art"]);
+    expect(tickedOffToday(h, "2026-11-25")).toBe(true);
+    expect(list([h], "2026-11-26").rhythm).toEqual([]);
+    expect(list([h], "2026-11-29").rhythm).toEqual([]);
+    expect(ids(list([h], "2026-11-30").rhythm)).toEqual(["art"]);
+  });
+
+  it("twice a week: one session done, it is still on; an extra tick after the week is met still shows, crossed", () => {
+    const h = item({ id: "h", recur: ALL, perWeek: 2, doneDates: ["2026-11-23"] });
+    expect(ids(list([h], "2026-11-24").rhythm)).toEqual(["h"]);
+    const met = item({ id: "m", recur: ALL, perWeek: 1, doneDates: ["2026-11-23", "2026-11-26"] });
+    expect(ids(list([met], "2026-11-26").rhythm)).toEqual(["m"]);
+    expect(tickedOffToday(met, "2026-11-26")).toBe(true);
+  });
+
+  it("its days (kept for older versions) are not used: Saturday-only days still show on a Wednesday", () => {
+    const h = item({ id: "h", recur: ["sat"], perWeek: 1 });
+    expect(ids(list([h], "2026-11-25").rhythm)).toEqual(["h"]);
+  });
+
+  it("the day's fill rules never take it (a habit is never a pick)", () => {
+    const h = item({ id: "h", recur: ALL, perWeek: 1, priority: 1, due: "2026-11-25" });
+    expect(todayFill([h], [], "2026-11-25").ids).toEqual([]);
+  });
+});

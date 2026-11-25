@@ -2,7 +2,7 @@
 // it never changes `status` and never goes into the Done fold-out. "Done for today" is
 // derived from the date, so tomorrow it is unticked again without a write.
 
-import { addDays, endOfMonth, monthOf, weekdayOf } from "./dates";
+import { addDays, daysBetween, endOfMonth, mondayOf, monthOf, weekdayOf } from "./dates";
 import type { ISODate, Item, Weekday } from "./types";
 
 /** How many done days a habit keeps (the most recent). */
@@ -44,17 +44,88 @@ export function withoutDoneDate(dates: ISODate[] | undefined, day: ISODate): ISO
   return rest.length ? rest : undefined;
 }
 
+// ---- N times a week, any day (Esme, 16 and 25 Nov 2026) ------------------------------------
+// A habit with `perWeek` (1–7) is done N times in each week, Monday to Sunday (app days, 3am to
+// 3am), on any days. Its `recur` keeps days only for older app versions (types.ts). Everything
+// here is a count of what was done, never a run: no streaks, nothing missed.
+
+export const MIN_PER_WEEK = 1;
+export const MAX_PER_WEEK = 7;
+
+/** A stored perWeek is a whole number from 1 to 7. */
+export const validPerWeek = (v: unknown): v is number =>
+  typeof v === "number" && Number.isInteger(v) && v >= MIN_PER_WEEK && v <= MAX_PER_WEEK;
+
+/** N, for a habit done N times a week on any days; undefined for a habit on set days (or not a habit). */
+export function perWeek(it: Item): number | undefined {
+  return isHabit(it) && validPerWeek(it.perWeek) ? it.perWeek : undefined;
+}
+
+/** A habit done N times a week, any day. */
+export const isFlexible = (it: Item): boolean => perWeek(it) !== undefined;
+
+/** Distinct done days from `from` to `to` (inclusive). */
+const doneBetween = (it: Item, from: ISODate, to: ISODate): number =>
+  new Set((it.doneDates ?? []).filter((d) => d >= from && d <= to)).size;
+
+export interface WeekProgress {
+  /** Sessions done in the week (extra ones too). */
+  done: number;
+  /** Sessions the week asks for: N, or a habit on set days' days that week. */
+  goal: number;
+  /** done >= goal. */
+  met: boolean;
+  monday: ISODate;
+  sunday: ISODate;
+}
+
 /**
- * This month's sessions: planned = days in this month whose weekday is in `recur`;
- * done = days ticked this month (today included when ticked).
+ * The week of `day` (Monday to Sunday) for a habit: sessions done and wanted. For the habit
+ * lists, Today and Home's Habits tab. Undefined for what is not a habit.
+ */
+export function weekProgress(it: Item, day: ISODate): WeekProgress | undefined {
+  if (!isHabit(it)) return undefined;
+  const monday = mondayOf(day);
+  const sunday = addDays(monday, 6);
+  const done = doneBetween(it, monday, sunday);
+  const goal = perWeek(it) ?? new Set(it.recur).size;
+  return { done, goal, met: done >= goal, monday, sunday };
+}
+
+/**
+ * The habit is on `day`'s list (Today, the routine's links, Due's count): a habit on set days on
+ * those weekdays; N a week on every day of the week until the week's N were done before `day`
+ * (so the day it is met it stays, ticked; from the next day it is off until Monday).
+ */
+export function habitOnDay(it: Item, day: ISODate): boolean {
+  if (!isHabit(it)) return false;
+  const n = perWeek(it);
+  if (n === undefined) return it.recur!.includes(weekdayOf(day));
+  return doneBetween(it, mondayOf(day), addDays(day, -1)) < n;
+}
+
+/**
+ * Planned sessions between two days (inclusive): on set days, those weekdays; N a week, N in
+ * every 7 days (rounded), so a 30-day month asks 4 of a once-a-week habit.
+ */
+export function plannedBetween(it: Item, from: ISODate, to: ISODate): number {
+  if (from > to) return 0;
+  const n = perWeek(it);
+  if (n !== undefined) return Math.round((n * (daysBetween(from, to) + 1)) / 7);
+  const days = new Set(it.recur ?? []);
+  let planned = 0;
+  for (let d = from; d <= to; d = addDays(d, 1)) if (days.has(weekdayOf(d))) planned++;
+  return planned;
+}
+
+/**
+ * This month's sessions: planned = plannedBetween over the whole month (by weekday, or N in
+ * every 7 days); done = days ticked this month (today included when ticked).
  */
 export function sessions(it: Item, today: ISODate): { done: number; planned: number } {
   const month = monthOf(today);
-  const days = new Set(it.recur ?? []);
   const [y, m] = today.split("-").map(Number);
-  const last = endOfMonth(y, m);
-  let planned = 0;
-  for (let d = `${month}-01`; d <= last; d = addDays(d, 1)) if (days.has(weekdayOf(d))) planned++;
+  const planned = plannedBetween(it, `${month}-01`, endOfMonth(y, m));
   const done = new Set((it.doneDates ?? []).filter((d) => monthOf(d) === month)).size;
   return { done, planned };
 }
@@ -80,7 +151,23 @@ export const HABIT_WORDS = {
   /** The right-hand count: "20 of 28 this month" (VISUAL-LANGUAGE.md, quick wins option A, 2026-11-05). */
   session: (_today: ISODate, done: number, planned: number) => `${done} of ${planned} this month`,
   /** The panel's line: "Repeats Mondays, Wednesdays and Fridays" (the area follows it). */
-  repeatsLine: (recur: Weekday[] | undefined) => `Repeats ${HABIT_WORDS.schedule(recur)}`,
+  repeatsLine: (what: Weekday[] | Item | undefined) =>
+    `Repeats ${Array.isArray(what) || what === undefined ? HABIT_WORDS.schedule(what) : scheduleOf(what)}`,
+  /** N a week: "once a week, any day", "twice a week, any day", "3 times a week, any day". */
+  perWeek: (n: number) => `${n === 1 ? "once" : n === 2 ? "twice" : `${n} times`} a week, any day`,
+  /** N a week: this week's count, "0 of 1 this week"; past N, just "2 this week". */
+  weekCount: (done: number, goal: number) => (done > goal ? `${done} this week` : `${done} of ${goal} this week`),
+  /** N a week, met on an earlier day this week (it is off Today until Monday). */
+  metThisWeek: "Done this week",
+  /** The editor (Add and the side panel). */
+  repeatsLegend: "Repeats",
+  chooseDays: "On these days",
+  chooseWeekly: "Times a week, any day",
+  timesLabel: "Times a week",
+  changeRepeat: "Change how it repeats",
+  saveRepeat: "Save",
+  cancelRepeat: "Cancel",
+  needDays: "Pick at least one day.",
   /** The schedule line: "every day", "every day but Sunday", "Mondays", "Mondays and Thursdays". */
   schedule(recur: Weekday[] | undefined): string {
     const days = ORDER.filter((d) => recur?.includes(d));
@@ -90,3 +177,27 @@ export const HABIT_WORDS = {
     return names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   },
 };
+
+/** The schedule of a habit: its days, or "once a week, any day". */
+export function scheduleOf(it: Item): string {
+  const n = validPerWeek(it.perWeek) ? it.perWeek : undefined;
+  return n !== undefined ? HABIT_WORDS.perWeek(n) : HABIT_WORDS.schedule(it.recur);
+}
+
+/** What a stopped habit used to repeat on: "Used to repeat once a week, any day". */
+export function stoppedRepeatLine(it: Item): string {
+  return `Used to repeat ${validPerWeek(it.perWeek) ? HABIT_WORDS.perWeek(it.perWeek) : HABIT_WORDS.schedule(stoppedRepeat(it))}`;
+}
+
+/**
+ * A habit strip's small line under its title. On set days: its schedule, or "Done for today".
+ * N a week: this week's count ("0 of 1 this week"), after "Done for today" when ticked today, or
+ * "Done this week" when the week was met on an earlier day.
+ */
+export function habitLine(it: Item, today: ISODate, crossed: boolean): string {
+  const w = isFlexible(it) ? weekProgress(it, today) : undefined;
+  if (!w) return crossed ? HABIT_WORDS.doneForToday : HABIT_WORDS.schedule(it.recur);
+  const count = HABIT_WORDS.weekCount(w.done, w.goal);
+  if (crossed) return `${HABIT_WORDS.doneForToday} · ${count}`;
+  return w.met ? `${HABIT_WORDS.metThisWeek} · ${count}` : count;
+}

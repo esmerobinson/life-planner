@@ -27,6 +27,14 @@ export interface Item {
   due?: ISODate;
   recur?: Weekday[];
   /**
+   * "N times a week, any day" (Esme, 16 and 25 Nov 2026): a habit done N times (1–7) in each
+   * Monday-to-Sunday week, on whichever days suit (domain/habits.ts perWeek). Means something only
+   * while `recur` has days: those stay as the days an older app version (which ignores this field
+   * and keeps it as it is) shows the habit on. Stop repeating leaves it here, so Repeat again
+   * brings the weekly count back. Never in the stash (an older validator refuses unknown stash keys).
+   */
+  perWeek?: number;
+  /**
    * "deleted": in the Bin (restorable). "purged": emptied from the Bin for good; the row
    * stays as a content-free tombstone because sync never hard-deletes.
    */

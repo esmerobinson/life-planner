@@ -4,7 +4,7 @@
 // No database import here, so the change tracker can use it without an import cycle.
 
 import { isValidISODate } from "../domain/dates";
-import { MAX_DONE_DATES } from "../domain/habits";
+import { MAX_DONE_DATES, validPerWeek } from "../domain/habits";
 import { MAX_SESSION_DETAILS, MAX_SESSION_TITLE, MAX_SESSIONS, MIN_SESSIONS } from "../domain/projects";
 import { BOOK_LIMITS, isWebLink } from "../domain/books";
 import { validDid, validDidPhotos, validDidPhotosGone } from "../domain/whatIDid";
@@ -55,6 +55,8 @@ export function validItem(r: unknown): r is Item {
     optStr(r.goalId) &&
     optDate(r.due) &&
     (r.recur === undefined || (Array.isArray(r.recur) && r.recur.every((d) => WEEKDAY_LIST.includes(d as string)))) &&
+    // "N times a week, any day" (2026-11-25): 1–7. An older version ignores it.
+    (r.perWeek === undefined || validPerWeek(r.perWeek)) &&
     optDate(r.pinnedDate) &&
     (r.time === undefined || (isStr(r.time) && TIME_OF_DAY.test(r.time))) &&
     (r.remindAt === undefined || isRemindAt(r.remindAt)) &&
