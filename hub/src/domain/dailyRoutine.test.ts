@@ -175,3 +175,30 @@ describe("the day's view", () => {
     expect(nextStepId(routineDay(routineSteps([]), [], all, TODAY).rows)).toBeNull();
   });
 });
+
+describe("a step linked to an N-times-a-week habit (2026-11-25)", () => {
+  // Week of Monday 2026-11-16 to Sunday 2026-11-22; TODAY (the 17th) is its Tuesday.
+  const walk = (doneDates: string[]) => habit("h-walk", "Walk (pretend)", { perWeek: 2, doneDates });
+  const linked = routineSteps([step("d2", { habitId: "h-walk" })]);
+  const row = (h: Item, day: string, ticks: RoutineTickRow[] = []) =>
+    routineDay(linked, [h], ticks, day).rows.find((r) => r.step.id === "d2")!;
+
+  it("is linked every day until the week's sessions are done, ticked by the habit's tick", () => {
+    expect(row(walk([]), TODAY).habit?.title).toBe("Walk (pretend)");
+    const r = row(walk([TODAY]), TODAY);
+    expect(r.habit).toBeDefined();
+    expect(r.done).toBe(true);
+  });
+
+  it("once the week is met (on an earlier day) the step keeps its own tick until Monday", () => {
+    const met = walk(["2026-11-16", TODAY]);
+    const thu = row(met, "2026-11-19", [tick("d2", true, "2026-11-19")]);
+    expect(thu.habit).toBeUndefined();
+    expect(thu.done).toBe(true);
+    expect(row(met, "2026-11-23").habit).toBeDefined(); // next Monday
+  });
+
+  it("is never suggested automatically (only every-day habits are), even with all seven days kept", () => {
+    expect(suggestLinks([], [habit("h-up", "Up by 8am", { perWeek: 3 })])).toEqual([]);
+  });
+});

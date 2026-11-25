@@ -163,3 +163,23 @@ describe("nothing is ever taken away by archiving (review I3)", () => {
     expect(derivedEarned(c)).toContain("pressed-daisy");
   });
 });
+
+describe("N times a week, any day (2026-11-25)", () => {
+  const ALL: Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  // March 2026: 31 days, so a once-a-week habit plans 4 sessions (31/7 = 4.4); its seven days
+  // (kept for older app versions) are never counted as 31 planned sessions.
+  const weekly = (doneDates: ISODate[]) => task({ recur: ALL, perWeek: 1, doneDates });
+
+  it("a month counts at 80% of N in every 7 days, sessions on any days", () => {
+    const items = [weekly(["2026-03-03", "2026-03-14", "2026-03-20", "2026-03-31"])];
+    expect(count({ items }, "habit-months")).toBe(1);
+    expect(count({ items }, "habit-full-month")).toBe(1);
+    expect(count({ items: [weekly(["2026-03-03", "2026-03-14", "2026-03-20"])] }, "habit-months")).toBe(0); // 3 of 4
+  });
+
+  it("every session counts toward the Animals and the hedge, extra ones too", () => {
+    const items = [weekly(["2026-03-02", "2026-03-03", "2026-03-04"])];
+    expect(count({ items }, "habit-sessions")).toBe(3);
+    expect(count({ items }, "habit-weeks")).toBe(1);
+  });
+});
