@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pickToday, CAPACITY, DUE_HORIZON, tickedOffToday, todayFill, todayList, withTickedOff } from "./triage";
+import { addedTodayPriorityOne, pickToday, CAPACITY, DUE_HORIZON, tickedOffToday, todayFill, todayList, withTickedOff } from "./triage";
 import type { Item, Goal } from "./types";
 
 let n = 0;
@@ -505,5 +505,114 @@ describe("Today's to-dos in order of priority, then deadline", () => {
     const h1 = item({ id: "h1", priority: 3, recur: ["tue"] });
     const h2 = item({ id: "h2", priority: 1, recur: ["tue"] });
     expect(order(pickToday([h1, h2], [], TUE, {}).rhythm)).toEqual(["h1", "h2"]);
+  });
+});
+
+// URGENT, 29 Nov 2026: a new priority 1 she added today waited until tomorrow, because the day's
+// kept picks had no places left (today-fill room 0, full of overdue to-dos) and Today never refills.
+describe("a to-do added today with priority 1 joins Today straight away (29 Nov 2026)", () => {
+  const off = (xs: Item[], id: string, o: Partial<Item>) => xs.map((x) => (x.id === id ? { ...x, ...o } : x));
+  const shownIds = (items: Item[], f: ReturnType<typeof todayFill> | undefined, day = TUE) =>
+    ids(todayList(items, [], day, f).picks);
+  const late = () => [1, 2, 3, 4].map((k) => item({ id: `late${k}`, due: "2026-10-20" }));
+  const added = (o: Partial<Item> = {}) => item({ id: "new", priority: 1, createdAt: TUE, ...o });
+
+  it("regression: the day's picks are full (room 0) and a new priority 1 still shows, beyond the room", () => {
+    const before = [...late(), item({ id: "old1", priority: 1 })];
+    const f = todayFill(before, [], TUE);
+    expect(f).toEqual({ ids: [], room: 0 });
+    const now = [...before, added()];
+    expect(shownIds(now, f)).toEqual(expect.arrayContaining(["late1", "late2", "late3", "late4", "new"]));
+    expect(shownIds(now, f)).toHaveLength(5);
+    // An older priority 1 still waits: only a new one joins (no refill).
+    expect(shownIds(now, f)).not.toContain("old1");
+  });
+
+  it("never displaces a kept pick, and is never written into the day's kept picks beyond its places", () => {
+    const pool = [item({ id: "a1", priority: 1 }), item({ id: "a2", priority: 1 }), ...[1, 2].map((k) => item({ id: `b${k}`, priority: 2 }))];
+    const f = todayFill(pool, [], TUE);
+    expect(f.room).toBe(CAPACITY);
+    expect(f.ids).toHaveLength(CAPACITY);
+    const now = [...pool, added()];
+    expect(shownIds(now, f)).toEqual(expect.arrayContaining([...f.ids, "new"]));
+    expect(shownIds(now, f)).toHaveLength(CAPACITY + 1);
+    // What Home would record: the same kept picks (the shared row is unchanged, so it stays valid).
+    expect(todayFill(now, [], TUE, f)).toEqual(f);
+  });
+
+  it("with a place never filled it takes that place, recorded like any pick (never past the places)", () => {
+    const pool = [item({ id: "a1", priority: 1 })];
+    const f = todayFill(pool, [], TUE);
+    expect(f).toEqual({ ids: ["a1"], room: CAPACITY });
+    const now = [...pool, added(), item({ id: "q1", priority: 2, createdAt: "2026-10-01" })];
+    // q1 is a priority 2 that existed before: it could take a place never filled too (as ever).
+    const next = todayFill(now, [], TUE, f);
+    expect(next.ids).toContain("new");
+    expect(next.ids.length).toBeLessThanOrEqual(next.room);
+    expect(shownIds(now, next)).toContain("new");
+  });
+
+  it("other devices see it too: it comes from the to-do itself, whichever device kept the day's row", () => {
+    const before = late();
+    const rowFromOtherDevice = todayFill(before, [], TUE); // { ids: [], room: 0 }
+    const synced = [...before, added()];
+    expect(shownIds(synced, rowFromOtherDevice)).toContain("new");
+    expect(shownIds(synced, undefined)).toContain("new"); // a device yet to keep the day's picks
+  });
+
+  it("removing it from Today or ticking it off brings nothing in", () => {
+    const before = [...late(), item({ id: "old1", priority: 1 })];
+    const f = todayFill(before, [], TUE);
+    const now = [...before, added()];
+    expect(shownIds(off(now, "new", { hiddenOn: TUE }), f)).toEqual(["late1", "late2", "late3", "late4"]);
+    const ticked = todayList(off(now, "new", { status: "done", completedAt: TUE }), [], TUE, f);
+    expect(ids(ticked.picks)).toEqual(["late1", "late2", "late3", "late4"]);
+    expect(ids(ticked.doneToday)).toEqual(["new"]);
+  });
+
+  it("moved to tomorrow, it waits for tomorrow", () => {
+    const f = todayFill(late(), [], TUE);
+    expect(shownIds([...late(), added({ pinnedDate: WED })], f)).not.toContain("new");
+  });
+
+  it("one left in the Inbox with priority 1 joins too (and stays in Done today when ticked)", () => {
+    const f = todayFill(late(), [], TUE);
+    const now = [...late(), added({ areaId: "inbox" })];
+    expect(shownIds(now, f)).toContain("new");
+    const ticked = todayList(off(now, "new", { status: "done", completedAt: TUE }), [], TUE, f);
+    expect(ids(ticked.doneToday)).toEqual(["new"]);
+    // An Inbox to-do without priority 1 stays unsorted, off Today (as before).
+    expect(shownIds([...late(), added({ areaId: "inbox", priority: 2 })], f)).not.toContain("new");
+  });
+
+  it("only her own new priority 1 to-dos: not yesterday's, not priority 2, not imports, projects or repeating ones", () => {
+    const base = { priority: 1 as const, createdAt: TUE };
+    expect(addedTodayPriorityOne(item(base), TUE)).toBe(true);
+    expect(addedTodayPriorityOne(item({ ...base, createdAt: "2026-10-26" }), TUE)).toBe(false);
+    expect(addedTodayPriorityOne(item({ ...base, priority: 2 }), TUE)).toBe(false);
+    expect(addedTodayPriorityOne(item({ ...base, source: { kind: "backlog", key: "k" } }), TUE)).toBe(false);
+    expect(addedTodayPriorityOne(item({ ...base, sessions: [{ id: "s1" }] as Item["sessions"] }), TUE)).toBe(false);
+    expect(addedTodayPriorityOne(item({ ...base, recur: ["wed"] }), TUE)).toBe(false);
+    expect(addedTodayPriorityOne(item({ ...base, kind: "idea" }), TUE)).toBe(false);
+  });
+
+  it("tomorrow it is an ordinary priority 1: it waits for a place like any other", () => {
+    const f = todayFill(late(), [], WED);
+    expect(shownIds([...late(), added()], f, WED)).not.toContain("new");
+  });
+
+  it("on a Sunday too (only things due fill a Sunday, but a new priority 1 joins)", () => {
+    const f = todayFill(late(), [], SUN);
+    expect(shownIds([...late(), added({ createdAt: SUN })], f, SUN)).toContain("new");
+  });
+
+  it("pinned to today with the Today chip: shows beyond a full day as well (already so; verified)", () => {
+    const f = todayFill(late(), [], TUE);
+    expect(f.room).toBe(0);
+    for (const priority of [1, 2, 3] as const) {
+      const pinned = item({ id: `pin${priority}`, priority, areaId: "inbox", createdAt: TUE, pinnedDate: TUE });
+      expect(shownIds([...late(), pinned], f)).toContain(`pin${priority}`);
+      expect(todayFill([...late(), pinned], [], TUE, f)).toEqual(f);
+    }
   });
 });

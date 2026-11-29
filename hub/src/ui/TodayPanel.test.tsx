@@ -13,8 +13,14 @@ import type { Item } from "../domain/types";
 
 const TODAY = "2026-10-27"; // a Tuesday
 
-async function task(title: string, extra: Record<string, unknown> = {}) {
-  return createItem({ kind: "task", title, areaId: "writing", priority: 3, ...extra }, TODAY);
+/** Added before today, as her to-dos mostly are (one added today with priority 1 joins Today beyond its places: 29 Nov 2026). */
+const BEFORE_TODAY = addDays(TODAY, -7);
+
+async function task(title: string, extra: Record<string, unknown> = {}, addedOn: string = BEFORE_TODAY) {
+  const it = await createItem({ kind: "task", title, areaId: "writing", priority: 3, ...extra }, TODAY);
+  if (addedOn === TODAY) return it;
+  await db.items.update(it.id, { createdAt: addedOn });
+  return { ...it, createdAt: addedOn };
 }
 
 beforeEach(async () => {
@@ -629,5 +635,55 @@ describe("re-review R-I1/R-M1: offline, and a pull of several pages", () => {
     expect(await keptRow()).toBeUndefined();
     await db.syncMeta.put({ key: "lastFullSyncAt", value: Date.now() }); // the last page
     await vi.waitFor(async () => expect((await keptRow())?.ids).toHaveLength(4));
+  });
+});
+
+// URGENT, 29 Nov 2026: a new priority 1 added today waited until tomorrow (the day's row had room 0).
+describe("a to-do added today with priority 1 joins Today straight away", () => {
+  const rows = async () => within(await screen.findByRole("list", { name: "Today" })).getAllByRole("listitem");
+  const titles = async () => (await rows()).map((r) => within(r).getByRole("checkbox").getAttribute("aria-label")!.replace("Mark done: ", ""));
+  const keptRow = () => db.prefs.get(todayFillRowId(TODAY)) as Promise<{ ids: string[]; room: number; updatedAt: number } | undefined>;
+
+  it("regression: the day's row has no places (full of overdue), and the new priority 1 shows; the shared row is unchanged", async () => {
+    for (let k = 1; k <= 4; k++) await task(`Late ${k}`, { due: "2026-10-20" });
+    await task("Older p1", { priority: 1 });
+    render(<TodayPanel today={TODAY} />);
+    await vi.waitFor(async () => expect(await keptRow()).toMatchObject({ ids: [], room: 0 }));
+    const stamp = (await keptRow())!.updatedAt;
+    await task("New p1", { priority: 1, areaId: "body" }, TODAY);
+    await vi.waitFor(async () => expect(await titles()).toContain("New p1"));
+    expect(await titles()).toHaveLength(5);
+    expect(await titles()).not.toContain("Older p1");
+    await new Promise((r) => setTimeout(r, 100));
+    expect(await keptRow()).toMatchObject({ ids: [], room: 0, updatedAt: stamp });
+    // Ticking it off pulls nothing in.
+    await userEvent.click(screen.getByRole("checkbox", { name: "Mark done: New p1" }));
+    await vi.waitFor(async () => expect(await titles()).toEqual(["Late 1", "Late 2", "Late 3", "Late 4"]));
+  });
+
+  it("a row another device kept earlier (full) never hides it, and her picks stay", async () => {
+    const picks = [];
+    for (let k = 1; k <= 4; k++) picks.push(await task(`Pick ${k}`, { priority: 1 }));
+    for (let k = 5; k <= 6; k++) await task(`Spare ${k}`, { priority: 1 });
+    const pickedAt = Date.now() - 3600_000;
+    const ids = picks.map((p) => p.id);
+    await db.transaction("rw", db.prefs, async () => {
+      keepOwnStamps();
+      await db.prefs.put({ ...todayFillRow(TODAY, { ids, room: 4 }, pickedAt), updatedAt: firstWinsStamp(TODAY, pickedAt, 4) });
+    });
+    await task("New p1 from the phone", { priority: 1 }, TODAY);
+    render(<TodayPanel today={TODAY} />);
+    await vi.waitFor(async () => expect(await titles()).toHaveLength(5));
+    expect(await titles()).toEqual(expect.arrayContaining(["Pick 1", "Pick 2", "Pick 3", "Pick 4", "New p1 from the phone"]));
+    expect((await keptRow())!.ids).toEqual(ids);
+  });
+
+  it("pinned to today (the Today chip) with any priority shows on a full day too", async () => {
+    for (let k = 1; k <= 4; k++) await task(`Late ${k}`, { due: "2026-10-20" });
+    render(<TodayPanel today={TODAY} />);
+    await vi.waitFor(async () => expect(await keptRow()).toMatchObject({ ids: [], room: 0 }));
+    await createItem({ kind: "task", title: "Pinned from the quick box", areaId: "inbox", priority: 2, pinnedDate: TODAY }, TODAY);
+    await vi.waitFor(async () => expect(await titles()).toContain("Pinned from the quick box"));
+    expect(await keptRow()).toMatchObject({ ids: [], room: 0 });
   });
 });

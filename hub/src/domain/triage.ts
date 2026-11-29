@@ -27,7 +27,7 @@ export function withTickedOff(
   items: Item[],
   today: ISODate,
 ): { rhythm: Item[]; picks: Item[]; alsoDue: Item[]; doneToday: Item[] } {
-  const sorted = (i: Item) => i.kind === "task" && (i.areaId !== "inbox" || datedInbox(i));
+  const sorted = (i: Item) => i.kind === "task" && todayCandidate(i, today);
   const inRhythm = new Set(pick.rhythm.map((i) => i.id));
   const extraHabits = items.filter(
     (i) => sorted(i) && isHabit(i) && i.status === "open" && doneToday(i, today) && !inRhythm.has(i.id),
@@ -68,6 +68,27 @@ export function datedInbox(i: Item): boolean {
   return i.areaId === "inbox" && (i.pinnedDate !== undefined || i.due !== undefined);
 }
 
+/**
+ * A to-do she added today with priority 1 (Esme, 29 Nov 2026: a new priority 1 waited until
+ * tomorrow because the day's kept picks were already full). It joins Today straight away, even
+ * beyond the day's places, and never takes a kept pick's place (pickToday). Only her own adds:
+ * not an import (`source`), not a project (never on Today by priority alone) and not a repeating
+ * one (the rhythm has those). Also one she left in the Inbox: choosing priority 1 sorts it enough.
+ * Worked out from the to-do itself (it syncs), so the day's shared today-fill row never changes
+ * and every device shows it. Removing it from Today or ticking it off brings nothing in.
+ */
+export function addedTodayPriorityOne(i: Item, today: ISODate): boolean {
+  return (
+    i.kind === "task" && i.createdAt === today && i.priority === 1 && i.source === undefined &&
+    !isProject(i) && (i.recur?.length ?? 0) === 0
+  );
+}
+
+/** On Today's lists at all: sorted (out of the Inbox), or an Inbox item with a day, a deadline or a new priority 1. */
+function todayCandidate(i: Item, today: ISODate): boolean {
+  return i.areaId !== "inbox" || datedInbox(i) || addedTodayPriorityOne(i, today);
+}
+
 export const CAPACITY = 4;
 export const DUE_HORIZON = 3;
 
@@ -105,7 +126,7 @@ function todayParts(items: Item[], goals: Goal[], today: ISODate, thisMonthDone:
 
   const live = items.filter(
     (i) =>
-      i.kind === "task" && i.status === "open" && (i.areaId !== "inbox" || datedInbox(i)) && i.hiddenOn !== today,
+      i.kind === "task" && i.status === "open" && todayCandidate(i, today) && i.hiddenOn !== today,
   );
   const inbox = (i: Item) => i.areaId === "inbox";
 
@@ -137,9 +158,12 @@ function todayParts(items: Item[], goals: Goal[], today: ISODate, thisMonthDone:
   const dueSoon = due.filter((i) => i.due! > today);
   const always = [...pinned, ...dueNow];
 
+  // Added today with priority 1: shown beyond the places if they don't get one (pickToday).
+  const newOnes = rest.filter((i) => addedTodayPriorityOne(i, today));
+
   if (wd === "sun") {
     const room = Math.max(0, SUNDAY_DUE_LIMIT - dueNow.length);
-    return { rhythm, always, rest, dueSoon, room, candidates: dueSoon.slice(0, SUNDAY_DUE_LIMIT) };
+    return { rhythm, always, rest, dueSoon, room, candidates: dueSoon.slice(0, SUNDAY_DUE_LIMIT), newOnes };
   }
 
   const dueIds = new Set(due.map((i) => i.id));
@@ -150,14 +174,17 @@ function todayParts(items: Item[], goals: Goal[], today: ISODate, thisMonthDone:
   const start = p2.length > 0 ? daysBetween("1970-01-01", today) % p2.length : 0;
   const rotated = [...p2.slice(start), ...p2.slice(0, start)];
   const room = Math.max(0, CAPACITY - always.length);
-  return { rhythm, always, rest, dueSoon, room, candidates: [...dueSoon, ...p1, ...rotated] };
+  return { rhythm, always, rest, dueSoon, room, candidates: [...dueSoon, ...p1, ...rotated], newOnes };
 }
 
 /**
  * Today's list. `frozen`: the day's picks as first shown (domain/todayFill.ts). With them, the
  * list keeps those picks while they are still open and on for today, and only a place that was
  * never filled takes a new one: a pick removed, moved or ticked off is never replaced
- * (Esme, 2026-11-06). Pins and what is due today or overdue always show either way.
+ * (Esme, 2026-11-06). Pins and what is due today or overdue always show either way, and so
+ * does a to-do added today with priority 1 (addedTodayPriorityOne): it takes a place never
+ * filled if it gets one, else it shows beyond the places, never instead of a kept pick, and it
+ * is never written into the day's kept picks for that (todayFill records only the places).
  */
 export function pickToday(
   items: Item[],
@@ -169,7 +196,9 @@ export function pickToday(
   const parts = todayParts(items, goals, today, thisMonthDone);
   const { rhythm, always, dueSoon } = parts;
   const fill = fillFrom(parts, frozen);
-  const picks = byPriorityThenDeadline([...always, ...fill]);
+  const placed = new Set([...always, ...fill].map((i) => i.id));
+  const beyond = parts.newOnes.filter((i) => !placed.has(i.id));
+  const picks = byPriorityThenDeadline([...always, ...fill, ...beyond]);
   const shown = new Set(picks.map((i) => i.id));
   return { rhythm, picks, alsoDue: dueSoon.filter((i) => !shown.has(i.id)) };
 }
