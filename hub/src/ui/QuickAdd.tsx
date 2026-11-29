@@ -3,6 +3,7 @@ import { isActive } from "../domain/goalCounts";
 import { createBook, createGoal, createItem, listGoals } from "../data/repo";
 import { BOOK_AREA, BOOK_LIMITS, BOOK_STATUSES, BOOK_STATUS_LABEL, type BookStatus } from "../domain/books";
 import { MAX_GOAL_NOTES, MAX_NOTES_TEXT, TIME_OF_DAY } from "../data/validate";
+import { addDays } from "../domain/dates";
 import { DEFAULT_SESSIONS, MAX_SESSIONS, MIN_SESSIONS, newSessions } from "../domain/projects";
 import type { AreaId, Goal, ISODate, Priority, Weekday } from "../domain/types";
 import { BASE_ADD_DEFAULTS, type AddDefaults, type AddType } from "./addContext";
@@ -12,6 +13,9 @@ import { SAVE_ERROR } from "./messages";
 import { ShellContext } from "./shellContext";
 
 const WEEKDAYS: Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
+/** WORDING PROVISIONAL (was "A time needs a due day."). */
+const NEEDS_A_DAY = "A time needs a day: set Do it on or Due.";
 
 /** A goal is never in the inbox: the first area in the sidebar stands in. */
 const goalArea = (a: AreaId): AreaId => (a === "inbox" ? GOAL_AREAS_BY_SIDEBAR[0].id : a);
@@ -36,13 +40,21 @@ export interface AddDraft {
   /** A book's author and status (Type "Book"). Optional so a draft kept by an older build still reads. */
   author?: string;
   bookStatus?: BookStatus;
-  /** A to-do's time on its due day ("HH:MM"). Optional so a draft kept by an older build still reads. */
+  /** A to-do's time on its day ("HH:MM"): its Do it on day, else its due day. Optional so a draft kept by an older build still reads. */
   time?: string;
+  /**
+   * A to-do's "Do it on" day (saved as `pinnedDate`: the day it is on Today), or "" for none.
+   * Optional so a draft kept by an older build still reads. More options brings the quick box's
+   * Today or Tomorrow here (URGENT fix, 29 Nov 2026: it used to be dropped).
+   */
+  pinnedDate?: string;
 }
 
 /** Something was typed (a draft worth keeping); only choosing type or area is not. */
 export function draftHasContent(d: AddDraft): boolean {
-  return Boolean(d.title.trim() || d.notes.trim() || d.due || d.deadline || d.target.trim() || d.recur.length || d.author?.trim() || d.time);
+  return Boolean(
+    d.title.trim() || d.notes.trim() || d.due || d.deadline || d.target.trim() || d.recur.length || d.author?.trim() || d.time || d.pinnedDate,
+  );
 }
 
 /**
@@ -80,6 +92,7 @@ export function QuickAdd({
   const [priority, setPriority] = useState<Priority>(initial?.priority ?? 2);
   const [due, setDue] = useState(initial?.due ?? "");
   const [time, setTime] = useState(initial?.time ?? "");
+  const [pinnedDate, setPinnedDate] = useState(initial?.pinnedDate ?? "");
   const [recur, setRecur] = useState<Weekday[]>(initial?.recur ?? []);
   const [notes, setNotes] = useState(initial?.notes ?? "");
   const [goalKind, setGoalKind] = useState<Goal["kind"]>(initial?.goalKind ?? "finite");
@@ -95,8 +108,9 @@ export function QuickAdd({
   useEffect(() => {
     draftRef.current?.({
       title, type, areaId, goalId, priority, due, recur, notes, goalKind, deadline, target, sessionCount, author, bookStatus, time,
+      pinnedDate,
     });
-  }, [title, type, areaId, goalId, priority, due, recur, notes, goalKind, deadline, target, sessionCount, author, bookStatus, time]);
+  }, [title, type, areaId, goalId, priority, due, recur, notes, goalKind, deadline, target, sessionCount, author, bookStatus, time, pinnedDate]);
   const [message, setMessage] = useState("");
   const [goals, setGoals] = useState<Goal[]>([]);
   const [saving, setSaving] = useState(false);
@@ -174,7 +188,7 @@ export function QuickAdd({
       }
       if (!deadline) return setMessage("A project needs a deadline.");
     }
-    if (type === "task" && time && recur.length === 0 && !due) return setMessage("A time needs a due day.");
+    if (type === "task" && time && recur.length === 0 && !due && !pinnedDate) return setMessage(NEEDS_A_DAY);
     if (isBookType && author.trim().length > BOOK_LIMITS.author) {
       return setMessage(`An author is at most ${BOOK_LIMITS.author} characters.`);
     }
@@ -236,7 +250,12 @@ export function QuickAdd({
           ...page,
           ...(goalId ? { goalId } : {}),
           ...(type === "task" && due ? { due } : {}),
-          ...(type === "task" && due && recur.length === 0 && TIME_OF_DAY.test(time.slice(0, 5)) ? { time: time.slice(0, 5) } : {}),
+          // "Do it on": the day it is on Today (not for a repeating to-do: the rhythm has those).
+          ...(type === "task" && pinnedDate && recur.length === 0 ? { pinnedDate } : {}),
+          // A time only with a day: its Do it on day, else its due day.
+          ...(type === "task" && (pinnedDate || due) && recur.length === 0 && TIME_OF_DAY.test(time.slice(0, 5))
+            ? { time: time.slice(0, 5) }
+            : {}),
           ...(type === "task" && recur.length ? { recur: WEEKDAYS.filter((d) => recur.includes(d)) } : {}),
         },
         today,
@@ -250,6 +269,7 @@ export function QuickAdd({
     setPriority(2);
     setDue("");
     setTime("");
+    setPinnedDate("");
     setRecur([]);
     setNotes("");
     setGoalKind("finite");
@@ -377,6 +397,31 @@ export function QuickAdd({
       )}
       {type === "task" && (
         <>
+          {/* Do it on (URGENT fix, 29 Nov 2026): the day it is on Today, as the quick box's chips
+              and the calendar icon's "Do it on" set it. The quick box's soft pills; tapping the
+              chosen one again, or clearing the day, leaves it with no day. Not for a repeating
+              to-do. WORDING PROVISIONAL: "Do it on", "Today", "Tomorrow", "Another day". */}
+          {recur.length === 0 && (
+            <fieldset className="form-full">
+              <legend>Do it on</legend>
+              <div className="quick-capture-chips">
+                <button type="button" aria-pressed={pinnedDate === today} onClick={() => setPinnedDate(pinnedDate === today ? "" : today)}>
+                  Today
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={pinnedDate === addDays(today, 1)}
+                  onClick={() => setPinnedDate(pinnedDate === addDays(today, 1) ? "" : addDays(today, 1))}
+                >
+                  Tomorrow
+                </button>
+                <label className="form-field">
+                  <span className="form-label">Another day</span>
+                  <input type="date" value={pinnedDate} onChange={(e) => setPinnedDate(e.target.value)} />
+                </label>
+              </div>
+            </fieldset>
+          )}
           <label className="form-field">
             <span className="form-label">Due</span>
             <input type="date" value={due} onChange={(e) => setDue(e.target.value)} />

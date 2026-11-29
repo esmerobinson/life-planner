@@ -11,7 +11,7 @@ import { AddButton } from "./AddButton";
 import { UndoLine } from "./DeleteButton";
 import { ShellUndoContext, type UndoNote } from "./undoContext";
 import { draftHasContent, QuickAdd, type AddDraft } from "./QuickAdd";
-import { clearQuickDraft, QuickCapture, setQuickDraftText, type QuickDraft } from "./QuickCapture";
+import { clearQuickDraft, QuickCapture, quickDayAndTime, setQuickDraftFromForm, type QuickDraft } from "./QuickCapture";
 import { DEFAULT_SESSIONS } from "../domain/projects";
 import { CHECK_DATE_EVENT, ShellContext } from "./shellContext";
 import { Sidebar } from "./Sidebar";
@@ -194,21 +194,32 @@ export function AppShell() {
       if (title && was.title) title.setAttribute("content", was.title);
     };
   }, [atAdd]);
-  /** More options: the full form, starting from what was typed, its title focused in the same tap. */
+  /**
+   * More options: the full form, starting from what was typed and the day and time chosen (its
+   * Do it on and Time: URGENT fix, 29 Nov 2026, they used to be dropped), its title focused in the
+   * same tap.
+   */
   const moreOptions = useCallback((d: QuickDraft) => {
     const base = addDefaults ?? BASE_ADD_DEFAULTS;
+    const chosen = quickDayAndTime(d, today);
+    // The box's day replaces the form's; its time goes with it (a time only with a day).
+    const dayAndTime = chosen.pinnedDate ? { pinnedDate: chosen.pinnedDate, time: chosen.time ?? "" } : null;
     flushSync(() => {
       fromQuick.current = true;
       // The full form's own kept draft carries on when the box holds its title (or nothing);
       // new text in the box starts a fresh form with it.
       const kept = addDraft.current && draftHasContent(addDraft.current) ? addDraft.current : null;
       const same = kept && (!d.text.trim() || d.text === kept.title);
-      setHandover(same ? null : d.text.trim() ? { ...blankDraft(base), title: d.text } : null);
+      setHandover(
+        same
+          ? dayAndTime ? { ...kept, ...dayAndTime } : null
+          : d.text.trim() || dayAndTime ? { ...blankDraft(base), title: d.text, ...dayAndTime } : null,
+      );
       setAddOpened((n) => n + 1);
       setAddMode("full");
     });
     document.querySelector<HTMLElement>(".add-sheet [data-focus-first], .add-pop [data-focus-first]")?.focus();
-  }, [addDefaults]);
+  }, [addDefaults, today]);
 
   // ⌘K search (3A): ⌘K on a Mac, Ctrl+K elsewhere, from any page; the phone's 🔍 too.
   const [searching, setSearching] = useState(false);
@@ -311,8 +322,9 @@ export function AppShell() {
                 // Opened by More options: what the quick box had.
                 initial={handover ?? (!addOverride && addDraft.current && draftHasContent(addDraft.current) ? addDraft.current : undefined)}
                 onDraft={(d) => {
-                  // The quick box's text follows the title, so closing and reopening loses nothing.
-                  if (fromQuick.current) setQuickDraftText(d.title);
+                  // The quick box's text, day and time follow the form, so closing it and adding from
+                  // the quick box loses nothing.
+                  if (fromQuick.current) setQuickDraftFromForm(d, today);
                   // A fresh form opened as asked ("+ Add a book") must not wipe a draft kept from
                   // before until something is typed in it (review M-12).
                   if (addOverride && !draftHasContent(d)) return;

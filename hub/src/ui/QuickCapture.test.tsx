@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import * as repo from "../data/repo";
 import { db } from "../data/db";
-import { QUICK_DRAFT_KEY, QuickCapture, readQuickDraft } from "./QuickCapture";
+import { QUICK_DRAFT_KEY, QuickCapture, quickDayAndTime, readQuickDraft, setQuickDraftFromForm } from "./QuickCapture";
 import { SAVE_ERROR } from "./messages";
 
 // One-tap quick add on the phone (Esme, 2026-11-17: "Adding a to do should be very easy on the
@@ -269,5 +269,59 @@ describe("the quick add box", () => {
     expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
     expect(box()).toHaveValue("Pretend keep me");
     expect(screen.queryByText("Added")).toBeNull();
+  });
+});
+
+// URGENT, 29 Nov 2026: the day must survive every path (her own Add, and More options).
+describe("the quick box's day and time (29 Nov 2026)", () => {
+  it("regression: the Add button with Today chosen pins it to today (and keeps its time)", async () => {
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await userEvent.type(box(), "Pretend p1 for today");
+    await userEvent.click(screen.getByRole("button", { name: "Today" }));
+    await userEvent.click(screen.getByRole("button", { name: "Time" }));
+    fireEvent.change(screen.getByLabelText("Time", { selector: "input" }), { target: { value: "16:45" } });
+    await userEvent.click(screen.getByRole("button", { name: "Add to Inbox" }));
+    await screen.findByRole("status");
+    expect((await open())[0]).toMatchObject({ title: "Pretend p1 for today", areaId: "inbox", pinnedDate: TODAY, time: "16:45" });
+  });
+
+  it("regression: Return with Tomorrow chosen pins it to tomorrow", async () => {
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await userEvent.click(screen.getByRole("button", { name: "Tomorrow" }));
+    await userEvent.type(box(), "Pretend for tomorrow{Enter}");
+    await screen.findByRole("status");
+    expect((await open())[0].pinnedDate).toBe("2026-11-18");
+  });
+
+  it("More options hands over the day and time chosen", async () => {
+    const onMore = vi.fn();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={onMore} />);
+    await userEvent.type(box(), "Pretend big plan");
+    await userEvent.click(screen.getByRole("button", { name: "Today" }));
+    await userEvent.click(screen.getByRole("button", { name: "Time" }));
+    fireEvent.change(screen.getByLabelText("Time", { selector: "input" }), { target: { value: "09:30" } });
+    await userEvent.click(screen.getByRole("button", { name: "More options" }));
+    expect(onMore).toHaveBeenCalledWith(expect.objectContaining({ text: "Pretend big plan", day: "today", time: "09:30", timeOn: true }));
+  });
+
+  it("quickDayAndTime: the day as a date; a time only with a day and only a whole HH:MM", () => {
+    const d = { text: "", day: null, time: "", timeOn: false } as const;
+    expect(quickDayAndTime(d, TODAY)).toEqual({});
+    expect(quickDayAndTime({ ...d, day: "today" }, TODAY)).toEqual({ pinnedDate: TODAY });
+    expect(quickDayAndTime({ ...d, day: "tomorrow", timeOn: true, time: "08:00" }, TODAY)).toEqual({ pinnedDate: "2026-11-18", time: "08:00" });
+    expect(quickDayAndTime({ ...d, timeOn: true, time: "08:00" }, TODAY)).toEqual({});
+    expect(quickDayAndTime({ ...d, day: "today", timeOn: true, time: "" }, TODAY)).toEqual({ pinnedDate: TODAY });
+    expect(quickDayAndTime({ ...d, day: "today", timeOn: false, time: "08:00" }, TODAY)).toEqual({ pinnedDate: TODAY });
+  });
+
+  it("setQuickDraftFromForm: the full form's title, and its day and time where a chip can show them", () => {
+    setQuickDraftFromForm({ title: "A", pinnedDate: TODAY, time: "10:00:00" }, TODAY);
+    expect(readQuickDraft()).toEqual({ text: "A", day: "today", time: "10:00", timeOn: true });
+    setQuickDraftFromForm({ title: "A", pinnedDate: "2026-11-18" }, TODAY);
+    expect(readQuickDraft()).toEqual({ text: "A", day: "tomorrow", time: "", timeOn: false });
+    setQuickDraftFromForm({ title: "A", pinnedDate: "2026-12-01", time: "10:00" }, TODAY);
+    expect(readQuickDraft()).toEqual({ text: "A", day: null, time: "", timeOn: false });
+    setQuickDraftFromForm({ title: "", pinnedDate: "" }, TODAY);
+    expect(localStorage.getItem(QUICK_DRAFT_KEY)).toBeNull();
   });
 });

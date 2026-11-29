@@ -71,7 +71,7 @@ describe("Add form", () => {
     await userEvent.type(screen.getByLabelText("Title"), "Call");
     await userEvent.type(screen.getByLabelText("Time"), "15:00");
     await userEvent.click(screen.getByRole("button", { name: "Add item" }));
-    expect(await screen.findByText("A time needs a due day.")).toBeInTheDocument();
+    expect(await screen.findByText("A time needs a day: set Do it on or Due.")).toBeInTheDocument();
     expect(await db.items.count()).toBe(0);
   });
 

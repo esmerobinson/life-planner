@@ -129,3 +129,89 @@ describe("on a computer (Esme, 2026-11-17: \"do what's best\")", () => {
     expect(await screen.findByRole("textbox", { name: "What's on your mind?" })).toBeInTheDocument();
   });
 });
+
+// URGENT, 29 Nov 2026 (root cause): she tapped Today in the quick box, then More options to set the
+// area and priority 1; the form got only the title, saved with no day, and it never reached Today.
+describe("More options carries the day and time (29 Nov 2026)", () => {
+  const doItOn = () => within(sheet()).getByRole("group", { name: "Do it on" });
+  const saved = async () => {
+    await vi.waitFor(async () => expect(await db.items.count()).toBe(1));
+    return (await db.items.toArray())[0]!;
+  };
+
+  for (const [where, phone] of [["phone", true], ["computer", false]] as const) {
+    it(`regression (${where}): Today, then More options, area and priority 1: saved pinned to today, and on Today`, async () => {
+      setPhone(phone);
+      renderApp("/", TODAY);
+      await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+      await userEvent.type(quickBox(), "Pretend urgent call");
+      await userEvent.click(within(sheet()).getByRole("button", { name: "Today" }));
+      await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+      expect(within(doItOn()).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+      await userEvent.selectOptions(within(sheet()).getByRole("combobox", { name: "Area" }), "body");
+      await userEvent.selectOptions(within(sheet()).getByRole("combobox", { name: "Priority" }), "1");
+      await userEvent.click(within(sheet()).getByRole("button", { name: "Add item" }));
+      expect(await saved()).toMatchObject({ title: "Pretend urgent call", areaId: "body", priority: 1, pinnedDate: TODAY });
+      const list = await screen.findByRole("list", { name: "Today" });
+      expect(await within(list).findByText("Pretend urgent call")).toBeInTheDocument();
+    });
+  }
+
+  it("Tomorrow and a time come across too", async () => {
+    setPhone(true);
+    renderApp("/", TODAY);
+    await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+    await userEvent.type(quickBox(), "Pretend dentist");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Tomorrow" }));
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Time" }));
+    fireEvent.change(within(sheet()).getByLabelText("Time", { selector: "input" }), { target: { value: "11:15" } });
+    await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+    expect(within(doItOn()).getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(sheet()).getByLabelText("Time")).toHaveValue("11:15");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Add item" }));
+    expect(await saved()).toMatchObject({ pinnedDate: "2026-11-18", time: "11:15" });
+  });
+
+  it("no day chosen: the form has none, and the to-do saves with no day", async () => {
+    setPhone(false);
+    renderApp("/", TODAY);
+    await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+    await userEvent.type(quickBox(), "Pretend someday");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+    expect(within(doItOn()).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Add item" }));
+    expect((await saved()).pinnedDate).toBeUndefined();
+  });
+
+  it("closing the full form and adding from the quick box keeps the day", async () => {
+    setPhone(true);
+    renderApp("/", TODAY);
+    await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+    await userEvent.type(quickBox(), "Pretend closed and back");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Today" }));
+    await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Close" }));
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(quickBox()).toHaveValue("Pretend closed and back");
+    expect(within(sheet()).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Add to Inbox" }));
+    expect((await saved()).pinnedDate).toBe(TODAY);
+  });
+
+  it("the day chosen in the full form follows back to the quick box's chips", async () => {
+    setPhone(false);
+    renderApp("/", TODAY);
+    await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+    await userEvent.type(quickBox(), "Pretend changed my mind");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "Today" }));
+    await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+    await userEvent.click(within(doItOn()).getByRole("button", { name: "Tomorrow" }));
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(within(sheet()).getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(sheet()).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+    // More options again: the form's own kept draft, with Tomorrow.
+    await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+    expect(within(doItOn()).getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
+  });
+});

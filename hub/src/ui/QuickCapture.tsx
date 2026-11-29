@@ -73,9 +73,28 @@ export function writeQuickDraft(d: QuickDraft): void {
   }
 }
 
-/** Sets the text of the kept draft (the full Add form, opened by More options, keeps it in step). */
-export function setQuickDraftText(text: string): void {
-  writeQuickDraft({ ...readQuickDraft(), text });
+/** The day a Today or Tomorrow chip means (undefined for none). */
+export function quickDayDate(day: QuickDay, today: ISODate): ISODate | undefined {
+  return day === "today" ? today : day === "tomorrow" ? addDays(today, 1) : undefined;
+}
+
+/** The chosen day and time as saved: a time only with a day, and only a whole "HH:MM". */
+export function quickDayAndTime(d: QuickDraft, today: ISODate): { pinnedDate?: ISODate; time?: string } {
+  const day = quickDayDate(d.day, today);
+  const time = d.timeOn && day && TIME_OF_DAY.test(d.time) ? d.time : undefined;
+  return { ...(day ? { pinnedDate: day } : {}), ...(time ? { time } : {}) };
+}
+
+/**
+ * Keeps the kept draft in step with the full Add form opened by More options (URGENT fix,
+ * 29 Nov 2026): its title, and its Do it on day and time where the chips can show them (Today
+ * or Tomorrow), so closing the form and adding from the quick box keeps the day. Another day,
+ * or none, leaves no chip.
+ */
+export function setQuickDraftFromForm(f: { title: string; pinnedDate?: string; time?: string }, today: ISODate): void {
+  const day: QuickDay = f.pinnedDate === today ? "today" : f.pinnedDate === addDays(today, 1) ? "tomorrow" : null;
+  const time = day && f.time ? f.time.slice(0, 5) : "";
+  writeQuickDraft({ text: f.title, day, time, timeOn: time !== "" });
 }
 
 /** Forgets the kept draft. */
@@ -122,8 +141,7 @@ export function QuickCapture({
     e.preventDefault();
     const title = draft.text.trim();
     if (!title || saving.current) return;
-    const day = draft.day === "today" ? today : draft.day === "tomorrow" ? addDays(today, 1) : undefined;
-    const time = draft.timeOn && day && TIME_OF_DAY.test(draft.time) ? draft.time : undefined;
+    const { pinnedDate: day, time } = quickDayAndTime(draft, today);
     saving.current = true;
     setFailed(false);
     try {

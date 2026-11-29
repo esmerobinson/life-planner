@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { db } from "../data/db";
@@ -261,5 +261,125 @@ describe("QuickAdd: Project (3A)", () => {
     rerender(<QuickAdd today={TODAY} onAdded={vi.fn()} onCancel={onCancel} />);
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onCancel).toHaveBeenCalled();
+  });
+});
+
+// URGENT fix, 29 Nov 2026: the full form had no "Do it on", so a to-do made there never reached
+// Today. WORDING PROVISIONAL: "Do it on", "Today", "Tomorrow", "Another day".
+describe("QuickAdd: Do it on", () => {
+  const doItOn = () => screen.getByRole("group", { name: "Do it on" });
+  const pill = (name: string) => within(doItOn()).getByRole("button", { name });
+  const saved = async () => {
+    await vi.waitFor(async () => expect(await db.items.count()).toBe(1));
+    return (await db.items.toArray())[0]!;
+  };
+  async function add(title = "Pretend thing") {
+    await userEvent.type(screen.getByLabelText("Title"), title);
+    await userEvent.click(screen.getByRole("button", { name: "Add item" }));
+  }
+
+  it("a to-do shows Do it on: Today, Tomorrow and another day, none chosen at first", () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    expect(pill("Today")).toHaveAttribute("aria-pressed", "false");
+    expect(pill("Tomorrow")).toHaveAttribute("aria-pressed", "false");
+    expect(within(doItOn()).getByLabelText("Another day")).toHaveValue("");
+  });
+
+  it("Today saves it pinned to today, with the area and priority chosen", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.click(pill("Today"));
+    expect(pill("Today")).toHaveAttribute("aria-pressed", "true");
+    expect(within(doItOn()).getByLabelText("Another day")).toHaveValue(TODAY);
+    await userEvent.selectOptions(screen.getByLabelText("Area"), "body");
+    await userEvent.selectOptions(screen.getByLabelText("Priority"), "1");
+    await add();
+    expect(await saved()).toMatchObject({ kind: "task", areaId: "body", priority: 1, pinnedDate: TODAY });
+  });
+
+  it("Tomorrow saves tomorrow; another day saves that day; never the due date", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.click(pill("Tomorrow"));
+    expect(pill("Tomorrow")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.change(within(doItOn()).getByLabelText("Another day"), { target: { value: "2026-11-05" } });
+    expect(pill("Tomorrow")).toHaveAttribute("aria-pressed", "false");
+    await add();
+    const it = await saved();
+    expect(it.pinnedDate).toBe("2026-11-05");
+    expect(it.due).toBeUndefined();
+  });
+
+  it("tapping the chosen one again, or clearing the day, leaves it with no day", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.click(pill("Today"));
+    await userEvent.click(pill("Today"));
+    expect(pill("Today")).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(pill("Tomorrow"));
+    fireEvent.change(within(doItOn()).getByLabelText("Another day"), { target: { value: "" } });
+    expect(pill("Tomorrow")).toHaveAttribute("aria-pressed", "false");
+    await add();
+    expect((await saved()).pinnedDate).toBeUndefined();
+  });
+
+  it("a time goes with the Do it on day (no due date needed)", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.click(pill("Today"));
+    await userEvent.type(screen.getByLabelText("Time"), "15:00");
+    await add();
+    expect(await saved()).toMatchObject({ pinnedDate: TODAY, time: "15:00" });
+  });
+
+  it("a time with no day at all isn't saved, and says why", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.type(screen.getByLabelText("Time"), "15:00");
+    await add();
+    expect(await screen.findByText("A time needs a day: set Do it on or Due.")).toBeInTheDocument();
+    expect(await db.items.count()).toBe(0);
+  });
+
+  it("a repeating to-do has no Do it on (the rhythm has it), and a day chosen before is not saved", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.click(pill("Today"));
+    await userEvent.click(screen.getByLabelText("mon"));
+    expect(screen.queryByRole("group", { name: "Do it on" })).toBeNull();
+    await add();
+    const it = await saved();
+    expect(it.recur).toEqual(["mon"]);
+    expect(it.pinnedDate).toBeUndefined();
+  });
+
+  it("only for a to-do: not an idea, a book, a goal or a project", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    for (const type of ["idea", "book", "goal", "project"]) {
+      await userEvent.selectOptions(screen.getByLabelText("Type"), type);
+      expect(screen.queryByRole("group", { name: "Do it on" })).toBeNull();
+    }
+  });
+
+  it("an idea made after choosing Today is not pinned", async () => {
+    render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    await userEvent.click(pill("Today"));
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "idea");
+    await add();
+    expect((await saved()).pinnedDate).toBeUndefined();
+  });
+
+  it("starts from a kept draft's day (More options) and starts fresh after adding", async () => {
+    const onDraft = vi.fn();
+    render(
+      <QuickAdd
+        today={TODAY}
+        onAdded={vi.fn()}
+        onDraft={onDraft}
+        initial={{
+          title: "Pretend handed over", type: "task", areaId: "inbox", goalId: "", priority: 2, due: "", recur: [], notes: "",
+          goalKind: "finite", deadline: "", target: "", sessionCount: "3", time: "", pinnedDate: TODAY,
+        }}
+      />,
+    );
+    expect(pill("Today")).toHaveAttribute("aria-pressed", "true");
+    expect(onDraft).toHaveBeenLastCalledWith(expect.objectContaining({ pinnedDate: TODAY }));
+    await userEvent.click(screen.getByRole("button", { name: "Add item" }));
+    expect((await saved()).pinnedDate).toBe(TODAY);
+    expect(pill("Today")).toHaveAttribute("aria-pressed", "false");
   });
 });
