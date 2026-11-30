@@ -30,7 +30,7 @@ const BACKUP = {
 type Row = { id: string; title: string; status: string; updatedAt?: number; [field: string]: unknown };
 
 /** Reads one object store of this device's database directly. */
-function readStore(page: Page, store: "items" | "goals" | "pending" | "prefs" | "files"): Promise<Row[]> {
+function readStore(page: Page, store: "items" | "goals" | "pending" | "prefs" | "files" | "meetings"): Promise<Row[]> {
   return page.evaluate(
     (name) =>
       new Promise<Row[]>((resolve, reject) => {
@@ -243,6 +243,53 @@ test("Due settings and a to-do's time sync through the real server; the cron run
   const cron = await request.get(`${SYNC_URL}/__scheduled?cron=*/15+*+*+*+*`);
   expect(cron.status()).toBe(200);
 
+  await ctxA.close();
+  await ctxB.close();
+});
+
+/* Meetings Phase 1 (25 Nov 2026): a meeting added on one device reaches the other through the real
+   server (its validation and its meetings table), an edit and a delete follow, and the cron reads
+   meetings without a token and does nothing. */
+test("meetings: added on one device, edited and deleted, through the real server", async ({ browser, request }) => {
+  const ctxA = await browser.newContext();
+  const ctxB = await browser.newContext();
+  const a = await ctxA.newPage();
+  const b = await ctxB.newPage();
+  await setUpSync(a);
+  await a.goto("/");
+  await a.getByRole("region", { name: "Appointments/meetings" }).getByRole("button", { name: "+ Meeting" }).click();
+  const form = a.getByRole("complementary", { name: "New meeting" });
+  await form.getByLabel("Title").fill("Pretend dentist");
+  await form.getByLabel("Day").fill("2026-12-02");
+  await form.getByLabel("Starts").fill("11:00");
+  await form.getByLabel("Where").fill("Pretend Clinic");
+  await form.getByRole("button", { name: "Add meeting" }).click();
+  await expect.poll(async () => (await readStore(a, "meetings")).length).toBe(1);
+  await syncNow(a);
+
+  await setUpSync(b);
+  await syncNow(b);
+  const there = (await readStore(b, "meetings"))[0]!;
+  expect(there).toMatchObject({ title: "Pretend dentist", date: "2026-12-02", start: "11:00", place: "Pretend Clinic", travelMin: 20, readyMin: 45, status: "on" });
+
+  await b.goto(`/?open=${there.id}`);
+  const panel = b.getByRole("complementary", { name: "Pretend dentist" });
+  await panel.getByLabel("Starts").fill("12:30");
+  await panel.getByRole("button", { name: "Save" }).click();
+  await expect.poll(async () => (await readStore(b, "meetings"))[0]!.start).toBe("12:30");
+  await syncNow(b);
+  await syncNow(a);
+  expect((await readStore(a, "meetings"))[0]).toMatchObject({ start: "12:30" });
+
+  await a.goto(`/?open=${there.id}`);
+  await a.getByRole("complementary", { name: "Pretend dentist" }).getByRole("button", { name: "Delete: Pretend dentist" }).click();
+  await expect.poll(async () => (await readStore(a, "meetings"))[0]!.status).toBe("deleted");
+  await syncNow(a);
+  await syncNow(b);
+  expect((await readStore(b, "meetings"))[0]).toMatchObject({ status: "deleted" });
+
+  const cron = await request.get(`${SYNC_URL}/__scheduled?cron=*/15+*+*+*+*`);
+  expect(cron.status()).toBe(200);
   await ctxA.close();
   await ctxB.close();
 });

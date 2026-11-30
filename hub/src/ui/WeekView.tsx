@@ -4,6 +4,7 @@ import { addDays } from "../domain/dates";
 import { shortDate, timeLabel } from "../domain/display";
 import type { AreaId, ISODate, Item, Weekday } from "../domain/types";
 import { itemRows, weekDays, weekOf, type WeekDay, type WeekRow } from "../domain/week";
+import { meetingRows } from "../domain/meetings";
 import { INBOX_TILE, NAV } from "./areas";
 import { HOME_WORDS } from "./HomeTabs";
 import { useSaveError } from "./messages";
@@ -51,16 +52,16 @@ function weekTitle(monday: ISODate, today: ISODate): string {
  * opens the side panel. Previous / Next week move a week at a time.
  */
 export function WeekView({ today }: { today: ISODate }) {
-  const { items, refresh, loaded, error } = useHubData(today);
+  const { items, meetings, refresh, loaded, error } = useHubData(today);
   const shell = useContext(ShellContext);
   const { attempt, saveError } = useSaveError();
   const [offset, setOffset] = useState(0);
   const monday = addDays(weekOf(today), offset * 7);
   const days = useMemo(() => {
     const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title));
-    // Other sources (a calendar's meetings) add their rows here, beside the items'.
-    return weekDays(itemRows(sorted, monday, today), monday, today);
-  }, [items, monday, today]);
+    // Other sources add their rows here, beside the items': her meetings (Meetings Phase 1), timed rows.
+    return weekDays([...itemRows(sorted, monday, today), ...meetingRows(meetings, monday, today)], monday, today);
+  }, [items, meetings, monday, today]);
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
   async function changed() {
@@ -139,6 +140,7 @@ function Row({
   row, item, today, onTick, onUntick,
 }: { row: WeekRow; item: Item | undefined; today: ISODate; onTick: TickHandler; onUntick: (id: string) => Promise<void> }) {
   const panel = usePanel();
+  const opens = row.itemId ?? row.openId;
   // The tile sits at the start of the title's first line, so a long title wraps under it and
   // keeps the narrow column's width.
   const line = (
@@ -153,8 +155,8 @@ function Row({
       {row.tickable && item && <WeekTick item={item} today={today} done={row.done} onTick={onTick} onUntick={onUntick} />}
       <span className="week-text">
         {row.time && <span className="week-time">{timeLabel(row.time)}</span>}
-        {panel && row.itemId ? (
-          <button type="button" className="week-open" onClick={() => panel.open(row.itemId!)}>
+        {panel && opens ? (
+          <button type="button" className={row.kind === "meeting" ? "week-open is-meeting" : "week-open"} onClick={() => panel.open(opens)}>
             {line}
           </button>
         ) : (

@@ -8,11 +8,12 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseDueState, type DueRemote } from "../../src/due/client";
 import { planCalls } from "../../src/due/reconcile";
 import { wantedReminders } from "../../src/due/rules";
-import { ACTIVE_PER_DAY, bigItems, bigState, CASES, FILL, MATCHING_PER_DAY, PREFS } from "./fixtures";
+import { ACTIVE_PER_DAY, bigItems, bigMeetings, bigState, CASES, FILL, MATCHING_PER_DAY, PREFS } from "./fixtures";
 
 // The CPU of one run's own work (re-review R-I1); the free plan allows 10 ms per invocation.
 // A year of Due (about 10,000 earlier reminders, ids sharing the needle's start, plus the
-// searched days' own) and 5,000 to-dos warm (the cron's SQL hands the rules at most 300).
+// searched days' own) and 5,000 to-dos warm (the cron's SQL hands the rules at most 300), plus 60
+// meetings (the most the cron's SQL reads; Meetings Phase 1).
 // Measured warm (best of 7) and COLD, in a fresh Node process per case. D1 and the network are
 // I/O (not CPU) and aren't measured. Node is not workerd: Cloudflare's own CPU time after the
 // first deploy is the real check (report).
@@ -39,8 +40,10 @@ describe("Due reminders: CPU of one run, warm", () => {
       const remote = parseDueState(state, c.days);
       expect(errors).not.toHaveBeenCalled();
       errors.mockRestore();
-      const rules = best(() => void wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL }));
-      const wanted = wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL });
+      const meetings = bigMeetings(c);
+      const rules = best(() => void wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL, meetings }));
+      const wanted = wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL, meetings });
+      expect(wanted.filter((w) => w.kind === "meeting").length).toBeGreaterThan(0);
       const plan = best(() => void planCalls(wanted, remote, new Set(), c.now));
       const total = parse + rules + plan;
       console.info(`due cpu warm ${c.name}: state ${(state.length / 1e6).toFixed(1)} MB parse ${parse.toFixed(2)} rules ${rules.toFixed(2)} plan ${plan.toFixed(2)} total ${total.toFixed(2)} ms`);
@@ -75,7 +78,7 @@ describe("Due reminders: CPU of one run, cold (a fresh process)", () => {
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
   for (const c of CASES) {
-    it(`${c.name}: the first run in a cold process, 300 to-dos (the SQL's most), stays under 10 ms`, () => {
+    it(`${c.name}: the first run in a cold process, 300 to-dos and 60 meetings (the SQL's most), stays under 10 ms`, () => {
       // Best of 3 fresh processes (a fresh process each time: every one is cold). Wall-clock
       // time in Node, so a busy machine adds noise; the best of 3 is the run's own cost.
       const runs = Array.from({ length: 3 }, () => {

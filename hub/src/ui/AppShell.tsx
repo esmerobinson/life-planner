@@ -44,7 +44,7 @@ const CLOCK_CHECK_MS = 60_000;
 export function AppShell() {
   const [, setClock] = useState(0); // bumped on focus/visibility/interval so `today` is re-read
   const today = todayISO();
-  const { items, goals, refresh } = useHubData(today);
+  const { items, goals, meetings, refresh } = useHubData(today);
   const [adding, setAdding] = useState(false);
   // Where Add opens pre-set, as the current page says (addContext.ts); read when it opens.
   const [addDefaults, setAddDefaults] = useState<AddDefaults | null>(null);
@@ -201,7 +201,8 @@ export function AppShell() {
    */
   const moreOptions = useCallback((d: QuickDraft) => {
     const base = addDefaults ?? BASE_ADD_DEFAULTS;
-    const chosen = quickDayAndTime(d, today);
+    // A meeting draft's day and time are the meeting's, not a to-do's: only its title goes on.
+    const chosen = d.meeting ? {} : quickDayAndTime(d, today);
     // The box's day replaces the form's; its time goes with it (a time only with a day).
     const dayAndTime = chosen.pinnedDate ? { pinnedDate: chosen.pinnedDate, time: chosen.time ?? "" } : null;
     flushSync(() => {
@@ -284,9 +285,9 @@ export function AppShell() {
           <ErrorGuard resetOn={location.pathname} name="page" fallback={<PageProblem />}>
             <Outlet />
           </ErrorGuard>
-          <SidePanel items={items} goals={goals} today={today} onChanged={changed} />
+          <SidePanel items={items} goals={goals} meetings={meetings} today={today} onChanged={changed} />
           {searching && (
-            <SearchDialog items={items} goals={goals} today={today} phone={phone} onClose={() => setSearching(false)} />
+            <SearchDialog items={items} goals={goals} meetings={meetings} today={today} phone={phone} onClose={() => setSearching(false)} />
           )}
           {didAsk && (
             <WhatIDidSheet

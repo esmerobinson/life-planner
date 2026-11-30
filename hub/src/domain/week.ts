@@ -11,7 +11,7 @@ import { isProject } from "./projects";
 import { datedInbox } from "./triage";
 import type { AreaId, ISODate, Item, Weekday } from "./types";
 
-/** What a row is. "meeting" is kept for a future calendar source (no item behind it). */
+/** What a row is. "meeting": one of her meetings (domain/meetings.ts meetingRows; no item behind it). */
 export type WeekRowKind = "todo" | "session" | "habit" | "meeting";
 
 /** One thing on one day of the week. */
@@ -30,6 +30,8 @@ export interface WeekRow {
   areaId?: AreaId;
   /** The item it opens and ticks; none for a row from another source. */
   itemId?: string;
+  /** A row from another source: what tapping it opens in the side panel (a meeting's id). */
+  openId?: string;
   /** Done on that day (shown crossed out). */
   done: boolean;
   /** Its box can be ticked here (or unticked, when done today). */

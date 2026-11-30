@@ -2,7 +2,7 @@
 // after a sync that ticks something off or changes a to-do's day or time (index.ts, never
 // blocking the sync's answer).
 //
-// One run: read her settings row and her candidate to-dos/habits from D1 (plain JSON rows),
+// One run: read her settings row, her candidate to-dos/habits and her meetings from D1 (plain JSON rows),
 // work out the reminders she wants now (rules.ts), and make Due match (reconcile.ts).
 //
 // Safety:
@@ -25,6 +25,7 @@
 
 import type { Env } from "../env";
 import { DueClient } from "./client";
+import type { DueMeeting } from "./meetings";
 import { DUE_PREFS_ID, PREFS_TABLE, readDuePrefs } from "./prefs";
 import { reconcile, type CancelLog, type RunReport } from "./reconcile";
 import { dayToken, wantedReminders, type DueItem, type TodayPicks } from "./rules";
@@ -155,6 +156,55 @@ interface ItemRow {
   sessionPlannedToday: number;
 }
 
+// Her meetings that are on, dated today, tomorrow or the day after (a meeting before 3am belongs
+// to the day before; Review names tomorrow's first): only the fields the rules need, never the
+// place, link, people or notes. ?1 today, ?2 tomorrow, ?3 the day after, ?4 the limit.
+const MEETINGS_SQL = `
+SELECT id,
+  json_extract(data, '$.title') AS title,
+  json_extract(data, '$.date') AS date,
+  json_extract(data, '$.start') AS start,
+  json_extract(data, '$.how') AS how,
+  json_extract(data, '$.status') AS status,
+  json_extract(data, '$.travelMin') AS travelMin,
+  json_extract(data, '$.readyMin') AS readyMin,
+  json_extract(data, '$.alerts') AS alerts
+FROM rows
+WHERE tbl = 'meetings' AND json_valid(data)
+  AND json_extract(data, '$.status') = 'on'
+  AND json_extract(data, '$.date') IN (?1, ?2, ?3)
+ORDER BY json_extract(data, '$.date'), json_extract(data, '$.start'), id
+LIMIT ?4`;
+/** The most meetings one run reads (three days' worth; CPU). */
+export const MAX_MEETING_ROWS = 60;
+
+interface MeetingRow {
+  id: string;
+  title: unknown;
+  date: unknown;
+  start: unknown;
+  how: unknown;
+  status: unknown;
+  travelMin: unknown;
+  readyMin: unknown;
+  alerts: unknown;
+}
+
+function toMeeting(r: MeetingRow): DueMeeting | null {
+  if (typeof r.title !== "string" || typeof r.date !== "string" || typeof r.start !== "string" || typeof r.how !== "string") return null;
+  return {
+    id: r.id,
+    title: r.title,
+    date: r.date,
+    start: r.start,
+    how: r.how,
+    status: typeof r.status === "string" ? r.status : "",
+    ...(typeof r.travelMin === "number" ? { travelMin: r.travelMin } : {}),
+    ...(typeof r.readyMin === "number" ? { readyMin: r.readyMin } : {}),
+    ...(typeof r.alerts === "string" ? { alerts: r.alerts } : {}),
+  };
+}
+
 // The day's kept picks (plain JSON in `prefs`, like the Due settings).
 const FILL_SQL = "SELECT data FROM rows WHERE tbl = 'prefs' AND id = ?1";
 
@@ -220,17 +270,22 @@ async function readPrefs(db: D1Database): Promise<unknown> {
   }
 }
 
-async function readItems(db: D1Database, day: string): Promise<{ items: DueItem[]; ticked: boolean; fill?: TodayPicks }> {
+async function readItems(
+  db: D1Database,
+  day: string,
+): Promise<{ items: DueItem[]; ticked: boolean; fill?: TodayPicks; meetings: DueMeeting[] }> {
   const fillId = `today-fill:${day}`;
-  const [items, ticked, fill] = await db.batch([
+  const [items, ticked, fill, meetings] = await db.batch([
     db.prepare(ITEMS_SQL).bind(day, addDays(day, 1), MAX_ITEM_ROWS, weekdayOf(day), fillId),
     db.prepare(TICKED_SQL).bind(day),
     db.prepare(FILL_SQL).bind(fillId),
+    db.prepare(MEETINGS_SQL).bind(day, addDays(day, 1), addDays(day, 2), MAX_MEETING_ROWS),
   ]);
   return {
     items: (items!.results as unknown as ItemRow[]).map(toItem).filter((x): x is DueItem => x !== null),
     ticked: (ticked!.results[0] as { ticked: number } | undefined)?.ticked === 1,
     fill: picksOf((fill!.results[0] as { data?: unknown } | undefined)?.data, day),
+    meetings: (meetings!.results as unknown as MeetingRow[]).map(toMeeting).filter((x): x is DueMeeting => x !== null),
   };
 }
 
@@ -296,8 +351,10 @@ export async function runDueReminders(env: Env, deps: DueDeps, fromSync = false)
     const prefs = readDuePrefs(await readPrefs(env.DB));
     if (!prefs.on && (await metaGet(env.DB, "due_off_clean")) === 1) return { kind: "skipped", reason: "off_and_clean" };
     const day = appDay(now, prefs.timeZone);
-    const { items, ticked, fill } = prefs.on ? await readItems(env.DB, day) : { items: [], ticked: false, fill: undefined };
-    const wanted = wantedReminders({ items, prefs, now, tickedToday: ticked, fill });
+    const { items, ticked, fill, meetings } = prefs.on
+      ? await readItems(env.DB, day)
+      : { items: [], ticked: false, fill: undefined, meetings: [] };
+    const wanted = wantedReminders({ items, prefs, now, tickedToday: ticked, fill, meetings });
     const client = new DueClient({
       baseUrl: env.DUE_BASE_URL!, token: env.DUE_TOKEN!, fetch: deps.dueFetch, maxCalls: MAX_CALLS_PER_RUN,
       deadline: started + RUN_DEADLINE_MS, clock,

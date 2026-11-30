@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { createItem } from "../data/repo";
+import { createItem, createMeeting } from "../data/repo";
+import { MEETING_WORDS } from "./meetingWords";
 import { TIME_OF_DAY } from "../data/validate";
 import { addDays } from "../domain/dates";
 import type { ISODate } from "../domain/types";
@@ -14,6 +15,9 @@ import { SAVE_ERROR } from "./messages";
  * "Time", "Added", "More options", the Add button (named "Add to Inbox" for screen readers, as
  * the round + is already "Add"). The "Added" line's look is a placeholder; the Add button's
  * place (just after the box, on its row) is provisional for Design.
+ * Meetings Phase 1 (25 Nov 2026): a "Meeting" chip makes it a meeting instead: it shows a Day (today
+ * unless Today / Tomorrow or the field says otherwise) and a Time (needed), and a "Call or video"
+ * chip (in person unless pressed); Return adds the meeting. Chip, words and place PROVISIONAL.
  */
 
 /** Where the half-typed entry is kept on this device (localStorage: written as she types, so a
@@ -30,9 +34,16 @@ export interface QuickDraft {
   time: string;
   /** The Time field is open. */
   timeOn: boolean;
+  /** A meeting, not a to-do (the Meeting chip). Optional so a draft kept by an older build still reads. */
+  meeting?: boolean;
+  /** A meeting's day ("YYYY-MM-DD"; "" = today). */
+  date?: string;
+  /** A meeting by call or video (else in person). */
+  call?: boolean;
 }
 
 const EMPTY: QuickDraft = { text: "", day: null, time: "", timeOn: false };
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Letters only an IME picks for (Japanese kana, CJK ideographs, Hangul, Bopomofo). */
 const IME_SCRIPT = /[\u3040-\u30ff\u3100-\u312f\u31a0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\u1100-\u11ff\u3130-\u318f\uff66-\uff9f]/;
@@ -57,6 +68,9 @@ export function readQuickDraft(): QuickDraft {
       day: d.day === "today" || d.day === "tomorrow" ? d.day : null,
       time: typeof d.time === "string" ? d.time : "",
       timeOn: d.timeOn === true,
+      ...(d.meeting === true ? { meeting: true } : {}),
+      ...(typeof d.date === "string" && ISO_DAY.test(d.date) ? { date: d.date } : {}),
+      ...(d.call === true ? { call: true } : {}),
     };
   } catch {
     return { ...EMPTY };
@@ -66,7 +80,7 @@ export function readQuickDraft(): QuickDraft {
 /** Keeps the draft (or forgets it when nothing is in it). Storage blocked: kept in memory only. */
 export function writeQuickDraft(d: QuickDraft): void {
   try {
-    if (!d.text && !d.day && !d.time && !d.timeOn) localStorage.removeItem(QUICK_DRAFT_KEY);
+    if (!d.text && !d.day && !d.time && !d.timeOn && !d.meeting) localStorage.removeItem(QUICK_DRAFT_KEY);
     else localStorage.setItem(QUICK_DRAFT_KEY, JSON.stringify(d));
   } catch {
     // A private window or blocked storage: the draft lives as long as the page.
@@ -119,6 +133,8 @@ export function QuickCapture({
   const [draft, setDraftState] = useState<QuickDraft>(readQuickDraft);
   const [added, setAdded] = useState(false);
   const [failed, setFailed] = useState(false);
+  /** A meeting without a time: asked for in plain words. */
+  const [needsTime, setNeedsTime] = useState(false);
   const saving = useRef(false);
   const timeRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLInputElement>(null);
@@ -131,16 +147,18 @@ export function QuickCapture({
     setDraftState(next);
   }
 
-  // Time opened by a tap: its field takes the focus (on a phone, the time wheel opens).
+  // Time opened by a tap (or Meeting): its field takes the focus (on a phone, the time wheel opens).
   useEffect(() => {
-    if (draft.timeOn && focusTime.current) timeRef.current?.focus();
+    if ((draft.timeOn || draft.meeting) && focusTime.current) timeRef.current?.focus();
     focusTime.current = false;
-  }, [draft.timeOn]);
+  }, [draft.timeOn, draft.meeting]);
+  const meetingDay = draft.date || (draft.day === "tomorrow" ? addDays(today, 1) : today);
 
   async function save(e: React.SyntheticEvent) {
     e.preventDefault();
     const title = draft.text.trim();
     if (!title || saving.current) return;
+    if (draft.meeting) return saveMeeting(title);
     const { pinnedDate: day, time } = quickDayAndTime(draft, today);
     saving.current = true;
     setFailed(false);
@@ -169,8 +187,39 @@ export function QuickCapture({
     onAdded();
   }
 
+  async function saveMeeting(title: string) {
+    if (!TIME_OF_DAY.test(draft.time)) {
+      setNeedsTime(true);
+      timeRef.current?.focus();
+      return;
+    }
+    saving.current = true;
+    setFailed(false);
+    try {
+      await createMeeting({ title, date: meetingDay, start: draft.time, how: draft.call ? "call" : "in-person" }, today);
+    } catch {
+      setFailed(true);
+      return;
+    } finally {
+      saving.current = false;
+    }
+    setNeedsTime(false);
+    setDraft({ ...EMPTY });
+    setAdded(true);
+    onAdded();
+  }
+
   function chooseDay(day: Exclude<QuickDay, null>) {
+    // A meeting's day follows the chip (the Day field shows it).
+    if (draft.meeting) return setDraft({ ...draft, day, date: day === "today" ? today : addDays(today, 1) });
     setDraft({ ...draft, day: draft.day === day ? null : day });
+  }
+
+  function toggleMeeting() {
+    setNeedsTime(false);
+    if (draft.meeting) return setDraft({ ...draft, meeting: false, date: undefined, call: undefined, time: draft.timeOn ? draft.time : "" });
+    focusTime.current = true;
+    setDraft({ ...draft, meeting: true, date: draft.day === "tomorrow" ? addDays(today, 1) : today });
   }
 
   function toggleTime() {
@@ -225,7 +274,7 @@ export function QuickCapture({
         <button
           type="submit"
           className="quick-capture-add"
-          aria-label="Add to Inbox"
+          aria-label={draft.meeting ? MEETING_WORDS.quickAdd : "Add to Inbox"}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => boxRef.current?.focus()}
         >
@@ -233,16 +282,46 @@ export function QuickCapture({
         </button>
       </div>
       <div className="quick-capture-chips" role="group" aria-label="When">
-        <button type="button" aria-pressed={draft.day === "today"} onClick={() => chooseDay("today")}>
+        <button type="button" aria-pressed={draft.meeting ? meetingDay === today : draft.day === "today"} onClick={() => chooseDay("today")}>
           Today
         </button>
-        <button type="button" aria-pressed={draft.day === "tomorrow"} onClick={() => chooseDay("tomorrow")}>
+        <button type="button" aria-pressed={draft.meeting ? meetingDay === addDays(today, 1) : draft.day === "tomorrow"} onClick={() => chooseDay("tomorrow")}>
           Tomorrow
         </button>
-        <button type="button" aria-pressed={draft.timeOn} onClick={toggleTime}>
-          Time
+        {!draft.meeting && (
+          <button type="button" aria-pressed={draft.timeOn} onClick={toggleTime}>
+            Time
+          </button>
+        )}
+        <button type="button" className="quick-capture-meeting" aria-pressed={draft.meeting === true} onClick={toggleMeeting}>
+          {MEETING_WORDS.chip}
         </button>
-        {draft.timeOn && (
+        {draft.meeting && (
+          <>
+            <input
+              type="date"
+              aria-label={MEETING_WORDS.quickDay}
+              className="quick-capture-time"
+              value={meetingDay}
+              onChange={(e) => setDraft({ ...draft, date: e.target.value, day: null })}
+            />
+            <input
+              ref={timeRef}
+              type="time"
+              aria-label={MEETING_WORDS.quickTime}
+              className="quick-capture-time"
+              value={draft.time}
+              onChange={(e) => {
+                setNeedsTime(false);
+                setDraft({ ...draft, time: e.target.value });
+              }}
+            />
+            <button type="button" className="quick-capture-meeting" aria-pressed={draft.call === true} onClick={() => setDraft({ ...draft, call: !draft.call })}>
+              {MEETING_WORDS.call}
+            </button>
+          </>
+        )}
+        {!draft.meeting && draft.timeOn && (
           <input
             ref={timeRef}
             type="time"
@@ -259,6 +338,7 @@ export function QuickCapture({
           Added
         </p>
       )}
+      {needsTime && <p className="form-message">{MEETING_WORDS.needsTime}</p>}
       {failed && <p className="form-message">{SAVE_ERROR}</p>}
       <p className="quick-capture-more">
         <button type="button" className="quiet-link" onClick={() => onMore(draft)}>

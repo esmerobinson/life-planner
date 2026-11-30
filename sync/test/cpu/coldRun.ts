@@ -6,18 +6,19 @@
 import { parseDueState } from "../../src/due/client";
 import { planCalls } from "../../src/due/reconcile";
 import { wantedReminders } from "../../src/due/rules";
-import { bigItems, bigState, CASES, FILL, PREFS } from "./fixtures";
+import { bigItems, bigMeetings, bigState, CASES, FILL, PREFS } from "./fixtures";
 
 const c = CASES.find((x) => x.name === process.argv[2]) ?? CASES[0]!;
 const state = bigState(c);
 const items = bigItems(Number(process.argv[3] ?? 300));
+const meetings = bigMeetings(c);
 const fallbacks: unknown[] = [];
 console.error = (...args: unknown[]) => void fallbacks.push(args);
 
 const t0 = performance.now();
 const remote = parseDueState(state, c.days);
 const t1 = performance.now();
-const wanted = wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL });
+const wanted = wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL, meetings });
 const t2 = performance.now();
 planCalls(wanted, remote, new Set(), c.now);
 const t3 = performance.now();

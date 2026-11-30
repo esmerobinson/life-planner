@@ -4,7 +4,8 @@ import { db } from "./db";
 import { keepOwnStamps } from "./changeTracking";
 import { retireDeviceId } from "./deviceIds";
 import { mergeBlocked, readSyncGate, REPLACE_OFF_WHILE_SYNCING, replaceBlocked, WAITING_FIRST_SYNC, withSyncLock } from "./syncGate";
-import { JOURNAL_KINDS, type FileRow, type Goal, type ISODate, type Item, type JournalRow } from "../domain/types";
+import { JOURNAL_KINDS, type FileRow, type Goal, type ISODate, type Item, type JournalRow, type Meeting } from "../domain/types";
+import { validMeeting } from "../domain/meetings";
 import { isObj, isStr, sealedJournalShape, validFile, validGoal, validItem, validJournal } from "./validate";
 import { FARM_KINDS, validFarm, type FarmRow } from "../farm/state";
 import { JOURNAL_KEY_META, VERIFIER_ID } from "../journal/keyStore";
@@ -32,6 +33,8 @@ export interface BackupFile {
    * the file doesn't name is from a newer version (NEWER_BACKUP, bug #47).
    */
   farmHeld?: string[];
+  /** Her meetings (Meetings Phase 1), as stored. Optional: older backups have none and still load. */
+  meetings?: Meeting[];
 }
 
 /** For a file that isn't a backup this app can read at all. */
@@ -100,13 +103,17 @@ export function parseBackup(raw: unknown): BackupFile {
         hasDuplicateIds(data.journal as JournalRow[]))) ||
     (data.farm !== undefined &&
       (!Array.isArray(data.farm) || !data.farm.every((r) => validFarm(r) || farmLater(r, farmHeld)) || hasDuplicateIds(data.farm as FarmRow[]))) ||
-    (data.farmHeld !== undefined && (!Array.isArray(data.farmHeld) || !data.farmHeld.every(isStr)))
+    (data.farmHeld !== undefined && (!Array.isArray(data.farmHeld) || !data.farmHeld.every(isStr))) ||
+    (data.meetings !== undefined &&
+      (!Array.isArray(data.meetings) || !data.meetings.every((r) => isObj(r) && isStr(r.id) && r.id !== "") || hasDuplicateIds(data.meetings as Meeting[])))
   ) {
     throw new Error(INVALID_BACKUP);
   }
   // A task or goal this version can't read (a new area, say): most likely made by a newer one.
   // A journal kind only a later version knows is kept as it is (sealed), never "damaged".
   if (!data.items.every(validItem) || !data.goals.every(validGoal)) throw new Error(NEWER_BACKUP);
+  // A meeting this version can't read (a new area, say): from a newer version too.
+  if (!((data.meetings as unknown[] | undefined) ?? []).every(validMeeting)) throw new Error(NEWER_BACKUP);
   // A farm row this version can't read: held again if the backup's own version held it, else
   // the file is from a newer version (bug #47; never "not a backup").
   if (((data.farm as unknown[] | undefined) ?? []).some((r) => !validFarm(r) && !farmHeld.has((r as { id: string }).id))) {
@@ -116,7 +123,7 @@ export function parseBackup(raw: unknown): BackupFile {
 }
 
 export async function exportBackup(today: ISODate): Promise<BackupFile> {
-  return db.transaction("r", [db.items, db.goals, db.files, db.journal, db.farm, db.quarantine], async () => {
+  return db.transaction("r", [db.items, db.goals, db.files, db.journal, db.farm, db.quarantine, db.meetings], async () => {
     const journal = new Map((await db.journal.toArray()).map((r) => [r.id, r] as const));
     // Journal rows this version can't read yet are in the backup too, as they arrived (review
     // I3), and a held copy newer than the one here takes its place (re-review m5b).
@@ -147,6 +154,7 @@ export async function exportBackup(today: ISODate): Promise<BackupFile> {
       journal: [...journal.values()],
       farm: [...farm.values()],
       ...(farmHeld.length ? { farmHeld } : {}),
+      meetings: await db.meetings.toArray(),
     };
   });
 }
@@ -173,7 +181,7 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
   // Farm rows the backup's version held for later are held again (bug #48).
   const farmKnown = (file.farm ?? []).filter(validFarm);
   const farmLaterRows = (file.farm ?? []).filter((r: FarmRow): boolean => !validFarm(r as unknown));
-  return db.transaction("rw", [db.items, db.goals, db.files, db.journal, db.farm, db.syncMeta, db.quarantine], async () => {
+  return db.transaction("rw", [db.items, db.goals, db.files, db.journal, db.farm, db.syncMeta, db.quarantine, db.meetings], async () => {
     // Restored rows keep the file's own stamp (its updatedAt, else createdAt), never "now":
     // a copy the server already has, edited since on another device, wins over them.
     keepOwnStamps();
@@ -196,6 +204,8 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
       // An older backup has no farm: the farm here is kept rather than reset (its stickers are
       // derived from the data anyway; nothing of the farm is ever lost).
       if (file.farm !== undefined) await db.farm.clear();
+      // The same for meetings: an older backup has none, so the meetings here are kept.
+      if (file.meetings !== undefined) await db.meetings.clear();
       // Sync never deletes, so rows removed here still exist on the server. Pulling from
       // the start again brings them back instead of leaving this device silently missing
       // them.
@@ -213,6 +223,7 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
       await db.files.bulkAdd(file.files ?? []);
       await db.journal.bulkAdd(known);
       await db.farm.bulkAdd(farmKnown);
+      await db.meetings.bulkAdd(file.meetings ?? []);
       await holdForLater(later);
       await holdFarmForLater(farmLaterRows);
       return { addedItems: file.items.filter(notPurged).length, addedGoals: file.goals.filter(notPurged).length, skipped: 0, ...keptCount(later, farmLaterRows) };
@@ -232,6 +243,9 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
     // The farm: only the missing facts (a row already here is this device's own, or newer).
     const haveFarm = new Set(await db.farm.toCollection().primaryKeys());
     await db.farm.bulkAdd(farmKnown.filter((f) => !haveFarm.has(f.id)));
+    // Meetings: only the missing ones (one already here is this device's own copy, or newer).
+    const haveMeetings = new Set(await db.meetings.toCollection().primaryKeys());
+    await db.meetings.bulkAdd((file.meetings ?? []).filter((m) => !haveMeetings.has(m.id)));
     await holdForLater(later);
     await holdFarmForLater(farmLaterRows.filter((f) => !haveFarm.has(f.id)));
     const fileVisible = file.items.filter(notPurged).length;
