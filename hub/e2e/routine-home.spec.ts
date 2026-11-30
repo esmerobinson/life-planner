@@ -133,16 +133,27 @@ for (const width of [1280, 390]) {
 
     test("a linked step and its habit tick each other (one tick, same history)", async ({ page }) => {
       await open(page, width);
+      // A habit linked to a step shows in the routine instead of Today's list (30 Nov 2026), so
+      // its other box is on the Habits tab.
+      const habits = () => page.getByRole("tab", { name: "Habits" });
+      const todayTab = () => page.getByRole("tab", { name: "Today" });
+      await expect(page.getByRole("checkbox", { name: "Mark done: Vitamins (pretend)" })).toHaveCount(0);
       await routine(page).getByText("More steps (9)").click();
-      // Ticking the step ticks the habit on Today.
+      // Ticking the step ticks the habit.
       await routine(page).getByRole("checkbox", { name: "Mark done: Vitamins with morning tea" }).click();
-      await expect(page.getByRole("checkbox", { name: "Done: Vitamins (pretend)" })).toBeChecked();
       await expect(routine(page).getByText("1 of 10 today")).toBeVisible();
-      // Unticking the habit on Today unticks the step.
+      await habits().click();
+      await expect(page.getByRole("checkbox", { name: "Done: Vitamins (pretend)" })).toBeChecked();
+      // Unticking the habit unticks the step.
       await page.getByRole("checkbox", { name: "Done: Vitamins (pretend)" }).click();
+      await expect(page.getByRole("checkbox", { name: "Mark done: Vitamins (pretend)" })).toBeVisible();
+      await todayTab().click();
       await expect(routine(page).getByText("0 of 10 today")).toBeVisible();
-      // Ticking the habit on Today ticks the step.
+      // Ticking the habit ticks the step.
+      await habits().click();
       await page.getByRole("checkbox", { name: "Mark done: Vitamins (pretend)" }).click();
+      await expect(page.getByRole("checkbox", { name: "Done: Vitamins (pretend)" })).toBeChecked();
+      await todayTab().click();
       await expect(routine(page).getByText("1 of 10 today")).toBeVisible();
       await routine(page).getByText("Done (1)").click();
       await expect(routine(page).getByRole("checkbox", { name: "Done: Vitamins with morning tea" })).toBeChecked();
@@ -196,7 +207,11 @@ for (const width of [1280, 390]) {
 }
 
 /* Review I3: the Mac Home must not scroll more than before the routine, with three goals on Home
-   and a full day of habits (made-up names). "Before" is the same page with the routine hidden. */
+   and a full day of habits (made-up names). "Before" is the same page with the routine hidden.
+   No step is linked here (the suggested links are marked as done), so every habit stays on
+   Today's list as it was before the routine: with links (30 Nov 2026) the linked habits leave the
+   list for the routine, so hiding the routine would hide them too and "before" means nothing.
+   The page with the suggested links is checked to be no taller than this one. */
 for (const height of [900, 800]) {
   test(`at 1280x${height} with three goals, Home is no taller than without the routine (review I3)`, async ({ page }) => {
     await page.clock.setFixedTime(new Date(`${DAY}T10:00:00`));
@@ -218,7 +233,16 @@ for (const height of [900, 800]) {
     await expect(page.locator(".home-goals .goal-mini")).toHaveCount(3);
     await expect(routine(page).getByText("0 of 10 today")).toBeVisible();
     const tall = () => page.evaluate(() => document.documentElement.scrollHeight);
+    // With the suggested links (some habits in the routine instead of the list).
+    await expect(page.getByRole("checkbox", { name: "Mark done: Vitamins (pretend)" })).toHaveCount(0);
+    const linked = await tall();
+    // No links: every habit on Today's list, as before the routine had them.
+    await seed(page, { prefs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ id: `routine-step:d${n}`, habitId: null, updatedAt: 5 })) });
+    await page.reload();
+    await expect(page.getByRole("checkbox", { name: "Mark done: Vitamins (pretend)" })).toBeVisible();
+    await expect(routine(page).getByText("0 of 10 today")).toBeVisible();
     const withRoutine = await tall();
+    expect(linked).toBeLessThanOrEqual(withRoutine);
     await page.addStyleTag({ content: ".routine-home { display: none !important; }" });
     const without = await tall();
     expect(withRoutine).toBeLessThanOrEqual(without);

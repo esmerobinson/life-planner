@@ -166,16 +166,18 @@ for (const width of [390, 1280]) {
       await expect(stepBox(page, "Pretend calisthenics")).toHaveCount(1);
       await shoot(page, `routine-add-habit-${width}`);
       await editSheet(page).getByRole("button", { name: "Done" }).click();
-      await expect(page.getByText("Pretend calisthenics").first()).toBeVisible();
       await expect(rhythm(page)).toHaveCount(0);
       await expect(routine(page).getByText("0 of 12 today")).toBeVisible();
+      // The new step is last, in the routine's More steps.
+      await routine(page).getByText(/More steps/).click();
+      await expect(routine(page).getByText("Pretend calisthenics")).toBeVisible();
 
       // Ticking the step ticks the habit (its own history).
-      await routine(page).getByRole("button", { name: /More steps/ }).click().catch(() => undefined);
-      await routine(page).getByRole("checkbox", { name: "Mark done: Pretend breathing practice" }).check();
+      // A plain click: a ticked step moves into Done, so .check() would look for it where it was.
+      await routine(page).getByRole("checkbox", { name: "Mark done: Pretend breathing practice" }).click();
       await expect(routine(page).getByText("1 of 12 today")).toBeVisible();
-      const breathe = (await allRows(page, "items")).find((i) => i.id === "h-breathe")!;
-      expect(breathe.doneDates).toEqual([DAY]);
+      // The box shows ticked at once; the save lands just after.
+      await expect.poll(async () => (await allRows(page, "items")).find((i) => i.id === "h-breathe")!.doneDates).toEqual([DAY]);
 
       await routine(page).getByRole("button", { name: "Edit routine" }).click();
       await stepBox(page, "Pretend calisthenics").getByRole("button", { name: "Remove: Pretend calisthenics" }).click();
