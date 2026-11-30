@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_DUE_PREFS, type DuePrefs } from "../../../src/due/prefs";
-import { keyOf } from "../../../src/due/reconcile";
+import { keyOf, versionId } from "../../../src/due/reconcile";
 import { MAX_MEETING_ALERTS, type DueMeeting } from "../../../src/due/meetings";
 import { MAX_TITLE, wantedReminders, type DueItem, type Wanted } from "../../../src/due/rules";
 import type { Env } from "../../../src/env";
@@ -91,6 +91,52 @@ describe("Due: meetings (Meetings Phase 1)", () => {
       meeting("ana", { start: "11:05", travelMin: 20, readyMin: 0 }), // leave 10:40
     ]));
     expect(list).toEqual([expect.objectContaining({ title: "Leave now: Pretend dentist 11:00am and Pretend ana 11:05am", at: at("2026-11-16T10:35:00") })]);
+  });
+
+  // Review fix (30 Nov 2026): once a joined alert had gone off, the next run split it up, so Due
+  // was sent the first meeting's alert again under its own words and the other's on its own.
+  it("a joined alert stays one, the same version, after it has gone off (nothing sent again)", () => {
+    const two = [
+      meeting("dentist", { start: "11:00", travelMin: 20, readyMin: 0 }), // leave 10:35
+      meeting("ana", { start: "11:05", travelMin: 20, readyMin: 0 }), // leave 10:40
+    ];
+    const before = mine(run(two));
+    for (const later of ["10:36", "10:41", "10:58"]) {
+      const after = mine(run(two, at(`2026-11-16T${later}:00`)));
+      expect(after.map((r) => [r.key, r.title, r.at])).toEqual(before.map((r) => [r.key, r.title, r.at]));
+      expect(versionId(after[0]!)).toBe(versionId(before[0]!));
+    }
+    // Both started: nothing more.
+    expect(mine(run(two, at("2026-11-16T11:05:00")))).toEqual([]);
+  });
+
+  it("one started, the other not: their joined alert is still the same one", () => {
+    const two = [
+      meeting("dentist", { start: "11:00", travelMin: 20, readyMin: 0 }), // leave 10:35
+      meeting("ana", { start: "11:40", travelMin: 50, readyMin: 0 }), // leave 10:45
+    ];
+    const before = mine(run(two));
+    expect(before).toHaveLength(1);
+    expect(mine(run(two, at("2026-11-16T11:01:00"))).map(versionId)).toEqual(before.map(versionId));
+  });
+
+  it("added late: only its latest passed alert goes off, a minute from now", () => {
+    const now = at("2026-11-16T10:00:00");
+    const list = mine(run([meeting("late", { start: "10:30" })], now)); // get ready 9:20, leave 10:05
+    expect(list).toEqual([expect.objectContaining({ key: "esmeworld-20261116-m-late-a", at: at("2026-11-16T09:20:00"), sendAt: now + 60_000 }),
+      expect.objectContaining({ key: "esmeworld-20261116-m-late-b", at: at("2026-11-16T10:05:00") })]);
+    const later = mine(run([meeting("late", { start: "10:30" })], at("2026-11-16T10:10:00")));
+    expect(later.map((r) => r.key)).toEqual(["esmeworld-20261116-m-late-b"]);
+  });
+
+  it(`the ${MAX_MEETING_ALERTS} a day are counted over the whole day: ones gone off never let a later one in`, () => {
+    const many = Array.from({ length: 14 }, (_, i) => meeting(`c${i}`, { how: "call", start: `${String(8 + i).padStart(2, "0")}:00` }));
+    const keys = new Set<string>();
+    for (let h = 0; h < 24 * 4; h++) {
+      const now = at("2026-11-16T07:00:00") + h * 15 * 60_000;
+      for (const r of mine(run(many, now))) keys.add(r.key);
+    }
+    expect(keys.size).toBe(MAX_MEETING_ALERTS);
   });
 
   it("different kinds close together are joined, each in its own words", () => {

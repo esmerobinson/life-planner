@@ -124,44 +124,60 @@ export function meetingAlerts(
   meetings: readonly DueMeeting[],
   { day, now, tz, leadMinutes, short, safe }: { day: string; now: number; tz: string; leadMinutes: number; short: (t: string) => string; safe: (id: string) => string },
 ): Wanted[] {
-  const found: Alert[] = [];
+  // Every alert of the day's meetings, passed or not: the groups below are made from their set
+  // times alone, so a group never changes as the day goes on (review, 30 Nov 2026: grouping only
+  // what was still to come split a joined alert once it had gone off, and Due got the pieces again).
+  const all: Alert[] = [];
+  /** Per meeting not yet started: its latest alert that has passed (the one a late add sends). */
+  const latestPassed = new Set<Alert>();
   for (const m of meetings) {
     if (!isLiveMeeting(m) || m.alerts === "off") continue;
     if (m.date < day || m.date > addDays(day, 1)) continue;
     const moment = instantOf(m.date, m.start, tz);
     const own = alertsOf(m, safe(m.id), leadMinutes, tz).filter((a) => appDay(a.at, tz) === day || appDay(moment, tz) === day);
-    if (moment <= now + MINUTE) continue; // started (or about to): nothing more to say
-    // Added late: of those that have passed, only the latest goes off, a minute from now.
-    const passed = own.filter((a) => a.at <= now);
-    for (const a of own) {
-      if (a.at > now) found.push(a);
-      else if (a === passed.at(-1)) found.push({ ...a, sendAt: now + MINUTE });
-    }
+    all.push(...own);
+    if (moment <= now + MINUTE) continue; // started (or about to): nothing more to say for it
+    const passed = own.filter((a) => a.at <= now).at(-1);
+    if (passed) latestPassed.add(passed);
   }
-  found.sort((a, b) => (a.sendAt ?? a.at) - (b.sendAt ?? b.at) || (a.key < b.key ? -1 : 1));
+  all.sort((a, b) => a.at - b.at || (a.key < b.key ? -1 : 1));
+  const started = new Set(
+    meetings.filter((m) => instantOf(m.date, m.start, tz) <= now + MINUTE).map((m) => m.id),
+  );
 
   // No floods: alerts of different meetings within 10 minutes of the first become one.
-  const out: Wanted[] = [];
+  const groups: Alert[][] = [];
   const used = new Set<Alert>();
-  for (const first of found) {
+  for (const first of all) {
     if (used.has(first)) continue;
     used.add(first);
     const group = [first];
-    if (first.sendAt === undefined) {
-      for (const next of found) {
-        if (used.has(next) || next.sendAt !== undefined || next.at - first.at > MERGE_WINDOW_MS || next.at < first.at) continue;
-        if (group.some((g) => g.meeting === next.meeting)) continue;
-        used.add(next);
-        group.push(next);
-      }
+    for (const next of all) {
+      if (used.has(next) || next.at - first.at > MERGE_WINDOW_MS || next.at < first.at) continue;
+      if (group.some((g) => g.meeting === next.meeting)) continue;
+      used.add(next);
+      group.push(next);
     }
+    groups.push(group);
+  }
+
+  // At most MAX_MEETING_ALERTS a day, soonest first (counted over the whole day, so ones gone
+  // off never let a later one in). A group still to come is wanted while any of its meetings
+  // hasn't started; one that has gone off stays wanted (same title and time, so Due is not sent
+  // it again) while it holds a meeting's latest passed alert, and goes off a minute from now
+  // only if it was never sent (a meeting added late).
+  const out: Wanted[] = [];
+  for (const group of groups.slice(0, MAX_MEETING_ALERTS)) {
+    const first = group[0]!;
+    const due = first.at > now;
+    if (due ? group.every((a) => started.has(a.meeting)) : !group.some((a) => latestPassed.has(a))) continue;
     const w: Wanted = {
       key: first.key, kind: "meeting", title: short(group.length === 1 ? first.title : joinedTitle(group)), at: first.at, maxCancels: MEETING_MAX_CANCELS,
     };
-    if (first.sendAt !== undefined) w.sendAt = first.sendAt;
+    if (!due) w.sendAt = now + MINUTE;
     out.push(w);
   }
-  return out.slice(0, MAX_MEETING_ALERTS);
+  return out;
 }
 
 /** Her day's meetings that are on, in time order (for the Plan title). */
