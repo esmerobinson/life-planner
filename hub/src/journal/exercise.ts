@@ -21,6 +21,7 @@
 
 import { isObj, isStr } from "../data/validate";
 import type { ISODate } from "../domain/types";
+import { isFreeformId } from "./freeform";
 
 /** One "Read more" source: a title and an https link. */
 export interface CardSource {
@@ -570,7 +571,8 @@ export function planExercise(
   const seq = sequence(cards);
   const rank = new Map(seq.map((c, i) => [c.id, i]));
   const byId = new Map(seq.map((c) => [c.id, c]));
-  const known = marks.filter((m) => byId.has(m.id));
+  // Only the card file's cards: freeform work (its own ids) never moves the workbook on.
+  const known = marks.filter((m) => byId.has(m.id) && !isFreeformId(m.id));
   const bySeq = (a: { id: string }, b: { id: string }) => rank.get(a.id)! - rank.get(b.id)!;
 
   // Every earlier day's done cards, oldest first (in the order they were marked within a day),
@@ -637,7 +639,7 @@ export function upNext(plan: ExercisePlan, opened: ReadonlySet<string>): Sequenc
  */
 export function replacingRestarts(marks: readonly ExerciseMark[], next: CardSet): boolean {
   const ids = new Set(next.cards.map((c) => c.id));
-  return marks.some((m) => m.done && !ids.has(m.id));
+  return marks.some((m) => m.done && !ids.has(m.id) && !isFreeformId(m.id)); // freeform work is in no card file
 }
 
 // ---- stars ---------------------------------------------------------------------------------

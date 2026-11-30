@@ -28,6 +28,12 @@
 //   definition (its columns, fields, steps and scale labels); without it, plainly. Research
 //   notes: that day's "What I learned" (the newest version) and the highlights made that day and
 //   not removed (bug #57: that day's own rows).
+// - Freeform work (journal/freeform.ts): stored as a card done that day, so it is one here, by the
+//   same rules and code: its own block "### <title>" then her words (no question; line breaks
+//   kept), after the day's cards in the order she added them, counted in the summary, titles only
+//   when private, words that are just "n/a" left out (the title stays, as a card's), research
+//   notes on its day. One she deleted is left out (readExerciseProgress / listExerciseEntries).
+//   An earlier build makes exactly the same block from the same rows.
 // - Weekly review (either kind, Done pressed): ONLY the line "Weekly review done", after the cards
 //   (and "· Weekly review done" in the summary), on the day she pressed Done (Esme, 23 Nov 2026:
 //   "Oliver must see ONLY that it was done"). Never a question, an answer, a count or a yes/no,

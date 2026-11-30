@@ -10,6 +10,7 @@ import { addDays } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import type { JournalKey } from "../journal/crypto";
 import { PROMPT_BY_ID } from "../journal/prompts";
+import { isFreeformId } from "../journal/freeform";
 import { morningLocked, type JournalDoc } from "./search";
 
 /** Every string in a part's answer (lists, tables, checklist rows), joined. */
@@ -58,7 +59,8 @@ export async function loadJournalDocs(jk: JournalKey, today: ISODate, signal?: A
       id: `exercise:${e.date}:${e.id}`,
       kind: "exercise",
       date: e.date,
-      title: `Mental health exercise${e.day !== null ? ` · Day ${e.day}` : ""}`,
+      // Freeform work is found by its title too.
+      title: `Mental health exercise${e.day !== null ? ` · Day ${e.day}` : isFreeformId(e.id) ? ` · ${e.theme}` : ""}`,
       text,
     });
   }

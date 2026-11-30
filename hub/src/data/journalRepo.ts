@@ -30,6 +30,7 @@ import {
   legacyCardId, MAX_PARTS, mergeStars, readStoredSet, storedCards, storedTracks, tableUpTo, type CardSet, type ExerciseCard, type ExerciseMark, type StarMark,
 } from "../journal/exercise";
 import type { FileRow, ISODate, JournalKind, JournalRow } from "../domain/types";
+import { cleanTitle, freeformReady, isFreeformId, newFreeformId } from "../journal/freeform";
 
 /** Shown for any row (or photo) that does not open on this device. */
 export const CANT_OPEN = "Can't open this entry on this device";
@@ -861,7 +862,9 @@ export async function readExerciseProgress(jk: JournalKey): Promise<ExerciseProg
       else stars.push(o.entry.marks);
     }
   }
-  return { marks, starred: mergeStars(stars), unreadable };
+  // Freeform work she deleted no longer counts (its mark may be on another device's row).
+  const gone = await deletedFreeform(jk, marks);
+  return { marks: gone.size ? marks.filter((m) => !gone.has(`${m.date}|${m.id}`)) : marks, starred: mergeStars(stars), unreadable };
 }
 
 /**
@@ -1372,10 +1375,144 @@ export async function listExerciseEntries(jk: JournalKey, before: ISODate): Prom
     else byCard.set(k, { date: g.date, entries: [...g.entries] });
   }
   const entries = [...byCard.values()]
+    .filter((g) => !freeformDeletedIn(g.entries))
     .map((g) => mergeResponses(g.date, g.entries)!)
     .filter(hasContent)
     .sort((a, b) => b.date.localeCompare(a.date) || b.at - a.at);
   return { entries, unreadable };
+}
+
+// ---- freeform work (journal/freeform.ts) ---------------------------------------------------
+//
+// Her own work for a day (today or the 7 days before it), stored exactly as a response to a card
+// that is in no card file: `exercise-entry:<date>:<cardKey of its freeform id>:<deviceId>`, always
+// submitted, its title as the response's theme. Its done mark goes on this device's progress row
+// for THAT day as a further card done (`also`), never as the day's own card (which keeps today's
+// card today's card all day). An edit is a new row (as "Edit" on an answer); a delete is a new
+// row saying so, with nothing in it. No row is ever written over or removed.
+
+/** What a freeform entry needs to be stored. */
+const freeformRef = (id: string, title: string): ExerciseCardRef => ({ id, day: null, theme: cleanTitle(title), legacy: false });
+
+/** Thrown when a title or the words are missing or too long (the form never lets that through). */
+export const FREEFORM_NOT_READY = "A title and some words are needed.";
+
+/** A freeform entry's newest row says it was deleted. */
+function freeformDeletedIn(entries: ExerciseResponseEntry[]): boolean {
+  const first = entries[0];
+  if (!first || first.v !== 2 || !isFreeformId(first.id)) return false;
+  return entries.reduce((a, b) => (b.at > a.at ? b : a)).deleted === true;
+}
+
+/**
+ * The freeform entries among `marks` that she deleted, as `<date>|<id>`. Only their own rows are
+ * opened (by their card key); a row that won't open is no sign of a delete (its day is held back
+ * as unreadable where that matters).
+ */
+export async function deletedFreeform(jk: JournalKey, marks: readonly { date: ISODate; id: string }[]): Promise<Set<string>> {
+  const out = new Set<string>();
+  const seen = new Set<string>();
+  for (const m of marks) {
+    const k = `${m.date}|${m.id}`;
+    if (!isFreeformId(m.id) || seen.has(k)) continue;
+    seen.add(k);
+    const prefix = `${ENTRY_PREFIX}${m.date}:${await exerciseCardIdKey(jk, m.id)}:`;
+    const { groups } = await openResponses(jk, await db.journal.where("id").startsWith(prefix).toArray());
+    if (freeformDeletedIn(groups.flatMap((g) => g.entries))) out.add(k);
+  }
+  return out;
+}
+
+/**
+ * This device's progress row for `date` with the freeform entry marked done (or not): a further
+ * card done that day. With no row yet, the row's own card is `todayId` (today's card, not done)
+ * when there is one, else the entry itself. null: nothing to change.
+ */
+async function freeformMarked(
+  jk: JournalKey, date: ISODate, deviceId: string, id: string, done: boolean, todayId?: string,
+): Promise<JournalRow | null> {
+  const prev = await ownMarks(jk, date, deviceId);
+  if (!done) {
+    if (!prev || (prev.id !== id && !prev.also.includes(id))) return null;
+    const next: ExerciseEntryV2 = { ...prev, done: prev.id === id ? false : prev.done, also: prev.also.filter((x) => x !== id), at: Date.now() };
+    return seal(jk, "exercise", date, deviceId, next);
+  }
+  if (prev && (prev.also.includes(id) || (prev.id === id && prev.done))) return null;
+  return seal(jk, "exercise", date, deviceId, marked(prev, prev?.id ?? todayId ?? id, id, true));
+}
+
+/** The rows of one freeform entry on its day, opened (every device's, every version). */
+async function freeformVersions(jk: JournalKey, date: ISODate, ref: ExerciseCardRef): Promise<ExerciseResponseEntry[]> {
+  const prefix = `${ENTRY_PREFIX}${date}:${await cardKey(jk, ref)}:`;
+  const { groups } = await openResponses(jk, await db.journal.where("id").startsWith(prefix).toArray());
+  return groups.flatMap((g) => g.entries);
+}
+
+/** A new row of a freeform entry (an edit or a delete): `…:<deviceId>-<tag><time>`. */
+async function freeformRow(jk: JournalKey, date: ISODate, ref: ExerciseCardRef, deviceId: string, tag: "e" | "x", entry: ExerciseResponseEntry) {
+  const id = await entryRowId(jk, date, ref, `${deviceId}-${tag}${entry.at.toString(36)}`);
+  return seal(jk, "exercise-entry", date, id.slice(`${ENTRY_PREFIX}${date}:`.length), entry);
+}
+
+/**
+ * Adds freeform work for `date` (today or an earlier day): her words (submitted) and the day's
+ * done mark, in one transaction. `todayId`: today's card, when the day is today and there is one.
+ * Returns the entry's id.
+ */
+export async function addFreeform(
+  jk: JournalKey, date: ISODate, deviceId: string, title: string, text: string, todayId?: string,
+): Promise<string> {
+  if (!freeformReady(title, text)) throw new Error(FREEFORM_NOT_READY);
+  deviceId = await writerId(deviceId);
+  const id = newFreeformId();
+  const ref = freeformRef(id, title);
+  const suffix = (await entryRowId(jk, date, ref, deviceId)).slice(`${ENTRY_PREFIX}${date}:`.length);
+  await oneAtATime(async () => {
+    const mark = await freeformMarked(jk, date, deviceId, id, true, todayId);
+    const at = Date.now();
+    const response = await seal(jk, "exercise-entry", date, suffix, responseEntry(ref, text, at, at));
+    await write(jk, [response, ...(mark ? [mark] : [])]);
+  });
+  return id;
+}
+
+/**
+ * Changes freeform work (its title and words): a new submitted row, so what it changes stays as
+ * its earlier version. Its day's done mark is made sure of on this device's row too (an entry
+ * deleted on another device meanwhile is back, and counts again).
+ */
+export async function editFreeform(
+  jk: JournalKey, date: ISODate, deviceId: string, id: string, title: string, text: string, todayId?: string,
+): Promise<void> {
+  if (!isFreeformId(id) || !freeformReady(title, text)) throw new Error(FREEFORM_NOT_READY);
+  deviceId = await writerId(deviceId);
+  const ref = freeformRef(id, title);
+  await oneAtATime(async () => {
+    // Always newer than every version it was made over, whatever this device's clock says.
+    const at = Math.max(Date.now(), ...(await freeformVersions(jk, date, ref)).map((e) => e.at + 1));
+    const row = await freeformRow(jk, date, ref, deviceId, "e", { ...responseEntry(ref, text, at, at), edit: true });
+    const mark = await freeformMarked(jk, date, deviceId, id, true, todayId);
+    await write(jk, [row, ...(mark ? [mark] : [])]);
+  });
+}
+
+/**
+ * Deletes freeform work: a new row saying so (nothing in it), newer than every version, so it is
+ * left out everywhere; the versions stay stored, as every journal row does. Its done mark comes
+ * off this device's row; a mark on another device's row is left out when read (deletedFreeform).
+ */
+export async function deleteFreeform(jk: JournalKey, date: ISODate, deviceId: string, id: string, title: string): Promise<void> {
+  if (!isFreeformId(id)) throw new Error("Only freeform work is deleted here.");
+  deviceId = await writerId(deviceId);
+  const ref = freeformRef(id, title);
+  await oneAtATime(async () => {
+    const all = await freeformVersions(jk, date, ref);
+    if (all.length === 0) throw new Error("That freeform work isn't here.");
+    const at = Math.max(Date.now(), ...all.map((e) => e.at + 1));
+    const row = await freeformRow(jk, date, ref, deviceId, "x", { v: 2, id, day: null, theme: ref.theme, text: "", submittedAt: null, at, deleted: true });
+    const mark = await freeformMarked(jk, date, deviceId, id, false);
+    await write(jk, [row, ...(mark ? [mark] : [])]);
+  });
 }
 
 // ---- notes to myself (journal v3) ----------------------------------------------------------

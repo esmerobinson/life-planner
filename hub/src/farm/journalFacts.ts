@@ -7,7 +7,7 @@
 // never re-opens the journal; only a new or changed row is opened.
 
 import { db } from "../data/db";
-import { readExerciseCards, reviewDoneDays } from "../data/repo";
+import { deletedFreeform, readExerciseCards, reviewDoneDays } from "../data/repo";
 import type { ISODate, JournalRow } from "../domain/types";
 import { journalAad, openJson, type JournalKey } from "../journal/crypto";
 import { countWords, ENTRY_CHECK, MORNING_WORDS } from "../journal/entries";
@@ -110,6 +110,10 @@ export async function readJournalFacts(jk: JournalKey): Promise<JournalFacts> {
     else if (f.k === "exercise") for (const m of f.marks) marks.push({ date: row.date, ...m });
   }
   const checkins = new Set([...checkinRows].filter(([, fs]) => checkedInDay(fs)).map(([d]) => d));
+  // Freeform work she deleted no longer counts (only those entries' own rows are opened, and only
+  // when there is freeform work: journalRepo.deletedFreeform).
+  const gone = await deletedFreeform(jk, marks);
+  if (gone.size) marks.splice(0, marks.length, ...marks.filter((m) => !gone.has(`${m.date}|${m.id}`)));
 
   const cardRows = await db.journal.where("kind").equals("cards").toArray();
   const sig = [jk.fp, ...cardRows.map((r) => `${r.id}|${r.updatedAt ?? 0}|${r.iv}`).sort()].join(";");
