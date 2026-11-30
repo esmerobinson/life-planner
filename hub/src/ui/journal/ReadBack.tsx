@@ -20,6 +20,8 @@ import { DayLogView, FormReadOnly, readBackSummary, WeekReviewView } from "./Rou
 import { WeeklyReviewView } from "./WeeklyReviewTab";
 import { reviewTitle } from "../../journal/weeklyReview";
 import { ROUTINE_WORDS as RW } from "./routineWording";
+import { isFreeformId } from "../../journal/freeform";
+import { FreeformEntry } from "./FreeformWork";
 
 /** The line at the top of Read back (the approved mockup, 2026-11-05 option B). */
 export const READ_BACK_LINE = "Everything you've done in the Journal, saved.";
@@ -62,9 +64,10 @@ const isPart = (p: string | null): p is ReadBackPart => READ_BACK_PARTS.some((x)
  * that part's full list (`?part=…`, so "See all" links straight to it), grouped by month,
  * newest first; each entry opens to read. A morning page stays hidden for 4 weeks after its day
  * ("Opens on <date>", not even decrypted until then); everything else reads any time. Notes to
- * myself are read-only here (changed only in their own tab).
+ * myself are read-only here (changed only in their own tab). Freeform work has Edit and Delete
+ * here too (the tab lists only the latest few exercises), with `deviceId`.
  */
-export function ReadBack({ jk, today }: { jk: JournalKey; today: ISODate }) {
+export function ReadBack({ jk, today, deviceId }: { jk: JournalKey; today: ISODate; deviceId?: string }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [params, setParams] = useSearchParams();
   const raw = params.get("part");
@@ -137,7 +140,7 @@ export function ReadBack({ jk, today }: { jk: JournalKey; today: ISODate }) {
 
   if (data === null) return <LoadLine guard={guard} />;
   if (part === "highlights") return <HighlightsPart jk={jk} focus={opened.current === part} />;
-  if (part) return <PartView jk={jk} today={today} part={part} data={data} focus={opened.current === part} />;
+  if (part) return <PartView jk={jk} today={today} deviceId={deviceId} part={part} data={data} focus={opened.current === part} />;
   const unreadable = data.unreadable.exercise + data.unreadable["check-in"] + data.unreadable.notes + highlights.unreadable;
   return (
     <div className="journal-readback">
@@ -217,7 +220,9 @@ function byMonth<T>(items: T[], date: (t: T) => ISODate): [string, T[]][] {
 }
 
 /** One part's whole list: "← Read back", its name, then its entries by month. */
-function PartView({ jk, today, part, data, focus }: { jk: JournalKey; today: ISODate; part: Exclude<ReadBackPart, "highlights">; data: Loaded; focus: boolean }) {
+function PartView({
+  jk, today, deviceId, part, data, focus,
+}: { jk: JournalKey; today: ISODate; deviceId?: string; part: Exclude<ReadBackPart, "highlights">; data: Loaded; focus: boolean }) {
   const id = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -237,9 +242,16 @@ function PartView({ jk, today, part, data, focus }: { jk: JournalKey; today: ISO
           ) : (
           <details>
             <summary>{x.entry ? `${longDate(x.entry.date)} · ${x.title}` : `${longDate(x.date)} · ${LEARNED_ONLY}`}</summary>
-            {x.entry && <ResponseView text={x.entry.text} parts={x.entry.parts} />}
-            {x.entry && !x.entry.submitted && <p className="journal-muted">Not submitted</p>}
-            {x.entry && <OtherVersions others={x.entry.others} />}
+            {x.entry && isFreeformId(x.entry.id) ? (
+              // Freeform work: her words, with Edit and Delete (it has no other place listing all of it).
+              <FreeformEntry entry={x.entry} today={today} jk={jk} deviceId={deviceId} />
+            ) : (
+              <>
+                {x.entry && <ResponseView text={x.entry.text} parts={x.entry.parts} />}
+                {x.entry && !x.entry.submitted && <p className="journal-muted">Not submitted</p>}
+                {x.entry && <OtherVersions others={x.entry.others} />}
+              </>
+            )}
             {x.learned && <LearnedInReadBack day={x.learned} />}
           </details>
           )}

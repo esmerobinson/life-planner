@@ -22,6 +22,8 @@ import { cardTitle, OtherVersions, ResponseView } from "./ResponseView";
 import { useDbChanges } from "./useJournalKey";
 import { HighlightsProvider, hlRoot, HlText } from "./Highlights";
 import { moreOffsets } from "../../journal/highlights";
+import { isFreeformId } from "../../journal/freeform";
+import { FreeformAdd, FreeformEntry } from "./FreeformWork";
 
 export const REPLACE_QUESTION = "Replace your exercise cards?";
 /** Said with the question only when progress would be lost (a done card's id isn't in the new file). */
@@ -48,7 +50,7 @@ const READ_PROBLEM = "The exercise cards couldn't be read. Try again.";
 /** Each book's title by track id (a set with one untitled book: none shown). */
 const TrackTitles = createContext<ReadonlyMap<string, string>>(new Map());
 /** What "Edit" on today's answer needs (review I4). */
-const EditContext = createContext<{ jk: JournalKey; today: ISODate; deviceId: string; onProblem: (p: string) => void } | null>(null);
+const EditContext = createContext<{ jk: JournalKey; today: ISODate; deviceId: string; todayId?: string; onProblem: (p: string) => void } | null>(null);
 /** On today's submitted answer: change it (a new version; the earlier one stays). */
 export const EDIT_ANSWER = "Edit";
 
@@ -250,7 +252,8 @@ export function MentalHealthExercise({ jk, today, deviceId }: { jk: JournalKey; 
   const restarts = asking && progress ? replacingRestarts(progress.marks, asking) : false;
   const titles = useMemo(() => new Map((set?.tracks ?? []).filter((t) => t.title).map((t) => [t.id, t.title])), [set]);
 
-  const editing = useMemo(() => ({ jk, today, deviceId, onProblem: setProblem }), [jk, today, deviceId]);
+  const todayId = plan?.today.card.id;
+  const editing = useMemo(() => ({ jk, today, deviceId, todayId, onProblem: setProblem }), [jk, today, deviceId, todayId]);
   const wanted = (location.state as { highlight?: { card: string; key: string } } | null)?.highlight;
   useEffect(() => {
     if (!wanted || !set) return;
@@ -362,6 +365,8 @@ export function MentalHealthExercise({ jk, today, deviceId }: { jk: JournalKey; 
           </div>
         </>
       )}
+      {/* Her own work for today or an earlier day (provisional placement: above Past exercises). */}
+      {cards !== null && <FreeformAdd jk={jk} today={today} deviceId={deviceId} todayId={todayId} />}
       {/* Today's too (Esme, 2026-11-04: "I submitted … but cant see it in past exercises"). */}
       <PastExercises past={responses} cards={set?.cards ?? []} />
       {plan && books.length > 0 && (
@@ -577,6 +582,19 @@ function PastExercises({ past, cards }: { past: ExerciseResponse[]; cards: Exerc
 function PastExercise({ entry, card }: { entry: ExerciseResponse; card: ExerciseCard | null }) {
   const [open, setOpen] = useState(false);
   const book = useContext(TrackTitles).get(card?.track ?? "");
+  const ctx = useContext(EditContext);
+  if (isFreeformId(entry.id)) {
+    // Freeform work: its title, then her words with Edit and Delete (always there while listed,
+    // so closing the fold mid-edit loses nothing).
+    return (
+      <details>
+        <summary>{`${longDate(entry.date)} · ${entry.theme}`}</summary>
+        <div className="exercise-card exercise-boxed">
+          <FreeformEntry entry={entry} today={ctx?.today ?? entry.date} jk={ctx?.jk} deviceId={ctx?.deviceId} todayId={ctx?.todayId} />
+        </div>
+      </details>
+    );
+  }
   return (
     <details onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>{`${longDate(entry.date)} · ${cardTitle(entry, book, card !== null)}`}</summary>

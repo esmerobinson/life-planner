@@ -18,6 +18,8 @@ import { exerciseDoneDays } from "../journal/rows";
 import { workbookProgress } from "../farm/earning";
 import { forgetJournalFacts, readJournalFacts } from "../farm/journalFacts";
 import { cardTitle } from "../ui/journal/ResponseView";
+import { loadJournalDocs } from "../search/journalSearch";
+import { searchJournal } from "../search/search";
 import { FAKE_CARD_TEXT_BOOKS } from "../test/exerciseCards";
 import { confirmedDevice, keyFor } from "../test/journalKey";
 
@@ -185,6 +187,15 @@ describe("editing and deleting", () => {
   it("only freeform work is deleted here", async () => {
     await expect(deleteFreeform(jk, YESTERDAY, ME, "b-001", "Pretend")).rejects.toThrow();
   });
+});
+
+it("journal search finds it by its title and by its words; a deleted one isn't found", async () => {
+  const id = await addFreeform(jk, YESTERDAY, ME, "Pretend Zephyrine notes", "Pretend Quillon words");
+  const docs = await loadJournalDocs(jk, TODAY);
+  expect(searchJournal(docs, "zephyrine", TODAY).map((h) => h.title)).toEqual(["Mental health exercise · Pretend Zephyrine notes"]);
+  expect(searchJournal(docs, "quillon", TODAY)).toHaveLength(1);
+  await deleteFreeform(jk, YESTERDAY, ME, id, "Pretend Zephyrine notes");
+  expect(searchJournal(await loadJournalDocs(jk, TODAY), "zephyrine", TODAY)).toEqual([]);
 });
 
 describe("her workbook is never moved on", () => {
