@@ -3,8 +3,9 @@ import { expect, test, type Page } from "@playwright/test";
 /* Three asks from Esme, 30 Nov 2026, at the phone's 390 and the Mac's 1280. FICTIONAL data only.
    1. BUG: "the add task thing still doesn't reliably add if I select today from the small box (no
       drop down) and press add". Several in a row: the Today chip stays after Add (only the words
-      clear), so every one is pinned to today and on Today; a chip tapped straight after an Add
-      survives that add's save; closing the box clears the kept chip.
+      clear), so every one is pinned to today and on Today; the chips are one choice (No day ·
+      Today · Tomorrow), so tapping Today again never turns it off; a chip tapped straight after
+      an Add survives that add's save; closing the box clears the kept chip.
    2. A habit linked to a routine step shows in Today's routine instead of Home's Today list;
       "Add a habit to my routine" in Edit routine does it; removing the step brings it back.
    3. A step can be on certain days (M T W T F S S); on other days it doesn't show or count.
@@ -108,6 +109,28 @@ for (const width of [390, 1280]) {
       // Opened again: the kept chip has gone.
       await page.getByRole("button", { name: "Add", exact: true }).click();
       await expect(sheet(page).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+    });
+
+    test("No day · Today · Tomorrow is one choice: Today tapped before every add stays Today; No day clears it", async ({ page }) => {
+      await home(page, width);
+      await page.getByRole("button", { name: "Add", exact: true }).click();
+      for (const t of ["Pretend tapped one", "Pretend tapped two", "Pretend tapped three"]) {
+        await sheet(page).getByRole("button", { name: "Today" }).click();
+        await expect(sheet(page).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+        await box(page).fill(t);
+        await sheet(page).getByRole("button", { name: "Add to Inbox" }).click();
+        await expect(box(page)).toHaveValue("");
+      }
+      await sheet(page).getByRole("button", { name: "No day" }).click();
+      await expect(sheet(page).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+      await box(page).fill("Pretend no day");
+      await box(page).press("Enter");
+      await expect(sheet(page).getByRole("status")).toHaveText("Added");
+      await shoot(page, `no-day-chip-${width}`);
+      await closeAdd(page, width);
+      const by = new Map((await allRows(page, "items")).map((i) => [i.title, i.pinnedDate]));
+      for (const t of ["Pretend tapped one", "Pretend tapped two", "Pretend tapped three"]) expect(by.get(t)).toBe(DAY);
+      expect(by.get("Pretend no day")).toBeUndefined();
     });
 
     test("bug: type, tap Today, Add, then tap Tomorrow at once for the next: each keeps its day", async ({ page }) => {

@@ -8,10 +8,10 @@ import { SAVE_ERROR } from "./messages";
 /*
  * One-tap quick add (Esme, 2026-11-17: "Adding a to do should be very easy on the phone app"; her
  * yes to the proposal). One box, the keyboard already up; Return saves it as a to-do in the Inbox
- * and the box is ready for the next one. Small optional chips: Today and Tomorrow pin it to that
- * day ("Do it on") and stay chosen for the next one until the box closes or the day ends, Time
+ * and the box is ready for the next one. Small optional chips, one choice like radio buttons: No
+ * day, Today and Tomorrow ("Do it on"; a tap always chooses, never un-chooses); the day stays chosen for the next one until the box closes or the day ends, Time
  * gives it the to-do's time on that day (one to-do only). "More options" opens the full
- * Add form. WORDING PROVISIONAL (for Esme / Design): "What's on your mind?", "Today", "Tomorrow",
+ * Add form. WORDING PROVISIONAL (for Esme / Design): "What's on your mind?", "No day", "Today", "Tomorrow",
  * "Time", "Added", "More options", the Add button (named "Add to Inbox" for screen readers, as
  * the round + is already "Add"). The "Added" line's look is a placeholder; the Add button's
  * place (just after the box, on its row) is provisional for Design.
@@ -219,8 +219,14 @@ export function QuickCapture({
     });
   }
 
-  function chooseDay(day: Exclude<QuickDay, null>) {
-    change((d) => ({ ...d, day: d.day === day ? null : day }));
+  /**
+   * The day chips are one choice, like radio buttons (30 Nov 2026): a tap on Today or Tomorrow
+   * always chooses it, never takes it off (so a habit of tapping Today for each to-do can't undo
+   * the day kept from the last add); No day clears it. No day also takes the time off (a time
+   * needs a day).
+   */
+  function chooseDay(day: QuickDay) {
+    change((d) => (day === null ? { ...d, day: null, timeOn: false, time: "" } : { ...d, day }));
   }
 
   function toggleTime() {
@@ -284,6 +290,9 @@ export function QuickCapture({
         </button>
       </div>
       <div className="quick-capture-chips" role="group" aria-label="When">
+        <button type="button" aria-pressed={draft.day === null} onClick={() => chooseDay(null)}>
+          No day
+        </button>
         <button type="button" aria-pressed={draft.day === "today"} onClick={() => chooseDay("today")}>
           Today
         </button>

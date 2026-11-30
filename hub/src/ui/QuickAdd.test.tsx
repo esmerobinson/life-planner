@@ -308,11 +308,16 @@ describe("QuickAdd: Do it on", () => {
     expect(it.due).toBeUndefined();
   });
 
-  it("tapping the chosen one again, or clearing the day, leaves it with no day", async () => {
+  it("one choice like radio buttons: tapping Today twice keeps Today; No day, or clearing the day, leaves it with no day", async () => {
     render(<QuickAdd today={TODAY} onAdded={vi.fn()} />);
+    expect(pill("No day")).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(pill("Today"));
     await userEvent.click(pill("Today"));
+    expect(pill("Today")).toHaveAttribute("aria-pressed", "true");
+    expect(pill("No day")).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(pill("No day"));
     expect(pill("Today")).toHaveAttribute("aria-pressed", "false");
+    expect(pill("No day")).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(pill("Tomorrow"));
     fireEvent.change(within(doItOn()).getByLabelText("Another day"), { target: { value: "" } });
     expect(pill("Tomorrow")).toHaveAttribute("aria-pressed", "false");
