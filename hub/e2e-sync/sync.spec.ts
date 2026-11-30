@@ -264,6 +264,10 @@ test("meetings: added on one device, edited and deleted, through the real server
   await form.getByLabel("Starts").fill("11:00");
   await form.getByLabel("Where").fill("Pretend Clinic");
   await form.getByRole("button", { name: "Add meeting" }).click();
+  // The panel closes by going back from ?open=new-meeting: let that finish before moving on, or
+  // the next page load is cancelled by it.
+  await expect(form).toBeHidden();
+  await expect(a).toHaveURL(/\/$/);
   await expect.poll(async () => (await readStore(a, "meetings")).length).toBe(1);
   await syncNow(a);
 
