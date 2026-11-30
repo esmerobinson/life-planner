@@ -7,7 +7,7 @@ import {
 } from "../../journal/freeform";
 import { AutoGrowTextarea } from "../useAutoGrow";
 import { FREEFORM_WORDS as W } from "./freeformWording";
-import { OtherVersions } from "./ResponseView";
+import { ALSO_SUBMITTED, EARLIER_VERSION, UNSENT_DRAFT, whenWritten } from "./ResponseView";
 
 // Freeform work on the Mental health exercise tab (journal/freeform.ts): her own work for today
 // or one of the 7 days before it, with a title and her words. Nothing is saved until Save; a save
@@ -197,7 +197,8 @@ export function FreeformText({ text }: { text: string }) {
 
 /**
  * One freeform entry opened (Past exercises, Read back): her words, Edit and Delete (Delete asks
- * first), then any earlier version. Without `jk` and `deviceId` it is read-only.
+ * first), then any other version, under the same lines as an answer's (ResponseView.OtherVersions).
+ * Without `jk` and `deviceId` it is read-only.
  */
 export function FreeformEntry({
   entry, today, jk, deviceId, todayId,
@@ -265,7 +266,12 @@ export function FreeformEntry({
         </div>
       ))}
       {problem && <p role="alert">{problem}</p>}
-      <OtherVersions others={entry.others} />
+      {entry.others.map((o, i) => (
+        <div key={i}>
+          <p className="journal-muted">{`${o.earlier ? EARLIER_VERSION : o.submitted ? ALSO_SUBMITTED : UNSENT_DRAFT} · ${whenWritten(o.at)}`}</p>
+          <FreeformText text={o.text} />
+        </div>
+      ))}
     </>
   );
 }
