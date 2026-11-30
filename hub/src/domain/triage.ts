@@ -235,16 +235,21 @@ function pace(items: Item[], goals: Goal[], today: ISODate) {
 /**
  * Today's list exactly as Home shows it (TodayPanel; the farm reads it too): the picks from
  * the active goals' pace (kept for the day as `frozen` says), with what was ticked off today
- * kept as withTickedOff says.
+ * kept as withTickedOff says. `inRoutine`: the habits shown in Today's routine instead, left out
+ * of the rhythm.
  */
 export function todayList(
   items: Item[],
   goals: Goal[],
   today: ISODate,
   frozen?: TodayFill,
+  inRoutine?: ReadonlySet<string>,
 ): { rhythm: Item[]; picks: Item[]; alsoDue: Item[]; doneToday: Item[] } {
   const { active, done } = pace(items, goals, today);
-  return withTickedOff(pickToday(items, active, today, done, frozen), items, today);
+  const list = withTickedOff(pickToday(items, active, today, done, frozen), items, today);
+  // Habits shown in Today's routine instead (domain/dailyRoutine.ts routineHabitIds, the one
+  // rule; Esme, 30 Nov 2026), ticked or not. Only where they show: nothing else changes.
+  return inRoutine && inRoutine.size > 0 ? { ...list, rhythm: list.rhythm.filter((i) => !inRoutine.has(i.id)) } : list;
 }
 
 /**

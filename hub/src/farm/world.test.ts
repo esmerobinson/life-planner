@@ -179,6 +179,19 @@ describe("Today's list finished", () => {
     expect(todayListFinished([t({ recur: ["wed"], doneDates: [T] })], [], T)).toBe(true); // 4 Nov 2026 is a Wednesday
   });
 
+  it("a habit shown in Today's routine instead isn't on the list Home shows, so it isn't needed (30 Nov 2026)", () => {
+    const routineHabit = t({ id: "h-in-routine", recur: ["wed"] });
+    const done = t({ pinnedDate: T, status: "done", completedAt: T });
+    expect(todayListFinished([done, routineHabit], [], T)).toBe(false);
+    expect(todayListFinished([done, routineHabit], [], T, undefined, new Set(["h-in-routine"]))).toBe(true);
+    // Only the routine habit ticked (through its step): nothing on Home's list was ticked.
+    expect(todayListFinished([{ ...routineHabit, doneDates: [T] }], [], T, undefined, new Set(["h-in-routine"]))).toBe(false);
+    // Not until the routine's steps are read.
+    const kept = { loaded: true, frozen: undefined };
+    expect(todayListFinishedOnceRead(kept, [done, routineHabit], [], T, { loaded: false, ids: new Set(["h-in-routine"]) })).toBe(false);
+    expect(todayListFinishedOnceRead(kept, [done, routineHabit], [], T, { loaded: true, ids: new Set(["h-in-routine"]) })).toBe(true);
+  });
+
   it("a backlog: the list as it stood at the start of the day counts, not the refills (review C1)", () => {
     // Fictional: 10 open to-dos and a habit for today. Home shows 4 picks; ticking one refills it.
     let items: Item[] = [...Array.from({ length: 10 }, () => t({})), t({ recur: ["wed"] })];

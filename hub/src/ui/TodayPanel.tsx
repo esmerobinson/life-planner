@@ -9,6 +9,7 @@ import { ShellContext } from "./shellContext";
 import { TaskRow } from "./TaskRow";
 import { useHubData } from "./useHubData";
 import { useTodayFill } from "./useTodayFill";
+import { useRoutineHabitIds } from "./useRoutineHabits";
 
 /**
  * Today's list, on Home (there is no separate Today page since 2026-11-04). `lead` comes first
@@ -42,10 +43,15 @@ export function TodayPanel({
   // With sync on they are kept only after this session's first FULL sync of the day (I2, R-M1);
   // until then the list is worked out as it stands (provisional).
   const kept = useTodayFill(today);
-  const { rhythm, picks, alsoDue, doneToday } = useMemo(
-    () => todayList(items, goals, today, kept.frozen),
-    [items, goals, today, kept.frozen],
+  // A habit in Today's routine shows there instead (Esme, 30 Nov 2026). Until the routine's steps
+  // are read the habits wait, so one never shows here for a moment and then jumps away.
+  const routine = useRoutineHabitIds(today, items);
+  const list = useMemo(
+    () => todayList(items, goals, today, kept.frozen, routine.ids),
+    [items, goals, today, kept.frozen, routine.ids],
   );
+  const { picks, alsoDue, doneToday } = list;
+  const rhythm = routine.loaded ? list.rhythm : [];
   // Offline before the day's full sync the picks stay on this device; once that sync is in they
   // are published, or given up for a row another device kept first (re-review R-I1).
   useEffect(() => {
@@ -95,7 +101,7 @@ export function TodayPanel({
     );
   }
 
-  const empty = loaded && rhythm.length + picks.length + alsoDue.length === 0;
+  const empty = loaded && routine.loaded && rhythm.length + picks.length + alsoDue.length === 0;
 
   return (
     <section className="today-panel">

@@ -154,3 +154,34 @@ describe("Today's routine across two devices", () => {
     await expect(mac.prefs.put({ ...tick("d1"), done: "yes" } as never)).rejects.toThrow(/could not be saved/);
   });
 });
+
+// Esme, 30 Nov 2026: a step's days sync like its other fields, and a device on a version from
+// before `days` keeps the field when it edits the step.
+describe("a step's days sync", () => {
+  it("days set on one device reach the other; an older version's edit (title only) keeps them", async () => {
+    const server = new FakeSyncServer(TOKEN);
+    const mac = await device();
+    const phone = await device();
+    const { setRoutineStepDays } = await import("../data/dailyRoutineRepo");
+    await setRoutineStepDays("d10", ["sun", "mon"], mac);
+    await ok(mac, server);
+    await ok(phone, server);
+    expect(((await phone.prefs.get(stepRowId("d10"))) as RoutineStepRow).days).toEqual(["mon", "sun"]);
+    // An older version writes back the stored row with only its change (patchStep): simulated by
+    // a rename through the same path, which never names `days`.
+    await new Promise((r) => setTimeout(r, 5));
+    await updateRoutineStep("d10", { title: "Pretend bed" }, phone);
+    await ok(phone, server);
+    await ok(mac, server);
+    expect(await mac.prefs.get(stepRowId("d10"))).toMatchObject({ title: "Pretend bed", days: ["mon", "sun"] });
+    // An older version reads the row (unknown field allowed) and shows the step every day.
+    const older = routineSteps([{ id: stepRowId("d10"), title: "Pretend bed" }]).find((s) => s.id === "d10")!;
+    expect(older.days).toBeNull();
+    // Back to the default: null syncs too.
+    await new Promise((r) => setTimeout(r, 5));
+    await setRoutineStepDays("d10", null, mac);
+    await ok(mac, server);
+    await ok(phone, server);
+    expect(((await phone.prefs.get(stepRowId("d10"))) as RoutineStepRow).days).toBeNull();
+  });
+});
