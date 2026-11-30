@@ -172,3 +172,25 @@ button.add-fab {
 .quick-capture-add {
   flex: none;
 }
+
+/* "Repeats" (2026-11-25, RepeatFields.tsx), in Add and in the side panel's Change how it repeats:
+   "On these days" or "Times a week, any day". Built from what exists: the soft pills
+   (button[aria-pressed]) for the choice, the form's check boxes and select. Their grouping and
+   place are NEW and undecided, so a placeholder (magenta outline, system font, no motion) until
+   Design places them. Gaps reuse the spacing tokens. */
+.repeat-choice {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 2px;
+  font-family: system-ui, sans-serif;
+}
+.repeat-choice-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.repeat-change {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-buttons);
+}

@@ -5,7 +5,7 @@ import { pictureIds, shownPictureIds } from "../domain/page";
 import { deferBinPhotos, noteRemovedPhotos, purgeAllowed, sweepIn } from "./photoPurge";
 import { addDays, isValidISODate, mondayOf, monthOf } from "../domain/dates";
 import { plannedFromLastMonth } from "../domain/goalCounts";
-import { isHabit, withDoneDate, withoutDoneDate } from "../domain/habits";
+import { isHabit, validPerWeek, withDoneDate, withoutDoneDate } from "../domain/habits";
 import { milestoneTask } from "../domain/milestones";
 import { noteSessionTicks } from "./sessionTicks";
 import {
@@ -22,7 +22,7 @@ export * from "./meetingsRepo";
 import { meetingTombstone } from "./meetingsRepo";
 import {
   AREA_IDS, type AreaId, type BookStatus, type CountSource, type FileRow, type Goal, type ISODate, type Item, type Milestone, type MonthGoal,
-  type Session,
+  type Session, type Weekday, WEEKDAYS,
 } from "../domain/types";
 
 export async function createItem(
@@ -821,6 +821,29 @@ export async function repeatAgain(id: string, today: ISODate): Promise<void> {
     const { completedAt: _c, ...open } = item;
     const base: Item = item.status === "done" ? { ...open, status: "open" } : item;
     await db.items.put({ ...withStash({ ...base, recur: parked }, "task", task), touchedAt: today });
+  });
+}
+
+/** How a habit repeats: on these days, or N times a week on any days. */
+export type RepeatChoice = { days: Weekday[] } | { perWeek: number };
+
+/**
+ * Changes how an open habit repeats, keeping its done days (its history): on these days (perWeek
+ * goes), or N times a week, any day (its days stay, as the days an older app version shows it
+ * on; types.ts perWeek). Throws on no days or an N outside 1–7. Does nothing to what is not an
+ * open habit.
+ */
+export async function setRepeat(id: string, choice: RepeatChoice, today: ISODate): Promise<void> {
+  if ("days" in choice ? choice.days.length === 0 : !validPerWeek(choice.perWeek)) throw new Error("not a repeat");
+  await db.transaction("rw", db.items, db.syncMeta, async () => {
+    const item = await db.items.get(id);
+    if (!item || !isHabit(item) || item.status !== "open") return;
+    if ("days" in choice) {
+      const { perWeek: _p, ...rest } = item;
+      await db.items.put({ ...rest, recur: WEEKDAYS.filter((d) => choice.days.includes(d)), touchedAt: today });
+    } else {
+      await db.items.put({ ...item, perWeek: choice.perWeek, touchedAt: today });
+    }
   });
 }
 

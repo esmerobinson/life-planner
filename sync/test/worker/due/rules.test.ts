@@ -296,3 +296,32 @@ describe("Due reminder rules", () => {
     expect(run(items, COUNT_WINDOW)).toEqual(run(items, COUNT_WINDOW));
   });
 });
+
+describe("N times a week, any day (2026-11-25)", () => {
+  // MORNING is Monday 16 November; the app works out `weekDone` (sessions before today, this week).
+  const ALL = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  const weekly = (id: string, p: Partial<DueItem> = {}) => todo(id, { recur: ALL, perWeek: 1, weekDone: 0, ...p });
+
+  it("counted while the week isn't met and it isn't done today", () => {
+    const list = run([
+      weekly("open"),
+      weekly("twice", { perWeek: 2, weekDone: 1 }),
+      weekly("met", { weekDone: 1 }),
+      weekly("metTwice", { perWeek: 2, weekDone: 2 }),
+      weekly("doneToday", { doneToday: true }),
+      // Its kept days don't decide: Saturday-only, still on today.
+      weekly("satDays", { recur: ["sat"] }),
+    ], COUNT_WINDOW);
+    expect(countOf(list)!.title).toBe(countTitle(3));
+  });
+
+  it("Remind me goes off while the week isn't met, never once it is", () => {
+    const list = run([weekly("on", { remindAt: "22:00" }), weekly("met", { weekDone: 1, remindAt: "22:00" })]);
+    expect(keys(list.filter((r) => r.kind === "own"))).toEqual(["esmeworld-20261116-r-on"]);
+  });
+
+  it("a broken perWeek is read by its days", () => {
+    const list = run([weekly("odd", { perWeek: 9, recur: ["tue"] })], COUNT_WINDOW);
+    expect(countOf(list)).toBeUndefined();
+  });
+});

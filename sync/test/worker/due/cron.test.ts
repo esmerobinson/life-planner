@@ -527,3 +527,25 @@ describe("Due reminders: calmer (20 Nov): one count, Remind me, sunset", () => {
     expect(Date.parse(cal.dueAt as string)).toBe(Math.floor(expected / 60_000) * 60_000);
   });
 });
+
+describe("N times a week, any day (2026-11-25)", () => {
+  const ALL = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  // Wednesday 18 November 2026; its week began Monday the 16th.
+  const WED_COUNT = at("2026-11-18T13:30:00");
+
+  it("the count and Remind me count it until the week's sessions are done, from the rows in D1", async () => {
+    await put([
+      { table: "prefs", data: prefsRow() },
+      { table: "items", data: todo("open", { recur: ["sat"], perWeek: 1, remindAt: "22:00", doneDates: ["2026-11-14"] }) },
+      { table: "items", data: todo("twice", { recur: ALL, perWeek: 2, doneDates: ["2026-11-16"] }) },
+      { table: "items", data: todo("met", { recur: ALL, perWeek: 1, remindAt: "22:00", doneDates: ["2026-11-17"] }) },
+    ], WED_COUNT - 60_000);
+    await runAt(WED_COUNT);
+    const keys = activeKeys();
+    expect(keys).toContain("esmeworld-20261118-r-open");
+    expect(keys.some((k) => k.endsWith("-r-met"))).toBe(false);
+    // "open" has its own reminder; "twice" is the one left to count.
+    expect(due.active().find((r) => keyOf(r.id).endsWith("-count"))!.title).toBe(countTitle(1));
+  });
+});
+

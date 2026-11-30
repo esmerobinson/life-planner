@@ -77,6 +77,13 @@ export interface DueItem {
   hiddenOn?: string;
   completedAt?: string;
   recur?: string[];
+  /**
+   * "N times a week, any day" (hub/src/domain/habits.ts perWeek): 1–7. Then the habit is on
+   * Today every day of the week until `weekDone` reaches it, whatever its `recur` days.
+   */
+  perWeek?: number;
+  /** For an N-a-week habit: its sessions this week (Monday to Sunday) on days before today. */
+  weekDone?: number;
   time?: string;
   /** A habit ticked today (today is in its doneDates). */
   doneToday?: boolean;
@@ -159,6 +166,12 @@ function shortTitle(t: string): string {
 }
 
 const isHabit = (it: DueItem) => (it.recur?.length ?? 0) > 0;
+const flexible = (it: DueItem) =>
+  typeof it.perWeek === "number" && Number.isInteger(it.perWeek) && it.perWeek >= 1 && it.perWeek <= 7;
+
+/** A habit on `weekday`'s Today: its weekdays, or (N a week) until the week's N are done. */
+const habitOnToday = (it: DueItem, weekday: string) =>
+  flexible(it) ? (it.weekDone ?? 0) < it.perWeek! : it.recur!.includes(weekday);
 const isOpenTodo = (it: DueItem) => it.kind === "task" && it.status === "open" && it.title.trim() !== "";
 const hasTime = (it: DueItem) => it.time !== undefined && HHMM.test(it.time);
 
@@ -223,7 +236,7 @@ export function wantedReminders({ items, prefs, now, tickedToday: ticked, fill, 
   const kept = new Set(fill?.ids ?? []);
   const onToday = (it: DueItem): boolean => {
     if (!isOpenTodo(it) || it.hiddenOn === day) return false;
-    if (isHabit(it)) return it.areaId !== "inbox" && it.recur!.includes(weekday) && it.doneToday !== true;
+    if (isHabit(it)) return it.areaId !== "inbox" && habitOnToday(it, weekday) && it.doneToday !== true;
     // A project whose session for today is ticked is crossed out (unless another is planned).
     if (it.sessionDoneToday === true && it.sessionPlannedToday !== true) return false;
     if (it.pinnedDate === day || it.sessionPlannedToday === true) return true;

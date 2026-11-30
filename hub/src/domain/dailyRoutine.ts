@@ -19,8 +19,8 @@
 //     The keyword links were suggested once, on some device: never again, on any device.
 //     Suggested links (and this marker) are stamped 1, so a real edit always wins over them.
 
-import { doneToday, isHabit } from "./habits";
-import { isValidISODate, weekdayOf } from "./dates";
+import { doneToday, habitOnDay, isFlexible, isHabit } from "./habits";
+import { isValidISODate } from "./dates";
 import type { ISODate, Item } from "./types";
 
 export const STEP_PREFIX = "routine-step:";
@@ -155,11 +155,17 @@ export function routineSteps(rows: readonly RoutineStepRow[]): RoutineStep[] {
 /** A habit a step can link to: a live recurring to-do. */
 export const isLinkableHabit = (it: Item) => isHabit(it) && it.status === "open";
 
-/** Every day of the week: the only habits a step is ever linked to automatically. */
-export const isDailyHabit = (it: Item) => isLinkableHabit(it) && new Set(it.recur).size === 7;
+/**
+ * Every day of the week: the only habits a step is ever linked to automatically. Never an
+ * N-times-a-week habit (its seven days are only kept for older app versions).
+ */
+export const isDailyHabit = (it: Item) => isLinkableHabit(it) && !isFlexible(it) && new Set(it.recur).size === 7;
 
-/** A linked habit counts for the step on `day` only when it is scheduled that day. */
-const scheduledOn = (it: Item, day: ISODate) => it.recur?.includes(weekdayOf(day)) ?? false;
+/**
+ * A linked habit counts for the step on `day` only when it is on that day's list: its weekdays,
+ * or (N a week) every day until the week's N are done (domain/habits.ts habitOnDay).
+ */
+const scheduledOn = (it: Item, day: ISODate) => habitOnDay(it, day);
 
 /**
  * Links to suggest (once: the caller checks the marker): for each default step with NO stored

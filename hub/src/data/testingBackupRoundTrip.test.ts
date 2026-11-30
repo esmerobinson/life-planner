@@ -32,6 +32,12 @@ const items: Item[] = [
     createdAt: "2026-10-01", touchedAt: "2026-10-01", recur: ["mon", "wed"], doneDates: ["2026-10-05", "2026-10-07"],
     order: 2.5, milestone: false, pinnedDate: "2026-10-08", weekOf: "2026-10-05",
   },
+  {
+    // "N times a week, any day": perWeek with the days an older app version shows it on.
+    id: "flex", kind: "task", title: "Pretend weekly habit", links: [], areaId: "art", priority: 2, status: "open",
+    createdAt: "2026-10-01", touchedAt: "2026-10-01", recur: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], perWeek: 1,
+    doneDates: ["2026-10-10"],
+  },
   { id: "binned", kind: "task", title: "Pretend binned", links: [], areaId: "admin", priority: 2, status: "deleted",
     deletedAt: "2026-10-09", createdAt: "2026-10-01", touchedAt: "2026-10-09" },
   { id: "gone", kind: "task", title: "", links: [], areaId: "admin", priority: 2, status: "purged",

@@ -37,7 +37,7 @@ export function CompletedThisWeek({ today, week }: { today: ISODate; week?: ISOD
             <li key={r.key} className="strip no-tick did-entry">
               <div className="strip-body">
                 <div className="strip-title">{r.project ? `${r.project}: ${r.todo}` : r.todo}</div>
-                <div className="strip-meta">{`${dayLabel(r.on, today)} · ${r.areaLabel}`}</div>
+                <div className="strip-meta">{`${dayLabel(r.on, today)} · ${r.areaLabel}${r.count ? ` · ${r.count}` : ""}`}</div>
                 {r.note && <p className="did-note">{r.note}</p>}
                 {r.files.length > 0 && <div className="strip-meta">{r.files.map((f) => f.name).join(", ")}</div>}
               </div>

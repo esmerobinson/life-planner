@@ -4,7 +4,7 @@
 // "Completed this week", and the folder a file is copied into on the Mac.
 
 import { addDays, isValidISODate, mondayOf } from "./dates";
-import { isHabit } from "./habits";
+import { HABIT_WORDS, isFlexible, isHabit, perWeek, weekProgress } from "./habits";
 import { isProject } from "./projects";
 import type { AreaId, DidEntry, DidFile, DidPhotos, ISODate, Item } from "./types";
 
@@ -343,12 +343,16 @@ export interface DoneRow {
   note?: string;
   files: DidFile[];
   photos: string[];
+  /** An N-times-a-week habit met that week: the week's count ("1 of 1 this week"). */
+  count?: string;
 }
 
 /**
  * "Completed this week" in the Sunday weekly review: to-dos ticked done in `today`'s week
- * (Monday to Sunday) and project sessions ticked that week, each with its note, newest first.
- * Never habits or ideas. Display only: nothing here ever goes to Together (or anywhere).
+ * (Monday to Sunday) and project sessions ticked that week, each with its note, newest first;
+ * and (2026-11-25) each N-times-a-week habit whose N were done that week, once, on the day it was
+ * met, with the week's count. Never other habits, never ideas. Display only: nothing here ever
+ * goes to Together (or anywhere).
  */
 export function completedInWeek(items: readonly Item[], today: ISODate, areaLabel: (id: AreaId) => string): DoneRow[] {
   const monday = mondayOf(today);
@@ -367,6 +371,14 @@ export function completedInWeek(items: readonly Item[], today: ISODate, areaLabe
     };
   };
   for (const it of items) {
+    const week = live(it) && isFlexible(it) ? weekProgress(it, monday) : undefined;
+    if (week?.met) {
+      const metOn = [...new Set(it.doneDates)].filter(inWeek).sort()[perWeek(it)! - 1]!;
+      rows.push({
+        key: `${it.id}:week`, on: metOn, todo: it.title, area: it.areaId, areaLabel: areaLabel(it.areaId), files: [], photos: [],
+        count: HABIT_WORDS.weekCount(week.done, week.goal),
+      });
+    }
     if (!live(it) || it.kind !== "task" || isHabit(it)) continue;
     if (isProject(it)) {
       for (const s of it.sessions ?? []) if (inWeek(s.doneOn)) rows.push(row(it, s.doneOn, `${it.id}:${s.id}`, s.id));

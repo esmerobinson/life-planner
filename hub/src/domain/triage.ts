@@ -1,7 +1,7 @@
 import type { Goal, ISODate, Item } from "./types";
 import { daysBetween, weekdayOf } from "./dates";
 import { monthlyProgress } from "./progress";
-import { doneToday, isHabit } from "./habits";
+import { doneToday, habitOnDay, isHabit } from "./habits";
 import { doneTodayIndex, isProject, plannedToday } from "./projects";
 import type { TodayFill } from "./todayFill";
 
@@ -130,7 +130,8 @@ function todayParts(items: Item[], goals: Goal[], today: ISODate, thisMonthDone:
   );
   const inbox = (i: Item) => i.areaId === "inbox";
 
-  const rhythm = live.filter((i) => !inbox(i) && i.recur?.includes(wd));
+  // On set days, those weekdays; N a week, every day until the week's N are done (habitOnDay).
+  const rhythm = live.filter((i) => !inbox(i) && habitOnDay(i, today));
   const isRecurring = (i: Item) => (i.recur?.length ?? 0) > 0;
   const pool = live.filter((i) => !isRecurring(i));
 

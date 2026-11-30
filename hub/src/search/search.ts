@@ -6,6 +6,7 @@
 import { BOOK_STATUS_LABEL, isBook } from "../domain/books";
 import { addDays } from "../domain/dates";
 import { dayLabel, shortDate } from "../domain/display";
+import { HABIT_WORDS, isFlexible, weekProgress } from "../domain/habits";
 import { isProject } from "../domain/projects";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
 import { timeLabel } from "../domain/display";
@@ -152,7 +153,10 @@ function itemDoc(it: Item, today: ISODate): Doc {
     group = "todos";
     noun = "to-do";
     // An Inbox item has no type until it is sorted: just "Inbox".
-    meta = it.areaId === "inbox" ? "Inbox" : `To-do · ${area}${it.due ? ` · Due ${dayLabel(it.due, today)}` : ""}${done}`;
+    // An N-times-a-week habit says this week's count ("1 of 1 this week").
+    const week = isFlexible(it) ? weekProgress(it, today) : undefined;
+    const weekLine = week ? ` · ${HABIT_WORDS.weekCount(week.done, week.goal)}` : "";
+    meta = it.areaId === "inbox" ? "Inbox" : `To-do · ${area}${it.due ? ` · Due ${dayLabel(it.due, today)}` : ""}${weekLine}${done}`;
   }
   const notes = plainNotes(it.notes ?? "");
   return {

@@ -7,9 +7,9 @@
 //   - Morning pages count mornings, not words.
 //   - Exercises count days, not cards.
 
-import { addDays, daysBetween, endOfMonth, mondayOf, monthOf, weekdayOf } from "../domain/dates";
+import { daysBetween, endOfMonth, mondayOf, monthOf } from "../domain/dates";
 import { monthHit, type GoalSources } from "../domain/goalCounts";
-import { isHabit } from "../domain/habits";
+import { isHabit, plannedBetween } from "../domain/habits";
 import { milestoneProgress, isSortedTask } from "../domain/progress";
 import { isBook } from "../domain/books";
 import { isProject } from "../domain/projects";
@@ -156,13 +156,11 @@ const nextMonth = (m: string) => {
   return mo === 12 ? `${String(y + 1).padStart(4, "0")}-01` : `${m.slice(0, 5)}${String(mo + 1).padStart(2, "0")}`;
 };
 
-/** Planned sessions of a habit between two days (inclusive), by its weekdays. */
-function planned(it: Item, from: ISODate, to: ISODate): number {
-  const want = new Set(it.recur ?? []);
-  let n = 0;
-  for (let d = from; d <= to; d = addDays(d, 1)) if (want.has(weekdayOf(d))) n++;
-  return n;
-}
+/**
+ * Planned sessions of a habit between two days (inclusive): by its weekdays, or (N times a week,
+ * any day) N in every 7 days (domain/habits.ts plannedBetween).
+ */
+const planned = (it: Item, from: ISODate, to: ISODate): number => plannedBetween(it, from, to);
 
 /** Months from `from`'s month to `to`'s, "YYYY-MM". */
 function monthsBetween(from: ISODate, to: ISODate): string[] {

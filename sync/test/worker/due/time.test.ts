@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appDay, instantOf, isoInZone, isTimeZone, offsetMinutes, parseDueAt, settingsInstant, wallClock, weekdayOf } from "../../../src/due/time";
+import { appDay, instantOf, isoInZone, isTimeZone, offsetMinutes, parseDueAt, mondayOf, settingsInstant, wallClock, weekdayOf } from "../../../src/due/time";
 
 const NY = "America/New_York";
 
@@ -51,6 +51,13 @@ describe("Due reminders: her time zone", () => {
   it("weekdays", () => {
     expect(weekdayOf("2026-11-16")).toBe("mon");
     expect(weekdayOf("2026-11-22")).toBe("sun");
+  });
+
+  it("the Monday of a week (Monday to Sunday)", () => {
+    expect(mondayOf("2026-11-16")).toBe("2026-11-16");
+    expect(mondayOf("2026-11-22")).toBe("2026-11-16");
+    expect(mondayOf("2026-12-02")).toBe("2026-11-30");
+    expect(mondayOf("2027-01-03")).toBe("2026-12-28");
   });
 });
 

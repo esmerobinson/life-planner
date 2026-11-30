@@ -29,7 +29,7 @@ import type { DueMeeting } from "./meetings";
 import { DUE_PREFS_ID, PREFS_TABLE, readDuePrefs } from "./prefs";
 import { reconcile, type CancelLog, type RunReport } from "./reconcile";
 import { dayToken, wantedReminders, type DueItem, type TodayPicks } from "./rules";
-import { addDays, appDay, instantOf, isoInZone, weekdayOf } from "./time";
+import { addDays, appDay, instantOf, isoInZone, mondayOf, weekdayOf } from "./time";
 
 /** Workers allow 50 subrequests per invocation; this leaves room. */
 export const MAX_CALLS_PER_RUN = 40;
@@ -90,7 +90,9 @@ const PREFS_SQL = "SELECT data FROM rows WHERE tbl = ?1 AND id = ?2";
 // anything pinned for today or tomorrow, anything due by tomorrow, a project with a session
 // planned for today, and the day's kept picks on Today (the today-fill row's ids); only the
 // fields the rules need; those with a reminder of their own first (see MAX_ITEM_ROWS).
-// ?1 today, ?2 tomorrow, ?3 the limit, ?4 today's weekday ("mon"), ?5 the today-fill row's id.
+// ?1 today, ?2 tomorrow, ?3 the limit, ?4 today's weekday ("mon"), ?5 the today-fill row's id,
+// ?6 this week's Monday. A habit done N times a week, any day (`perWeek` 1–7) is on Today every
+// day until the week's N were done before today, whatever its days (hub/src/domain/habits.ts).
 const ITEMS_SQL = `
 SELECT id,
   json_extract(data, '$.title') AS title,
@@ -102,6 +104,8 @@ SELECT id,
   json_extract(data, '$.pinnedDate') AS pinnedDate,
   json_extract(data, '$.hiddenOn') AS hiddenOn,
   json_extract(data, '$.recur') AS recur,
+  json_extract(data, '$.perWeek') AS perWeek,
+  (SELECT COUNT(DISTINCT value) FROM json_each(rows.data, '$.doneDates') WHERE value >= ?6 AND value < ?1) AS weekDone,
   json_extract(data, '$.time') AS time,
   json_extract(data, '$.remindAt') AS remindAt,
   EXISTS (SELECT 1 FROM json_each(rows.data, '$.doneDates') WHERE value = ?1) AS doneToday,
@@ -113,7 +117,10 @@ WHERE tbl = 'items' AND json_valid(data)
   AND json_extract(data, '$.kind') = 'task'
   AND json_extract(data, '$.status') = 'open'
   AND ((json_array_length(data, '$.recur') > 0
-        AND EXISTS (SELECT 1 FROM json_each(rows.data, '$.recur') WHERE value = ?4)
+        AND (CASE WHEN json_type(data, '$.perWeek') = 'integer' AND json_extract(data, '$.perWeek') BETWEEN 1 AND 7
+             THEN (SELECT COUNT(DISTINCT value) FROM json_each(rows.data, '$.doneDates') WHERE value >= ?6 AND value < ?1)
+                  < json_extract(data, '$.perWeek')
+             ELSE EXISTS (SELECT 1 FROM json_each(rows.data, '$.recur') WHERE value = ?4) END)
         AND NOT EXISTS (SELECT 1 FROM json_each(rows.data, '$.doneDates') WHERE value = ?1))
        OR (COALESCE(json_array_length(data, '$.recur'), 0) = 0
            AND (json_extract(data, '$.pinnedDate') IN (?1, ?2) OR json_extract(data, '$.due') <= ?2
@@ -149,6 +156,8 @@ interface ItemRow {
   pinnedDate: unknown;
   hiddenOn: unknown;
   recur: unknown;
+  perWeek: unknown;
+  weekDone: unknown;
   time: unknown;
   remindAt: unknown;
   doneToday: number;
@@ -233,6 +242,8 @@ function toItem(r: ItemRow): DueItem | null {
     pinnedDate: str(r.pinnedDate),
     hiddenOn: str(r.hiddenOn),
     recur: weekdays(r.recur),
+    ...(typeof r.perWeek === "number" ? { perWeek: r.perWeek } : {}),
+    ...(typeof r.weekDone === "number" ? { weekDone: r.weekDone } : {}),
     time: str(r.time),
     remindAt: str(r.remindAt),
     doneToday: r.doneToday === 1,
@@ -276,7 +287,7 @@ async function readItems(
 ): Promise<{ items: DueItem[]; ticked: boolean; fill?: TodayPicks; meetings: DueMeeting[] }> {
   const fillId = `today-fill:${day}`;
   const [items, ticked, fill, meetings] = await db.batch([
-    db.prepare(ITEMS_SQL).bind(day, addDays(day, 1), MAX_ITEM_ROWS, weekdayOf(day), fillId),
+    db.prepare(ITEMS_SQL).bind(day, addDays(day, 1), MAX_ITEM_ROWS, weekdayOf(day), fillId, mondayOf(day)),
     db.prepare(TICKED_SQL).bind(day),
     db.prepare(FILL_SQL).bind(fillId),
     db.prepare(MEETINGS_SQL).bind(day, addDays(day, 1), addDays(day, 2), MAX_MEETING_ROWS),

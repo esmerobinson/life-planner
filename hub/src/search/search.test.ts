@@ -233,3 +233,13 @@ describe("What I did notes (2026-11-19)", () => {
     expect(searchIndex(index, "binned")).toEqual([]);
   });
 });
+
+describe("N times a week, any day (2026-11-25)", () => {
+  it("found as a to-do; its line says this week's count", () => {
+    const all = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as Item["recur"];
+    const art = item({ title: "Pretend art session", recur: all, perWeek: 1, doneDates: ["2026-11-02"] });
+    const [todos] = searchIndex(buildIndex([art], [], TODAY), "art session");
+    expect(todos!.group).toBe("todos");
+    expect(todos!.hits[0]!.meta).toBe("To-do · Art · 1 of 1 this week");
+  });
+});
