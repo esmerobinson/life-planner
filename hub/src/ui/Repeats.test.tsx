@@ -183,10 +183,12 @@ describe("the Repeating page", () => {
 });
 
 describe("how to get there", () => {
-  it("the footer links include Repeating", async () => {
+  it("Home's Habits tab has Manage repeats (the footer's underlined Repeating link is gone, 25 Nov 2026)", async () => {
     renderApp("/", TODAY);
-    const link = await screen.findByRole("link", { name: "Repeating" });
+    await userEvent.click(await screen.findByRole("tab", { name: "Habits" }));
+    const link = await screen.findByRole("link", { name: "Manage repeats" });
     expect(link).toHaveAttribute("href", "/repeating");
+    expect(screen.queryByRole("link", { name: "Repeating" })).toBeNull();
   });
 
   it("each area's Habits box ends with a Manage repeats link", async () => {

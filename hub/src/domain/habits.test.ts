@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { doneToday, HABIT_WORDS, isHabit, MAX_DONE_DATES, sessions, withDoneDate, withoutDoneDate } from "./habits";
+import { doneToday, HABIT_WORDS, habitGroups, isHabit, MAX_DONE_DATES, sessions, withDoneDate, withoutDoneDate } from "./habits";
 import { addDays } from "./dates";
 import type { Item } from "./types";
 
@@ -63,5 +63,43 @@ describe("habits", () => {
 
   it("the session wording", () => {
     expect(HABIT_WORDS.session("2026-10-28", 20, 28)).toBe("20 of 28 this month");
+  });
+});
+
+describe("habitGroups (Home's Habits tab)", () => {
+  // Wednesday 25 November 2026.
+  const WED = "2026-11-25";
+  const h = (id: string, o: Partial<Item> = {}) => habit({ id, title: `Pretend ${id}`, ...o });
+
+  it("today's habits, then the ones for other days this week, in the order given", () => {
+    const items = [
+      h("daily"),
+      h("tue-thu", { recur: ["tue", "thu"] }),
+      h("wed", { recur: ["wed"] }),
+      h("weekend", { recur: ["sat", "sun"] }),
+    ];
+    const g = habitGroups(items, WED);
+    expect(g.today.map((i) => i.id)).toEqual(["daily", "wed"]);
+    expect(g.otherDays.map((i) => i.id)).toEqual(["tue-thu", "weekend"]);
+    expect(g.flexible).toEqual([]);
+  });
+
+  it("one ticked today on a day it isn't planned for is with today's (as on Today)", () => {
+    const g = habitGroups([h("fri", { recur: ["fri"], doneDates: [WED] })], WED);
+    expect(g.today.map((i) => i.id)).toEqual(["fri"]);
+    expect(g.otherDays).toEqual([]);
+  });
+
+  it("only active habits: not one-offs, ideas, archived, Bin or Inbox ones", () => {
+    const items = [
+      h("one-off", { recur: undefined }),
+      h("idea", { kind: "idea" }),
+      h("archived", { status: "archived" }),
+      h("binned", { status: "deleted" }),
+      h("inbox", { areaId: "inbox" }),
+      h("kept"),
+    ];
+    const g = habitGroups(items, WED);
+    expect([...g.today, ...g.otherDays].map((i) => i.id)).toEqual(["kept"]);
   });
 });

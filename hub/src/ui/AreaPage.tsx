@@ -2,13 +2,13 @@ import { useContext, useEffect, useState } from "react";
 import { isActive } from "../domain/goalCounts";
 import { Link, useParams } from "react-router-dom";
 import { listItems, restoreItem, untickItem } from "../data/repo";
-import { doneToday, HABIT_WORDS, isHabit, sessions } from "../domain/habits";
+import { doneToday, HABIT_WORDS, isHabit } from "../domain/habits";
 import type { ISODate, Item } from "../domain/types";
 import { useAddDefaults } from "./addContext";
 import { BOOK_AREA, isBook } from "../domain/books";
 import { ReadingList } from "./ReadingList";
 import { REPEAT_GLYPH } from "./IconPopover";
-import { ProgressBar } from "./ProgressBar";
+import { HabitCount } from "./HabitsTab";
 import { GOAL_AREAS } from "./areas";
 import { DoneSection } from "./DoneSection";
 import { GoalCard, MonthProgress } from "./GoalProgress";
@@ -109,27 +109,18 @@ export function AreaPage({ today }: { today: ISODate }) {
             {HABIT_WORDS.heading}
           </h2>
           <ul aria-label={HABIT_WORDS.heading} className="strip-list">
-            {habits.map((it) => {
-              const s = sessions(it, today);
-              const text = HABIT_WORDS.session(today, s.done, s.planned);
-              return (
-                <TaskRow
-                  key={it.id}
-                  item={it}
-                  today={today}
-                  onTick={tick}
-                  onUntick={(id) => save(() => untickItem(id, today))}
-                  crossed={doneToday(it, today)}
-                  onMoved={changed}
-                  extra={
-                    <div className="habit-session">
-                      <div className="habit-count">{text}</div>
-                      <ProgressBar ratio={s.planned ? s.done / s.planned : 0} label={text} />
-                    </div>
-                  }
-                />
-              );
-            })}
+            {habits.map((it) => (
+              <TaskRow
+                key={it.id}
+                item={it}
+                today={today}
+                onTick={tick}
+                onUntick={(id) => save(() => untickItem(id, today))}
+                crossed={doneToday(it, today)}
+                onMoved={changed}
+                extra={<HabitCount item={it} today={today} />}
+              />
+            ))}
             {journalHabits && <JournalHabitRows today={today} />}
           </ul>
           <Link to="/repeating" className="quiet-link">

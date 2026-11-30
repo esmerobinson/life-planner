@@ -64,7 +64,20 @@ export function sessionsIn(it: Item, month: string): number {
   return new Set((it.doneDates ?? []).filter((d) => monthOf(d) === month)).size;
 }
 
-const ORDER: Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+/**
+ * Home's Habits tab (Esme, 25 Nov 2026: "an easy tab in home"): every active habit (open, sorted
+ * out of the Inbox), in the order given. `today`: the ones planned for today, and any ticked today
+ * on another day (as Today keeps them); `otherDays`: the rest, on their own days this week.
+ * `flexible`: the slot for "N times a week, any day" habits (branch flex-habits), which have no
+ * fixed days; empty until that kind exists, and its own test belongs with it.
+ */
+export function habitGroups(items: Item[], today: ISODate): { today: Item[]; otherDays: Item[]; flexible: Item[] } {
+  const active = items.filter((it) => isHabit(it) && it.status === "open" && it.areaId !== "inbox");
+  const isToday = (it: Item) => it.recur!.includes(weekdayOf(today)) || doneToday(it, today);
+  return { today: active.filter(isToday), otherDays: active.filter((it) => !isToday(it)), flexible: [] };
+}
+
+const ORDER: Weekday[] =["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const DAY_NAMES: Record<Weekday, string> = {
   mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday",
 };

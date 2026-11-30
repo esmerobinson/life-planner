@@ -1,0 +1,239 @@
+/* ---- Home's tabs: Today | This week | Habits (Esme, 25 Nov 2026) ----
+   The tabs are the app's pressed pills (controls.css button[aria-pressed]: --track, the green
+   --bar-fill when on, 6px 14px), as a tab row 8px apart (.btn-group). PLACEMENT IS THE BUILDER'S
+   CALL, for Esme and Design: the row stands where the "Today" title was (the title stays for
+   screen readers), so Home is no taller; on the phone, under the app grid where "Today" was. */
+.home-tabs button[role="tab"] {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--track);
+  color: var(--text);
+}
+
+.home-tabs button[role="tab"][aria-selected="true"] {
+  background: var(--bar-fill);
+}
+
+/* On Today, the row takes the title's place and spacing (tokens.css "Home's spacing"). */
+.home-page .today-panel > .home-tabs {
+  margin: 0 0 var(--space-5);
+}
+
+@media (min-width: 1000px) {
+  .home-centre > .today-panel > .home-tabs {
+    align-self: baseline;
+  }
+}
+
+/* This week and Habits take the whole width: the tabs, then the tab's page. */
+.home-page.home-wide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* The phone: where the "Today" heading was (32px above, 16px under). */
+.phone-home .home-tabs {
+  margin: var(--gap-section) 0 var(--gap-stack);
+}
+
+/* ---- This week: the approved Repeating week view (app design queue 1·3 A, 2026-11-17,
+   mockup app-queue.html), extended to everything. Values copied from that mockup: seven day
+   columns 8px apart (--panel, 14px radius, 10px padding, 6px gap; today outlined 2px --text
+   inside its edge); each thing a small strip (--row, 8px radius, 7px 8px padding, 13px text, an
+   18px area tile with a 13px icon); done ones crossed out as on Home. Stacked on the phone (and
+   under 760px, as the mockup), Monday first.
+   Builder's calls, for Design: the strips' own 22px tick box at the front of a strip that ticks
+   here; the tile at the start of the title's first line (so a long title wraps under it in a
+   ~137px column at 1280); the time and a session's line in the strips' small-line look (.strip-meta: 13px, 0.8);
+   the week's title with Previous / Next week as secondary pills above the columns. ---- */
+.week-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+}
+
+.week-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.week-head h2 {
+  margin: 0;
+}
+
+.week-head h2 small {
+  font-weight: 400;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.week-cols {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.is-phone .week-cols {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  .week-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.week-day {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.week-day.is-today {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.week-day h3 {
+  margin: 0 0 2px;
+  font-size: 14px;
+}
+
+.week-day h3 small {
+  font-weight: 400;
+  color: var(--sage);
+}
+
+.week-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.week-mini {
+  background: var(--row);
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.week-mini input.tick {
+  flex: none;
+  margin: 0;
+}
+
+/* A strip with a tick box: the box at the top, beside the first line. */
+.week-mini.has-tick {
+  align-items: flex-start;
+}
+
+.week-tile {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.week-tile img {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.week-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* The tile starts the title's first line (the title wraps under it in a narrow column). */
+.week-open .week-tile,
+.week-line .week-tile {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.week-time,
+.week-detail {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.week-mini.crossed .week-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+button.week-open {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  line-height: inherit;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+button.week-open:hover .week-title,
+button.week-open:focus-visible .week-title {
+  text-decoration: underline;
+}
+
+/* "From before" on today: what's still open from an earlier day. PLACEHOLDER look (magenta
+   dashed edge): new and not yet designed. Never the late red. */
+.week-before-head {
+  margin: 6px 0 0;
+  font-size: 13px;
+  outline: 2px dashed var(--placeholder);
+}
+
+/* ---- The Habits tab: the area pages' habit strips with an 18px area tile before the title
+   (builder's call), grouped under section headings. ---- */
+.strip-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.habits-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+
+.habits-tab > p {
+  margin: 0;
+}
+
+.habits-group h2 {
+  margin: 0 0 var(--gap-stack);
+}
