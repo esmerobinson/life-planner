@@ -157,6 +157,34 @@ describe("project sessions", () => {
     const both = project({ due: "2026-11-26", sessions: [{ id: "s1", plannedFor: "2026-11-26" }] });
     expect(keys([both])[3]).toEqual(["session:film:s1"]);
   });
+
+  // Review fix (30 Nov 2026): a tick logs one session (the first planned today, else the first
+  // not done), so only that session's row may have a tick box, or ticking one row logs another.
+  it("only the session a tick would log has a tick box (an undated earlier one is logged first)", () => {
+    const p = project({ sessions: [{ id: "s1" }, { id: "s2", plannedFor: "2026-11-23" }, { id: "s3", plannedFor: "2026-11-24" }] });
+    expect(fromBefore([p])).toEqual(["session:film:s2", "session:film:s3"]);
+    expect(rowOf([p], "session:film:s2").tickable).toBe(false);
+    expect(rowOf([p], "session:film:s3").tickable).toBe(false);
+    const q = project({ sessions: [{ id: "s1", doneOn: "2026-11-20" }, { id: "s2", plannedFor: "2026-11-23" }, { id: "s3", plannedFor: "2026-11-24" }] });
+    expect(rowOf([q], "session:film:s2").tickable).toBe(true);
+    expect(rowOf([q], "session:film:s3").tickable).toBe(false);
+    // One planned today is the one a tick logs: rows from before have no box then.
+    const r = project({ sessions: [{ id: "s1", plannedFor: "2026-11-23" }, { id: "s2", plannedFor: TODAY }] });
+    expect(rowOf([r], "session:film:s1").tickable).toBe(false);
+    expect(rowOf([r], "session:film:s2").tickable).toBe(true);
+  });
+
+  it("once a session is logged today: no session row ticks, and the project's own row is crossed (unticks it)", () => {
+    const logged = project({ sessions: [{ id: "s1", doneOn: TODAY }, { id: "s2", plannedFor: "2026-11-23" }, { id: "s3", plannedFor: TODAY }] });
+    expect(rowOf([logged], "session:film:s2").tickable).toBe(false);
+    expect(rowOf([logged], "session:film:s3").tickable).toBe(false);
+    const late = project({ due: "2026-11-24", sessions: [{ id: "s1", doneOn: TODAY }, { id: "s2" }] });
+    expect(fromBefore([late])).toEqual(["item:film"]);
+    expect(rowOf([late], "item:film")).toMatchObject({ done: true, tickable: true });
+    const dueToday = project({ due: TODAY, sessions: [{ id: "s1", doneOn: TODAY }, { id: "s2" }] });
+    expect(rowOf([dueToday], "item:film")).toMatchObject({ done: true, tickable: true });
+    expect(rowOf([project({ due: TODAY, sessions: [{ id: "s1" }] })], "item:film").done).toBe(false);
+  });
 });
 
 describe("habits (repeating to-dos)", () => {

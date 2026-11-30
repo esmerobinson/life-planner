@@ -74,7 +74,8 @@ export function HomeTabList({ tab, onChoose }: { tab: HomeTab; onChoose: (t: Hom
           type="button"
           role="tab"
           aria-selected={t === tab}
-          aria-controls={panelId(t)}
+          // Only the open tab's panel is on the page, so only that tab names it (review, 30 Nov 2026).
+          aria-controls={t === tab ? panelId(t) : undefined}
           tabIndex={t === tab ? 0 : -1}
           onClick={() => choose(t)}
         >

@@ -7,7 +7,7 @@
 
 import { addDays, mondayOf, weekdayOf } from "./dates";
 import { isHabit } from "./habits";
-import { isProject } from "./projects";
+import { doneTodayIndex, isProject, nextSessionIndex } from "./projects";
 import { datedInbox } from "./triage";
 import type { AreaId, ISODate, Item, Weekday } from "./types";
 
@@ -104,6 +104,11 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
     const project = isProject(it);
     const sessionDays = new Set<ISODate>();
     let sessionBefore = false;
+    // A project's tick logs one session (repo tickItem: today's planned one, else the first not
+    // done), so only that session's row has a tick box, and none once a session is logged today
+    // (as on Today, where the project is then crossed off; its own row unticks it).
+    const loggedToday = project && doneTodayIndex(it, today) >= 0;
+    const tickId = project && !loggedToday ? it.sessions![nextSessionIndex(it, today)]?.id : undefined;
 
     if (project) {
       const all = it.sessions!;
@@ -118,11 +123,11 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
         if (s.plannedFor < today) {
           if (holdsToday && !hiddenToday(it)) {
             sessionBefore = true;
-            rows.push({ ...base, key, kind: "session", date: today, detail, done: false, tickable: true, fromDay: s.plannedFor });
+            rows.push({ ...base, key, kind: "session", date: today, detail, done: false, tickable: s.id === tickId, fromDay: s.plannedFor });
           }
         } else if (inWeek(s.plannedFor) && !(s.plannedFor === today && hiddenToday(it))) {
           sessionDays.add(s.plannedFor);
-          rows.push({ ...base, key, kind: "session", date: s.plannedFor, detail, done: false, tickable: s.plannedFor === today });
+          rows.push({ ...base, key, kind: "session", date: s.plannedFor, detail, done: false, tickable: s.plannedFor === today && s.id === tickId });
         }
       });
       if (it.status !== "open") continue; // a finished project's last session says it
@@ -142,11 +147,11 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
       // A project still open past its deadline: From before too (as on Today), unless one of its
       // sessions is already there or planned today.
       if (holdsToday && !hiddenToday(it) && !sessionBefore && !sessionDays.has(today)) {
-        rows.push({ ...base, key, kind: "todo", date: today, done: false, tickable: true, fromDay: day });
+        rows.push({ ...base, key, kind: "todo", date: today, done: loggedToday, tickable: true, fromDay: day });
       }
     } else if (inWeek(day) && !sessionDays.has(day) && !(day === today && hiddenToday(it))) {
       // A project's tick logs today's session, so on a later day only a plain to-do ticks.
-      rows.push({ ...base, key, kind: "todo", date: day, time, done: false, tickable: day === today || !project });
+      rows.push({ ...base, key, kind: "todo", date: day, time, done: day === today && loggedToday, tickable: day === today || !project });
     }
   }
   return rows;
