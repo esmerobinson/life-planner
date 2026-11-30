@@ -89,9 +89,8 @@ function MeetingLine({ meeting: m, today, clock }: { meeting: Meeting; today: IS
         )}
         {where.place && <span className="meeting-where">{where.place}</span>}
         {where.link && (
-          <a className="meeting-join" href={where.link} target="_blank" rel="noopener noreferrer">
+          <a className="meeting-join" href={where.link} target="_blank" rel="noopener noreferrer" aria-label={`${W.join}: ${m.title}`}>
             {W.join}
-            <span className="visually-hidden">{`: ${m.title}`}</span>
           </a>
         )}
         {leave && <span className="meeting-leave">{W.leaveBy(timeLabel(leave))}</span>}

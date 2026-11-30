@@ -86,6 +86,9 @@ async function measure(page: Page) {
     const heading = tabs ?? panel.querySelector("h1, h2")!;
     const headingWords = tabs?.querySelector('[role="tab"]') ?? heading;
     const green = [...panel.querySelectorAll(".journal-rows > li")];
+    // Meetings Phase 1 (25 Nov 2026): Appointments/meetings leads Today's list, above the green
+    // rows (placement and its gap PROVISIONAL, magenta placeholder; Design sets them).
+    const meetings = panel.querySelector(".meetings-home");
     const todos = [...panel.querySelectorAll('[aria-label="Rhythm"] > li, [aria-label="Today"] > li')];
     const goalsHeading = document.querySelector(".home-goals > h2");
     const cards = [...document.querySelectorAll(".home-goals .goal-mini")];
@@ -98,6 +101,7 @@ async function measure(page: Page) {
       headingTop: box(heading).top,
       headingBaseline: baseline(headingWords),
       green: green.map((e) => ({ top: box(e).top, bottom: box(e).bottom })),
+      meetings: meetings ? { top: box(meetings).top, bottom: box(meetings).bottom } : null,
       todos: todos.map((e) => ({ top: box(e).top, bottom: box(e).bottom })),
       goalsHeadingBottom: goalsHeading ? box(goalsHeading).bottom : null,
       goalsHeadingTop: goalsHeading ? box(goalsHeading).top : null,
@@ -113,6 +117,13 @@ async function measure(page: Page) {
     };
   });
 }
+
+/** The top of Today's list: Appointments/meetings when shown, else the first green row. */
+const listTop = (m: { meetings: { top: number } | null; green: { top: number }[] }) => (m.meetings ?? m.green[0]!).top;
+/** The meetings section (when shown) comes before the green rows, never over them. */
+const meetingsFirst = (m: { meetings: { bottom: number } | null; green: { top: number }[] }) => {
+  if (m.meetings) expect(m.green[0]!.top).toBeGreaterThanOrEqual(m.meetings.bottom);
+};
 
 const gaps = (list: { top: number; bottom: number }[]) => list.slice(1).map((b, i) => Math.round(b.top - list[i]!.bottom));
 
@@ -134,15 +145,16 @@ for (const width of [1280, 1100, 1440]) {
       await homeChecks(page);
       await expect(page.getByRole("complementary", { name: "Goals this month" }).locator(".goal-mini")).toHaveCount(3);
       const m = await measure(page);
-      // The Today heading to the first green row: --space-5 (24px).
-      expect(Math.round(m.green[0]!.top - m.headingBottom)).toBe(24);
+      // The Today heading to the top of Today's list: --space-5 (24px).
+      expect(Math.round(listTop(m) - m.headingBottom)).toBe(24);
+      meetingsFirst(m);
       // Rows in a group: --gap-rows (8px).
       expect(gaps(m.green)).toEqual([8, 8]);
       // The last green row to the first to-do: --gap-section (32px).
       expect(Math.round(m.todos[0]!.top - m.green[2]!.bottom)).toBe(32);
       // The two columns line up: headings on one baseline, the first goal card's top on the first row's.
       expect(Math.abs(m.goalsBaseline! - m.headingBaseline)).toBeLessThanOrEqual(0.5);
-      expect(Math.abs(m.cardTops[0]! - m.green[0]!.top)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(m.cardTops[0]! - listTop(m))).toBeLessThanOrEqual(0.5);
       expect(gaps(m.cardTops.map((top, i) => ({ top, bottom: m.cardBottoms[i]! })))).toEqual([8, 8]);
       expect(m.sideways).toBe(false);
       if (width === 1280) await shoot(page, "home-1280");
@@ -156,7 +168,8 @@ test.describe("at 900px (goals below Today)", () => {
     await livedIn(page);
     await homeChecks(page);
     const m = await measure(page);
-    expect(Math.round(m.green[0]!.top - m.headingBottom)).toBe(24);
+    expect(Math.round(listTop(m) - m.headingBottom)).toBe(24);
+    meetingsFirst(m);
     expect(Math.round(m.todos[0]!.top - m.green[2]!.bottom)).toBe(32);
     expect(m.goalsHeadingTop!).toBeGreaterThan(m.todos[m.todos.length - 1]!.bottom);
     expect(Math.round(m.cardTops[0]! - m.goalsHeadingBottom!)).toBe(24);
@@ -172,7 +185,8 @@ test.describe("at 390px", () => {
     const m = await measure(page);
     // A section heading: --gap-section (32px) above, --gap-stack (16px) under (as every h2).
     expect(Math.round(m.headingTop - m.gridBottom!)).toBe(32);
-    expect(Math.round(m.green[0]!.top - m.headingBottom)).toBe(16);
+    expect(Math.round(listTop(m) - m.headingBottom)).toBe(16);
+    meetingsFirst(m);
     expect(gaps(m.green)).toEqual([8, 8]);
     expect(Math.round(m.todos[0]!.top - m.green[2]!.bottom)).toBe(32);
     // Today's routine follows the list ("Done today" is last here) and the footer links follow

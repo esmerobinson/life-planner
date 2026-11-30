@@ -15,6 +15,7 @@ async function shoot(page: Page, name: string) {
 }
 
 async function seed(page: Page, stores: Record<string, Row[]>) {
+  if (Object.keys(stores).length === 0) return; // nothing to put in (a transaction needs a store)
   await page.evaluate(async (s) => {
     const db: IDBDatabase = await new Promise((res, rej) => {
       const r = indexedDB.open("life-hub");
