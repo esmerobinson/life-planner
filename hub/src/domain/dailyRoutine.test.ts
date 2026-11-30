@@ -1,6 +1,6 @@
 import {
-  AUTOLINK_ID, DEFAULT_STEPS, nextStepId, routineDay, routineSteps, stepRowId, suggestLinks, tickRowId, validRoutineRow,
-  type RoutineStepRow, type RoutineTickRow,
+  AUTOLINK_ID, DEFAULT_STEPS, nextStepId, routineDay, routineHabitIds, routineStepFor, routineSteps, shownInRoutine, stepDays, stepRowId,
+  stepShowsOn, suggestLinks, tickRowId, validRoutineRow, type RoutineStepRow, type RoutineTickRow,
 } from "./dailyRoutine";
 import type { Item } from "./types";
 
@@ -147,15 +147,25 @@ describe("the day's view", () => {
     expect(day.done).toBe(0);
   });
 
-  it("a habit not scheduled today: the step keeps its own tick (no off-day session for the habit)", () => {
+  it("a step linked to a habit follows the habit's days: on its off days it doesn't show or count (30 Nov 2026)", () => {
     const yoga = habit("h-yoga", "Yoga", { recur: ["wed", "sun"], doneDates: [TODAY] }); // TODAY is a Tuesday
     const linked = routineSteps([step("d2", { habitId: "h-yoga" })]);
-    const tue = routineDay(linked, [yoga], [tick("d2", false)], TODAY).rows.find((r) => r.step.id === "d2")!;
-    expect(tue.habit).toBeUndefined();
-    expect(tue.done).toBe(false);
+    const tue = routineDay(linked, [yoga], [tick("d2", true)], TODAY);
+    expect(tue.rows.find((r) => r.step.id === "d2")).toBeUndefined();
+    expect(tue.total).toBe(9);
     const wed = routineDay(linked, [{ ...yoga, doneDates: ["2026-11-18"] }], [], "2026-11-18").rows.find((r) => r.step.id === "d2")!;
     expect(wed.habit?.title).toBe("Yoga");
     expect(wed.done).toBe(true);
+  });
+
+  it("its own days override the habit's: on a day the habit isn't on, the step keeps its own tick (no off-day session)", () => {
+    const yoga = habit("h-yoga", "Yoga", { recur: ["wed", "sun"], doneDates: [TODAY] });
+    const linked = routineSteps([step("d2", { habitId: "h-yoga", days: ["tue", "wed"] })]);
+    const tue = routineDay(linked, [yoga], [tick("d2", false)], TODAY).rows.find((r) => r.step.id === "d2")!;
+    expect(tue.habit).toBeUndefined();
+    expect(tue.done).toBe(false);
+    // Sunday is the habit's but not the step's: the step isn't on.
+    expect(routineDay(linked, [yoga], [], "2026-11-22").rows.find((r) => r.step.id === "d2")).toBeUndefined();
   });
 
   it("a link to a habit that's gone (binned, stopped) falls back to the step's own tick", () => {
@@ -200,5 +210,96 @@ describe("a step linked to an N-times-a-week habit (2026-11-25)", () => {
 
   it("is never suggested automatically (only every-day habits are), even with all seven days kept", () => {
     expect(suggestLinks([], [habit("h-up", "Up by 8am", { perWeek: 3 })])).toEqual([]);
+  });
+});
+
+// Esme, 30 Nov 2026: "make it so daily routine; things can appear on certain days".
+describe("a step's days", () => {
+  const MON = "2026-11-16";
+  it("every day by default; its own days when set (kept in week order); bad days are refused", () => {
+    const [plain] = routineSteps([step("sa", { title: "Pretend stretch" })]).filter((s) => s.id === "sa");
+    expect(plain!.days).toBeNull();
+    expect(stepDays(plain!, [])).toEqual(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]);
+    const [some] = routineSteps([step("sb", { title: "Pretend swim", days: ["fri", "mon"] })]).filter((s) => s.id === "sb");
+    expect(some!.days).toEqual(["mon", "fri"]);
+    expect(stepShowsOn(some!, [], MON)).toBe(true);
+    expect(stepShowsOn(some!, [], TODAY)).toBe(false);
+    expect(validRoutineRow(step("sb", { title: "x", days: ["mon"] }))).toBe(true);
+    expect(validRoutineRow(step("sb", { title: "x", days: null }))).toBe(true);
+    for (const bad of [[], ["mon", "mon"], ["monday"], "mon", ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "mon"]]) {
+      expect(validRoutineRow({ ...step("sb", { title: "x" }), days: bad })).toBe(false);
+    }
+  });
+
+  it("a linked step follows its habit's days unless it has its own; a gone habit: every day", () => {
+    const swim = habit("h-swim", "Pretend swim", { recur: ["sat", "mon"] });
+    const s = routineSteps([step("d3", { habitId: "h-swim" })]).find((x) => x.id === "d3")!;
+    expect(stepDays(s, [swim])).toEqual(["mon", "sat"]);
+    expect(stepDays({ ...s, days: ["tue"] }, [swim])).toEqual(["tue"]);
+    expect(stepDays(s, [{ ...swim, status: "archived" }])).toHaveLength(7);
+  });
+
+  it("the day's count leaves out steps not on today", () => {
+    const steps = routineSteps([step("d1", { days: ["mon"] }), step("d2", { days: ["tue"] })]);
+    expect(routineDay(steps, [], [], TODAY).rows.map((r) => r.step.id)).not.toContain("d1");
+    expect(routineDay(steps, [], [], TODAY).total).toBe(9);
+    expect(routineDay(steps, [], [], MON).rows.map((r) => r.step.id)).not.toContain("d2");
+  });
+
+  it("an older version's row (no days) still reads, and a newer field is allowed through", () => {
+    expect(routineSteps([step("d1", { title: "Pretend up" })]).find((s) => s.id === "d1")!.days).toBeNull();
+    expect(validRoutineRow({ ...step("d1"), days: ["mon"], someLaterField: 1 })).toBe(true);
+  });
+});
+
+// Esme, 30 Nov 2026: "repeating tasks that are part of daily routine ... should appear in daily
+// routine instead of the main to do list".
+describe("a habit shown in the routine instead of the main list", () => {
+  const breathe = habit("h-breathe", "Pretend breathing practice");
+  const lift = habit("h-lift", "Pretend calisthenics", { recur: ["mon", "wed", "fri"], remindAt: "sunset-90" });
+  const other = habit("h-other", "Pretend journal");
+
+  it("linked to a step on today: in the routine; not linked: on the main list", () => {
+    const steps = routineSteps([step("sa", { title: "Breathe", habitId: "h-breathe" })]);
+    expect(shownInRoutine(breathe, steps, TODAY)).toBe(true);
+    expect(shownInRoutine(other, steps, TODAY)).toBe(false);
+    expect([...routineHabitIds(steps, [breathe, other], TODAY)]).toEqual(["h-breathe"]);
+    expect(routineStepFor(breathe, steps)?.id).toBe("sa");
+    expect(routineStepFor(other, steps)).toBeUndefined();
+  });
+
+  it("unlinked (null) or the step removed: back on the main list", () => {
+    expect(shownInRoutine(breathe, routineSteps([step("sa", { title: "B", habitId: null })]), TODAY)).toBe(false);
+    expect(shownInRoutine(breathe, routineSteps([step("sa", { title: "B", habitId: "h-breathe", removed: true })]), TODAY)).toBe(false);
+  });
+
+  it("a day the step isn't on (its own days leave it out): on the main list, so never hidden from both", () => {
+    const steps = routineSteps([step("sa", { title: "Breathe", habitId: "h-breathe", days: ["mon"] })]);
+    expect(shownInRoutine(breathe, steps, "2026-11-16")).toBe(true);
+    expect(shownInRoutine(breathe, steps, TODAY)).toBe(false);
+    expect(routineHabitIds(steps, [breathe], TODAY).size).toBe(0);
+  });
+
+  it("following the habit's own days: in the routine on each of them", () => {
+    const steps = routineSteps([step("sb", { title: "Lift", habitId: "h-lift" })]);
+    expect(shownInRoutine(lift, steps, "2026-11-16")).toBe(true); // Monday
+    expect(shownInRoutine(lift, steps, "2026-11-18")).toBe(true); // Wednesday
+    expect(shownInRoutine(lift, steps, TODAY)).toBe(false); // Tuesday: not due anywhere anyway
+  });
+
+  it("a habit that's no longer live is never 'in the routine'", () => {
+    const steps = routineSteps([step("sa", { title: "B", habitId: "h-breathe" })]);
+    expect(shownInRoutine({ ...breathe, status: "archived" }, steps, TODAY)).toBe(false);
+    expect(routineHabitIds(steps, [{ ...breathe, recur: [] }], TODAY).size).toBe(0);
+  });
+});
+
+describe("a step linked to an N-times-a-week habit: its days (merge, 30 Nov 2026)", () => {
+  it("is on every day, as Today shows the habit, whatever days the habit keeps for older versions", () => {
+    const walk = habit("h-walk", "Pretend walk", { recur: ["sat"], perWeek: 1 });
+    const s = routineSteps([step("d2", { habitId: "h-walk" })]).find((x) => x.id === "d2")!;
+    expect(stepDays(s, [walk])).toHaveLength(7);
+    expect(shownInRoutine(walk, [s], TODAY, [walk])).toBe(true); // a Tuesday
+    expect(stepDays({ ...s, days: ["mon"] }, [walk])).toEqual(["mon"]);
   });
 });

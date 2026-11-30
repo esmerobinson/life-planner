@@ -56,8 +56,8 @@ test("chips: Today puts it on Today; Time with no day is today at that time", as
   await box(page).fill("Pretend today thing");
   await box(page).press("Enter");
   await expect(sheet(page).getByRole("status")).toHaveText("Added");
-  // Chips start fresh for the next one.
-  await expect(sheet(page).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+  // The day chip stays for the next one (30 Nov 2026: she adds several in a row).
+  await expect(sheet(page).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
   await sheet(page).getByRole("button", { name: "Time" }).click();
   await sheet(page).getByLabel("Time", { exact: true }).fill("15:00");
   await expect(sheet(page).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");

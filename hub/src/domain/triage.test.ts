@@ -656,3 +656,26 @@ describe("N times a week, any day, on Today", () => {
     expect(todayFill([h], [], "2026-11-25").ids).toEqual([]);
   });
 });
+
+// Esme, 30 Nov 2026: a habit in Today's routine shows there instead of Home's lists.
+describe("habits shown in Today's routine instead", () => {
+  const WED = "2026-11-18";
+  it("are left out of the rhythm, ticked or not; everything else is unchanged", () => {
+    const inRoutine = item({ id: "h-r", recur: ["wed"], areaId: "body" });
+    const ticked = item({ id: "h-t", recur: ["wed"], areaId: "body", doneDates: [WED] });
+    const plain = item({ id: "h-p", recur: ["wed"], areaId: "body" });
+    const pinned = item({ id: "p", pinnedDate: WED });
+    const all = [inRoutine, ticked, plain, pinned];
+    const before = todayList(all, [], WED);
+    expect(before.rhythm.map((i) => i.id).sort()).toEqual(["h-p", "h-r", "h-t"]);
+    const after = todayList(all, [], WED, undefined, new Set(["h-r", "h-t"]));
+    expect(after.rhythm.map((i) => i.id)).toEqual(["h-p"]);
+    expect(after.picks).toEqual(before.picks);
+    expect(after.alsoDue).toEqual(before.alsoDue);
+    expect(after.doneToday).toEqual(before.doneToday);
+    // Ticked on a day it isn't planned (withTickedOff's extra habits): still left out.
+    const offDay = item({ id: "h-o", recur: ["mon"], areaId: "body", doneDates: [WED] });
+    expect(todayList([offDay], [], WED, undefined, new Set(["h-o"])).rhythm).toEqual([]);
+    expect(todayList([offDay], [], WED).rhythm.map((i) => i.id)).toEqual(["h-o"]);
+  });
+});

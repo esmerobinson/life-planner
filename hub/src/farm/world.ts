@@ -324,10 +324,11 @@ export const movedOn = (it: Item, today: ISODate): boolean =>
  * at least one was ticked. Rescheduling is never a failure. `kept`: the day's picks as Home
  * keeps them (Home no longer refills, 2026-11-18); without them the morning's list is rebuilt.
  */
-export function todayListFinished(items: Item[], goals: Goal[], today: ISODate, kept?: TodayFill): boolean {
+export function todayListFinished(items: Item[], goals: Goal[], today: ISODate, kept?: TodayFill, inRoutine?: ReadonlySet<string>): boolean {
   // With the day's kept picks (domain/todayFill.ts), the morning's list is exactly those (Home
-  // never refills them), so a pick deleted today is never swapped for one she never saw.
-  const morning = todayList(atDayStart(items, today), goals, today, kept);
+  // never refills them), so a pick deleted today is never swapped for one she never saw. The
+  // habits shown in Today's routine instead are not on Home's list, so not on this one either.
+  const morning = todayList(atDayStart(items, today), goals, today, kept, inRoutine);
   const listed = [...morning.rhythm, ...morning.picks];
   const now = new Map(items.map((it) => [it.id, it]));
   const current = listed.map((it) => now.get(it.id));
@@ -336,7 +337,8 @@ export function todayListFinished(items: Item[], goals: Goal[], today: ISODate, 
 }
 
 /**
- * todayListFinished, but only once the day's kept picks have been read (review M4): before then
+ * todayListFinished, but only once the day's kept picks and the routine's steps have been read
+ * (review M4; the routine: 30 Nov 2026): before then
  * the rebuilt morning list could differ from Home's, and a "finished" is noted for good.
  */
 export function todayListFinishedOnceRead(
@@ -344,6 +346,7 @@ export function todayListFinishedOnceRead(
   items: Item[],
   goals: Goal[],
   today: ISODate,
+  routine: { loaded: boolean; ids: ReadonlySet<string> } = { loaded: true, ids: new Set() },
 ): boolean {
-  return kept.loaded && todayListFinished(items, goals, today, kept.frozen);
+  return kept.loaded && routine.loaded && todayListFinished(items, goals, today, kept.frozen, routine.ids);
 }

@@ -1,14 +1,15 @@
 import Dexie from "dexie";
 import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import {
-  addRoutineStep, applySuggestedLinks, linkRoutineStep, moveRoutineStep, readRoutine, removeRoutineStep, setRoutineStepDone,
-  updateRoutineStep,
+  addHabitToRoutine, addRoutineStep, applySuggestedLinks, linkRoutineStep, moveRoutineStep, readRoutine, removeRoutineStep,
+  setRoutineStepDays, setRoutineStepDone, updateRoutineStep,
 } from "../data/dailyRoutineRepo";
 import {
-  MAX_STEP_MIN, MAX_STEP_TITLE, isLinkableHabit, nextStepId, routineDay, routineSteps, suggestLinks,
+  MAX_STEP_MIN, MAX_STEP_TITLE, isLinkableHabit, linkedHabit, nextStepId, routineDay, routineSteps, stepDays, suggestLinks,
   type RoutineRowView, type RoutineStep, type RoutineStepRow, type RoutineTickRow,
 } from "../domain/dailyRoutine";
-import type { ISODate, Item } from "../domain/types";
+import { HABIT_WORDS } from "../domain/habits";
+import { WEEKDAYS, type ISODate, type Item, type Weekday } from "../domain/types";
 import { sheetKeys } from "./ChooseGoalsSheet";
 import { REPEAT_GLYPH } from "./IconPopover";
 import { useSaveError } from "./messages";
@@ -47,6 +48,20 @@ export const ROUTINE_HOME_WORDS = {
   newStep: "A new step",
   add: "Add",
   close: "Done",
+  // Days (Esme, 30 Nov 2026: "things can appear on certain days"). PROVISIONAL.
+  days: "Days",
+  habitDays: "Habit's days",
+  everyDay: "Every day",
+  certainDays: "Certain days",
+  whichDays: "Which days",
+  /** The habit's own days, under "Habit's days": "Mondays and Fridays". */
+  habitDaysLine: (recur: Weekday[] | undefined) => HABIT_WORDS.schedule(recur),
+  dayLetter: { mon: "M", tue: "T", wed: "W", thu: "T", fri: "F", sat: "S", sun: "S" } as Record<Weekday, string>,
+  dayName: { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" } as Record<Weekday, string>,
+  // Add a habit (Esme, 30 Nov 2026: routine habits belong in the routine). PROVISIONAL.
+  addHabit: "Add a habit to my routine",
+  chooseHabit: "Choose a habit",
+  addHabitButton: "Add habit",
 };
 const W = ROUTINE_HOME_WORDS;
 
@@ -244,6 +259,18 @@ function EditRoutineSheet({
     if (await attempt(fn)) await onChanged();
   }
 
+  // Habits not in the routine yet: "Add a habit to my routine" makes a step linked to one, and
+  // the habit then shows in the routine instead of the main list (Esme, 30 Nov 2026).
+  const [habitPick, setHabitPick] = useState("");
+  const free = useMemo(() => habits.filter((h) => !steps.some((s) => s.habitId === h.id)), [habits, steps]);
+  async function addHabit(e: FormEvent) {
+    e.preventDefault();
+    const id = habitPick;
+    if (id === "") return;
+    setHabitPick("");
+    await save(() => addHabitToRoutine(id));
+  }
+
   async function add(e: FormEvent) {
     e.preventDefault();
     if (adding.trim() === "") return;
@@ -301,6 +328,24 @@ function EditRoutineSheet({
           />
           <button type="submit">{W.add}</button>
         </form>
+        {free.length > 0 && (
+          <form className="routine-add routine-add-habit" onSubmit={(e) => void addHabit(e)}>
+            <label>
+              <span>{W.addHabit}</span>
+              <select value={habitPick} onChange={(e) => setHabitPick(e.target.value)}>
+                <option value="">{W.chooseHabit}</option>
+                {free.map((h) => (
+                  <option key={h.id} value={h.id}>
+                    {h.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button type="submit" disabled={habitPick === ""}>
+              {W.addHabitButton}
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );
@@ -398,6 +443,7 @@ function EditStep({
           ))}
         </select>
       </label>
+      <StepDays step={step} habits={habits} save={save} />
       <div className="routine-edit-actions">
         <button type="button" aria-label={W.up(step.title)} disabled={first} onClick={() => void save(() => moveRoutineStep(step.id, -1))}>
           ↑
@@ -410,6 +456,78 @@ function EditStep({
         </button>
       </div>
     </li>
+  );
+}
+
+/**
+ * A step's days (Esme, 30 Nov 2026): Every day (the default), or Certain days (M T W T F S S); a
+ * step linked to a habit has Habit's days too, its default. On other days the step doesn't show
+ * on Home and doesn't count.
+ */
+function StepDays({ step, habits, save }: { step: RoutineStep; habits: Item[]; save: (fn: () => Promise<unknown>) => Promise<void> }) {
+  const habit = linkedHabit(step, habits);
+  const on = stepDays(step, habits);
+  const own = step.days;
+  // Certain days stays open while she picks, even with all seven chosen.
+  const [picking, setPicking] = useState(own !== null && own.length < 7);
+  useEffect(() => {
+    if (own !== null && own.length < 7) setPicking(true);
+  }, [own]);
+  const mode = picking ? "certain" : own === null ? (habit ? "habit" : "every") : own.length === 7 ? "every" : "certain";
+  const groupId = useId();
+  const write = (days: Weekday[] | null) => save(() => setRoutineStepDays(step.id, days));
+  const toggle = (d: Weekday) => {
+    const next = on.includes(d) ? on.filter((x) => x !== d) : [...on, d];
+    if (next.length > 0) void write(WEEKDAYS.filter((x) => next.includes(x)));
+  };
+  return (
+    <div className="routine-days">
+      <span id={groupId}>{W.days}</span>
+      <div className="btn-group" role="group" aria-labelledby={groupId}>
+        {habit && (
+          <button
+            type="button"
+            aria-pressed={mode === "habit"}
+            onClick={() => {
+              setPicking(false);
+              void write(null);
+            }}
+          >
+            {W.habitDays}
+          </button>
+        )}
+        <button
+          type="button"
+          aria-pressed={mode === "every"}
+          onClick={() => {
+            setPicking(false);
+            void write(habit ? [...WEEKDAYS] : null);
+          }}
+        >
+          {W.everyDay}
+        </button>
+        <button type="button" aria-pressed={mode === "certain"} onClick={() => setPicking(true)}>
+          {W.certainDays}
+        </button>
+      </div>
+      {mode === "habit" && habit && <span className="routine-days-line">{W.habitDaysLine(habit.recur)}</span>}
+      {mode === "certain" && (
+        <div className="btn-group routine-weekdays" role="group" aria-label={W.whichDays}>
+          {WEEKDAYS.map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-label={W.dayName[d]}
+              aria-pressed={on.includes(d)}
+              // At least one day: a tap on the only day chosen leaves it chosen.
+              onClick={() => toggle(d)}
+            >
+              {W.dayLetter[d]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

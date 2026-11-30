@@ -74,7 +74,13 @@ function listed(it: Item): boolean {
  * The rows the items give for the week starting `monday` (today's From before only when that
  * week holds today). Each row's `date` is its day; `weekDays` puts them in order.
  */
-export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRow[] {
+export function itemRows(
+  items: Item[],
+  monday: ISODate,
+  today: ISODate,
+  /** A habit shown in Today's routine instead on that day (dailyRoutine.ts shownInRoutine): no row then. */
+  inRoutine?: (habit: Item, date: ISODate) => boolean,
+): WeekRow[] {
   const sunday = addDays(monday, 6);
   const inWeek = (d: ISODate | undefined): d is ISODate => d !== undefined && d >= monday && d <= sunday;
   const holdsToday = inWeek(today);
@@ -93,6 +99,7 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
         const planned = habitOnDay(it, date);
         // Days past show only what was done; a day it isn't planned for shows only when done.
         if (!(done || (planned && date >= today))) continue;
+        if (inRoutine?.(it, date)) continue;
         rows.push({
           key: `habit:${it.id}`, kind: "habit", date, title: it.title, areaId: it.areaId, itemId: it.id,
           done, tickable: date === today,

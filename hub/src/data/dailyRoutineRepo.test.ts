@@ -168,3 +168,40 @@ describe("editing the routine", () => {
     expect(await db.prefs.get(stepRowId("d4"))).toMatchObject({ habitId: "h-vit", title: "Vitamins (pretend)" });
   });
 });
+
+// Esme, 30 Nov 2026: a habit added to the routine from Edit routine, and a step's days.
+describe("adding a habit to the routine, and a step's days", () => {
+  it("addHabitToRoutine: a step at the end, named after the habit and linked to it; never twice", async () => {
+    const { addHabitToRoutine } = await import("./dailyRoutineRepo");
+    await db.items.put(habit("h-lift", "Pretend calisthenics"));
+    const before = await db.items.get("h-lift");
+    const id = await addHabitToRoutine("h-lift");
+    const steps = routineSteps((await readRoutine(TODAY)).steps);
+    expect(steps.at(-1)).toMatchObject({ id, title: "Pretend calisthenics", habitId: "h-lift", days: null });
+    expect(await addHabitToRoutine("h-lift")).toBe(id);
+    expect(routineSteps((await readRoutine(TODAY)).steps)).toHaveLength(11);
+    // The habit row itself is never written.
+    expect(await db.items.get("h-lift")).toEqual(before);
+  });
+
+  it("addHabitToRoutine refuses a habit that's gone or no longer repeating", async () => {
+    const { addHabitToRoutine, HABIT_NOT_ADDED } = await import("./dailyRoutineRepo");
+    await db.items.bulkPut([habit("h-old", "Old", { status: "archived" }), habit("h-once", "Once", { recur: [] })]);
+    await expect(addHabitToRoutine("h-old")).rejects.toThrow(HABIT_NOT_ADDED);
+    await expect(addHabitToRoutine("h-once")).rejects.toThrow(HABIT_NOT_ADDED);
+    await expect(addHabitToRoutine("h-none")).rejects.toThrow(HABIT_NOT_ADDED);
+  });
+
+  it("setRoutineStepDays writes only the days (week order), null for the default; bad days are refused", async () => {
+    const { setRoutineStepDays } = await import("./dailyRoutineRepo");
+    await updateRoutineStep("d2", { title: "Pretend sit" });
+    await setRoutineStepDays("d2", ["fri", "tue"]);
+    expect(await db.prefs.get(stepRowId("d2"))).toMatchObject({ title: "Pretend sit", days: ["tue", "fri"] });
+    expect((await view()).rows.map((r) => r.step.id)).toContain("d2"); // Tuesday
+    expect((await view("2026-11-18")).rows.map((r) => r.step.id)).not.toContain("d2");
+    await setRoutineStepDays("d2", null);
+    expect(await db.prefs.get(stepRowId("d2"))).toMatchObject({ title: "Pretend sit", days: null });
+    await expect(setRoutineStepDays("d2", [])).rejects.toThrow();
+    await expect(setRoutineStepDays("d2", ["mon", "mon"])).rejects.toThrow();
+  });
+});

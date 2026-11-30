@@ -14,6 +14,7 @@ import * as repo from "./farmRepo";
 import { readJournalFacts } from "./journalFacts";
 import { EMPTY_FARM, farmState, type CharacterId, type FarmState } from "./state";
 import { useTodayFill } from "../ui/useTodayFill";
+import { useRoutineHabitIds } from "../ui/useRoutineHabits";
 import { RETIRED, arrivedAt, awakeZones, farmDay, momentQueue, stickerTotals, todayListFinishedOnceRead, unlockedAccessories } from "./world";
 
 export interface FarmView {
@@ -198,9 +199,10 @@ function FarmEngine({ items: listItems, goals, today, onView }: { items: Item[];
   const started = state.start !== null;
   const fill = useTodayFill(today);
   const kept = useMemo(() => ({ loaded: fill.loaded, frozen: fill.frozen }), [fill.loaded, fill.frozen]);
+  const routine = useRoutineHabitIds(today, listItems);
   const finished = useMemo(
-    () => started && todayListFinishedOnceRead(kept, listItems, goals, today),
-    [started, kept, listItems, goals, today],
+    () => started && todayListFinishedOnceRead(kept, listItems, goals, today, routine),
+    [started, kept, listItems, goals, today, routine],
   );
   const noted = state.todayDone.includes(today);
   useEffect(() => {

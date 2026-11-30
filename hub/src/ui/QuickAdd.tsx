@@ -409,21 +409,21 @@ export function QuickAdd({
       {type === "task" && (
         <>
           {/* Do it on (URGENT fix, 29 Nov 2026): the day it is on Today, as the quick box's chips
-              and the calendar icon's "Do it on" set it. The quick box's soft pills; tapping the
-              chosen one again, or clearing the day, leaves it with no day. Not for a repeating
-              to-do. WORDING PROVISIONAL: "Do it on", "Today", "Tomorrow", "Another day". */}
+              and the calendar icon's "Do it on" set it. The quick box's soft pills, one choice like
+              radio buttons (30 Nov 2026): a tap always chooses, never un-chooses; No day (or
+              clearing Another day) leaves it with no day. Not for a repeating to-do. WORDING
+              PROVISIONAL: "Do it on", "No day", "Today", "Tomorrow", "Another day". */}
           {!repeats && (
             <fieldset className="form-full">
               <legend>Do it on</legend>
               <div className="quick-capture-chips">
-                <button type="button" aria-pressed={pinnedDate === today} onClick={() => setPinnedDate(pinnedDate === today ? "" : today)}>
+                <button type="button" aria-pressed={pinnedDate === ""} onClick={() => setPinnedDate("")}>
+                  No day
+                </button>
+                <button type="button" aria-pressed={pinnedDate === today} onClick={() => setPinnedDate(today)}>
                   Today
                 </button>
-                <button
-                  type="button"
-                  aria-pressed={pinnedDate === addDays(today, 1)}
-                  onClick={() => setPinnedDate(pinnedDate === addDays(today, 1) ? "" : addDays(today, 1))}
-                >
+                <button type="button" aria-pressed={pinnedDate === addDays(today, 1)} onClick={() => setPinnedDate(addDays(today, 1))}>
                   Tomorrow
                 </button>
                 <label className="form-field">

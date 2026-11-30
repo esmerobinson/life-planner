@@ -274,3 +274,15 @@ describe("other sources (a future calendar)", () => {
     expect(days[3].rows.map((r) => r.key)).toEqual(["item:early", "meeting:x", "item:todo"]);
   });
 });
+
+describe("a habit in Today's routine (merge, 30 Nov 2026)", () => {
+  it("has no row on the days it shows in the routine; on other days it is as before; to-dos unchanged", () => {
+    const h = item({ id: "h", recur: [...EVERY] });
+    const t = item({ id: "t", due: TODAY });
+    const inRoutine = (it: Item, date: string) => it.id === "h" && date !== "2026-11-27";
+    const days = weekDays(itemRows([h, t], MON, TODAY, inRoutine), MON, TODAY).map((d) => d.rows.map((r) => r.key));
+    expect(days[2]).toEqual(["item:t"]);
+    expect(days[4]).toEqual(["habit:h"]); // Friday: the step isn't on then
+    expect(days[3]).toEqual([]);
+  });
+});

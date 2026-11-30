@@ -5,6 +5,7 @@ import { shortDate, timeLabel } from "../domain/display";
 import type { AreaId, ISODate, Item, Weekday } from "../domain/types";
 import { itemRows, weekDays, weekOf, type WeekDay, type WeekRow } from "../domain/week";
 import { meetingRows } from "../domain/meetings";
+import { shownInRoutine } from "../domain/dailyRoutine";
 import { INBOX_TILE, NAV } from "./areas";
 import { HOME_WORDS } from "./HomeTabs";
 import { useSaveError } from "./messages";
@@ -12,6 +13,7 @@ import { usePanel } from "./panelContext";
 import { ShellContext } from "./shellContext";
 import { useTickBox, type TickHandler } from "./TaskRow";
 import { useHubData } from "./useHubData";
+import { useRoutineSteps } from "./useRoutineHabits";
 
 const NAME: Record<Weekday, string> = {
   mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday",
@@ -57,11 +59,15 @@ export function WeekView({ today }: { today: ISODate }) {
   const { attempt, saveError } = useSaveError();
   const [offset, setOffset] = useState(0);
   const monday = addDays(weekOf(today), offset * 7);
+  // A habit in Today's routine shows there instead, on the days its step shows (Esme, 30 Nov
+  // 2026; dailyRoutine.ts shownInRoutine, the one rule). Until the steps are read, habits wait.
+  const steps = useRoutineSteps();
   const days = useMemo(() => {
     const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title));
+    const inRoutine = (h: Item, date: ISODate) => steps === null || shownInRoutine(h, steps, date, items);
     // Other sources add their rows here, beside the items': her meetings (Meetings Phase 1), timed rows.
-    return weekDays([...itemRows(sorted, monday, today), ...meetingRows(meetings, monday, today)], monday, today);
-  }, [items, meetings, monday, today]);
+    return weekDays([...itemRows(sorted, monday, today, inRoutine), ...meetingRows(meetings, monday, today)], monday, today);
+  }, [items, meetings, monday, today, steps]);
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
   async function changed() {

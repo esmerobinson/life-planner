@@ -215,3 +215,56 @@ describe("More options carries the day and time (29 Nov 2026)", () => {
     expect(within(doItOn()).getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
   });
 });
+
+// BUG, 30 Nov 2026: Today chosen in the quick box (no More options) and Add pressed, yet saved
+// with no day. In the whole shell (sync, Home's lists and the farm re-reading after each add), on
+// the phone and on a computer: every order, and the next one tapped while the last still saves.
+describe("the quick box keeps Today in every order (30 Nov 2026)", () => {
+  for (const phone of [true, false]) {
+    const where = phone ? "phone" : "computer";
+    for (const order of ["tap Today, type, Add", "type, tap Today, Add", "type, tap Today, Return"] as const) {
+      it(`${where}: ${order}`, async () => {
+        setPhone(phone);
+        const user = userEvent.setup();
+        renderApp("/", TODAY);
+        await user.click(await screen.findByRole("button", { name: "Add" }));
+        const todayChip = () => within(sheet()).getByRole("button", { name: "Today" });
+        if (order.startsWith("tap")) {
+          await user.click(todayChip());
+          await user.type(quickBox(), "Pretend shell");
+        } else {
+          await user.type(quickBox(), "Pretend shell");
+          await user.click(todayChip());
+        }
+        if (order.endsWith("Return")) await user.type(quickBox(), "{Enter}");
+        else await user.click(within(sheet()).getByRole("button", { name: "Add to Inbox" }));
+        await vi.waitFor(async () => expect(await db.items.count()).toBe(1));
+        expect((await db.items.toArray())[0]).toMatchObject({ title: "Pretend shell", areaId: "inbox", pinnedDate: TODAY });
+      });
+    }
+
+    it(`${where}: three in a row, Today tapped once: all pinned to today and on Today; closing clears the chip`, async () => {
+      setPhone(phone);
+      const user = userEvent.setup();
+      renderApp("/", TODAY);
+      await user.click(await screen.findByRole("button", { name: "Add" }));
+      await user.click(within(sheet()).getByRole("button", { name: "Today" }));
+      await user.type(quickBox(), "Pretend first");
+      await user.click(within(sheet()).getByRole("button", { name: "Add to Inbox" }));
+      await user.type(quickBox(), "Pretend second");
+      await user.click(within(sheet()).getByRole("button", { name: "Add to Inbox" }));
+      await user.type(quickBox(), "Pretend third{Enter}");
+      await vi.waitFor(async () => expect(await db.items.count()).toBe(3));
+      for (const it of await db.items.toArray()) expect(it.pinnedDate).toBe(TODAY);
+      // And all three are on Home's Today list.
+      const list = await screen.findByRole("list", { name: "Today" });
+      for (const t of ["Pretend first", "Pretend second", "Pretend third"]) await within(list).findByText(t);
+      // Closed and opened again: the chip has gone.
+      if (phone) await user.click(within(sheet()).getByRole("button", { name: "Close" }));
+      else await user.keyboard("{Escape}");
+      expect(screen.queryByRole("dialog", { name: "Add" })).toBeNull();
+      await user.click(screen.getByRole("button", { name: "Add" }));
+      expect(within(sheet()).getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+    });
+  }
+});

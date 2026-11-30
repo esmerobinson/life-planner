@@ -11,10 +11,10 @@ import { db, type HubDB } from "./db";
 import { keepOwnStamps } from "./changeTracking";
 import { tickItem, untickItem } from "./repo";
 import {
-  AUTOLINK_ID, MAX_STEP_MIN, isDailyHabit, MAX_STEP_TITLE, MAX_STEPS, STEP_PREFIX, TICK_PREFIX, isDefaultStep, routineDay, routineSteps,
-  stepRowId, suggestLinks, tickRowId, type RoutineStepRow, type RoutineTickRow,
+  AUTOLINK_ID, MAX_STEP_MIN, isDailyHabit, MAX_STEP_TITLE, MAX_STEPS, STEP_PREFIX, TICK_PREFIX, inWeekOrder, isDays, isDefaultStep,
+  isLinkableHabit, routineDay, routineSteps, stepRowId, suggestLinks, tickRowId, type RoutineStepRow, type RoutineTickRow,
 } from "../domain/dailyRoutine";
-import type { ISODate } from "../domain/types";
+import type { ISODate, Weekday } from "../domain/types";
 
 /** When this app session started: suggested links wait for a sync that finished after it. */
 import { SESSION_STARTED_AT } from "./session";
@@ -29,6 +29,11 @@ const isStepRow = (r: { id: string }): r is RoutineStepRow => r.id.startsWith(ST
 
 async function stepRows(d: HubDB = db): Promise<RoutineStepRow[]> {
   return (await d.prefs.where("id").startsWith(STEP_PREFIX).toArray()).filter(isStepRow);
+}
+
+/** The stored step rows. */
+export function readRoutineSteps(): Promise<RoutineStepRow[]> {
+  return stepRows();
 }
 
 /** The stored step rows, and the ticks of one day. */
@@ -99,16 +104,48 @@ export async function linkRoutineStep(stepId: string, habitId: string | null, d:
 export async function addRoutineStep(title: string, min = ""): Promise<string> {
   const t = cleanTitle(title);
   const m = cleanMin(min);
-  return db.transaction("rw", db.prefs, async () => {
-    const steps = routineSteps(await stepRows());
-    if (steps.length >= MAX_STEPS) throw new Error(STEP_NOT_SAVED);
-    let id: string;
-    do id = `s${Date.now().toString(36)}${Math.floor(Math.random() * 36 ** 4).toString(36)}`.slice(0, 24);
-    while (isDefaultStep(id) || (await db.prefs.get(stepRowId(id))));
-    const order = Math.max(0, ...steps.map((s) => s.order)) + 1;
-    await db.prefs.put({ id: stepRowId(id), title: t, min: m, order });
-    return id;
+  return db.transaction("rw", db.prefs, () => putNewStep({ title: t, min: m }));
+}
+
+/** Writes a new step at the end (inside a transaction on prefs); returns its id. */
+async function putNewStep(fields: Omit<RoutineStepRow, "id" | "order" | "updatedAt">): Promise<string> {
+  const steps = routineSteps(await stepRows());
+  if (steps.length >= MAX_STEPS) throw new Error(STEP_NOT_SAVED);
+  let id: string;
+  do id = `s${Date.now().toString(36)}${Math.floor(Math.random() * 36 ** 4).toString(36)}`.slice(0, 24);
+  while (isDefaultStep(id) || (await db.prefs.get(stepRowId(id))));
+  const order = Math.max(0, ...steps.map((s) => s.order)) + 1;
+  await db.prefs.put({ id: stepRowId(id), ...fields, order });
+  return id;
+}
+
+/** Thrown when the habit can't go in the routine (gone, no longer repeating). */
+export const HABIT_NOT_ADDED = "That habit can't go in the routine now. Nothing was changed.";
+
+/**
+ * "Add a habit to my routine" (Esme, 30 Nov 2026): a new step at the end, named after the habit
+ * and linked to it, so the habit shows in the routine instead of the main list
+ * (domain/dailyRoutine.ts shownInRoutine). It follows the habit's own days. A habit belongs to
+ * one step: already in the routine, nothing new is made and that step's id is returned.
+ */
+export async function addHabitToRoutine(habitId: string): Promise<string> {
+  return db.transaction("rw", db.prefs, db.items, async () => {
+    const habit = await db.items.get(habitId);
+    if (!habit || !isLinkableHabit(habit)) throw new Error(HABIT_NOT_ADDED);
+    const already = routineSteps(await stepRows()).find((s) => s.habitId === habitId);
+    if (already) return already.id;
+    const title = habit.title.trim().slice(0, MAX_STEP_TITLE) || "Habit";
+    return putNewStep({ title, min: "", habitId });
   });
+}
+
+/**
+ * A step's days (Esme, 30 Nov 2026): a list of weekdays (only those days), or null for the
+ * default (every day; a step linked to a habit: the habit's days). Only this field is written.
+ */
+export async function setRoutineStepDays(stepId: string, days: Weekday[] | null, d: HubDB = db): Promise<void> {
+  if (days !== null && !isDays(days)) throw new Error(STEP_NOT_SAVED);
+  await d.transaction("rw", d.prefs, () => patchStep(stepId, { days: days === null ? null : inWeekOrder(days) }, d));
 }
 
 /** Removes a step (kept as removed: sync never deletes). Its ticks and its habit are untouched. */

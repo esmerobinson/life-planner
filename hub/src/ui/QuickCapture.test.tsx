@@ -170,7 +170,7 @@ describe("the quick add box", () => {
     expect(screen.queryByText("Added")).toBeNull();
   });
 
-  it("Today pins it to today, Tomorrow to tomorrow; one or the other; chips start fresh after", async () => {
+  it("Today pins it to today, Tomorrow to tomorrow; one or the other; the day chip stays for the next one", async () => {
     render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
     const todayChip = screen.getByRole("button", { name: "Today" });
     const tomorrow = screen.getByRole("button", { name: "Tomorrow" });
@@ -183,13 +183,15 @@ describe("the quick add box", () => {
     await userEvent.type(box(), "Pretend tomorrow thing{Enter}");
     await screen.findByRole("status");
     expect((await open())[0].pinnedDate).toBe("2026-11-18");
-    expect(tomorrow).toHaveAttribute("aria-pressed", "false");
+    expect(tomorrow).toHaveAttribute("aria-pressed", "true"); // kept for the next one (30 Nov 2026)
     await userEvent.click(todayChip);
     await userEvent.type(box(), "Pretend today thing{Enter}");
     await vi.waitFor(async () => expect((await open()).find((i) => i.title === "Pretend today thing")?.pinnedDate).toBe(TODAY));
-    // Tapping a chosen chip again un-chooses it.
+    // One choice like radio buttons: tapping Today again keeps it; No day clears it.
+    expect(todayChip).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(todayChip);
-    await userEvent.click(todayChip);
+    expect(todayChip).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "No day" }));
     expect(todayChip).toHaveAttribute("aria-pressed", "false");
   });
 
@@ -238,7 +240,7 @@ describe("the quick add box", () => {
     await userEvent.click(screen.getByRole("button", { name: "Time" }));
     fireEvent.change(screen.getByLabelText("Time", { selector: "input" }), { target: { value: "08:15" } });
     // Kept as she types (no wait for a blur or a hide: a reload or a killed app loses nothing).
-    expect(JSON.parse(localStorage.getItem(QUICK_DRAFT_KEY)!)).toEqual({ text: "Pretend half", day: "tomorrow", time: "08:15", timeOn: true });
+    expect(JSON.parse(localStorage.getItem(QUICK_DRAFT_KEY)!)).toEqual({ text: "Pretend half", day: "tomorrow", time: "08:15", timeOn: true, on: TODAY });
     unmount();
     render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
     expect(box()).toHaveValue("Pretend half");
@@ -246,8 +248,8 @@ describe("the quick add box", () => {
     expect(screen.getByLabelText("Time", { selector: "input" })).toHaveValue("08:15");
     await userEvent.type(box(), "{Enter}");
     await screen.findByRole("status");
-    expect(localStorage.getItem(QUICK_DRAFT_KEY)).toBeNull();
-    expect(readQuickDraft()).toEqual({ text: "", day: null, time: "", timeOn: false });
+    // Added: the words and the time go; the day chip stays for the next one (30 Nov 2026).
+    expect(readQuickDraft()).toEqual({ text: "", day: "tomorrow", time: "", timeOn: false });
   });
 
   it("a broken or blocked draft store still works (starts empty)", async () => {
@@ -323,5 +325,307 @@ describe("the quick box's day and time (29 Nov 2026)", () => {
     expect(readQuickDraft()).toEqual({ text: "A", day: null, time: "", timeOn: false });
     setQuickDraftFromForm({ title: "", pinnedDate: "" }, TODAY);
     expect(localStorage.getItem(QUICK_DRAFT_KEY)).toBeNull();
+  });
+});
+
+// BUG, 30 Nov 2026 (Esme: "the add task thing still doesn't reliably add if I select today from
+// the small box (no drop down) and press add"). Root cause: a save reset the box and chips when
+// its write LANDED, from the draft it started with, so a chip tapped (or words typed) while the
+// previous to-do was still saving were wiped and the next to-do saved with no day. Every order,
+// every chip, by Add and by Return, and while an earlier save is still going.
+describe("the chips survive every order (30 Nov 2026)", () => {
+  const TOMORROW = "2026-11-18";
+  type Finish = "add" | "enter";
+  type Order = "chip-type" | "type-chip";
+  const chipName = { today: "Today", tomorrow: "Tomorrow" } as const;
+
+  async function addOne(user: ReturnType<typeof userEvent.setup>, title: string, chip: "today" | "tomorrow", order: Order, finish: Finish) {
+    const tap = () => user.click(screen.getByRole("button", { name: chipName[chip] }));
+    if (order === "chip-type") {
+      await tap();
+      await user.type(box(), title);
+    } else {
+      await user.type(box(), title);
+      await tap();
+    }
+    if (finish === "add") await user.click(screen.getByRole("button", { name: "Add to Inbox" }));
+    else await user.type(box(), "{Enter}");
+  }
+
+  for (const chip of ["today", "tomorrow"] as const) {
+    for (const order of ["chip-type", "type-chip"] as const) {
+      for (const finish of ["add", "enter"] as const) {
+        it(`${chipName[chip]}: ${order === "chip-type" ? "tap it, type" : "type, tap it"}, then ${finish === "add" ? "Add" : "Return"}`, async () => {
+          const user = userEvent.setup();
+          render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+          await addOne(user, "Pretend one", chip, order, finish);
+          await vi.waitFor(async () => expect(await open()).toHaveLength(1));
+          expect((await open())[0].pinnedDate).toBe(chip === "today" ? TODAY : TOMORROW);
+        });
+      }
+    }
+  }
+
+  it("regression: a chip tapped while the last to-do is still saving stays chosen and pins the next one", async () => {
+    const real = repo.createItem;
+    let land!: () => void;
+    const landed = new Promise<void>((r) => (land = r));
+    let calls = 0;
+    vi.spyOn(repo, "createItem").mockImplementation(async (...a) => {
+      if (calls++ === 0) await landed; // the first save takes its time (a sync holding the database)
+      return real(...a);
+    });
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.type(box(), "Pretend first{Enter}");
+    // The box is ready at once; she taps Today and types the next one while the first still saves.
+    expect(box()).toHaveValue("");
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend se");
+    land();
+    await screen.findByRole("status");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+    expect(box()).toHaveValue("Pretend se");
+    await user.type(box(), "cond");
+    await user.click(screen.getByRole("button", { name: "Add to Inbox" }));
+    await vi.waitFor(async () => expect(await open()).toHaveLength(2));
+    const all = await open();
+    expect(all.find((i) => i.title === "Pretend first")?.pinnedDate).toBeUndefined();
+    expect(all.find((i) => i.title === "Pretend second")?.pinnedDate).toBe(TODAY);
+  });
+
+  it("regression: Time and its day chosen while the last one saves are kept too", async () => {
+    const real = repo.createItem;
+    let land!: () => void;
+    const landed = new Promise<void>((r) => (land = r));
+    let calls = 0;
+    vi.spyOn(repo, "createItem").mockImplementation(async (...a) => {
+      if (calls++ === 0) await landed;
+      return real(...a);
+    });
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.type(box(), "Pretend first{Enter}");
+    await user.click(screen.getByRole("button", { name: "Tomorrow" }));
+    await user.click(screen.getByRole("button", { name: "Time" }));
+    fireEvent.change(screen.getByLabelText("Time", { selector: "input" }), { target: { value: "07:45" } });
+    land();
+    await screen.findByRole("status");
+    await user.type(box(), "Pretend timed{Enter}");
+    await vi.waitFor(async () => expect(await open()).toHaveLength(2));
+    expect((await open()).find((i) => i.title === "Pretend timed")).toMatchObject({ pinnedDate: TOMORROW, time: "07:45" });
+  });
+
+  it("fast: three in a row, each with its own chip, never waiting for the saves; each keeps its day, in order", async () => {
+    const real = repo.createItem;
+    vi.spyOn(repo, "createItem").mockImplementation(async (...a) => {
+      await new Promise((r) => setTimeout(r, 30)); // slow writes: every tap lands mid-save
+      return real(...a);
+    });
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await addOne(user, "Pretend a", "today", "chip-type", "add");
+    await addOne(user, "Pretend b", "tomorrow", "type-chip", "enter");
+    await addOne(user, "Pretend c", "today", "type-chip", "add");
+    await user.click(screen.getByRole("button", { name: "No day" })); // the kept chip off: no day
+    await user.type(box(), "Pretend d{Enter}");
+    await vi.waitFor(async () => expect(await open()).toHaveLength(4));
+    const by = new Map((await open()).map((i) => [i.title, i.pinnedDate]));
+    expect(Object.fromEntries(by)).toEqual({ "Pretend a": TODAY, "Pretend b": TOMORROW, "Pretend c": TODAY, "Pretend d": undefined });
+    expect((repo.createItem as unknown as { mock: { calls: [{ title: string }][] } }).mock.calls.map((c) => c[0].title)).toEqual([
+      "Pretend a", "Pretend b", "Pretend c", "Pretend d",
+    ]);
+  });
+
+  it("fast taps on Add (or Return then Add) add it once", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend once");
+    const add = screen.getByRole("button", { name: "Add to Inbox" });
+    await user.dblClick(add);
+    await user.keyboard("{Enter}");
+    await screen.findByRole("status");
+    await new Promise((r) => setTimeout(r, 20));
+    const all = await open();
+    expect(all).toHaveLength(1);
+    expect(all[0].pinnedDate).toBe(TODAY);
+  });
+
+  it("a failed save while she has started the next one keeps the next one and says so", async () => {
+    let fail!: () => void;
+    const failing = new Promise<never>((_, reject) => (fail = () => reject(new Error("write failed"))));
+    vi.spyOn(repo, "createItem").mockImplementationOnce(() => failing);
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.type(box(), "Pretend lost{Enter}");
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend next");
+    fail();
+    expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+    expect(box()).toHaveValue("Pretend next");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("a failed save with the box untouched puts its words AND its chips back", async () => {
+    vi.spyOn(repo, "createItem").mockRejectedValueOnce(new Error("write failed"));
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Tomorrow" }));
+    await user.type(box(), "Pretend keep{Enter}");
+    expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+    expect(box()).toHaveValue("Pretend keep");
+    expect(screen.getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
+    await user.type(box(), "{Enter}");
+    await vi.waitFor(async () => expect((await open())[0]?.pinnedDate).toBe(TOMORROW));
+  });
+});
+
+// The coordinator's call for Esme (30 Nov 2026): she adds several in a row, so after an Add the
+// Today or Tomorrow chip stays chosen (only the words clear; Time goes). It goes when the box
+// closes or the next day starts.
+describe("the day chip stays for the next one (30 Nov 2026)", () => {
+  it("three back-to-back Adds with Today, tapped once: all three pinned to today", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend one");
+    await user.click(screen.getByRole("button", { name: "Add to Inbox" }));
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+    await user.type(box(), "Pretend two{Enter}");
+    await user.type(box(), "Pretend three");
+    await user.click(screen.getByRole("button", { name: "Add to Inbox" }));
+    await vi.waitFor(async () => expect(await open()).toHaveLength(3));
+    for (const it of await open()) expect(it.pinnedDate).toBe(TODAY);
+    expect(box()).toHaveValue("");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("Tomorrow is kept the same way; Time goes after each add", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Tomorrow" }));
+    await user.click(screen.getByRole("button", { name: "Time" }));
+    fireEvent.change(screen.getByLabelText("Time", { selector: "input" }), { target: { value: "11:00" } });
+    await user.type(box(), "Pretend timed tomorrow{Enter}");
+    await screen.findByRole("status");
+    expect(screen.getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Time" })).toHaveAttribute("aria-pressed", "false");
+    await user.type(box(), "Pretend plain tomorrow{Enter}");
+    await vi.waitFor(async () => expect(await open()).toHaveLength(2));
+    const by = new Map((await open()).map((i) => [i.title, i]));
+    expect(by.get("Pretend timed tomorrow")).toMatchObject({ pinnedDate: "2026-11-18", time: "11:00" });
+    expect(by.get("Pretend plain tomorrow")?.pinnedDate).toBe("2026-11-18");
+    expect(by.get("Pretend plain tomorrow")?.time).toBeUndefined();
+  });
+
+  it("No day takes the kept chip off for the next one", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend today{Enter}");
+    await user.click(screen.getByRole("button", { name: "No day" }));
+    expect(screen.getByRole("button", { name: "No day" })).toHaveAttribute("aria-pressed", "true");
+    await user.type(box(), "Pretend no day{Enter}");
+    await vi.waitFor(async () => expect(await open()).toHaveLength(2));
+    expect((await open()).find((i) => i.title === "Pretend no day")?.pinnedDate).toBeUndefined();
+  });
+
+  it("the kept chip goes when the box closes and opens again", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend one{Enter}");
+    await screen.findByRole("status");
+    unmount();
+    expect(localStorage.getItem(QUICK_DRAFT_KEY)).toBeNull();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("a half-typed entry still keeps its chips across a close (only a chip with nothing typed goes)", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend half");
+    unmount();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    expect(box()).toHaveValue("Pretend half");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("the next day starting with the box open takes the chips off (the words stay)", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.type(box(), "Pretend late");
+    rerender(<QuickCapture today="2026-11-18" onAdded={() => {}} onMore={() => {}} />);
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+    expect(box()).toHaveValue("Pretend late");
+    await user.type(box(), "{Enter}");
+    await vi.waitFor(async () => expect(await open()).toHaveLength(1));
+    expect((await open())[0].pinnedDate).toBeUndefined();
+  });
+
+  it("a kept draft from another day comes back with its words but not its chips", async () => {
+    localStorage.setItem(QUICK_DRAFT_KEY, JSON.stringify({ text: "Pretend old", day: "today", time: "09:00", timeOn: true, on: "2026-11-16" }));
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    expect(box()).toHaveValue("Pretend old");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByLabelText("Time", { selector: "input" })).toBeNull();
+    // The same day's (or an older version's, with no day noted) keeps them.
+    expect(readQuickDraft(TODAY)).toEqual({ text: "Pretend old", day: null, time: "", timeOn: false });
+    localStorage.setItem(QUICK_DRAFT_KEY, JSON.stringify({ text: "Pretend", day: "tomorrow", time: "", timeOn: false }));
+    expect(readQuickDraft(TODAY)).toEqual({ text: "Pretend", day: "tomorrow", time: "", timeOn: false });
+  });
+});
+
+// The coordinator's call (30 Nov 2026), so the bug can't come back the other way: the day chips
+// are one choice like radio buttons. Tapping Today always chooses it; No day clears it.
+describe("No day · Today · Tomorrow, one choice (30 Nov 2026)", () => {
+  const pressed = (name: string) => screen.getByRole("button", { name }).getAttribute("aria-pressed");
+
+  it("No day is chosen to start with; tapping Today twice (or fast, many times) is still Today", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    expect([pressed("No day"), pressed("Today"), pressed("Tomorrow")]).toEqual(["true", "false", "false"]);
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    expect([pressed("No day"), pressed("Today"), pressed("Tomorrow")]).toEqual(["false", "true", "false"]);
+    await user.tripleClick(screen.getByRole("button", { name: "Today" }));
+    expect(pressed("Today")).toBe("true");
+    await user.type(box(), "Pretend twice{Enter}");
+    await vi.waitFor(async () => expect((await open())[0]?.pinnedDate).toBe(TODAY));
+  });
+
+  it("three Adds, tapping Today before each one (as she is used to): all three pinned to today", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    for (const t of ["Pretend one", "Pretend two", "Pretend three"]) {
+      await user.click(screen.getByRole("button", { name: "Today" }));
+      await user.type(box(), t);
+      await user.click(screen.getByRole("button", { name: "Add to Inbox" }));
+    }
+    await vi.waitFor(async () => expect(await open()).toHaveLength(3));
+    for (const it of await open()) expect(it.pinnedDate).toBe(TODAY);
+  });
+
+  it("Tomorrow then Today then Tomorrow: the last one tapped; No day clears the day and the time", async () => {
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Tomorrow" }));
+    await user.click(screen.getByRole("button", { name: "Today" }));
+    await user.click(screen.getByRole("button", { name: "Tomorrow" }));
+    expect([pressed("No day"), pressed("Today"), pressed("Tomorrow")]).toEqual(["false", "false", "true"]);
+    await user.click(screen.getByRole("button", { name: "Time" }));
+    fireEvent.change(screen.getByLabelText("Time", { selector: "input" }), { target: { value: "10:00" } });
+    await user.click(screen.getByRole("button", { name: "No day" }));
+    expect(pressed("Tomorrow")).toBe("false");
+    expect(screen.queryByLabelText("Time", { selector: "input" })).toBeNull();
+    await user.type(box(), "Pretend undated{Enter}");
+    await vi.waitFor(async () => expect(await open()).toHaveLength(1));
+    const [it] = await open();
+    expect(it.pinnedDate).toBeUndefined();
+    expect(it.time).toBeUndefined();
   });
 });
