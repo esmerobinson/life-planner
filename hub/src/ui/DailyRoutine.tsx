@@ -8,7 +8,7 @@ import {
   MAX_STEP_MIN, MAX_STEP_TITLE, isLinkableHabit, linkedHabit, nextStepId, routineDay, routineSteps, stepDays, suggestLinks,
   type RoutineRowView, type RoutineStep, type RoutineStepRow, type RoutineTickRow,
 } from "../domain/dailyRoutine";
-import { HABIT_WORDS } from "../domain/habits";
+import { HABIT_WORDS, scheduleOf } from "../domain/habits";
 import { WEEKDAYS, type ISODate, type Item, type Weekday } from "../domain/types";
 import { sheetKeys } from "./ChooseGoalsSheet";
 import { REPEAT_GLYPH } from "./IconPopover";
@@ -54,8 +54,8 @@ export const ROUTINE_HOME_WORDS = {
   everyDay: "Every day",
   certainDays: "Certain days",
   whichDays: "Which days",
-  /** The habit's own days, under "Habit's days": "Mondays and Fridays". */
-  habitDaysLine: (recur: Weekday[] | undefined) => HABIT_WORDS.schedule(recur),
+  /** Under "Habit's days": a linked habit's days as the habit says them ("Mon, Wed, Fri"; "Twice a week, any day"). */
+  habitDaysLine: (habit: Item) => scheduleOf(habit),
   dayLetter: { mon: "M", tue: "T", wed: "W", thu: "T", fri: "F", sat: "S", sun: "S" } as Record<Weekday, string>,
   dayName: { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" } as Record<Weekday, string>,
   // Add a habit (Esme, 30 Nov 2026: routine habits belong in the routine). PROVISIONAL.
@@ -510,7 +510,7 @@ function StepDays({ step, habits, save }: { step: RoutineStep; habits: Item[]; s
           {W.certainDays}
         </button>
       </div>
-      {mode === "habit" && habit && <span className="routine-days-line">{W.habitDaysLine(habit.recur)}</span>}
+      {mode === "habit" && habit && <span className="routine-days-line">{W.habitDaysLine(habit)}</span>}
       {mode === "certain" && (
         <div className="btn-group routine-weekdays" role="group" aria-label={W.whichDays}>
           {WEEKDAYS.map((d) => (

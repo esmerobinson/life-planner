@@ -236,10 +236,12 @@ export function QuickCapture({
           today,
         );
       } catch {
-        if (current.current === cleared) setDraft(sent);
+        // Its words come back while the box is still empty (chips chosen since are kept).
+        if (current.current.text === "") setDraft(current.current === cleared ? sent : { ...current.current, text: sent.text });
         setFailed(true);
         return;
       }
+      setFailed(false);
       setAdded(true);
       onAdded();
     });
@@ -262,10 +264,12 @@ export function QuickCapture({
       try {
         await createMeeting(meeting, today);
       } catch {
-        if (current.current === cleared) setDraft(sent);
+        // Its words come back while the box is still empty (chips chosen since are kept).
+        if (current.current.text === "") setDraft(current.current === cleared ? sent : { ...current.current, text: sent.text });
         setFailed(true);
         return;
       }
+      setFailed(false);
       setAdded(true);
       onAdded();
     });

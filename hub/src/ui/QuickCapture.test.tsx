@@ -467,6 +467,31 @@ describe("the chips survive every order (30 Nov 2026)", () => {
     expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("a failed save after only a chip tap (nothing typed) still puts its words back, with the chip now chosen", async () => {
+    let fail!: () => void;
+    const failing = new Promise<never>((_, reject) => (fail = () => reject(new Error("write failed"))));
+    vi.spyOn(repo, "createItem").mockImplementationOnce(() => failing);
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.type(box(), "Pretend back{Enter}");
+    await user.click(screen.getByRole("button", { name: "Tomorrow" }));
+    fail();
+    expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+    expect(box()).toHaveValue("Pretend back");
+    expect(screen.getByRole("button", { name: "Tomorrow" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("a later save that lands takes the error line away", async () => {
+    vi.spyOn(repo, "createItem").mockRejectedValueOnce(new Error("write failed"));
+    const user = userEvent.setup();
+    render(<QuickCapture today={TODAY} onAdded={() => {}} onMore={() => {}} />);
+    await user.type(box(), "Pretend one{Enter}");
+    expect(await screen.findByText(SAVE_ERROR)).toBeInTheDocument();
+    await user.type(box(), "{Enter}");
+    await screen.findByRole("status");
+    expect(screen.queryByText(SAVE_ERROR)).toBeNull();
+  });
+
   it("a failed save with the box untouched puts its words AND its chips back", async () => {
     vi.spyOn(repo, "createItem").mockRejectedValueOnce(new Error("write failed"));
     const user = userEvent.setup();
