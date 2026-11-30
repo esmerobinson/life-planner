@@ -110,6 +110,31 @@ describe("timed to-dos (meetings and appointments)", () => {
   });
 });
 
+describe("N times a week, any day (flexible habits)", () => {
+  // Wednesday 25 Nov; the week is Monday 23 to Sunday 29.
+  const flex = (o: Partial<Item> = {}) => item({ id: "stretch", recur: [...EVERY], perWeek: 2, ...o });
+  const habitDays = (it: Item, monday = MON) =>
+    weekDays(itemRows([it], monday, TODAY), monday, TODAY).map((d) => d.rows.filter((r) => r.kind === "habit").map((r) => (r.done ? "done" : "open")));
+
+  it("not met yet: open on today and every day after it", () => {
+    expect(habitDays(flex({ doneDates: ["2026-11-23"] }))).toEqual([["done"], [], ["open"], ["open"], ["open"], ["open"], ["open"]]);
+  });
+
+  it("met today: today ticked, and gone for the rest of the week (back next Monday)", () => {
+    const met = flex({ doneDates: ["2026-11-23", TODAY] });
+    expect(habitDays(met)).toEqual([["done"], [], ["done"], [], [], [], []]);
+    expect(habitDays(met, "2026-11-30")).toEqual([["open"], ["open"], ["open"], ["open"], ["open"], ["open"], ["open"]]);
+  });
+
+  it("met before today: only its done days", () => {
+    expect(habitDays(flex({ doneDates: ["2026-11-23", "2026-11-24"] }))).toEqual([["done"], ["done"], [], [], [], [], []]);
+  });
+
+  it("a habit on set days is as before", () => {
+    expect(habitDays(item({ id: "yoga", recur: ["wed", "sun"] }))).toEqual([[], [], ["open"], [], [], [], ["open"]]);
+  });
+});
+
 describe("project sessions", () => {
   const project = (o: Partial<Item> = {}) =>
     item({

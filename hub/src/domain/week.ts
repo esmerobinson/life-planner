@@ -6,7 +6,7 @@
 // own rows without touching how a day is put together.
 
 import { addDays, mondayOf, weekdayOf } from "./dates";
-import { isHabit } from "./habits";
+import { habitOnDay, isHabit } from "./habits";
 import { doneTodayIndex, isProject, nextSessionIndex } from "./projects";
 import { datedInbox } from "./triage";
 import type { AreaId, ISODate, Item, Weekday } from "./types";
@@ -89,7 +89,8 @@ export function itemRows(items: Item[], monday: ISODate, today: ISODate): WeekRo
       for (let i = 0; i < 7; i++) {
         const date = addDays(monday, i);
         const done = it.doneDates?.includes(date) ?? false;
-        const planned = it.recur!.includes(weekdayOf(date));
+        // On its days; N a week, every day until the week's N are done (as Today shows it).
+        const planned = habitOnDay(it, date);
         // Days past show only what was done; a day it isn't planned for shows only when done.
         if (!(done || (planned && date >= today))) continue;
         rows.push({
