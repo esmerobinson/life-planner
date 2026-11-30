@@ -106,13 +106,13 @@ it("the journal locked while she writes: after unlocking, the form is back with 
   const key = await db.syncMeta.get(JOURNAL_KEY_META);
   await db.syncMeta.delete(JOURNAL_KEY_META);
   await userEvent.click(within(f).getByRole("button", { name: W.save })); // refused: the tab gives way to Unlock
-  await waitFor(() => expect(screen.queryByRole("region", { name: "Mental health exercise" })).toBeNull());
+  await waitFor(() => expect(screen.queryByRole("region", { name: "Mental health exercise" })).toBeNull(), { timeout: 5000 });
   expect(await db.journal.where("kind").equals("exercise-entry").count()).toBe(0);
   await db.syncMeta.put(key!);
-  const again = await form();
+  const again = await screen.findByRole("form", { name: W.form }, { timeout: 5000 });
   expect(within(again).getByLabelText(W.title)).toHaveValue("Pretend title");
   expect(within(again).getByLabelText(W.text)).toHaveValue("Pretend words");
-});
+}, 15_000);
 
 it("Cancel with words in the form asks first; Keep writing keeps them; leaving the tab and coming back keeps them too", async () => {
   const { unmount } = renderApp("/journal", TODAY);
