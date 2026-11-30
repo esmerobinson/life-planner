@@ -9,7 +9,8 @@ import { SAVE_ERROR } from "./messages";
  * One-tap quick add (Esme, 2026-11-17: "Adding a to do should be very easy on the phone app"; her
  * yes to the proposal). One box, the keyboard already up; Return saves it as a to-do in the Inbox
  * and the box is ready for the next one. Small optional chips: Today and Tomorrow pin it to that
- * day ("Do it on"), Time gives it the to-do's time on that day. "More options" opens the full
+ * day ("Do it on") and stay chosen for the next one until the box closes or the day ends, Time
+ * gives it the to-do's time on that day (one to-do only). "More options" opens the full
  * Add form. WORDING PROVISIONAL (for Esme / Design): "What's on your mind?", "Today", "Tomorrow",
  * "Time", "Added", "More options", the Add button (named "Add to Inbox" for screen readers, as
  * the round + is already "Add"). The "Added" line's look is a placeholder; the Add button's
@@ -46,14 +47,20 @@ export function isImePick(e: { keyCode: number }, composition: string): boolean 
   return e.keyCode === 229 && IME_SCRIPT.test(composition);
 }
 
-/** The kept draft (an empty one if there is none, it can't be read, or storage is blocked). */
-export function readQuickDraft(): QuickDraft {
+/**
+ * The kept draft (an empty one if there is none, it can't be read, or storage is blocked). Given
+ * `today`, chips kept from another day are dropped (Today then would mean a different day); the
+ * words stay.
+ */
+export function readQuickDraft(today?: ISODate): QuickDraft {
   try {
     const raw = localStorage.getItem(QUICK_DRAFT_KEY);
     if (!raw) return { ...EMPTY };
-    const d = JSON.parse(raw) as Partial<QuickDraft>;
+    const d = JSON.parse(raw) as Partial<QuickDraft> & { on?: unknown };
+    const text = typeof d.text === "string" ? d.text : "";
+    if (today && typeof d.on === "string" && d.on !== today) return { ...EMPTY, text };
     return {
-      text: typeof d.text === "string" ? d.text : "",
+      text,
       day: d.day === "today" || d.day === "tomorrow" ? d.day : null,
       time: typeof d.time === "string" ? d.time : "",
       timeOn: d.timeOn === true,
@@ -63,11 +70,14 @@ export function readQuickDraft(): QuickDraft {
   }
 }
 
-/** Keeps the draft (or forgets it when nothing is in it). Storage blocked: kept in memory only. */
-export function writeQuickDraft(d: QuickDraft): void {
+/**
+ * Keeps the draft (or forgets it when nothing is in it), with `on`, the day its chips were chosen
+ * on. Storage blocked: kept in memory only.
+ */
+export function writeQuickDraft(d: QuickDraft, on?: ISODate): void {
   try {
     if (!d.text && !d.day && !d.time && !d.timeOn) localStorage.removeItem(QUICK_DRAFT_KEY);
-    else localStorage.setItem(QUICK_DRAFT_KEY, JSON.stringify(d));
+    else localStorage.setItem(QUICK_DRAFT_KEY, JSON.stringify({ ...d, ...(on && (d.day || d.timeOn) ? { on } : {}) }));
   } catch {
     // A private window or blocked storage: the draft lives as long as the page.
   }
@@ -94,7 +104,7 @@ export function quickDayAndTime(d: QuickDraft, today: ISODate): { pinnedDate?: I
 export function setQuickDraftFromForm(f: { title: string; pinnedDate?: string; time?: string }, today: ISODate): void {
   const day: QuickDay = f.pinnedDate === today ? "today" : f.pinnedDate === addDays(today, 1) ? "tomorrow" : null;
   const time = day && f.time ? f.time.slice(0, 5) : "";
-  writeQuickDraft({ text: f.title, day, time, timeOn: time !== "" });
+  writeQuickDraft({ text: f.title, day, time, timeOn: time !== "" }, today);
 }
 
 /** Forgets the kept draft. */
@@ -116,10 +126,18 @@ export function QuickCapture({
   /** Focus the box when it appears (the + also focuses it within the tap, for iOS). */
   autoFocus?: boolean;
 }) {
-  const [draft, setDraftState] = useState<QuickDraft>(readQuickDraft);
+  const [draft, setDraftState] = useState<QuickDraft>(() => readQuickDraft(today));
+  /**
+   * The draft as it is NOW, set the moment anything changes (before React draws it again). Every
+   * change and every save reads this, never a copy held by an older drawing, so nothing she
+   * chooses can be lost to one (bug, 30 Nov 2026: a Today chip tapped while the previous to-do
+   * was still saving was wiped when that save landed, and the next to-do saved with no day).
+   */
+  const current = useRef<QuickDraft>(draft);
   const [added, setAdded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const saving = useRef(false);
+  /** The saves, one after another, in the order she added them. */
+  const writes = useRef<Promise<void>>(Promise.resolve());
   const timeRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLInputElement>(null);
   const focusTime = useRef(false);
@@ -127,9 +145,32 @@ export function QuickCapture({
   const composition = useRef("");
 
   function setDraft(next: QuickDraft) {
-    writeQuickDraft(next);
+    current.current = next;
+    writeQuickDraft(next, today);
     setDraftState(next);
   }
+  /** Changes the draft as it is now. */
+  function change(fn: (d: QuickDraft) => QuickDraft) {
+    setDraft(fn(current.current));
+  }
+
+  // The next day starts with the box open: its chips go (Today would now mean another day).
+  const shownOn = useRef(today);
+  useEffect(() => {
+    if (shownOn.current === today) return;
+    shownOn.current = today;
+    const d = current.current;
+    if (d.day || d.timeOn) setDraft({ ...EMPTY, text: d.text });
+  }, [today]);
+
+  // Closed (the sheet, Escape, a click outside, More options): a chip kept from the last add,
+  // with nothing typed, goes. A half-typed entry keeps its chips for next time.
+  useEffect(
+    () => () => {
+      if (current.current.text.trim() === "") writeQuickDraft(EMPTY);
+    },
+    [],
+  );
 
   // Time opened by a tap: its field takes the focus (on a phone, the time wheel opens).
   useEffect(() => {
@@ -137,50 +178,59 @@ export function QuickCapture({
     focusTime.current = false;
   }, [draft.timeOn]);
 
-  async function save(e: React.SyntheticEvent) {
+  /**
+   * Adds what is in the box with the chips chosen now. The words are emptied at once, ready for
+   * the next one (the keyboard stays up); the Today or Tomorrow chip STAYS chosen for it (Esme adds
+   * several in a row: bug, 30 Nov 2026), and Time goes. The save runs after any still going, so a
+   * chip tapped or words typed while it saves are never undone when it lands. A save that fails
+   * puts its words and chips back (unless she has started the next one) and says so.
+   */
+  function save(e: React.SyntheticEvent) {
     e.preventDefault();
-    const title = draft.text.trim();
-    if (!title || saving.current) return;
-    const { pinnedDate: day, time } = quickDayAndTime(draft, today);
-    saving.current = true;
+    const sent = current.current;
+    const title = sent.text.trim();
+    if (!title) return;
+    const { pinnedDate: day, time } = quickDayAndTime(sent, today);
+    const cleared: QuickDraft = { ...EMPTY, day: sent.day };
+    setDraft(cleared);
+    setAdded(false);
     setFailed(false);
-    try {
-      await createItem(
-        {
-          kind: "task",
-          title,
-          areaId: "inbox",
-          priority: 2,
-          links: [],
-          ...(day ? { pinnedDate: day } : {}),
-          ...(time ? { time } : {}),
-        },
-        today,
-      );
-    } catch {
-      setFailed(true);
-      return;
-    } finally {
-      saving.current = false;
-    }
-    // Ready for the next one: an empty box, no chips, still focused (the keyboard stays up).
-    setDraft({ ...EMPTY });
-    setAdded(true);
-    onAdded();
+    writes.current = writes.current.then(async () => {
+      try {
+        await createItem(
+          {
+            kind: "task",
+            title,
+            areaId: "inbox",
+            priority: 2,
+            links: [],
+            ...(day ? { pinnedDate: day } : {}),
+            ...(time ? { time } : {}),
+          },
+          today,
+        );
+      } catch {
+        if (current.current === cleared) setDraft(sent);
+        setFailed(true);
+        return;
+      }
+      setAdded(true);
+      onAdded();
+    });
   }
 
   function chooseDay(day: Exclude<QuickDay, null>) {
-    setDraft({ ...draft, day: draft.day === day ? null : day });
+    change((d) => ({ ...d, day: d.day === day ? null : day }));
   }
 
   function toggleTime() {
-    if (draft.timeOn) return setDraft({ ...draft, timeOn: false, time: "" });
+    if (current.current.timeOn) return change((d) => ({ ...d, timeOn: false, time: "" }));
     focusTime.current = true;
-    setDraft({ ...draft, timeOn: true });
+    change((d) => ({ ...d, timeOn: true }));
   }
 
   return (
-    <form className="quick-capture" data-reload-safe="" noValidate onSubmit={(e) => void save(e)}>
+    <form className="quick-capture" data-reload-safe="" noValidate onSubmit={save}>
       <div className="quick-capture-row">
         <label className="form-field quick-capture-field">
           <span className="form-label">What's on your mind?</span>
@@ -209,11 +259,12 @@ export function QuickCapture({
               const form = e.currentTarget.form;
               // requestSubmit: Safari 16 and later; an older WebKit saves straight away.
               if (form && typeof form.requestSubmit === "function") form.requestSubmit();
-              else void save(e);
+              else save(e);
             }}
             onChange={(e) => {
               setAdded(false);
-              setDraft({ ...draft, text: e.target.value });
+              const text = e.target.value;
+              change((d) => ({ ...d, text }));
             }}
           />
         </label>
@@ -250,7 +301,10 @@ export function QuickCapture({
             className="quick-capture-time"
             value={draft.time}
             // A time needs a day: with none chosen it is today.
-            onChange={(e) => setDraft({ ...draft, time: e.target.value, day: draft.day ?? (e.target.value ? "today" : null) })}
+            onChange={(e) => {
+              const time = e.target.value;
+              change((d) => ({ ...d, time, day: d.day ?? (time ? "today" : null) }));
+            }}
           />
         )}
       </div>
@@ -261,7 +315,7 @@ export function QuickCapture({
       )}
       {failed && <p className="form-message">{SAVE_ERROR}</p>}
       <p className="quick-capture-more">
-        <button type="button" className="quiet-link" onClick={() => onMore(draft)}>
+        <button type="button" className="quiet-link" onClick={() => onMore(current.current)}>
           More options
         </button>
       </p>
