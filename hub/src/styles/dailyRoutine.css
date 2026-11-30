@@ -134,3 +134,44 @@
   font-size: 16px;
   font-weight: 700;
 }
+
+/* PLACEHOLDER (undecided, 30 Nov 2026): a step's Days (Every day / Certain days, M T W T F S S;
+   Habit's days for a linked step) and "Add a habit to my routine". The pills are the existing
+   soft pills (button[aria-pressed]) and the select is the existing field; their place, the
+   weekday letters and the composition are NEW, so they wear the magenta outline and the system
+   font until the Design session decides. Placement provisional: Days spans the step's box under
+   its fields; Add a habit sits under "A new step". */
+.routine-days,
+.routine-add-habit {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 2px;
+  font-family: system-ui, sans-serif;
+}
+
+.routine-days {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-label);
+  font-size: 13px;
+}
+
+.routine-days .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-buttons);
+}
+
+.routine-add-habit {
+  margin-top: var(--gap-stack);
+  align-items: flex-end;
+}
+
+.routine-add-habit label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-label);
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+}
