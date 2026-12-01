@@ -14,7 +14,7 @@ describe("areas", () => {
       ["Mind", "/area/mind"], ["Writing", "/area/writing"], ["Art", "/area/art"],
       ["Content", "/area/content"], ["Body", "/area/body"],
       ["Tech projects", "/area/tech"], ["Production", "/area/production"],
-      ["Journal", "/journal"], ["Vision board", "/vision"], ["Esme's Rio", "/farm"],
+      ["Journal", "/journal"], ["Dream board", "/dreams"], ["Esme's Rio", "/farm"],
     ]);
   });
 

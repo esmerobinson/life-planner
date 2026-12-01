@@ -5,6 +5,7 @@
 // nothing does.
 
 import { DUE_PREFS_ID, PREFS_TABLE, validDuePrefsRow } from "./due/prefs";
+import { isGoalsPrefsId, validGoalsPrefsRow } from "./goalPrefs";
 import { MEETINGS_TABLE, validMeetingRow } from "./meetings";
 import {
   HttpError,
@@ -33,7 +34,8 @@ export const DEFAULT_CHUNK_BYTES = 1_900_000;
  * small settings rows the Worker itself reads, NOT encrypted; so far only "due" (Due reminder
  * settings, due/prefs.ts), which is checked here and refused when malformed. "meetings": her
  * appointments and calls (Meetings Phase 1, meetings.ts), plain JSON the Due cron reads; every row
- * is checked here and refused when malformed.
+ * is checked here and refused when malformed. Goals v2's "goals-v2:*" prefs rows are checked too
+ * (goalPrefs.ts). Goal rows (dreams included) are not read here: the app checks them.
  */
 const TABLES = new Set(["items", "goals", "files", "journal", "farm", PREFS_TABLE, MEETINGS_TABLE]);
 const DEVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
@@ -104,6 +106,8 @@ export function validateSyncRequest(body: unknown, now: number): SyncRequest {
     }
     if (!isPlainObject(data)) throw new HttpError(400, "bad_change");
     if (table === PREFS_TABLE && id === DUE_PREFS_ID && !validDuePrefsRow(data)) throw new HttpError(400, "bad_change");
+    // Goals v2's settings rows (goalPrefs.ts): checked so no device stores one another would refuse.
+    if (table === PREFS_TABLE && isGoalsPrefsId(id) && !validGoalsPrefsRow(data, id)) throw new HttpError(400, "bad_change");
     if (table === MEETINGS_TABLE && !validMeetingRow(data, id)) throw new HttpError(400, "bad_change");
     if (!due && touchesDue(table, id, data)) due = true;
     const entry = JSON.stringify({ t: table, i: id, u: updatedAt, d: JSON.stringify(data) });

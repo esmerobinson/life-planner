@@ -14,6 +14,7 @@ import "./styles/phone.css";
 import "./styles/add.css";
 import "./styles/panel.css";
 import "./styles/goals.css";
+import "./styles/goalsV2.css";
 import "./styles/pairing.css";
 import "./styles/reminders.css";
 import "./styles/books.css";

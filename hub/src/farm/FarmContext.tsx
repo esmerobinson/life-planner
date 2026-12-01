@@ -9,7 +9,8 @@ import { ErrorGuard } from "../ui/ErrorGuard";
 import { db } from "../data/db";
 import type { Goal, ISODate, Item } from "../domain/types";
 import { loadJournalKey } from "../journal/keyStore";
-import { counters, allEarned, derivedEarned, type Counters, type JournalFacts } from "./earning";
+import { counters, allEarned, derivedEarned, goalEarningsOf, type Counters, type JournalFacts } from "./earning";
+import { addEarned, readEarned } from "../data/goalsV2Repo";
 import * as repo from "./farmRepo";
 import { readJournalFacts } from "./journalFacts";
 import { EMPTY_FARM, farmState, type CharacterId, type FarmState } from "./state";
@@ -174,13 +175,44 @@ function FarmEngine({ items: listItems, goals, today, onView }: { items: Item[];
   const state = useMemo(() => (rows ? farmState(rows) : EMPTY_FARM), [rows]);
   const items = useFarmItems(state.start !== null);
   const journal = useJournalFacts(state.start !== null);
+  // Goals v2: goals in the Bin keep what they earned, and the month the new rule starts.
+  // and everything counted for goals before (review I1), so emptying the Bin never takes a count away.
+  const [goalExtras, setGoalExtras] = useState<{ loaded: boolean; binned: Goal[]; start?: string; earned?: { hits: Set<string>; whole: Set<string> } }>({
+    loaded: false, binned: [],
+  });
+  useEffect(() => {
+    const sub = liveQuery(async () => ({
+      loaded: true,
+      binned: (await db.goals.where("id").above("").toArray()).filter((g) => g.status === "deleted" && (g.kind as string) !== "dream"),
+      start: ((await db.prefs.get("goals-v2:start")) as { month?: string } | undefined)?.month,
+      earned: await readEarned(),
+    })).subscribe({ next: setGoalExtras, error: () => setGoalExtras({ loaded: true, binned: [] }) });
+    return () => sub.unsubscribe();
+  }, []);
   const location = useLocation();
   const onJournal = location.pathname === "/journal" || location.pathname.startsWith("/journal/");
 
   const c = useMemo(
-    () => (state.start ? counters({ start: state.start, today, items, goals, todayDone: state.todayDone, journal }) : null),
-    [state.start, state.todayDone, today, items, goals, journal],
+    () =>
+      // Not before the goal extras are read: the first launch render would count low (review I1).
+      state.start && goalExtras.loaded
+        ? counters({
+            start: state.start, today, items, goals, todayDone: state.todayDone, journal, binnedGoals: goalExtras.binned,
+            goalsStart: goalExtras.start, earned: goalExtras.earned,
+          })
+        : null,
+    [state.start, state.todayDone, today, items, goals, journal, goalExtras],
   );
+  // Whatever goal months and whole goals are counted now go into the earned record (never out).
+  useEffect(() => {
+    if (!state.start || !goalExtras.loaded) return;
+    const now = goalEarningsOf({
+      start: state.start, today, items, goals, todayDone: state.todayDone, journal, binnedGoals: goalExtras.binned, goalsStart: goalExtras.start,
+    });
+    const had = goalExtras.earned;
+    const fresh = [...now.hits].some((k) => !had?.hits.has(k)) || [...now.whole].some((k) => !had?.whole.has(k));
+    if (fresh) void addEarned(now.hits, now.whole).catch(() => undefined);
+  }, [state.start, state.todayDone, today, items, goals, journal, goalExtras]);
   const derived = useMemo(() => (c ? derivedEarned(c) : []), [c]);
   const earned = useMemo(() => (state.start ? allEarned(c, state.seen, state.placed) : []), [c, state]);
   const earnedSet = useMemo(() => new Set(earned), [earned]);

@@ -114,7 +114,7 @@ const ROUTES = [
   ["tech", "/area/tech"],
   ["production", "/area/production"],
   ["journal", "/journal"],
-  ["vision", "/vision"],
+  ["vision", "/dreams"],
   ["inbox", "/inbox"],
   ["inbox-sort", "/inbox/sort"],
   ["bin", "/bin"],

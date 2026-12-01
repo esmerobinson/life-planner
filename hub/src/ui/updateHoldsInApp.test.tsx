@@ -64,7 +64,7 @@ describe("automatic updates wait for", () => {
     expect(currentUpdateHold()).toBe("editing");
   });
 
-  it("a goal's Edit mode (month goals saved as it goes, undone on Cancel)", async () => {
+  it("a goal's Edit mode (goals v2: its fields are saved only on Done)", async () => {
     const g = await createGoal({ title: "Pretend calm", areaId: "mind", kind: "practice" }, TODAY);
     renderApp(`/goals?open=${g.id}`, TODAY);
     const p = await panel();

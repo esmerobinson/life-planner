@@ -118,6 +118,12 @@ export async function readJournalFacts(jk: JournalKey): Promise<JournalFacts> {
     cardsMemo = { sig, set: cards.state === "ok" ? cards.set : null };
   }
   const books = cardsMemo.set ? workbookProgress(cardsMemo.set.cards, cardsMemo.set.tracks, marks) : null;
+  // Goals v2's workbook links: distinct cards done per book (never more than the book has).
+  const cards: Record<string, number> = {};
+  if (cardsMemo.set) {
+    const done = new Set(marks.filter((m) => m.done).map((m) => m.id));
+    for (const card of cardsMemo.set.cards) if (done.has(card.id)) cards[card.track] = (cards[card.track] ?? 0) + 1;
+  }
   return {
     morning,
     shortPages,
@@ -125,6 +131,7 @@ export async function readJournalFacts(jk: JournalKey): Promise<JournalFacts> {
     exercise: marks.filter((m) => m.done || m.logged).map((m) => ({ date: m.date, card: m.id })),
     // Only the days (a review row that won't open here is simply not counted).
     reviews: await reviewDoneDays(jk).catch(() => new Set<ISODate>()),
+    cards,
     chapters: books?.chapters ?? [],
     workbooks: books?.workbooks ?? { dbt: null, bpd: null },
   };

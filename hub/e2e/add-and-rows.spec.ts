@@ -149,6 +149,7 @@ for (const width of [1280, 390]) {
 }
 
 test.describe("Home goals at 1280px", () => {
+  test.skip(true, "Goals v2 (30 Nov 2026): Home shows the focus goals and Change focus; see goals-v2.spec.ts");
   test.use({ viewport: { width: 1280, height: 900 } });
 
   test("Choose goals (the pop-up): tap which show on Home; they show by area, Mind first, then sidebar order", async ({ page }) => {

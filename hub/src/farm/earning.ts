@@ -8,7 +8,8 @@
 //   - Exercises count days, not cards.
 
 import { daysBetween, endOfMonth, mondayOf, monthOf } from "../domain/dates";
-import { monthHit, type GoalSources } from "../domain/goalCounts";
+import { type GoalSources } from "../domain/goalCounts";
+import { monthHitV2, type GoalJournal } from "../domain/goalsV2";
 import { isHabit, plannedBetween } from "../domain/habits";
 import { milestoneProgress, isSortedTask } from "../domain/progress";
 import { isBook } from "../domain/books";
@@ -28,6 +29,8 @@ export interface JournalFacts {
   exercise: readonly { date: ISODate; card: string }[];
   /** Days with a weekly review done: Mental health work, counted as exercise days (Esme, 16 Nov 2026). */
   reviews?: ReadonlySet<ISODate>;
+  /** Workbook cards done (goals v2's workbook links), by track ("bpd", "dbt"). Absent: not read. */
+  cards?: Readonly<Record<string, number>>;
   /** Workbook chapters finished, with the day the last card of each was first done. */
   chapters: readonly { track: string; chapter: number; doneOn: ISODate }[];
   /** The day each whole workbook was finished (null: not yet). */
@@ -42,6 +45,18 @@ export interface EarningInput {
   items: readonly Item[];
   /** Live goals (listGoals). */
   goals: readonly Goal[];
+  /**
+   * Goals in the Bin (goals v2): what they earned stays earned (design goal 13: tidying old goals
+   * away never takes a sticker back). Absent: none.
+   */
+  binnedGoals?: readonly Goal[];
+  /** The first month counted the new way (prefs goals-v2:start). Absent: the older rule only. */
+  goalsStart?: string;
+  /**
+   * What was counted before (prefs goals-v2:earned, review I1): "goalId|YYYY-MM" month hits and
+   * whole goal ids. Joined with what is worked out now, so no goal count ever goes down.
+   */
+  earned?: { hits: ReadonlySet<string>; whole: ReadonlySet<string> };
   /** Days Today's list was seen finished (farm state). */
   todayDone: readonly ISODate[];
   /** Null while the journal is locked on this device: journal stickers then wait. */
@@ -177,6 +192,68 @@ function monthsBetween(from: ISODate, to: ISODate): string[] {
   return out;
 }
 
+/** The goals' sources as the farm counts them: only what happened since the start (clipped items). */
+function goalSourcesOf(input: EarningInput, items: Item[]): GoalSources {
+  const after = on(input.start);
+  const j = input.journal;
+  return {
+    journalDays: j ? new Set([...j.morning, ...j.checkins].filter(after)) : new Set<ISODate>(),
+    exercise: j ? j.exercise.filter((e) => after(e.date)) : null,
+    items,
+  };
+}
+
+/** goalEarnings from the raw input (for the earned record). */
+export function goalEarningsOf(input: EarningInput): { hits: Set<string>; whole: Set<string> } {
+  const items = clipItems(input.items, input.start);
+  return goalEarnings(input, items, goalSourcesOf(input, items));
+}
+
+/**
+ * The goal month hits ("goalId|YYYY-MM") and whole goals worked out now, from the farm's start
+ * (live and binned goals; never dreams). `items` are the clipped items; `src` the clipped sources.
+ */
+export function goalEarnings(input: EarningInput, items: Item[], src: GoalSources): { hits: Set<string>; whole: Set<string> } {
+  const { start, today } = input;
+  const after = on(start);
+  const allGoals = [...input.goals, ...(input.binnedGoals ?? [])].filter((g) => (g.kind as string) !== "dream");
+  const ctx = { items, journal: goalJournalOf(input.journal, after), start: input.goalsStart };
+  const hits = new Set<string>();
+  for (const g of allGoals) {
+    const clipped: Goal = {
+      ...g,
+      monthGoals: g.monthGoals?.map((m) => (m.log ? { ...m, log: m.log.filter(after) } : m)),
+    };
+    for (const month of monthsBetween(start, today)) if (monthHitV2(clipped, ctx, month, src) === true) hits.add(`${g.id}|${month}`);
+  }
+  const whole = new Set<string>();
+  for (const g of allGoals) {
+    // Marked Done (goals v2) since the farm's start.
+    if (after(g.doneOn)) {
+      whole.add(g.id);
+      continue;
+    }
+    if (g.kind !== "finite") continue;
+    const p = milestoneProgress(g, input.items as Item[]);
+    if (!p || p.total === 0 || p.done < p.total) continue;
+    const linked = input.items.filter((it) => it.goalId === g.id && !isHabit(it) && (p.flagged ? it.milestone : true));
+    const last = linked.map((it) => it.completedAt).filter((d): d is ISODate => !!d).sort().pop();
+    if (after(last)) whole.add(g.id);
+  }
+  return { hits, whole };
+}
+
+/** What the journal tells goals v2 (null while locked), counting only days on or after the start. */
+export function goalJournalOf(journal: JournalFacts | null, keep: (d: ISODate) => boolean = () => true): GoalJournal | null {
+  if (!journal) return null;
+  return {
+    exercise: new Set([...journal.exercise.map((e) => e.date), ...(journal.reviews ?? [])].filter(keep)),
+    checkin: new Set([...journal.checkins].filter(keep)),
+    morning: new Set([...journal.morning].filter(keep)),
+    workbooks: { "workbook-bpd": journal.cards?.bpd ?? null, "workbook-dbt": journal.cards?.dbt ?? null },
+  };
+}
+
 /** Every counter the stickers read. Journal counters are absent while the journal is locked. */
 export function counters(input: EarningInput): Counters {
   const { start, today, journal } = input;
@@ -235,31 +312,14 @@ export function counters(input: EarningInput): Counters {
   set("today-finished", days(input.todayDone.filter(after)).length);
 
   // Goals: monthly goals reached (counted with only what happened since the start), whole goals done.
-  const journalDays = journal ? new Set([...journal.morning, ...journal.checkins].filter(after)) : new Set<ISODate>();
-  const src: GoalSources = {
-    journalDays,
-    exercise: journal ? journal.exercise.filter((e) => after(e.date)) : null,
-    items,
-  };
-  let hits = 0;
-  for (const g of input.goals) {
-    const clipped: Goal = {
-      ...g,
-      monthGoals: g.monthGoals?.map((m) => (m.log ? { ...m, log: m.log.filter(after) } : m)),
-    };
-    for (const month of monthsBetween(start, today)) if (monthHit(clipped, month, src) === true) hits++;
-  }
-  set("monthly-goals", hits);
-  let whole = 0;
-  for (const g of input.goals) {
-    if (g.kind !== "finite") continue;
-    const p = milestoneProgress(g, input.items as Item[]);
-    if (!p || p.total === 0 || p.done < p.total) continue;
-    const linked = input.items.filter((it) => it.goalId === g.id && !isHabit(it) && (p.flagged ? it.milestone : true));
-    const last = linked.map((it) => it.completedAt).filter((d): d is ISODate => !!d).sort().pop();
-    if (after(last)) whole++;
-  }
-  set("whole-goals", whole);
+  const src = goalSourcesOf(input, items);
+  // Goals v2: a month counts when the older rule hit it, or (from the start month) the new one did;
+  // joined with everything counted before (the earned record), so a counter can only grow.
+  const goalsNow = goalEarnings(input, items, src);
+  const months = new Set(monthsBetween(start, today));
+  const hitKeys = new Set([...goalsNow.hits, ...[...(input.earned?.hits ?? [])].filter((k) => months.has(k.slice(-7)))]);
+  set("monthly-goals", hitKeys.size);
+  set("whole-goals", new Set([...goalsNow.whole, ...(input.earned?.whole ?? [])]).size);
 
   // The journal (only while it opens here).
   if (journal) {

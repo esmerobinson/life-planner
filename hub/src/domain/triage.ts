@@ -1,3 +1,4 @@
+import { goalsBehind } from "./goalsV2";
 import type { Goal, ISODate, Item } from "./types";
 import { daysBetween, weekdayOf } from "./dates";
 import { monthlyProgress } from "./progress";
@@ -94,25 +95,6 @@ export const DUE_HORIZON = 3;
 
 const SUNDAY_DUE_LIMIT = 2;
 
-/** True when the item's goal has a monthly target and completions lag the elapsed-month pace. */
-function behindPace(
-  it: Item,
-  goals: Map<string, Goal>,
-  today: ISODate,
-  done: Record<string, number>,
-): boolean {
-  const g = it.goalId ? goals.get(it.goalId) : undefined;
-  if (!g || !g.monthlyTarget) return false;
-  const first = `${today.slice(0, 7)}-01`;
-  const [y, m] = today.split("-").map(Number);
-  const nextY = m === 12 ? y + 1 : y;
-  const nextM = m === 12 ? 1 : m + 1;
-  const nextFirst = `${nextY}-${String(nextM).padStart(2, "0")}-01`;
-  const monthLen = daysBetween(first, nextFirst);
-  const elapsed = daysBetween(first, today) + 1;
-  return (done[g.id] ?? 0) < (g.monthlyTarget * elapsed) / monthLen;
-}
-
 /**
  * The parts of Today's list: the rhythm (habits due today); what always shows (pinned to today,
  * a project session planned today, due today or overdue); the places left to fill (`room`) and
@@ -120,9 +102,12 @@ function behindPace(
  * 1, then the priority 2 rotation; on Sunday only the first two due soon).
  */
 function todayParts(items: Item[], goals: Goal[], today: ISODate, thisMonthDone: Record<string, number>) {
-  const goalMap = new Map(goals.map((g) => [g.id, g]));
   const wd = weekdayOf(today);
-  const behind = (it: Item) => (behindPace(it, goalMap, today, thisMonthDone) ? 0 : 1);
+  // Goals v2 (design 8): among equals, a to-do whose goal is "A bit behind" this month comes first
+  // (after priority and deadline, her 23 Nov order). `thisMonthDone` is no longer read.
+  void thisMonthDone;
+  const behindGoals = goalsBehind(goals, items, today);
+  const behind = (it: Item) => (it.goalId && behindGoals.has(it.goalId) ? 0 : 1);
 
   const live = items.filter(
     (i) =>

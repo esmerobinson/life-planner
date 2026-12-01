@@ -162,13 +162,20 @@ describe("pickToday", () => {
     expect(pickToday([], [], TUE, {})).toEqual({ rhythm: [], picks: [], alsoDue: [] });
   });
 
-  it("tie-break: goal behind monthly pace sorts first among equals", () => {
-    const g1 = goal({ id: "ahead", monthlyTarget: 4 });
-    const g2 = goal({ id: "behind", monthlyTarget: 4 });
+  it("tie-break (goals v2): a to-do whose goal is A bit behind this month sorts first among equals", () => {
+    const g1 = goal({ id: "ahead" });
+    const g2 = goal({ id: "behind" });
+    const weekdays: Item["recur"] = ["mon", "tue", "wed", "thu", "fri"];
+    const october = Array.from({ length: 28 }, (_, i) => `2026-10-${String(i + 1).padStart(2, "0")}`);
+    const h1 = item({ id: "h1", goalId: "ahead", recur: weekdays, createdAt: "2026-10-01", doneDates: october });
+    const h2 = item({ id: "h2", goalId: "behind", recur: weekdays, createdAt: "2026-10-01" });
     const a = item({ id: "a", priority: 1, goalId: "ahead" });
     const b = item({ id: "b", priority: 1, goalId: "behind" });
-    const out = pickToday([a, b], [g1, g2], WED, { ahead: 4, behind: 0 });
+    const out = pickToday([a, b, h1, h2], [g1, g2], WED, {});
     expect(ids(out.picks)).toEqual(["b", "a"]);
+    // The old monthly target no longer decides it.
+    const old = pickToday([a, b], [goal({ id: "ahead" }), goal({ id: "behind", monthlyTarget: 4 })], WED, { behind: 0 });
+    expect(ids(old.picks)).toEqual(["a", "b"]);
   });
 
   it("item pinned to tomorrow is not picked today, even if overdue", () => {

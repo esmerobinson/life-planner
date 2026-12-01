@@ -299,15 +299,14 @@ describe("AreaPage", () => {
       expect(stored.pinnedDate).toBeUndefined();
     });
 
-    it("a to-do can become a goal in its own area (the item is archived, not deleted)", async () => {
+    it("a to-do can become a goal in its own area (the item is archived, not deleted); goals v2: it waits under Inactive goals", async () => {
       const it = await createItem({ kind: "task", title: "Paint weekly", areaId: "art", priority: 3 }, TODAY);
       renderArea("art");
       const menu = await changeTo("Paint weekly");
       await userEvent.click(menu.getByRole("button", { name: "Goal" }));
-      const goals = await screen.findByRole("list", { name: "Goals" });
-      expect(within(goals).getByRole("link", { name: "Paint weekly" })).toBeInTheDocument();
+      await vi.waitFor(async () => expect(await db.goals.count()).toBe(1));
       const [goal] = await db.goals.toArray();
-      expect(goal.areaId).toBe("art");
+      expect(goal).toMatchObject({ areaId: "art", title: "Paint weekly", active: false });
       expect((await db.items.get(it.id))!.status).toBe("archived");
     });
   });

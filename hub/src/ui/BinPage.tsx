@@ -130,7 +130,7 @@ export function BinPage({ today }: { today: ISODate }) {
                 <div className="strip-title">{it.title}</div>
                 {what === "goal" && (
                   <div className="strip-meta">
-                    <span className="chip">Goal</span>
+                    <span className="chip">{(it as Goal).kind === ("dream" as string) ? "Dream" : "Goal"}</span>
                   </div>
                 )}
                 {what === "meeting" && (
