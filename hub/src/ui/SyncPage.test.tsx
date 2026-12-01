@@ -13,7 +13,7 @@ import { confirmedDevice } from "../test/journalKey";
 import { loadJournalKey } from "../journal/keyStore";
 import { syncController } from "../sync";
 import { Sidebar } from "./Sidebar";
-import { LOCKOUT_LINE, SIGNED_OUT, SyncPage } from "./SyncPage";
+import { LOCKOUT_LINE, SIGNED_OUT_PLAIN, SyncPage } from "./SyncPage";
 
 // Obviously fake: never a real passphrase.
 const PASSPHRASE = "fake-passphrase-for-tests-only-7f3a";
@@ -194,7 +194,7 @@ describe("SyncPage", () => {
     await user.click(await screen.findByRole("button", { name: "Sign out" }));
     await waitFor(async () => expect(await getMeta(db, "token")).toBeUndefined());
     expect(await db.items.get("keep")).toBeTruthy();
-    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
+    expect(await screen.findByText(SIGNED_OUT_PLAIN)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Sign in" })).toBeInTheDocument();
   });
 
@@ -214,7 +214,7 @@ describe("SyncPage", () => {
     setup();
     await user.click(await screen.findByRole("button", { name: "Sign out" }));
     await waitFor(async () => expect(await getMeta(db, "needsPassphrase")).toBeUndefined());
-    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
+    expect(await screen.findByText(SIGNED_OUT_PLAIN)).toBeInTheDocument();
     expect(await readSyncGate(db.syncMeta)).toEqual({ syncOn: false, firstPullDone: false });
   });
 

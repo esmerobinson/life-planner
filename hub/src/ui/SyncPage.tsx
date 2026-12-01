@@ -5,7 +5,7 @@ import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings, stopSyncing } from "../syn
 import { deriveToken } from "../sync/token";
 import { cleanAccountName, getAccountName, MAX_ACCOUNT_NAME, setAccountName } from "../sync/account";
 import {
-  confirmJournalKey, giveOldPassphrase, lockJournalHere, retireCandidateForToken, saveJournalKeyFromPairing, saveJournalKeyFromSync,
+  confirmJournalKey, giveOldPassphrase, retireCandidateForToken, sealJournalForSignOut, saveJournalKeyFromPairing, saveJournalKeyFromSync,
 } from "../journal/keyStore";
 import { checkPairingCode } from "../pairing/acceptCode";
 import { confirmDeviceOwner, windowFocused } from "../pairing/deviceOwner";
@@ -16,6 +16,7 @@ import { TogetherBox } from "./together/TogetherBox";
 import { OldPassphrasePrompt } from "./journal/OldPassphrasePrompt";
 import { useUpdateHold } from "../native/updateHolds";
 import { HiddenUsername } from "./HiddenUsername";
+import { flushDraftsEverywhere } from "./useDraft";
 
 // Simple sign-in (Esme, 1 Dec 2026): the words say "password"; it is the same sync passphrase
 // as before, through the same derivations. All wording here is provisional (Esme may reword).
@@ -36,10 +37,24 @@ export const SIGNED_IN = "Signed in.";
 export const signedInAs = (name: string) => `Signed in as ${name}.`;
 export const SIGNED_IN_HERE = "Signed in on this device.";
 export const SIGN_OUT = "Sign out";
+// Fix round 2: Sign out seals the journal under her password, never destroys a key.
+/** The journal was open here and is now sealed under her password. */
 export const SIGNED_OUT = "Signed out. Sync is off and your journal is locked on this device.";
-/** Fix round 1 (review I2): Sign out also locks the journal here. */
+/** The journal wasn't open on this device. */
+export const SIGNED_OUT_PLAIN = "Signed out. Sync is off on this device.";
+/** No password, or one we couldn't check: nothing of the journal was touched. */
+export const SIGNED_OUT_UNCHECKED =
+  "Signed out. Sync is off. Your journal stays unlocked on this device because we couldn't check your password.";
+/** A key from before the re-key update that the current password can't give: nothing touched. */
+export const SIGNED_OUT_NO_SECRET =
+  "Signed out. Sync is off. Your journal stays unlocked on this device because your current password can't open it here on its own yet. Sign in again, type your old password once when asked, then sign out.";
 export const SIGN_OUT_LINE =
-  "Signing out stops sync on this device and locks your journal here. Your tasks and goals stay on this device; your journal entries stay too, sealed, and only your password opens them again.";
+  "Type your password to sign out. That stops sync here and locks your journal on this device; only your password opens it again. Your tasks and goals stay on this device. Without your password, sync still stops but your journal stays unlocked here.";
+/** Review m3: changes not sent yet stay only on this device after signing out. */
+export const notSentLine = (n: number) =>
+  `${n === 1 ? "1 change hasn't" : `${n} changes haven't`} been sent yet. Press Sync now first, or they stay only on this device.`;
+/** Review RI2: a save is still running. */
+export const WAIT_FOR_SAVE = "Wait for the save to finish, then sign out.";
 export const CHANGE_PASSWORD = "Change password";
 export const CHANGE_PASSWORD_LINE =
   "First the new password is set on the sync server (on the Mac, in Terminal: node sync/tools/set-passphrase.mjs). " +
@@ -74,7 +89,7 @@ export const ADDRESS_MISSING = "Enter the sync address, starting with https://."
 /** Advanced: moving this device to another sync address needs the password again. */
 export const ADDRESS_LINE = "To use a different sync address, enter it and your password, then Save.";
 export const KEPT_LINE =
-  "Your password itself is never kept. Keys made from it are stored on this device so sync can run by itself and your journal can open; Sign out removes them.";
+  "Your password itself is never kept. Keys made from it are stored on this device so sync can run by itself and your journal can open. Sign out removes the sync key and, with your password, seals the journal's key under it.";
 
 /** The server limits wrong passwords (5 per 15 minutes). */
 export const LOCKOUT_LINE =
@@ -287,6 +302,47 @@ function ChangePasswordForm({
 }
 
 /**
+ * Sign out (fix round 2): her password (`current-password`, with the username) so the journal
+ * can be sealed under it. Optional: without it sync still stops and the journal stays as it is.
+ */
+function SignOutForm({
+  username,
+  waiting,
+  disabled,
+  onSignOut,
+}: {
+  username: string;
+  waiting: number;
+  disabled: boolean;
+  onSignOut: (password: string) => Promise<boolean>;
+}) {
+  const [password, setPassword] = useState("");
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    // While a save runs Sign out itself refuses and says so (the button is disabled meanwhile).
+    const secret = password;
+    if (!(await onSignOut(secret))) return; // refused: what she typed stays
+    setPassword("");
+  }
+  return (
+    <form method="post" aria-label={SIGN_OUT} onSubmit={(e) => void onSubmit(e)}>
+      <HiddenUsername name={username} />
+      <p>{SIGN_OUT_LINE}</p>
+      {waiting > 0 && <p>{notSentLine(waiting)}</p>}
+      <label className="form-field">
+        <span className="form-label">{PASSWORD_LABEL}</span>
+        <input type="password" name="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      </label>
+      <div className="form-actions">
+        <button type="submit" className="btn-secondary" disabled={disabled}>
+          {SIGN_OUT}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/**
  * Sync, and signing in (simple sign-in, 1 Dec 2026).
  * - Not signed in here: "Sign in" (username, password; the sync address under Advanced;
  *   pairing codes under Other ways to sign in). The SignInGate shows the same, with "Use
@@ -317,6 +373,20 @@ export function SyncPage({
   // the sync server has accepted the password; a refused or unchecked one leaves nothing saved.
   const [signingIn, setSigningIn] = useState(false);
   const verifying = useRef(false);
+  // Saves under way (sign in, codes, Change password, Advanced): Sign out waits for them, so a
+  // save that finishes later can't undo it (re-review RI2).
+  const savingCount = useRef(0);
+  const [saving, setSaving] = useState(false);
+  async function whileSaving<T>(run: () => Promise<T>): Promise<T> {
+    savingCount.current += 1;
+    setSaving(true);
+    try {
+      return await run();
+    } finally {
+      savingCount.current -= 1;
+      if (savingCount.current === 0) setSaving(false);
+    }
+  }
   // What a verified sign-in says once accepted (a code may say the journal needs the password once).
   const acceptedNote = useRef(SIGNED_IN);
   // Change password went through: its form goes (only then may a password manager update).
@@ -389,9 +459,21 @@ export function SyncPage({
     };
   }
 
-  /** True when the sync server accepted exactly `token` in a whole run (the engine records it). */
+  /**
+   * True when the sync server accepted exactly `token` in a whole run since it was saved here
+   * (the engine records both; a remembered older acceptance doesn't count, re-review m1).
+   */
   async function accepted(token: string): Promise<boolean> {
-    return (await getMeta<string>(controller.db, "acceptedToken").catch(() => undefined)) === token;
+    try {
+      const [last, seq, since] = await Promise.all([
+        getMeta<string>(controller.db, "acceptedToken"),
+        getMeta<number>(controller.db, "acceptedSeq"),
+        getMeta<number>(controller.db, "tokenSeq"),
+      ]);
+      return last === token && (seq ?? 0) > (since ?? 0);
+    } catch {
+      return false;
+    }
   }
 
   /** Keeps the username, only once its password was accepted (review M1). */
@@ -408,7 +490,10 @@ export function SyncPage({
    * it was, with nothing of that try kept (its token, its journal candidate and pending wrap),
    * and the form stays, so a browser never takes it for a successful sign-in (review I5, M4, M5).
    */
-  async function verifiedSignIn(save: () => Promise<string | null>, name = ""): Promise<boolean> {
+  function verifiedSignIn(save: () => Promise<string | null>, name = ""): Promise<boolean> {
+    return whileSaving(() => verifiedSignInNow(save, name));
+  }
+  async function verifiedSignInNow(save: () => Promise<string | null>, name: string): Promise<boolean> {
     verifying.current = true;
     acceptedNote.current = SIGNED_IN;
     setSigningIn(true);
@@ -494,7 +579,10 @@ export function SyncPage({
    * Derives the sync token and the journal's candidate key from `secret`. The token once saved
    * (and synced, or tried), else null.
    */
-  async function commit(secret: string, done = SIGNED_IN): Promise<string | null> {
+  function commit(secret: string, done = SIGNED_IN): Promise<string | null> {
+    return whileSaving(() => commitNow(secret, done));
+  }
+  async function commitNow(secret: string, done: string): Promise<string | null> {
     if (busy) return null;
     setNote("");
     setProblem("");
@@ -548,7 +636,10 @@ export function SyncPage({
    * is asked before a non-default address is used. The secret becomes a candidate key only when
    * nothing here contradicts it, confirmed only by the journal's verifier (review I1).
    */
-  async function commitCode(code: Extract<PairingPayload, { v: 2 }>, addressConfirmed = false): Promise<string | null> {
+  function commitCode(code: Extract<PairingPayload, { v: 2 }>, addressConfirmed = false): Promise<string | null> {
+    return whileSaving(() => commitCodeNow(code, addressConfirmed));
+  }
+  async function commitCodeNow(code: Extract<PairingPayload, { v: 2 }>, addressConfirmed: boolean): Promise<string | null> {
     let handedOver = false; // the secret now waits in `confirming`
     try {
       if (busy) return null;
@@ -704,20 +795,38 @@ export function SyncPage({
   }
 
   /** Sign out: Stop syncing on this device, as before (the token goes; the data stays). */
-  async function stop() {
+  /**
+   * Sign out (fix round 2): stops sync, as Stop syncing always did, and locks the journal here
+   * only with her password proven: its key is sealed under that password (never destroyed), and
+   * Unlock or Sign in with it puts everything back. Without a proven password the journal is
+   * left exactly as it is, and she is told. Waits for no save (a save that finished later could
+   * undo it, re-review RI2); unsaved journal words here and in other tabs are saved first (m2).
+   * True once signed out.
+   */
+  async function stop(password: string): Promise<boolean> {
+    if (busy || savingCount.current > 0 || pairing.current) {
+      setProblem(WAIT_FOR_SAVE);
+      return false;
+    }
     setNote("");
     setProblem("");
     setShown(null);
     setSavedSecret(null);
+    setBusy(true);
     try {
+      await flushDraftsEverywhere().catch(() => undefined);
+      const journal = await sealJournalForSignOut(controller.db, password).catch(() => "unchecked" as const);
       await stopSyncing(controller.db);
-      // Signing out also locks the journal here (fix round 1, review I2): its keys go, every
-      // sealed entry stays.
-      await lockJournalHere(controller.db);
       await controller.reload();
-      setNote(SIGNED_OUT);
+      setNote(
+        journal === "locked" ? SIGNED_OUT : journal === "not-open" ? SIGNED_OUT_PLAIN : journal === "no-secret" ? SIGNED_OUT_NO_SECRET : SIGNED_OUT_UNCHECKED,
+      );
+      return true;
     } catch {
       setProblem("That did not save. Try again.");
+      return false;
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -866,12 +975,12 @@ export function SyncPage({
 
       <p>{accountName ? signedInAs(accountName) : SIGNED_IN_HERE}</p>
       {/* Also after a refused password, so Replace, Merge and imports are never stuck behind it. */}
-      <div className="form-actions">
-        <button type="button" className="btn-secondary" onClick={() => void stop()}>
-          {SIGN_OUT}
-        </button>
-      </div>
-      <p>{SIGN_OUT_LINE}</p>
+      <SignOutForm
+        username={accountName}
+        waiting={waiting}
+        disabled={busy || saving || signingIn || confirming !== null}
+        onSignOut={stop}
+      />
 
       {/* Stays mounted after a refusal too: only a change the server took makes it go. */}
       <details className="signin-fold">

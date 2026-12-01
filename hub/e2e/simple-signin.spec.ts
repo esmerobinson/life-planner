@@ -171,8 +171,12 @@ for (const width of [390, 1280]) {
         await expect(together.locator('input[type="password"]')).toHaveAttribute("autocomplete", "section-together current-password");
         await expect(together.locator('input[type="email"]')).toHaveAttribute("autocomplete", "section-together username");
       }
-      await b.page.getByRole("button", { name: "Sign out" }).click();
-      await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible();
+      // Sign out asks for her password (fix round 2): the journal is sealed under it, not destroyed.
+      const out = b.page.getByRole("form", { name: "Sign out" });
+      await expect(out.getByLabel("Password", { exact: true })).toHaveAttribute("autocomplete", "current-password");
+      await out.getByLabel("Password", { exact: true }).fill(PASSWORD);
+      await out.getByRole("button", { name: "Sign out" }).click();
+      await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible({ timeout: 30_000 });
       await expect(b.page.getByRole("form", { name: "Sign in", exact: true }).getByLabel("Username")).toHaveValue(USERNAME);
       const token = await b.page.evaluate(async () => {
         const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);

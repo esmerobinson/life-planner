@@ -8,7 +8,7 @@ import { SyncController } from "../sync/controller";
 import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings } from "../sync/engine";
 import { deriveToken } from "../sync/token";
 import { ACCOUNT_NAME_META, SIGN_IN_SKIPPED_KEY, getAccountName, setAccountName } from "../sync/account";
-import { loadJournalKey } from "../journal/keyStore";
+import { confirmJournalKey, loadJournalKey } from "../journal/keyStore";
 import App from "../App";
 import { pairingTextV2 } from "../pairing/pairingText";
 import { deriveJournalSecret } from "../journal/crypto";
@@ -16,7 +16,8 @@ import { keyFor, verifierRow } from "../test/journalKey";
 import { renderApp } from "../test/renderApp";
 import { SignInGate } from "./SignInGate";
 import {
-  CANT_CHECK, CHANGE_REFUSED, CONFIRM_ADDRESS_BUTTON, JOURNAL_PASSWORD_LINE, NOT_CURRENT_PASSWORD, PASSWORD_CHANGED, SIGNED_OUT, SIGN_OUT_LINE,
+  CANT_CHECK, CHANGE_REFUSED, CONFIRM_ADDRESS_BUTTON, JOURNAL_PASSWORD_LINE, NOT_CURRENT_PASSWORD, PASSWORD_CHANGED, SIGNED_OUT, SIGNED_OUT_NO_SECRET, SIGNED_OUT_PLAIN,
+  SIGNED_OUT_UNCHECKED, SIGN_OUT_LINE, WAIT_FOR_SAVE,
   SKIP_BUTTON, SyncPage, USERNAME_MISSING, WRONG_PASSWORD, signedInAs,
 } from "./SyncPage";
 import { TogetherBox } from "./together/TogetherBox";
@@ -349,8 +350,13 @@ describe("the Sync page when signed in", () => {
     const user = userEvent.setup();
     page();
     expect(await screen.findByText(SIGN_OUT_LINE)).toBeInTheDocument();
+    // Sign out is a real form with her password (for the journal seal) and the username.
+    const out = screen.getByRole("form", { name: "Sign out" });
+    expect(out).toHaveAttribute("method", "post");
+    expect(within(out).getByLabelText("Password")).toHaveAttribute("autocomplete", "current-password");
+    expect(out.querySelector('input[autocomplete="username"]')).toHaveValue(USERNAME);
     await user.click(await screen.findByRole("button", { name: "Sign out" }));
-    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
+    expect(await screen.findByText(SIGNED_OUT_PLAIN)).toBeInTheDocument(); // no journal open here
     expect(await getMeta(db, "token")).toBeUndefined();
     expect(await db.items.get("keep")).toBeTruthy();
     const form = screen.getByRole("form", { name: "Sign in" });
@@ -427,12 +433,15 @@ describe("fix round 1 (security review)", () => {
 
     // She signs out on the Sync page.
     const page = render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
-    await user.click(await screen.findByRole("button", { name: "Sign out" }));
-    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
+    const out = await screen.findByRole("form", { name: "Sign out" });
+    await user.type(within(out).getByLabelText("Password"), PASSWORD);
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(SIGNED_OUT, {}, { timeout: 8000 })).toBeInTheDocument();
     expect(await loadJournalKey(db)).toBeUndefined();
     for (const k of ["journalKey", "journalCandidate", "journalPendingWrap", "journalDeviceWrap"]) {
       expect(await db.syncMeta.get(k)).toBeUndefined();
     }
+    expect(await db.syncMeta.get("journalSignedOutSeal")).toBeTruthy(); // sealed, not destroyed
     // Every sealed row stays.
     expect((await db.journal.toArray()).map((r) => r.id).sort()).toEqual(sealed);
     page.unmount();
@@ -489,4 +498,75 @@ describe("fix round 1 (security review)", () => {
     await waitFor(() => expect(document.querySelector(".app-shell")).not.toBeNull());
     expect(screen.queryByRole("form", { name: "Sign in" })).toBeNull();
   });
+
+  it("fix round 2: Sign out without her password stops sync but leaves the journal open, and says why", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const first = gate(server);
+    await signIn(user);
+    await screen.findByText(APP, {}, { timeout: 8000 });
+    await waitFor(async () => expect(await loadJournalKey(db)).toBeTruthy(), { timeout: 8000 });
+    first.view.unmount();
+    render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
+    const out = await screen.findByRole("form", { name: "Sign out" });
+    await user.type(within(out).getByLabelText("Password"), "fake-not-her-password");
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(SIGNED_OUT_UNCHECKED, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await loadJournalKey(db)).toBeTruthy();
+    expect(await db.syncMeta.get("journalSignedOutSeal")).toBeUndefined();
+  }, 30_000);
+
+  it("fix round 2, C1: password reset on the server, Sign in again on a device without S, then Sign out: the current password still opens everything", async () => {
+    const OLD = "fake-c1-original-password-2d7e";
+    const user = userEvent.setup();
+    // The journal was made with OLD on a device from before the re-key update (no S here).
+    const old = await keyFor(OLD);
+    await db.syncMeta.put({ key: "journalKey", value: { key: old.key, mac: old.mac, fp: old.fp, id: "pre-update" } });
+    await db.journal.put(await verifierRow(old));
+    await db.syncMeta.bulkPut([{ key: "serverUrl", value: ADDRESS }, { key: "needsPassphrase", value: true }]);
+    // The server now takes PASSWORD only; "Sign in again" with it.
+    const server = new FakeSyncServer(token);
+    render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
+    const again = await screen.findByRole("form", { name: "Sign in again" });
+    await user.type(within(again).getByLabelText("Username"), USERNAME);
+    await user.type(within(again).getByLabelText("Password"), PASSWORD);
+    await user.click(within(again).getByRole("button", { name: "Sign in" }));
+    await waitFor(async () => expect(await getMeta(db, "acceptedToken")).toBe(token), { timeout: 8000 });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Sign out" })).toBeEnabled(), { timeout: 8000 });
+    // Sign out with the current password: the journal can't be sealed with it here, so it stays open.
+    const out = screen.getByRole("form", { name: "Sign out" });
+    await user.type(within(out).getByLabelText("Password"), PASSWORD);
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(SIGNED_OUT_NO_SECRET, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect((await loadJournalKey(db))!.fp).toBe(old.fp);
+    expect(await db.syncMeta.get("journalPendingWrap")).toBeTruthy(); // the wrap for PASSWORD still waits
+    expect(await confirmJournalKey(db)).toBe("confirmed");
+  }, 30_000);
+
+  it("fix round 2, RI2: Sign out waits for a save under way (it can't be undone by one finishing later)", async () => {
+    await saveSyncSettings(db, { serverUrl: ADDRESS, token });
+    let release!: () => void;
+    const gateFetch = new Promise<void>((r) => (release = r));
+    const server = new FakeSyncServer(token);
+    const slow: typeof fetch = async (input, init) => {
+      await gateFetch;
+      return server.fetch(input, init);
+    };
+    const user = userEvent.setup();
+    render(<SyncPage controller={new SyncController({ db, fetch: slow })} />);
+    // A save under way: Advanced's Save (the old Save) with the password.
+    const adv = await screen.findByRole("form", { name: "Advanced" });
+    await user.type(within(adv).getByLabelText("Password"), PASSWORD);
+    await user.click(within(adv).getByRole("button", { name: "Save" }));
+    const out = screen.getByRole("form", { name: "Sign out" });
+    await waitFor(() => expect(within(out).getByRole("button", { name: "Sign out" })).toBeDisabled());
+    // Even a submit that gets through is refused while the save runs.
+    within(out).getByRole("button", { name: "Sign out" }).removeAttribute("disabled");
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(WAIT_FOR_SAVE)).toBeInTheDocument();
+    expect(await getMeta(db, "token")).toBe(token);
+    release();
+    await waitFor(() => expect(within(screen.getByRole("form", { name: "Sign out" })).getByRole("button", { name: "Sign out" })).toBeEnabled(), { timeout: 8000 });
+  }, 30_000);
 });
