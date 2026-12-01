@@ -199,7 +199,7 @@ export function JournalPage({ today, controller = syncController }: { today: ISO
               )}
             />
           )}
-          {tab === "read-back" && <ReadBack jk={open.jk} today={today} />}
+          {tab === "read-back" && <ReadBack jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "notes" && <NotesToMyself jk={open.jk} today={today} deviceId={open.deviceId} />}
         </section>
       )}

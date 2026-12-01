@@ -162,6 +162,11 @@ export type ExerciseResponseEntry = (
 ) & {
   /** Saved by "Edit" on a submitted answer (its own row; the one it changed stays, review I4). */
   edit?: true;
+  /**
+   * Freeform work deleted (journal/freeform.ts): a new row saying so, with nothing in it; the rows
+   * it replaces stay. An earlier build doesn't know this field and reads the row as an empty draft.
+   */
+  deleted?: true;
 };
 
 /** One part's answer as stored. */
@@ -283,7 +288,7 @@ export const ENTRY_CHECK = {
     isObj(v) && (v.v === 1 || v.v === 2) && Array.isArray(v.marks) &&
     v.marks.every((m) => isObj(m) && (v.v === 1 ? cardDay(m.day) : cardId(m.id)) && typeof m.on === "boolean" && num(m.at)),
   "exercise-entry": (v: unknown): v is ExerciseResponseEntry =>
-    isObj(v) && (v.edit === undefined || v.edit === true) && isStr(v.theme) && isStr(v.text) && (v.submittedAt === null || num(v.submittedAt)) && num(v.at) &&
+    isObj(v) && (v.edit === undefined || v.edit === true) && (v.deleted === undefined || v.deleted === true) && isStr(v.theme) && isStr(v.text) && (v.submittedAt === null || num(v.submittedAt)) && num(v.at) &&
     (v.v === 1
       ? cardDay(v.day)
       : v.v === 2 && cardId(v.id) && (v.day === null || cardDay(v.day)) && (v.parts === undefined || partAnswers(v.parts))),

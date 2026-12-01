@@ -15,6 +15,7 @@ import { isBook } from "../domain/books";
 import { isProject } from "../domain/projects";
 import { AREA_IDS, type Goal, type ISODate, type Item } from "../domain/types";
 import { MONTHS, STICKERS, type Source, type Sticker } from "./catalogue";
+import { isFreeformId } from "../journal/freeform";
 
 /** What the journal tells the farm, read in memory with the confirmed key (farm/journalFacts.ts). */
 export interface JournalFacts {
@@ -327,7 +328,7 @@ export function workbookProgress(
 ): Pick<JournalFacts, "chapters" | "workbooks"> {
   const first = new Map<string, ISODate>();
   for (const m of marks) {
-    if (!m.done) continue;
+    if (!m.done || isFreeformId(m.id)) continue; // freeform work is in no book
     const had = first.get(m.id);
     if (!had || m.date < had) first.set(m.id, m.date);
   }
