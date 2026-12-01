@@ -23,6 +23,8 @@ export class FakeInboxServer {
   /** Answer every inbox path with 404 (a Worker from before the inbox). */
   old = false;
   private clock = 1_000;
+  /** The server's clock (ms) when it takes a drop. */
+  now: () => number = () => Date.now();
 
   constructor(
     readonly sync: FakeSyncServer,
@@ -48,7 +50,7 @@ export class FakeInboxServer {
         const d = body as { id: string; kid: string; epk: string; iv: string; ct: string };
         if (!this.keys.some((k) => k.kid === d.kid)) return reply(400, { error: "unknown_key" });
         if (this.drops.has(d.id)) return reply(200, { id: d.id, state: this.drops.get(d.id)!.state });
-        this.drops.set(d.id, { id: d.id, kid: d.kid, body: { v: 1, kid: d.kid, epk: d.epk, iv: d.iv, ct: d.ct }, state: "waiting", sentAt: ++this.clock });
+        this.drops.set(d.id, { id: d.id, kid: d.kid, body: { v: 1, kid: d.kid, epk: d.epk, iv: d.iv, ct: d.ct }, state: "waiting", sentAt: this.now() });
         return reply(201, { id: d.id, state: "waiting" });
       }
       case "/v1/inbox/status":

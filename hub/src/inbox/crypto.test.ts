@@ -71,10 +71,15 @@ describe("seal and open", () => {
 
 describe("checkDrop", () => {
   const TODAY = "2026-12-01";
-  it("takes a real day from today back INBOX_DAYS_BACK days, a title and words within the limits", () => {
+  it("takes a real day from the day it was sent back INBOX_DAYS_BACK days (a day's leeway either way), a title and words within the limits", () => {
     expect(checkDrop(PAYLOAD, TODAY)).toEqual({ ok: true, entry: PAYLOAD });
     expect(checkDrop({ ...PAYLOAD, date: TODAY }, TODAY).ok).toBe(true);
     expect(checkDrop({ ...PAYLOAD, date: addDays(TODAY, -INBOX_DAYS_BACK) }, TODAY).ok).toBe(true);
+    // Leeway for clocks and time zones: a day either way on her devices, none in Claude's own check.
+    expect(checkDrop({ ...PAYLOAD, date: addDays(TODAY, 1) }, TODAY).ok).toBe(true);
+    expect(checkDrop({ ...PAYLOAD, date: addDays(TODAY, -INBOX_DAYS_BACK - 1) }, TODAY).ok).toBe(true);
+    expect(checkDrop({ ...PAYLOAD, date: addDays(TODAY, 1) }, TODAY, 0)).toEqual({ ok: false, reason: "future_date" });
+    expect(checkDrop({ ...PAYLOAD, date: addDays(TODAY, -INBOX_DAYS_BACK - 1) }, TODAY, 0)).toEqual({ ok: false, reason: "too_old" });
     // The title is stored as the form stores it: one line, trimmed.
     expect(checkDrop({ ...PAYLOAD, title: "  Pretend\ntwo lines " }, TODAY)).toMatchObject({ ok: true, entry: { title: "Pretend two lines" } });
   });
@@ -82,8 +87,8 @@ describe("checkDrop", () => {
   it.each([
     [{ ...PAYLOAD, date: "2026-02-30" }, "bad_date"],
     [{ ...PAYLOAD, date: "30/11/2026" }, "bad_date"],
-    [{ ...PAYLOAD, date: "2026-12-02" }, "future_date"],
-    [{ ...PAYLOAD, date: addDays(TODAY, -INBOX_DAYS_BACK - 1) }, "too_old"],
+    [{ ...PAYLOAD, date: "2026-12-03" }, "future_date"],
+    [{ ...PAYLOAD, date: addDays(TODAY, -INBOX_DAYS_BACK - 2) }, "too_old"],
     [{ ...PAYLOAD, title: "  " }, "no_title"],
     [{ ...PAYLOAD, title: "x".repeat(MAX_FREEFORM_TITLE + 1) }, "title_too_long"],
     [{ ...PAYLOAD, text: " \n " }, "no_text"],

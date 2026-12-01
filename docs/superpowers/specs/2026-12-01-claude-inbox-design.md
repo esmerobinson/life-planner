@@ -35,7 +35,8 @@ ciphertext, their id/state row is pruned after 90 days.
 ## Filing (devices, after each sync, journal unlocked)
 1. Fetch unfiled drops (sync token). No private key for `kid` yet: left waiting.
 2. Open; won't open with the right key → **invalid** (`cannot_open`). Check: real ISO date, not
-   after today, not more than 60 days back, title and words within the Freeform limits →
+   after the day the SERVER took the drop, not more than 60 days before it (a day's leeway either
+   way; never the filing device's own today, so a drop's answer never depends on which device or day), title and words within the Freeform limits →
    otherwise **invalid** with a reason. Invalid drops stay on the server (ciphertext kept) and are
    shown to Esme and in Claude's `status`. Nothing is silently dropped.
 3. File as Freeform work on its date through the existing freeform path: entry id

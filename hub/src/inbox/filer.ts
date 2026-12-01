@@ -20,7 +20,7 @@ import { planExercise } from "../journal/exercise";
 import { loadJournalKey } from "../journal/keyStore";
 import { getDeviceId, getMeta } from "../sync/engine";
 import { openDrop, type SealedDrop } from "./crypto";
-import { checkDrop, claudeFreeformId, type DropProblem } from "./drop";
+import { checkDrop, claudeFreeformId, utcDay, type DropProblem } from "./drop";
 import { ensureInboxKey, type HeldInboxKey } from "./keys";
 
 /** Where this device remembers which keys the server already has (per server address). */
@@ -143,7 +143,8 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
       invalid.push({ id: drop.id, reason: "cannot_open", sentAt: drop.sentAt });
       continue;
     }
-    const checked = checkDrop(opened, today);
+    // Against the day the server took it (its clock, not this device's today): review 2.
+    const checked = checkDrop(opened, utcDay(drop.sentAt));
     if (!checked.ok) {
       results.push({ id: drop.id, state: "invalid", reason: checked.reason });
       invalid.push({ id: drop.id, reason: checked.reason, sentAt: drop.sentAt });

@@ -14,7 +14,7 @@ import { saveSyncSettings, syncOnce } from "../sync/engine";
 import { confirmedDevice, keyFor } from "../test/journalKey";
 import { readJournalDays } from "../together/journalNotes";
 import { newDropId, newInboxKey, sealDrop } from "./crypto";
-import { isClaudeFreeformId } from "./drop";
+import { INBOX_DAYS_BACK, isClaudeFreeformId, utcDay } from "./drop";
 import { FakeInboxServer } from "./fakeInboxServer";
 import { runInbox, type InboxOutcome } from "./filer";
 import { readInboxKeys } from "./keys";
@@ -237,8 +237,9 @@ describe("filing", () => {
       await inbox.fetch(`${SERVER}/v1/inbox/drop`, { method: "POST", headers: { Authorization: `Bearer ${INBOX_TOKEN}` }, body: JSON.stringify(d) });
       return d.id;
     };
-    const future = await drop({ v: 1, date: TOMORROW, title: "Pretend", text: "Pretend", sentAt: 5 });
-    const old = await drop({ v: 1, date: addDays(TODAY, -61), title: "Pretend", text: "Pretend", sentAt: 6 });
+    const sentDay = utcDay(Date.now()); // the fake server's day it takes them
+    const future = await drop({ v: 1, date: addDays(sentDay, 2), title: "Pretend", text: "Pretend", sentAt: 5 });
+    const old = await drop({ v: 1, date: addDays(sentDay, -62), title: "Pretend", text: "Pretend", sentAt: 6 });
     const empty = await drop({ v: 1, date: TODAY, title: "Pretend", text: "  ", sentAt: 7 });
     const tampered = await drop({ v: 1, date: TODAY, title: "Pretend", text: "Pretend", sentAt: 8 }, (d) => void (d.ct = `${d.ct.slice(0, -8)}AAAAAAA=`));
 
@@ -254,6 +255,19 @@ describe("filing", () => {
     const reports = inbox.calls.filter((c) => c.path === "/v1/inbox/report").length;
     expect(ok(await run(inbox)).invalid).toHaveLength(4);
     expect(inbox.calls.filter((c) => c.path === "/v1/inbox/report").length).toBe(reports);
+  });
+
+  it.each([
+    ["filed the day after it was sent, dated INBOX_DAYS_BACK days before then", -INBOX_DAYS_BACK, 1],
+    ["filed on a device a day behind (another time zone), dated the day it was sent", 0, -1],
+  ])("never stranded by the filing device's own day: %s (review 2)", async (_name, back, deviceOffset) => {
+    const { inbox, claude } = servers();
+    await readyDevice(inbox);
+    const sentDay = utcDay(Date.now());
+    const { sent } = await sendEntries(claude, [{ date: addDays(sentDay, back), title: "Pretend late", text: "Pretend words" }], inbox.fetch, { today: sentDay });
+    const out = ok(await runInbox({ fetch: inbox.fetch, today: addDays(sentDay, deviceOffset), mayMakeKey: true }));
+    expect(out).toMatchObject({ filed: 1, invalid: [] });
+    expect(inbox.drops.get(sent[0]!.id)!.state).toBe("waiting"); // until synced
   });
 
   it("a drop for a key not here yet waits (never invalid)", async () => {

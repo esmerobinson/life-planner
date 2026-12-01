@@ -74,7 +74,8 @@ export function entryProblems(entries: unknown, today: ISODate = todayISO()): st
   const out: string[] = [];
   entries.forEach((e, i) => {
     const o = (typeof e === "object" && e !== null ? e : {}) as Record<string, unknown>;
-    const checked = checkDrop({ v: 1, date: o.date, title: o.title, text: o.text, sentAt: 1 }, today);
+    // Strict here (no leeway): her devices allow a day either way for clocks and time zones.
+    const checked = checkDrop({ v: 1, date: o.date, title: o.title, text: o.text, sentAt: 1 }, today, 0);
     if (!checked.ok) out.push(`Entry ${i + 1}: ${checked.reason}`);
   });
   return out;

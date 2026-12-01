@@ -36,16 +36,27 @@ export type Checked = { ok: true; entry: DropPayload } | { ok: false; reason: Dr
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** Checks an opened drop against `today`: the same limits as Freeform work typed in the app. */
-export function checkDrop(value: unknown, today: ISODate): Checked {
+/** A day either way for clocks and time zones (her phone behind the Mac, the server in UTC). */
+export const INBOX_DATE_LEEWAY = 1;
+
+/** The UTC day of a time (ms). */
+export const utcDay = (ms: number): ISODate => new Date(ms).toISOString().slice(0, 10) as ISODate;
+
+/**
+ * Checks an opened drop: the same limits as Freeform work typed in the app. Its day is checked
+ * against `refDay`, the day it was SENT (on a device: the server's day it took the drop, never the
+ * filing device's own today, which may be days later or in another time zone; review 2), with
+ * `leeway` days either way. So the same drop always gets the same answer, on every device, any day.
+ */
+export function checkDrop(value: unknown, refDay: ISODate, leeway = INBOX_DATE_LEEWAY): Checked {
   if (!isObj(value) || value.v !== 1 || typeof value.date !== "string" || typeof value.title !== "string" ||
     typeof value.text !== "string" || typeof value.sentAt !== "number" || !Number.isSafeInteger(value.sentAt) || value.sentAt <= 0) {
     return { ok: false, reason: "bad_shape" };
   }
   const { date, title, text, sentAt } = value;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isValidISODate(date)) return { ok: false, reason: "bad_date" };
-  if (date > today) return { ok: false, reason: "future_date" };
-  if (date < addDays(today, -INBOX_DAYS_BACK)) return { ok: false, reason: "too_old" };
+  if (date > addDays(refDay, leeway)) return { ok: false, reason: "future_date" };
+  if (date < addDays(refDay, -INBOX_DAYS_BACK - leeway)) return { ok: false, reason: "too_old" };
   const t = cleanTitle(title);
   if (t === "") return { ok: false, reason: "no_title" };
   if (t.length > MAX_FREEFORM_TITLE) return { ok: false, reason: "title_too_long" };
