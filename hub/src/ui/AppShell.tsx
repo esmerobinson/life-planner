@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { PhoneTopBar, phoneTitle } from "./PhoneTopBar";
@@ -68,9 +68,11 @@ export function AppShell() {
     [],
   );
   // A new page drops the old page's unsaved form state (as it always has), so its edits no longer
-  // hold the automatic update (native/updateHolds.ts).
+  // hold the automatic update (native/updateHolds.ts). A layout effect: cleared in the same commit
+  // that shows the new page (the router renders a page change as a transition, and a passive
+  // effect could still be waiting when she leaves and comes back; e2e pwa-auto-update).
   const pathname = useLocation().pathname;
-  useEffect(() => clearPageEdits(), [pathname]);
+  useLayoutEffect(() => clearPageEdits(), [pathname]);
   const [version, setVersion] = useState(0);
   const [persistence, setPersistence] = useState<PersistenceStatus | null>(null);
   const unsorted = items.filter((i) => i.areaId === "inbox" && i.status === "open").length;

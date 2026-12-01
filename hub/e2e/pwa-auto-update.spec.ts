@@ -130,6 +130,17 @@ async function expectNoReload(page: Page) {
   await expect(build(page)).toHaveAttribute("data-build", "e2e-old");
 }
 
+/**
+ * Goes to Home and waits until Home is shown. The router renders a page change as a React
+ * transition, so the click returns before the new page is in: leaving and coming back in that gap
+ * found the old page's edits still holding, and the update then waited for the 30 s idle rule,
+ * past expectUpdatesOnReturn's 15 s (the failure on the base, housekeeping 1 Dec).
+ */
+async function goHome(page: Page) {
+  await page.getByRole("link", { name: /^Home$|^Today$/ }).first().click();
+  await expect(page.getByRole("tablist", { name: "Home" })).toBeVisible();
+}
+
 /** Once nothing is held: it does update (on the next return). */
 async function expectUpdatesOnReturn(page: Page) {
   await leaveAndComeBack(page);
@@ -245,7 +256,7 @@ test("text in the Inbox box, the keyboard put away: no reload, the text survives
   await expectNoReload(page);
   await expect(box).toHaveValue("Pretend thought for the inbox");
   // She goes to another page (which drops the box, as it always has): now it updates.
-  await page.getByRole("link", { name: /^Home$|^Today$/ }).first().click();
+  await goHome(page);
   await expectUpdatesOnReturn(page);
 });
 
@@ -262,7 +273,10 @@ test("a to-do in Edit mode with a changed priority: no reload, the change surviv
   await expectNoReload(page);
   await expect(panel.getByLabel("Priority")).toHaveValue("1");
   await panel.getByRole("button", { name: "Done" }).click();
-  await page.getByRole("link", { name: /^Home$|^Today$/ }).first().click(); // (the change was on this page)
+  // Done saves first, then leaves Edit mode (its hold): wait for that, not a clock.
+  await expect(panel.getByRole("button", { name: "Edit" })).toBeVisible();
+  await expect(panel.getByLabel("Priority")).toHaveCount(0);
+  await goHome(page); // (the change was on this page)
   await expectUpdatesOnReturn(page);
 });
 
