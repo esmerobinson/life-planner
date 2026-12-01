@@ -21,7 +21,7 @@ export * from "./didRepo";
 export * from "./meetingsRepo";
 import { meetingTombstone } from "./meetingsRepo";
 export * from "./contentRepo";
-import { cardTombstone } from "./contentRepo";
+import { cardTombstone, relinkReminder } from "./contentRepo";
 import {
   AREA_IDS, type AreaId, type BookStatus, type CountSource, type FileRow, type Goal, type ISODate, type Item, type Milestone, type MonthGoal,
   type Session, type Weekday, WEEKDAYS,
@@ -874,6 +874,8 @@ export async function restoreFromBin(id: string, today: ISODate): Promise<void> 
     const { deletedAt: _d, ...rest } = item;
     await db.items.put({ ...rest, status: item.completedAt ? "done" : "open", touchedAt: today });
   });
+  // A card's "Post: …" reminder is its card's again, in step (content planning, review I2).
+  await relinkReminder(id, today);
 }
 
 /**

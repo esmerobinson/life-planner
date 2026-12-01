@@ -19,10 +19,10 @@ import type { ISODate, Item } from "../domain/types";
 
 /** What she fills in when adding a card; the rest (id, status, dates) is the app's. */
 export type CardInput = Pick<ContentCard, "title"> &
-  Partial<Pick<ContentCard, "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId">>;
+  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId">>;
 
 /** An edit: a field given as undefined is removed. */
-export type CardPatch = Partial<{ [K in keyof CardInput]: CardInput[K] | undefined }>;
+export type CardPatch = Partial<{ [K in Exclude<keyof CardInput, "id">]: CardInput[K] | undefined }>;
 
 /** The words of a card's post reminder (PROVISIONAL WORDING, for Esme). */
 export const postReminderTitle = (title: string) => `Post: ${title}`.slice(0, 200);
@@ -64,47 +64,90 @@ export async function getCard(id: string): Promise<ContentCard | undefined> {
 
 /** Adds a card (an Idea unless a stage is given). Throws, storing nothing, when it isn't one. */
 export async function createCard(input: CardInput, today: ISODate): Promise<ContentCard> {
-  const row = compact({
-    stage: "idea" as ContentStage,
-    ...tidy(input),
-    id: newId(),
-    kind: "card" as const,
-    status: "on" as const,
-    createdAt: today,
-  }) as ContentCard;
-  if (row.stage === "posted") Object.assign(row, compact(stagePatch(row, "posted", today)));
-  await db.content.add(row);
-  return ((await db.content.get(row.id)) as ContentCard | undefined) ?? row; // as stored, with its updatedAt
+  return db.transaction("rw", db.content, db.items, async () => {
+    const row = compact({
+      stage: "idea" as ContentStage,
+      ...tidy(input),
+      id: input.id ?? newId(),
+      kind: "card" as const,
+      status: "on" as const,
+      createdAt: today,
+    }) as ContentCard;
+    if (row.stage === "posted") Object.assign(row, compact(stagePatch(row, "posted", today)));
+    await db.content.add(row);
+    // A card made with a post day gets its reminder at once (Esme, 1 Dec: it switches on by itself).
+    await keepReminder(row, today, { dayChanged: Boolean(row.postDate) });
+    return ((await db.content.get(row.id)) as ContentCard | undefined) ?? row; // as stored, with its updatedAt
+  });
 }
 
 /**
- * Keeps the card's post reminder in step with the card (inside a transaction on content and items).
- * `leftPosted`: the card just moved back out of Posted, so a reminder Posted ticked off opens again
- * (only then: one she ticked off on Today stays done).
+ * The id of a card's post reminder (fix round 1, review I1/I2): the link lives in the to-do's own id,
+ * so a card row that loses a sync conflict, or a Bin round trip, never orphans it, and two devices
+ * switching it on before they sync make the same row (one reminder, never two).
  */
-async function syncReminder(card: ContentCard, today: ISODate, leftPosted = false): Promise<ContentCard> {
-  if (!card.reminderId) return card;
-  const todo = await db.items.get(card.reminderId);
-  const gone = !todo || todo.status === "deleted" || todo.status === "purged";
-  if (gone || !card.postDate || card.status !== "on") {
-    // No day any more (or the card went to the Bin): the reminder goes to the Bin, the link goes.
-    if (!gone && todo.status !== "done") await db.items.update(todo.id, { status: "deleted", deletedAt: today, touchedAt: today });
-    const { reminderId: _r, ...rest } = card;
-    return rest;
+export const reminderIdFor = (cardId: string) => `post:${cardId}`;
+
+/** Why the reminder is being looked at (what may bring a missing one back or reopen a done one). */
+interface ReminderWhy {
+  /** The card just moved back out of Posted: a reminder Posted ticked off opens again. */
+  leftPosted?: boolean;
+  /** The card has a new post day: switched on by itself (unless she switched it off for this card). */
+  dayChanged?: boolean;
+  /** "Remind me to post" ticked, or the card restored from the Bin. */
+  bringBack?: boolean;
+}
+
+const isLive = (i: Item | undefined): boolean => Boolean(i && (i.status === "open" || i.status === "done"));
+
+/**
+ * Keeps a card's post reminder ("post:<card id>", "Post: <title>" in Content on the post day at its
+ * time) in step with the card, inside a transaction on content and items:
+ * - card in the Bin, or no post day: an open reminder goes to the Bin (a done one stays done);
+ * - no live reminder: one is made (or the binned one brought back) only for a new day, Remind me, or
+ *   a Restore, never when she switched it off for this card, never for a day gone or a posted card;
+ * - Posted ticks it off; a new title, day or time follow; a done one opens again only when the card
+ *   moved back out of Posted or got a new day still to come.
+ */
+async function keepReminder(card: ContentCard, today: ISODate, why: ReminderWhy = {}): Promise<void> {
+  const id = reminderIdFor(card.id);
+  if (id.length > CONTENT_LIMITS.id) return; // never with the app's own ids
+  const todo = await db.items.get(id);
+  if (card.status !== "on" || !card.postDate) {
+    if (todo?.status === "open") await db.items.update(id, { status: "deleted", deletedAt: today, touchedAt: today });
+    return;
+  }
+  const want = { title: postReminderTitle(card.title), pinnedDate: card.postDate, time: card.postTime };
+  if (!todo || !isLive(todo)) {
+    if (card.noReminder || !(why.dayChanged || why.bringBack)) return;
+    if (card.stage === "posted" || card.postDate < today) return;
+    const kept = todo && todo.status !== "purged" ? todo : undefined;
+    const { updatedAt: _u, deletedAt: _d, completedAt: _c, ...base } = kept ?? ({} as Item);
+    await db.items.put(compact({
+      ...base,
+      links: base.links ?? [],
+      priority: base.priority ?? (2 as const),
+      ...want,
+      id,
+      kind: "task" as const,
+      areaId: "content" as const,
+      status: "open" as const,
+      contentId: card.id,
+      createdAt: kept?.createdAt ?? today,
+      touchedAt: today,
+    }) as Item);
+    return;
   }
   if (card.stage === "posted") {
-    if (todo.status === "open") await db.items.update(todo.id, { status: "done", completedAt: today, touchedAt: today });
-    return card;
+    if (todo.status === "open") await db.items.update(id, { status: "done", completedAt: today, touchedAt: today });
+    return;
   }
-  const want: Partial<Item> = { title: postReminderTitle(card.title), pinnedDate: card.postDate, time: card.postTime };
-  // Moved back out of Posted, with the post day still to come: the reminder is open again.
-  const reopen = leftPosted && todo.status === "done" && card.postDate >= today;
-  if (reopen || todo.title !== want.title || todo.pinnedDate !== want.pinnedDate || todo.time !== want.time) {
+  const reopen = todo.status === "done" && card.postDate >= today && Boolean(why.leftPosted || why.dayChanged);
+  if (reopen || todo.title !== want.title || todo.pinnedDate !== want.pinnedDate || todo.time !== want.time || todo.contentId !== card.id) {
     const { updatedAt: _u, completedAt: _c, ...rest } = todo;
     const done = todo.status === "done" && !reopen ? { completedAt: todo.completedAt } : {};
-    await db.items.put(compact({ ...rest, ...want, ...done, ...(reopen ? { status: "open" as const } : {}), touchedAt: today }) as Item);
+    await db.items.put(compact({ ...rest, ...want, ...done, contentId: card.id, ...(reopen ? { status: "open" as const } : {}), touchedAt: today }) as Item);
   }
-  return card;
 }
 
 /** Edits a live card. A field given as undefined is removed. Its post reminder follows. */
@@ -114,8 +157,11 @@ export async function updateCard(id: string, patch: CardPatch, today: ISODate): 
     if (!c || c.status !== "on") return;
     let next = compact({ ...strip(c), ...tidy(patch) }) as ContentCard;
     if (patch.stage !== undefined && patch.stage !== c.stage) next = compact({ ...next, ...stagePatch(c, patch.stage, today) }) as ContentCard;
-    next = await syncReminder(next, today, c.stage === "posted" && next.stage !== "posted");
     await db.content.put(next);
+    await keepReminder(next, today, {
+      leftPosted: c.stage === "posted" && next.stage !== "posted",
+      dayChanged: next.postDate !== undefined && next.postDate !== c.postDate,
+    });
   });
 }
 
@@ -130,47 +176,38 @@ export async function setPostDate(id: string, date: ISODate | undefined, time: s
 }
 
 /**
- * "Remind me to post": on, a to-do "Post: <title>" in Content on the post day (at its time, if
- * any), so it is on Today that day and Due reminds her at the time; off, that to-do goes to the
- * Bin. Needs a post day. Returns whether a reminder is on now.
+ * "Remind me to post". On by itself once a card has a post day (Esme, 1 Dec 2026); here she switches
+ * it off for this card (the reminder goes to the Bin and stays off when the day changes) or on again
+ * (the same reminder comes back, on the card's day). Returns whether a reminder is on now.
  */
 export async function setPostReminder(id: string, on: boolean, today: ISODate): Promise<boolean> {
   return db.transaction("rw", db.content, db.items, async () => {
     const c = await getCard(id);
     if (!c || c.status !== "on") return false;
-    const existing = c.reminderId ? await db.items.get(c.reminderId) : undefined;
-    const live = existing && (existing.status === "open" || existing.status === "done");
+    const rid = reminderIdFor(c.id);
     if (!on) {
-      if (existing && live) await db.items.update(existing.id, { status: "deleted", deletedAt: today, touchedAt: today });
-      if (c.reminderId) {
-        const { reminderId: _r, ...rest } = strip(c);
-        await db.content.put(rest as ContentCard);
-      }
+      const todo = await db.items.get(rid);
+      if (isLive(todo)) await db.items.update(rid, { status: "deleted", deletedAt: today, touchedAt: today });
+      if (!c.noReminder) await db.content.put({ ...strip(c), noReminder: true } as ContentCard);
       return false;
     }
     if (!c.postDate) return false;
-    if (live) {
-      await syncReminder(c, today);
-      return true;
-    }
-    const todo: Item = compact({
-      id: newId(),
-      kind: "task" as const,
-      title: postReminderTitle(c.title),
-      links: [],
-      areaId: "content" as const,
-      priority: 2 as const,
-      status: (c.stage === "posted" ? "done" : "open") as Item["status"],
-      completedAt: c.stage === "posted" ? today : undefined,
-      pinnedDate: c.postDate,
-      time: c.postTime,
-      contentId: c.id,
-      createdAt: today,
-      touchedAt: today,
-    });
-    await db.items.add(todo);
-    await db.content.put({ ...strip(c), reminderId: todo.id } as ContentCard);
-    return true;
+    const { noReminder: _n, ...rest } = strip(c);
+    if (c.noReminder) await db.content.put(rest as ContentCard);
+    await keepReminder(rest as ContentCard, today, { bringBack: true });
+    return isLive(await db.items.get(rid));
+  });
+}
+
+/**
+ * A "Post: …" to-do just restored from the Bin (repo.ts restoreFromBin): it is its card's reminder
+ * again, in step with the card (or back in the Bin, when the card has no day or is binned itself).
+ */
+export async function relinkReminder(itemId: string, today: ISODate): Promise<void> {
+  if (!itemId.startsWith("post:")) return;
+  await db.transaction("rw", db.content, db.items, async () => {
+    const card = await getCard(itemId.slice("post:".length));
+    if (card?.status === "on") await keepReminder(card, today);
   });
 }
 
@@ -189,18 +226,24 @@ export async function addCardTodo(cardId: string, title: string, today: ISODate)
 
 /** The to-dos linked to a card (open and done, not its post reminder), in the order they were added. */
 export function cardTodos(items: readonly Item[], card: ContentCard): Item[] {
+  const reminder = reminderIdFor(card.id);
   return items
-    .filter((i) => i.contentId === card.id && i.id !== card.reminderId && (i.status === "open" || i.status === "done"))
+    .filter((i) => i.contentId === card.id && i.id !== reminder && i.id !== card.reminderId && (i.status === "open" || i.status === "done"))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 }
 
-/** Delete: the card goes to the Bin, and its post reminder with it. Its other to-dos stay (still linked). */
+/** Whether a card's post reminder is on (its to-do is open or done), from the lists a page holds. */
+export const reminderOn = (items: readonly Item[], card: ContentCard) =>
+  items.some((i) => i.id === reminderIdFor(card.id) && (i.status === "open" || i.status === "done"));
+
+/** Delete: the card goes to the Bin, and its open post reminder with it. Its other to-dos stay (still linked). */
 export async function deleteCard(id: string, today: ISODate): Promise<void> {
   await db.transaction("rw", db.content, db.items, async () => {
     const c = await getCard(id);
     if (!c || c.status !== "on") return;
-    const binned = await syncReminder({ ...strip(c), status: "deleted", deletedAt: today } as ContentCard, today);
+    const binned = { ...strip(c), status: "deleted", deletedAt: today } as ContentCard;
     await db.content.put(binned);
+    await keepReminder(binned, today);
   });
 }
 
@@ -210,12 +253,15 @@ export async function listCardBin(): Promise<ContentCard[]> {
   return bin.sort((a, b) => (b.deletedAt ?? "").localeCompare(a.deletedAt ?? "") || (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
 }
 
-export async function restoreCardFromBin(id: string): Promise<void> {
-  await db.transaction("rw", db.content, async () => {
+/** Restore: the card comes back, and its post reminder with it (unless she had switched it off). */
+export async function restoreCardFromBin(id: string, today: ISODate): Promise<void> {
+  await db.transaction("rw", db.content, db.items, async () => {
     const c = await getCard(id);
     if (!c || c.status !== "deleted") return;
     const { deletedAt: _d, ...rest } = strip(c);
-    await db.content.put({ ...rest, status: "on" } as ContentCard);
+    const back = { ...rest, status: "on" } as ContentCard;
+    await db.content.put(back);
+    await keepReminder(back, today, { bringBack: true });
   });
 }
 
@@ -242,7 +288,7 @@ export async function importReelLab(snapshot: ReelLabSnapshot): Promise<void> {
 }
 
 /** The live card made from this brief or reel, if there is one (Make it a card never makes two). */
-export function cardFrom(cards: readonly ContentCard[], kind: "brief" | "pick", ref: string): ContentCard | undefined {
+export function cardFrom(cards: readonly ContentCard[], kind: NonNullable<ContentCard["from"]>["kind"], ref: string): ContentCard | undefined {
   return cards.find((c) => c.status === "on" && c.from?.kind === kind && c.from.ref === ref);
 }
 

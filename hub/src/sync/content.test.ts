@@ -1,5 +1,6 @@
 import Dexie from "dexie";
-import { HubDB } from "../data/db";
+import { db as macDb, HubDB } from "../data/db";
+import { cardTodos, createCard, getCard, reminderIdFor, setPostDate, setPostReminder } from "../data/repo";
 import type { ContentCard } from "../domain/content";
 import type { Item } from "../domain/types";
 import { FakeSyncServer } from "./fakeServer";
@@ -105,5 +106,64 @@ describe("content sync", () => {
     expect(await phone.content.get("ok")).toBeTruthy();
     expect(await phone.content.get("later")).toBeUndefined();
     expect(await phone.quarantine.get(["content", "later"])).toMatchObject({ id: "later" });
+  });
+
+  describe("the post reminder across two devices (review I1)", () => {
+    const today = "2026-12-01";
+    beforeEach(async () => {
+      await Promise.all([macDb.content.clear(), macDb.items.clear(), macDb.pending.clear(), macDb.quarantine.clear(), macDb.syncMeta.clear()]);
+      await saveSyncSettings(macDb, { serverUrl: SERVER, token: TOKEN });
+    });
+    const posts = (rows: Item[], cardId: string) =>
+      rows.filter((i) => i.contentId === cardId && i.title.startsWith("Post:") && (i.status === "open" || i.status === "done"));
+    const tick = () => new Promise((r) => setTimeout(r, 5));
+
+    it("the Mac's reminder survives the phone's newer edit of the card; on again and a new day never make a second", async () => {
+      const server = new FakeSyncServer(TOKEN);
+      const phone = await device();
+      const c = await createCard({ title: "Pretend lamp" }, today);
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: phone, fetch: server.fetch });
+
+      // The Mac gives it a day (the reminder switches on by itself); before the Mac syncs, the phone
+      // edits the same card (its older copy, no day), so the phone's card row is the newer one.
+      await setPostDate(c.id, "2026-12-04", "18:00", today);
+      await tick();
+      await phone.content.put({ ...((await phone.content.get(c.id)) as ContentCard), notes: "Pretend note from the phone" });
+      await syncOnce({ db: phone, fetch: server.fetch });
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: phone, fetch: server.fetch });
+
+      // Both devices: the phone's card won; exactly one reminder, still the card's (found by its id).
+      expect(((await getCard(c.id)) as ContentCard).notes).toBe("Pretend note from the phone");
+      for (const rows of [await macDb.items.toArray(), await phone.items.toArray()]) {
+        expect(posts(rows, c.id).map((i) => i.id)).toEqual([reminderIdFor(c.id)]);
+        expect(cardTodos(rows, (await getCard(c.id))!)).toEqual([]);
+      }
+      // Its day again on the Mac: the same reminder moves; "on" again makes no second one.
+      await setPostDate(c.id, "2026-12-08", undefined, today);
+      await setPostReminder(c.id, true, today);
+      expect(posts(await macDb.items.toArray(), c.id)).toEqual([expect.objectContaining({ id: reminderIdFor(c.id), pinnedDate: "2026-12-08", status: "open" })]);
+    });
+
+    it("both devices switch it on before either syncs: one reminder row, never two", async () => {
+      const server = new FakeSyncServer(TOKEN);
+      const phone = await device();
+      const c = await createCard({ title: "Pretend zine", postDate: "2026-12-04" }, today);
+      await setPostReminder(c.id, false, today);
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: phone, fetch: server.fetch });
+      // The Mac switches it on through the app; the phone (another copy of the app) writes the same row.
+      await setPostReminder(c.id, true, today);
+      const mine = (await macDb.items.get(reminderIdFor(c.id)))!;
+      const { updatedAt: _u, ...theirs } = mine;
+      await tick();
+      await phone.items.put({ ...theirs, touchedAt: today });
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: phone, fetch: server.fetch });
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      expect(posts(await macDb.items.toArray(), c.id)).toHaveLength(1);
+      expect(posts(await phone.items.toArray(), c.id)).toHaveLength(1);
+    });
   });
 });

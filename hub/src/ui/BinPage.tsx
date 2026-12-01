@@ -162,7 +162,7 @@ export function BinPage({ today }: { today: ISODate }) {
                         : what === "meeting"
                           ? restoreMeetingFromBin(it.id)
                           : what === "card"
-                            ? restoreCardFromBin(it.id)
+                            ? restoreCardFromBin(it.id, today)
                             : restoreFromBin(it.id, today),
                     )
                   }

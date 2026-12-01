@@ -1,7 +1,8 @@
 import { db } from "./db";
 import {
-  addCardTodo, cardFrom, cardTodos, createCard, deleteCard, emptyBin, getCard, getReelLab, importReelLab, listCardBin, listCards,
-  makeCardFrom, postReminderTitle, restoreCardFromBin, setCardStage, setPostDate, setPostReminder, tickItem, updateCard,
+  addCardTodo, cardFrom, cardTodos, createCard, deleteCard, deleteItem, emptyBin, getCard, getReelLab, importReelLab, listCardBin, listCards,
+  makeCardFrom, postReminderTitle, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
+  updateCard,
 } from "./repo";
 import { exportBackup, NEWER_BACKUP, parseBackup, restoreBackup } from "./backup";
 import type { ContentCard, ReelLabSnapshot } from "../domain/content";
@@ -20,7 +21,10 @@ beforeEach(async () => {
 });
 
 const items = () => db.items.toArray();
-const reminderOf = async (c: ContentCard) => db.items.get((await getCard(c.id))!.reminderId!);
+const reminderOf = (c: ContentCard) => db.items.get(reminderIdFor(c.id));
+/** Live "Post:" to-dos for a card (open or done): there must never be more than one. */
+const liveReminders = async (c: ContentCard) =>
+  (await items()).filter((i) => i.contentId === c.id && i.title.startsWith("Post:") && (i.status === "open" || i.status === "done"));
 
 describe("content cards: adding, moving, the post day", () => {
   it("adds an Idea, stamped and waiting to sync; trims what she typed", async () => {
@@ -47,6 +51,15 @@ describe("content cards: adding, moving, the post day", () => {
     expect(await getCard(c.id)).not.toHaveProperty("postedOn");
   });
 
+  it("posted early: it went out today, not on the day it was planned for (review M1)", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
+    await setCardStage(c.id, "posted", today);
+    expect(await getCard(c.id)).toMatchObject({ postedOn: today });
+    const late = await createCard({ title: "Pretend late", postDate: "2026-11-27" }, today);
+    await setCardStage(late.id, "posted", today);
+    expect(await getCard(late.id)).toMatchObject({ postedOn: "2026-11-27" });
+  });
+
   it("a post day (and time) puts it on the schedule; No day clears both", async () => {
     const c = await createCard({ title: "Pretend" }, today);
     await setPostDate(c.id, "2026-12-04", "18:00", today);
@@ -65,29 +78,52 @@ describe("content cards: adding, moving, the post day", () => {
   });
 });
 
-describe("the post reminder: an ordinary to-do on the post day", () => {
+describe("the post reminder: an ordinary to-do on the post day, its id 'post:<card>'", () => {
   it("needs a post day", async () => {
     const c = await createCard({ title: "Pretend" }, today);
     expect(await setPostReminder(c.id, true, today)).toBe(false);
     expect(await items()).toEqual([]);
   });
 
-  it("on: 'Post: …' in Content, on that day at that time, linked both ways; Due reads it as a timed to-do", async () => {
-    const c = await createCard({ title: "Pretend lamp", postDate: "2026-12-04", postTime: "18:00" }, today);
-    expect(await setPostReminder(c.id, true, today)).toBe(true);
+  it("switches ON by itself when a card gets a post day (Esme, 1 Dec): 'Post: …' in Content on that day at that time", async () => {
+    const c = await createCard({ title: "Pretend lamp" }, today);
+    await setPostDate(c.id, "2026-12-04", "18:00", today);
     const todo = (await reminderOf(c))!;
     expect(todo).toMatchObject({
-      kind: "task", title: postReminderTitle("Pretend lamp"), areaId: "content", status: "open", pinnedDate: "2026-12-04", time: "18:00", contentId: c.id,
+      id: reminderIdFor(c.id), kind: "task", title: postReminderTitle("Pretend lamp"), areaId: "content", status: "open",
+      pinnedDate: "2026-12-04", time: "18:00", contentId: c.id,
     });
     expect(await db.pending.get(["items", todo.id])).toBeTruthy();
-    // Turning it on again doesn't make a second one.
+    // A card made with a day (Make it a card, the planner) gets one too.
+    const made = await createCard({ title: "Pretend made", postDate: "2026-12-08" }, today);
+    expect((await reminderOf(made))!.status).toBe("open");
+    // Turning it on again never makes a second one.
     await setPostReminder(c.id, true, today);
-    expect(await db.items.count()).toBe(1);
+    expect(await liveReminders(c)).toHaveLength(1);
+  });
+
+  it("not for a day already gone, nor for a card already Posted (review M5)", async () => {
+    const past = await createCard({ title: "Pretend past", postDate: "2026-11-27" }, today);
+    expect(await reminderOf(past)).toBeUndefined();
+    const went = await createCard({ title: "Pretend went", stage: "posted", postDate: "2026-12-04" }, today);
+    expect(await reminderOf(went)).toBeUndefined();
+  });
+
+  it("switched off stays off for that card, even when its day changes; on again brings back the same one", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
+    expect(await setPostReminder(c.id, false, today)).toBe(false);
+    expect((await reminderOf(c))!.status).toBe("deleted");
+    expect(await getCard(c.id)).toMatchObject({ noReminder: true });
+    await setPostDate(c.id, "2026-12-11", undefined, today);
+    expect((await reminderOf(c))!.status).toBe("deleted");
+    expect(await setPostReminder(c.id, true, today)).toBe(true);
+    expect(await reminderOf(c)).toMatchObject({ status: "open", pinnedDate: "2026-12-11" });
+    expect(await getCard(c.id)).not.toHaveProperty("noReminder");
+    expect(await liveReminders(c)).toHaveLength(1);
   });
 
   it("follows the card: a new day or time moves it, a new title renames it, Posted ticks it off, moving back reopens it", async () => {
     const c = await createCard({ title: "Pretend lamp", postDate: "2026-12-04" }, today);
-    await setPostReminder(c.id, true, today);
     await setPostDate(c.id, "2026-12-08", "09:30", today);
     expect(await reminderOf(c)).toMatchObject({ pinnedDate: "2026-12-08", time: "09:30" });
     await updateCard(c.id, { title: "Pretend lamp, take 2" }, today);
@@ -98,37 +134,35 @@ describe("the post reminder: an ordinary to-do on the post day", () => {
     expect((await reminderOf(c))!.status).toBe("open");
   });
 
-  it("no day any more, or off: the reminder goes to the Bin and the link goes", async () => {
+  it("no day any more: the reminder goes to the Bin; a new day brings the same one back", async () => {
     const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
-    await setPostReminder(c.id, true, today);
-    const id = (await getCard(c.id))!.reminderId!;
     await setPostDate(c.id, undefined, undefined, today);
-    expect((await db.items.get(id))!.status).toBe("deleted");
-    expect(await getCard(c.id)).not.toHaveProperty("reminderId");
-
+    expect((await reminderOf(c))!.status).toBe("deleted");
     await setPostDate(c.id, "2026-12-11", undefined, today);
-    await setPostReminder(c.id, true, today);
-    const second = (await getCard(c.id))!.reminderId!;
-    expect(second).not.toBe(id);
-    await setPostReminder(c.id, false, today);
-    expect((await db.items.get(second))!.status).toBe("deleted");
-    expect(await getCard(c.id)).not.toHaveProperty("reminderId");
+    expect(await reminderOf(c)).toMatchObject({ status: "open", pinnedDate: "2026-12-11" });
+    expect(await liveReminders(c)).toHaveLength(1);
   });
 
-  it("a reminder ticked off on Today stays done", async () => {
+  it("one she ticked off on Today stays done on other edits; a new day still to come opens it again (review M6)", async () => {
     const c = await createCard({ title: "Pretend", postDate: "2026-12-01" }, today);
-    await setPostReminder(c.id, true, today);
-    const id = (await getCard(c.id))!.reminderId!;
-    await tickItem(id, today);
+    await tickItem(reminderIdFor(c.id), today);
     await updateCard(c.id, { notes: "went well" }, today);
-    expect((await db.items.get(id))!.status).toBe("done");
+    expect((await reminderOf(c))!.status).toBe("done");
+    await setPostDate(c.id, "2026-12-08", undefined, today);
+    expect(await reminderOf(c)).toMatchObject({ status: "open", pinnedDate: "2026-12-08" });
+  });
+
+  it("an edit that only says 'still Scheduled' never reopens a reminder Posted ticked off (review I3)", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
+    await setCardStage(c.id, "posted", today);
+    await updateCard(c.id, { stage: "posted", notes: "a note" }, today);
+    expect((await reminderOf(c))!.status).toBe("done");
   });
 });
 
 describe("a card's to-dos", () => {
   it("adds a to-do in Content linked to the card; the post reminder isn't one of them", async () => {
     const c = await createCard({ title: "Pretend projection piece", postDate: "2026-12-04" }, today);
-    await setPostReminder(c.id, true, today);
     const t = (await addCardTodo(c.id, "  Film the pretend projection piece ", today))!;
     expect(t).toMatchObject({ kind: "task", areaId: "content", contentId: c.id, title: "Film the pretend projection piece", status: "open" });
     expect(await addCardTodo(c.id, "   ", today)).toBeUndefined();
@@ -138,26 +172,61 @@ describe("a card's to-dos", () => {
 });
 
 describe("the Bin", () => {
-  it("Delete bins the card and its post reminder; its other to-dos stay; Restore brings the card back", async () => {
+  it("Delete bins the card and its post reminder; its other to-dos stay", async () => {
     const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
-    await setPostReminder(c.id, true, today);
-    const reminder = (await getCard(c.id))!.reminderId!;
     const todo = (await addCardTodo(c.id, "Pretend step", today))!;
     await deleteCard(c.id, today);
     expect(await listCards()).toEqual([]);
     expect((await listCardBin()).map((x) => x.id)).toEqual([c.id]);
-    expect((await db.items.get(reminder))!.status).toBe("deleted");
+    expect((await reminderOf(c))!.status).toBe("deleted");
     expect((await db.items.get(todo.id))!.status).toBe("open");
-    await restoreCardFromBin(c.id);
+  });
+
+  it("Restore brings the card back WITH its reminder (review I2)", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04", postTime: "18:00" }, today);
+    await deleteCard(c.id, today);
+    await restoreCardFromBin(c.id, today);
     expect(await getCard(c.id)).toMatchObject({ status: "on" });
     expect(await getCard(c.id)).not.toHaveProperty("deletedAt");
+    expect(await reminderOf(c)).toMatchObject({ status: "open", pinnedDate: "2026-12-04", time: "18:00" });
+    expect(await liveReminders(c)).toHaveLength(1);
+  });
+
+  it("Restore keeps a reminder she had switched off, off", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
+    await setPostReminder(c.id, false, today);
+    await deleteCard(c.id, today);
+    await restoreCardFromBin(c.id, today);
+    expect((await reminderOf(c))!.status).toBe("deleted");
+  });
+
+  it("a 'Post:' to-do restored from the Bin is the card's reminder again, in step; never a second (review I2)", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
+    await deleteItem(reminderIdFor(c.id), today);
+    await setPostDate(c.id, "2026-12-11", undefined, today);
+    await restoreFromBin(reminderIdFor(c.id), today);
+    expect(await reminderOf(c)).toMatchObject({ status: "open", pinnedDate: "2026-12-11" });
+    await setPostReminder(c.id, true, today);
+    await setPostDate(c.id, "2026-12-15", undefined, today);
+    expect(await liveReminders(c)).toHaveLength(1);
+    expect((await reminderOf(c))!.pinnedDate).toBe("2026-12-15");
+  });
+
+  it("restoring both, in either order, leaves exactly one open reminder", async () => {
+    const c = await createCard({ title: "Pretend", postDate: "2026-12-04" }, today);
+    await deleteCard(c.id, today);
+    await restoreFromBin(reminderIdFor(c.id), today);
+    await restoreCardFromBin(c.id, today);
+    expect(await liveReminders(c)).toHaveLength(1);
+    expect((await reminderOf(c))!.status).toBe("open");
   });
 
   it("Empty bin leaves a content-free tombstone that syncs", async () => {
     const c = await createCard({ title: "Pretend secret", notes: "words", postDate: "2026-12-04", link: "https://example.com/x" }, today);
     await deleteCard(c.id, today);
     await db.pending.clear();
-    expect(await emptyBin(today)).toBe(1);
+    // The card and its post reminder (made by itself for the post day), both binned by Delete.
+    expect(await emptyBin(today)).toBe(2);
     const t = await db.content.get(c.id);
     expect(t).toMatchObject({ id: c.id, kind: "card", status: "purged", createdAt: today });
     expect(JSON.stringify(t)).not.toMatch(/secret|words|example/);

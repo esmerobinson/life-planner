@@ -62,10 +62,12 @@ export interface ContentCard {
    * app version without Goals v2 leaves it as it is.
    */
   goalId?: string;
-  /** The "Post: …" to-do that reminds her on the post day (data/contentRepo.ts setPostReminder). */
+  /** Unused since fix round 1 (the reminder is the to-do "post:<card id>", contentRepo.ts reminderIdFor). */
   reminderId?: string;
-  /** Made from Reel Lab: a brief ("I-007") or a starred reel (its code). */
-  from?: { kind: "brief" | "pick"; ref: string };
+  /** She switched "Remind me to post" off for this card: no reminder comes back when the day changes. */
+  noReminder?: boolean;
+  /** Made from Reel Lab: a brief ("I-007"), a starred reel (its code), or a post in its Planner (its id). */
+  from?: { kind: "brief" | "pick" | "planner"; ref: string };
   createdAt: ISODate;
   deletedAt?: ISODate;
   /** Sync stamp, as on Item. */
@@ -120,10 +122,12 @@ export interface ReelLabSnapshot {
 export type ContentRow = ContentCard | ReelLabSnapshot;
 
 const STATUSES = ["on", "deleted", "purged"];
-const FROM = ["brief", "pick"];
+const FROM = ["brief", "pick", "planner"];
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 /** What a purged card never holds (the Worker's CARD_TOMBSTONE_EMPTY). */
-const TOMBSTONE_EMPTY = ["title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId"] as const;
+const TOMBSTONE_EMPTY = [
+  "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
+] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === "string";
@@ -153,6 +157,7 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.postedUrl, isContentLink) &&
     opt(r.goalId, anId) &&
     opt(r.reminderId, anId) &&
+    opt(r.noReminder, (v) => typeof v === "boolean") &&
     opt(r.from, (v) => isObj(v) && FROM.includes(v.kind as string) && text(CONTENT_LIMITS.ref)(v.ref))
   );
 }
@@ -230,11 +235,12 @@ export function boardColumns(cards: readonly ContentCard[]): Record<ContentStage
 }
 
 /**
- * What moving a card to `stage` also changes: moving to Posted notes the day it went out (today,
- * unless one is set); moving out of Posted clears it.
+ * What moving a card to `stage` also changes: moving to Posted notes the day it went out (its post
+ * day if that has passed, else today); moving out of Posted clears it.
  */
 export function stagePatch(card: ContentCard, stage: ContentStage, today: ISODate): Partial<ContentCard> {
-  if (stage === "posted") return { stage, postedOn: card.postedOn ?? card.postDate ?? today };
+  // Posted early: it went out today, not on the (later) day it was planned for (review M1).
+  if (stage === "posted") return { stage, postedOn: card.postedOn ?? (card.postDate && card.postDate < today ? card.postDate : today) };
   return { stage, postedOn: undefined };
 }
 

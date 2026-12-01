@@ -6,7 +6,8 @@
 //                   Schedule are two views of the same cards.
 //     { id, kind: "card", status "on" | "deleted" | "purged", title, stage, postDate?, postTime?,
 //       notes?, link? (https), postedOn?, postedUrl? (https), goalId? (Goals v2 hook),
-//       reminderId? (the "Post: …" to-do that reminds her), from? { kind "brief" | "pick", ref },
+//       reminderId? (unused since fix round 1: the reminder is the to-do "post:<card id>"),
+//       noReminder? (she switched the post reminder off), from? { kind "brief" | "pick" | "planner", ref },
 //       createdAt, deletedAt?, updatedAt? }
 //
 //   kind "reellab"  ONE row, id "reellab": the last Reel Lab export she imported (her briefs and
@@ -44,14 +45,14 @@ export const CONTENT_LIMITS = {
 
 export const CONTENT_STAGES = ["idea", "scripted", "filmed", "edited", "scheduled", "posted"] as const;
 export const CONTENT_STATUSES = ["on", "deleted", "purged"] as const;
-export const CONTENT_FROM = ["brief", "pick"] as const;
+export const CONTENT_FROM = ["brief", "pick", "planner"] as const;
 
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** What a purged card never holds. */
 export const CARD_TOMBSTONE_EMPTY = [
-  "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId",
+  "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -99,6 +100,7 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.postedUrl, isContentLink) &&
     opt(r.goalId, anId) &&
     opt(r.reminderId, anId) &&
+    opt(r.noReminder, (v) => typeof v === "boolean") &&
     opt(r.from, validFrom)
   );
 }
