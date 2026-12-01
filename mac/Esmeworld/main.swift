@@ -8,6 +8,7 @@
 // Native chrome is system default only: standard window, standard menus, no colours.
 
 import AppKit
+import EventKit
 import LocalAuthentication
 import UserNotifications
 import WebKit
@@ -710,6 +711,528 @@ final class FilesBridge: NSObject, WKScriptMessageHandlerWithReply {
     }
 }
 
+// MARK: - Calendar bridge (Meetings Phase 2, 2026-12-01)
+
+/// Apple Calendar through EventKit (Esme, 25 Nov and 1 Dec 2026): events she accepted or made on
+/// the calendars she picks go into Esmeworld (her iCloud calendars, and Google accounts added to
+/// Calendar); the meetings she adds in Esmeworld go into an "Esmeworld" calendar (on her iCloud
+/// account when there is one, so her iPhone has them too); Calendar opens on a day. The page
+/// (hub/src/data/calendarSync.ts) decides what to import and push; this only reads and writes.
+///
+/// Messages (window.webkit.messageHandlers.esmeworldCalendar.postMessage → Promise):
+///   { action: "status" }        → { access: "full" | "notDetermined" | "denied" | "restricted" | "writeOnly" | "selfTest" }
+///   { action: "requestAccess" } → as status (macOS asks once, only while not yet asked)
+///   { action: "calendars" }     → { calendars: [{ id, title, source, kind, writable, esmeworld }] }
+///   { action: "events", from: "YYYY-MM-DD", days: 1…120, calendars: [id] (≤ 100) }
+///      → { events: [{ eventId, uid?, calendarId, calendarTitle, title, start, end, allDay, location?,
+///           link?, status, my, recurring, occurrence?, people? }] } | { error: "access" | "input" }
+///      Never an event's notes: only the first https address in them (a call's link).
+///   { action: "push", from, to: "YYYY-MM-DD", events: [{ key, title, date, start, end?, tz?, place?, link? }] (≤ 1000) }
+///      → { ok: true, created, updated, removed } | { error: "access" | "input" | "calendar" | "save" }
+///      Makes the Esmeworld calendar hold exactly these over those days: each event carries its
+///      meeting's id in its URL (esmeworld://app/meeting/<key>), so it is found again; one without
+///      such a URL (she added it herself) is never touched. No alarms (Due does the reminding).
+///   { action: "openCalendar", date } → { ok } (Calendar on that day; Calendar alone if macOS
+///      doesn't let Esmeworld steer it)
+///
+/// Only the app's own page may ask, and every input is checked here (dates real, sizes capped, ids
+/// and addresses well formed): a malformed message changes nothing. EventKit runs on its own queue.
+/// When something changes in her calendars the page is told (event "esmeworld-calendar-changed").
+///
+/// Self-test: never asks for access and never touches EventKit or Calendar: every action checks
+/// its input as usual, then answers { selfTest: true }.
+final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
+    static let name = "esmeworldCalendar"
+    static let calendarTitle = "Esmeworld"
+    static let calendarIDKey = "EsmeworldCalendarID"
+    static let maxDays = 120
+    static let maxCalendars = 100
+    static let maxPush = 1000
+    static let maxPushDays = 1500
+    static let maxEvents = 5000
+    weak var webView: WKWebView?
+    /// All EventKit work happens here, one thing at a time.
+    private let queue = DispatchQueue(label: "world.esme.esmeworld.calendar")
+    /// Made on `queue`, only once access is asked about (never in the self-test).
+    private var store: EKEventStore?
+    private var observer: NSObjectProtocol?
+
+    // ---- checks (static, so the self-test can try them) ----------------------------------
+
+    /// "YYYY-MM-DD", a real day.
+    static func day(_ v: Any?) -> DateComponents? {
+        guard let s = v as? String, s.utf8.count == 10,
+              s.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil
+        else { return nil }
+        let p = s.split(separator: "-").compactMap { Int($0) }
+        guard p.count == 3, (2000...2200).contains(p[0]) else { return nil }
+        var c = DateComponents(year: p[0], month: p[1], day: p[2])
+        let cal = Calendar(identifier: .gregorian)
+        guard let d = cal.date(from: c), cal.component(.day, from: d) == p[2], cal.component(.month, from: d) == p[1] else { return nil }
+        c.hour = 0
+        return c
+    }
+
+    /// "HH:MM", 24-hour.
+    static func time(_ v: Any?) -> (Int, Int)? {
+        guard let s = v as? String, s.range(of: #"^([01]\d|2[0-3]):[0-5]\d$"#, options: .regularExpression) != nil else { return nil }
+        let p = s.split(separator: ":").compactMap { Int($0) }
+        return (p[0], p[1])
+    }
+
+    static func text(_ v: Any?, max: Int) -> String? {
+        guard let s = v as? String, !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, s.count <= max,
+              !s.contains("\u{0}") else { return nil }
+        return s
+    }
+
+    static func isKey(_ s: String) -> Bool {
+        s.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil
+    }
+
+    static func isLink(_ s: String) -> Bool {
+        s.count <= 2000 && s.range(of: #"^https://[^\s/?#]+[^\s]*$"#, options: .regularExpression) != nil && URL(string: s) != nil
+    }
+
+    /// The URL an Esmeworld event carries: how it is found again.
+    static func keyURL(_ key: String) -> URL { URL(string: "esmeworld://app/meeting/\(key)")! }
+
+    /// The meeting key of an Esmeworld event's URL, or nil for any other URL (or none).
+    static func key(of url: URL?) -> String? {
+        guard let url, url.scheme == kScheme, url.host == kHost else { return nil }
+        let parts = url.path.split(separator: "/")
+        guard parts.count == 2, parts[0] == "meeting", isKey(String(parts[1])) else { return nil }
+        return String(parts[1])
+    }
+
+    struct PushItem: Equatable {
+        let key: String
+        let title: String
+        let start: Date
+        let end: Date
+        let zone: TimeZone
+        let place: String?
+        let link: String?
+    }
+
+    /// One pushed event, checked; its times worked out in its zone (end: an hour on when absent).
+    static func pushItem(_ v: Any) -> PushItem? {
+        guard let o = v as? [String: Any], let key = o["key"] as? String, isKey(key),
+              let title = text(o["title"], max: 120), var day = day(o["date"]), let (h, m) = time(o["start"])
+        else { return nil }
+        var zone = TimeZone.current
+        if let tz = o["tz"] {
+            guard let s = tz as? String, s.count <= 64, let z = TimeZone(identifier: s) else { return nil }
+            zone = z
+        }
+        var place: String?
+        if let p = o["place"] { guard let s = text(p, max: 200) else { return nil }; place = s }
+        var link: String?
+        if let l = o["link"] { guard let s = l as? String, isLink(s) else { return nil }; link = s }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = zone
+        day.hour = h
+        day.minute = m
+        guard let start = cal.date(from: day) else { return nil }
+        var end = start.addingTimeInterval(3600)
+        if let e = o["end"] {
+            guard let (eh, em) = time(e) else { return nil }
+            day.hour = eh
+            day.minute = em
+            guard let d = cal.date(from: day), d > start else { return nil }
+            end = d
+        }
+        return PushItem(key: key, title: title, start: start, end: end, zone: zone, place: place, link: link)
+    }
+
+    static func accessName() -> String {
+        if isSelfTest { return "selfTest" }
+        // Raw values (macOS 13 and 14 name 3 differently): 0 not asked, 1 restricted, 2 denied,
+        // 3 full (macOS 14: fullAccess; before: authorized), 4 write only (macOS 14).
+        switch EKEventStore.authorizationStatus(for: .event).rawValue {
+        case 0: return "notDetermined"
+        case 1: return "restricted"
+        case 2: return "denied"
+        case 3: return "full"
+        case 4: return "writeOnly"
+        default: return "denied"
+        }
+    }
+
+    // ---- messages ----------------------------------------------------------------------
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping @MainActor (Any?, String?) -> Void)
+    {
+        // Only the app's own page may ask.
+        let origin = message.frameInfo.securityOrigin
+        guard message.frameInfo.isMainFrame, origin.protocol == kScheme, origin.host == kHost,
+              let body = message.body as? [String: Any], let action = body["action"] as? String
+        else {
+            replyHandler(nil, "not allowed")
+            return
+        }
+        switch action {
+        case "status":
+            replyHandler(["access": Self.accessName()], nil)
+            if Self.accessName() == "full" { work { self.watch() } }
+        case "requestAccess": requestAccess(replyHandler)
+        case "calendars": calendars(replyHandler)
+        case "events": events(body, replyHandler)
+        case "push": push(body, replyHandler)
+        case "openCalendar": openCalendar(body, replyHandler)
+        default: replyHandler(nil, "unknown action")
+        }
+    }
+
+    /// Runs on the EventKit queue.
+    private func work(_ job: @escaping () -> Void) { queue.async(execute: job) }
+
+    private static func answer(_ reply: @escaping @MainActor (Any?, String?) -> Void, _ value: [String: Any]) {
+        DispatchQueue.main.async { MainActor.assumeIsolated { reply(value, nil) } }
+    }
+
+    /// The store (made on first use, on the queue).
+    private func eventStore() -> EKEventStore {
+        if let store { return store }
+        let s = EKEventStore()
+        store = s
+        return s
+    }
+
+    /// Tells the page when her calendars change (made once, after access is given).
+    private func watch() {
+        guard observer == nil, !isSelfTest else { return }
+        let s = eventStore()
+        observer = NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: s, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.webView?.evaluateJavaScript("window.dispatchEvent(new Event('esmeworld-calendar-changed'))", completionHandler: nil)
+            }
+        }
+    }
+
+    private func requestAccess(_ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        if isSelfTest {
+            reply(["access": "selfTest", "asked": false], nil)
+            return
+        }
+        work {
+            let s = self.eventStore()
+            let done: (Bool, Error?) -> Void = { _, _ in
+                self.work {
+                    // A fresh store sees the calendars just allowed.
+                    if Self.accessName() == "full" {
+                        if let o = self.observer { NotificationCenter.default.removeObserver(o); self.observer = nil }
+                        self.store = EKEventStore()
+                        self.watch()
+                    }
+                    Self.answer(reply, ["access": Self.accessName()])
+                }
+            }
+            if #available(macOS 14.0, *) { s.requestFullAccessToEvents(completion: done) } else { s.requestAccess(to: .event, completion: done) }
+        }
+    }
+
+    /// Esmeworld's own calendar: the one remembered, else one by its name she can write to; made
+    /// (on iCloud when she has it) only when `create`.
+    private func esmeworldCalendar(_ s: EKEventStore, create: Bool) -> EKCalendar? {
+        let d = UserDefaults.standard
+        if let id = d.string(forKey: Self.calendarIDKey), let c = s.calendar(withIdentifier: id), c.allowsContentModifications { return c }
+        let all = s.calendars(for: .event).filter { $0.title == Self.calendarTitle && $0.allowsContentModifications }
+        if let c = all.first(where: { $0.source.title == "iCloud" }) ?? all.first {
+            d.set(c.calendarIdentifier, forKey: Self.calendarIDKey)
+            return c
+        }
+        guard create else { return nil }
+        let c = EKCalendar(for: .event, eventStore: s)
+        c.title = Self.calendarTitle // its colour: Calendar's own choice (art direction: not chosen here)
+        guard let source = s.sources.first(where: { $0.sourceType == .calDAV && $0.title == "iCloud" })
+            ?? s.defaultCalendarForNewEvents?.source
+            ?? s.sources.first(where: { $0.sourceType == .local })
+        else { return nil }
+        c.source = source
+        do {
+            try s.saveCalendar(c, commit: true)
+        } catch {
+            return nil
+        }
+        d.set(c.calendarIdentifier, forKey: Self.calendarIDKey)
+        return c
+    }
+
+    private func isEsmeworld(_ c: EKCalendar) -> Bool {
+        c.calendarIdentifier == UserDefaults.standard.string(forKey: Self.calendarIDKey)
+            || (c.title == Self.calendarTitle && c.allowsContentModifications)
+    }
+
+    private static func kind(_ c: EKCalendar) -> String {
+        switch c.type {
+        case .birthday: return "birthdays"
+        case .subscription: return "subscribed"
+        case .exchange: return "exchange"
+        case .local: return "local"
+        default:
+            let source = c.source.title.lowercased()
+            if source == "icloud" { return "icloud" }
+            if source.contains("google") || source.hasSuffix("@gmail.com") { return "google" }
+            return "other"
+        }
+    }
+
+    private func calendars(_ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        if isSelfTest {
+            reply(["calendars": [], "selfTest": true], nil)
+            return
+        }
+        guard Self.accessName() == "full" else {
+            reply(["calendars": []], nil)
+            return
+        }
+        work {
+            self.watch()
+            let s = self.eventStore()
+            let list: [[String: Any]] = s.calendars(for: .event).map { c in
+                ["id": c.calendarIdentifier, "title": c.title, "source": c.source.title, "kind": Self.kind(c),
+                 "writable": c.allowsContentModifications, "esmeworld": self.isEsmeworld(c)]
+            }
+            Self.answer(reply, ["calendars": list])
+        }
+    }
+
+    private static let isoFormatter: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        f.timeZone = .current
+        return f
+    }()
+
+    private static func iso(_ d: Date) -> String {
+        isoFormatter.timeZone = .current
+        return isoFormatter.string(from: d)
+    }
+
+    private static func dayString(_ d: Date) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: d)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    private static let linkDetector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+
+    /// The event's own https URL, else the first https address in its notes (only the address).
+    private static func link(of e: EKEvent) -> String? {
+        if let u = e.url?.absoluteString, isLink(u) { return u }
+        guard let notes = e.notes, let detector = linkDetector else { return nil }
+        let text = String(notes.prefix(20_000))
+        for m in detector.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+            if let u = m.url?.absoluteString, u.hasPrefix("https://"), isLink(u) { return u }
+        }
+        return nil
+    }
+
+    private static func response(of e: EKEvent) -> String {
+        if e.organizer?.isCurrentUser == true { return "organizer" }
+        guard let attendees = e.attendees, !attendees.isEmpty else { return "none" }
+        guard let me = attendees.first(where: { $0.isCurrentUser }) else { return "none" }
+        switch me.participantStatus {
+        case .accepted, .completed, .delegated: return "accepted"
+        case .declined: return "declined"
+        case .tentative: return "tentative"
+        case .pending, .inProcess: return "pending"
+        default: return "unknown"
+        }
+    }
+
+    private static func status(of e: EKEvent) -> String {
+        switch e.status {
+        case .confirmed: return "confirmed"
+        case .tentative: return "tentative"
+        case .canceled: return "cancelled"
+        default: return "none"
+        }
+    }
+
+    /// First names of the other people (never an address).
+    private static func people(of e: EKEvent) -> [String] {
+        (e.attendees ?? []).filter { !$0.isCurrentUser }.compactMap { p in
+            guard let name = p.name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty, !name.contains("@") else { return nil }
+            return String(name.split(separator: " ").first ?? Substring(name)).prefix(60).description
+        }.prefix(8).map { $0 }
+    }
+
+    private func events(_ body: [String: Any], _ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        guard let from = Self.day(body["from"]), let days = body["days"] as? Int, (1...Self.maxDays).contains(days),
+              let ids = body["calendars"] as? [String], ids.count <= Self.maxCalendars,
+              ids.allSatisfy({ !$0.isEmpty && $0.count <= 256 })
+        else {
+            reply(["error": "input"], nil)
+            return
+        }
+        if isSelfTest {
+            reply(["events": [], "selfTest": true], nil)
+            return
+        }
+        guard Self.accessName() == "full" else {
+            reply(["error": "access"], nil)
+            return
+        }
+        work {
+            self.watch()
+            let s = self.eventStore()
+            let wanted = Set(ids)
+            let cals = s.calendars(for: .event).filter { wanted.contains($0.calendarIdentifier) && !self.isEsmeworld($0) }
+            guard !cals.isEmpty, let start = Calendar.current.date(from: from),
+                  let end = Calendar.current.date(byAdding: .day, value: days, to: start)
+            else {
+                Self.answer(reply, ["events": []])
+                return
+            }
+            let found = s.events(matching: s.predicateForEvents(withStart: start, end: end, calendars: cals))
+            let list: [[String: Any]] = found.prefix(Self.maxEvents).map { e in
+                var o: [String: Any] = [
+                    "eventId": e.eventIdentifier ?? "", "calendarId": e.calendar.calendarIdentifier, "calendarTitle": e.calendar.title,
+                    "title": String((e.title ?? "").prefix(1000)), "allDay": e.isAllDay,
+                    "start": e.isAllDay ? Self.dayString(e.startDate) : Self.iso(e.startDate),
+                    "end": e.isAllDay ? Self.dayString(e.endDate) : Self.iso(e.endDate),
+                    "status": Self.status(of: e), "my": Self.response(of: e),
+                    "recurring": e.hasRecurrenceRules || e.isDetached,
+                ]
+                if let uid = e.calendarItemExternalIdentifier, !uid.isEmpty, uid.count <= 1024 { o["uid"] = uid }
+                if let l = e.location?.trimmingCharacters(in: .whitespacesAndNewlines), !l.isEmpty { o["location"] = String(l.prefix(1000)) }
+                if let link = Self.link(of: e) { o["link"] = link }
+                if let occ = e.occurrenceDate { o["occurrence"] = e.isAllDay ? Self.dayString(occ) : Self.iso(occ) }
+                let people = Self.people(of: e)
+                if !people.isEmpty { o["people"] = people }
+                return o
+            }
+            Self.answer(reply, ["events": list])
+        }
+    }
+
+    private func push(_ body: [String: Any], _ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        guard let from = Self.day(body["from"]), let to = Self.day(body["to"]), let raw = body["events"] as? [Any],
+              raw.count <= Self.maxPush
+        else {
+            reply(["error": "input"], nil)
+            return
+        }
+        let items = raw.compactMap(Self.pushItem)
+        let cal = Calendar.current
+        guard items.count == raw.count, Set(items.map(\.key)).count == items.count,
+              let start = cal.date(from: from), let last = cal.date(from: to), last >= start,
+              let end = cal.date(byAdding: .day, value: 1, to: last),
+              (cal.dateComponents([.day], from: start, to: end).day ?? Int.max) <= Self.maxPushDays
+        else {
+            reply(["error": "input"], nil)
+            return
+        }
+        if isSelfTest {
+            reply(["selfTest": true, "checked": items.count], nil)
+            return
+        }
+        guard Self.accessName() == "full" else {
+            reply(["error": "access"], nil)
+            return
+        }
+        work {
+            let s = self.eventStore()
+            guard let esme = self.esmeworldCalendar(s, create: true) else {
+                Self.answer(reply, ["error": "calendar"])
+                return
+            }
+            var have: [String: EKEvent] = [:]
+            var extra: [EKEvent] = []
+            for e in s.events(matching: s.predicateForEvents(withStart: start, end: end, calendars: [esme])) {
+                guard let k = Self.key(of: e.url) else { continue } // hers: never touched
+                if have[k] == nil { have[k] = e } else { extra.append(e) }
+            }
+            var created = 0, updated = 0, removed = 0
+            do {
+                for item in items {
+                    let e = have.removeValue(forKey: item.key) ?? EKEvent(eventStore: s)
+                    let isNew = e.calendar == nil
+                    if isNew { e.calendar = esme }
+                    let notes = item.link
+                    let changed = isNew || e.title != item.title || e.startDate != item.start || e.endDate != item.end
+                        || e.location != item.place || e.notes != notes || e.isAllDay || !(e.alarms ?? []).isEmpty
+                        || e.timeZone?.identifier != item.zone.identifier
+                    guard changed else { continue }
+                    e.title = item.title
+                    e.isAllDay = false
+                    e.timeZone = item.zone
+                    e.startDate = item.start
+                    e.endDate = item.end
+                    e.location = item.place
+                    e.notes = notes
+                    e.url = Self.keyURL(item.key)
+                    e.alarms = nil // Due does the reminding: she is never told twice
+                    try s.save(e, span: .thisEvent, commit: false)
+                    if isNew { created += 1 } else { updated += 1 }
+                }
+                for e in Array(have.values) + extra {
+                    try s.remove(e, span: .thisEvent, commit: false)
+                    removed += 1
+                }
+                try s.commit()
+            } catch {
+                s.reset()
+                Self.answer(reply, ["error": "save"])
+                return
+            }
+            Self.answer(reply, ["ok": true, "created": created, "updated": updated, "removed": removed])
+        }
+    }
+
+    /// Calendar on a day: AppleScript (macOS asks her once to let Esmeworld steer Calendar), else
+    /// Calendar opened as it is. Never waits.
+    private func openCalendar(_ body: [String: Any], _ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        guard let day = Self.day(body["date"]), let y = day.year, let m = day.month, let d = day.day else {
+            reply(["error": "input"], nil)
+            return
+        }
+        if isSelfTest {
+            reply(["ok": true, "selfTest": true], nil)
+            return
+        }
+        let script = """
+        on run argv
+          set d to current date
+          set day of d to 1
+          set year of d to (item 1 of argv as integer)
+          set month of d to (item 2 of argv as integer)
+          set day of d to (item 3 of argv as integer)
+          set hours of d to 9
+          set minutes of d to 0
+          set seconds of d to 0
+          tell application "Calendar"
+            activate
+            switch view to day view
+            view calendar at d
+          end tell
+        end run
+        """
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        p.arguments = ["-e", script, String(y), String(m), String(d)]
+        p.standardOutput = FileHandle.nullDevice
+        p.standardError = FileHandle.nullDevice
+        p.terminationHandler = { proc in
+            guard proc.terminationStatus != 0 else { return }
+            DispatchQueue.main.async {
+                NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: "/System/Applications/Calendar.app"),
+                                                   configuration: NSWorkspace.OpenConfiguration(), completionHandler: nil)
+            }
+        }
+        do {
+            try p.run()
+            reply(["ok": true], nil)
+        } catch {
+            NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: "/System/Applications/Calendar.app"),
+                                               configuration: NSWorkspace.OpenConfiguration(), completionHandler: nil)
+            reply(["ok": true, "plain": true], nil)
+        }
+    }
+}
+
 final class RemindersBridge: NSObject, WKScriptMessageHandlerWithReply {
     static let name = "esmeworldReminders"
     /// Apple keeps at most 64 pending requests per app; the web app sends at most 60, which
@@ -1005,6 +1528,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
     let reminders = RemindersBridge()
     let deviceOwner = DeviceOwnerBridge()
     let files = FilesBridge()
+    let calendarBridge = CalendarBridge()
     /// A reminder clicked before the window existed (the click launched the app): opened first.
     private var launchPath: String?
 
@@ -1330,6 +1854,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         config.userContentController.addScriptMessageHandler(deviceOwner, contentWorld: .page, name: DeviceOwnerBridge.name)
         // "What I did": attach files (copied into her area folders), choose that folder, show one in Finder.
         config.userContentController.addScriptMessageHandler(files, contentWorld: .page, name: FilesBridge.name)
+        // Apple Calendar: her events in, the Esmeworld calendar out, Calendar on a day (CalendarBridge).
+        config.userContentController.addScriptMessageHandler(calendarBridge, contentWorld: .page, name: CalendarBridge.name)
         if isSelfTest || isDebug {
             config.userContentController.add(console, name: ConsoleBridge.name)
             config.userContentController.addUserScript(
@@ -1358,6 +1884,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         window.isReleasedWhenClosed = false
         window.center()
         files.window = window
+        calendarBridge.webView = webView
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -1905,6 +2432,69 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
     /// stays, a second copy is " (2)", unsafe folder names and any root outside the temporary
     /// folder (the Desktop included) are refused before any file is looked at, and nothing
     /// opens a panel or Finder. The temporary root is deleted at the end.
+    /// The calendar bridge (Meetings Phase 2): every input is checked, and the self-test never asks
+    /// for calendar access, never reads or writes her calendars and never opens Calendar.
+    @MainActor
+    private func runCalendarSelfTest(_ check: (Bool, String) -> Void) async {
+        // Its checks, straight.
+        check(CalendarBridge.key(of: CalendarBridge.keyURL("m-1_A")) == "m-1_A", "calendar: an Esmeworld event's URL gives its meeting back")
+        check(CalendarBridge.key(of: URL(string: "https://example.org/meeting/m-1")) == nil && CalendarBridge.key(of: nil) == nil
+              && CalendarBridge.key(of: URL(string: "esmeworld://app/meeting/../x")) == nil,
+              "calendar: any other URL (an event she made herself) is never taken for one of ours")
+        let london = CalendarBridge.pushItem(["key": "k1", "title": "Pretend", "date": "2026-12-03", "start": "10:00", "end": "10:45", "tz": "Europe/London"])
+        check(london?.start == ISO8601DateFormatter().date(from: "2026-12-03T10:00:00Z") && london?.end == ISO8601DateFormatter().date(from: "2026-12-03T10:45:00Z"),
+              "calendar: a pushed meeting's times are in its own zone")
+        let noEnd = CalendarBridge.pushItem(["key": "k2", "title": "Pretend", "date": "2026-12-03", "start": "23:30", "tz": "UTC"])
+        check(noEnd.map { $0.end.timeIntervalSince($0.start) } == 3600, "calendar: no end: an hour")
+        check(CalendarBridge.day("2026-02-30") == nil && CalendarBridge.day("2026-12-03") != nil && CalendarBridge.day("26-12-03") == nil,
+              "calendar: only real days")
+        do {
+            let r = try await js("""
+            const h = window.webkit.messageHandlers.esmeworldCalendar;
+            const t = async (m) => { try { return await h.postMessage(m); } catch (e) { return { thrown: String((e && e.message) || e) }; } };
+            const ev = (p) => Object.assign({ key: "k1", title: "Pretend", date: "2026-12-03", start: "10:00" }, p);
+            const push = (events, p) => t(Object.assign({ action: "push", from: "2026-12-01", to: "2026-12-31", events }, p || {}));
+            return JSON.stringify({
+              status: await t({ action: "status" }),
+              ask: await t({ action: "requestAccess" }),
+              cals: await t({ action: "calendars" }),
+              eventsBadDay: await t({ action: "events", from: "2026-02-30", days: 5, calendars: [] }),
+              eventsTooLong: await t({ action: "events", from: "2026-12-01", days: 999, calendars: [] }),
+              eventsBadIds: await t({ action: "events", from: "2026-12-01", days: 5, calendars: [""] }),
+              eventsOk: await t({ action: "events", from: "2026-12-01", days: 92, calendars: ["x"] }),
+              pushBadKey: await push([ev({ key: "../x" })]),
+              pushBadZone: await push([ev({ tz: "Not/AZone" })]),
+              pushBadLink: await push([ev({ link: "http://meet.example.com/x" })]),
+              pushBadEnd: await push([ev({ end: "09:00" })]),
+              pushBlank: await push([ev({ title: "  " })]),
+              pushTwice: await push([ev({}), ev({})]),
+              pushBackwards: await push([ev({})], { from: "2026-12-31", to: "2026-12-01" }),
+              pushTooFar: await push([], { to: "2031-12-31" }),
+              pushOk: await push([ev({ place: "Pretend Clinic" }), ev({ key: "k2", tz: "Europe/London", end: "11:00", link: "https://meet.example.com/x" })]),
+              openBad: await t({ action: "openCalendar", date: "nope" }),
+              openOk: await t({ action: "openCalendar", date: "2026-12-03" }),
+              unknown: await t({ action: "delete" }),
+            });
+            """)
+            let err = { (k: String) in (r[k] as? [String: Any])?["error"] as? String }
+            let field = { (k: String, f: String) in (r[k] as? [String: Any])?[f] }
+            say("calendar.status=\(field("status", "access") ?? "nil")")
+            check(field("status", "access") as? String == "selfTest", "calendar: the self-test's own status")
+            check(field("ask", "asked") as? Bool == false, "calendar: the self-test never asks for access")
+            check(field("cals", "selfTest") as? Bool == true, "calendar: the self-test never lists her calendars")
+            for k in ["eventsBadDay", "eventsTooLong", "eventsBadIds", "pushBadKey", "pushBadZone", "pushBadLink", "pushBadEnd", "pushBlank",
+                      "pushTwice", "pushBackwards", "pushTooFar", "openBad"] {
+                check(err(k) == "input", "calendar: \(k) refused")
+            }
+            check(field("eventsOk", "selfTest") as? Bool == true, "calendar: a good read is checked, then never reads her calendars")
+            check(field("pushOk", "checked") as? Int == 2, "calendar: a good push is checked, then never writes")
+            check(field("openOk", "selfTest") as? Bool == true, "calendar: Calendar is never opened by the self-test")
+            check(((r["unknown"] as? [String: Any])?["thrown"] as? String ?? "").contains("unknown action"), "calendar: unknown actions refused")
+        } catch {
+            check(false, "calendar self-test: \(error)")
+        }
+    }
+
     private func runFilesSelfTest(_ check: (Bool, String) -> Void) async {
         let fm = FileManager.default
         let base = fm.temporaryDirectory.appendingPathComponent("esmeworld-selftest-files-\(UUID().uuidString)", isDirectory: true)
@@ -2450,6 +3040,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             await runLeftPageSelfTest(check)
             // (i) "What I did" files: copied into a temporary root, never her Desktop.
             await runFilesSelfTest(check)
+            await runCalendarSelfTest(check)
         } catch {
             check(false, "error \(error.localizedDescription)")
         }
