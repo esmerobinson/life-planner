@@ -194,6 +194,35 @@ describe("Send now", () => {
     expect(liveNote(fake, DONE)).toBe(`Therapy homework\n\n${H}\n\n${DONE_TITLES}`);
   });
 
+  // Re-review R1 (P10): a note on an item not done, written on a day she ticked private.
+  it("a note written on a day ticked private (item not done): its words go on no day; only counts", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const THU = "2026-11-26";
+    await saveTherapySession(jk, DEVICE, { items: [item({ title: SECRET[0], note: SECRET[2], noteOn: THU })] }, fresh(S));
+    await saveSharePrivate(jk, THU, "exercise", true);
+    const rec = guardedFetch(fake.fetch, () => SECRET.slice(0, 3), c.now);
+    await sendToTogether({ fetch: rec.fetch, now: c.now, batchPauseMs: 0 });
+    expect(rec.violations).toEqual([]);
+    expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n### Therapy homework\nSession · Tue 24 Nov\n\n1 item kept private, 0 done`);
+    expect(liveNote(fake, THU)).toBeUndefined(); // the note's day carries nothing of it
+  });
+
+  it("the note's day ticked private after it went: the next automatic run takes the words out", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const THU = "2026-11-26";
+    await saveTherapySession(jk, DEVICE, { items: [item({ title: SECRET[0], note: SECRET[2], noteOn: THU })] }, fresh(S));
+    await send(fake, c);
+    expect(liveNote(fake, S)).toContain(SECRET[2]);
+    await saveSharePrivate(jk, THU, "exercise", true);
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n### Therapy homework\nSession · Tue 24 Nov · 1 item, 0 done`);
+  });
+
   it("with a card the same day: the card's words still go; the homework counts once in the summary", async () => {
     const c = clock("2026-11-30T10:00:00");
     const fake = await signedIn(c);

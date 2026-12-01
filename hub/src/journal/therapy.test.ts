@@ -1,5 +1,5 @@
 import {
-  homeworkPrompt, quickItems,
+  homeworkPrompt, quickItems, quickSplit,
   byDay, carriedCopies, currentSession, homeworkDone, homeworkRows, isTherapyEntry, newItem, sessionDays, therapyFilled, therapyKey, toCarry,
   weekLast, type TherapyItem,
 } from "./therapy";
@@ -104,7 +104,19 @@ describe("quick entry (Esme, 1 Dec 2026: homework every Monday and Tuesday)", ()
     expect(items[5]!.details).toBe(long.trim());
     expect(new Set(items.map((i) => i.id)).size).toBe(6);
     expect(quickItems(" \n\n")).toEqual([]);
-    expect(quickItems(Array.from({ length: 40 }, (_, i) => `Pretend ${i}`).join("\n"))).toHaveLength(30);
+  });
+
+  it("never drops a line: past the room left, the rest stay (as typed, without blank lines); so does a line too long to keep", () => {
+    const forty = Array.from({ length: 40 }, (_, i) => `- Pretend ${i}`).join("\n");
+    const a = quickSplit(forty, 30);
+    expect(a.items.map((i) => i.title)).toEqual(Array.from({ length: 30 }, (_, i) => `Pretend ${i}`));
+    expect(a.rest).toBe(Array.from({ length: 10 }, (_, i) => `- Pretend ${i + 30}`).join("\n"));
+    expect(quickSplit("Pretend a\nPretend b\nPretend c", 2)).toMatchObject({ rest: "Pretend c" });
+    const huge = `Pretend ${"x".repeat(4100)}`;
+    const b = quickSplit(`Pretend short\n${huge}`, 30);
+    expect(b.items.map((i) => i.title)).toEqual(["Pretend short"]);
+    expect(b.rest).toBe(huge);
+    expect(quickSplit("", 30)).toEqual({ items: [], rest: "" });
   });
 
   it("Home's prompt: on Monday and Tuesday, until a session that week has homework", () => {

@@ -76,7 +76,13 @@ for (const width of [1280, 390]) {
       const tab = page.getByRole("region", { name: "Therapy homework" });
       const quick = tab.getByRole("group", { name: "Add this week's homework" });
       await expect(quick.getByLabel("Day of the session")).toHaveValue(await page.evaluate(async () => (await import(/* @vite-ignore */ "/src/domain/dates.ts" as string)).todayISO()));
-      await quick.getByLabel("Homework, one per line (you can paste a list)").fill(`- ${TITLE}\n• Pretend Fennick second item`);
+      const lines = quick.getByLabel("Homework, one per line (you can paste a list)");
+      await lines.fill(`- ${TITLE}\n• Pretend Fennick second item`);
+      await lines.blur();
+      // Not saved yet, but kept (sealed, on this device) over a reload.
+      await page.waitForTimeout(1000);
+      await page.reload();
+      await expect(lines).toHaveValue(`- ${TITLE}\n• Pretend Fennick second item`);
       await noSidewaysScroll(page);
       await shoot(page, `therapy-quick-${width}`);
       await quick.getByRole("button", { name: "Save" }).click();

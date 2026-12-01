@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { db } from "../../data/db";
-import { mentalWorkDays, readTherapySession, saveTherapySession } from "../../data/repo";
+import { mentalWorkDays, readQuickDraft, readTherapySession, saveTherapySession } from "../../data/repo";
 import { newItem, type TherapyItem } from "../../journal/therapy";
 import { confirmedDevice, keyFor } from "../../test/journalKey";
 import { clock, emptyDb, liveDays, signedIn } from "../../together/testKit";
@@ -50,6 +50,42 @@ it("no session this week: opens straight into the quick entry; each line is one 
   expect(within(await quick()).getByLabelText(W.sessionDay)).toBeInTheDocument();
 });
 
+// Re-review R2: what she types in the quick entry is kept (sealed, on this device) until Save.
+it("the quick entry keeps what she typed over a reload (sealed), and forgets it once saved", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  const view = render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  let q = await quick();
+  await userEvent.selectOptions(within(q).getByLabelText(W.sessionDay), "Yesterday");
+  await userEvent.type(within(q).getByLabelText(W.quickLines), "Pretend Brindleway first{enter}Pretend Brindleway second");
+  await waitFor(async () => expect(await readQuickDraft(jk)).toEqual({ day: "2026-11-30", text: "Pretend Brindleway first\nPretend Brindleway second" }), { timeout: 3000 });
+  // Sealed: none of her words in clear on this device.
+  expect(JSON.stringify(await db.syncMeta.toArray())).not.toContain("Brindleway");
+  view.unmount();
+  cleanup();
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  q = await quick();
+  expect(within(q).getByLabelText(W.quickLines)).toHaveValue("Pretend Brindleway first\nPretend Brindleway second");
+  expect(within(q).getByLabelText(W.sessionDay)).toHaveDisplayValue("Yesterday");
+  await userEvent.click(within(q).getByRole("button", { name: W.quickSave }));
+  await waitFor(async () => expect((await readTherapySession(jk, "2026-11-30")).fields.items).toHaveLength(2));
+  await waitFor(async () => expect(await readQuickDraft(jk)).toBeNull());
+});
+
+it("pasting more than fits: the first 30 are saved, the rest stay in the box with a line saying so", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  const q = await quick();
+  await userEvent.click(within(q).getByLabelText(W.quickLines));
+  await userEvent.paste(Array.from({ length: 33 }, (_, i) => `Pretend line ${i}`).join("\n"));
+  await userEvent.click(within(q).getByRole("button", { name: W.quickSave }));
+  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items).toHaveLength(30));
+  const still = await quick();
+  expect(within(still).getByLabelText(W.quickLines)).toHaveValue("Pretend line 30\nPretend line 31\nPretend line 32");
+  expect(within(still).getByText(W.restKept)).toBeInTheDocument();
+});
+
 it("a session last week but none this week: the quick entry still opens first, above last week's", async () => {
   clock(`${S2}T18:00:00`);
   const jk = await key();
@@ -74,7 +110,7 @@ it("adds a session, saves an item as she types, ticks it done (Mental health wor
 
   await userEvent.click(screen.getByRole("checkbox", { name: W.doneTick("Pretend Marrowind walk") }));
   await userEvent.type(screen.getByLabelText(W.note), "Pretend it went fine");
-  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items[0]).toMatchObject({ done: S2, note: "Pretend it went fine" }), { timeout: 3000 });
+  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items[0]).toMatchObject({ done: S2, note: "Pretend it went fine", noteOn: S2 }), { timeout: 3000 });
   expect(await mentalWorkDays(jk)).toEqual(new Set([S2]));
 
   view.unmount();

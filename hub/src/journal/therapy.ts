@@ -45,6 +45,11 @@ export interface TherapyItem {
   done: ISODate | null;
   /** How it went (optional). */
   note: string;
+  /**
+   * The app day (3am rule) the note was last written (re-review R1): one of the days that carry the
+   * item's words, so that day's private tick keeps them out of Together too.
+   */
+  noteOn?: ISODate;
   /** Carried over from this item of an earlier session. */
   from?: string;
 }
@@ -74,7 +79,8 @@ const text = (max: number) => (v: unknown) => isStr(v) && v.length <= max;
 function isTherapyItem(v: unknown): v is TherapyItem {
   return (
     isObj(v) && isStr(v.id) && ITEM_ID.test(v.id) && text(MAX_THERAPY_TITLE)(v.title) && text(MAX_THERAPY_TEXT)(v.details) &&
-    text(MAX_THERAPY_TEXT)(v.note) && day(v.by) && day(v.done) && (v.from === undefined || (isStr(v.from) && ITEM_ID.test(v.from)))
+    text(MAX_THERAPY_TEXT)(v.note) && day(v.by) && day(v.done) && (v.from === undefined || (isStr(v.from) && ITEM_ID.test(v.from))) &&
+    (v.noteOn === undefined || (isStr(v.noteOn) && isValidISODate(v.noteOn)))
   );
 }
 
@@ -97,6 +103,7 @@ export function therapyFields(f: TherapyFields): TherapyFields {
   return {
     items: f.items.map((i) => ({
       id: i.id, title: i.title, details: i.details, by: i.by, done: i.done, note: i.note, ...(i.from ? { from: i.from } : {}),
+      ...(i.noteOn ? { noteOn: i.noteOn } : {}),
     })),
   };
 }
@@ -109,7 +116,7 @@ export const therapyFilled = (f: TherapyFields): boolean => f.items.some(itemFil
 
 /** The same homework (two versions with these are one, as she sees it). */
 export const therapyKey = (f: TherapyFields): string =>
-  f.deleted ? "deleted" : JSON.stringify(f.items.filter(itemFilled).map((i) => [i.id, i.title.trim(), i.details.trim(), i.by, i.done, i.note.trim(), i.from ?? null]));
+  f.deleted ? "deleted" : JSON.stringify(f.items.filter(itemFilled).map((i) => [i.id, i.title.trim(), i.details.trim(), i.by, i.done, i.note.trim(), i.from ?? null, i.noteOn ?? null]));
 
 export const THERAPY_RULES: FormRules<TherapyFields> = { key: therapyKey, filled: therapyFilled, empty: EMPTY_THERAPY };
 
@@ -229,25 +236,34 @@ export function homeworkDone(sessions: readonly SessionLike[]): { date: ISODate;
 const LIST_MARK = /^\s*(?:[-•*·‣◦]|\d{1,3}[.)]|\[[ xX]?\])\s+/;
 
 /**
- * Her lines as new items: one per line with something on it, list marks dropped, at most
- * MAX_THERAPY_ITEMS. A line longer than a title keeps every word: the title is its start (cut at a
- * space, with "…"), the whole line its details.
+ * Her lines as new items, at most `room` of them: one per line with something on it, list marks
+ * dropped. A line longer than a title keeps every word: the title is its start (cut at a space,
+ * with "…"), the whole line its details. Nothing is ever dropped (re-review R3): lines past `room`,
+ * and a line too long to keep whole, come back in `rest`, as typed (blank lines left out).
  */
-export function quickItems(text: string): TherapyItem[] {
-  const out: TherapyItem[] = [];
+export function quickSplit(text: string, room: number): { items: TherapyItem[]; rest: string } {
+  const items: TherapyItem[] = [];
+  const rest: string[] = [];
   for (const raw of text.split(/\r\n|\r|\n/)) {
     const line = raw.replace(LIST_MARK, "").trim();
-    if (!line || out.length >= MAX_THERAPY_ITEMS) continue;
+    if (!line) continue;
+    if (items.length >= room || line.length > MAX_THERAPY_TEXT) {
+      rest.push(raw.trimEnd());
+      continue;
+    }
     if (line.length <= MAX_THERAPY_TITLE) {
-      out.push({ ...newItem(), title: line });
+      items.push({ ...newItem(), title: line });
       continue;
     }
     const cut = line.slice(0, MAX_THERAPY_TITLE - 1);
     const at = cut.lastIndexOf(" ");
-    out.push({ ...newItem(), title: `${(at > 40 ? cut.slice(0, at) : cut).trimEnd()}…`, details: line.slice(0, MAX_THERAPY_TEXT) });
+    items.push({ ...newItem(), title: `${(at > 40 ? cut.slice(0, at) : cut).trimEnd()}…`, details: line });
   }
-  return out;
+  return { items, rest: rest.join("\n") };
 }
+
+/** Her lines as new items (as many as a session holds). */
+export const quickItems = (text: string): TherapyItem[] => quickSplit(text, MAX_THERAPY_ITEMS).items;
 
 /**
  * Home's "Add this week's therapy homework" (Esme, 1 Dec 2026): on Mondays and Tuesdays, until a

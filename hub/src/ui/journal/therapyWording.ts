@@ -21,6 +21,9 @@ export const THERAPY_WORDS = {
   sessionDay: "Day of the session",
   quickLines: "Homework, one per line (you can paste a list)",
   quickSave: "Save",
+  /** Lines past the 30-item limit (or one too long): kept in the box, never dropped. */
+  restKept: "Up to 30 items at a time; the rest are still here.",
+  restTooLong: "A line is too long to keep as one item; it's still here. Split it into shorter lines.",
   cancel: "Cancel",
   /** The control under a session's items. */
   addItem: "+ Homework",

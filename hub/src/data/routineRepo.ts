@@ -18,9 +18,9 @@ import { db } from "./db";
 import { CANT_OPEN, formRows, type FormKind } from "./journalRepo";
 import { journalId } from "./validate";
 import { ownDevices } from "./deviceIds";
-import { addDays, mondayOf, todayISO } from "../domain/dates";
+import { addDays, isValidISODate, mondayOf, todayISO } from "../domain/dates";
 import type { ISODate, JournalRow } from "../domain/types";
-import type { JournalKey } from "../journal/crypto";
+import { openJson, sealJson, type JournalKey } from "../journal/crypto";
 import {
   DAY_LOG_RULES, MAX_LOG_NOTE, MAX_REVIEW_TEXT, mergeVersions, names, seenToken, WEEK_REVIEW_RULES, dayLogFields, weekReviewFields,
   type DayLogFields, type FormDay, type FormRules, type FormVersion, type RawVersion, type WeekReviewFields,
@@ -389,4 +389,41 @@ export async function mentalWorkDays(jk: JournalKey): Promise<Set<ISODate>> {
   const out = await reviewDoneDays(jk);
   for (const d of await homeworkDoneItems(jk).catch(() => [])) out.add(d.date);
   return out;
+}
+
+// ---- the quick entry's draft (re-review R2) ---------------------------------------------------------
+//
+// What she has typed in the quick entry and not saved yet, so a reload or an app update never loses
+// it: sealed with the journal key, kept on this device only (syncMeta is never synced), and cleared
+// once Save has put it in a session.
+
+const QUICK_DRAFT = "therapyQuickDraft";
+const QUICK_AAD = "therapy-quick-draft";
+
+export interface QuickDraft {
+  day: ISODate;
+  text: string;
+}
+
+/** Keeps the draft (sealed); an empty one is cleared. */
+export async function saveQuickDraft(jk: JournalKey, draft: QuickDraft): Promise<void> {
+  if (draft.text.trim() === "") {
+    await db.syncMeta.delete(QUICK_DRAFT);
+    return;
+  }
+  const sealed = await sealJson(jk.key, { day: draft.day, text: draft.text }, QUICK_AAD);
+  await db.syncMeta.put({ key: QUICK_DRAFT, value: { fp: jk.fp, ...sealed } });
+}
+
+/** The draft, or null (none, or sealed with another key: never shown). */
+export async function readQuickDraft(jk: JournalKey): Promise<QuickDraft | null> {
+  const row = await db.syncMeta.get(QUICK_DRAFT);
+  const v = row?.value as { fp?: unknown; iv?: unknown; ct?: unknown } | undefined;
+  if (!v || v.fp !== jk.fp || typeof v.iv !== "string" || typeof v.ct !== "string") return null;
+  try {
+    const d = await openJson<QuickDraft>(jk.key, { iv: v.iv, ct: v.ct }, QUICK_AAD);
+    return typeof d?.day === "string" && isValidISODate(d.day) && typeof d.text === "string" ? { day: d.day, text: d.text } : null;
+  } catch {
+    return null;
+  }
 }

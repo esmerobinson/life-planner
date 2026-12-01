@@ -438,8 +438,9 @@ const lines = (...xs: (string | false | undefined)[]) => xs.filter((x): x is str
  * with its status) and each day she ticked items done (those items). `unknown`: a session's day
  * where nothing of it opens here (held back like a card's day that won't open). Pure.
  *
- * Private (privacy review C1): an item's words (title, details, note) go only when NONE of the
- * days that carry them (its session's day and its done day) is in `priv` (that day's Mental health
+ * Private (privacy review C1, re-review R1): an item's words (title, details, note) go only when
+ * NONE of the days that carry them (its session's day, its done day, and the day its note was last
+ * written) is in `priv` (that day's Mental health
  * exercise ticked private); otherwise both days carry only a count of it. Each item's key holds
  * its words and whether it is private, so an edit, a cleared note or a private tick on either day
  * changes the key on every day that carried it, and the next automatic run takes those words out.
@@ -466,7 +467,9 @@ export function therapyDays(
       if (bad && s.date < today) unknown.add(s.date);
       continue;
     }
-    const hidden = (i: TherapyItem) => priv.has(s.date) || (i.done !== null && priv.has(i.done));
+    // Its days: the session's, the day it was ticked done, and the day its note was last written (R1).
+    const hidden = (i: TherapyItem) =>
+      priv.has(s.date) || (i.done !== null && priv.has(i.done)) || (!!i.noteOn && i.note.trim() !== "" && priv.has(i.noteOn));
     const key = (kind: string, i: TherapyItem) =>
       [`${kind}:${s.date}:${i.id}`, itemName(i), i.details.trim(), i.note.trim(), hidden(i) ? "private" : "shared"].join("\n");
     if (s.date < today) {
@@ -569,7 +572,7 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
   const sessions = (await listTherapySessions(jk)).map((t) => ({ date: t.date, items: t.fields.items, unreadable: t.unreadable }));
   // Each day that carries homework words: ticked private (C1: a tick on either of an item's days keeps it off both).
   const priv = new Set<ISODate>();
-  const carriers = new Set(sessions.flatMap((t) => [t.date, ...t.items.flatMap((i) => (i.done ? [i.done] : []))]));
+  const carriers = new Set(sessions.flatMap((t) => [t.date, ...t.items.flatMap((i) => [...(i.done ? [i.done] : []), ...(i.noteOn ? [i.noteOn] : [])])]));
   for (const d of carriers) if (d < today && (await readSharePrivate(jk, d)).exercise) priv.add(d);
   const { days: therapy, unknown: therapyUnknown } = therapyDays(sessions, today, priv);
   for (const d of therapyUnknown) {

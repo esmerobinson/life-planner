@@ -1,14 +1,17 @@
 import { liveQuery } from "dexie";
 import { createContext, useContext, useEffect, useState } from "react";
 import { db } from "../../data/db";
-import { listTherapySessions, readTherapySession, removeTherapyVersion, saveTherapySession, type FormDay, type TherapyFields } from "../../data/repo";
+import {
+  listTherapySessions, readQuickDraft, readTherapySession, removeTherapyVersion, saveQuickDraft, saveTherapySession, type FormDay, type TherapyFields,
+} from "../../data/repo";
+import { AUTOSAVE_MS, useDraft } from "../useDraft";
 import type { ISODate } from "../../domain/types";
 import { addDays } from "../../domain/dates";
 import type { JournalKey } from "../../journal/crypto";
 import { dayLabel } from "../../journal/freeform";
 import {
   byDay, carriedCopies, carriedIds, currentSession, doneToday, itemFilled, itemTitle, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT,
-  MAX_THERAPY_TITLE, newItem, nextSession, quickItems, sessionDays, sessionThisWeek, shortDay, THERAPY_RULES, therapyFields, toCarry,
+  MAX_THERAPY_TITLE, newItem, nextSession, quickSplit, sessionDays, sessionThisWeek, shortDay, THERAPY_RULES, therapyFields, toCarry,
   type SessionLike, type TherapyItem,
 } from "../../journal/therapy";
 import { PrivateDayTick } from "../together/PrivateDayTick";
@@ -100,9 +103,9 @@ export function TherapyHomeworkTab({ jk, today, deviceId }: { jk: JournalKey; to
             jk={jk}
             deviceId={deviceId}
             today={today}
-            onSaved={(d) => {
+            onSaved={(d, more) => {
               setAdding(d);
-              setPicking(false);
+              setPicking(more); // lines left over stay open in the box
             }}
             onCancel={picking ? () => setPicking(false) : undefined}
           />
@@ -138,27 +141,54 @@ export function TherapyHomeworkTab({ jk, today, deviceId }: { jk: JournalKey; to
  * works. Nothing is saved until Save; a failed save keeps every word. Items go after any already in
  * that day's session.
  */
-function QuickEntry({
-  jk, deviceId, today, onSaved, onCancel,
-}: { jk: JournalKey; deviceId: string; today: ISODate; onSaved: (d: ISODate) => void; onCancel?: () => void }) {
-  const [day, setDay] = useState(today);
-  const [text, setText] = useState("");
+function QuickEntry(props: { jk: JournalKey; deviceId: string; today: ISODate; onSaved: (d: ISODate, more: boolean) => void; onCancel?: () => void }) {
+  // What she typed and didn't save yet comes back first (re-review R2), so nothing is typed before it.
+  const [stored, setStored] = useState<string | null>(null);
+  const { jk, today } = props;
+  useEffect(() => {
+    let live = true;
+    const start = (d: { day: ISODate; text: string } | null) =>
+      live && setStored(JSON.stringify({ day: d && sessionDays(today).includes(d.day) ? d.day : today, text: d?.text ?? "" }));
+    void readQuickDraft(jk).then(start, () => start(null));
+    return () => {
+      live = false;
+    };
+  }, [jk, today]);
+  if (stored === null) return null;
+  return <QuickEntryBox {...props} stored={stored} />;
+}
+
+/** The box itself: saved sealed on this device as she types (a pause, leaving the box, hiding the app). */
+function QuickEntryBox({
+  jk, deviceId, today, onSaved, onCancel, stored,
+}: { jk: JournalKey; deviceId: string; today: ISODate; onSaved: (d: ISODate, more: boolean) => void; onCancel?: () => void; stored: string }) {
+  const draft = useDraft(stored, (t) => saveQuickDraft(jk, JSON.parse(t) as { day: ISODate; text: string }), AUTOSAVE_MS);
+  const { day, text } = JSON.parse(draft.value) as { day: ISODate; text: string };
+  const put = (next: { day?: ISODate; text?: string }, now = false) => {
+    draft.set(JSON.stringify({ day, text, ...next }));
+    if (now) draft.flush();
+  };
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
-  const items = quickItems(text);
+  const ready = quickSplit(text, MAX_THERAPY_ITEMS).items.length > 0;
   async function save() {
-    if (items.length === 0 || busy) return;
+    if (!ready || busy) return;
     setBusy(true);
     setProblem("");
     try {
       const shown = await readTherapySession(jk, day);
-      const room = MAX_THERAPY_ITEMS - shown.fields.items.length;
-      if (room < items.length) throw new Error(W.tooMany);
+      const { items, rest } = quickSplit(text, MAX_THERAPY_ITEMS - shown.fields.items.length);
+      if (items.length === 0) {
+        setProblem(W.tooMany);
+        return;
+      }
       await saveTherapySession(jk, deviceId, { items: [...shown.fields.items, ...items] }, { date: day, seen: [...shown.seen], submittedAt: null });
-      setText("");
-      onSaved(day);
-    } catch (e) {
-      setProblem(e instanceof Error && e.message === W.tooMany ? W.tooMany : W.saveProblem);
+      // What didn't fit stays in the box (never dropped); with nothing left, the draft is cleared.
+      put({ text: rest }, true);
+      if (rest) setProblem(quickSplit(rest, MAX_THERAPY_ITEMS).items.length > 0 ? W.restKept : W.restTooLong);
+      onSaved(day, rest !== "");
+    } catch {
+      setProblem(W.saveProblem); // everything typed stays in the box
     } finally {
       setBusy(false);
     }
@@ -168,7 +198,7 @@ function QuickEntry({
       <h4>{W.quickHeading}</h4>
       <label className="form-field">
         <span className="form-label">{W.sessionDay}</span>
-        <select value={day} onChange={(e) => setDay(e.target.value)}>
+        <select value={day} onChange={(e) => put({ day: e.target.value }, true)}>
           {sessionDays(today).map((d) => (
             <option key={d} value={d}>
               {dayLabel(d, today)}
@@ -178,10 +208,10 @@ function QuickEntry({
       </label>
       <label className="form-field">
         <span className="form-label">{W.quickLines}</span>
-        <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea rows={6} value={text} onChange={(e) => put({ text: e.target.value })} onBlur={draft.flush} />
       </label>
       <div className="form-actions">
-        <button type="button" disabled={items.length === 0 || busy} onClick={() => void save()}>
+        <button type="button" disabled={!ready || busy} onClick={() => void save()}>
           {W.quickSave}
         </button>
         {onCancel && (
@@ -190,7 +220,7 @@ function QuickEntry({
           </button>
         )}
       </div>
-      {problem && <p role="alert">{problem}</p>}
+      {problem && <p role={problem === W.saveProblem ? "alert" : "status"}>{problem}</p>}
     </div>
   );
 }
@@ -339,7 +369,7 @@ function ItemBoxes({ value, set, flush }: { value: TherapyFields; set: (f: Thera
               ))}
             </select>
           </label>
-          <NoteBox label={W.note} value={i.note} max={MAX_THERAPY_TEXT} onChange={(t) => put(i.id, { note: t })} onBlur={flush} />
+          <NoteBox label={W.note} value={i.note} max={MAX_THERAPY_TEXT} onChange={(t) => put(i.id, { note: t, noteOn: doneToday() })} onBlur={flush} />
           {asking === i.id ? (
             <div role="group" aria-label={W.removeItemAsk}>
               <p>{W.removeItemAsk}</p>
