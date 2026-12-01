@@ -37,6 +37,8 @@ export interface FormSpec<F> {
   Fields: (p: { value: F; set: (f: F, now?: boolean) => void; flush: () => void }) => ReactNode;
   View: (p: { fields: F }) => ReactNode;
   doneTitle: string;
+  /** No Done for the whole form (therapy homework: each item has its own tick); only saved as she goes. */
+  noDone?: boolean;
 }
 
 const DAY_LOG_SPEC: FormSpec<DayLogFields> = {
@@ -229,9 +231,11 @@ export function FormBox<F extends object>({
       ) : (
         <div className="routine-box">
           <Fields value={value} set={set} flush={draft.flush} />
-          <button type="button" disabled={!spec.rules.filled(value)} onClick={() => void done()}>
-            {editing ? W.save : W.done}
-          </button>
+          {!spec.noDone && (
+            <button type="button" disabled={!spec.rules.filled(value)} onClick={() => void done()}>
+              {editing ? W.save : W.done}
+            </button>
+          )}
         </div>
       )}
       {problem && <p role="alert">{problem}</p>}

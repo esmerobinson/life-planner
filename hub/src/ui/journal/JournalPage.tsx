@@ -30,6 +30,7 @@ import { LearnedToday } from "../together/LearnedToday";
 import { PrivateDayTick } from "../together/PrivateDayTick";
 import { DailyLog } from "./RoutineForms";
 import { WeeklyReviewTab } from "./WeeklyReviewTab";
+import { TherapyHomeworkTab } from "./TherapyHomeworkTab";
 import { RoutineDayLine } from "../together/RoutineDayLine";
 import { TOGETHER_WORDS } from "../together/wording";
 
@@ -182,6 +183,7 @@ export function JournalPage({ today, controller = syncController }: { today: ISO
           {tab === "exercise" && <LearnedToday jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "exercise" && <PrivateDayTick jk={open.jk} date={today} part="exercise" />}
           {tab === "weekly-review" && <WeeklyReviewTab jk={open.jk} today={today} deviceId={open.deviceId} />}
+          {tab === "therapy" && <TherapyHomeworkTab jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "morning" && <MorningPages jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "check-in" && <DailyCheckIn jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "check-in" && (

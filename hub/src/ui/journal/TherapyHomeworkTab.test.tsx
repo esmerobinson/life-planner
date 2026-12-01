@@ -1,0 +1,137 @@
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { db } from "../../data/db";
+import { mentalWorkDays, readTherapySession, saveTherapySession } from "../../data/repo";
+import { newItem, type TherapyItem } from "../../journal/therapy";
+import { confirmedDevice, keyFor } from "../../test/journalKey";
+import { clock, emptyDb } from "../../together/testKit";
+import { JournalRows } from "../JournalCard";
+import { TherapyHomeworkTab } from "./TherapyHomeworkTab";
+import { THERAPY_WORDS as W } from "./therapyWording";
+
+// The Therapy homework tab and Home's rows: a session added, items saved as she types, ticked
+// done (that day counts as Mental health work), still there after a reload, carried over with one
+// tap, past weeks readable and editable, and never "overdue". Made-up homework only.
+
+const S1 = "2026-11-24"; // last Tuesday's session
+const S2 = "2026-12-01"; // today's
+const MAC = "device-pretend-mac-01";
+
+beforeEach(emptyDb);
+vi.setConfig({ testTimeout: 30_000 });
+
+async function key() {
+  const jk = await keyFor("fake-journal-therapy-tab");
+  await confirmedDevice(db, jk);
+  return jk;
+}
+const item = (over: Partial<TherapyItem>): TherapyItem => ({ ...newItem(), ...over });
+const region = () => screen.getByRole("region", { name: W.tab });
+
+it("adds a session, saves an item as she types, ticks it done (Mental health work today); all still there after a reload", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  const view = render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  expect(await screen.findByText(W.empty)).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: W.addSession }));
+  await userEvent.selectOptions(screen.getByLabelText(W.sessionDay), "Today");
+  await userEvent.click(screen.getByRole("button", { name: W.startSession }));
+  expect(await screen.findByRole("heading", { name: W.session("Tue 1 Dec") })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: W.addItem }));
+  await userEvent.type(screen.getByLabelText(W.title), "Pretend Marrowind walk");
+  await userEvent.type(screen.getByLabelText(W.details), "Pretend ten minutes");
+  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items[0]).toMatchObject({ title: "Pretend Marrowind walk", details: "Pretend ten minutes", by: null, done: null }), { timeout: 3000 });
+  expect(screen.getByLabelText(W.by)).toHaveDisplayValue(W.byNextSession("Tue 8 Dec"));
+
+  await userEvent.click(screen.getByRole("checkbox", { name: W.doneTick("Pretend Marrowind walk") }));
+  await userEvent.type(screen.getByLabelText(W.note), "Pretend it went fine");
+  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items[0]).toMatchObject({ done: S2, note: "Pretend it went fine" }), { timeout: 3000 });
+  expect(await mentalWorkDays(jk)).toEqual(new Set([S2]));
+
+  view.unmount();
+  cleanup();
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  expect(await screen.findByDisplayValue("Pretend Marrowind walk")).toBeInTheDocument();
+  expect(screen.getByDisplayValue("Pretend it went fine")).toBeInTheDocument();
+  expect(screen.getByRole("checkbox", { name: W.doneTick("Pretend Marrowind walk") })).toBeChecked();
+  expect(screen.getByText(W.doneOn("Tue 1 Dec"))).toBeInTheDocument();
+});
+
+it("carries last week's unfinished items over with one tap; past weeks read (carried over, never overdue) and open to edit", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  const open = item({ title: "Pretend Thistlecomb letter", details: "Pretend draft only", note: "Pretend not yet" });
+  const done = item({ title: "Pretend Thistlecomb stretch", done: "2026-11-26" });
+  await saveTherapySession(jk, MAC, { items: [open, done] }, { date: S1, seen: [], submittedAt: null });
+  await saveTherapySession(jk, MAC, { items: [item({ title: "Pretend new one" })] }, { date: S2, seen: [], submittedAt: null });
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  const carry = await screen.findByRole("button", { name: W.carryOver(1, "Tue 24 Nov") });
+  await userEvent.click(carry);
+  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items.map((i) => [i.title, i.details, i.note, i.from ?? null])).toEqual([
+    ["Pretend new one", "", "", null],
+    ["Pretend Thistlecomb letter", "Pretend draft only", "", open.id],
+  ]), { timeout: 3000 });
+  await waitFor(() => expect(screen.queryByRole("button", { name: /Carry over/ })).toBeNull());
+  expect(screen.getByText(W.carriedFrom("Tue 24 Nov"))).toBeInTheDocument();
+
+  const past = screen.getByRole("region", { name: W.past });
+  expect(within(past).getByText(W.session("Tue 24 Nov"))).toBeInTheDocument();
+  expect(within(past).getByText(`${W.byLine("Tue 1 Dec")} · ${W.carriedTo("Tue 1 Dec")}`)).toBeInTheDocument();
+  expect(within(past).getByText(`${W.byLine("Tue 1 Dec")} · ${W.doneOn("Thu 26 Nov")}`)).toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/overdue|late|missed|streak/i);
+
+  await userEvent.click(within(past).getByRole("button", { name: W.edit }));
+  const box = await within(past).findByDisplayValue("Pretend Thistlecomb letter");
+  expect(within(past).queryByText(W.privateDay("Today"))).toBeNull(); // today's tick is only on this week's
+  await userEvent.type(box, " later");
+  await waitFor(async () => expect((await readTherapySession(jk, S1)).fields.items[0]!.title).toBe("Pretend Thistlecomb letter later"), { timeout: 3000 });
+});
+
+it("removing an item and deleting a session each ask first", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  await saveTherapySession(jk, MAC, { items: [item({ title: "Pretend one" }), item({ title: "Pretend two" })] }, { date: S2, seen: [], submittedAt: null });
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  await screen.findByDisplayValue("Pretend one");
+  await userEvent.click(within(region()).getAllByRole("button", { name: W.removeItem })[0]!);
+  await userEvent.click(screen.getByRole("button", { name: W.removeItemNo }));
+  expect(screen.getByDisplayValue("Pretend one")).toBeInTheDocument();
+  await userEvent.click(within(region()).getAllByRole("button", { name: W.removeItem })[0]!);
+  await userEvent.click(screen.getByRole("button", { name: W.removeItemYes }));
+  await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items.map((i) => i.title)).toEqual(["Pretend two"]));
+  await userEvent.click(screen.getByRole("button", { name: W.deleteSession }));
+  await userEvent.click(screen.getByRole("button", { name: W.deleteSessionYes }));
+  expect(await screen.findByText(W.empty)).toBeInTheDocument();
+  expect((await readTherapySession(jk, S2)).fields.items).toEqual([]);
+});
+
+function At() {
+  return <p>{`At ${useLocation().pathname}`}</p>;
+}
+
+it("Home: each item not done is a green row until it's done or its week ends; a tap opens the tab", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  const a = item({ title: "Pretend Glimmerfen breathing" });
+  await saveTherapySession(jk, MAC, { items: [a, item({ title: "Pretend Glimmerfen done", done: S2 })] }, { date: S2, seen: [], submittedAt: null });
+  await saveTherapySession(jk, MAC, { items: [item({ title: "Pretend Glimmerfen last week" })] }, { date: "2026-11-20", seen: [], submittedAt: null });
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <Routes>
+        <Route path="/" element={<JournalRows today={S2} />} />
+        <Route path="/journal/:tab" element={<At />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+  const rowOf = await screen.findByRole("button", { name: "Pretend Glimmerfen breathing" });
+  const li = rowOf.closest("li")!;
+  expect(within(li).getByText(W.homeMeta("Tue 8 Dec"))).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Pretend Glimmerfen done" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Pretend Glimmerfen last week" })).toBeNull(); // its week ended
+  // The done item ticks today's Mental health exercise row.
+  const ex = (await screen.findByRole("button", { name: "Mental health exercise" })).closest("li")!;
+  await waitFor(() => expect(within(ex).getByRole("checkbox")).toHaveAttribute("aria-checked", "true"));
+  await userEvent.click(rowOf);
+  expect(await screen.findByText("At /journal/therapy")).toBeInTheDocument();
+});

@@ -93,3 +93,16 @@ it("refuses an item listed twice, and too much", async () => {
   expect(await db.journal.count()).toBeGreaterThan(0); // only the key's own rows
   expect(await db.journal.where("kind").equals("therapy").count()).toBe(0);
 });
+
+it("counts like an exercise card done that day: the Mental health row's days, the farm, goals counting exercises", async () => {
+  clock(`${S1}T18:00:00`);
+  const jk = await key();
+  const a = item({ done: "2026-11-25" });
+  await saveTherapySession(jk, MAC, { items: [a, item({ title: "Pretend not done" })] }, session(S1));
+  const { mentalWorkDays } = await import("./repo");
+  expect(await mentalWorkDays(jk)).toEqual(new Set(["2026-11-25"]));
+  const { readJournalFacts } = await import("../farm/journalFacts");
+  const facts = await readJournalFacts(jk);
+  expect(facts.exercise).toEqual([{ date: "2026-11-25", card: `therapy:${a.id}` }]);
+  expect(facts.chapters).toEqual([]); // never in a workbook
+});

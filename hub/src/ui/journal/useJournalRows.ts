@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { db } from "../../data/db";
-import { listCheckinDays, listMorningDone, readExerciseCards, readExerciseProgress, reviewDoneDays } from "../../data/repo";
+import { listCheckinDays, listMorningDone, listTherapySessions, readExerciseCards, readExerciseProgress, reviewDoneDays } from "../../data/repo";
 import type { ISODate } from "../../domain/types";
 import { planExercise } from "../../journal/exercise";
 import { loadJournalKey } from "../../journal/keyStore";
 import { checkinDoneDays, mentalHealthDays, rowStatus, type RowStatus } from "../../journal/rows";
+import { homeworkDone, homeworkRows, itemFilled, type HomeworkRow } from "../../journal/therapy";
 import { loadTimeout } from "./loadTimeout";
 import { useDbChanges } from "./useJournalKey";
 
@@ -19,6 +20,8 @@ export type JournalRowsView =
       morning: RowStatus;
       checkin: RowStatus;
       exercise: RowStatus & { card: { day: number; theme: string } | null };
+      /** Therapy homework not done yet in its week (Home's own rows; journal/therapy.ts). */
+      homework: HomeworkRow[];
     };
 
 /**
@@ -39,14 +42,19 @@ export function useJournalRows(today: ISODate): JournalRowsView {
       if (!jk) {
         next = { state: "locked" };
       } else {
-        const [morning, checkins, progress, cards, device, reviews] = await Promise.all([
+        const [morning, checkins, progress, cards, device, reviews, therapy] = await Promise.all([
           listMorningDone(jk),
           listCheckinDays(jk),
           readExerciseProgress(jk),
           readExerciseCards(jk),
           db.syncMeta.get("deviceId"),
           reviewDoneDays(jk),
+          // A session that won't open here only leaves its own rows out (never the other rows).
+          listTherapySessions(jk).catch(() => []),
         ]);
+        const sessions = therapy.map((t) => ({ date: t.date, items: t.fields.items.filter(itemFilled) }));
+        // A homework item ticked done is Mental health work that day, like a card (Esme, 1 Dec 2026).
+        const worked = new Set([...reviews, ...homeworkDone(sessions).map((d) => d.date)]);
         const deviceId = typeof device?.value === "string" ? device.value : "";
         const card =
           cards.state === "ok" ? planExercise(cards.set.cards, progress.marks, progress.starred, today, deviceId).today.card : null;
@@ -54,7 +62,8 @@ export function useJournalRows(today: ISODate): JournalRowsView {
           state: "ok",
           morning: rowStatus(morning, today),
           checkin: rowStatus(checkinDoneDays(checkins), today),
-          exercise: { ...rowStatus(mentalHealthDays(progress.marks, reviews), today), card: card && { day: card.day, theme: card.theme } },
+          exercise: { ...rowStatus(mentalHealthDays(progress.marks, worked), today), card: card && { day: card.day, theme: card.theme } },
+          homework: homeworkRows(sessions, today),
         };
       }
     } catch {

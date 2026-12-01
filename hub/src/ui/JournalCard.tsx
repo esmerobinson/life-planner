@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useNavigate } from "react-router-dom";
 import { endOfMonth } from "../domain/dates";
 import { HABIT_WORDS } from "../domain/habits";
@@ -7,6 +8,8 @@ import { JournalRow, type TickState } from "./journal/JournalStrip";
 import { tabPath, type JournalTabId } from "./journal/tabs";
 import { useJournalRows, type JournalRowsView } from "./journal/useJournalRows";
 import { ProgressBar } from "./ProgressBar";
+import { shortDay } from "../journal/therapy";
+import { THERAPY_WORDS } from "./journal/therapyWording";
 import { Streak } from "./Streak";
 
 /** One of the three Journal rows, as every list shows them. */
@@ -47,18 +50,34 @@ function rowFacts(view: JournalRowsView): RowFacts[] {
  */
 export function JournalRows({ today }: { today: ISODate }) {
   const navigate = useNavigate();
-  const rows = rowFacts(useJournalRows(today));
+  const view = useJournalRows(today);
+  const rows = rowFacts(view);
+  // Therapy homework (Esme, 1 Dec 2026): each item not done yet in its week is its own green row,
+  // after the Mental health exercise (PROVISIONAL place, for Design). Never a streak, never "late";
+  // the box ticks itself (in the Therapy homework tab), and a done item leaves the list.
+  const homework = view.state === "ok" ? view.homework : [];
   return (
     <ul className="strip-list journal-rows" aria-label="Journal">
       {rows.map((r) => (
-        <JournalRow
-          key={r.tab}
-          title={r.title}
-          tick={r.tick}
-          meta={r.meta}
-          right={r.status && <Streak n={r.status.streak} week={r.status.week} always />}
-          onOpen={() => navigate(tabPath(r.tab))}
-        />
+        <Fragment key={r.tab}>
+          <JournalRow
+            title={r.title}
+            tick={r.tick}
+            meta={r.meta}
+            right={r.status && <Streak n={r.status.streak} week={r.status.week} always />}
+            onOpen={() => navigate(tabPath(r.tab))}
+          />
+          {r.tab === "exercise" &&
+            homework.map((h) => (
+              <JournalRow
+                key={`${h.session}|${h.id}`}
+                title={h.title}
+                tick="todo"
+                meta={THERAPY_WORDS.homeMeta(shortDay(h.by))}
+                onOpen={() => navigate(tabPath("therapy"))}
+              />
+            ))}
+        </Fragment>
       ))}
     </ul>
   );
