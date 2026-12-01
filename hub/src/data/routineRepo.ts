@@ -351,3 +351,13 @@ export async function deleteTherapySession(jk: JournalKey, deviceId: string, day
 export async function homeworkDoneItems(jk: JournalKey): Promise<{ date: ISODate; id: string }[]> {
   return homeworkDone((await listTherapySessions(jk)).map((s) => ({ date: s.date, items: s.fields.items.filter(itemFilled) })));
 }
+
+/**
+ * The days that count as Mental health work besides an exercise card: a weekly review done (either
+ * kind), and each therapy homework item done (on the day she ticked it).
+ */
+export async function mentalWorkDays(jk: JournalKey): Promise<Set<ISODate>> {
+  const out = await reviewDoneDays(jk);
+  for (const d of await homeworkDoneItems(jk).catch(() => [])) out.add(d.date);
+  return out;
+}

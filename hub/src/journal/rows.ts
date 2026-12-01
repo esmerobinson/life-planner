@@ -69,8 +69,9 @@ export function exerciseDoneDays(marks: readonly ExerciseMark[]): Set<ISODate> {
 }
 
 /**
- * The Mental health exercise row's days: a card done (or a tracker day logged), or a weekly review
- * done (Esme, 16 Nov 2026: the Sunday review counts as Mental health work).
+ * The Mental health exercise row's days: a card done (or a tracker day logged), a weekly review
+ * done (Esme, 16 Nov 2026: the Sunday review counts as Mental health work), or a therapy homework
+ * item ticked done (Esme, 1 Dec 2026), all passed in `reviewDays` (routineRepo.mentalWorkDays).
  */
 export function mentalHealthDays(marks: readonly ExerciseMark[], reviewDays: ReadonlySet<ISODate>): Set<ISODate> {
   return new Set([...exerciseDoneDays(marks), ...reviewDays]);

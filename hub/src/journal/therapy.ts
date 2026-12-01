@@ -116,6 +116,12 @@ export const newItem = (): TherapyItem => ({ id: newItemId(), title: "", details
 /** The title as shown and sent: one line, trimmed. */
 export const itemTitle = (i: TherapyItem): string => i.title.replace(/\s*[\r\n]+\s*/g, " ").trim();
 
+/** A day as "Tue 1 Dec" (never "Today": it is also what goes to Together). */
+export function shortDay(date: ISODate): string {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(y!, m! - 1, d!).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
+}
+
 /** Ticked done now: the app day (3am rule). */
 export const doneToday = (now = new Date()): ISODate => todayISO(now);
 

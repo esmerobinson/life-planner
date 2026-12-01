@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { readBackPath } from "./tabs";
 import {
-  CANT_OPEN, CARDS_TOO_BIG, importExerciseCards, listExerciseEntries, readExerciseCards, readExerciseProgress, reviewDoneDays,
+  CANT_OPEN, CARDS_TOO_BIG, importExerciseCards, listExerciseEntries, readExerciseCards, readExerciseProgress, mentalWorkDays,
   recordExerciseShown, setExerciseStar, type CardsState, type ExerciseProgress, type ExerciseResponse,
 } from "../../data/repo";
 import { addDays } from "../../domain/dates";
@@ -103,7 +103,7 @@ export function MentalHealthExercise({ jk, today, deviceId }: { jk: JournalKey; 
     const id = ++latest.current;
     try {
       const [c, p, all, r] = await Promise.all([
-        readExerciseCards(jk), readExerciseProgress(jk), listExerciseEntries(jk, addDays(today, 1)), reviewDoneDays(jk).catch(() => new Set<ISODate>()),
+        readExerciseCards(jk), readExerciseProgress(jk), listExerciseEntries(jk, addDays(today, 1)), mentalWorkDays(jk).catch(() => new Set<ISODate>()),
       ]);
       if (id !== latest.current) return;
       loaded.current = true;

@@ -38,6 +38,14 @@
 //   (and "· Weekly review done" in the summary), on the day she pressed Done (Esme, 23 Nov 2026:
 //   "Oliver must see ONLY that it was done"). Never a question, an answer, a count or a yes/no,
 //   with or without the private tick. Research notes still go only on a day with a card.
+// - Therapy homework (journal/therapy.ts; Esme, 1 Dec 2026: "Together gets everything, including
+//   notes"): one "### Therapy homework" block in the exercise part, after the cards (and before
+//   "Weekly review done"), with "Therapy homework" in the summary. On a session's day: the session
+//   and each of its items (title, details, by day, done or not yet or carried over, how it went).
+//   On each other day she ticked items done: those items (done, which session, how it went). Titles
+//   only (private, or something of it wouldn't open): only counts, never her words. A deleted item
+//   or session is gone from its days; an item's key goes in `freeform.keys`, so the sender takes
+//   the day's words out on the next automatic run, as it does for deleted freeform work.
 // - Check-in: a day she finished ("Checked in for today"): each question she answered.
 // - Skipped: any question whose answer is "n/a" (any case or punctuation, Esme 2026-11-09), and
 //   n/a lines or cells within an answer. A part with nothing left is left out; a day with nothing
@@ -63,6 +71,9 @@ import { PROMPTS } from "../journal/prompts";
 import { checkedIn } from "../journal/rows";
 import { cardTitle } from "../ui/journal/ResponseView";
 import { ROUTINE_WORDS, WEEKDAY_NAMES } from "../ui/journal/routineWording";
+import { THERAPY_TOGETHER as TT } from "../ui/journal/therapyWording";
+import { byDay, carriedIds, itemFilled, itemTitle, nextSession, shortDay, type SessionLike, type TherapyItem } from "../journal/therapy";
+import { listTherapySessions } from "../data/repo";
 import { weekReviewFields } from "../journal/routine";
 
 /** The two parts of a day's note (named like the private ticks). */
@@ -99,7 +110,7 @@ export interface DayNote {
    * made from, so an automatic run (which only takes words out) can leave out each entry whose
    * title Together never had (its title is her own words): exerciseTitlesKeeping.
    */
-  freeform?: { keys: string[]; cards: { title: string; qas: QA[]; key?: string }[]; review: boolean };
+  freeform?: { keys: string[]; cards: { title: string; qas: QA[]; key?: string }[]; review: boolean; therapy?: string };
 }
 
 /**
@@ -108,7 +119,8 @@ export interface DayNote {
  */
 export function exerciseTitlesKeeping(ff: NonNullable<DayNote["freeform"]>, keep: (key: string) => boolean): { titles: string; summary: string } {
   const cards = ff.cards.filter((c) => c.key === undefined || keep(c.key));
-  return { titles: exerciseSection(cards, [], false, ff.review), summary: exerciseSummary(cards.length, ff.review) };
+  // Therapy homework's titles-only block holds no words of hers (only counts): always kept.
+  return { titles: exerciseSection(cards, [], false, ff.review, ff.therapy ?? ""), summary: exerciseSummary(cards.length, ff.review, !!ff.therapy) };
 }
 
 /**
@@ -178,8 +190,10 @@ export const REVIEW_DONE = "Weekly review done";
  * The exercise part's words in the summary line: how many cards she did ("1 exercise", "6
  * exercises"), and "Weekly review done" on a day with one.
  */
-export const exerciseSummary = (cards: number, review = false): string =>
-  [cards <= 0 ? "" : cards === 1 ? "1 exercise" : `${cards} exercises`, review ? REVIEW_DONE : ""].filter((x) => x !== "").join(SEP);
+export const exerciseSummary = (cards: number, review = false, therapy = false): string =>
+  [cards <= 0 ? "" : cards === 1 ? "1 exercise" : `${cards} exercises`, therapy ? TT.summary : "", review ? REVIEW_DONE : ""]
+    .filter((x) => x !== "")
+    .join(SEP);
 
 // ---- what an earlier build sent: ONLY to recognise it in Together and replace it -----------------
 
@@ -223,9 +237,10 @@ function cardBlocks(cards: { title: string; qas: QA[] }[], research: string[], a
  * day, still shows its title (and, titles-only, its questions). A done weekly review adds only
  * "Weekly review done" after the cards (v2: nothing of it, with or without answers).
  */
-export function exerciseSection(cards: { title: string; qas: QA[] }[], research: string[], answers: boolean, review = false): string {
-  if (cards.length === 0 && !review) return "";
+export function exerciseSection(cards: { title: string; qas: QA[] }[], research: string[], answers: boolean, review = false, therapy = ""): string {
+  if (cards.length === 0 && !review && !therapy) return "";
   const blocks = cardBlocks(cards, research, answers);
+  if (therapy) blocks.push(therapy);
   if (review) blocks.push(REVIEW_DONE);
   return blocks.join("\n\n");
 }
@@ -403,6 +418,76 @@ async function dayHighlights(
   return { list: keep.map(({ words, note }) => ({ words, note })), partial };
 }
 
+// ---- therapy homework (journal/therapy.ts) -------------------------------------------------------
+
+/** One day's therapy homework block: with her words, titles only (counts), and its items' keys. */
+export interface TherapyDay {
+  full: string;
+  titles: string;
+  /** One per item shown (session day: `therapy:<session>:<id>`; done day: `therapy-done:<id>`), with its title. */
+  keys: string[];
+  /** A version of a session it comes from wouldn't open here. */
+  partial: boolean;
+}
+
+const itemName = (i: TherapyItem) => itemTitle(i) || TT.fallbackTitle;
+const lines = (...xs: (string | false | undefined)[]) => xs.filter((x): x is string => typeof x === "string" && x !== "").join("\n");
+
+/**
+ * Every day's therapy homework block, before `today`: each session's day (the session, every item
+ * with its status) and each day she ticked items done (those items). `unknown`: a session's day
+ * where nothing of it opens here (held back like a card's day that won't open). Pure.
+ */
+export function therapyDays(
+  sessions: readonly (SessionLike & { unreadable?: number })[], today: ISODate,
+): { days: Map<ISODate, TherapyDay>; unknown: Set<ISODate> } {
+  const unknown = new Set<ISODate>();
+  const carried = carriedIds(sessions);
+  type Acc = { session?: { day: string; full: string[]; items: number; done: number }; done: string[]; keys: string[]; partial: boolean };
+  const acc = new Map<ISODate, Acc>();
+  const at = (d: ISODate): Acc => acc.get(d) ?? (acc.set(d, { done: [], keys: [], partial: false }), acc.get(d)!);
+  for (const s of [...sessions].sort((a, b) => a.date.localeCompare(b.date))) {
+    const items = s.items.filter(itemFilled);
+    const bad = (s.unreadable ?? 0) > 0;
+    const next = nextSession(sessions, s.date);
+    if (items.length === 0) {
+      if (bad && s.date < today) unknown.add(s.date);
+      continue;
+    }
+    if (s.date < today) {
+      const day = at(s.date);
+      day.partial ||= bad;
+      day.session = {
+        day: shortDay(s.date),
+        items: items.length,
+        done: items.filter((i) => i.done !== null).length,
+        full: items.map((i) => {
+          const moved = carried.get(i.id);
+          const status = i.done ? TT.doneOn(shortDay(i.done)) : moved ? TT.carriedTo(shortDay(moved)) : TT.notDoneYet;
+          return lines(`**${itemName(i)}**`, said(i.details) && clean(i.details), [TT.by(shortDay(byDay(i, s.date, next))), status].join(SEP), said(i.note) && TT.note(clean(i.note)));
+        }),
+      };
+      for (const i of items) day.keys.push(`therapy:${s.date}:${i.id}\n${itemName(i)}`);
+    }
+    for (const i of items) {
+      if (!i.done || i.done === s.date || !(i.done < today)) continue;
+      const day = at(i.done);
+      day.partial ||= bad;
+      day.done.push(lines(`**${itemName(i)}**`, [TT.done, TT.fromSession(shortDay(s.date))].join(SEP), said(i.note) && TT.note(clean(i.note))));
+      day.keys.push(`therapy-done:${i.id}\n${itemName(i)}`);
+    }
+  }
+  const out = new Map<ISODate, TherapyDay>();
+  for (const [date, a] of acc) {
+    const parts = [...(a.session ? [lines(TT.session(a.session.day)), ...a.session.full] : []), ...a.done];
+    const full = parts.length ? `${TT.heading}\n${parts.join("\n\n")}` : "";
+    const counts = [a.session && TT.sessionCount(a.session.day, a.session.items, a.session.done), a.done.length > 0 && TT.doneCount(a.done.length)];
+    if (!full) continue;
+    out.set(date, { full, titles: lines(TT.heading, ...counts), keys: a.keys, partial: a.partial });
+  }
+  return { days: out, unknown };
+}
+
 const PROMPT_TEXT = new Map(PROMPTS.map((p) => [p.id, p.text]));
 
 /** Every exercise and check-in day before `today`, from her first one. */
@@ -453,14 +538,25 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     for (const d of days) if ((await readSharePrivate(jk, d)).exercise) words = false;
     earlier.set(r.day, { qas: reviewQAs(r.fields), words });
   }
-  if (ids.size === 0 && reviews.size === 0) return { notes, unknown, partial };
+  // Therapy homework: its session days and its done days (a session that won't open holds its days to titles only).
+  const { days: therapy, unknown: therapyUnknown } = therapyDays(
+    (await listTherapySessions(jk)).map((t) => ({ date: t.date, items: t.fields.items, unreadable: t.unreadable })),
+    today,
+  );
+  for (const d of therapyUnknown) {
+    bad.add(d);
+    unknown.add(d);
+  }
+  if (ids.size === 0 && reviews.size === 0 && therapy.size === 0) return { notes, unknown, partial };
   const twins = await noteTwins(jk);
-  const dates = new Set<ISODate>([...ids.keys(), ...reviews.keys()]);
+  const dates = new Set<ISODate>([...ids.keys(), ...reviews.keys(), ...therapy.keys()]);
   for (const date of [...dates].sort()) {
     const cardIds = ids.get(date) ?? [];
     if (bad.has(date)) continue;
     const review = reviews.get(date) ?? null;
     if (review?.partial) partial.add(date);
+    const homework = therapy.get(date) ?? null;
+    if (homework?.partial) partial.add(date);
     const learned = await readLearned(jk, date);
     const hl = await dayHighlights(jk, date, twins);
     if (learned.unreadable > 0 || hl.partial) partial.add(date);
@@ -485,13 +581,14 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     const research = researchBullets(learned.text, hl.list);
     const old = earlier.get(date);
     const keyed = done.map(({ ff, ...d }) => (ff !== undefined ? { ...d, key: `${ff}\n${d.title}` } : d));
-    const keys = keyed.flatMap((d) => ("key" in d && d.key ? [d.key] : []));
+    const keys = [...keyed.flatMap((d) => ("key" in d && d.key ? [d.key] : [])), ...(homework?.keys ?? [])];
     notes.set(date, {
-      ...(keys.length > 0 ? { freeform: { keys, cards: keyed, review: !!review } } : {}),
-      titles: exerciseSection(done, [], false, !!review),
-      full: exerciseSection(done, research, true, !!review),
-      summary: exerciseSummary(done.length, !!review),
-      ...(old
+      ...(keys.length > 0 ? { freeform: { keys, cards: keyed, review: !!review, ...(homework ? { therapy: homework.titles } : {}) } } : {}),
+      titles: exerciseSection(done, [], false, !!review, homework?.titles ?? ""),
+      full: exerciseSection(done, research, true, !!review, homework?.full ?? ""),
+      summary: exerciseSummary(done.length, !!review, !!homework),
+      // An earlier build never sent therapy homework, so a day with some is never such a note.
+      ...(old && !homework
         ? {
             earlier: [
               { summary: earlierSummary(done.length), text: earlierSection(done, research, true, old.qas, old.words), answers: true },
