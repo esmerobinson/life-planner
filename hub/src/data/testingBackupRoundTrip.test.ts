@@ -72,6 +72,8 @@ async function journalRows(): Promise<{ rows: JournalRow[]; photo: FileRow }> {
     "day-log": `${dev}_0a1b2c`, "week-review": `${dev}_3d4e5f`,
     // The weekly review in its own tab (v2): one version.
     "weekly-review": `${dev}_6a7b8c`,
+    // Therapy homework: one version of a session's.
+    therapy: `${dev}_9d0e1f`,
   };
   const rows: JournalRow[] = [];
   for (const kind of JOURNAL_KINDS) {

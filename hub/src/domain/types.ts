@@ -317,6 +317,8 @@ export interface FileRow {
  *                                          first one: read, never offered for new weeks)
  * - "weekly-review" `weekly-review:<monday>:<deviceId>_<vid>` one version of a week's review in its
  *                                          own tab (v2; journal/weeklyReview.ts), filed under its Monday
+ * - "therapy"  `therapy:<session date>:<deviceId>_<vid>` one version of a therapy session's homework
+ *                                          (journal/therapy.ts), filed under the session's day
  *
  * An app version that doesn't know a kind refuses the row (validJournal), so sync keeps it in
  * quarantine until an update can read it: never stored, never fatal.
@@ -324,7 +326,7 @@ export interface FileRow {
 export const JOURNAL_KINDS = [
   "page", "photo", "draft", "answer", "set", "settings", "verifier", "morning", "checkin", "cards", "exercise", "stars",
   "exercise-entry", "note", "note-read", "keywrap", "share", "learned",
-  "highlight", "day-log", "week-review", "weekly-review",
+  "highlight", "day-log", "week-review", "weekly-review", "therapy",
 ] as const;
 export type JournalKind = (typeof JOURNAL_KINDS)[number];
 

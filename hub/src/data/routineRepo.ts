@@ -26,8 +26,11 @@ import {
   type DayLogFields, type FormDay, type FormRules, type FormVersion, type RawVersion, type WeekReviewFields,
 } from "../journal/routine";
 import { WEEKLY_REVIEW_RULES, WEEKLY_TEXTS, weeklyReviewFields, type WeeklyReviewFields } from "../journal/weeklyReview";
+import {
+  homeworkDone, itemFilled, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT, MAX_THERAPY_TITLE, THERAPY_RULES, therapyFields, type TherapyFields,
+} from "../journal/therapy";
 
-export type { DayLogFields, FormDay, FormVersion, WeekReviewFields, WeeklyReviewFields };
+export type { DayLogFields, FormDay, FormVersion, WeekReviewFields, WeeklyReviewFields, TherapyFields };
 
 /** Thrown for answers longer than a box holds. */
 export const TOO_LONG = "That's too long to save. Nothing was changed.";
@@ -64,6 +67,15 @@ const WEEKLY_REVIEW: Spec<WeeklyReviewFields> = {
   rules: WEEKLY_REVIEW_RULES,
   fields: weeklyReviewFields as (e: never) => WeeklyReviewFields,
   tooLong: (f) => (Object.keys(WEEKLY_TEXTS) as (keyof typeof WEEKLY_TEXTS)[]).some((k) => f[k].length > WEEKLY_TEXTS[k]),
+};
+
+const THERAPY: Spec<TherapyFields> = {
+  kind: "therapy",
+  rules: THERAPY_RULES,
+  fields: therapyFields as (e: never) => TherapyFields,
+  tooLong: (f) =>
+    f.items.length > MAX_THERAPY_ITEMS ||
+    f.items.some((i) => i.title.length > MAX_THERAPY_TITLE || i.details.length > MAX_THERAPY_TEXT || i.note.length > MAX_THERAPY_TEXT),
 };
 
 const suffixOf = (row: JournalRow) => row.id.slice(`${row.kind}:${row.date}:`.length);
@@ -294,4 +306,48 @@ export async function reviewDoneDays(jk: JournalKey): Promise<Set<ISODate>> {
   const out = new Set<ISODate>();
   for (const w of await listReviewWeeks(jk)) if (w.day) out.add(w.day);
   return out;
+}
+
+// ---- therapy homework (its own tab; journal/therapy.ts) -------------------------------------------
+
+/** A session's homework (by the session's day): the newest version, and every other one not replaced. */
+export async function readTherapySession(jk: JournalKey, date: ISODate): Promise<FormDay<TherapyFields>> {
+  return merged(jk, THERAPY, (await db.journal.where("date").equals(date).toArray()).filter((r) => r.kind === "therapy"));
+}
+
+/** Every session with homework, by its day, newest first (a session with nothing written left out). */
+export async function listTherapySessions(jk: JournalKey): Promise<({ date: ISODate } & FormDay<TherapyFields>)[]> {
+  const rows = await rowsOf("therapy");
+  const out: ({ date: ISODate } & FormDay<TherapyFields>)[] = [];
+  for (const date of [...new Set(rows.map((r) => r.date))].sort((a, b) => b.localeCompare(a))) {
+    const day = await merged(jk, THERAPY, rows.filter((r) => r.date === date));
+    if (shows(day, THERAPY.rules) || day.unreadable > 0) out.push({ ...day, date });
+  }
+  return out;
+}
+
+/** Saves the session's homework as she goes (no Done: each item has its own done day). */
+export async function saveTherapySession(jk: JournalKey, deviceId: string, fields: TherapyFields, session: FormSession): Promise<string> {
+  const ids = fields.items.map((i) => i.id);
+  if (new Set(ids).size !== ids.length) throw new Error("Each homework item is listed once.");
+  if (session.submittedAt !== null) throw new Error("Therapy homework has no Done.");
+  return saveForm(jk, THERAPY, deviceId, fields, session, false);
+}
+
+export const removeTherapyVersion = (jk: JournalKey, deviceId: string, version: FormVersion<TherapyFields>) =>
+  removeForm(jk, THERAPY, deviceId, version);
+
+/**
+ * Deletes a whole session (she confirmed): one new, empty version that replaces the version shown
+ * and every other one listed, so nothing of it is left (Together takes its words out on the next run).
+ */
+export async function deleteTherapySession(jk: JournalKey, deviceId: string, day: FormDay<TherapyFields>): Promise<string> {
+  const seen = [...new Set([...day.seen, ...day.others.flatMap((o) => o.seen)])];
+  if (!day.id || seen.length === 0) return "";
+  return removeForm(jk, THERAPY, deviceId, { ...day, seen: seen.slice(0, 64) });
+}
+
+/** Every item done, on the day she ticked it (Mental health work that day; journal/therapy.ts). */
+export async function homeworkDoneItems(jk: JournalKey): Promise<{ date: ISODate; id: string }[]> {
+  return homeworkDone((await listTherapySessions(jk)).map((s) => ({ date: s.date, items: s.fields.items.filter(itemFilled) })));
 }
