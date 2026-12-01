@@ -75,7 +75,7 @@ function setup() {
 
 async function setAddress() {
   const user = userEvent.setup();
-  await user.clear(screen.getByLabelText("Sync address"));
+  await user.clear(await screen.findByLabelText("Sync address"));
   await user.type(screen.getByLabelText("Sync address"), ADDRESS);
   return user;
 }
@@ -113,8 +113,9 @@ function notInDom() {
 }
 
 async function saveTyped(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(screen.getByLabelText("Passphrase"), PASSPHRASE);
-  await user.click(screen.getByRole("button", { name: "Save" }));
+  await user.type(screen.getByLabelText("Username"), "pretend.person@example.test");
+  await user.type(screen.getByLabelText("Password"), PASSPHRASE);
+  await user.click(within(screen.getByRole("form", { name: "Sign in" })).getByRole("button", { name: "Sign in" }));
   await waitFor(async () => expect(await getMeta(db, "token")).toBe(token));
 }
 
@@ -291,7 +292,7 @@ describe("show a pairing code (Sync page)", () => {
     await user.click(screen.getByRole("button", { name: "Hide" }));
 
     // Typing the passphrase shows the v1 code, and keeps this device's copy of S for next time.
-    await user.type(screen.getByLabelText("Passphrase for the pairing code"), PASSPHRASE);
+    await user.type(screen.getByLabelText("Password for the pairing code"), PASSPHRASE);
     await user.click(screen.getByRole("button", { name: "Show pairing code" }));
     const v1 = await screen.findByRole("img", { name: "Pairing code" });
     expect(v1.querySelector("path")!.getAttribute("d")).toBe(qrPath(qrModules(pairingText(PASSPHRASE))));
@@ -324,11 +325,11 @@ describe("show a pairing code (Sync page)", () => {
     const user = userEvent.setup();
     await saveSyncSettings(db, { serverUrl: ADDRESS, token });
     setup();
-    const field = await screen.findByLabelText("Passphrase for the pairing code");
+    const field = await screen.findByLabelText("Password for the pairing code");
     expect(field).toHaveAttribute("type", "password");
     await user.type(field, "fake-not-the-passphrase");
     await user.click(screen.getByRole("button", { name: "Show pairing code" }));
-    expect(await screen.findByText("That isn't the passphrase this device syncs with.")).toBeInTheDocument();
+    expect(await screen.findByText("That isn't the password this device signs in with.")).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: "Pairing code" })).toBeNull();
     expect(field).toHaveValue("");
 
@@ -345,7 +346,7 @@ describe("show a pairing code (Sync page)", () => {
     await confirmedDevice(db, await keyFor("fake-first-passphrase-of-this-journal")); // no wrap for PASSPHRASE here
     setup();
     const user = userEvent.setup();
-    await user.type(await screen.findByLabelText("Passphrase for the pairing code"), PASSPHRASE);
+    await user.type(await screen.findByLabelText("Password for the pairing code"), PASSPHRASE);
     await user.click(screen.getByRole("button", { name: "Show pairing code" }));
     const qr = await screen.findByRole("img", { name: "Pairing code" });
     expect(qr.querySelector("path")!.getAttribute("d")).toBe(qrPath(qrModules(pairingText(PASSPHRASE))));
@@ -355,7 +356,7 @@ describe("show a pairing code (Sync page)", () => {
   it("'Show pairing code' refuses a passphrase over 1024 characters", async () => {
     await saveSyncSettings(db, { serverUrl: ADDRESS, token });
     setup();
-    const field = await screen.findByLabelText("Passphrase for the pairing code");
+    const field = await screen.findByLabelText("Password for the pairing code");
     fireEvent.change(field, { target: { value: "p".repeat(3000) } });
     fireEvent.click(screen.getByRole("button", { name: "Show pairing code" }));
     expect(await screen.findByText(TOO_LONG)).toBeInTheDocument();
@@ -366,8 +367,8 @@ describe("show a pairing code (Sync page)", () => {
   it("no code is offered while the passphrase is refused", async () => {
     await db.syncMeta.bulkPut([{ key: "serverUrl", value: ADDRESS }, { key: "needsPassphrase", value: true }]);
     setup();
-    expect(await screen.findByText("The passphrase was not accepted. Enter it again to keep syncing.")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Passphrase for the pairing code")).toBeNull();
+    expect(await screen.findByText("Your password was not accepted. Sign in again to keep syncing.")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Password for the pairing code")).toBeNull();
     expect(screen.queryByRole("button", { name: "Pair another device" })).toBeNull();
   });
 });
@@ -405,7 +406,7 @@ describe("scan a pairing code (Sync page)", () => {
   it("camera denied: says to allow it in Settings or paste the code", async () => {
     fakeCamera({ deny: "NotAllowedError" });
     setup();
-    await userEvent.click(screen.getByRole("button", { name: "Scan pairing code" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Scan pairing code" }));
     expect(await screen.findByText(CAMERA_DENIED)).toBeInTheDocument();
     expect(screen.queryByLabelText("Camera")).toBeNull();
   });
@@ -415,7 +416,7 @@ describe("scan a pairing code (Sync page)", () => {
     vi.mocked(readFrame).mockResolvedValue("https://example.test/menu");
     setup();
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Scan pairing code" }));
+    await user.click(await screen.findByRole("button", { name: "Scan pairing code" }));
     expect(await screen.findByText(NOT_PAIRING)).toBeInTheDocument();
     expect(screen.getByLabelText("Camera")).toBeInTheDocument();
     expect(stop).not.toHaveBeenCalled();
@@ -428,7 +429,7 @@ describe("scan a pairing code (Sync page)", () => {
   it("leaving the page while scanning stops the camera", async () => {
     const { stop } = fakeCamera();
     const { view } = setup();
-    await userEvent.click(screen.getByRole("button", { name: "Scan pairing code" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Scan pairing code" }));
     await screen.findByLabelText("Camera");
     view.unmount();
     expect(stop).toHaveBeenCalled();
@@ -478,7 +479,7 @@ describe("scan or paste a v2 code (no passphrase)", () => {
     const text = await macCode(server);
     vi.mocked(readFrame).mockResolvedValue(text);
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Scan pairing code" }));
+    await user.click(await screen.findByRole("button", { name: "Scan pairing code" }));
     // A new device and an address other than the usual one: she is asked first, in plain words.
     const ask = await screen.findByRole("group", { name: "Sync address in the code" });
     expect(ask).toHaveTextContent(ADDRESS);
@@ -488,7 +489,7 @@ describe("scan or paste a v2 code (no passphrase)", () => {
     await waitFor(async () => expect(await getMeta(db, "token")).toBe(token), { timeout: 5000 });
     expect(await getMeta(db, "serverUrl")).toBe(ADDRESS);
     expect(screen.getByLabelText("Sync address")).toHaveValue(ADDRESS);
-    expect(await screen.findByText("Saved.")).toBeInTheDocument();
+    expect(await screen.findByText("Signed in.")).toBeInTheDocument();
     await waitFor(() => expect(server.syncRequests.length).toBeGreaterThan(0));
     await waitFor(async () => expect((await loadJournalKey(db))?.fp).toBe((await keyFor(PASSPHRASE)).fp), { timeout: 5000 });
     expect(saveJournalKeyFromSync).not.toHaveBeenCalled();
@@ -504,7 +505,7 @@ describe("scan or paste a v2 code (no passphrase)", () => {
     const { server } = setup();
     const text = await macCode(server, { serverUrl: null });
     const user = userEvent.setup();
-    await user.type(screen.getByLabelText("Paste pairing code"), text);
+    await user.type(await screen.findByLabelText("Paste pairing code"), text);
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     await waitFor(async () => expect(await getMeta(db, "token")).toBe(token), { timeout: 5000 });
     expect(await getMeta(db, "serverUrl")).toBe("https://esmeworld-sync.esme-brain.workers.dev");
@@ -514,7 +515,7 @@ describe("scan or paste a v2 code (no passphrase)", () => {
     const { server } = setup();
     const text = await macCode(server, { secret: false });
     const user = userEvent.setup();
-    await user.type(screen.getByLabelText("Paste pairing code"), text);
+    await user.type(await screen.findByLabelText("Paste pairing code"), text);
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     await user.click(await screen.findByRole("button", { name: CONFIRM_ADDRESS_BUTTON }));
     await waitFor(async () => expect(await getMeta(db, "token")).toBe(token), { timeout: 5000 });
@@ -525,7 +526,7 @@ describe("scan or paste a v2 code (no passphrase)", () => {
   it("a code with an address this app can't use is refused; nothing is saved", async () => {
     setup();
     const user = userEvent.setup();
-    await user.type(screen.getByLabelText("Paste pairing code"), pairingTextV2({ token, secret: null, serverUrl: "http://sync.example.test" }));
+    await user.type(await screen.findByLabelText("Paste pairing code"), pairingTextV2({ token, secret: null, serverUrl: "http://sync.example.test" }));
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     expect(await screen.findByText("That pairing code's sync address can't be used here.")).toBeInTheDocument();
     expect(await getMeta(db, "token")).toBeUndefined();
@@ -534,7 +535,7 @@ describe("scan or paste a v2 code (no passphrase)", () => {
   it("a new device: Cancel on the address question saves nothing", async () => {
     const { server } = setup();
     const user = userEvent.setup();
-    await user.type(screen.getByLabelText("Paste pairing code"), await macCode(server));
+    await user.type(await screen.findByLabelText("Paste pairing code"), await macCode(server));
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     const ask = await screen.findByRole("group", { name: "Sync address in the code" });
     await user.click(within(ask).getByRole("button", { name: "Cancel" }));
@@ -563,11 +564,11 @@ describe("a device that already syncs only takes a code that matches it (review 
     const { user } = await syncing();
     const before = await snapshot();
     const evil = pairingTextV2({ token, secret: await deriveJournalSecret("fake-other-journal"), serverUrl: "https://elsewhere.example.test" });
-    await user.type(screen.getByLabelText("Paste pairing code"), evil);
+    await user.type(await screen.findByLabelText("Paste pairing code"), evil);
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     expect(await screen.findByText(otherAddressLine("https://elsewhere.example.test"))).toBeInTheDocument();
     // The way forward is said too (review RM4).
-    expect(otherAddressLine("https://elsewhere.example.test")).toContain("Stop syncing on this device");
+    expect(otherAddressLine("https://elsewhere.example.test")).toContain("Sign out on this device");
     expect(screen.queryByRole("group", { name: "Sync address in the code" })).toBeNull();
     expect(await snapshot()).toBe(before);
   });
@@ -575,7 +576,7 @@ describe("a device that already syncs only takes a code that matches it (review 
   it("its own address but another journal's secret: refused, nothing changed", async () => {
     const { user } = await syncing();
     const before = await snapshot();
-    await user.type(screen.getByLabelText("Paste pairing code"), pairingTextV2({ token, secret: await deriveJournalSecret("fake-other-journal"), serverUrl: ADDRESS }));
+    await user.type(await screen.findByLabelText("Paste pairing code"), pairingTextV2({ token, secret: await deriveJournalSecret("fake-other-journal"), serverUrl: ADDRESS }));
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     expect(await screen.findByText(OTHER_JOURNAL)).toBeInTheDocument();
     expect(await snapshot()).toBe(before);
@@ -599,7 +600,7 @@ describe("a device that already syncs only takes a code that matches it (review 
     const { user, server } = await syncing();
     const keyBefore = (await db.syncMeta.get("journalKey"))!.value;
     const sent = server.syncRequests.length;
-    await user.type(screen.getByLabelText("Paste pairing code"), pairingTextV2({ token, secret: await deriveJournalSecret(PASSPHRASE), serverUrl: ADDRESS }));
+    await user.type(await screen.findByLabelText("Paste pairing code"), pairingTextV2({ token, secret: await deriveJournalSecret(PASSPHRASE), serverUrl: ADDRESS }));
     await user.click(screen.getByRole("button", { name: "Use pairing code" }));
     await waitFor(() => expect(server.syncRequests.length).toBeGreaterThan(sent));
     expect(screen.queryByRole("group", { name: "Sync address in the code" })).toBeNull();
@@ -634,7 +635,7 @@ describe("showing a code in the Mac app needs Touch ID or the Mac password (revi
     await user.click(screen.getByRole("button", { name: "Hide" }));
 
     ask.mockClear();
-    await user.type(screen.getByLabelText("Passphrase for the pairing code"), PASSPHRASE);
+    await user.type(screen.getByLabelText("Password for the pairing code"), PASSPHRASE);
     await user.click(screen.getByRole("button", { name: "Show pairing code" }));
     expect(await screen.findByRole("img", { name: "Pairing code" })).toBeInTheDocument();
     expect(ask).not.toHaveBeenCalled();
@@ -738,7 +739,7 @@ describe("scan a pairing code (Journal, Unlock journal)", () => {
     renderApp("/journal/morning", "2026-10-28");
     await userEvent.click(await screen.findByRole("button", { name: "Scan pairing code" }));
     // Not the journal's passphrase: refused just like a typed one.
-    expect(await screen.findByText(/That passphrase doesn't open your journal/, {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByText(/That password doesn't open your journal/, {}, { timeout: 5000 })).toBeInTheDocument();
     expect(unlockJournal).toHaveBeenCalledWith(db, PASSPHRASE);
     expect(stop).toHaveBeenCalled();
     expect(await loadJournalKey(db)).toBeUndefined();
@@ -765,7 +766,7 @@ describe("scan a pairing code (Journal, Unlock journal)", () => {
     expect(await loadJournalKey(db)).toBeUndefined();
     await userEvent.type(field, pairingTextV2({ token, secret: null, serverUrl: null }));
     await userEvent.click(screen.getByRole("button", { name: "Use pairing code" }));
-    expect(await screen.findByText("That pairing code doesn't include your journal. Type your passphrase instead.")).toBeInTheDocument();
+    expect(await screen.findByText("That pairing code doesn't include your journal. Type your password instead.")).toBeInTheDocument();
     await userEvent.type(field, pairingTextV2({ token, secret: await deriveJournalSecret("fake-other-journal"), serverUrl: null }));
     await userEvent.click(screen.getByRole("button", { name: "Use pairing code" }));
     // Another journal's secret: refused too (it doesn't open the verifier here).

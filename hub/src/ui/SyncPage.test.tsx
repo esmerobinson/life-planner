@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
@@ -13,11 +13,12 @@ import { confirmedDevice } from "../test/journalKey";
 import { loadJournalKey } from "../journal/keyStore";
 import { syncController } from "../sync";
 import { Sidebar } from "./Sidebar";
-import { LOCKOUT_LINE, SyncPage } from "./SyncPage";
+import { LOCKOUT_LINE, SIGNED_OUT, SyncPage } from "./SyncPage";
 
 // Obviously fake: never a real passphrase.
 const PASSPHRASE = "fake-passphrase-for-tests-only-7f3a";
 const ADDRESS = "https://sync.example.test";
+const USERNAME = "pretend.person@example.test";
 
 let token: string;
 beforeAll(async () => {
@@ -71,12 +72,13 @@ describe("SyncPage", () => {
     await db.items.add({ id: "x", kind: "task", title: "Mine", links: [], areaId: "art", priority: 2,
       status: "open", createdAt: "2026-10-01", touchedAt: "2026-10-01" });
     const { server } = setup();
-    await user.clear(screen.getByLabelText("Sync address")); // replaces the default address
+    await user.clear(await screen.findByLabelText("Sync address")); // replaces the default address
     await user.type(screen.getByLabelText("Sync address"), ADDRESS);
-    const field = screen.getByLabelText("Passphrase");
+    await user.type(screen.getByLabelText("Username"), USERNAME);
+    const field = screen.getByLabelText("Password");
     expect(field).toHaveAttribute("type", "password");
     await user.type(field, PASSPHRASE);
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    await user.click(within(screen.getByRole("form", { name: "Sign in" })).getByRole("button", { name: "Sign in" }));
     await waitFor(async () => expect(await getMeta(db, "token")).toBe(token));
     expect(field).toHaveValue("");
     expect(await getMeta(db, "serverUrl")).toBe(ADDRESS);
@@ -93,14 +95,16 @@ describe("SyncPage", () => {
   it("Save makes a journal key from the same passphrase, confirmed once the server accepts it (never the passphrase stored)", async () => {
     const user = userEvent.setup();
     setup();
-    await user.clear(screen.getByLabelText("Sync address"));
+    await user.clear(await screen.findByLabelText("Sync address"));
     await user.type(screen.getByLabelText("Sync address"), ADDRESS);
-    await user.type(screen.getByLabelText("Passphrase"), PASSPHRASE);
-    await user.click(screen.getByRole("button", { name: "Save" }));
-    // Save stays disabled until both derivations are done (no overlapping Saves).
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
-    await waitFor(() => expect(screen.getByRole("button", { name: "Save" })).toBeEnabled(), { timeout: 5000 });
-    expect((await db.syncMeta.get("journalCandidate")) ?? (await loadJournalKey(db))).toBeTruthy(); // the key was made before Save came back
+    await user.type(screen.getByLabelText("Username"), USERNAME);
+    await user.type(screen.getByLabelText("Password"), PASSPHRASE);
+    const signIn = within(screen.getByRole("form", { name: "Sign in" })).getByRole("button", { name: "Sign in" });
+    await user.click(signIn);
+    // Sign in stays disabled until both derivations are done (no overlapping saves); then the
+    // page shows the signed-in view.
+    expect(signIn).toBeDisabled();
+    expect(await screen.findByText(`Signed in as ${USERNAME}.`, {}, { timeout: 5000 })).toBeInTheDocument();
     await waitFor(async () => expect(await loadJournalKey(db)).toBeTruthy(), { timeout: 5000 });
     const { key } = (await loadJournalKey(db))!;
     expect(key.extractable).toBe(false);
@@ -116,24 +120,25 @@ describe("SyncPage", () => {
     const { server } = setup();
     const jk = await deriveJournalKeyAndFp(PASSPHRASE);
     await confirmedDevice(db, jk);
-    await user.clear(screen.getByLabelText("Sync address"));
+    await user.clear(await screen.findByLabelText("Sync address"));
     await user.type(screen.getByLabelText("Sync address"), ADDRESS);
-    await user.type(screen.getByLabelText("Passphrase"), "fake-mistyped-passphrase");
-    await user.click(screen.getByRole("button", { name: "Save" }));
+    await user.type(screen.getByLabelText("Username"), USERNAME);
+    await user.type(screen.getByLabelText("Password"), "fake-mistyped-passphrase");
+    await user.click(within(screen.getByRole("form", { name: "Sign in" })).getByRole("button", { name: "Sign in" }));
     await waitFor(() => expect(server.syncRequests.length).toBeGreaterThan(0));
     await waitFor(async () => expect(await db.syncMeta.get("journalCandidate")).toBeUndefined(), { timeout: 5000 });
     expect((await loadJournalKey(db))!.fp).toBe(jk.fp);
   });
 
-  it("says that wrong passphrases are limited and how long to wait", () => {
+  it("says that wrong passwords are limited and how long to wait", async () => {
     setup();
-    expect(screen.getByText(LOCKOUT_LINE)).toBeInTheDocument();
+    expect(await screen.findByText(LOCKOUT_LINE)).toBeInTheDocument();
   });
 
   it("prefills the address from VITE_SYNC_URL", async () => {
     vi.stubEnv("VITE_SYNC_URL", "https://prefilled.example.test");
     setup();
-    expect(screen.getByLabelText("Sync address")).toHaveValue("https://prefilled.example.test");
+    expect(await screen.findByLabelText("Sync address")).toHaveValue("https://prefilled.example.test");
   });
 
   it("shows how many changes are waiting and when it last synced", async () => {
@@ -146,7 +151,7 @@ describe("SyncPage", () => {
     setup();
     expect(await screen.findByText("2 changes waiting")).toBeInTheDocument();
     expect(screen.getByText(/^Last synced /)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByLabelText("Sync address")).toHaveValue(ADDRESS));
+    await waitFor(() => expect(screen.getByLabelText("Sync address")).toHaveValue(ADDRESS)); // under Advanced
   });
 
   it("says how many items from another device could not be read yet", async () => {
@@ -172,22 +177,25 @@ describe("SyncPage", () => {
     expect(screen.queryByText(/changes? waiting/)).toBeNull();
   });
 
-  it("asks for the passphrase again after it was not accepted", async () => {
+  it("asks to sign in again after the password was not accepted", async () => {
     await db.syncMeta.bulkPut([{ key: "serverUrl", value: ADDRESS }, { key: "needsPassphrase", value: true }]);
     setup();
-    expect(await screen.findByText("The passphrase was not accepted. Enter it again to keep syncing.")).toBeInTheDocument();
+    expect(await screen.findByText("Your password was not accepted. Sign in again to keep syncing.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sign in again" })).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Sign in again" })).toBeInTheDocument();
   });
 
-  it("Stop syncing forgets the token and keeps the data", async () => {
+  it("Sign out (Stop syncing) forgets the token and keeps the data", async () => {
     const user = userEvent.setup();
     await saveSyncSettings(db, { serverUrl: ADDRESS, token });
     await db.items.add({ id: "keep", kind: "task", title: "Keep", links: [], areaId: "art", priority: 2,
       status: "open", createdAt: "2026-10-01", touchedAt: "2026-10-01" });
     setup();
-    await user.click(await screen.findByRole("button", { name: "Stop syncing on this device" }));
+    await user.click(await screen.findByRole("button", { name: "Sign out" }));
     await waitFor(async () => expect(await getMeta(db, "token")).toBeUndefined());
     expect(await db.items.get("keep")).toBeTruthy();
-    expect(await screen.findByText("Sync is off on this device.")).toBeInTheDocument();
+    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sign in" })).toBeInTheDocument();
   });
 
   it("Sync now runs a sync", async () => {
@@ -200,19 +208,19 @@ describe("SyncPage", () => {
     await waitFor(() => expect(server.syncRequests).toHaveLength(1));
   });
 
-  it("after a refused passphrase, Stop syncing is still offered and turns sync off", async () => {
+  it("after a refused password, Sign out is still offered and turns sync off", async () => {
     const user = userEvent.setup();
     await db.syncMeta.bulkPut([{ key: "serverUrl", value: ADDRESS }, { key: "needsPassphrase", value: true }]);
     setup();
-    await user.click(await screen.findByRole("button", { name: "Stop syncing on this device" }));
+    await user.click(await screen.findByRole("button", { name: "Sign out" }));
     await waitFor(async () => expect(await getMeta(db, "needsPassphrase")).toBeUndefined());
-    expect(await screen.findByText("Sync is off on this device.")).toBeInTheDocument();
+    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
     expect(await readSyncGate(db.syncMeta)).toEqual({ syncOn: false, firstPullDone: false });
   });
 
   it("a fresh page offers the deployed sync address; a saved address wins over it", async () => {
     setup();
-    expect(screen.getByLabelText("Sync address")).toHaveValue(DEFAULT_SYNC_URL);
+    expect(await screen.findByLabelText("Sync address")).toHaveValue(DEFAULT_SYNC_URL);
     expect(DEFAULT_SYNC_URL).toBe("https://esmeworld-sync.esme-brain.workers.dev");
   });
 
@@ -224,7 +232,7 @@ describe("SyncPage", () => {
 });
 
 describe("Sidebar sync link", () => {
-  it("sits beside Backup and says when the passphrase is needed", async () => {
+  it("sits beside Backup and says when she needs to sign in again", async () => {
     render(
       <MemoryRouter>
         <Sidebar />
@@ -234,7 +242,7 @@ describe("Sidebar sync link", () => {
     expect(screen.getByRole("link", { name: "Sync" }).className).toBe(screen.getByRole("link", { name: "Backup" }).className);
     await db.syncMeta.put({ key: "needsPassphrase", value: true });
     await act(() => syncController.reload());
-    expect(screen.getByRole("link", { name: "Sync (needs passphrase)" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sync (sign in again)" })).toBeInTheDocument();
     await db.syncMeta.clear();
     await act(() => syncController.reload());
   });

@@ -22,6 +22,7 @@ import "./styles/dailyRoutine.css";
 import "./styles/whatIDid.css";
 import "./styles/homeTabs.css";
 import "./styles/meetings.css";
+import "./styles/signin.css";
 
 // Which build is running (no visible UI): e.g. to tell whether the phone has taken a new one.
 document.documentElement.dataset.build = __ESMEWORLD_BUILD__;

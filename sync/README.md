@@ -216,11 +216,12 @@ Your journal keeps working through a passphrase change, as long as you do it in 
 1. Run the helper again (`node "$SYNC/tools/set-passphrase.mjs"`) and type the new passphrase.
    From now on, sync on every device stops until it gets the new passphrase.
 2. **First**, on a device where the journal is already open (the Mac), type the new passphrase on
-   the Sync page and press Save. Once it has synced, the journal can be opened with the new
+   the Sync page and press Save (since simple sign-in, 1 Dec 2026, the app calls the passphrase
+   "password": this is Sync → Change password). Once it has synced, the journal can be opened with the new
    passphrase too. If that device asks "Type your old passphrase once", type the old passphrase
    there (this only happens once, on devices set up before this was possible).
-3. **Then** type the new passphrase on the Sync page of each other device. Their journals open
-   with it.
+3. **Then** type the new passphrase on the Sync page of each other device (Sync → Sign in again).
+   Their journals open with it.
 
 The old passphrase still opens the journal, on any device. Changing the passphrase stops it
 working for sync, not for the journal. (The journal's own key never changes; each new passphrase
