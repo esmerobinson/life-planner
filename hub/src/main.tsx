@@ -10,6 +10,7 @@ import "./styles/streak.css";
 import "./styles/sort.css";
 import "./styles/vision.css";
 import "./styles/journal.css";
+import "./styles/inbox.css";
 import "./styles/phone.css";
 import "./styles/add.css";
 import "./styles/panel.css";
