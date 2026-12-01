@@ -105,6 +105,12 @@ export const MEETING_WORDS = {
   cardCheckNow: "Check now",
   cardProblem: "Couldn't check your calendars this time. It will try again by itself.",
   cardEsmeworld: "(Esmeworld's own: never read)",
+  // Fix round 1: privacy
+  /** The panel's tick: Due is told "Meeting" instead of the title. */
+  privateOnDue: "Private on Due (Due only says \"Meeting\")",
+  /** The Calendars card: a calendar's meetings private on Due by default. */
+  cardPrivate: (title: string) => `Private on Due: ${title}`,
+  cardPrivateHint: "Private: Due only says \"Meeting\" for that calendar's meetings (each meeting can change it).",
 };
 
 /** "Apple Calendar" for a calendar copy's kind. */

@@ -13,11 +13,13 @@
 import { keepOwnStamps, onLocalWrite } from "./changeTracking";
 import { db } from "./db";
 import { addDays } from "../domain/dates";
-import { keySource, planImport, READ_DAYS, type CalEvent, type EventKeys } from "../domain/calendarImport";
+import { keySource, planImport, READ_DAYS, stableCalendarKey, type CalEvent, type EventKeys } from "../domain/calendarImport";
 import { pushPlan } from "../domain/calendarPush";
-import type { ISODate, MeetSrc } from "../domain/types";
+import { updateMeeting } from "./meetingsRepo";
+import type { ISODate, Meeting, MeetSrc } from "../domain/types";
 import {
-  calendarAccess, CALENDAR_CHANGED_EVENT, hasCalendarBridge, listCalendars, pushEvents, readEvents, type CalendarAccess, type CalendarInfo,
+  calendarAccess, CALENDAR_CHANGED_EVENT, hasCalendarBridge, listCalendars, pushEvents, readEvents, type CalendarAccess, type CalendarEdit,
+  type CalendarInfo,
 } from "../native/calendar";
 
 export const CALENDAR_SETTINGS_KEY = "esmeworld.calendars";
@@ -28,12 +30,23 @@ export const CALENDAR_MIN_GAP_MS = 60_000;
 /** A meeting changed here: the push waits this long for more changes. */
 export const PUSH_DEBOUNCE_MS = 3_000;
 
+/**
+ * Her choices on this Mac, by each calendar's STABLE key (its account and name: review I2, as
+ * EventKit's own id can change, and another Mac has other ids). A calendar she hasn't chosen
+ * either way follows the usual rule (defaultPick), so a calendar added later is read too (M13).
+ */
 export interface CalendarSettings {
-  /** The calendars she reads from (EventKit ids). Absent until first chosen (then her usual ones). */
-  picked?: string[];
+  /** Calendars she ticked that aren't usual (a holidays calendar…). */
+  on?: string[];
+  /** Calendars she unticked: only their copies are ever emptied. */
+  off?: string[];
+  /** Calendars private on Due by default (Due sees "Meeting"). Off unless she ticks it. */
+  private?: string[];
   /** The last run, for the Calendars card. */
   last?: { at: number; ok: boolean; read?: number; pushed?: number; problem?: "access" | "read" | "push" };
 }
+
+const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.length <= 600).slice(0, 200) : undefined);
 
 export function loadCalendarSettings(): CalendarSettings {
   try {
@@ -41,9 +54,13 @@ export function loadCalendarSettings(): CalendarSettings {
     const v: unknown = raw ? JSON.parse(raw) : {};
     if (typeof v !== "object" || v === null || Array.isArray(v)) return {};
     const o = v as Record<string, unknown>;
-    const picked = Array.isArray(o.picked) ? o.picked.filter((x): x is string => typeof x === "string").slice(0, 100) : undefined;
-    const last = typeof o.last === "object" && o.last !== null ? (o.last as CalendarSettings["last"]) : undefined;
-    return { ...(picked ? { picked } : {}), ...(last ? { last } : {}) };
+    const out: CalendarSettings = {};
+    for (const k of ["on", "off", "private"] as const) {
+      const list = strings(o[k]);
+      if (list) out[k] = list;
+    }
+    if (typeof o.last === "object" && o.last !== null) out.last = o.last as CalendarSettings["last"];
+    return out;
   } catch {
     return {};
   }
@@ -57,19 +74,52 @@ export function saveCalendarSettings(s: CalendarSettings): void {
   }
 }
 
+/** A calendar's stable key (account and name). */
+export const keyOfCalendar = (c: Pick<CalendarInfo, "source" | "title">) => stableCalendarKey(c.source, c.title);
+
 /**
- * Her usual calendars, ticked the first time: the ones she can write to (her own iCloud, Google,
- * Exchange and On My Mac calendars). Birthdays, holidays and other subscribed (read-only) calendars
- * stay off unless she ticks them (design 4.7); Esmeworld's own calendar is never read.
+ * Her usual calendars: the ones she can write to (her own iCloud, Google, Exchange and On My Mac
+ * calendars). Birthdays, holidays and other subscribed (read-only) calendars stay off unless she
+ * ticks them (design 4.7); Esmeworld's own calendar is never read.
  */
+export const defaultPick = (c: CalendarInfo) => c.writable && !c.esmeworld && c.kind !== "subscribed" && c.kind !== "birthdays";
+
+/** The usual calendars' ids. */
 export function defaultPicks(calendars: CalendarInfo[]): string[] {
-  return calendars.filter((c) => c.writable && !c.esmeworld && c.kind !== "subscribed" && c.kind !== "birthdays").map((c) => c.id);
+  return calendars.filter(defaultPick).map((c) => c.id);
 }
 
-/** The calendars she reads from now (her choice, else her usual ones), never Esmeworld's own. */
+/** The calendars she reads from now (EventKit ids), never Esmeworld's own. */
 export function pickedOf(settings: CalendarSettings, calendars: CalendarInfo[]): string[] {
-  const own = new Set(calendars.filter((c) => !c.esmeworld).map((c) => c.id));
-  return (settings.picked ?? defaultPicks(calendars)).filter((id) => own.has(id));
+  const on = new Set(settings.on ?? []);
+  const off = new Set(settings.off ?? []);
+  return calendars
+    .filter((c) => !c.esmeworld && (on.has(keyOfCalendar(c)) || (defaultPick(c) && !off.has(keyOfCalendar(c)))))
+    .map((c) => c.id);
+}
+
+/** She ticks or unticks a calendar on the Calendars card. */
+export function setCalendarPicked(c: CalendarInfo, picked: boolean): CalendarSettings {
+  const s = loadCalendarSettings();
+  const key = keyOfCalendar(c);
+  const on = (s.on ?? []).filter((k) => k !== key);
+  const off = (s.off ?? []).filter((k) => k !== key);
+  if (picked && !defaultPick(c)) on.push(key);
+  if (!picked) off.push(key);
+  const next = { ...s, on, off };
+  saveCalendarSettings(next);
+  return next;
+}
+
+/** She makes a calendar private on Due by default (or not). */
+export function setCalendarPrivate(c: CalendarInfo, priv: boolean): CalendarSettings {
+  const s = loadCalendarSettings();
+  const key = keyOfCalendar(c);
+  const list = (s.private ?? []).filter((k) => k !== key);
+  if (priv) list.push(key);
+  const next = { ...s, private: list };
+  saveCalendarSettings(next);
+  return next;
 }
 
 async function sha256Hex(text: string): Promise<string> {
@@ -81,15 +131,15 @@ async function sha256Hex(text: string): Promise<string> {
 export async function eventKeys(e: CalEvent): Promise<EventKeys> {
   const [id, cal, uid] = await Promise.all([
     sha256Hex(`esmeworld-event|${keySource(e)}`),
-    calKeyOf(e.calendarId),
+    calKeyOf(stableCalendarKey(e.calendarSource, e.calendarTitle)),
     e.uid ? sha256Hex(`esmeworld-uid|${e.uid}`) : Promise.resolve(undefined),
   ]);
   return { id: `ek-${id.slice(0, 32)}`, cal, ...(uid ? { uidHash: uid.slice(0, 32) } : {}) };
 }
 
-/** A calendar's key (16 hex). */
-export async function calKeyOf(calendarId: string): Promise<string> {
-  return (await sha256Hex(`esmeworld-cal|${calendarId}`)).slice(0, 16);
+/** A calendar's key (16 hex), from its stable key (account and name), so the same on every Mac. */
+export async function calKeyOf(stableKey: string): Promise<string> {
+  return (await sha256Hex(`esmeworld-cal|${stableKey}`)).slice(0, 16);
 }
 
 /** Her calendar date on this Mac (not the 3am day: calendars go by the clock). */
@@ -120,6 +170,21 @@ async function applyPlan(plan: ReturnType<typeof planImport>): Promise<{ made: n
   });
 }
 
+/**
+ * Places she has marked in person (lower-case): a typed meeting in person with a place, or an
+ * imported one she switched to in person (its calendar's place). An event there is in person too.
+ */
+export function knownPlacesOf(meetings: Meeting[], srcs: MeetSrc[]): Set<string> {
+  const byId = new Map(srcs.map((s) => [s.id, s]));
+  const out = new Set<string>();
+  for (const m of meetings) {
+    if (m.status === "purged" || m.how !== "in-person") continue;
+    const place = m.place ?? (m.src ? byId.get(m.src.id)?.place : undefined);
+    if (place?.trim()) out.add(place.trim().toLowerCase());
+  }
+  return out;
+}
+
 /** Reads her calendars and brings Esmeworld up to date (step 1). */
 export async function importCalendars(now = new Date()): Promise<CalendarRun> {
   const access = await calendarAccess();
@@ -128,38 +193,78 @@ export async function importCalendars(now = new Date()): Promise<CalendarRun> {
   if (!calendars) return { kind: "error", problem: "read" };
   const settings = loadCalendarSettings();
   const picked = pickedOf(settings, calendars);
-  if (settings.picked === undefined) saveCalendarSettings({ ...settings, picked });
   const today = calendarToday(now);
   const from = addDays(today, -1);
   const to = addDays(today, READ_DAYS);
   const events = picked.length ? await readEvents(from, READ_DAYS + 2, picked) : [];
   if (!events) return { kind: "error", problem: "read" };
   const keyed = await Promise.all(events.map(async (event) => ({ event, keys: await eventKeys(event) })));
-  const pickedCals = new Set(await Promise.all(picked.map(calKeyOf)));
-  const [existing, meetingIds, suggestionIds] = await Promise.all([
+  const hashAll = (keys: string[]) => Promise.all(keys.map(calKeyOf)).then((h) => new Set(h));
+  const byId = new Map(calendars.map((c) => [c.id, c]));
+  const [pickedCals, unpickedCals, privateCals] = await Promise.all([
+    hashAll(picked.map((id) => keyOfCalendar(byId.get(id)!))),
+    hashAll(settings.off ?? []),
+    hashAll(settings.private ?? []),
+  ]);
+  const [existing, meetingRows, suggestionIds] = await Promise.all([
     db.meetsrc.where("id").startsWith("ek-").toArray() as Promise<MeetSrc[]>,
-    db.meetings.toCollection().primaryKeys(),
+    db.meetings.toArray(),
     db.suggestions.toCollection().primaryKeys(),
   ]);
   const plan = planImport({
-    events: keyed, picked: new Set(picked), pickedCals, from, to, today, existing,
-    meetingIds: new Set(meetingIds), suggestionIds: new Set(suggestionIds),
+    events: keyed, picked: new Set(picked), pickedCals, unpickedCals, privateCals, from, to, today, existing,
+    knownPlaces: knownPlacesOf(meetingRows, existing),
+    meetingIds: new Set(meetingRows.map((m) => m.id)), suggestionIds: new Set(suggestionIds),
   });
   const { made, suggested } = await applyPlan(plan);
   return { kind: "ok", read: events.length, written: plan.srcs.length, made, suggested };
 }
 
+/**
+ * A device may remove events only once it has every meeting the server has (review I6): after a
+ * whole sync pull, or when it doesn't sync at all. A fresh Mac, or one waiting for its passphrase,
+ * never removes anything.
+ */
+async function mayRemove(): Promise<boolean> {
+  const server = (await db.syncMeta.get("serverUrl"))?.value;
+  if (!server) return true;
+  return (await db.syncMeta.get("firstPullDone"))?.value === true;
+}
+
 /** The meetings to push now, and their signature (a push is skipped when it hasn't changed). */
 async function currentPush(now: Date) {
   const plan = pushPlan(await db.meetings.toArray(), calendarToday(now));
-  return { plan, signature: JSON.stringify(plan) };
+  const remove = (await mayRemove()) ? plan.remove : [];
+  return { plan, remove, signature: JSON.stringify({ ...plan, remove }) };
+}
+
+/**
+ * Her changes in Calendar to Esmeworld events (her iPhone too) become her changes to the meetings
+ * (review I6): title, day, time, end and place. Only for a meeting made here that is on.
+ */
+export async function applyCalendarEdits(edits: CalendarEdit[], today: ISODate): Promise<number> {
+  let n = 0;
+  for (const e of edits) {
+    const m = await db.meetings.get(e.key);
+    if (!m || m.src || m.status !== "on") continue;
+    await updateMeeting(e.key, { title: e.title, date: e.date, start: e.start, end: e.end, ...(e.place !== undefined || m.how === "in-person" ? { place: e.place } : {}) }, today);
+    n++;
+  }
+  return n;
 }
 
 /** Makes the Esmeworld calendar hold the meetings made here (step 2). */
-export async function pushCalendar(now = new Date()): Promise<{ ok: boolean; pushed: number; signature: string }> {
-  const { plan, signature } = await currentPush(now);
-  const r = await pushEvents(plan.from, plan.to, plan.events);
-  return { ok: r.kind === "ok", pushed: plan.events.length, signature };
+export async function pushCalendar(now = new Date()): Promise<{ ok: boolean; pushed: number; edited: number; signature: string }> {
+  let { plan, remove, signature } = await currentPush(now);
+  const r = await pushEvents(plan.from, plan.to, plan.events, remove);
+  let edited = 0;
+  if (r.kind === "ok" && r.edited.length) {
+    edited = await applyCalendarEdits(r.edited, calendarToday(now));
+    // Her changes are in: the next push stamps those events as they are.
+    ({ signature } = await currentPush(now));
+    signature = `edited:${signature}`;
+  }
+  return { ok: r.kind === "ok", pushed: plan.events.length, edited, signature };
 }
 
 /** One whole run (import, then push). Never throws. */

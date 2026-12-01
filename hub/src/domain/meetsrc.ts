@@ -14,7 +14,7 @@ const ID = /^(ek|gcal)-[0-9a-f]{32}$/;
 const INSTANT = /^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?(Z|[+-](0\d|1[0-4]):[0-5]\d)$/;
 const HEX16 = /^[0-9a-f]{16}$/;
 const HEX32 = /^[0-9a-f]{32}$/;
-const STATUSES = ["confirmed", "cancelled", "gone", "purged"];
+const STATUSES = ["confirmed", "cancelled", "gone", "replaced", "purged"];
 const RESPONSES = ["accepted", "tentative", "needsAction", "declined", "organizer"];
 const TOMBSTONE_EMPTY = ["title", "startsAt", "endsAt", "calendar", "place", "link", "people", "uidHash"] as const;
 
@@ -54,7 +54,10 @@ export function validMeetsrc(r: unknown): r is MeetSrc {
     opt(r.link, isMeetingLink) &&
     opt(r.people, (v) => Array.isArray(v) && v.length <= MEETSRC_LIMITS.people && v.every(text(MEETSRC_LIMITS.person))) &&
     RESPONSES.includes(r.myResponse as string) &&
-    opt(r.missed, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= MEETSRC_LIMITS.missed)
+    opt(r.missed, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= MEETSRC_LIMITS.missed) &&
+    opt(r.inPerson, (v) => typeof v === "boolean") &&
+    opt(r.privateOnDue, (v) => typeof v === "boolean") &&
+    opt(r.recurring, (v) => typeof v === "boolean")
   );
 }
 

@@ -20,6 +20,13 @@ const WEEKDAYS: Record<string, number> = {
   qua: 3, quarta: 3, "quarta-feira": 3, qui: 4, quinta: 4, "quinta-feira": 4, sex: 5, sexta: 5, "sexta-feira": 5,
   "sáb": 6, sab: 6, "sábado": 6, sabado: 6,
 };
+/**
+ * Portuguese short forms that are also names (Dom, Ter, Sex…: review I7): a weekday only written in
+ * small letters and not right after a word that brings in a person ("with Dom", "com Sex").
+ */
+const NAME_LIKE = new Set(["dom", "seg", "ter", "qua", "qui", "sex", "sab", "sáb"]);
+/** Words that bring in a person: the next word is a name, never a day. */
+const NAME_INTRO = new Set(["with", "w/", "com", "and", "e", "for", "para", "see", "ver", "call", "ligar"]);
 const TODAY_WORDS = new Set(["today", "tonight", "hoje"]);
 const TOMORROW_WORDS = new Set(["tomorrow", "tmrw", "tmr", "amanhã", "amanha"]);
 /** Little words left around a day or time ("at 3pm", "on Thu", "às 15h"): dropped from the title. */
@@ -59,13 +66,23 @@ export function parseMeetingLine(line: string, today: ISODate, now = "00:00"): P
   let date: ISODate | undefined;
   let start: string | undefined;
   let weekday: number | undefined;
+  const clean = (raw: string) => raw.toLowerCase().replace(/[,;]$/, "");
+  // An explicit today or tomorrow beats any weekday word (review I7).
+  const explicit = words.some((raw) => TODAY_WORDS.has(clean(raw)) || TOMORROW_WORDS.has(clean(raw)));
+  const isWeekday = (i: number): boolean => {
+    const raw = words[i]!.replace(/[,;]$/, "");
+    const w = raw.toLowerCase();
+    if (!(w in WEEKDAYS)) return false;
+    if (i > 0 && NAME_INTRO.has(words[i - 1]!.toLowerCase())) return false; // "with Dom"
+    if (NAME_LIKE.has(w) && raw !== w) return false; // "Dom", "Ter": a name, not a day
+    return true;
+  };
   for (let i = 0; i < words.length; i++) {
-    const raw = words[i]!;
-    const w = raw.toLowerCase().replace(/[,;]$/, "");
+    const w = clean(words[i]!);
     if (!date && weekday === undefined) {
       if (TODAY_WORDS.has(w)) { date = today; keep[i] = false; continue; }
       if (TOMORROW_WORDS.has(w)) { date = addDays(today, 1); keep[i] = false; continue; }
-      if (w in WEEKDAYS) { weekday = WEEKDAYS[w]; keep[i] = false; continue; }
+      if (!explicit && isWeekday(i)) { weekday = WEEKDAYS[w]; keep[i] = false; continue; }
     }
     if (!start) {
       const t = parseTime(w, words[i + 1]?.replace(/[,;]$/, ""));
@@ -91,6 +108,11 @@ export function parseMeetingLine(line: string, today: ISODate, now = "00:00"): P
   }
   const title = words.filter((_, i) => keep[i]).join(" ").replace(/[,;:\-–]+$/, "").trim();
   return { title, ...(date ? { date } : {}), ...(start ? { start } : {}) };
+}
+
+/** An easy-add title that says it is a call or video (review M9): one alert, no leaving. */
+export function looksLikeCall(title: string): boolean {
+  return /(^|\s)(call|calls|zoom|video|teams|facetime|webex|liga[cç][aã]o|chamada|videochamada)(\s|$|[,.!?])/i.test(title);
 }
 
 /** "YYYY-MM-DD" and "HH:MM" from a Date's own clock (a helper for the screens). */

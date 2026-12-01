@@ -1,6 +1,6 @@
 // Suggestions (Meetings Phase 2, 1 Dec 2026; design: meetings-design.md 4.4, 7.1): the rules for a
 // `suggestions` row, the same as the sync Worker's (sync/src/suggestions.ts; both are tested against
-// sync/shared/meetsrcRows.ts), and which ones wait on Home. No database import here.
+// sync/shared/suggestionRows.ts), and which ones wait on Home. No database import here.
 
 import { isValidISODate } from "./dates";
 import type { ISODate, MeetSrc, Suggestion } from "./types";

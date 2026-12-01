@@ -201,6 +201,13 @@ button.quick-capture-meeting {
   padding: var(--space-2);
 }
 
-.calendars-pick label {
-  display: block;
+.calendars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+
+.calendars-private,
+.meeting-private {
+  outline: 1px dashed var(--placeholder);
 }

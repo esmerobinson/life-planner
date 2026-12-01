@@ -4,6 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
    from her calendar on Home (cancelled struck through with Keep it; gone asking Still on?), invites
    waiting (Accept, Edit, Dismiss with Undo), the easy add, Open Calendar (a pretend Mac bridge),
    asking for her calendars kindly, and Home at 1280x800 with an invite still needing no scroll.
+   Fix round 1: a room name is a call; the easy add keeps names that are weekdays; Private on Due.
    WRITTEN, NOT RUN in the build session (no browser could launch there).
    The clock is fixed at 10:00 on Wednesday 25 November 2026. All data is fictional. */
 
@@ -12,6 +13,7 @@ const DAY = "2026-11-25";
 const S1 = "ek-11111111111111111111111111111111";
 const S2 = "ek-22222222222222222222222222222222";
 const S3 = "ek-33333333333333333333333333333333";
+const S4 = "ek-44444444444444444444444444444444";
 
 async function seed(page: Page, stores: Record<string, Row[]>) {
   if (Object.keys(stores).length === 0) return;
@@ -50,11 +52,13 @@ async function open(page: Page, width: number, height = 900) {
   await expect(page.getByRole("tablist", { name: "Home" })).toBeVisible();
   await seed(page, {
     meetsrc: [
-      src(S1, { startsAt: await local(page, 25, 15), endsAt: await local(page, 25, 16), place: "Pretend Clinic" }),
+      src(S1, { startsAt: await local(page, 25, 15), endsAt: await local(page, 25, 16), place: "Pretend Clinic, 2 Made-up Road", inPerson: true }),
       src(S2, { title: "Pretend standup", startsAt: await local(page, 25, 16, 30), status: "cancelled" }),
-      src(S3, { title: "Pretend sync", startsAt: await local(page, 26, 11), myResponse: "needsAction", link: "https://meet.example.com/x", calendar: "Pretend Work" }),
+      src(S3, { title: "Pretend sync", startsAt: await local(page, 26, 11), myResponse: "needsAction", link: "https://meet.google.com/abc-defg-hij", calendar: "Pretend Work" }),
+      // A room name (not a real place): a call, so no "Leave by" (fix round 1, C2).
+      src(S4, { title: "Pretend team meeting", startsAt: await local(page, 25, 17), place: "Room 4.02" }),
     ],
-    meetings: [stub(S1), stub(S2)],
+    meetings: [stub(S1), stub(S2), stub(S4)],
     suggestions: [{ id: `s-${S3}`, kind: "new", via: "invite", status: "waiting", src: { table: "meetsrc", id: S3 }, label: "Invite · Pretend Work", createdAt: DAY, updatedAt: 1 }],
   });
   await page.reload();
@@ -120,6 +124,22 @@ for (const width of [1280, 390]) {
       await noSideways(page);
     });
 
+    test("fix round 1: a room-booked meeting is a call (no Leave by); a name that is a weekday stays a name; Private on Due", async ({ page }) => {
+      await open(page, width);
+      const s = section(page);
+      await expect(s.locator(".meeting-line", { hasText: "Pretend team meeting" })).not.toContainText("Leave by");
+      const line = s.getByLabel("Add a meeting in one line");
+      await line.fill("Coffee with Dom tomorrow 3pm");
+      await expect(s.getByText("Coffee with Dom · Tomorrow · 3:00pm")).toBeVisible();
+      await s.getByRole("button", { name: "Add to meetings" }).click();
+      await s.getByRole("button", { name: "Coffee with Dom" }).click();
+      const panel = page.getByRole("complementary", { name: "Coffee with Dom" });
+      await panel.getByRole("checkbox", { name: /Private on Due/ }).check();
+      await panel.getByRole("button", { name: "Save" }).click();
+      await expect(panel).toHaveCount(0);
+      await noSideways(page);
+    });
+
     test("no calendar link in a plain browser", async ({ page }) => {
       await open(page, width);
       await expect(section(page).getByText("Open Calendar")).toHaveCount(0);
@@ -140,7 +160,7 @@ test("on the Mac (a pretend bridge): Open Calendar on today, and her calendars a
             if (m.action === "requestAccess") { w.__access = "full"; return { access: "full" }; }
             if (m.action === "calendars") return { calendars: [] };
             if (m.action === "events") return { events: [] };
-            if (m.action === "push") return { ok: true, created: 0, updated: 0, removed: 0 };
+            if (m.action === "push") return { ok: true, created: 0, updated: 0, removed: 0, edited: [] };
             if (m.action === "openCalendar") { w.__opened.push(m.date!); return { ok: true }; }
             throw new Error("unknown action");
           },

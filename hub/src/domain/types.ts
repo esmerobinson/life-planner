@@ -417,7 +417,8 @@ export interface MeetSrc {
   /** "ek-<32 hex>" (Apple Calendar, through the Mac) or "gcal-<32 hex>" (Google, later). */
   id: string;
   kind: "ek" | "gcal";
-  status: "confirmed" | "cancelled" | "gone" | "purged";
+  /** "replaced": an occurrence of a series split "this and future" (never shown or alerted). */
+  status: "confirmed" | "cancelled" | "gone" | "replaced" | "purged";
   /** Absent only on a purged tombstone, as are the fields below up to myResponse. */
   title: string;
   /** A moment with its offset ("2026-12-03T10:00:00-05:00"), or a day ("YYYY-MM-DD") when allDay. */
@@ -436,6 +437,12 @@ export interface MeetSrc {
   myResponse: "accepted" | "tentative" | "needsAction" | "declined" | "organizer";
   /** Successful reads in a row it wasn't in (at 2: "gone"). */
   missed?: number;
+  /** Its location is a real place (address, map link, a place she marked in person): in person. Else a call. */
+  inPerson?: boolean;
+  /** Her calendar is private on Due by default (Due sees "Meeting"). */
+  privateOnDue?: boolean;
+  /** An occurrence of a repeating event. */
+  recurring?: boolean;
   createdAt?: ISODate;
   updatedAt?: number;
 }

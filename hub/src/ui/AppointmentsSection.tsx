@@ -4,7 +4,7 @@ import { calendarRunner } from "../data/calendarSync";
 import { acceptSuggestion, dismissSuggestion, undoDismissSuggestion, type WaitingSuggestion } from "../data/suggestionsRepo";
 import { timeLabel } from "../domain/display";
 import { deviceZone, isPast, leaveByTime, meetingWhere, upcomingMeetings, type MeetingView } from "../domain/meetings";
-import { clockOf, parseMeetingLine } from "../domain/meetingParse";
+import { clockOf, looksLikeCall, parseMeetingLine } from "../domain/meetingParse";
 import type { ISODate } from "../domain/types";
 import {
   askCalendarAccess, calendarAccess, calshowLink, hasCalendarBridge, isIOS, openCalendarOn, type CalendarAccess,
@@ -102,7 +102,8 @@ function CalendarLink({ date }: { date: ISODate }) {
 
 /**
  * The easy add: one line ("Dentist Thu 3pm", "Consulta amanhã 15h"); what it understood shows
- * under it. With a title, a day and a time, Add adds it (in person, like the quick add; on the Mac
+ * under it. With a title, a day and a time, Add adds it (a call when its words say so, else in
+ * person like the quick add; on the Mac
  * it goes into the Esmeworld calendar too). Anything missing: Add opens the full form with what
  * there is.
  */
@@ -126,7 +127,8 @@ function EasyAdd({ today, clock, onAdded }: { today: ISODate; clock: { date: ISO
     }
     setBusy(true);
     try {
-      await createMeeting({ title: parsed.title.slice(0, 120), date: parsed.date!, start: parsed.start!, how: "in-person", tz: deviceZone() }, today);
+      // A call or video by its words ("Call Ana 9am"): one alert; else in person, like the quick add.
+      await createMeeting({ title: parsed.title.slice(0, 120), date: parsed.date!, start: parsed.start!, how: looksLikeCall(parsed.title) ? "call" : "in-person", tz: deviceZone() }, today);
       setText("");
       setNote(W.easyAdded(understood));
     } catch {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { calendarRunner, loadCalendarSettings, pickedOf, saveCalendarSettings, type CalendarSettings } from "../data/calendarSync";
+import { calendarRunner, keyOfCalendar, loadCalendarSettings, pickedOf, setCalendarPicked, setCalendarPrivate, type CalendarSettings } from "../data/calendarSync";
 import { askCalendarAccess, calendarAccess, hasCalendarBridge, listCalendars, type CalendarAccess, type CalendarInfo } from "../native/calendar";
 import { MEETING_WORDS as W } from "./meetingWords";
 
@@ -36,11 +36,13 @@ export function CalendarsCard() {
     setChecking(false);
     setSettings(loadCalendarSettings());
   };
-  const toggle = (id: string, on: boolean) => {
-    const next = [...picked].filter((x) => x !== id).concat(on ? [id] : []);
-    const s = { ...loadCalendarSettings(), picked: next };
-    saveCalendarSettings(s);
-    setSettings(s);
+  const toggle = (c: CalendarInfo, on: boolean) => {
+    setSettings(setCalendarPicked(c, on));
+    void checkNow();
+  };
+  const privateKeys = new Set(settings.private ?? []);
+  const togglePrivate = (c: CalendarInfo, on: boolean) => {
+    setSettings(setCalendarPrivate(c, on));
     void checkNow();
   };
   const last = settings.last;
@@ -67,14 +69,28 @@ export function CalendarsCard() {
           <fieldset className="calendars-pick">
             <legend>{W.cardPick}</legend>
             {calendars.map((c) => (
-              <label key={c.id}>
-                <input type="checkbox" checked={!c.esmeworld && picked.has(c.id)} disabled={c.esmeworld} onChange={(e) => toggle(c.id, e.target.checked)} />{" "}
-                {c.title}
-                {c.source ? ` (${c.source})` : ""}
-                {c.esmeworld ? ` ${W.cardEsmeworld}` : ""}
-              </label>
+              <div key={c.id} className="calendars-row">
+                <label>
+                  <input type="checkbox" checked={!c.esmeworld && picked.has(c.id)} disabled={c.esmeworld} onChange={(e) => toggle(c, e.target.checked)} />{" "}
+                  {c.title}
+                  {c.source ? ` (${c.source})` : ""}
+                  {c.esmeworld ? ` ${W.cardEsmeworld}` : ""}
+                </label>
+                {!c.esmeworld && picked.has(c.id) && (
+                  <label className="calendars-private">
+                    <input
+                      type="checkbox"
+                      aria-label={W.cardPrivate(c.title)}
+                      checked={privateKeys.has(keyOfCalendar(c))}
+                      onChange={(e) => togglePrivate(c, e.target.checked)}
+                    />{" "}
+                    Private
+                  </label>
+                )}
+              </div>
             ))}
           </fieldset>
+          <p>{W.cardPrivateHint}</p>
           <p>{W.cardOut}</p>
           <p aria-live="polite">
             {last && !last.ok && last.problem !== "access" ? W.cardProblem : last ? W.cardLast(lastTime) : ""}{" "}

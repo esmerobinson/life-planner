@@ -1,5 +1,6 @@
 import Dexie from "dexie";
-import { GOOD_MEETSRC, GOOD_SUGGESTION, SRC_ID } from "../../../sync/shared/meetsrcRows";
+import { GOOD_MEETSRC, SRC_ID } from "../../../sync/shared/meetsrcRows";
+import { GOOD_SUGGESTION } from "../../../sync/shared/suggestionRows";
 import { keepOwnStamps } from "../data/changeTracking";
 import { HubDB } from "../data/db";
 import type { Meeting, MeetSrc, Suggestion } from "../domain/types";
@@ -112,18 +113,37 @@ describe("calendar copies and suggestions sync", () => {
     expect(await mac2.suggestions.get(sug.id)).toMatchObject({ status: "dismissed" });
   });
 
-  it("before the Worker knows the tables: held (no stuck rows), everything else syncs", async () => {
+  it("before the Worker is updated (it refuses the new tables and title-less imported meetings, like the real old one): held, nothing stuck, everything else syncs (review I4)", async () => {
     let knows = false;
-    const server = new FakeSyncServer(TOKEN, { reject: (c) => ((c.table === "meetsrc" || c.table === "suggestions") && !knows ? "bad_change" : undefined) });
+    const oldWorker = (c: { table: string; data: Record<string, unknown> }) =>
+      !knows && (c.table === "meetsrc" || c.table === "suggestions" || (c.table === "meetings" && typeof c.data.title !== "string")) ? "bad_change" : undefined;
+    const server = new FakeSyncServer(TOKEN, { reject: oldWorker });
     const mac = await device();
     await macImports(mac);
+    // 150 imported meetings (a busy calendar), a typed meeting and a to-do.
+    await mac.transaction("rw", mac.meetings, async () => {
+      keepOwnStamps();
+      await mac.meetings.bulkAdd(Array.from({ length: 150 }, (_, i) => ({ ...stub, id: `m-ek-${String(i).padStart(32, "0")}`, src: { table: "meetsrc" as const, id: `ek-${String(i).padStart(32, "0")}` } })));
+    });
+    await mac.meetings.add({ id: "typed", title: "Pretend typed", date: "2026-12-03", start: "09:00", how: "call", areaId: "admin", status: "on", createdAt: "2026-12-01" } as Meeting);
+    await mac.items.add({ id: "todo", kind: "task", title: "Pretend to-do", links: [], areaId: "art", priority: 2, status: "open", createdAt: "2026-12-01", touchedAt: "2026-12-01" } as never);
+    const before = server.requests.length;
     expect((await syncOnce({ db: mac, fetch: server.fetch })).kind).toBe("ok");
-    expect(server.data("meetings", MID)).toBeTruthy();
-    expect(await mac.pending.get(["meetsrc", SRC_ID])).toBeTruthy();
+    expect(server.requests.length - before).toBeLessThan(10); // never a search through 150 rows
+    expect(server.data("meetings", "typed")).toBeTruthy();
+    expect(server.data("items", "todo")).toBeTruthy();
+    expect(server.data("meetings", MID)).toBeUndefined();
     expect(await mac.pending.filter((p) => p.stuck === true).count()).toBe(0);
+    expect(await mac.pending.get(["meetings", MID])).toBeTruthy();
+    // A second run asks once more, then carries on.
+    const again = server.requests.length;
+    expect((await syncOnce({ db: mac, fetch: server.fetch })).kind).toBe("ok");
+    expect(server.requests.length - again).toBeLessThan(6);
     knows = true;
     expect((await syncOnce({ db: mac, fetch: server.fetch })).kind).toBe("ok");
     expect(server.data("meetsrc", SRC_ID)).toBeTruthy();
+    expect(server.data("meetings", MID)).toBeTruthy();
+    expect(await mac.pending.count()).toBe(0);
   });
 
   it("an app version from before the tables keeps the rows in quarantine and applies them after updating", async () => {

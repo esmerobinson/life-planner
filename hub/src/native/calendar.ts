@@ -110,6 +110,7 @@ export function eventOf(v: unknown): CalEvent | null {
   return {
     eventId, calendarId, start, my, status,
     calendarTitle: str(o.calendarTitle, 200) ?? "",
+    ...(str(o.calendarSource, 200) ? { calendarSource: str(o.calendarSource, 200) } : {}),
     title: str(o.title, 1000) ?? "",
     allDay: o.allDay === true,
     recurring: o.recurring === true,
@@ -129,21 +130,53 @@ export async function readEvents(from: ISODate, days: number, calendars: string[
   return r.events.map(eventOf).filter((e): e is CalEvent => e !== null);
 }
 
+/** A change she made in Calendar to an Esmeworld event (her iPhone too): it becomes her change. */
+export interface CalendarEdit {
+  key: string;
+  title: string;
+  date: ISODate;
+  start: string;
+  end?: string;
+  place?: string;
+}
+
 export type PushResult =
-  | { kind: "ok"; created: number; updated: number; removed: number }
+  | { kind: "ok"; created: number; updated: number; removed: number; edited: CalendarEdit[] }
   | { kind: "no-access" }
   | { kind: "error" }
   | { kind: "unavailable" };
 
-/** Makes the Esmeworld calendar hold exactly these events over these days (made if missing). */
-export async function pushEvents(from: ISODate, to: ISODate, events: PushEvent[]): Promise<PushResult> {
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/** One edit from the bridge, checked. */
+export function editOf(v: unknown): CalendarEdit | null {
+  const o = obj(v);
+  const key = str(o?.key, 128);
+  const title = str(o?.title, 120)?.trim();
+  const date = str(o?.date, 10);
+  const start = str(o?.start, 5);
+  if (!o || !key || !title || !date || !DAY_RE.test(date) || !start || !HTTP_TIME(start)) return null;
+  const end = str(o.end, 5);
+  const place = str(o.place, 200)?.trim();
+  return { key, title, date: date as ISODate, start, ...(end && HTTP_TIME(end) ? { end } : {}), ...(place ? { place } : {}) };
+}
+const HTTP_TIME = (t: string) => HHMM_RE.test(t);
+
+/**
+ * Makes the Esmeworld calendar hold these events over these days (made if missing), and removes the
+ * events of `remove` (meetings she deleted). Never removes anything else. Events she changed in
+ * Calendar are left as she made them and come back in `edited`.
+ */
+export async function pushEvents(from: ISODate, to: ISODate, events: PushEvent[], remove: string[] = []): Promise<PushResult> {
   if (!hasCalendarBridge()) return { kind: "unavailable" };
-  const r = await ask({ action: "push", from, to, events });
+  const r = await ask({ action: "push", from, to, events, remove });
   if (!r) return { kind: "error" };
   if (r.error === "access") return { kind: "no-access" };
   if (r.ok !== true) return { kind: "error" };
   const n = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : 0);
-  return { kind: "ok", created: n(r.created), updated: n(r.updated), removed: n(r.removed) };
+  const edited = Array.isArray(r.edited) ? r.edited.map(editOf).filter((e): e is CalendarEdit => e !== null) : [];
+  return { kind: "ok", created: n(r.created), updated: n(r.updated), removed: n(r.removed), edited };
 }
 
 /** On the Mac: Calendar opens on that day. False when it couldn't. */

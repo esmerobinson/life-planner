@@ -1,4 +1,4 @@
-import { parseMeetingLine, parseTime } from "./meetingParse";
+import { looksLikeCall, parseMeetingLine, parseTime } from "./meetingParse";
 
 // Tuesday 1 December 2026.
 const TODAY = "2026-12-01";
@@ -33,5 +33,31 @@ describe("the easy add's one line", () => {
     expect(parseMeetingLine("Room 12 tomorrow 2pm", TODAY)).toEqual({ title: "Room 12", date: "2026-12-02", start: "14:00" });
     expect(parseTime("25h")).toBeNull();
     expect(parseTime("13pm")).toBeNull();
+  });
+});
+
+describe("fix round 1: names that are also weekdays (review I7)", () => {
+  it.each([
+    ["Coffee with Dom tomorrow 3pm", { title: "Coffee with Dom", date: "2026-12-02", start: "15:00" }],
+    ["Almoço com Sex amanhã 13h", { title: "Almoço com Sex", date: "2026-12-02", start: "13:00" }],
+    ["Lunch with Sat today 1pm", { title: "Lunch with Sat", date: "2026-12-01", start: "13:00" }],
+    ["Call Dom 5pm", { title: "Call Dom", start: "17:00" }],
+    ["Ver Ter e Bea amanhã 10h", { title: "Ver Ter e Bea", date: "2026-12-02", start: "10:00" }],
+    ["Yoga dom 10h", { title: "Yoga", date: "2026-12-06", start: "10:00" }],
+    ["Dentist Sat 9am", { title: "Dentist", date: "2026-12-05", start: "09:00" }],
+    ["Dentist sexta-feira 9h", { title: "Dentist", date: "2026-12-04", start: "09:00" }],
+    ["Dentist Sexta 9h", { title: "Dentist", date: "2026-12-04", start: "09:00" }],
+  ])("%s", (line, want) => {
+    expect(parseMeetingLine(line, TODAY, "08:00")).toEqual(want);
+  });
+
+  it("an explicit today or tomorrow beats a weekday word (which stays in the title)", () => {
+    expect(parseMeetingLine("Mon prep tomorrow 9am", TODAY, "08:00")).toEqual({ title: "Mon prep", date: "2026-12-02", start: "09:00" });
+  });
+});
+
+describe("fix round 1: a call in the easy add (review M9)", () => {
+  it.each([["Call Ana 9.30am", true], ["Zoom with Bea tomorrow 2pm", true], ["Ligação com Ana 10h", true], ["Dentist Thu 3pm", false]])("%s → call %s", (line, call) => {
+    expect(looksLikeCall(parseMeetingLine(line, TODAY).title)).toBe(call);
   });
 });

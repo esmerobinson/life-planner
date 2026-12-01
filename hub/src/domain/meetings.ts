@@ -127,6 +127,7 @@ export const isOn = (m: Meeting): boolean => m.status === "on";
  * until its day is over: her decision, 25 Nov 2026). One she cancelled herself isn't shown.
  */
 export const isShown = (m: MeetingView): boolean => m.status === "on" || (m.status === "cancelled" && m.upstream === "cancelled");
+// (A "replaced" one, from a series split "this and future", is never shown: its new series is.)
 
 const byWhen = (a: Meeting, b: Meeting) =>
   a.date.localeCompare(b.date) || Number(!a.allDay) - Number(!b.allDay) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title);
@@ -190,7 +191,7 @@ export const CANCELLED_LINE = "Cancelled in the calendar";
  */
 export type MeetingView = Meeting & {
   from?: { kind: MeetSrc["kind"]; calendar: string };
-  upstream?: "cancelled" | "gone";
+  upstream?: "cancelled" | "gone" | "replaced";
   cal?: Partial<Pick<Meeting, "title" | "date" | "start" | "end" | "how" | "place" | "link" | "people">>;
 };
 
@@ -240,7 +241,8 @@ export function calendarValues(src: MeetSrc, zone: string): NonNullable<MeetingV
   }
   const place = src.place?.trim() ? src.place : undefined;
   return {
-    allDay, title: src.title, date, start, ...(end ? { end } : {}), how: place ? "in-person" : "call",
+    // In person only where the Mac judged the location a real place (review C2); else a call.
+    allDay, title: src.title, date, start, ...(end ? { end } : {}), how: src.inPerson === true ? "in-person" : "call",
     ...(place ? { place } : {}), ...(src.link ? { link: src.link } : {}), ...(src.people?.length ? { people: src.people } : {}),
   };
 }
@@ -274,7 +276,14 @@ export function meetingView(row: Meeting, src: MeetSrc | undefined, zone: string
     cal: calFields,
   } as MeetingView;
   if (!ownWhen && row.end === undefined && !cal.end) delete view.end;
-  // A call in the calendar with a place of hers stays as she set it ("how" is hers if set).
+  // Private on Due: hers if she chose, else her calendar's default.
+  if (row.privateOnDue === undefined && src.privateOnDue === true) view.privateOnDue = true;
+  if (src.status === "replaced") {
+    // A series split "this and future" (review I3): never shown or alerted, whatever she said.
+    view.upstream = "replaced";
+    if (view.status === "on") view.status = "cancelled";
+    return view;
+  }
   const cancelled = src.status === "cancelled" || src.myResponse === "declined";
   if (cancelled && row.keepDespiteCancel !== true) {
     view.upstream = "cancelled";

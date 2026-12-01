@@ -42,6 +42,8 @@ interface Draft {
   ready: string;
   people: string;
   notes: string;
+  /** Private on Due: Due sees "Meeting", never the title. */
+  priv: boolean;
 }
 
 const draftOf = (m: Partial<Meeting> | undefined, today: ISODate): Draft => ({
@@ -56,6 +58,7 @@ const draftOf = (m: Partial<Meeting> | undefined, today: ISODate): Draft => ({
   ready: String(m?.readyMin ?? DEFAULT_READY_MIN),
   people: (m?.people ?? []).join(", "),
   notes: m?.notes ?? "",
+  priv: m?.privateOnDue === true,
 });
 
 const minutes = (text: string, max: number): number | null => {
@@ -123,6 +126,8 @@ export function MeetingPanel({
       readyMin: inPerson ? ready! : undefined,
       people: d.people.split(",").map((p) => p.trim().slice(0, MEETING_LIMITS.person)).filter(Boolean),
       notes: d.notes.slice(0, MEETING_LIMITS.notes),
+      // Only when she changed it (an imported meeting otherwise follows its calendar's default).
+      ...(d.priv !== ((meeting ?? suggestion?.view)?.privateOnDue === true) ? { privateOnDue: d.priv } : {}),
     };
     setMessage("");
     setBusy(true);
@@ -279,6 +284,9 @@ export function MeetingPanel({
         <label className="form-field form-full">
           <span className="form-label">{W.notes}</span>
           <textarea rows={3} maxLength={MEETING_LIMITS.notes} value={d.notes} onChange={(e) => set({ notes: e.target.value })} />
+        </label>
+        <label className="form-full meeting-private">
+          <input type="checkbox" checked={d.priv} onChange={(e) => set({ priv: e.target.checked })} /> {W.privateOnDue}
         </label>
         {message && <p className="form-message form-full">{message}</p>}
         <div className="form-actions form-full">

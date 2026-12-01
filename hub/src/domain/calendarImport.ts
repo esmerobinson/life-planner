@@ -36,6 +36,8 @@ export interface CalEvent {
   uid?: string;
   calendarId: string;
   calendarTitle: string;
+  /** Its account's name ("iCloud", a Google address): with the title, a calendar's stable key. */
+  calendarSource?: string;
   title: string;
   /** A moment with its offset, or "YYYY-MM-DD" when allDay. */
   start: string;
@@ -63,10 +65,52 @@ export interface EventKeys {
   uidHash?: string;
 }
 
-/** What makes an event's id: its UID (else EventKit's own id) and, if it repeats, the occurrence. */
+/**
+ * What makes an event's id: its UID (else EventKit's own id) and, if it repeats, the occurrence,
+ * always as the UTC moment (review I1: never the Mac's own offset, so travelling changes nothing).
+ * An all-day occurrence is its day.
+ */
 export function keySource(e: Pick<CalEvent, "uid" | "eventId" | "recurring" | "occurrence">): string {
   const base = e.uid ? `uid:${e.uid}` : `eid:${e.eventId}`;
-  return e.recurring ? `${base}|${e.occurrence ?? ""}` : base;
+  if (!e.recurring) return base;
+  const occ = e.occurrence ?? "";
+  const ms = /T/.test(occ) ? Date.parse(occ) : NaN;
+  return `${base}|${Number.isFinite(ms) ? new Date(ms).toISOString() : occ}`;
+}
+
+/** A calendar's stable key: its account and its name (review I2: EventKit's own id can change). */
+export const stableCalendarKey = (source: string | undefined, title: string) => `${(source ?? "").trim()}|${title.trim()}`;
+
+/** The only links kept from an event: a known video-call service (privacy: never another address). */
+const CALL_HOSTS = ["zoom.us", "meet.google.com", "teams.microsoft.com", "teams.live.com", "facetime.apple.com", "webex.com", "whereby.com"];
+export function isCallLink(link: string): boolean {
+  if (!isMeetingLink(link)) return false;
+  let host: string;
+  try {
+    host = new URL(link).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return CALL_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+const MAP_LINK = /^https:\/\/(maps\.apple\.com|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+\/maps|goo\.gl\/maps|maps\.app\.goo\.gl)(\/|\?|$)/i;
+const NOT_A_PLACE = /\b(room|rm|sala|conf(erence)?|meeting room|floor|andar|zoom|teams|meet|webex|whereby|facetime|skype|call|phone|online|virtual|remote|tbd|tba|office|escrit[oó]rio)\b/i;
+const STREET = /\b(street|st|road|rd|avenue|ave|av|avenida|lane|ln|boulevard|blvd|way|drive|dr|square|sq|place|pl|terrace|close|court|ct|crescent|hill|rua|r\.|pra[cç]a|travessa|estrada|alameda|largo|rodovia|calle|via)\b/i;
+
+/**
+ * A location that is a real place to go to (review C2): a map link, a place she has marked in
+ * person before (`known`, lower-case), or a street address (a number and a street word, or a
+ * number and a comma). A room name, a video link, "Office" or nothing is not: such a meeting is a
+ * call (one alert), until she switches it to in person.
+ */
+export function looksLikePlace(location: string | undefined, known: ReadonlySet<string>): boolean {
+  const l = (location ?? "").trim();
+  if (!l) return false;
+  if (known.has(l.toLowerCase())) return true;
+  if (/^https:\/\//i.test(l)) return MAP_LINK.test(l);
+  if (NOT_A_PLACE.test(l)) return false;
+  return /\d/.test(l) && (STREET.test(l) || l.includes(","));
 }
 
 const RESPONSE: Record<CalEvent["my"], MeetSrc["myResponse"]> = {
@@ -83,13 +127,14 @@ const cut = (s: string | undefined, max: number) => {
 export const srcDay = (startsAt: string): ISODate => startsAt.slice(0, 10) as ISODate;
 
 /** The calendar copy an event makes (without stamps), or null when it can't be one. */
-export function srcOf(e: CalEvent, k: EventKeys): MeetSrc | null {
+export function srcOf(e: CalEvent, k: EventKeys, opts: { knownPlaces?: ReadonlySet<string>; privateCal?: boolean } = {}): MeetSrc | null {
   const when = e.allDay ? (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) : isInstant;
   if (!when(e.start) || (e.end !== undefined && !when(e.end))) return null;
   const location = cut(e.location, MEETSRC_LIMITS.place);
-  // A location that is only an address on the web is the call's link, not somewhere to go.
-  const locationLink = location && /^https:\/\/\S+$/.test(location) && isMeetingLink(location) ? location : undefined;
-  const link = e.link && isMeetingLink(e.link) ? e.link : locationLink;
+  // A location that is only a call's address is the call's link, not somewhere to go.
+  const locationLink = location && /^https:\/\/\S+$/.test(location) && isCallLink(location) ? location : undefined;
+  const link = e.link && isCallLink(e.link) ? e.link : locationLink;
+  const inPerson = looksLikePlace(location, opts.knownPlaces ?? new Set());
   const people = (e.people ?? []).map((p) => cut(p, MEETSRC_LIMITS.person)).filter((p): p is string => !!p).slice(0, MEETSRC_LIMITS.people);
   return {
     id: k.id, kind: "ek",
@@ -102,9 +147,12 @@ export function srcOf(e: CalEvent, k: EventKeys): MeetSrc | null {
     cal: k.cal,
     ...(k.uidHash ? { uidHash: k.uidHash } : {}),
     ...(location && !locationLink ? { place: location } : {}),
+    ...(inPerson ? { inPerson: true } : {}),
     ...(link ? { link } : {}),
     ...(people.length ? { people } : {}),
     myResponse: RESPONSE[e.my],
+    ...(e.recurring ? { recurring: true } : {}),
+    ...(opts.privateCal ? { privateOnDue: true } : {}),
   };
 }
 
@@ -119,8 +167,12 @@ function sameContent(a: MeetSrc, b: MeetSrc): boolean {
 
 const going = (s: MeetSrc) => s.status === "confirmed" && (s.myResponse === "accepted" || s.myResponse === "organizer");
 const invited = (s: MeetSrc) => s.status === "confirmed" && (s.myResponse === "needsAction" || s.myResponse === "tentative");
-/** When two calendars show one event: the one where she said yes wins, then her own, then the first. */
+/** When two calendars show one event: the one where she said yes wins, then her own, then the lower calendar key (never the order read: M4). */
 const rank = (s: MeetSrc) => (s.myResponse === "accepted" ? 0 : s.myResponse === "organizer" ? 1 : s.myResponse === "tentative" ? 2 : 3);
+const better = (a: MeetSrc, b: MeetSrc) => rank(a) < rank(b) || (rank(a) === rank(b) && (a.cal ?? "") < (b.cal ?? ""));
+/** A copy that stays as it is when it goes missing: cancelled, declined or replaced (review C1). */
+const settled = (s: MeetSrc) => s.status === "cancelled" || s.status === "replaced" || s.myResponse === "declined";
+const titleKey = (t: string | undefined) => (t ?? "").trim().replace(/\s+/g, " ").toLowerCase();
 
 export interface ImportInput {
   /** The events read, each with its keys. */
@@ -128,6 +180,12 @@ export interface ImportInput {
   /** The calendars she reads from (EventKit ids) and the same, hashed (EventKeys.cal). */
   picked: ReadonlySet<string>;
   pickedCals: ReadonlySet<string>;
+  /** Calendars she unticked herself (hashed): only their copies are emptied (review I2). */
+  unpickedCals?: ReadonlySet<string>;
+  /** Calendars she made private on Due (hashed). */
+  privateCals?: ReadonlySet<string>;
+  /** Places she has marked in person (lower-case): a location there is in person. */
+  knownPlaces?: ReadonlySet<string>;
   /** The read covered these days (from yesterday). */
   from: ISODate;
   to: ISODate;
@@ -160,17 +218,21 @@ export function planImport(input: ImportInput): ImportPlan {
 
   // One row per event: the same UID in two calendars is one meeting.
   const read = new Map<string, MeetSrc>();
+  const laterSeries: MeetSrc[] = [];
   const counts = new Map<string, number>();
   for (const { event, keys } of input.events) {
     if (!input.picked.has(event.calendarId)) continue;
     counts.set(keys.cal, (counts.get(keys.cal) ?? 0) + 1);
-    const src = srcOf(event, keys);
+    const src = srcOf(event, keys, { knownPlaces: input.knownPlaces, privateCal: input.privateCals?.has(keys.cal) });
     if (!src) continue;
     const day = srcDay(src.startsAt);
     // Read for presence up to READ_DAYS; imported only up to IMPORT_DAYS (unless already here).
-    if (day > importTo && !byId.has(src.id)) continue;
+    if (day > importTo && !byId.has(src.id)) {
+      if (src.recurring && src.uidHash) laterSeries.push(src); // for spotting a series split
+      continue;
+    }
     const have = read.get(src.id);
-    if (!have || rank(src) < rank(have)) read.set(src.id, src);
+    if (!have || better(src, have)) read.set(src.id, src);
   }
 
   const srcs: MeetSrc[] = [];
@@ -185,18 +247,50 @@ export function planImport(input: ImportInput): ImportPlan {
   }
 
   // Not in this read.
+  const missing: MeetSrc[] = [];
   for (const before of byId.values()) {
     if (read.has(before.id) || before.status === "purged") continue;
     const day = srcDay(before.startsAt);
-    const stillPicked = before.cal !== undefined && input.pickedCals.has(before.cal);
-    if (!stillPicked || day < oldest) {
-      // A calendar she no longer reads, or long past: emptied (her meeting rows stay; ticking the
-      // calendar again brings them back, the ids being the same).
+    if (before.cal !== undefined && input.unpickedCals?.has(before.cal)) {
+      // A calendar she unticked herself: emptied (her meeting rows stay; ticking it again brings
+      // them back, the ids being the same). Never for a calendar merely not read this time (its
+      // id changed, or another Mac's): review I2.
       srcs.push(meetsrcTombstone(before));
       continue;
     }
-    // Missing only counts inside what was read, from a calendar that gave events this time.
-    if (day < input.from || day > input.to || (counts.get(before.cal!) ?? 0) === 0 || before.status === "gone") continue;
+    if (day < oldest) {
+      srcs.push(meetsrcTombstone(before));
+      continue;
+    }
+    // Cancelled, declined or replaced: it stays so when it goes (review C1).
+    if (settled(before)) continue;
+    // Missing only counts inside what was read, from a calendar read this time that gave events.
+    if (day < input.from || day > input.to || before.cal === undefined || (counts.get(before.cal) ?? 0) === 0 || before.status === "gone") continue;
+    missing.push(before);
+  }
+
+  // A repeating series edited "this and future" (review I3): the old series' occurrences from the
+  // split on all vanish, and a new series with the same title starts then in the same calendar.
+  // Those are replaced: never shown, never alerted, never "Still on?".
+  const replaced = new Set<string>();
+  const present = [...read.values(), ...laterSeries];
+  const bySeries = new Map<string, MeetSrc[]>();
+  for (const m of missing) if (m.recurring && m.uidHash) bySeries.set(m.uidHash, [...(bySeries.get(m.uidHash) ?? []), m]);
+  for (const [series, gone] of bySeries) {
+    const from = gone.map((g) => srcDay(g.startsAt)).sort()[0]!;
+    const stillLater = present.some((p) => p.uidHash === series && srcDay(p.startsAt) > from);
+    if (stillLater) continue; // one occurrence deleted, the series goes on: only that one is missed
+    const title = titleKey(gone[0]!.title);
+    const successor = present.some(
+      (p) => p.recurring && p.uidHash !== series && p.cal === gone[0]!.cal && titleKey(p.title) === title && srcDay(p.startsAt) >= addDays(from, -1),
+    );
+    if (successor) gone.forEach((g) => replaced.add(g.id));
+  }
+  for (const before of missing) {
+    if (replaced.has(before.id)) {
+      srcs.push({ ...before, status: "replaced" });
+      continue;
+    }
     const missed = (before.missed ?? 0) + 1;
     srcs.push({ ...before, missed: Math.min(missed, MEETSRC_LIMITS.missed), ...(missed >= GONE_AFTER_MISSES ? { status: "gone" as const } : {}) });
   }

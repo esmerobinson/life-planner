@@ -13,7 +13,7 @@ import type { AreaId, ISODate, Meeting, MeetSrc } from "../domain/types";
 
 /** What she fills in: the rest (id, status, dates) is the app's. */
 export type MeetingInput = Pick<Meeting, "title" | "date" | "start" | "how"> &
-  Partial<Pick<Meeting, "end" | "place" | "link" | "people" | "notes" | "travelMin" | "readyMin" | "tz" | "alerts">> & { areaId?: AreaId };
+  Partial<Pick<Meeting, "end" | "place" | "link" | "people" | "notes" | "travelMin" | "readyMin" | "tz" | "alerts" | "privateOnDue">> & { areaId?: AreaId };
 
 /** An edit: a field given as undefined is removed. */
 export type MeetingPatch = Partial<{ [K in keyof MeetingInput]: MeetingInput[K] | undefined }>;

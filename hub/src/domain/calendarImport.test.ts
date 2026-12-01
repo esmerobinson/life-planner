@@ -1,4 +1,4 @@
-import { planImport, srcOf, keySource, UNTITLED, type CalEvent, type EventKeys, type ImportInput } from "./calendarImport";
+import { looksLikePlace, planImport, srcOf, keySource, UNTITLED, type CalEvent, type EventKeys, type ImportInput } from "./calendarImport";
 import { pushPlan } from "./calendarPush";
 import type { Meeting, MeetSrc } from "./types";
 
@@ -121,7 +121,7 @@ describe("one read of her calendars", () => {
   });
 
   it("a calendar she stops reading: its copies are emptied (her meetings come back if she ticks it again)", () => {
-    const plan = planImport(input({ events: [], picked: new Set(), pickedCals: new Set(), existing: [stored(1)] }));
+    const plan = planImport(input({ events: [], picked: new Set(), pickedCals: new Set(), unpickedCals: new Set([CALKEY]), existing: [stored(1)] }));
     expect(plan.srcs).toEqual([{ id: `ek-${hex(1)}`, kind: "ek", status: "purged", createdAt: "2026-11-28" }]);
   });
 
@@ -144,8 +144,8 @@ describe("one read of her calendars", () => {
 describe("an event's calendar copy", () => {
   const k = keys(1);
   it("never its notes: only a https link it carries; a web address as its location is the link", () => {
-    const s = srcOf({ ...ev(1).event, location: "https://meet.example.com/x", link: undefined }, k)!;
-    expect(s.link).toBe("https://meet.example.com/x");
+    const s = srcOf({ ...ev(1).event, location: "https://meet.google.com/abc-defg-hij", link: undefined }, k)!;
+    expect(s.link).toBe("https://meet.google.com/abc-defg-hij");
     expect(s.place).toBeUndefined();
     expect(srcOf({ ...ev(1).event, link: "http://insecure.example.com" }, k)!.link).toBeUndefined();
   });
@@ -161,7 +161,7 @@ describe("an event's calendar copy", () => {
   it("its id: the UID (else EventKit's id), and the occurrence when it repeats", () => {
     expect(keySource({ uid: "u", eventId: "e", recurring: false })).toBe("uid:u");
     expect(keySource({ eventId: "e", recurring: false })).toBe("eid:e");
-    expect(keySource({ uid: "u", eventId: "e", recurring: true, occurrence: "2026-12-03T10:00:00-05:00" })).toBe("uid:u|2026-12-03T10:00:00-05:00");
+    expect(keySource({ uid: "u", eventId: "e", recurring: true, occurrence: "2026-12-03T10:00:00-05:00" })).toBe("uid:u|2026-12-03T15:00:00.000Z");
   });
 });
 
@@ -188,5 +188,123 @@ describe("the Esmeworld calendar holds the meetings made here", () => {
   });
   it("never a meeting further ahead than the days the Mac looks at (it would be made again each time)", () => {
     expect(pushPlan([typed("far", { date: "2029-01-01" })], TODAY).events).toEqual([]);
+  });
+});
+
+// ---- Fix round 1 (review, 1 Dec 2026) ---------------------------------------------------------
+
+describe("fix round 1: cancelled then deleted (C1)", () => {
+  it("a cancelled copy that goes missing stays cancelled: never gone, never Still on?", () => {
+    const cancelled = stored(1, { status: "cancelled" });
+    const once = planImport(input({ events: [ev(2)], existing: [cancelled, stored(2)] }));
+    expect(once.srcs).toEqual([]);
+    const declined = stored(3, { my: "declined" });
+    expect(planImport(input({ events: [ev(2)], existing: [declined, stored(2)] })).srcs).toEqual([]);
+  });
+});
+
+describe("fix round 1: in person only at a real place (C2)", () => {
+  it.each([
+    ["Room 4.02", false],
+    ["Sala 3", false],
+    ["Zoom", false],
+    ["Microsoft Teams Meeting", false],
+    ["https://meet.google.com/abc-defg-hij", false],
+    ["Office", false],
+    ["12 Pretend Street, Springfield", true],
+    ["Rua Inventada 45, Rio", true],
+    ["https://maps.apple.com/?q=Pretend+Clinic", true],
+    ["https://www.google.com/maps/place/Pretend", true],
+  ])("%s → in person %s", (location, want) => {
+    expect(looksLikePlace(location, new Set())).toBe(want);
+  });
+  it("a place she has marked in person before counts, whatever it looks like", () => {
+    expect(looksLikePlace("Pretend Gym", new Set(["pretend gym"]))).toBe(true);
+  });
+  it("the copy says so (inPerson) and keeps the words as its place", () => {
+    const k = keys(1);
+    expect(srcOf({ ...ev(1).event, location: "Room 4.02" }, k)).toMatchObject({ place: "Room 4.02" });
+    expect(srcOf({ ...ev(1).event, location: "Room 4.02" }, k)!.inPerson).toBeUndefined();
+    expect(srcOf({ ...ev(1).event, location: "12 Pretend Street, Springfield" }, k)!.inPerson).toBe(true);
+    expect(srcOf({ ...ev(1).event, location: "Pretend Gym" }, k, { knownPlaces: new Set(["pretend gym"]) })!.inPerson).toBe(true);
+  });
+});
+
+describe("fix round 1: only a known meeting link is kept (privacy)", () => {
+  const k = keys(1);
+  it.each([
+    ["https://zoom.us/j/123", true],
+    ["https://pretend.zoom.us/j/123", true],
+    ["https://meet.google.com/abc-defg-hij", true],
+    ["https://teams.microsoft.com/l/meetup-join/x", true],
+    ["https://teams.live.com/meet/x", true],
+    ["https://facetime.apple.com/join#v=1", true],
+    ["https://pretend.webex.com/meet/x", true],
+    ["https://whereby.com/pretend", true],
+    ["https://docs.example.com/agenda?token=secret", false],
+    ["https://zoom.us.example.com/j/1", false],
+  ])("%s kept: %s", (link, kept) => {
+    expect(srcOf({ ...ev(1).event, link }, k)!.link).toBe(kept ? link : undefined);
+  });
+});
+
+describe("fix round 1: a repeating event's id never depends on the Mac's time zone (I1)", () => {
+  it("the same occurrence read in New York and in Rio has one id", () => {
+    const a = keySource({ uid: "u", eventId: "e", recurring: true, occurrence: "2026-12-03T10:00:00-05:00" });
+    const b = keySource({ uid: "u", eventId: "e", recurring: true, occurrence: "2026-12-03T12:00:00-03:00" });
+    const c = keySource({ uid: "u", eventId: "e", recurring: true, occurrence: "2026-12-03T15:00:00Z" });
+    expect(a).toBe(b);
+    expect(b).toBe(c);
+    expect(keySource({ uid: "u", eventId: "e", recurring: true, occurrence: "2026-12-05" })).toBe("uid:u|2026-12-05");
+  });
+});
+
+describe("fix round 1: a calendar is never emptied by accident (I2)", () => {
+  it("copies of a calendar not read this time (its id changed, another Mac's) are left alone", () => {
+    const plan = planImport(input({ events: [], picked: new Set(), pickedCals: new Set(), existing: [stored(1)] }));
+    expect(plan.srcs).toEqual([]);
+  });
+  it("only one she unticked herself is emptied", () => {
+    const plan = planImport(input({ events: [], picked: new Set(), pickedCals: new Set(), unpickedCals: new Set([CALKEY]), existing: [stored(1)] }));
+    expect(plan.srcs).toEqual([{ id: `ek-${hex(1)}`, kind: "ek", status: "purged", createdAt: "2026-11-28" }]);
+  });
+});
+
+describe("fix round 1: a series split 'this and future' (I3)", () => {
+  const series = (e: { event: CalEvent; keys: EventKeys }, h: string) => ({ ...e, keys: { ...e.keys, uidHash: h.repeat(32) } });
+  const occ = (n: number, day: string, p: Partial<CalEvent> = {}) =>
+    series(ev(n, { uid: "old-series", recurring: true, title: "Pretend class", start: `${day}T10:00:00-05:00`, end: undefined, occurrence: `${day}T15:00:00Z`, ...p }), "a");
+  it("the old series' occurrences from the split on are replaced (no alerts, no Still on?); a lone deleted one is gone", () => {
+    const existing = [occ(1, "2026-12-03"), occ(2, "2026-12-10"), occ(3, "2026-12-17")].map(({ event, keys: k }) => ({ ...srcOf(event, k)!, createdAt: "2026-11-28" }));
+    // Split from the 10th: the old series keeps the 3rd; a new series (new UID) at 11:00 from the 10th.
+    const newer = [series(ev(20, { uid: "new-series", recurring: true, title: "Pretend class", start: "2026-12-10T11:00:00-05:00", end: undefined, occurrence: "2026-12-10T16:00:00Z" }), "b"),
+      series(ev(21, { uid: "new-series", recurring: true, title: "Pretend class", start: "2026-12-17T11:00:00-05:00", end: undefined, occurrence: "2026-12-17T16:00:00Z" }), "b")];
+    const plan = planImport(input({ events: [occ(1, "2026-12-03"), ...newer], existing }));
+    const byId = new Map(plan.srcs.map((s) => [s.id, s]));
+    expect(byId.get(`ek-${hex(2)}`)).toMatchObject({ status: "replaced" });
+    expect(byId.get(`ek-${hex(3)}`)).toMatchObject({ status: "replaced" });
+    expect(byId.has(`ek-${hex(1)}`)).toBe(false);
+  });
+  it("without a new series like it, a missing occurrence is only missed (then gone, asking Still on?)", () => {
+    const existing = [occ(1, "2026-12-03"), occ(2, "2026-12-10")].map(({ event, keys: k }) => ({ ...srcOf(event, k)!, createdAt: "2026-11-28" }));
+    const plan = planImport(input({ events: [occ(1, "2026-12-03")], existing }));
+    expect(plan.srcs).toEqual([expect.objectContaining({ id: `ek-${hex(2)}`, missed: 1, status: "confirmed" })]);
+  });
+});
+
+describe("fix round 1: private on Due by calendar", () => {
+  it("a calendar she marked private: its copies say so", () => {
+    expect(planImport(input({ events: [ev(1)], privateCals: new Set([CALKEY]) })).srcs[0]).toMatchObject({ privateOnDue: true });
+    expect(planImport(input({ events: [ev(1)] })).srcs[0]!.privateOnDue).toBeUndefined();
+  });
+});
+
+describe("fix round 1: one event in two calendars never flip-flops (M4)", () => {
+  it("the same rank: the calendar with the lower key wins, whatever the order read", () => {
+    const a = { ...ev(1, { calendarId: "cal-work" }), keys: { ...keys(1), cal: "ffeeddccbbaa9988" } };
+    const b = ev(1);
+    const both = { picked: new Set([CAL, "cal-work"]), pickedCals: new Set([CALKEY, "ffeeddccbbaa9988"]) };
+    expect(planImport(input({ events: [a, b], ...both })).srcs[0]!.cal).toBe(CALKEY);
+    expect(planImport(input({ events: [b, a], ...both })).srcs[0]!.cal).toBe(CALKEY);
   });
 });

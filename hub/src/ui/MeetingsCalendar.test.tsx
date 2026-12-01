@@ -16,7 +16,7 @@ const SRC2 = "ek-fedcba9876543210fedcba9876543210";
 const at = (d: number, h: number, m = 0) => new Date(2026, 10, d, h, m).toISOString().replace(/\.\d{3}Z$/, "Z");
 const src = (id: string, p: Partial<MeetSrc> = {}): MeetSrc => ({
   id, kind: "ek", status: "confirmed", title: "Pretend check-up", startsAt: at(25, 15), endsAt: at(25, 16), calendar: "Pretend Home",
-  place: "Pretend Clinic", myResponse: "accepted", createdAt: TODAY, ...p,
+  place: "Pretend Clinic", inPerson: true, myResponse: "accepted", createdAt: TODAY, ...p,
 });
 const stub = (srcId: string, p: Partial<Meeting> = {}): Meeting =>
   ({ id: `m-${srcId}`, src: { table: "meetsrc", id: srcId }, areaId: "admin", status: "on", createdAt: TODAY, updatedAt: 1, ...p }) as Meeting;
@@ -96,7 +96,7 @@ describe("Home: meetings from her calendar", () => {
 
 describe("Home: invites she hasn't answered", () => {
   beforeEach(async () => {
-    await db.meetsrc.put(src(SRC, { title: "Pretend sync", myResponse: "needsAction", place: undefined, link: "https://meet.example.com/x", startsAt: at(26, 10), endsAt: at(26, 10, 30) }));
+    await db.meetsrc.put(src(SRC, { title: "Pretend sync", myResponse: "needsAction", place: undefined, inPerson: undefined, link: "https://meet.example.com/x", startsAt: at(26, 10), endsAt: at(26, 10, 30) }));
     await db.suggestions.put(invite(SRC));
   });
 
@@ -217,18 +217,48 @@ describe("asking for her calendars, kindly", () => {
     const u = user();
     renderApp("/reminders", TODAY);
     const card = await screen.findByRole("region", { name: "Calendars" });
-    const home = await within(card).findByRole("checkbox", { name: /Pretend Home/ });
+    const home = await within(card).findByRole("checkbox", { name: /^Pretend Home/ });
     expect(home).toBeChecked();
-    expect(within(card).getByRole("checkbox", { name: /Pretend Holidays/ })).not.toBeChecked();
-    expect(within(card).getByRole("checkbox", { name: /Esmeworld/ })).toBeDisabled();
+    expect(within(card).getByRole("checkbox", { name: /^Pretend Holidays/ })).not.toBeChecked();
+    expect(within(card).getByRole("checkbox", { name: /^Esmeworld/ })).toBeDisabled();
     expect(card).toHaveTextContent("Meetings you add in Esmeworld go into the \"Esmeworld\" calendar.");
     await u.click(home);
-    await waitFor(() => expect(JSON.parse(localStorage.getItem(CALENDAR_SETTINGS_KEY)!).picked).toEqual(["cal-work"]));
+    await waitFor(() => expect(JSON.parse(localStorage.getItem(CALENDAR_SETTINGS_KEY)!).off).toEqual(["iCloud|Pretend Home"]));
+    // Private on Due, per calendar (off unless she ticks it).
+    const work = within(card).getByRole("checkbox", { name: "Private on Due: Pretend Work" });
+    expect(work).not.toBeChecked();
+    await u.click(work);
+    await waitFor(() => expect(JSON.parse(localStorage.getItem(CALENDAR_SETTINGS_KEY)!).private).toEqual(["Google|Pretend Work"]));
   });
 
   it("not on the Mac: no Calendars card", async () => {
     renderApp("/reminders", TODAY);
     await screen.findByRole("heading", { level: 1 });
     expect(screen.queryByRole("region", { name: "Calendars" })).toBeNull();
+  });
+});
+
+describe("fix round 1: Private on Due in the panel", () => {
+  it("a meeting can be private on Due (Due only says Meeting)", async () => {
+    const u = user();
+    await db.meetings.put({ id: "m-typed", title: "Pretend therapy", date: TODAY, start: "17:00", how: "call", areaId: "admin", status: "on", createdAt: TODAY } as Meeting);
+    renderApp("/", TODAY);
+    await u.click(await within(await section()).findByRole("button", { name: "Pretend therapy" }));
+    const panel = await screen.findByRole("complementary", { name: "Pretend therapy" });
+    const box = within(panel).getByRole("checkbox", { name: /Private on Due/ });
+    expect(box).not.toBeChecked();
+    await u.click(box);
+    await u.click(within(panel).getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect((await db.meetings.get("m-typed"))!.privateOnDue).toBe(true));
+  });
+
+  it("an imported meeting from a private calendar shows it ticked", async () => {
+    const u = user();
+    await db.meetsrc.put(src(SRC, { privateOnDue: true }));
+    await db.meetings.put(stub(SRC));
+    renderApp("/", TODAY);
+    await u.click(await within(await section()).findByRole("button", { name: "Pretend check-up" }));
+    const panel = await screen.findByRole("complementary", { name: "Pretend check-up" });
+    expect(within(panel).getByRole("checkbox", { name: /Private on Due/ })).toBeChecked();
   });
 });

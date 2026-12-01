@@ -1,6 +1,5 @@
-import {
-  GOOD_MEETSRC, GOOD_SUGGESTION, INVALID_MEETSRC, INVALID_SUGGESTIONS, SRC_ID, VALID_MEETSRC, VALID_SUGGESTIONS,
-} from "../../../sync/shared/meetsrcRows";
+import { GOOD_MEETSRC, INVALID_MEETSRC, SRC_ID, VALID_MEETSRC } from "../../../sync/shared/meetsrcRows";
+import { GOOD_SUGGESTION, INVALID_SUGGESTIONS, VALID_SUGGESTIONS } from "../../../sync/shared/suggestionRows";
 import { VIEW_CASES } from "../../../sync/shared/meetingViewCases";
 import { meetingRows, meetingView, overridesOf, upcomingMeetings } from "./meetings";
 import { meetingIdOf, suggestionIdOf, validMeetsrc } from "./meetsrc";
