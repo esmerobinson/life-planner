@@ -1,10 +1,10 @@
-// KNOWN BUG (restore-safe review I3, outside the journal; to be filed in bugs.md): tasks and
-// goals have the same overwrite after a Replace as bug #31 had for the journal. She improves a
-// task's (or goal's) notes after a backup (synced), turns sync off, Replaces with the older
-// backup, edits that task, and turns sync on: her edit gets a fresh stamp on the same shared row,
-// so the newer notes are gone from every device. A new device id can't help here: these rows
-// are shared by every device, not one per device.
-// `it.fails`: these pass while the bug is there; when it is fixed they fail, and become `it`.
+// Bug #50 (restore-safe review I3): tasks and goals had the same overwrite after a Replace as bug
+// #31 had for the journal. She improves a task's (or goal's) notes after a backup (synced), turns
+// sync off, Replaces with the older backup, edits that task, and turns sync on: her edit got a
+// fresh stamp on the same shared row, so the newer notes were gone from every device. A new
+// device id can't help here: these rows are shared by every device, not one per device.
+// Fixed (housekeeping 1 Dec, data/restoreBase.ts): restored rows wait for the pull after the
+// Replace and are merged with the server's newer copy. These were `it.fails` until then.
 // Fictional words only; fake server only.
 
 import Dexie from "dexie";
@@ -52,7 +52,7 @@ async function story(make: () => Promise<string>, edit: (id: string, notes: stri
   for (const d of [db, phone]) expect(JSON.stringify(await read(d, id))).toContain("Pretend newer notes");
 }
 
-it.fails("a task: Replace an older backup, edit it offline, sync on: the newer notes are kept somewhere", async () => {
+it("a task: Replace an older backup, edit it offline, sync on: the newer notes are kept somewhere", async () => {
   await story(
     async () => (await createItem({ kind: "task", title: "Pretend task", areaId: "writing", priority: 2, notes: "Pretend first notes" }, TODAY)).id,
     (id, notes) => updateItem(id, { notes }, TODAY),
@@ -60,7 +60,7 @@ it.fails("a task: Replace an older backup, edit it offline, sync on: the newer n
   );
 });
 
-it.fails("a goal: Replace an older backup, edit it offline, sync on: the newer notes are kept somewhere", async () => {
+it("a goal: Replace an older backup, edit it offline, sync on: the newer notes are kept somewhere", async () => {
   await story(
     async () => (await createGoal({ title: "Pretend goal", areaId: "writing", kind: "practice", notes: "Pretend first notes" }, TODAY)).id,
     (id, notes) => updateGoal(id, { notes }, TODAY),
