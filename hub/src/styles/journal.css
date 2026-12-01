@@ -1152,3 +1152,14 @@ button.wb-dot.now {
 .journal-write-actions {
   justify-content: space-between;
 }
+
+/* The Claude inbox (inbox/, FreeformWork.tsx): "Added by Claude" on an entry Claude added, and
+   the line about entries that couldn't be added. NEW and undecided, so placeholders (magenta
+   outline, system font); wording and placement provisional (freeformWording.ts). */
+.inbox-added-by,
+.inbox-problems {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  outline: 2px solid var(--placeholder);
+  outline-offset: 2px;
+}

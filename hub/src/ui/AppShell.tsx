@@ -26,6 +26,7 @@ import { isSearchShortcut, SearchDialog } from "./SearchDialog";
 import { useHubData } from "./useHubData";
 import { syncController } from "../sync";
 import { togetherRunner } from "../together/runner";
+import { inboxRunner } from "../inbox/runner";
 import { FarmProvider } from "../farm/FarmContext";
 import { Nook } from "../farm/Nook";
 import { ErrorGuard } from "./ErrorGuard";
@@ -126,6 +127,8 @@ export function AppShell() {
   useEffect(() => syncController.start({ onSynced: () => void changed() }), [changed]);
   // The Together link copies after each finished sync run (only on a device signed in to it).
   useEffect(() => togetherRunner.start(syncController), []);
+  // The Claude inbox: entries Claude dropped are filed after each finished sync run (inbox/runner.ts).
+  useEffect(() => inboxRunner.start(syncController), []);
 
   // The shell's Undo line (fix round 1, I-2): e.g. after a project lost its sessions.
   const [undoNote, setUndoNote] = useState<UndoNote | null>(null);

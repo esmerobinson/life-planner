@@ -2,6 +2,7 @@
 // Design session places and styles it). Kept in one place so it is easy to list and change.
 
 import { MAX_FREEFORM_TEXT, MAX_FREEFORM_TITLE } from "../../journal/freeform";
+import { INBOX_DAYS_BACK } from "../../inbox/drop";
 
 export const FREEFORM_WORDS = {
   /** The control on the tab that opens the form. */
@@ -34,4 +35,22 @@ export const FREEFORM_WORDS = {
   deleteYes: "Delete it",
   deleteNo: "Keep it",
   deleteProblem: "That didn't delete. Try again.",
+  /** On an entry Claude added through the inbox (inbox/): stays after she edits it. */
+  addedByClaude: "Added by Claude",
+  /** Entries Claude sent that couldn't be added (kept, never lost): one line, then one per entry. */
+  inboxProblems: (n: number) => `Claude sent ${n === 1 ? "an entry" : `${n} entries`} that couldn't be added.`,
+  /** Why, per entry (inbox/drop.ts DropProblem), with the day it was sent. */
+  inboxProblem: (reason: string, sent: string) => `Sent ${sent}: ${INBOX_REASONS[reason] ?? "something in it isn't right"}.`,
 } as const;
+
+const INBOX_REASONS: Record<string, string> = {
+  cannot_open: "it couldn't be opened",
+  bad_shape: "it isn't in the right form",
+  bad_date: "its day isn't a real day",
+  future_date: "its day hasn't happened yet",
+  too_old: `its day is more than ${INBOX_DAYS_BACK} days ago`,
+  no_title: "it has no title",
+  title_too_long: `its title is longer than ${MAX_FREEFORM_TITLE} characters`,
+  no_text: "it has no words",
+  text_too_long: `it is longer than ${MAX_FREEFORM_TEXT.toLocaleString("en-GB")} characters`,
+};
