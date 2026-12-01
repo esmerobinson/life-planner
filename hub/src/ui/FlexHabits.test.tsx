@@ -67,9 +67,12 @@ describe("the side panel: changing how it repeats keeps its history", () => {
   it("says how it repeats; switch to set days and back to N a week", async () => {
     const h = await weekly({ doneDates: ["2026-11-21"] });
     renderApp("/area/art", WED);
-    await userEvent.click(await screen.findByRole("button", { name: "Pretend art session" }));
+    // Opened from its strip in Habits (the page's lists fill in as their reads land; a bare
+    // title search could meet it in two places for a moment: load flake, housekeeping 1 Dec).
+    const habits = await screen.findByRole("region", { name: "Habits" });
+    await userEvent.click(await within(habits).findByRole("button", { name: "Pretend art session" }));
     const panel = await screen.findByRole("complementary", { name: "Pretend art session" });
-    expect(within(panel).getByText(/Repeats once a week, any day/)).toBeInTheDocument();
+    expect(await within(panel).findByText(/Repeats once a week, any day/)).toBeInTheDocument();
 
     await userEvent.click(within(panel).getByRole("button", { name: "Change how it repeats" }));
     await userEvent.click(within(panel).getByRole("button", { name: "On these days" }));
@@ -99,7 +102,8 @@ describe("the side panel: changing how it repeats keeps its history", () => {
   it("Cancel changes nothing", async () => {
     const h = await weekly();
     renderApp("/area/art", WED);
-    await userEvent.click(await screen.findByRole("button", { name: "Pretend art session" }));
+    const habits = await screen.findByRole("region", { name: "Habits" });
+    await userEvent.click(await within(habits).findByRole("button", { name: "Pretend art session" }));
     const panel = await screen.findByRole("complementary", { name: "Pretend art session" });
     await userEvent.click(within(panel).getByRole("button", { name: "Change how it repeats" }));
     await userEvent.selectOptions(within(panel).getByLabelText("Times a week"), "3");

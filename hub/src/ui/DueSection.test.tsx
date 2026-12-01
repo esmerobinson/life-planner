@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
@@ -43,7 +43,8 @@ describe("Reminders in Due", () => {
     await userEvent.click(s.getByRole("button", { name: `${DUE_WORDS.toggle}: Off` }));
     await vi.waitFor(async () => expect(await stored()).toMatchObject({ id: "due", on: true, timeZone: "America/New_York", plan: "09:00" }));
     expect(await db.pending.get(["prefs", "due"])).toBeTruthy();
-    expect(s.getByRole("button", { name: `${DUE_WORDS.toggle}: On` })).toBeInTheDocument();
+    // The page shows what is stored (read live): it follows the row a moment after it is written.
+    expect(await s.findByRole("button", { name: `${DUE_WORDS.toggle}: On` })).toBeInTheDocument();
   });
 
   it("the times, the lead and the time zone are saved", async () => {
@@ -87,12 +88,15 @@ describe("Reminders in Due", () => {
     const s = await section();
     await userEvent.selectOptions(s.getByLabelText(DUE_WORDS.where), "here");
     await vi.waitFor(async () => expect(await stored()).toMatchObject({ place: "here", lat: 40.7, lon: -74 }));
-    expect(s.getByLabelText(DUE_WORDS.where)).toHaveValue("here");
+    // The page shows what is stored (read live), a moment after it is written: wait for it, so the
+    // next choice is a real change (load flake, housekeeping 1 Dec).
+    await waitFor(() => expect(s.getByLabelText(DUE_WORDS.where)).toHaveValue("here"));
 
     getCurrentPosition.mockImplementation(((_ok: PositionCallback, fail: PositionErrorCallback) =>
       fail({ code: 1, message: "denied" } as GeolocationPositionError)) as never);
     await userEvent.selectOptions(s.getByLabelText(DUE_WORDS.where), "london");
     await vi.waitFor(async () => expect((await stored())?.place).toBe("london"));
+    await waitFor(() => expect(s.getByLabelText(DUE_WORDS.where)).toHaveValue("london"));
     await userEvent.selectOptions(s.getByLabelText(DUE_WORDS.where), "here");
     expect(await s.findByText(DUE_WORDS.locationFailed)).toBeInTheDocument();
     expect(await stored()).toMatchObject({ place: "london", lat: 51.5074 });
@@ -124,7 +128,8 @@ describe("Reminders in Due", () => {
     await userEvent.click(s.getByRole("button", { name: DUE_WORDS.addLine }));
     await userEvent.type(s.getByLabelText(DUE_WORDS.newLine), "Second pretend line{Enter}");
     await vi.waitFor(async () => expect((await stored())?.lines).toEqual(["Pretend you can", "Second pretend line"]));
-    expect(within(s.getByRole("list", { name: DUE_WORDS.linesHeading })).getAllByRole("listitem")).toHaveLength(2);
+    // The list shows what is stored (read live), a moment after it is written (load flake, 1 Dec).
+    await waitFor(() => expect(within(s.getByRole("list", { name: DUE_WORDS.linesHeading })).getAllByRole("listitem")).toHaveLength(2));
     await userEvent.click(s.getByRole("button", { name: "Remove line: Pretend you can" }));
     await vi.waitFor(async () => expect((await stored())?.lines).toEqual(["Second pretend line"]));
   });
@@ -197,7 +202,8 @@ describe("Reminders in Due", () => {
     await db.prefs.put(duePrefsRow({ ...DEFAULT_DUE_PREFS, on: true, review: "22:00", lines: ["Already here"] }));
     renderPage();
     const s = await section();
-    expect(s.getByRole("button", { name: `${DUE_WORDS.toggle}: On` })).toBeInTheDocument();
+    // The page shows what is stored (read live): it follows the row a moment after it is written.
+    expect(await s.findByRole("button", { name: `${DUE_WORDS.toggle}: On` })).toBeInTheDocument();
     expect(s.getByLabelText(DUE_WORDS.review)).toHaveValue("22:00");
     expect(s.getByText("Already here")).toBeInTheDocument();
   });
