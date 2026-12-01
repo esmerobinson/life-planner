@@ -114,6 +114,12 @@ export interface Item {
    * last, at most MAX_DID_GONE. An older app version keeps it as it is.
    */
   didPhotosGone?: string[];
+  /**
+   * Content planning (1 Dec 2026): the content card (domain/content.ts) this to-do is for, e.g.
+   * "Film the projection piece", or the card's own "Post: …" reminder. An older app version keeps
+   * it as it is (its validator ignores fields it doesn't know, and it spreads rows when it writes them).
+   */
+  contentId?: string;
   createdAt: ISODate;
   touchedAt: ISODate;
   source?: { kind: SourceKind; key: string };

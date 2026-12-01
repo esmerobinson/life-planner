@@ -18,6 +18,7 @@ import { validFile, validGoal, validItem, validJournal } from "./validate";
 import { validFarm } from "../farm/state";
 import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
+import { validContent } from "../domain/content";
 
 /** The synced tables, each with the row check other devices apply and its name in messages. */
 const TRACKED_TABLES: Record<string, { valid: (r: unknown) => boolean; noun: string }> = {
@@ -28,6 +29,7 @@ const TRACKED_TABLES: Record<string, { valid: (r: unknown) => boolean; noun: str
   farm: { valid: validFarm, noun: "farm change" },
   prefs: { valid: validPrefs, noun: "setting" },
   meetings: { valid: validMeeting, noun: "meeting" },
+  content: { valid: validContent, noun: "content card" },
 };
 const TRACKED = new Set(Object.keys(TRACKED_TABLES));
 const PENDING = "pending";
