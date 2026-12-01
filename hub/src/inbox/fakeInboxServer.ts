@@ -49,7 +49,9 @@ export class FakeInboxServer {
       case "/v1/inbox/drop": {
         const d = body as { id: string; kid: string; epk: string; iv: string; ct: string };
         if (!this.keys.some((k) => k.kid === d.kid)) return reply(400, { error: "unknown_key" });
-        if (this.drops.has(d.id)) return reply(200, { id: d.id, state: this.drops.get(d.id)!.state });
+        const have = this.drops.get(d.id);
+        // As the Worker: the same drop again (or any, once filed) is fine; another under its id isn't.
+        if (have) return have.state === "filed" || have.body?.ct === d.ct ? reply(200, { id: d.id, state: have.state }) : reply(409, { error: "drop_exists" });
         this.drops.set(d.id, { id: d.id, kid: d.kid, body: { v: 1, kid: d.kid, epk: d.epk, iv: d.iv, ct: d.ct }, state: "waiting", sentAt: this.now() });
         return reply(201, { id: d.id, state: "waiting" });
       }

@@ -71,6 +71,46 @@ it("sends nothing when one entry fails the checks", async () => {
   expect(inbox.drops.size).toBe(0);
 });
 
+describe("sending the same file again never duplicates (review 3)", () => {
+  const three = () =>
+    entriesFile([1, 2, 3].map((n) => ({ date: todayISO(), title: `Pretend ${n}`, text: `Pretend words ${n}` })));
+
+  it("a run stopped halfway (inbox full) picks up where it stopped", async () => {
+    const file = three();
+    let drops = 0;
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith("/v1/inbox/drop") && ++drops === 2) {
+        return new Response(JSON.stringify({ error: "inbox_full" }), { status: 409 });
+      }
+      return inbox.fetch(input, init);
+    });
+    expect(await main(["send", file, "--config", config])).toBe(1);
+    expect(inbox.drops.size).toBe(1);
+    vi.stubGlobal("fetch", inbox.fetch);
+    expect(await main(["send", file, "--config", config])).toBe(0);
+    expect(inbox.drops.size).toBe(3);
+    expect(await main(["send", file, "--config", config])).toBe(0); // all of it again: nothing new
+    expect(inbox.drops.size).toBe(3);
+  });
+
+  it("an answer lost after the server took the drop: the retry uses the same id", async () => {
+    const file = three();
+    let drops = 0;
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+      const res = await inbox.fetch(input, init);
+      if (String(input).endsWith("/v1/inbox/drop") && ++drops === 1) throw new TypeError("pretend connection reset");
+      return res;
+    });
+    expect(await main(["send", file, "--config", config])).toBe(1);
+    expect(inbox.drops.size).toBe(1); // it did arrive
+    vi.stubGlobal("fetch", inbox.fetch);
+    expect(await main(["send", file, "--config", config])).toBe(0);
+    expect(inbox.drops.size).toBe(3);
+    const ids = JSON.parse(readFileSync(join(dir, "inbox-sent.json"), "utf8")).map((l: { id: string }) => l.id);
+    expect(new Set(ids)).toEqual(new Set(inbox.drops.keys()));
+  });
+});
+
 it("a changed inbox key stops it until --new-key-ok", async () => {
   const one = entriesFile([{ date: todayISO(), title: "Pretend", text: "Pretend" }]);
   expect(await main(["send", one, "--config", config])).toBe(0);
@@ -79,6 +119,7 @@ it("a changed inbox key stops it until --new-key-ok", async () => {
   expect(await main(["send", one, "--config", config])).toBe(1);
   expect(out.join("\n")).toContain("The inbox key changed");
   expect(inbox.drops.size).toBe(1);
-  expect(await main(["send", one, "--config", config, "--new-key-ok"])).toBe(0);
+  const another = entriesFile([{ date: todayISO(), title: "Pretend another", text: "Pretend" }]);
+  expect(await main(["send", another, "--config", config, "--new-key-ok"])).toBe(0);
   expect(inbox.drops.size).toBe(2);
 });

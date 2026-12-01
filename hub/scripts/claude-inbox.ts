@@ -18,7 +18,8 @@
 //     "ip": "203.0.113.7"   (optional: connect to this address instead of looking the host up;
 //                            TLS still checks the certificate for the host in serverUrl) }
 // Next to it the script keeps inbox-keys.json (key ids it has sealed to, so a changed key is
-// noticed) and inbox-sent.json (what it sent: drop id, day, title; for `status`).
+// noticed) and inbox-sent.json (each drop: id, entry hash, day, title, sending/sent; for `status`,
+// and so sending the same file again, after a stop or a lost answer, never sends an entry twice).
 
 import { createHash, randomBytes } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,7 +27,7 @@ import { request } from "node:https";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchInboxKey, inboxStatus, InboxError, sendEntries, type EntryToSend, type InboxConfig } from "../src/inbox/sender";
+import { fetchInboxKey, inboxStatus, InboxError, sendEntries, type EntryToSend, type InboxConfig, type SendLedger } from "../src/inbox/sender";
 
 export interface ScriptConfig extends InboxConfig {
   ip?: string;
@@ -101,6 +102,18 @@ export function readEntries(path: string): EntryToSend[] {
   return raw as EntryToSend[];
 }
 
+/** One line of inbox-sent.json: a drop this script sent (or is sending) and what it was. */
+interface SentRecord {
+  id: string;
+  /** entryHash of its day, title and words: the same entry again reuses this drop. */
+  hash: string;
+  server: string;
+  date: string;
+  title: string;
+  at: number;
+  state: "sending" | "sent";
+}
+
 async function send(cfg: ScriptConfig, configPath: string, file: string, newKeyOk: boolean): Promise<void> {
   const entries = readEntries(file);
   const f = fetcherFor(cfg);
@@ -115,11 +128,27 @@ async function send(cfg: ScriptConfig, configPath: string, file: string, newKeyO
       "key_changed",
     );
   }
-  const { kid, sent } = await sendEntries(cfg, entries, f);
-  if (!seen.includes(kid)) writePrivate(keysPath, [...seen, kid]);
+  if (!seen.includes(key.kid)) writePrivate(keysPath, [...seen, key.kid]);
+  // The ledger (review 3): each drop is written down BEFORE it is sent and marked accepted the
+  // moment the server takes it, so a run that stops halfway (inbox full, network) or loses an
+  // answer is simply run again with the same file: nothing is sent twice.
   const logPath = join(dirname(configPath), "inbox-sent.json");
-  const log = readJson<{ id: string; date: string; title: string; at: number }[]>(logPath, []);
-  writePrivate(logPath, [...log, ...sent.map((s) => ({ id: s.id, date: s.date, title: s.title, at: Date.now() }))]);
+  const log = readJson<SentRecord[]>(logPath, []);
+  const ledger: SendLedger = {
+    find: (hash) => {
+      const r = log.find((l) => l.hash === hash && l.server === cfg.serverUrl);
+      return r ? { id: r.id, accepted: r.state === "sent" } : undefined;
+    },
+    sending: ({ id, hash, entry }) => {
+      log.push({ id, hash, server: cfg.serverUrl, date: entry.date, title: entry.title, at: Date.now(), state: "sending" });
+      writePrivate(logPath, log);
+    },
+    accepted: (id) => {
+      for (const l of log) if (l.id === id) l.state = "sent";
+      writePrivate(logPath, log);
+    },
+  };
+  const { kid, sent } = await sendEntries(cfg, entries, f, { ledger });
   for (const s of sent) console.log(`sent ${s.id}  ${s.date}  ${s.title}  (${s.state})`);
   console.log(`${sent.length} sent to key ${kid}. They are filed when one of Esme's devices with the journal unlocked next syncs.`);
 }

@@ -81,9 +81,31 @@ export function entryProblems(entries: unknown, today: ISODate = todayISO()): st
   return out;
 }
 
-/** Seals and sends each entry as its own drop, in order. Stops at the first refusal. */
+/** What makes two entries the same entry (hex SHA-256 of its day, title and words). */
+export async function entryHash(e: EntryToSend): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([e.date, e.title, e.text])));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Where the sender records each drop as it goes (review 3), so sending the same file again never
+ * makes a second copy: an entry already recorded keeps its drop id; one the server accepted is
+ * not sent again; one whose answer was lost is sent again under the SAME id (the server then
+ * says it has it).
+ */
+export interface SendLedger {
+  find(hash: string): { id: string; accepted: boolean } | undefined;
+  /** Recorded BEFORE it is sent (a lost answer is then a retry with the same id). */
+  sending(rec: { id: string; hash: string; entry: EntryToSend }): void;
+  accepted(id: string): void;
+}
+
+/**
+ * Seals and sends each entry as its own drop, in order. Stops at the first refusal or network
+ * failure; with a ledger, running it again picks up exactly where it stopped.
+ */
 export async function sendEntries(
-  cfg: InboxConfig, entries: EntryToSend[], f: Fetch, opts: { now?: () => number; today?: ISODate } = {},
+  cfg: InboxConfig, entries: EntryToSend[], f: Fetch, opts: { now?: () => number; today?: ISODate; ledger?: SendLedger } = {},
 ): Promise<{ kid: string; sent: SentDrop[] }> {
   const problems = entryProblems(entries, opts.today);
   if (problems.length) throw new InboxError(`Nothing sent. ${problems.join("; ")}`, "invalid_entries");
@@ -91,15 +113,32 @@ export async function sendEntries(
   const now = opts.now ?? Date.now;
   const sent: SentDrop[] = [];
   for (const e of entries) {
-    const id = newDropId();
+    const hash = await entryHash(e);
+    const known = opts.ledger?.find(hash);
+    if (known?.accepted) {
+      sent.push({ id: known.id, date: e.date, title: e.title, state: "sent before" });
+      continue;
+    }
+    const id = known?.id ?? newDropId();
+    if (!known) opts.ledger?.sending({ id, hash, entry: e });
     const payload: DropPayload = { v: 1, date: e.date as ISODate, title: e.title, text: e.text, sentAt: now() };
     const drop = await sealDrop(key.pub, id, payload);
     if (drop.kid !== key.kid) throw new InboxError("The server's key id doesn't match its key.", "kid_mismatch");
-    const { status, json } = await call(cfg, f, "/v1/inbox/drop", drop);
-    if (status !== 201 && status !== 200) {
+    let answer: { status: number; json: Record<string, unknown> };
+    try {
+      answer = await call(cfg, f, "/v1/inbox/drop", drop);
+    } catch {
+      throw new InboxError(`Drop ${sent.length + 1} got no answer (network); run the same file again to retry it under the same id.`, "network");
+    }
+    const { status, json } = answer;
+    // A retry of an id it recorded: the server already holds a drop under it (an earlier attempt
+    // whose answer was lost). Random 128-bit ids are only ever ours, so that IS this entry.
+    const alreadyThere = known !== undefined && status === 409 && json.error === "drop_exists";
+    if (status !== 201 && status !== 200 && !alreadyThere) {
       throw new InboxError(`Drop ${sent.length + 1} was refused (${status} ${String(json.error ?? "")}); ${sent.length} sent before it.`, String(json.error ?? status));
     }
-    sent.push({ id, date: e.date, title: e.title, state: String(json.state ?? "waiting") });
+    opts.ledger?.accepted(id);
+    sent.push({ id, date: e.date, title: e.title, state: alreadyThere ? "sent before" : String(json.state ?? "waiting") });
   }
   return { kid: key.kid, sent };
 }
