@@ -17,7 +17,7 @@ import { renderApp } from "../test/renderApp";
 import { SignInGate } from "./SignInGate";
 import {
   CANT_CHECK, CHANGE_REFUSED, CONFIRM_ADDRESS_BUTTON, JOURNAL_PASSWORD_LINE, NOT_CURRENT_PASSWORD, PASSWORD_CHANGED, SIGNED_OUT, SIGNED_OUT_NO_SECRET, SIGNED_OUT_PLAIN,
-  SIGNED_OUT_UNCHECKED, SIGN_OUT_LINE, WAIT_FOR_SAVE,
+  PASSWORD_DIDNT_MATCH, SIGNED_OUT_JOURNAL_OPEN, SIGN_OUT_LINE, TYPE_PASSWORD_TO_SIGN_OUT, WAIT_FOR_SAVE,
   SKIP_BUTTON, SyncPage, USERNAME_MISSING, WRONG_PASSWORD, signedInAs,
 } from "./SyncPage";
 import { TogetherBox } from "./together/TogetherBox";
@@ -355,7 +355,13 @@ describe("the Sync page when signed in", () => {
     expect(out).toHaveAttribute("method", "post");
     expect(within(out).getByLabelText("Password")).toHaveAttribute("autocomplete", "current-password");
     expect(out.querySelector('input[autocomplete="username"]')).toHaveValue(USERNAME);
-    await user.click(await screen.findByRole("button", { name: "Sign out" }));
+    // No password typed: Sign out asks for it (nothing changes); the other button only stops sync.
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(TYPE_PASSWORD_TO_SIGN_OUT)).toBeInTheDocument();
+    expect(await getMeta(db, "token")).toBe(token);
+    const plain = within(out).getByRole("button", { name: "Sign out without locking my journal" });
+    expect(plain).toHaveAttribute("type", "button"); // never a submit: no password goes with it
+    await user.click(plain);
     expect(await screen.findByText(SIGNED_OUT_PLAIN)).toBeInTheDocument(); // no journal open here
     expect(await getMeta(db, "token")).toBeUndefined();
     expect(await db.items.get("keep")).toBeTruthy();
@@ -499,7 +505,7 @@ describe("fix round 1 (security review)", () => {
     expect(screen.queryByRole("form", { name: "Sign in" })).toBeNull();
   });
 
-  it("fix round 2: Sign out without her password stops sync but leaves the journal open, and says why", async () => {
+  it("a wrong password in Sign out signs nothing out: the form stays as it was (no successful submit), and says so; the other button signs out without locking", async () => {
     const user = userEvent.setup();
     const server = new FakeSyncServer(token);
     const first = gate(server);
@@ -509,12 +515,46 @@ describe("fix round 1 (security review)", () => {
     first.view.unmount();
     render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
     const out = await screen.findByRole("form", { name: "Sign out" });
-    await user.type(within(out).getByLabelText("Password"), "fake-not-her-password");
+    const field = within(out).getByLabelText("Password");
+    await user.type(field, "fake-not-her-password");
     await user.click(within(out).getByRole("button", { name: "Sign out" }));
-    expect(await screen.findByText(SIGNED_OUT_UNCHECKED, {}, { timeout: 8000 })).toBeInTheDocument();
-    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await screen.findByText(PASSWORD_DIDNT_MATCH, {}, { timeout: 8000 })).toBeInTheDocument();
+    // Nothing changed, and the very same form is still there with what she typed (a browser
+    // sees a failed submit, not a successful one, so it doesn't offer to save it).
+    expect(screen.getByRole("form", { name: "Sign out" })).toBe(out);
+    expect(field).toBeInTheDocument();
+    expect(field).toHaveValue("fake-not-her-password");
+    expect(screen.queryByRole("form", { name: "Sign in" })).toBeNull();
+    expect(await getMeta(db, "token")).toBe(token);
     expect(await loadJournalKey(db)).toBeTruthy();
     expect(await db.syncMeta.get("journalSignedOutSeal")).toBeUndefined();
+
+    // "Sign out without locking my journal": sync stops, the journal stays as it is, said plainly.
+    await user.click(within(out).getByRole("button", { name: "Sign out without locking my journal" }));
+    expect(await screen.findByText(SIGNED_OUT_JOURNAL_OPEN)).toBeInTheDocument();
+    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await loadJournalKey(db)).toBeTruthy();
+  }, 30_000);
+
+  it("the right password after a wrong one signs out and seals", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const first = gate(server);
+    await signIn(user);
+    await screen.findByText(APP, {}, { timeout: 8000 });
+    await waitFor(async () => expect(await loadJournalKey(db)).toBeTruthy(), { timeout: 8000 });
+    first.view.unmount();
+    render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
+    const out = await screen.findByRole("form", { name: "Sign out" });
+    const field = within(out).getByLabelText("Password");
+    await user.type(field, "fake-not-her-password");
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    await screen.findByText(PASSWORD_DIDNT_MATCH, {}, { timeout: 8000 });
+    await user.clear(field);
+    await user.type(field, PASSWORD);
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(SIGNED_OUT, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(await loadJournalKey(db)).toBeUndefined();
   }, 30_000);
 
   it("fix round 2, C1: password reset on the server, Sign in again on a device without S, then Sign out: the current password still opens everything", async () => {

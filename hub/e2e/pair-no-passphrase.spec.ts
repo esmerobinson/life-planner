@@ -277,7 +277,7 @@ test("a fresh Sync page visit shows a code with no passphrase; the phone scans i
   await b.page.getByRole("button", { name: "Hide" }).click();
   // Sign out with the password seals the journal here (simple sign-in, fix round 2).
   await b.page.getByRole("form", { name: "Sign out" }).getByLabel("Password", { exact: true }).fill(PASS);
-  await b.page.getByRole("button", { name: "Sign out" }).click();
+  await b.page.getByRole("button", { name: "Sign out", exact: true }).click();
   await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible();
   const token = await b.page.evaluate(async () => {
     const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);

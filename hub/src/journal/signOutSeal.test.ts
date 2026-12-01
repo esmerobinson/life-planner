@@ -40,9 +40,17 @@ describe("Sign out's journal seal", () => {
     await syncsWith(PASS);
     await openWithSecret();
     expect(await sealJournalForSignOut(db, "")).toBe("unchecked");
-    expect(await sealJournalForSignOut(db, "fake-not-her-password")).toBe("unchecked");
+    expect(await sealJournalForSignOut(db, "fake-not-her-password")).toBe("wrong");
     expect(await loadJournalKey(db)).toBeTruthy();
     expect(await db.syncMeta.get(SIGNED_OUT_SEAL_META)).toBeUndefined();
+  });
+
+  it("no journal open here: a password that isn't this device's is still 'wrong', and nothing is dropped", async () => {
+    await syncsWith(PASS);
+    await db.syncMeta.put({ key: JOURNAL_PENDING_WRAP_META, value: { pretend: true } });
+    expect(await sealJournalForSignOut(db, "fake-not-her-password")).toBe("wrong");
+    expect(await db.syncMeta.get(JOURNAL_PENDING_WRAP_META)).toBeTruthy();
+    expect(await sealJournalForSignOut(db, PASS)).toBe("not-open");
   });
 
   it("her password: sealed (no usable key left, nothing opens it without the password); the same password restores it exactly", async () => {

@@ -174,8 +174,15 @@ for (const width of [390, 1280]) {
       // Sign out asks for her password (fix round 2): the journal is sealed under it, not destroyed.
       const out = b.page.getByRole("form", { name: "Sign out" });
       await expect(out.getByLabel("Password", { exact: true })).toHaveAttribute("autocomplete", "current-password");
+      // A wrong password signs nothing out: the same form stays, with a plain line.
+      await out.getByLabel("Password", { exact: true }).fill("fake-wrong-e2e-password");
+      await out.getByRole("button", { name: "Sign out", exact: true }).click();
+      await expect(b.page.getByText("That password didn't match. Try again.")).toBeVisible({ timeout: 30_000 });
+      await expect(out).toBeVisible();
+      await expect(b.page.getByText(`Signed in as ${USERNAME}.`)).toBeVisible();
+      await expect(out.getByRole("button", { name: "Sign out without locking my journal" })).toHaveAttribute("type", "button");
       await out.getByLabel("Password", { exact: true }).fill(PASSWORD);
-      await out.getByRole("button", { name: "Sign out" }).click();
+      await out.getByRole("button", { name: "Sign out", exact: true }).click();
       await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible({ timeout: 30_000 });
       await expect(b.page.getByRole("form", { name: "Sign in", exact: true }).getByLabel("Username")).toHaveValue(USERNAME);
       const token = await b.page.evaluate(async () => {

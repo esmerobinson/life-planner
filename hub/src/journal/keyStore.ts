@@ -918,13 +918,14 @@ async function sealKeyFor(password: string, salt: Uint8Array): Promise<CryptoKey
   );
 }
 
-export type SignOutJournal = "locked" | "not-open" | "unchecked" | "no-secret";
+export type SignOutJournal = "locked" | "not-open" | "unchecked" | "wrong" | "no-secret";
 
 /**
  * Sign out's journal step. "locked": sealed under the password, usable keys removed. "not-open":
  * no journal key here (any half-made candidate or pending wrap is dropped: they never sealed
- * anything, and typing the password makes them again). "unchecked": no password, or not one that
- * this device signs in with or that opens its journal; nothing touched. "no-secret": proven, but
+ * anything, and typing the password makes them again). "unchecked": no password; nothing
+ * touched. "wrong": not one that this device signs in with or that opens its journal; nothing
+ * touched. "no-secret": proven, but
  * this device has no copy of S and the password can't give it (a key from before the re-key
  * update, its journal first made with another password); nothing touched.
  * Proof: the password gives this device's sync token (the one the server accepted), or the key
@@ -932,7 +933,12 @@ export type SignOutJournal = "locked" | "not-open" | "unchecked" | "no-secret";
  */
 export async function sealJournalForSignOut(db: HubDB, password: string): Promise<SignOutJournal> {
   const confirmed = await loadJournalKeyInfo(db);
+  if (!password) return "unchecked";
   if (!confirmed) {
+    // Nothing to lock, but a password that isn't this device's (when there is one to compare)
+    // is still "wrong": the form then stays, and nothing changes.
+    const token = await meta<string>(db, "token");
+    if (token && (await deriveToken(password)) !== token) return "wrong";
     await db.transaction("rw", db.syncMeta, async () => {
       if (await loadJournalKeyInfo(db)) return;
       await db.syncMeta.delete(JOURNAL_CANDIDATE_META);
@@ -940,7 +946,6 @@ export async function sealJournalForSignOut(db: HubDB, password: string): Promis
     });
     return "not-open";
   }
-  if (!password) return "unchecked";
   let s = await deviceSecret(db, confirmed);
   try {
     let proven = false;
@@ -961,7 +966,7 @@ export async function sealJournalForSignOut(db: HubDB, password: string): Promis
         else got.s.fill(0);
       } else got?.s.fill(0);
     }
-    if (!proven) return "unchecked";
+    if (!proven) return "wrong";
     if (!s) return "no-secret";
     if ((await journalKeyFromSecret(s)).fp !== confirmed.fp) return "no-secret";
     // A device copy of S kept now lets a waiting wrap for a newer password be written first.

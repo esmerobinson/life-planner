@@ -191,7 +191,7 @@ describe("SyncPage", () => {
     await db.items.add({ id: "keep", kind: "task", title: "Keep", links: [], areaId: "art", priority: 2,
       status: "open", createdAt: "2026-10-01", touchedAt: "2026-10-01" });
     setup();
-    await user.click(await screen.findByRole("button", { name: "Sign out" }));
+    await user.click(await screen.findByRole("button", { name: "Sign out without locking my journal" }));
     await waitFor(async () => expect(await getMeta(db, "token")).toBeUndefined());
     expect(await db.items.get("keep")).toBeTruthy();
     expect(await screen.findByText(SIGNED_OUT_PLAIN)).toBeInTheDocument();
@@ -212,7 +212,7 @@ describe("SyncPage", () => {
     const user = userEvent.setup();
     await db.syncMeta.bulkPut([{ key: "serverUrl", value: ADDRESS }, { key: "needsPassphrase", value: true }]);
     setup();
-    await user.click(await screen.findByRole("button", { name: "Sign out" }));
+    await user.click(await screen.findByRole("button", { name: "Sign out without locking my journal" }));
     await waitFor(async () => expect(await getMeta(db, "needsPassphrase")).toBeUndefined());
     expect(await screen.findByText(SIGNED_OUT_PLAIN)).toBeInTheDocument();
     expect(await readSyncGate(db.syncMeta)).toEqual({ syncOn: false, firstPullDone: false });

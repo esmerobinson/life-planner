@@ -5,7 +5,7 @@ import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings, stopSyncing } from "../syn
 import { deriveToken } from "../sync/token";
 import { cleanAccountName, getAccountName, MAX_ACCOUNT_NAME, setAccountName } from "../sync/account";
 import {
-  confirmJournalKey, giveOldPassphrase, retireCandidateForToken, sealJournalForSignOut, saveJournalKeyFromPairing, saveJournalKeyFromSync,
+  confirmJournalKey, giveOldPassphrase, loadJournalKey, retireCandidateForToken, sealJournalForSignOut, saveJournalKeyFromPairing, saveJournalKeyFromSync,
 } from "../journal/keyStore";
 import { checkPairingCode } from "../pairing/acceptCode";
 import { confirmDeviceOwner, windowFocused } from "../pairing/deviceOwner";
@@ -42,17 +42,21 @@ export const SIGN_OUT = "Sign out";
 export const SIGNED_OUT = "Signed out. Sync is off and your journal is locked on this device.";
 /** The journal wasn't open on this device. */
 export const SIGNED_OUT_PLAIN = "Signed out. Sync is off on this device.";
-/** No password, or one we couldn't check: nothing of the journal was touched. */
-export const SIGNED_OUT_UNCHECKED =
-  "Signed out. Sync is off. Your journal stays unlocked on this device because we couldn't check your password.";
 /** A key from before the re-key update that the current password can't give: nothing touched. */
 export const SIGNED_OUT_NO_SECRET =
   "Signed out. Sync is off. Your journal stays unlocked on this device because your current password can't open it here on its own yet. Sign in again, type your old password once when asked, then sign out.";
 export const SIGN_OUT_LINE =
-  "Type your password to sign out. That stops sync here and locks your journal on this device; only your password opens it again. Your tasks and goals stay on this device. Without your password, sync still stops but your journal stays unlocked here.";
+  "Type your password to sign out. That stops sync here and locks your journal on this device; only your password opens it again. Your tasks and goals stay on this device. Sign out without locking my journal stops sync only, and your journal stays unlocked here.";
 /** Review m3: changes not sent yet stay only on this device after signing out. */
 export const notSentLine = (n: number) =>
   `${n === 1 ? "1 change hasn't" : `${n} changes haven't`} been sent yet. Press Sync now first, or they stay only on this device.`;
+/** Sign out with a password that isn't hers: nothing changes, the form stays. */
+export const PASSWORD_DIDNT_MATCH = "That password didn't match. Try again.";
+/** Sign out pressed with no password typed. */
+export const TYPE_PASSWORD_TO_SIGN_OUT = "Type your password to sign out, or choose Sign out without locking my journal.";
+export const SIGN_OUT_WITHOUT_LOCKING = "Sign out without locking my journal";
+/** After "Sign out without locking my journal", with the journal open here. */
+export const SIGNED_OUT_JOURNAL_OPEN = "Signed out. Sync is off. Your journal stays unlocked on this device.";
 /** Review RI2: a save is still running. */
 export const WAIT_FOR_SAVE = "Wait for the save to finish, then sign out.";
 export const CHANGE_PASSWORD = "Change password";
@@ -310,11 +314,13 @@ function SignOutForm({
   waiting,
   disabled,
   onSignOut,
+  onSignOutWithoutLocking,
 }: {
   username: string;
   waiting: number;
   disabled: boolean;
   onSignOut: (password: string) => Promise<boolean>;
+  onSignOutWithoutLocking: () => void;
 }) {
   const [password, setPassword] = useState("");
   async function onSubmit(e: React.FormEvent) {
@@ -336,6 +342,10 @@ function SignOutForm({
       <div className="form-actions">
         <button type="submit" className="btn-secondary" disabled={disabled}>
           {SIGN_OUT}
+        </button>
+        {/* Not a submit: no password goes with it, so nothing for a browser to save. */}
+        <button type="button" className="btn-secondary" disabled={disabled} onClick={onSignOutWithoutLocking}>
+          {SIGN_OUT_WITHOUT_LOCKING}
         </button>
       </div>
     </form>
@@ -810,21 +820,57 @@ export function SyncPage({
     }
     setNote("");
     setProblem("");
-    setShown(null);
-    setSavedSecret(null);
+    if (!password) {
+      setProblem(TYPE_PASSWORD_TO_SIGN_OUT);
+      return false;
+    }
     setBusy(true);
     try {
       await flushDraftsEverywhere().catch(() => undefined);
-      const journal = await sealJournalForSignOut(controller.db, password).catch(() => "unchecked" as const);
+      const journal = await sealJournalForSignOut(controller.db, password).catch(() => "wrong" as const);
+      // Not her password: nothing changes and the form stays, so a browser never takes it for a
+      // successful sign-out (and never offers to save the wrong password).
+      if (journal === "wrong" || journal === "unchecked") {
+        setProblem(PASSWORD_DIDNT_MATCH);
+        return false;
+      }
+      setShown(null);
+      setSavedSecret(null);
       await stopSyncing(controller.db);
       await controller.reload();
       setNote(
-        journal === "locked" ? SIGNED_OUT : journal === "not-open" ? SIGNED_OUT_PLAIN : journal === "no-secret" ? SIGNED_OUT_NO_SECRET : SIGNED_OUT_UNCHECKED,
+        journal === "locked" ? SIGNED_OUT : journal === "not-open" ? SIGNED_OUT_PLAIN : SIGNED_OUT_NO_SECRET,
       );
       return true;
     } catch {
       setProblem("That did not save. Try again.");
       return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /**
+   * "Sign out without locking my journal": only stops sync (the old Stop syncing), no password.
+   * Also what's needed after a refused password, so Replace, Merge and imports never get stuck.
+   */
+  async function stopWithoutLocking(): Promise<void> {
+    if (busy || savingCount.current > 0 || pairing.current) {
+      setProblem(WAIT_FOR_SAVE);
+      return;
+    }
+    setNote("");
+    setProblem("");
+    setShown(null);
+    setSavedSecret(null);
+    setBusy(true);
+    try {
+      const open = Boolean(await loadJournalKey(controller.db).catch(() => undefined));
+      await stopSyncing(controller.db);
+      await controller.reload();
+      setNote(open ? SIGNED_OUT_JOURNAL_OPEN : SIGNED_OUT_PLAIN);
+    } catch {
+      setProblem("That did not save. Try again.");
     } finally {
       setBusy(false);
     }
@@ -980,6 +1026,7 @@ export function SyncPage({
         waiting={waiting}
         disabled={busy || saving || signingIn || confirming !== null}
         onSignOut={stop}
+        onSignOutWithoutLocking={() => void stopWithoutLocking()}
       />
 
       {/* Stays mounted after a refusal too: only a change the server took makes it go. */}
