@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/* Content planning (1 Dec 2026) in a real browser at the Mac's 1280 and the phone's 390: the Content
-   area's tabs (Board, Reel Lab, Posting schedule, To-dos & ideas); the Board's six columns, moving
+/* Content planning (1 Dec 2026; fix round 1) in a real browser at the Mac's 1280 and the phone's 390:
+   the Content area's tabs (Board & to-dos: the Board with her content to-dos under it; Reel Lab;
+   Posting schedule); the Board's six columns, moving
    a card by drag (1280) and by Move to… (both), setting a post day; the Posting schedule showing the
-   same card on that day with the Tue/Fri slots marked; the card's side panel with Remind me to post
-   (a "Post: …" to-do on Home's Today on the day); a Reel Lab import and Make it a card; nothing
+   same card on that day with the Tue/Fri slots marked; a post day switches Remind me to post on by
+   itself (a "Post: …" to-do on Home's Today on the day); a Reel Lab import with Planner posts and
+   Make it a card; nothing
    scrolls sideways. The clock is fixed at 10:00 on Tuesday 1 December 2026. All data is fictional.
    WRITTEN, NOT RUN in the build session (no browser there). Set SHOTS_DIR to save screenshots. */
 
@@ -64,8 +66,8 @@ for (const width of [1280, 390]) {
     test("the tabs; the Board's six columns; Move to… moves a card; Add idea; nothing scrolls sideways", async ({ page }) => {
       await open(page, width);
       const tabs = page.getByRole("tablist", { name: "Content" });
-      await expect(tabs.getByRole("tab")).toHaveText(["Board", "Reel Lab", "Posting schedule", "To-dos & ideas"]);
-      await expect(tabs.getByRole("tab", { name: "Board" })).toHaveAttribute("aria-selected", "true");
+      await expect(tabs.getByRole("tab")).toHaveText(["Board & to-dos", "Reel Lab", "Posting schedule"]);
+      await expect(tabs.getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
       for (const s of ["Idea", "Scripted", "Filmed", "Edited", "Scheduled", "Posted"]) await expect(column(page, s)).toBeVisible();
       await expect(column(page, "Filmed").getByText("Pretend lamp build")).toBeVisible();
       await expect(column(page, "Filmed")).toContainText("Post Fri 4 Dec · 6:00pm");
@@ -105,13 +107,15 @@ for (const width of [1280, 390]) {
       await shoot(page, `content-schedule-${width}`);
     });
 
-    test("the card's side panel: Remind me to post puts 'Post: …' on Home's Today on the day", async ({ page }) => {
+    test("the card's side panel: a post day switches Remind me on by itself; 'Post: …' is on Home's Today on the day", async ({ page }) => {
       await open(page, width);
-      await page.getByRole("button", { name: "Pretend lamp build", exact: true }).click();
-      const panel = page.getByRole("complementary", { name: "Pretend lamp build" });
-      await expect(panel).toBeVisible();
+      await page.getByRole("button", { name: "Pretend zine flip-through", exact: true }).click();
+      let panel = page.getByRole("complementary", { name: "Pretend zine flip-through" });
       await panel.getByLabel("Post on").fill(DAY);
-      await panel.getByRole("checkbox", { name: /Remind me to post/ }).check();
+      await panel.getByRole("button", { name: "Save" }).click();
+      await expect(panel).toBeHidden();
+      await page.getByRole("button", { name: "Pretend zine flip-through", exact: true }).click();
+      panel = page.getByRole("complementary", { name: "Pretend zine flip-through" });
       await expect(panel.getByRole("checkbox", { name: /Remind me to post/ })).toBeChecked();
       await panel.getByRole("textbox", { name: "New to-do for this card" }).fill("Film the pretend lamp");
       await panel.getByRole("button", { name: "Add", exact: true }).click();
@@ -119,7 +123,7 @@ for (const width of [1280, 390]) {
       await noSideways(page);
       await shoot(page, `content-panel-${width}`);
       await page.goto("/");
-      await expect(page.getByText("Post: Pretend lamp build")).toBeVisible();
+      await expect(page.getByText("Post: Pretend zine flip-through")).toBeVisible();
     });
 
     test("Reel Lab: import the export, Make it a card, and it is on the Board", async ({ page }) => {
@@ -129,9 +133,10 @@ for (const width of [1280, 390]) {
         format: "esmeworld-reellab", version: 1, exportedAt: "2026-12-01T09:00:00Z", boardUrl: "https://example.com/pretend-board",
         briefs: [{ id: "I-901", title: "Pretend lamp build", status: "scripted", pillar: "Make", effort: "M", targetPost: "2026-12-08", concept: "A pretend lamp." }],
         picks: [{ code: "PRETEND01", url: "https://example.com/reel/PRETEND01", account: "@pretend_maker", premise: "Someone builds a pretend lamp.", fit: 4 }],
+        posts: [{ id: "p000pretend1", title: "Pretend planner post", status: "Edited", date: "2026-12-11" }],
       };
       await page.locator('input[type="file"]').setInputFiles({ name: "esmeworld-export.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
-      await expect(page.getByText("Imported 1 brief and 1 starred reel.")).toBeVisible();
+      await expect(page.getByText(/Imported 1 brief and 1 starred reel\. 1 Planner post: 1 new card on the Board\./)).toBeVisible();
       await expect(page.getByRole("list", { name: "Briefs" })).toContainText("Target 8 Dec");
       await expect(page.getByRole("list", { name: "Starred reels" })).toContainText("Fit 4/5");
       await noSideways(page);
@@ -140,14 +145,23 @@ for (const width of [1280, 390]) {
       await expect(page.getByRole("complementary", { name: "Pretend lamp build" })).toContainText("From Reel Lab brief I-901");
       await page.goto("/area/content?tab=board");
       await expect(column(page, "Scripted").getByText("Pretend lamp build")).toBeVisible();
+      await expect(column(page, "Edited")).toContainText("From Reel Lab planner");
     });
 
-    test("To-dos & ideas is the area page as before", async ({ page }) => {
-      await open(page, width, "/area/content?tab=todos", {
+    test("Board & to-dos: the Board with her content to-dos under it", async ({ page }) => {
+      await open(page, width, "/area/content", {
+        content: CARDS,
         items: [{ id: "t-1", kind: "task", title: "Pretend content to-do", links: [], areaId: "content", priority: 2, status: "open", createdAt: DAY, touchedAt: DAY }],
       });
+      await expect(column(page, "Filmed")).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Content to-dos", level: 2 })).toBeVisible();
       await expect(page.getByRole("list", { name: "To-dos" }).getByText("Pretend content to-do")).toBeVisible();
+      // Under the Board, not beside it.
+      const board = await page.locator(".content-board").boundingBox();
+      const todos = await page.getByRole("heading", { name: "Content to-dos" }).boundingBox();
+      expect(todos!.y).toBeGreaterThan(board!.y + board!.height - 1);
       await noSideways(page);
+      await shoot(page, `content-board-todos-${width}`);
     });
   });
 }
