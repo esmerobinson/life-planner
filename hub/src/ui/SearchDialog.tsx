@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, typ
 import { useNavigate } from "react-router-dom";
 import { db } from "../data/db";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
+import type { ContentCard } from "../domain/content";
 import { loadJournalKey } from "../journal/keyStore";
 import { loadJournalDocs } from "../search/journalSearch";
 import {
@@ -64,8 +65,8 @@ function ResultTile({ tile }: { tile: string }) {
  * 28 days old are never opened. Past GROUP_CAP rows a group offers "See all N".
  */
 export function SearchDialog({
-  items, goals, meetings = [], today, phone, onClose,
-}: { items: Item[]; goals: Goal[]; meetings?: Meeting[]; today: ISODate; phone: boolean; onClose: () => void }) {
+  items, goals, meetings = [], cards = [], today, phone, onClose,
+}: { items: Item[]; goals: Goal[]; meetings?: Meeting[]; cards?: ContentCard[]; today: ISODate; phone: boolean; onClose: () => void }) {
   const panel = usePanel();
   const navigate = useNavigate();
   const [text, setText] = useState("");
@@ -135,7 +136,7 @@ export function SearchDialog({
     );
   });
 
-  const index = useMemo(() => buildIndex(items, goals, today, meetings), [items, goals, today, meetings]);
+  const index = useMemo(() => buildIndex(items, goals, today, meetings, cards), [items, goals, today, meetings, cards]);
   useEffect(() => setAll(new Set()), [query]);
   const groups: ResultGroup[] = useMemo(
     () => searchIndex(index, query, GROUP_CAP, (g) => (all.has(g) ? Infinity : GROUP_CAP)),

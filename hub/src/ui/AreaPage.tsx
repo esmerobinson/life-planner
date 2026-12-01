@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState, type ReactNode } from "react";
 import { isActive } from "../domain/goalCounts";
 import { Link, useParams } from "react-router-dom";
 import { listItems, restoreItem, untickItem } from "../data/repo";
@@ -27,7 +27,19 @@ const FILTERS: { id: View; label: string }[] = [
   { id: "goals", label: "Goals" },
 ];
 
-export function AreaPage({ today }: { today: ISODate }) {
+export function AreaPage({
+  today,
+  tabs,
+  panelId,
+  tabLabelledBy,
+}: {
+  today: ISODate;
+  /** A tab row under the title (the Content area's Board / Reel Lab / Posting schedule / To-dos). */
+  tabs?: ReactNode;
+  /** With `tabs`: this page is the open tab's panel (its id, and the tab that names it). */
+  panelId?: string;
+  tabLabelledBy?: string;
+}) {
   const { areaId } = useParams();
   const area = GOAL_AREAS.find((a) => a.id === areaId);
   const { items, goals, refresh, loaded, error } = useHubData(today);
@@ -63,6 +75,7 @@ export function AreaPage({ today }: { today: ISODate }) {
     return (
       <section className="area-page">
         <h1>{area.label}</h1>
+        {tabs}
         <p>{error}</p>
       </section>
     );
@@ -79,6 +92,16 @@ export function AreaPage({ today }: { today: ISODate }) {
     if (!(await attempt(fn))) return;
     await changed();
   }
+
+  /** With tabs (Content), the page below them is the open tab's panel; otherwise it is as it always was. */
+  const wrap = (body: ReactNode) =>
+    tabs ? (
+      <div role="tabpanel" id={panelId} aria-labelledby={tabLabelledBy}>
+        {body}
+      </div>
+    ) : (
+      body
+    );
 
   const mine = items.filter((i) => i.areaId === area.id && i.status === "open");
   // Habits live in their own box at the top, not in the To-dos list (round 3).
@@ -98,6 +121,8 @@ export function AreaPage({ today }: { today: ISODate }) {
   return (
     <section className="area-page">
       <h1>{area.label}</h1>
+      {tabs}
+      {wrap(<>
       {/* The month box: at the top of every area page, directly under the h1 (2026-11-02). */}
       {loaded && <MonthProgress areaId={area.id} items={items} today={today} />}
       {(habits.length > 0 || journalHabits) && (
@@ -209,6 +234,7 @@ export function AreaPage({ today }: { today: ISODate }) {
           ))}
         </ul>
       )}
+      </>)}
     </section>
   );
 }

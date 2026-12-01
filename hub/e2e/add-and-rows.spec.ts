@@ -70,7 +70,7 @@ for (const width of [1280, 390]) {
 
     test("compact strips: title and due line, See more, the hover look", async ({ page }) => {
       await seedWorld(page);
-      await page.goto("/area/content");
+      await page.goto("/area/content?tab=todos"); // the area page is the To-dos & ideas tab (content planning)
       const todos = page.getByRole("list", { name: "To-dos" });
       await expect(todos.getByText("Film the pretend studio tour")).toBeVisible();
       await expect(page.getByText("Shots: desk, shelves, window")).toHaveCount(0);
@@ -101,7 +101,7 @@ for (const width of [1280, 390]) {
 
     test("keyboard focus on a strip's title shows the same look", async ({ page }) => {
       await seedWorld(page);
-      await page.goto("/area/content");
+      await page.goto("/area/content?tab=todos"); // the area page is the To-dos & ideas tab (content planning)
       const strip = page.getByRole("list", { name: "To-dos" }).getByRole("listitem").filter({ hasText: "Plan the fictional newsletter" });
       await strip.getByRole("button", { name: "Plan the fictional newsletter", exact: true }).focus();
       await page.keyboard.press("Shift+Tab");
@@ -111,7 +111,7 @@ for (const width of [1280, 390]) {
 
     test("Add from Content › To-dos opens there, with Notes; it saves into Content", async ({ page }) => {
       await seedWorld(page);
-      await page.goto("/area/content");
+      await page.goto("/area/content?tab=todos"); // the area page is the To-dos & ideas tab (content planning)
       await page.getByRole("button", { name: "To-dos", exact: true }).click();
       await page.getByRole("button", { name: "Add", exact: true }).click();
       // The + opens the one-box quick add (2026-11-17); the full form is More options.

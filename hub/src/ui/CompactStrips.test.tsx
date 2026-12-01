@@ -24,13 +24,13 @@ describe("compact strips", () => {
       TODAY,
     );
     await createItem({ kind: "idea", title: "Bare idea", areaId: "content", priority: 2 }, TODAY);
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=todos", TODAY); // the area page is the To-dos & ideas tab
     await screen.findByText("Pretend zine", { selector: ".strip-title" });
     expect(screen.queryByText("A long pretend note about paper")).toBeNull();
     expect(within(rowOf("Bare idea")).queryByRole("button", { name: /See more/ })).toBeNull();
     await userEvent.click(within(rowOf("Pretend zine")).getByRole("button", { name: "See more: Pretend zine" }));
     expect(await screen.findByRole("complementary", { name: "Pretend zine" })).toBeInTheDocument();
-    expect(currentUrl).toBe(`/area/content?open=${idea.id}`);
+    expect(currentUrl).toBe(`/area/content?tab=todos&open=${idea.id}`);
   });
 
   it("a to-do keeps its due line; blank notes do not count as more", async () => {

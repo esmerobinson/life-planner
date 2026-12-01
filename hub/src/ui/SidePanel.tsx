@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { getItem, getMeeting, listGoals } from "../data/repo";
+import { getCard, getItem, getMeeting, listGoals } from "../data/repo";
+import type { ContentCard } from "../domain/content";
+import { ContentCardPanel } from "./content/ContentCardPanel";
+import { CONTENT_WORDS } from "./content/contentWords";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
 import { GoalPanel } from "./GoalPanel";
 import { ItemPanel } from "./ItemPanel";
@@ -57,6 +60,7 @@ export function SidePanel({
   items,
   goals,
   meetings = [],
+  cards = [],
   today,
   onChanged,
 }: {
@@ -64,6 +68,8 @@ export function SidePanel({
   goals: Goal[];
   /** Her meetings (Meetings Phase 1): `?open=<id>` opens one; `?open=new-meeting` the empty form. */
   meetings?: Meeting[];
+  /** Her content cards (content planning): `?open=<id>` opens one. */
+  cards?: ContentCard[];
   today: ISODate;
   onChanged: () => Promise<void>;
 }) {
@@ -78,7 +84,8 @@ export function SidePanel({
   const goal = openId && !item ? goals.find((g) => g.id === openId) : undefined;
   const meeting = openId && !item && !goal ? meetings.find((m) => m.id === openId && m.status === "on") : undefined;
   const newMeeting = openId === NEW_MEETING;
-  const shown = Boolean(item || goal || meeting || newMeeting);
+  const card = openId && !item && !goal && !meeting ? cards.find((c) => c.id === openId && c.status === "on") : undefined;
+  const shown = Boolean(item || goal || meeting || newMeeting || card);
 
   // Focus moves into the panel when it opens, and back to what opened it when it closes.
   useEffect(() => {
@@ -110,9 +117,10 @@ export function SidePanel({
   useEffect(() => {
     if (!openId || shown || !close) return;
     let live = true;
-    Promise.all([getItem(openId), listGoals(), getMeeting(openId)]).then(
-      ([it, gs, m]) => {
-        const there = (it && (it.status === "open" || it.status === "done")) || gs.some((g) => g.id === openId) || m?.status === "on";
+    Promise.all([getItem(openId), listGoals(), getMeeting(openId), getCard(openId)]).then(
+      ([it, gs, m, c]) => {
+        const there =
+          (it && (it.status === "open" || it.status === "done")) || gs.some((g) => g.id === openId) || m?.status === "on" || c?.status === "on";
         if (live && !there) close(openId);
       },
       () => {},
@@ -155,7 +163,7 @@ export function SidePanel({
     storeWidth(w);
   }
 
-  const label = item?.title || goal?.title || meeting?.title || (newMeeting ? MEETING_WORDS.newTitle : "");
+  const label = item?.title || goal?.title || meeting?.title || card?.title || (newMeeting ? MEETING_WORDS.newTitle : card ? CONTENT_WORDS.kicker : "");
   return (
     <aside
       ref={ref}
@@ -188,6 +196,7 @@ export function SidePanel({
         {(meeting || newMeeting) && (
           <MeetingPanel key={meeting?.id ?? NEW_MEETING} meeting={meeting} today={today} phone={phone} onChanged={onChanged} />
         )}
+        {card && <ContentCardPanel key={card.id} card={card} items={items} today={today} phone={phone} onChanged={onChanged} />}
       </div>
     </aside>
   );

@@ -30,7 +30,7 @@ const preset = (f: Awaited<ReturnType<typeof openAdd>>) => ({
 
 describe("the Add form opens pre-set from where Add was pressed", () => {
   it("an area page (All): that area, a to-do", async () => {
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=todos", TODAY); // the area page is the To-dos & ideas tab
     await screen.findByRole("heading", { name: "Content", level: 1 });
     expect(preset(await openAdd())).toEqual({ type: "task", area: "content" });
   });
@@ -40,13 +40,13 @@ describe("the Add form opens pre-set from where Add was pressed", () => {
     ["Ideas", "idea"],
     ["Goals", "goal"],
   ])("an area page with %s shown: that area and that type", async (filter, type) => {
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=todos", TODAY); // the area page is the To-dos & ideas tab
     await userEvent.click(await screen.findByRole("button", { name: filter }));
     expect(preset(await openAdd())).toEqual({ type, area: "content" });
   });
 
   it("Content › To-dos: the saved to-do lands in Content, with its notes", async () => {
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=todos", TODAY); // the area page is the To-dos & ideas tab
     await userEvent.click(await screen.findByRole("button", { name: "To-dos" }));
     const f = await openAdd();
     await userEvent.type(f.getByLabelText("Title"), "Pretend video edit");

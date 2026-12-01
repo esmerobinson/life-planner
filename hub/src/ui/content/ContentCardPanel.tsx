@@ -1,0 +1,277 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { addCardTodo, cardTodos, deleteCard, getReelLab, setPostReminder, tickItem, untickItem, updateCard, type CardPatch } from "../../data/repo";
+import { CONTENT_LIMITS, CONTENT_STAGES, isContentLink, isContentTime, type ContentCard, type ContentStage } from "../../domain/content";
+import type { ISODate, Item } from "../../domain/types";
+import { withHttps } from "../../data/meetingsRepo";
+import { BIN_GLYPH } from "../DeleteButton";
+import { SAVE_ERROR, useSaveError } from "../messages";
+import { usePanel } from "../panelContext";
+import { CONTENT_WORDS as W } from "./contentWords";
+
+interface Draft {
+  title: string;
+  stage: ContentStage;
+  postDate: string;
+  postTime: string;
+  notes: string;
+  link: string;
+  postedUrl: string;
+}
+
+const draftOf = (c: ContentCard): Draft => ({
+  title: c.title,
+  stage: c.stage,
+  postDate: c.postDate ?? "",
+  postTime: c.postTime ?? "",
+  notes: c.notes ?? "",
+  link: c.link ?? "",
+  postedUrl: c.postedUrl ?? "",
+});
+
+/** The Reel Lab board's address from the last import (never kept in the repo). */
+function useBoardUrl(): string | undefined {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    let live = true;
+    getReelLab().then((r) => live && setUrl(r?.boardUrl), () => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return url;
+}
+
+/** The card's to-dos: tick them off here, or add one (it goes to Content's To-dos too). */
+function CardTodos({ card, items, today, onChanged }: { card: ContentCard; items: Item[]; today: ISODate; onChanged: () => Promise<void> }) {
+  const [title, setTitle] = useState("");
+  const { attempt, saveError } = useSaveError();
+  const todos = cardTodos(items, card);
+  async function add(e: FormEvent) {
+    e.preventDefault();
+    if (!title.trim()) return;
+    if (await attempt(() => addCardTodo(card.id, title, today))) {
+      setTitle("");
+      await onChanged();
+    }
+  }
+  async function toggle(it: Item) {
+    if (await attempt(() => (it.status === "done" ? untickItem(it.id, today) : tickItem(it.id, today)))) await onChanged();
+  }
+  return (
+    <section className="form-full content-todos" aria-labelledby={`todos-${card.id}`}>
+      <h3 id={`todos-${card.id}`}>{W.todos}</h3>
+      {todos.length === 0 ? (
+        <p className="strip-meta">{W.noTodos}</p>
+      ) : (
+        <ul className="strip-list" aria-label={W.todos}>
+          {todos.map((it) => (
+            <li key={it.id} className={it.status === "done" ? "strip crossed" : "strip"}>
+              <input
+                type="checkbox"
+                className="tick"
+                aria-label={`${it.status === "done" ? "Done: " : ""}${it.title}`}
+                checked={it.status === "done"}
+                onChange={() => void toggle(it)}
+              />
+              <div className="strip-body">
+                <div className="strip-title">{it.title}</div>
+              </div>
+              <span />
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="form-row" onSubmit={(e) => void add(e)}>
+        <input type="text" aria-label={W.addTodoLabel} placeholder={W.addTodoPlaceholder} value={title} onChange={(e) => setTitle(e.target.value)} />
+        <button type="submit" disabled={!title.trim()}>
+          {W.addTodo}
+        </button>
+      </form>
+      {saveError && <p className="form-message">{saveError}</p>}
+    </section>
+  );
+}
+
+/**
+ * A content card's side panel (a side panel on a computer, the whole screen on a phone): title,
+ * stage, post day and time (which put it on the Posting schedule), "Remind me to post", notes, a
+ * reference link, the post's link once posted, where it came from in Reel Lab, and its to-dos.
+ * Save, and Delete (to the Bin). LOOK: the app's form fields and pills; anything new is a
+ * placeholder (content.css).
+ */
+export function ContentCardPanel({
+  card, items, today, phone, onChanged,
+}: { card: ContentCard; items: Item[]; today: ISODate; phone: boolean; onChanged: () => Promise<void> }) {
+  const panel = usePanel();
+  const boardUrl = useBoardUrl();
+  const [d, setD] = useState<Draft>(() => draftOf(card));
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const set = (p: Partial<Draft>) => setD((cur) => ({ ...cur, ...p }));
+  const reminderOn = Boolean(card.reminderId && items.some((i) => i.id === card.reminderId && (i.status === "open" || i.status === "done")));
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    const title = d.title.trim();
+    if (!title) return setMessage(W.needsTitle);
+    const link = d.link.trim() ? withHttps(d.link) : "";
+    const postedUrl = d.postedUrl.trim() ? withHttps(d.postedUrl) : "";
+    if ((link && !isContentLink(link)) || (postedUrl && !isContentLink(postedUrl))) return setMessage(W.badLink);
+    const patch: CardPatch = {
+      title,
+      stage: d.stage,
+      postDate: d.postDate || undefined,
+      postTime: d.postDate && isContentTime(d.postTime) ? d.postTime : undefined,
+      notes: d.notes,
+      link: link || undefined,
+      postedUrl: postedUrl || undefined,
+    };
+    setMessage("");
+    setBusy(true);
+    try {
+      await updateCard(card.id, patch, today);
+    } catch {
+      setBusy(false);
+      return setMessage(SAVE_ERROR);
+    }
+    setBusy(false);
+    await onChanged();
+    panel?.close();
+  }
+
+  async function remind(on: boolean) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      // The reminder follows the SAVED day: a day typed here and not saved yet is saved first.
+      if (on && d.postDate && d.postDate !== card.postDate) {
+        await updateCard(card.id, { postDate: d.postDate, postTime: isContentTime(d.postTime) ? d.postTime : undefined }, today);
+      }
+      await setPostReminder(card.id, on, today);
+      setMessage("");
+    } catch {
+      setMessage(SAVE_ERROR);
+    }
+    setBusy(false);
+    await onChanged();
+  }
+
+  async function remove() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await deleteCard(card.id, today);
+    } catch {
+      setBusy(false);
+      return setMessage(SAVE_ERROR);
+    }
+    setBusy(false);
+    await onChanged();
+    panel?.close(card.id);
+  }
+
+  return (
+    <div className="peek-body content-peek">
+      <div className="peek-top">
+        {phone && (
+          <button type="button" className="phone-back" aria-label="Back" onClick={() => panel?.close()}>
+            ←
+          </button>
+        )}
+        <span className="peek-kicker">{W.kicker}</span>
+        <span className="peek-top-actions">
+          {!phone && (
+            <button type="button" className="peek-pill" onClick={() => panel?.close()}>
+              Close
+            </button>
+          )}
+        </span>
+      </div>
+      <form className="form-grid content-form" noValidate onSubmit={(e) => void save(e)}>
+        <h2 className="form-full">{card.title}</h2>
+        {card.from && (
+          <p className="form-full strip-meta content-from">
+            {card.from.kind === "brief" ? W.fromBrief(card.from.ref) : W.fromPick(card.from.ref)}
+            {boardUrl && (
+              <>
+                {" · "}
+                <a className="quiet-link" href={boardUrl} target="_blank" rel="noreferrer">
+                  {W.openBoard}
+                </a>
+              </>
+            )}
+          </p>
+        )}
+        <label className="form-field form-full">
+          <span className="form-label">{W.title}</span>
+          <input type="text" maxLength={CONTENT_LIMITS.title} value={d.title} onChange={(e) => set({ title: e.target.value })} />
+        </label>
+        <label className="form-field">
+          <span className="form-label">{W.stage}</span>
+          <select value={d.stage} onChange={(e) => set({ stage: e.target.value as ContentStage })}>
+            {CONTENT_STAGES.map((s) => (
+              <option key={s} value={s}>
+                {W.stages[s]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="form-field">
+          <span className="form-label">{W.postDay}</span>
+          <input type="date" value={d.postDate} onChange={(e) => set({ postDate: e.target.value })} />
+        </label>
+        <label className="form-field">
+          <span className="form-label">{W.postTime}</span>
+          <input type="time" value={d.postTime} disabled={!d.postDate} onChange={(e) => set({ postTime: e.target.value })} />
+        </label>
+        <label className="form-field form-full content-remind">
+          <span>
+            <input
+              type="checkbox"
+              className="tick"
+              checked={reminderOn}
+              disabled={busy || (!reminderOn && !d.postDate)}
+              onChange={(e) => void remind(e.target.checked)}
+            />{" "}
+            {W.remind}
+          </span>
+        </label>
+        {!d.postDate && !reminderOn && <p className="form-full strip-meta">{W.remindNeedsDay}</p>}
+        <label className="form-field form-full">
+          <span className="form-label">{W.notes}</span>
+          <textarea rows={4} maxLength={CONTENT_LIMITS.notes} value={d.notes} onChange={(e) => set({ notes: e.target.value })} />
+        </label>
+        <label className="form-field form-full">
+          <span className="form-label">{W.link}</span>
+          <input type="text" inputMode="url" autoComplete="off" maxLength={CONTENT_LIMITS.link} value={d.link} onChange={(e) => set({ link: e.target.value })} />
+        </label>
+        {(d.stage === "posted" || card.postedUrl) && (
+          <label className="form-field form-full">
+            <span className="form-label">{W.postedUrl}</span>
+            <input
+              type="text"
+              inputMode="url"
+              autoComplete="off"
+              maxLength={CONTENT_LIMITS.link}
+              value={d.postedUrl}
+              onChange={(e) => set({ postedUrl: e.target.value })}
+            />
+          </label>
+        )}
+        {message && <p className="form-message form-full">{message}</p>}
+        <div className="form-actions form-full">
+          <button type="submit" disabled={busy}>
+            {W.save}
+          </button>
+          <button type="button" className="icon" aria-label={`${W.delete}: ${card.title}`} title={W.delete} disabled={busy} onClick={() => void remove()}>
+            {BIN_GLYPH}
+          </button>
+        </div>
+      </form>
+      <div className="form-grid">
+        <CardTodos card={card} items={items} today={today} onChanged={onChanged} />
+      </div>
+    </div>
+  );
+}

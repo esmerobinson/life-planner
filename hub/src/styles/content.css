@@ -1,0 +1,173 @@
+/* ---- Content planning (1 Dec 2026): the Content area's tabs, the Board, the Posting schedule,
+   Reel Lab and the content card's side panel.
+   EVERYTHING NEW HERE IS A PLACEHOLDER for the Design session (CLAUDE.md art direction): obviously
+   wrong on purpose. Magenta dashed outlines (--placeholder), the system font, no motion. Reused as
+   they are: the task strips (strips.css), the two icons and their menus, Home's tab row (.home-tabs),
+   the month box (.month-progress), the Done fold-out, the side panel and its form.
+   Only the spacing uses the app's --space-* steps. The column layout is the builder's call so the
+   Board fills the width ("full, no blank space", 2026-11-05): columns side by side as many as fit
+   (at least 180px each), wrapping to the next row; one column under another on a phone. Not chosen
+   here: colour, type, composition, timing. ---- */
+
+.content-page .content-board-wrap,
+.content-page .content-schedule,
+.content-page .content-reellab,
+.content-peek {
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.content-tabs {
+  margin-bottom: var(--space-4);
+}
+
+/* The Board */
+.content-add {
+  margin-bottom: var(--space-3);
+}
+
+.content-add input[type="text"] {
+  flex: 1 1 220px;
+}
+
+.content-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.content-col {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 2px;
+  padding: var(--space-2);
+  min-width: 0;
+}
+
+/* A card dragged over a column. */
+.content-col.is-over {
+  outline-style: solid;
+}
+
+.content-col-head {
+  margin: 0 0 var(--space-2);
+  font-size: 1rem;
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.content-count {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.content-empty {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.content-card[draggable] {
+  cursor: grab;
+}
+
+/* In a narrow column the two icons go under the title (the strip's tray line). */
+.content-col .content-card {
+  grid-template-columns: 1fr;
+}
+
+.content-col .content-card .strip-actions {
+  justify-content: flex-end;
+}
+
+.content-stage-chip,
+.content-slot-chip,
+.content-from {
+  outline: 1px dashed var(--placeholder);
+}
+
+.content-pop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* The Posting schedule */
+.content-review {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 2px;
+  margin-bottom: var(--space-4);
+}
+
+.content-review-line {
+  margin: var(--space-1) 0 0;
+}
+
+.content-review-list {
+  margin: var(--space-1) 0 0;
+  font-size: 13px;
+}
+
+.content-week h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 0.95rem;
+}
+
+.content-days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.content-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.content-day-name {
+  font-weight: 600;
+}
+
+/* Her posting days (Tue, Fri): marked, look undecided. */
+.content-day.is-slot {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 2px;
+  padding: var(--space-1) var(--space-2);
+}
+
+.content-open-slot {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* Reel Lab */
+.content-import-button {
+  cursor: pointer;
+  outline: 2px dashed var(--placeholder);
+}
+
+.content-concept {
+  white-space: pre-line;
+}
+
+.content-brief,
+.content-pick {
+  outline: 1px dashed var(--placeholder);
+}
+
+/* The card's panel */
+.content-remind input[type="checkbox"] {
+  vertical-align: middle;
+}
+
+.content-todos h3 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1rem;
+}
+
+.content-todos .form-row {
+  margin-top: var(--space-2);
+}

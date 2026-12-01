@@ -30,7 +30,7 @@ const BACKUP = {
 type Row = { id: string; title: string; status: string; updatedAt?: number; [field: string]: unknown };
 
 /** Reads one object store of this device's database directly. */
-function readStore(page: Page, store: "items" | "goals" | "pending" | "prefs" | "files" | "meetings"): Promise<Row[]> {
+function readStore(page: Page, store: "items" | "goals" | "pending" | "prefs" | "files" | "meetings" | "content"): Promise<Row[]> {
   return page.evaluate(
     (name) =>
       new Promise<Row[]>((resolve, reject) => {
@@ -345,6 +345,35 @@ async function addNote(page: Page, worry: string, steady: string) {
   await form.getByRole("button", { name: "Save" }).click();
   await expect(form).toHaveCount(0);
 }
+
+/* Content planning (1 Dec 2026): a card added on the Board on one device reaches the other through
+   the real server (its validation and its content table), and a move to another column follows.
+   WRITTEN, NOT RUN in the build session. */
+test("content: a card added on one device and moved on the other, through the real server", async ({ browser }) => {
+  const ctxA = await browser.newContext();
+  const ctxB = await browser.newContext();
+  const a = await ctxA.newPage();
+  const b = await ctxB.newPage();
+  await setUpSync(a);
+  await a.goto("/area/content?tab=board");
+  await a.getByRole("textbox", { name: "New card title" }).fill("Pretend lamp build");
+  await a.getByRole("button", { name: "Add idea" }).click();
+  await expect.poll(async () => (await readStore(a, "content")).length).toBe(1);
+  await syncNow(a);
+
+  await setUpSync(b);
+  await syncNow(b);
+  expect((await readStore(b, "content"))[0]).toMatchObject({ kind: "card", title: "Pretend lamp build", stage: "idea", status: "on" });
+  await b.goto("/area/content?tab=board");
+  await b.getByRole("button", { name: "Move to: Pretend lamp build" }).click();
+  await b.getByRole("group", { name: "Move Pretend lamp build to" }).getByRole("button", { name: "Filmed" }).click();
+  await expect.poll(async () => (await readStore(b, "content"))[0]!.stage).toBe("filmed");
+  await syncNow(b);
+  await syncNow(a);
+  expect((await readStore(a, "content"))[0]).toMatchObject({ stage: "filmed" });
+  await ctxA.close();
+  await ctxB.close();
+});
 
 test("pairing with no passphrase: a code from a fresh Sync page sets up another device, journal included", async ({ browser }) => {
   const ctxA = await browser.newContext();
