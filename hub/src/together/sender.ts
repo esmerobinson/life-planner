@@ -620,20 +620,39 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
     PARTS.some((p) => parts[p] === "unknown" || (partial(p) && rec?.live && rec.parts[p] === "answers")) ||
     (ctx.restoredUnpulled && !!rec?.live && (hasAnswers(rec) || PARTS.every((p) => parts[p] === null)));
 
-  /** Every part with titles and questions only (a part that wouldn't open: its heading). */
-  const titlesOnly = (): Want => {
+  /** The hashes of the exercise part's freeform work now (card id and title), sorted. */
+  const freeformNow = async (): Promise<string[]> => {
+    const ex = parts.exercise;
+    const keys = ex && ex !== "unknown" ? (ex.note.freeform?.keys ?? []) : [];
+    return (await Promise.all(keys.map((k) => ctx.hash(k)))).sort();
+  };
+
+  /**
+   * Every part with titles and questions only (a part that wouldn't open: its heading). Only ever
+   * takes words out: a freeform title goes only if Together already has it (else the exercise part
+   * goes without any freeform work until Send now).
+   */
+  const titlesOnly = async (): Promise<Want> => {
     const out: { summary: string; text: string }[] = [];
     const held: SentDay["parts"] = {};
+    let freeform: string[] | undefined;
     for (const p of PARTS) {
       const v = parts[p];
-      const known = v && v !== "unknown" ? v.note : null;
+      let known = v && v !== "unknown" ? { titles: v.note.titles, summary: v.note.summary } : null;
+      const ff = v && v !== "unknown" ? v.note.freeform : undefined;
+      if (ff) {
+        const now = await freeformNow();
+        const had = new Set(rec?.freeform ?? []);
+        if (now.every((h) => had.has(h))) freeform = now;
+        else known = { titles: ff.titles, summary: ff.summary };
+      }
       const text = known ? known.titles : v === "unknown" && rec?.parts[p] ? PART_HEADINGS[p] : "";
       if (text) {
         out.push({ summary: known?.summary || PART_SUMMARY[p], text });
         held[p] = "titles";
       }
     }
-    return out.length ? { note: dayNote(out), parts: held } : null;
+    return out.length ? { note: dayNote(out), parts: held, ...(freeform?.length ? { freeform } : {}) } : null;
   };
 
   /**
@@ -662,20 +681,18 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
     return null;
   };
 
-  /** Freeform work that went with her answers is no longer in the day (deleted). */
-  const freeformGone = (): boolean => {
-    if (!rec?.live || rec.parts.exercise !== "answers" || !rec.freeform?.length) return false;
-    const ex = parts.exercise;
-    if (ex === "unknown") return false; // can't tell: constrained above
-    const now = new Set(ex?.note.freeform ?? []);
-    return rec.freeform.some((id) => !now.has(id));
+  /** Freeform work in Together's note is no longer in the day as it went (deleted, or retitled). */
+  const freeformGone = async (): Promise<boolean> => {
+    if (!rec?.live || !rec.freeform?.length || parts.exercise === "unknown") return false;
+    const now = new Set(await freeformNow());
+    return rec.freeform.some((h) => !now.has(h));
   };
 
   /** The note that may go right now (the ticks are read again each time: bug #42). */
   const want = async (): Promise<Want> => {
     const ticks = await readSharePrivate(ctx.jk!, date);
     const hide = !!rec?.live && PARTS.some((p) => rec.parts[p] === "answers" && ticks[p]);
-    if (constrained) return hide ? titlesOnly() : "skip";
+    if (constrained) return hide ? await titlesOnly() : "skip";
     if (ctx.mode === "hide") {
       // An automatic run only takes words out: a private tick (titles and questions only), a day
       // with nothing left (marked deleted), or an earlier build's weekly review words. Anything
@@ -684,7 +701,7 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
       if (PARTS.every((p) => parts[p] === null)) return null;
       // Freeform work that went with her answers and has been deleted since: the day's answers
       // come out now (titles only; Send now puts the rest back), never waiting for a press.
-      return hide || freeformGone() ? titlesOnly() : ((await earlierReview()) ?? "skip");
+      return hide || (await freeformGone()) ? await titlesOnly() : ((await earlierReview()) ?? "skip");
     }
     // A press: answers at once (after a Replace, only once sync has caught up).
     const due = !ctx.restoredUnpulled;
@@ -701,9 +718,9 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
       sentParts[p] = full && v.note.full !== v.note.titles ? "answers" : "titles";
     }
     // One summary line first (titles only, kept on a private day), then the parts.
-    const ex = parts.exercise;
-    const freeform = sentParts.exercise === "answers" && ex && ex !== "unknown" ? ex.note.freeform : undefined;
-    return out.length ? { note: dayNote(out), parts: sentParts, ...(freeform?.length ? { freeform } : {}) } : null;
+    // Whether with answers or titles only, every freeform title of the day is in it.
+    const freeform = sentParts.exercise ? await freeformNow() : [];
+    return out.length ? { note: dayNote(out), parts: sentParts, ...(freeform.length ? { freeform } : {}) } : null;
   };
 
   const first = await want();
@@ -739,7 +756,7 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
    * only removes text.
    */
   const leaveAlone = async (scrub: boolean) => {
-    const t = scrub ? titlesOnly() : null;
+    const t = scrub ? await titlesOnly() : null;
     if (t && t !== "skip") await ctx.patchDay(id, { note: t.note });
     delete ctx.days[date];
     (sent.byHand ??= {})[date] = true;

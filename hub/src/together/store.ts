@@ -40,9 +40,11 @@ export interface SentDay {
   /** The parts it holds, and whether with her answers (an unknown note: taken as answers). */
   parts: Partial<Record<Part, "titles" | "answers">>;
   /**
-   * The freeform work (its card ids) that went WITH her answers (privacy review, 1 Dec 2026): one
-   * deleted since makes the next automatic run take the day's answers out (titles only), so a
-   * deleted entry's words never wait for Send now. Absent: none, or sent by an earlier build.
+   * The freeform work in the note it holds (privacy review, 1 Dec 2026), as hashes of its card id
+   * and title: one deleted (or retitled) since makes the next automatic run take the day's words
+   * out (titles only), so a deleted entry never waits for Send now; and an automatic run sends a
+   * freeform title only if it is one of these (never one Together hasn't had). Absent: none, or
+   * sent by an earlier build.
    */
   freeform?: string[];
 }

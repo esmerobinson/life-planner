@@ -93,8 +93,13 @@ export interface DayNote {
    * the cards went with her answers (so `full` replaces it), else titles only (`titles`).
    */
   earlier?: { summary: string; text: string; answers: boolean }[];
-  /** The exercise part: the freeform work in it (card ids "freeform:<id>"; one she deleted isn't). */
-  freeform?: string[];
+  /**
+   * The exercise part's freeform work (one she deleted isn't here), as "<card id>\n<title>" (in
+   * memory only: the sender keeps only their hashes), and the part without any of it: what an
+   * automatic run sends when a freeform title in `titles` never went to Together (its title is her
+   * own words, so an automatic run, which only takes words out, never adds it).
+   */
+  freeform?: { keys: string[]; titles: string; summary: string };
 }
 
 /**
@@ -450,7 +455,7 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     const learned = await readLearned(jk, date);
     const hl = await dayHighlights(jk, date, twins);
     if (learned.unreadable > 0 || hl.partial) partial.add(date);
-    const done: { title: string; qas: QA[] }[] = [];
+    const done: { title: string; qas: QA[]; ff?: string }[] = [];
     // In the card file's order (her books' order), a card no longer in it last: always the same order.
     const place = (id: string) => {
       const i = set?.cards.findIndex((c) => c.id === id) ?? -1;
@@ -466,13 +471,16 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
           ? cardTitle(entry, undefined, false)
           : "An exercise card";
       // Its parts written using the card's own part definitions (when the card is still here).
-      done.push({ title, qas: entry ? cardQAs(entry, card?.parts) : [] });
+      done.push({ title, qas: entry ? cardQAs(entry, card?.parts) : [], ...(isFreeformId(id) ? { ff: id } : {}) });
     }
     const research = researchBullets(learned.text, hl.list);
     const old = earlier.get(date);
-    const freeform = cardIds.filter(isFreeformId).sort();
+    const plain = done.filter((d) => d.ff === undefined);
+    const keys = done.flatMap((d) => (d.ff !== undefined ? [`${d.ff}\n${d.title}`] : []));
     notes.set(date, {
-      ...(freeform.length > 0 ? { freeform } : {}),
+      ...(keys.length > 0
+        ? { freeform: { keys, titles: exerciseSection(plain, [], false, !!review), summary: exerciseSummary(plain.length, !!review) } }
+        : {}),
       titles: exerciseSection(done, [], false, !!review),
       full: exerciseSection(done, research, true, !!review),
       summary: exerciseSummary(done.length, !!review),

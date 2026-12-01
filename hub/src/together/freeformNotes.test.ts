@@ -122,7 +122,11 @@ describe("Send now", () => {
     const gone = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend secret title", "Pretend secret words");
     expect(await send(fake, c)).toMatchObject({ kind: "ok", refused: 0 });
     expect(liveNote(fake, "2026-11-28")).toContain("Pretend secret words");
-    expect((await readSent(db))!.days!["2026-11-28"].freeform).toEqual([keep, gone].sort());
+    // Kept as hashes only (never her titles in the clear).
+    const kept = (await readSent(db))!.days!["2026-11-28"].freeform!;
+    expect(kept).toHaveLength(2);
+    expect(JSON.stringify(kept)).not.toContain("Pretend");
+    expect(keep).not.toBe(gone);
 
     await deleteFreeform(jk, "2026-11-28", DEVICE, gone, "Pretend secret title");
     c.advance(60_000);
@@ -153,5 +157,50 @@ describe("Send now", () => {
     c.advance(60_000);
     await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
     expect(fake.requests.slice(before).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
+  });
+
+  // Second review, 1 Dec 2026: an automatic run rebuilds titles from the journal now, and a freeform
+  // title is her own words: it must never send one Together hasn't had.
+  it("deleted and a new one added (or one retitled): the automatic run sends no title Together hasn't had", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const a = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend title A", "Pretend words A");
+    const b = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend title B", "Pretend words B");
+    expect(await send(fake, c)).toMatchObject({ kind: "ok" });
+    await deleteFreeform(jk, "2026-11-28", DEVICE, a, "Pretend title A");
+    await addFreeform(jk, "2026-11-28", DEVICE, "Pretend NEW secret title", "Pretend new words");
+    const { editFreeform } = await import("../data/repo");
+    await editFreeform(jk, "2026-11-28", DEVICE, b, "Pretend EDITED title", "Pretend words B");
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    const all = JSON.stringify(fake.requests.map((r) => r.body));
+    expect(all).not.toContain("Pretend NEW secret title");
+    expect(all).not.toContain("Pretend EDITED title");
+    const hidden = liveNote(fake, "2026-11-28") ?? "";
+    expect(hidden).not.toContain("Pretend words");
+    expect(hidden).not.toContain("Pretend title A");
+    // Nothing more on the next run; Send now sends the day as it is.
+    const before = fake.requests.length;
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(fake.requests.slice(before).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
+    expect(await send(fake, c)).toMatchObject({ kind: "ok", refused: 0 });
+    expect(liveNote(fake, "2026-11-28")).toContain("### Pretend NEW secret title");
+  });
+
+  it("a private day (sent titles only), then one deleted: its title comes out on the next automatic run", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    await addFreeform(jk, "2026-11-28", DEVICE, "Pretend kept title", "Pretend words");
+    const gone = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend deleted title", "Pretend words");
+    await saveSharePrivate(jk, "2026-11-28", "exercise", true);
+    expect(await send(fake, c)).toMatchObject({ kind: "ok" });
+    expect(liveNote(fake, "2026-11-28")).toContain("### Pretend deleted title");
+    await deleteFreeform(jk, "2026-11-28", DEVICE, gone, "Pretend deleted title");
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveNote(fake, "2026-11-28")).not.toContain("Pretend deleted title");
+    expect(liveNote(fake, "2026-11-28")).toContain("### Pretend kept title");
   });
 });
