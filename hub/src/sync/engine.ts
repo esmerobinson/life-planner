@@ -16,8 +16,7 @@
 // bad_change re-stamps far-future pending changes to now and retries once; anything else
 // (including no network) leaves every local change pending.
 
-import { applyUntracked, ownStamp } from "../data/changeTracking";
-import { mergeRestoredRow, readRestoreBase, RESTORE_BASE_META, restoredRow, type RestoreBase } from "../data/restoreBase";
+import { applyUntracked } from "../data/changeTracking";
 import { carrySessionTicks, forgetAcceptedTicks, restampTicks } from "../data/sessionTicks";
 import { shownPictureIds } from "../domain/page";
 import { mergeDidPhotos } from "../domain/whatIDid";
@@ -103,9 +102,7 @@ export type MetaKey =
   /** `acceptedSeq` when the current token was saved (a Save's journal key needs a later acceptance). */
   | "tokenSeq"
   /** This device's ids before each Replace: its journal rows with them are read, never written (data/deviceIds.ts). */
-  | "formerDeviceIds"
-  /** The to-dos and goals a Replace put back, as the backup had them, until the next full pull (bug #50). */
-  | typeof RESTORE_BASE_META;
+  | "formerDeviceIds";
 
 /**
  * Tables added after the sync server first shipped: a server not yet updated refuses their rows
@@ -423,9 +420,6 @@ async function buildBatch(
   heldTables: ReadonlySet<string> = new Set(),
   only?: SyncTable,
 ) {
-  // To-dos and goals a Replace put back wait until the pull after it has finished: an edit made
-  // here meanwhile is merged with the server's newer copy first, never sent over it (bug #50).
-  const restored = await readRestoreBase(db);
   return db.transaction("rw", [...syncTables(db), db.pending], async () => {
     const changes: WireChange[] = [];
     /** The pending entry's updatedAt when the request was built, per key. */
@@ -436,7 +430,7 @@ async function buildBatch(
     const pending = only ? await db.pending.where("[table+id]").between([only, ""], [only, "￿"]).toArray() : await db.pending.toArray();
     for (const p of pending) {
       const key = keyOf(p.table, p.id);
-      if (attempted.has(key) || p.stuck || heldTables.has(p.table) || restoredRow(restored, p.table, p.id)) continue;
+      if (attempted.has(key) || p.stuck || heldTables.has(p.table)) continue;
       if (only && changes.length >= 1) break;
       const row = (await db.table(p.table).get(p.id)) as { updatedAt?: number } | undefined;
       if (!row) {
@@ -481,8 +475,6 @@ async function applyReply(
     let written = 0;
     /** Applied to-dos whose notes list removed photos (checked once the page is in, RM2). */
     const gone: Item[] = [];
-    /** To-dos and goals put back by a Replace, not pulled since (bug #50). */
-    const restored = await readRestoreBase(db);
     for (const c of reply.changes) {
       // A table only a later app version knows: never fatal, so this device keeps syncing.
       // The row waits in quarantine; after the update, retryQuarantine applies it.
@@ -491,7 +483,7 @@ async function applyReply(
         continue;
       }
       const before = c.table === "files" && c.data.status === "purged" ? ((await db.files.get(c.id)) as FileRow | undefined) : undefined;
-      if (await applyRow(db, c, reply.cursor, gone, restored)) {
+      if (await applyRow(db, c, reply.cursor, gone)) {
         written++;
         if (before && before.status !== "purged" && before.encrypted !== true && before.data && !emptied.has(c.id)) {
           emptied.set(c.id, { local: before, stamp: c.updatedAt });
@@ -517,8 +509,6 @@ async function applyReply(
     await db.syncMeta.put({ key: "cursor", value: reply.cursor });
     // Everything the server had has now been seen once: Merge and imports may run.
     if (!reply.hasMore) await db.syncMeta.put({ key: "firstPullDone", value: true });
-    // The pull after a Replace is in: restored to-dos and goals are merged and may be sent now.
-    if (!reply.hasMore && restored) await db.syncMeta.delete(RESTORE_BASE_META);
     await db.syncMeta.put({ key: "lastSyncedAt", value: Date.now() });
     // The whole pull has landed (its last page): what "synced this session" waits for (re-review
     // R-M1), so Today's picks and the routine's suggested links never go by a part of it.
@@ -537,25 +527,10 @@ async function applyReply(
  * - An old copy never replaces a newer synced local row.
  * - A row this app version cannot read goes to quarantine instead of being dropped.
  */
-async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[], restored?: RestoreBase): Promise<boolean> {
+async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[]): Promise<boolean> {
   const waiting = await db.pending.get([c.table, c.id]);
-  const local = (await db.table(c.table).get(c.id)) as ({ updatedAt?: number } & Record<string, unknown>) | undefined;
-  // A to-do or goal a Replace put back and edited here since, with a newer copy on the server
-  // than the backup's: the two are merged (bug #50), never one written over the other. (Written
-  // here, not in a helper: one more async level loses Dexie's transaction and commits it early.)
-  const base = restoredRow(restored, c.table, c.id);
-  if (base && local && waiting && waiting.updatedAt > ownStamp(base) && c.updatedAt > ownStamp(base)) {
-    const merged = mergeRestored(c, base, local);
-    if (merged) {
-      await db.table(c.table).put(merged);
-      await db.pending.put({ table: c.table, id: c.id, updatedAt: merged.updatedAt });
-      if (c.table === "items" && (merged as unknown as Item).didPhotosGone?.length) gone.push(merged as unknown as Item);
-      const was = await db.quarantine.get([c.table, c.id]);
-      if (was && was.updatedAt <= c.updatedAt) await db.quarantine.delete([c.table, c.id]);
-      return true;
-    }
-  }
   if (waiting && waiting.updatedAt >= c.updatedAt) return false;
+  const local = (await db.table(c.table).get(c.id)) as { updatedAt?: number } | undefined;
   if (!waiting && typeof local?.updatedAt === "number" && local.updatedAt > c.updatedAt) return false; // stale repeat
   const row = { ...c.data, id: c.id, updatedAt: c.updatedAt };
   const held = await db.quarantine.get([c.table, c.id]);
@@ -603,27 +578,6 @@ async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[], 
   if (waiting) await db.pending.delete([c.table, c.id]);
   if (held && held.updatedAt <= c.updatedAt) await db.quarantine.delete([c.table, c.id]);
   return true;
-}
-
-/**
- * Bug #50: this device's copy of a restored to-do or goal (edited since the Replace) and the
- * server's newer copy, merged against the backup's copy (data/restoreBase.ts), stamped as a new
- * local change (sent once the pull is in). A merge that isn't a valid row (notes joined past the
- * limit) keeps the server's notes, the newer words. Null: no valid merge (the row applies as before).
- */
-function mergeRestored(
-  c: WireChange,
-  base: Record<string, unknown>,
-  local: Record<string, unknown> & { updatedAt?: number },
-): (Record<string, unknown> & { updatedAt: number }) | null {
-  const server: Record<string, unknown> = { ...c.data, id: c.id };
-  const updatedAt = Math.max(Date.now(), c.updatedAt + 1, (local.updatedAt ?? 0) + 1);
-  let merged: Record<string, unknown> & { updatedAt: number } = { ...mergeRestoredRow(base, local, server), id: c.id, updatedAt };
-  if (!VALID_ROW[c.table](merged)) {
-    const { notes: _n, ...rest } = merged;
-    merged = server.notes === undefined ? rest : { ...rest, notes: server.notes };
-  }
-  return VALID_ROW[c.table](merged) ? merged : null;
 }
 
 /**

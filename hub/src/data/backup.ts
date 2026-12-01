@@ -3,7 +3,6 @@ import { forgetRemovedPhotos } from "./photoPurge";
 import { db } from "./db";
 import { keepOwnStamps } from "./changeTracking";
 import { retireDeviceId } from "./deviceIds";
-import { RESTORE_BASE_META, restoreBaseOf } from "./restoreBase";
 import { mergeBlocked, readSyncGate, REPLACE_OFF_WHILE_SYNCING, replaceBlocked, WAITING_FIRST_SYNC, withSyncLock } from "./syncGate";
 import { JOURNAL_KINDS, type FileRow, type Goal, type ISODate, type Item, type JournalRow, type Meeting } from "../domain/types";
 import { validMeeting } from "../domain/meetings";
@@ -221,10 +220,6 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
       await forgetRemovedPhotos();
       await db.items.bulkAdd(file.items);
       await db.goals.bulkAdd(file.goals);
-      // To-dos and goals are one shared row per id: until the next pull has finished, the backup's
-      // copy is kept, so an edit made here meanwhile is merged with any newer copy the server has
-      // rather than written over it (bug #50, restoreBase.ts).
-      await db.syncMeta.put({ key: RESTORE_BASE_META, value: restoreBaseOf(file.items, file.goals) });
       await db.files.bulkAdd(file.files ?? []);
       await db.journal.bulkAdd(known);
       await db.farm.bulkAdd(farmKnown);
