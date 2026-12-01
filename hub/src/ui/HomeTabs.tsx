@@ -27,9 +27,11 @@ export const HOME_WORDS = {
   // Habits
   habitsToday: "Today",
   habitsOtherDays: "Other days this week",
-  /** The slot for flexible weekly habits ("N times a week, any day"; branch flex-habits). */
+  /** "N times a week, any day" habits until the week is met. */
   habitsAnyDay: "Any day this week",
   noHabits: "No habits yet.",
+  /** A habit linked to a step of Today's routine (shown there, not on Today's list). 30 Nov 2026. */
+  inRoutine: "In your routine",
   manageRepeats: "Manage repeats",
 };
 
