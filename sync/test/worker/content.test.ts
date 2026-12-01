@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { GOOD_CARD, GOOD_REELLAB, INVALID_CONTENT, VALID_CONTENT } from "../../shared/contentRows";
+import { CONTENT_TABLE, validContentRow } from "../../src/content";
+import { FAKE_DUE_TOKEN, FAKE_DUE_URL } from "./due/fakeDue";
+import { call, change, DEVICE_A, errorOf, pullAll, storedRows, sync, T0 } from "./helpers";
+
+describe("content rows (content planning)", () => {
+  it.each(VALID_CONTENT)("accepts %s", (_name, row) => {
+    expect(validContentRow(row, String(row.id))).toBe(true);
+  });
+
+  it.each(INVALID_CONTENT)("refuses %s", (_name, row) => {
+    expect(validContentRow(row, String(row.id))).toBe(false);
+  });
+
+  it("refuses a row whose own id isn't the change's id", () => {
+    expect(validContentRow(GOOD_CARD, "c-2")).toBe(false);
+  });
+
+  it("the Worker takes a card and the Reel Lab snapshot and hands them to another device as they were", async () => {
+    const res = await sync(DEVICE_A, 0, [change("c-1", T0 - 2, GOOD_CARD, CONTENT_TABLE), change("reellab", T0 - 1, GOOD_REELLAB, CONTENT_TABLE)]);
+    expect(res.status).toBe(200);
+    expect(await storedRows()).toHaveLength(2);
+    const { changes } = await pullAll("device-bbbb");
+    expect(changes).toEqual([
+      { table: "content", id: "c-1", updatedAt: T0 - 2, data: GOOD_CARD },
+      { table: "content", id: "reellab", updatedAt: T0 - 1, data: GOOD_REELLAB },
+    ]);
+  });
+
+  it("a malformed card is refused (400 bad_change) and nothing in the request is applied", async () => {
+    const res = await call("/v1/sync", {
+      method: "POST",
+      body: { deviceId: DEVICE_A, cursor: 0, changes: [change("ok", 1), change("c-1", 2, { ...GOOD_CARD, stage: "drafted" }, CONTENT_TABLE)] },
+    });
+    expect(res.status).toBe(400);
+    expect(await errorOf(res)).toBe("bad_change");
+    expect(await storedRows()).toEqual([]);
+  });
+
+  it("the table name is exact", async () => {
+    const res = await sync(DEVICE_A, 0, [change("c-1", 1, GOOD_CARD, "Content")]);
+    expect(res.status).toBe(400);
+  });
+
+  it("a card change never starts a Due run (its reminder is an ordinary to-do)", async () => {
+    const later: Promise<unknown>[] = [];
+    await sync(DEVICE_A, 0, [change("c-1", T0 - 1, GOOD_CARD, CONTENT_TABLE)], {
+      envOverride: { DUE_TOKEN: FAKE_DUE_TOKEN, DUE_BASE_URL: FAKE_DUE_URL },
+      deps: { dueFetch: (async () => new Response("{}", { status: 503 })) as typeof fetch, waitUntil: (p) => void later.push(p) },
+    });
+    expect(later).toHaveLength(0);
+  });
+});

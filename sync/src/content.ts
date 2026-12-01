@@ -1,0 +1,152 @@
+// Content planning (1 Dec 2026): her content pieces (reels) and what she imported from Reel Lab,
+// in their own synced table `content`. Plain JSON, like to-dos. Two kinds of row:
+//
+//   kind "card"     one content piece on the Board (Idea → Scripted → Filmed → Edited → Scheduled →
+//                   Posted). A post date puts it on the Posting schedule too: the Board and the
+//                   Schedule are two views of the same cards.
+//     { id, kind: "card", status "on" | "deleted" | "purged", title, stage, postDate?, postTime?,
+//       notes?, link? (https), postedOn?, postedUrl? (https), goalId? (Goals v2 hook),
+//       reminderId? (the "Post: …" to-do that reminds her), from? { kind "brief" | "pick", ref },
+//       createdAt, deletedAt?, updatedAt? }
+//
+//   kind "reellab"  ONE row, id "reellab": the last Reel Lab export she imported (her briefs and
+//                   starred picks), replaced whole on each import. Never in the repo: the data
+//                   arrives at run time from a file the reel-lab workflow writes outside it.
+//     { id: "reellab", kind: "reellab", createdAt, importedAt, exportedAt?, boardUrl?, briefs[], picks[] }
+//
+// Writing (POST /v1/sync): a row whose known fields are malformed is refused (400 bad_change).
+// Unknown fields are allowed, so a later app version can add some. A purged card (emptied from the
+// Bin) is a content-free tombstone. The app checks the same rules (hub/src/domain/content.ts
+// validContent); both are tested against sync/shared/contentRows.ts. Nothing here is a Due input:
+// a card's reminder is an ordinary to-do (with a day and a time), so the Due cron needs no change.
+
+export const CONTENT_TABLE = "content";
+export const REELLAB_ID = "reellab";
+
+export const CONTENT_LIMITS = {
+  id: 128,
+  title: 120,
+  notes: 4000,
+  link: 2000,
+  ref: 64,
+  // The Reel Lab snapshot (sized so the row stays well under the 1 MB row cap).
+  briefs: 100,
+  picks: 200,
+  briefTitle: 200,
+  short: 80,
+  formats: 12,
+  concept: 1200,
+  inspiredBy: 8,
+  pickText: 600,
+  hook: 300,
+  exportedAt: 40,
+} as const;
+
+export const CONTENT_STAGES = ["idea", "scripted", "filmed", "edited", "scheduled", "posted"] as const;
+export const CONTENT_STATUSES = ["on", "deleted", "purged"] as const;
+export const CONTENT_FROM = ["brief", "pick"] as const;
+
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** What a purged card never holds. */
+export const CARD_TOMBSTONE_EMPTY = [
+  "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId",
+] as const;
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === "string";
+const opt = (v: unknown, ok: (v: unknown) => boolean) => v === undefined || ok(v);
+/** A non-blank string within `max`. */
+const text = (max: number) => (v: unknown) => isStr(v) && v.trim() !== "" && v.length <= max;
+/** Any string within `max` (blank allowed). */
+const upTo = (max: number) => (v: unknown) => isStr(v) && v.length <= max;
+const list = (max: number, each: (v: unknown) => boolean) => (v: unknown) => Array.isArray(v) && v.length <= max && v.every(each);
+const stamp = (v: unknown) => typeof v === "number" && Number.isSafeInteger(v) && v > 0;
+const anId = text(CONTENT_LIMITS.id);
+
+export function isContentDate(v: unknown): v is string {
+  if (!isStr(v)) return false;
+  const m = DATE.exec(v);
+  if (!m) return false;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+}
+
+export const isContentTime = (v: unknown): v is string => isStr(v) && HHMM.test(v);
+
+/** One https address, no spaces. */
+export const isContentLink = (v: unknown): v is string =>
+  isStr(v) && v.length <= CONTENT_LIMITS.link && /^https:\/\/[^\s/?#]+[^\s]*$/.test(v);
+
+const validFrom = (v: unknown) =>
+  isObj(v) && (CONTENT_FROM as readonly unknown[]).includes(v.kind) && text(CONTENT_LIMITS.ref)(v.ref);
+
+function validCard(r: Record<string, unknown>): boolean {
+  if (!(CONTENT_STATUSES as readonly unknown[]).includes(r.status)) return false;
+  if (!opt(r.deletedAt, isContentDate)) return false;
+  // A tombstone: none of her words, dates or links are kept.
+  if (r.status === "purged") return CARD_TOMBSTONE_EMPTY.every((k) => r[k] === undefined);
+  return (
+    text(CONTENT_LIMITS.title)(r.title) &&
+    (CONTENT_STAGES as readonly unknown[]).includes(r.stage) &&
+    opt(r.postDate, isContentDate) &&
+    // A time means something only on a day.
+    opt(r.postTime, (v) => isContentTime(v) && r.postDate !== undefined) &&
+    opt(r.notes, upTo(CONTENT_LIMITS.notes)) &&
+    opt(r.link, isContentLink) &&
+    opt(r.postedOn, isContentDate) &&
+    opt(r.postedUrl, isContentLink) &&
+    opt(r.goalId, anId) &&
+    opt(r.reminderId, anId) &&
+    opt(r.from, validFrom)
+  );
+}
+
+const validBrief = (b: unknown) =>
+  isObj(b) &&
+  text(CONTENT_LIMITS.ref)(b.id) &&
+  text(CONTENT_LIMITS.briefTitle)(b.title) &&
+  text(CONTENT_LIMITS.short)(b.status) &&
+  opt(b.pillar, upTo(CONTENT_LIMITS.short)) &&
+  opt(b.series, upTo(CONTENT_LIMITS.short)) &&
+  opt(b.formats, list(CONTENT_LIMITS.formats, upTo(CONTENT_LIMITS.short))) &&
+  opt(b.effort, upTo(CONTENT_LIMITS.short)) &&
+  opt(b.targetPost, isContentDate) &&
+  opt(b.postedOn, isContentDate) &&
+  opt(b.postedUrl, isContentLink) &&
+  opt(b.concept, upTo(CONTENT_LIMITS.concept)) &&
+  opt(b.inspiredBy, list(CONTENT_LIMITS.inspiredBy, upTo(CONTENT_LIMITS.short)));
+
+const validPick = (p: unknown) =>
+  isObj(p) &&
+  text(CONTENT_LIMITS.ref)(p.code) &&
+  opt(p.url, isContentLink) &&
+  opt(p.account, upTo(CONTENT_LIMITS.short)) &&
+  opt(p.premise, upTo(CONTENT_LIMITS.pickText)) &&
+  opt(p.category, upTo(CONTENT_LIMITS.short)) &&
+  opt(p.pillar, upTo(CONTENT_LIMITS.short)) &&
+  opt(p.fit, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 5) &&
+  opt(p.effort, upTo(CONTENT_LIMITS.short)) &&
+  opt(p.take, upTo(CONTENT_LIMITS.pickText)) &&
+  opt(p.hook, upTo(CONTENT_LIMITS.hook));
+
+function validReelLab(r: Record<string, unknown>): boolean {
+  return (
+    r.id === REELLAB_ID &&
+    isContentDate(r.importedAt) &&
+    opt(r.exportedAt, upTo(CONTENT_LIMITS.exportedAt)) &&
+    opt(r.boardUrl, isContentLink) &&
+    list(CONTENT_LIMITS.briefs, validBrief)(r.briefs) &&
+    list(CONTENT_LIMITS.picks, validPick)(r.picks)
+  );
+}
+
+/** A content row is well formed (every known field, when present, is valid; the needed ones are there). */
+export function validContentRow(r: unknown, id: string): boolean {
+  if (!isObj(r) || r.id !== id || !anId(r.id)) return false;
+  if (!isContentDate(r.createdAt) || !opt(r.updatedAt, stamp)) return false;
+  if (r.kind === "card") return r.id !== REELLAB_ID && validCard(r);
+  if (r.kind === "reellab") return validReelLab(r);
+  return false;
+}
