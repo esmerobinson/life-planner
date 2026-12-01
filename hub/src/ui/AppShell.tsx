@@ -12,6 +12,7 @@ import { UndoLine } from "./DeleteButton";
 import { ShellUndoContext, type UndoNote } from "./undoContext";
 import { draftHasContent, QuickAdd, type AddDraft } from "./QuickAdd";
 import { readAddDraft, writeAddDraft } from "./addDraft";
+import { replayUnsaved } from "../data/unsaved";
 import { clearQuickDraft, QuickCapture, quickDayAndTime, setQuickDraftFromForm, type QuickDraft } from "./QuickCapture";
 import { DEFAULT_SESSIONS } from "../domain/projects";
 import { CHECK_DATE_EVENT, ShellContext } from "./shellContext";
@@ -131,6 +132,18 @@ export function AppShell() {
 
   useEffect(() => {
     void changed();
+  }, [changed]);
+
+  // Words a closed tab (or an app ended in the background) typed but never stored: saved now
+  // (data/unsaved.ts; to-do and goal text only).
+  const replayed = useRef(false);
+  useEffect(() => {
+    if (replayed.current) return;
+    replayed.current = true;
+    void replayUnsaved(todayISO()).then(
+      (n) => (n > 0 ? changed() : undefined),
+      () => undefined,
+    );
   }, [changed]);
 
   // Automatic sync (does nothing until an address and passphrase are saved on the Sync

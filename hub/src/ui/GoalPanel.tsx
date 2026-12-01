@@ -133,6 +133,7 @@ export function GoalPanel({
       if (!(await write(() => saveGoalNotes(goal.id, t, shown)))) throw new Error("not saved");
     },
     AUTOSAVE_MS,
+    { kind: "goal-notes", id: goal.id },
   );
 
   useEffect(() => {
