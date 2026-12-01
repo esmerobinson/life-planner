@@ -40,7 +40,14 @@ export interface DueMeeting {
   alerts?: string;
   /** An all-day calendar event: named in Plan your day, never a timed alert. */
   allDay?: boolean;
+  /** Private on Due: Due is told "Meeting", never its title. */
+  private?: boolean;
 }
+
+/** PROVISIONAL WORDING: what Due is told instead of a private meeting's title. */
+export const PRIVATE_NAME = "Meeting";
+/** The name Due sees. */
+export const nameOf = (m: DueMeeting) => (m.private ? PRIVATE_NAME : m.title);
 
 /** A meetings row's own fields, as the cron reads them (anything may be missing or odd). */
 export interface DueMeetingFields {
@@ -56,6 +63,8 @@ export interface DueMeetingFields {
   /** The calendar copy's id it points at (`src.id`), if imported. */
   srcId?: unknown;
   keepDespiteCancel?: unknown;
+  /** Hers: true or false; absent: her calendar's choice (the copy's privateOnDue). */
+  privateOnDue?: unknown;
 }
 
 /** Its calendar copy's fields (meetsrc.ts), as the cron reads them. */
@@ -67,6 +76,10 @@ export interface DueSrcFields {
   myResponse?: unknown;
   place?: unknown;
   link?: unknown;
+  /** The Mac judged its location a real place (an address, a map link, a place she goes to). */
+  inPerson?: unknown;
+  /** Her calendar is private on Due by default. */
+  privateOnDue?: unknown;
 }
 
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
@@ -88,7 +101,7 @@ export function dueMeetingOf(row: DueMeetingFields, src: DueSrcFields | null, tz
   const status = typeof row.status === "string" ? row.status : "";
   if (row.srcId === undefined || row.srcId === null) {
     if (!isText(row.title) || typeof row.date !== "string" || typeof row.start !== "string" || typeof row.how !== "string") return null;
-    return { id: row.id, title: row.title, date: row.date, start: row.start, how: row.how, status, ...own };
+    return { id: row.id, title: row.title, date: row.date, start: row.start, how: row.how, status, ...own, ...(row.privateOnDue === true ? { private: true } : {}) };
   }
   if (!src || src.status === "purged" || !isText(src.title) || typeof src.startsAt !== "string") return null;
   const allDay = src.allDay === true;
@@ -108,8 +121,12 @@ export function dueMeetingOf(row: DueMeetingFields, src: DueSrcFields | null, tz
     date = row.date;
     start = row.start;
   }
-  const how = typeof row.how === "string" ? row.how : isText(src.place) ? "in-person" : "call";
-  const cancelled = (src.status === "cancelled" || src.myResponse === "declined") && row.keepDespiteCancel !== true;
+  // In person only when the Mac judged the location a real place (review C2): a room name, a video
+  // link or nothing is a call (one alert). Her own choice ("how") always wins.
+  const how = typeof row.how === "string" ? row.how : src.inPerson === true ? "in-person" : "call";
+  // Replaced by a "this and future" split (review I3): never alerted, whatever she said before.
+  const cancelled = src.status === "replaced" || ((src.status === "cancelled" || src.myResponse === "declined") && row.keepDespiteCancel !== true);
+  const priv = typeof row.privateOnDue === "boolean" ? row.privateOnDue : src.privateOnDue === true;
   return {
     id: row.id,
     title: isText(row.title) ? row.title : src.title,
@@ -117,6 +134,7 @@ export function dueMeetingOf(row: DueMeetingFields, src: DueSrcFields | null, tz
     status: status === "on" && cancelled ? "cancelled" : status,
     ...own,
     ...(allDay && !(typeof row.date === "string" && typeof row.start === "string") ? { allDay: true } : {}),
+    ...(priv ? { private: true } : {}),
   };
 }
 
@@ -194,6 +212,8 @@ interface Alert {
   title: string;
   /** For a joined title: "Pretend dentist 11:00am". */
   short: string;
+  /** The meeting's name as Due may see it. */
+  name?: string;
 }
 
 const LEAD: Record<Part, string> = { ready: "Get ready", leave: "Leave now", call: "Coming up" };
@@ -202,17 +222,18 @@ function alertsOf(m: DueMeeting, safe: string, leadMinutes: number, tz: string):
   const moment = instantOf(m.date, m.start, tz);
   const prefix = `esmeworld-${m.date.replaceAll("-", "")}-m-${safe}`;
   const start = timeLabel(m.start);
-  const short = `${m.title} ${start}`;
+  const name = nameOf(m);
+  const short = `${name} ${start}`;
   const leave = leaveBy(m, tz);
   if (leave === null) {
-    return [{ meeting: m.id, part: "call", key: `${prefix}-a`, at: moment - leadMinutes * MINUTE, title: `${m.title} at ${start}`, short }];
+    return [{ meeting: m.id, part: "call", key: `${prefix}-a`, at: moment - leadMinutes * MINUTE, title: `${name} at ${start}`, short, name }];
   }
   const out: Alert[] = [];
   const ready = whole(m.readyMin, 240) ? m.readyMin : DEFAULT_READY_MIN;
   if (ready > 0) {
-    out.push({ meeting: m.id, part: "ready", key: `${prefix}-a`, at: leave - ready * MINUTE, title: `Get ready: ${m.title}, leave at ${timeLabel(wallTime(leave, tz))}`, short });
+    out.push({ meeting: m.id, part: "ready", key: `${prefix}-a`, at: leave - ready * MINUTE, title: `Get ready: ${name}, leave at ${timeLabel(wallTime(leave, tz))}`, short, name });
   }
-  out.push({ meeting: m.id, part: "leave", key: `${prefix}-b`, at: leave, title: `Leave now for ${m.title} (${start})`, short });
+  out.push({ meeting: m.id, part: "leave", key: `${prefix}-b`, at: leave, title: `Leave now for ${name} (${start})`, short, name });
   return out;
 }
 
@@ -224,6 +245,18 @@ function joinedTitle(group: Alert[]): string {
     return `${LEAD[part]}: ${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
   }
   return group.map((a) => a.title).join(" · ");
+}
+
+/**
+ * Alerts merged so none is dropped: "2 meetings at 3:00pm: Dentist, Ana" (all at one time), else
+ * "3 meetings from 9:20am: …". PROVISIONAL WORDING.
+ */
+function crowdTitle(group: Alert[], tz: string): string {
+  const names = [...new Set(group.map((a) => a.name ?? a.short))];
+  if (names.length === 1) return group.map((a) => a.title).join(" · ");
+  const first = timeLabel(wallTime(group[0]!.at, tz));
+  const same = group.every((a) => timeLabel(wallTime(a.at, tz)) === first);
+  return `${names.length} meetings ${same ? "at" : "from"} ${first}: ${names.join(", ")}`;
 }
 
 /**
@@ -271,18 +304,31 @@ export function meetingAlerts(
     groups.push(group);
   }
 
-  // At most MAX_MEETING_ALERTS a day, soonest first (counted over the whole day, so ones gone
-  // off never let a later one in). A group still to come is wanted while any of its meetings
-  // hasn't started; one that has gone off stays wanted (same title and time, so Due is not sent
-  // it again) while it holds a meeting's latest passed alert, and goes off a minute from now
-  // only if it was never sent (a meeting added late).
+  // At most MAX_MEETING_ALERTS a day, and never one dropped (review C2): while there are too many,
+  // the two neighbouring alerts closest in time become one ("2 meetings at 3:00pm: …"). Made from
+  // the day's set times alone, so the same day always gives the same alerts. A group still to come
+  // is wanted while any of its meetings hasn't started; one that has gone off stays wanted (same
+  // title and time, so Due is not sent it again) while it holds a meeting's latest passed alert,
+  // and goes off a minute from now only if it was never sent (a meeting added late).
+  const merged = new Set<Alert[]>();
+  while (groups.length > MAX_MEETING_ALERTS) {
+    let best = 0;
+    for (let i = 1; i < groups.length - 1; i++) {
+      const gap = (j: number) => groups[j + 1]![0]!.at - groups[j]!.at(-1)!.at;
+      if (gap(i) < gap(best)) best = i;
+    }
+    const joined = [...groups[best]!, ...groups[best + 1]!];
+    groups.splice(best, 2, joined);
+    merged.add(joined);
+  }
   const out: Wanted[] = [];
-  for (const group of groups.slice(0, MAX_MEETING_ALERTS)) {
+  for (const group of groups) {
     const first = group[0]!;
     const due = first.at > now;
     if (due ? group.every((a) => started.has(a.meeting)) : !group.some((a) => latestPassed.has(a))) continue;
+    const title = group.length === 1 ? first.title : merged.has(group) ? crowdTitle(group, tz) : joinedTitle(group);
     const w: Wanted = {
-      key: first.key, kind: "meeting", title: short(group.length === 1 ? first.title : joinedTitle(group)), at: first.at, maxCancels: MEETING_MAX_CANCELS,
+      key: first.key, kind: "meeting", title: short(title), at: first.at, maxCancels: MEETING_MAX_CANCELS,
     };
     if (!due) w.sendAt = now + MINUTE;
     out.push(w);
@@ -306,7 +352,7 @@ export function planTitle(base: string, meetings: readonly DueMeeting[], day: st
   if (today.length === 0) return base;
   const n = today.length;
   const what = n === 1 ? "1 meeting" : `${n} meetings`;
-  const named = today.map(({ m }) => `${m.allDay ? ALL_DAY : timeLabel(m.start)} ${m.title}`);
+  const named = today.map(({ m }) => `${m.allDay ? ALL_DAY : timeLabel(m.start)} ${nameOf(m)}`);
   const full = `${base} · ${what}: ${named.join(", ")}`;
   if (full.length <= max) return full;
   return short(`${base} · ${what}, first ${named[0]}`);
@@ -318,5 +364,5 @@ export function reviewTitle(base: string, meetings: readonly DueMeeting[], day: 
   if (!first) return base;
   const leave = leaveBy(first.m, tz);
   const then = leave === null ? "" : ` (leave ${timeLabel(wallTime(leave, tz))})`;
-  return short(`${base} · tomorrow ${timeLabel(first.m.start)} ${first.m.title}${then}`);
+  return short(`${base} · tomorrow ${timeLabel(first.m.start)} ${nameOf(first.m)}${then}`);
 }

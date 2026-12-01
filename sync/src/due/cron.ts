@@ -171,7 +171,8 @@ interface ItemRow {
 // Meetings Phase 2: a meeting imported from a calendar (`src`) has its calendar copy (meetsrc)
 // joined in; without a day of its own it is chosen by the copy's day (?5 the day before today to
 // ?6 three days on: the copy's day is in its own offset, so a little wider; dueMeetingOf then puts
-// it on her clock). Only whether the copy has a place, never the place itself.
+// it on her clock). Never the copy's place: only whether the Mac judged it a real place (inPerson).
+// Copies dated before today (in their own offset) come last, so they never use up the limit.
 const MEETINGS_SQL = `
 SELECT m.id,
   json_extract(m.data, '$.title') AS title,
@@ -184,12 +185,14 @@ SELECT m.id,
   json_extract(m.data, '$.alerts') AS alerts,
   json_extract(m.data, '$.src.id') AS srcId,
   json_extract(m.data, '$.keepDespiteCancel') AS keepDespiteCancel,
+  json_extract(m.data, '$.privateOnDue') AS privateOnDue,
   json_extract(s.data, '$.title') AS sTitle,
   json_extract(s.data, '$.startsAt') AS sStartsAt,
   json_extract(s.data, '$.allDay') AS sAllDay,
   json_extract(s.data, '$.status') AS sStatus,
   json_extract(s.data, '$.myResponse') AS sMyResponse,
-  json_extract(s.data, '$.place') IS NOT NULL AS sHasPlace
+  json_extract(s.data, '$.inPerson') AS sInPerson,
+  json_extract(s.data, '$.privateOnDue') AS sPrivate
 FROM rows AS m
 LEFT JOIN rows AS s ON s.tbl = 'meetsrc' AND s.id = json_extract(m.data, '$.src.id') AND json_valid(s.data)
 WHERE m.tbl = 'meetings' AND json_valid(m.data)
@@ -197,7 +200,8 @@ WHERE m.tbl = 'meetings' AND json_valid(m.data)
   AND (json_extract(m.data, '$.date') IN (?1, ?2, ?3)
        OR (json_extract(m.data, '$.date') IS NULL AND s.id IS NOT NULL
            AND substr(json_extract(s.data, '$.startsAt'), 1, 10) BETWEEN ?5 AND ?6))
-ORDER BY COALESCE(json_extract(m.data, '$.date'), json_extract(s.data, '$.startsAt')), json_extract(m.data, '$.start'), m.id
+ORDER BY COALESCE(json_extract(m.data, '$.date'), substr(json_extract(s.data, '$.startsAt'), 1, 10)) < ?1,
+  COALESCE(json_extract(m.data, '$.date'), json_extract(s.data, '$.startsAt')), json_extract(m.data, '$.start'), m.id
 LIMIT ?4`;
 /** The most meetings one run reads (three days' worth; CPU). */
 export const MAX_MEETING_ROWS = 60;
@@ -219,7 +223,9 @@ interface MeetingRow {
   sAllDay: unknown;
   sStatus: unknown;
   sMyResponse: unknown;
-  sHasPlace: unknown;
+  sInPerson: unknown;
+  sPrivate: unknown;
+  privateOnDue: unknown;
 }
 
 function toMeeting(r: MeetingRow, tz: string): DueMeeting | null {
@@ -229,13 +235,14 @@ function toMeeting(r: MeetingRow, tz: string): DueMeeting | null {
     allDay: r.sAllDay === 1 || r.sAllDay === true,
     status: r.sStatus,
     myResponse: r.sMyResponse,
-    // Only whether there is one (it makes the meeting in person): the place itself is never read.
-    place: r.sHasPlace === 1 ? "x" : undefined,
+    inPerson: r.sInPerson === 1 || r.sInPerson === true,
+    privateOnDue: r.sPrivate === 1 || r.sPrivate === true,
   };
   return dueMeetingOf(
     {
       id: r.id, title: r.title, date: r.date, start: r.start, how: r.how, status: r.status, travelMin: r.travelMin,
       readyMin: r.readyMin, alerts: r.alerts, srcId: r.srcId ?? undefined, keepDespiteCancel: r.keepDespiteCancel === 1 || r.keepDespiteCancel === true,
+      ...(r.privateOnDue === 1 || r.privateOnDue === true ? { privateOnDue: true } : r.privateOnDue === 0 || r.privateOnDue === false ? { privateOnDue: false } : {}),
     },
     src,
     tz,

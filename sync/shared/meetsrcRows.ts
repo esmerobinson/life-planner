@@ -1,6 +1,6 @@
-// Calendar-copy and suggestion rows (Meetings Phase 2) both halves must judge the same way: the
-// sync Worker (sync/src/meetsrc.ts, suggestions.ts) and the app (hub/src/domain/meetsrc.ts,
-// suggestions.ts) each test their validators against these. Made-up data only (the repo is public).
+// Calendar-copy rows (Meetings Phase 2) both halves must judge the same way: the sync Worker
+// (sync/src/meetsrc.ts) and the app (hub/src/domain/meetsrc.ts) each test their validators against
+// these (suggestions: suggestionRows.ts). Made-up data only (the repo is public).
 
 export const SRC_ID = "ek-0123456789abcdef0123456789abcdef";
 export const SRC_ID_2 = "ek-fedcba9876543210fedcba9876543210";
@@ -17,6 +17,7 @@ export const GOOD_MEETSRC: Record<string, unknown> = {
   cal: "00112233aabbccdd",
   uidHash: "aabbccddeeff00112233445566778899",
   place: "Pretend Clinic, 2 Made-up Road",
+  inPerson: true,
   people: ["Bea", "Dr Example"],
   myResponse: "accepted",
   createdAt: "2026-12-01",
@@ -39,6 +40,10 @@ export const VALID_MEETSRC: [string, Record<string, unknown>][] = [
   ["declined", s({ myResponse: "declined" })],
   ["cancelled in the calendar", s({ status: "cancelled" })],
   ["gone from the calendar", s({ status: "gone", missed: 2 })],
+  ["replaced by a 'this and future' split", s({ status: "replaced", recurring: true })],
+  ["cancelled, then missing (stays cancelled)", s({ status: "cancelled", missed: 2 })],
+  ["private on Due by its calendar", s({ privateOnDue: true })],
+  ["a room name: not in person", s({ place: "Room 4.02", inPerson: false })],
   ["missed once", s({ missed: 1 })],
   ["emptied (a content-free tombstone)", { id: SRC_ID, kind: "ek", status: "purged", updatedAt: 5 }],
   ["a later version's field", s({ laterField: [1] })],
@@ -69,48 +74,9 @@ export const INVALID_MEETSRC: [string, Record<string, unknown>][] = [
   ["an unknown response", s({ myResponse: "maybe" })],
   ["an unknown status", s({ status: "missed" })],
   ["missed 10 times", s({ missed: 10 })],
+  ["in person that isn't yes or no", s({ inPerson: "yes" })],
+  ["private that isn't yes or no", s({ privateOnDue: 1 })],
+  ["repeating that isn't yes or no", s({ recurring: "weekly" })],
   ["a tombstone that keeps its title", { id: SRC_ID, kind: "ek", status: "purged", title: "Pretend check-up" }],
 ];
 
-/** A waiting invite (Phase 2: its words are its calendar copy's). */
-export const GOOD_SUGGESTION: Record<string, unknown> = {
-  id: "s-ek-0123456789abcdef0123456789abcdef",
-  kind: "new",
-  via: "invite",
-  status: "waiting",
-  src: { table: "meetsrc", id: SRC_ID },
-  label: "Invite · Pretend Work",
-  createdAt: "2026-12-01",
-  updatedAt: 1,
-};
-
-const g = (p: Record<string, unknown>, drop: string[] = []) => {
-  const row: Record<string, unknown> = { ...GOOD_SUGGESTION, ...p };
-  for (const k of drop) delete row[k];
-  return row;
-};
-
-export const VALID_SUGGESTIONS: [string, Record<string, unknown>][] = [
-  ["a waiting invite", GOOD_SUGGESTION],
-  ["accepted, with the meeting it made", g({ status: "accepted", meetingId: "m-ek-0123456789abcdef0123456789abcdef", decidedAt: "2026-12-01" })],
-  ["dismissed, with a reason", g({ status: "dismissed", reason: "not-going", decidedAt: "2026-12-01" })],
-  ["expired", g({ status: "expired", expiresAt: "2026-12-03" })],
-  ["emptied (a tombstone)", { id: "s-1", kind: "new", via: "whatsapp", status: "purged", createdAt: "2026-12-01", reason: "not-meeting", decidedAt: "2026-12-01" }],
-  ["a chat suggestion with its own words (Phase 3)", { id: "s-2", kind: "new", via: "whatsapp", status: "waiting", title: "Pretend lunch", date: "2026-12-04", start: "13:00", snippet: "lunch thursday at 1?", label: "WhatsApp · Bea", createdAt: "2026-12-01" }],
-  ["a later version's field", g({ later: true })],
-];
-
-export const INVALID_SUGGESTIONS: [string, Record<string, unknown>][] = [
-  ["an invite with no calendar copy", g({}, ["src"])],
-  ["a chat suggestion with no title", { id: "s-2", kind: "new", via: "whatsapp", status: "waiting", date: "2026-12-04", createdAt: "2026-12-01" }],
-  ["an unknown status", g({ status: "maybe" })],
-  ["an unknown kind", g({ kind: "old" })],
-  ["an unknown via", g({ via: "pigeon" })],
-  ["no createdAt", g({}, ["createdAt"])],
-  ["a source that isn't a calendar copy", g({ src: { table: "items", id: "x" } })],
-  ["an unknown reason", g({ reason: "bored" })],
-  ["a label over 60", g({ label: "l".repeat(61) })],
-  ["a snippet over 140", { id: "s-2", kind: "new", via: "email", status: "waiting", title: "Pretend", date: "2026-12-04", snippet: "x".repeat(141), createdAt: "2026-12-01" }],
-  ["a tombstone that keeps its label", { ...GOOD_SUGGESTION, status: "purged" }],
-  ["an empty id", g({ id: "" })],
-];

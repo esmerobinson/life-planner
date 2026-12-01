@@ -34,8 +34,28 @@ export const VIEW_CASES: ViewCase[] = [
     want: { title: "Pretend check-up", date: "2026-12-03", start: "15:00", how: "in-person", status: "on" },
   },
   {
+    name: "a room name the Mac didn't judge a real place: a call (one alert, review C2)",
+    row: STUB, src: { ...GOOD_MEETSRC, place: "Room 4.02", inPerson: undefined }, tz: "America/New_York",
+    want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "call", status: "on" },
+  },
+  {
+    name: "she switched it to in person herself",
+    row: { ...STUB, how: "in-person" }, src: { ...GOOD_MEETSRC, place: "Room 4.02", inPerson: undefined }, tz: "America/New_York",
+    want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "in-person", status: "on" },
+  },
+  {
+    name: "cancelled, then deleted in Calendar (still cancelled, missed): cancelled (review C1)",
+    row: STUB, src: { ...GOOD_MEETSRC, status: "cancelled", missed: 2 }, tz: "America/New_York",
+    want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "in-person", status: "cancelled" },
+  },
+  {
+    name: "replaced by a 'this and future' split: cancelled, even after Keep it (review I3)",
+    row: { ...STUB, keepDespiteCancel: true }, src: { ...GOOD_MEETSRC, status: "replaced", recurring: true }, tz: "America/New_York",
+    want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "in-person", status: "cancelled" },
+  },
+  {
     name: "no place: a call",
-    row: STUB, src: { ...GOOD_MEETSRC, place: undefined, link: "https://meet.example.com/x" }, tz: "America/New_York",
+    row: STUB, src: { ...GOOD_MEETSRC, place: undefined, inPerson: undefined, link: "https://meet.example.com/x" }, tz: "America/New_York",
     want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "call", status: "on" },
   },
   {

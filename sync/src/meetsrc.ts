@@ -13,10 +13,15 @@
 //     uidHash? (32 hex: the event's iCalendar UID, hashed: one UID = one meeting),
 //     place?, link? (https), people? (≤ 8 first names),
 //     myResponse "accepted" | "tentative" | "needsAction" | "declined" | "organizer",
-//     missed? (0–9: successful reads in a row it wasn't in; at 2 it is "gone") }
+//     missed? (0–9: successful reads in a row it wasn't in; at 2 it is "gone"),
+//     inPerson? (fix round 1: the Mac judged its location a real place: an address, a map link, a
+//       place she has marked in person; else it is a call), privateOnDue? (her calendar's default:
+//       Due sees "Meeting"), recurring? (an occurrence of a repeating event) }
 //
 // "gone" = no longer in the calendar, without a cancellation: the meeting stays and asks "Still
-// on?". "purged" = a content-free tombstone (an old event, or a calendar she stopped using).
+// on?". A cancelled copy that then goes missing stays "cancelled" (review C1). "replaced" = an
+// occurrence of a repeating event whose series was split "this and future" (review I3): never
+// shown or alerted. "purged" = a content-free tombstone (an old event, or a calendar she stopped using).
 // Never the event's notes. Unknown fields are allowed (a later version may add some).
 // The app checks the same rules (hub/src/domain/meetsrc.ts); both are tested against
 // sync/shared/meetsrcRows.ts.
@@ -26,7 +31,7 @@ import { isMeetingDate, isMeetingLink } from "./meetings";
 export const MEETSRC_TABLE = "meetsrc";
 
 export const MEETSRC_LIMITS = { title: 120, calendar: 60, place: 200, people: 8, person: 60, missed: 9 } as const;
-export const MEETSRC_STATUSES = ["confirmed", "cancelled", "gone", "purged"] as const;
+export const MEETSRC_STATUSES = ["confirmed", "cancelled", "gone", "replaced", "purged"] as const;
 export const MEETSRC_RESPONSES = ["accepted", "tentative", "needsAction", "declined", "organizer"] as const;
 
 export const MEETSRC_ID = /^(ek|gcal)-[0-9a-f]{32}$/;
@@ -74,6 +79,9 @@ export function validMeetsrcRow(r: unknown, id: string): boolean {
     opt(r.link, isMeetingLink) &&
     opt(r.people, (v) => Array.isArray(v) && v.length <= MEETSRC_LIMITS.people && v.every(text(MEETSRC_LIMITS.person))) &&
     (MEETSRC_RESPONSES as readonly unknown[]).includes(r.myResponse) &&
-    opt(r.missed, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= MEETSRC_LIMITS.missed)
+    opt(r.missed, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= MEETSRC_LIMITS.missed) &&
+    opt(r.inPerson, (v) => typeof v === "boolean") &&
+    opt(r.privateOnDue, (v) => typeof v === "boolean") &&
+    opt(r.recurring, (v) => typeof v === "boolean")
   );
 }

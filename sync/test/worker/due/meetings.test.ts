@@ -315,7 +315,7 @@ describe("Due cron: meetings from a calendar (Meetings Phase 2)", () => {
   });
   const src = (id: string, p: Record<string, unknown> = {}) => ({
     id, kind: "ek", status: "confirmed", title: "Pretend clinic", startsAt: "2026-11-16T11:00:00-05:00", calendar: "Pretend Home",
-    myResponse: "accepted", place: "Secret Clinic Street", ...p,
+    myResponse: "accepted", place: "Secret Clinic Street", inPerson: true, ...p,
   });
   const S1 = "ek-11111111111111111111111111111111";
   const S2 = "ek-22222222222222222222222222222222";
@@ -326,7 +326,7 @@ describe("Due cron: meetings from a calendar (Meetings Phase 2)", () => {
       { table: "meetsrc", data: src(S1) },
       { table: "meetings", data: stub("m-ek-1", S1) },
       // A call in the calendar (no place), at 7pm UTC = 2pm New York.
-      { table: "meetsrc", data: src(S2, { title: "Pretend call", startsAt: "2026-11-16T19:00:00Z", place: undefined }) },
+      { table: "meetsrc", data: src(S2, { title: "Pretend call", startsAt: "2026-11-16T19:00:00Z", place: undefined, inPerson: undefined }) },
       { table: "meetings", data: stub("m-ek-2", S2) },
     ]);
     await runAt(MORNING);
@@ -405,5 +405,95 @@ describe("Due cron: meetings from a calendar (Meetings Phase 2)", () => {
     ]);
     await runAt(MORNING);
     expect(activeKeys()).toEqual(["esmeworld-20261116-plan", "esmeworld-20261116-review"]);
+  });
+});
+
+// ---- Fix round 1 (review, 1 Dec 2026) ---------------------------------------------------------
+
+describe("Due: a full day of meetings (review C2)", () => {
+  const roomSrc = (n: number) => ({
+    title: `Pretend work ${n}`, startsAt: `2026-11-16T${String(8 + n).padStart(2, "0")}:00:00-05:00`, status: "confirmed", myResponse: "accepted", place: `Room 4.0${n}`,
+  });
+  it("7 room-booked work meetings and a dentist: rooms are calls (one alert each) and the dentist keeps both alerts", () => {
+    const work = [0, 1, 2, 3, 4, 5, 6].map((n) => dueMeetingOf({ id: `m-ek-${n}`, status: "on", srcId: `ek-${n}` }, roomSrc(n), "America/New_York")!);
+    expect(work.every((m) => m.how === "call")).toBe(true);
+    const list = mine(run([...work, meeting("dentist", { title: "Pretend dentist", start: "17:30", travelMin: 20 })], at("2026-11-16T06:00:00")));
+    expect(list.filter((r) => r.title.includes("Pretend dentist"))).toHaveLength(2);
+    expect(list.filter((r) => r.title.includes("Pretend work"))).toHaveLength(7);
+  });
+
+  it("a copy the Mac marked as a real place is in person", () => {
+    expect(dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, { ...roomSrc(1), inPerson: true }, "America/New_York")!.how).toBe("in-person");
+  });
+
+  it("too many to send one by one: never dropped; the closest are merged ('2 meetings at …')", () => {
+    // 10 in person at 9:00, 9:30 … 13:30 (2 alerts each = 20) and a dentist at 17:30.
+    const many = Array.from({ length: 10 }, (_, i) => meeting(`w${i}`, { title: `Pretend in-person ${i}`, start: `${String(9 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`, travelMin: 0 + 15, readyMin: 20 }));
+    const list = mine(run([...many, meeting("dentist", { title: "Pretend dentist", start: "17:30" })], at("2026-11-16T06:00:00")));
+    expect(list.length).toBeLessThanOrEqual(MAX_MEETING_ALERTS);
+    const text = list.map((r) => r.title).join(" | ");
+    for (let i = 0; i < 10; i++) expect(text).toContain(`Pretend in-person ${i}`);
+    expect(text).toContain("Pretend dentist");
+    expect(list.some((r) => /^\d meetings (at|from) /.test(r.title))).toBe(true);
+  });
+
+  it("the merging is stable: the same day gives the same alerts on every run", () => {
+    const many = Array.from({ length: 10 }, (_, i) => meeting(`w${i}`, { start: `${String(9 + i).padStart(2, "0")}:00`, travelMin: 15 }));
+    const a = mine(run(many, at("2026-11-16T06:00:00")));
+    const b = mine(run(many, at("2026-11-16T07:00:00")));
+    expect(b.map((r) => [r.key, r.title, r.at])).toEqual(a.map((r) => [r.key, r.title, r.at]));
+  });
+});
+
+describe("Due: cancelled, replaced, private (review C1, I3, privacy)", () => {
+  const src = { title: "Pretend class", startsAt: "2026-11-16T11:00:00-05:00", status: "cancelled", myResponse: "accepted" };
+  it("a copy cancelled and later deleted stays cancelled (the Mac keeps it cancelled): no alerts", () => {
+    const m = dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, { ...src, missed: 2 } as never, "America/New_York")!;
+    expect(m.status).toBe("cancelled");
+  });
+  it("an occurrence replaced by a 'this and future' split: no alerts, even after Keep it", () => {
+    const m = dueMeetingOf({ id: "m", status: "on", srcId: "ek-1", keepDespiteCancel: true }, { ...src, status: "replaced" }, "America/New_York")!;
+    expect(m.status).toBe("cancelled");
+  });
+  it("Private on Due: Due sees 'Meeting', never the title (the meeting's own choice, else its calendar's)", () => {
+    const list = run([meeting("secret", { title: "Pretend therapy", private: true, travelMin: 0 })]);
+    const text = JSON.stringify(list);
+    expect(text).not.toContain("Pretend therapy");
+    expect(mine(list)[0]!.title).toBe("Meeting at 11:00am");
+    expect(list.find((r) => r.kind === "plan")!.title).toBe("Plan your day · 1 meeting: 11:00am Meeting");
+    expect(dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, { ...src, status: "confirmed", privateOnDue: true }, "UTC")!.private).toBe(true);
+    expect(dueMeetingOf({ id: "m", status: "on", srcId: "ek-1", privateOnDue: false }, { ...src, status: "confirmed", privateOnDue: true }, "UTC")!.private).toBeUndefined();
+    expect(dueMeetingOf({ id: "m", title: "x", date: "2026-11-16", start: "10:00", how: "call", status: "on", privateOnDue: true }, null, "UTC")!.private).toBe(true);
+  });
+});
+
+describe("Due cron: fix round 1", () => {
+  const S1 = "ek-11111111111111111111111111111111";
+  const stub = (p: Record<string, unknown> = {}) => ({ id: "m-ek-1", src: { table: "meetsrc", id: S1 }, areaId: "admin", status: "on", createdAt: "2026-11-10", ...p });
+  const src = (p: Record<string, unknown> = {}) => ({
+    id: S1, kind: "ek", status: "confirmed", title: "Pretend secret", startsAt: "2026-11-16T11:00:00-05:00", calendar: "Pretend Work", myResponse: "accepted", ...p,
+  });
+  it("a private calendar's meeting reaches Due as 'Meeting'; in person only when the Mac said so", async () => {
+    await put([{ table: "prefs", data: prefsRow }, { table: "meetsrc", data: src({ privateOnDue: true, place: "Room 1" }) }, { table: "meetings", data: stub() }]);
+    await runAt(MORNING);
+    expect(JSON.stringify(due.calls)).not.toContain("Pretend secret");
+    expect(activeKeys()).toEqual(["esmeworld-20261116-m-m-ek-1-a", "esmeworld-20261116-plan", "esmeworld-20261116-review"]);
+  });
+  it("cancelled, then deleted in Calendar (still cancelled, missed): no alerts", async () => {
+    await put([{ table: "prefs", data: prefsRow }, { table: "meetsrc", data: src({ status: "cancelled", missed: 2 }) }, { table: "meetings", data: stub() }]);
+    await runAt(MORNING);
+    expect(activeKeys()).toEqual(["esmeworld-20261116-plan", "esmeworld-20261116-review"]);
+  });
+  it("yesterday's imported meetings never crowd out today's (the 60-row cap)", async () => {
+    const rows: { table: string; data: Record<string, unknown> }[] = [{ table: "prefs", data: prefsRow }];
+    for (let i = 0; i < 60; i++) {
+      const id = `ek-${String(i).padStart(32, "a")}`;
+      rows.push({ table: "meetsrc", data: src({ id, startsAt: `2026-11-15T${String(8 + (i % 12)).padStart(2, "0")}:00:00-05:00` }) });
+      rows.push({ table: "meetings", data: { ...stub(), id: `m-${id}`, src: { table: "meetsrc", id } } });
+    }
+    rows.push({ table: "meetsrc", data: src({ id: S1, title: "Pretend today" }) }, { table: "meetings", data: stub() });
+    await put(rows);
+    await runAt(MORNING);
+    expect(activeKeys()).toContain("esmeworld-20261116-m-m-ek-1-a");
   });
 });

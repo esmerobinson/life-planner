@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  GOOD_MEETSRC, GOOD_SUGGESTION, INVALID_MEETSRC, INVALID_SUGGESTIONS, SRC_ID, VALID_MEETSRC, VALID_SUGGESTIONS,
-} from "../../shared/meetsrcRows";
+import { GOOD_MEETSRC, INVALID_MEETSRC, SRC_ID, VALID_MEETSRC } from "../../shared/meetsrcRows";
+import { GOOD_SUGGESTION, INVALID_SUGGESTIONS, VALID_SUGGESTIONS } from "../../shared/suggestionRows";
 import { MEETSRC_TABLE, validMeetsrcRow } from "../../src/meetsrc";
 import { SUGGESTIONS_TABLE, validSuggestionRow } from "../../src/suggestions";
 import { MEETINGS_TABLE } from "../../src/meetings";
