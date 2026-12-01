@@ -73,8 +73,10 @@ async function noSidewaysScroll(page: Page) {
 async function walkThrough(page: Page, prefix: string) {
   await preUpdateDevice(page);
   await page.goto("/sync");
-  // Change password (simple sign-in) wraps the old Sync page Save: logic unchanged.
+  // Change password (simple sign-in) wraps the old Sync page Save: logic unchanged. Fix round 1:
+  // the current password too, and the form goes only once the server took the new one.
   const change = (await openFold(page, "Change password")).getByRole("form", { name: "Change password" });
+  await change.getByLabel("Current password").fill(OLD);
   await change.getByLabel("New password").fill(NEW);
   await change.getByRole("button", { name: "Change password" }).click();
   const prompt = page.getByRole("region", { name: "Type your old password once" });

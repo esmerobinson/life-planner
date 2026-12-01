@@ -4,7 +4,9 @@ import type { SyncController } from "../sync/controller";
 import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings, stopSyncing } from "../sync/engine";
 import { deriveToken } from "../sync/token";
 import { cleanAccountName, getAccountName, MAX_ACCOUNT_NAME, setAccountName } from "../sync/account";
-import { confirmJournalKey, giveOldPassphrase, saveJournalKeyFromPairing, saveJournalKeyFromSync } from "../journal/keyStore";
+import {
+  confirmJournalKey, giveOldPassphrase, lockJournalHere, retireCandidateForToken, saveJournalKeyFromPairing, saveJournalKeyFromSync,
+} from "../journal/keyStore";
 import { checkPairingCode } from "../pairing/acceptCode";
 import { confirmDeviceOwner, windowFocused } from "../pairing/deviceOwner";
 import { pairingCodeForDevice } from "../pairing/devicePairing";
@@ -34,14 +36,35 @@ export const SIGNED_IN = "Signed in.";
 export const signedInAs = (name: string) => `Signed in as ${name}.`;
 export const SIGNED_IN_HERE = "Signed in on this device.";
 export const SIGN_OUT = "Sign out";
-export const SIGNED_OUT = "Signed out. Sync is off on this device.";
-export const SIGN_OUT_LINE = "Signing out stops sync on this device. Everything already on this device stays here.";
+export const SIGNED_OUT = "Signed out. Sync is off and your journal is locked on this device.";
+/** Fix round 1 (review I2): Sign out also locks the journal here. */
+export const SIGN_OUT_LINE =
+  "Signing out stops sync on this device and locks your journal here. Your tasks and goals stay on this device; your journal entries stay too, sealed, and only your password opens them again.";
 export const CHANGE_PASSWORD = "Change password";
 export const CHANGE_PASSWORD_LINE =
   "First the new password is set on the sync server (on the Mac, in Terminal: node sync/tools/set-passphrase.mjs). " +
-  "Then type it here, on a device where your journal is open, and sign in with it on your other devices. " +
-  "Your old password still opens your journal.";
+  "Then type your current and new password here, on a device where your journal is open, and sign in with the new one on your other devices. " +
+  "Your old password will still open your journal, so keep it somewhere safe, for example in the notes of this entry in your Passwords app.";
+export const CURRENT_PASSWORD_LABEL = "Current password";
 export const NEW_PASSWORD_LABEL = "New password";
+/** Change password: the current one isn't the one this device signs in with. */
+export const NOT_CURRENT_PASSWORD = "That isn't your current password.";
+/** Change password while the password is refused here (no current one to check). */
+export const SIGN_IN_FIRST = "Sign in again first (above), then change your password.";
+export const SAME_PASSWORD = "The new password is the same as the current one.";
+export const PASSWORD_CHANGED = "Password changed. Your old password still opens your journal.";
+/** Change password: the server refused the new one (not set there yet). */
+export const CHANGE_REFUSED =
+  "The sync server didn't take the new password, so nothing changed there. Sign in again below with your current password. Set the new one on the sync server first, then change it here.";
+/** Change password: the server couldn't be asked (offline, or waiting after wrong tries). */
+export const CHANGE_UNCHECKED =
+  "Couldn't check the new password with the sync server right now. Sync will try it again by itself. If it's refused, sign in again with your current password.";
+/** Fix round 1 (review I5): on the Sign in form, a password the server refused. */
+export const WRONG_PASSWORD = "That password wasn't accepted. Check it and try again.";
+/** Fix round 1 (review I5): on the Sign in form, the server couldn't be asked (offline, 429). */
+export const CANT_CHECK = "Couldn't check your password right now. Try again in a moment.";
+/** Review M2: what the username is for. */
+export const USERNAME_HINT = "Your username is only for your Passwords app, so it can save and fill your password.";
 export const PAIR_ANOTHER = "Pair another device";
 /** The fold round pairing on a signed-in device. */
 export const PAIR_A_DEVICE = "Pair a device";
@@ -51,7 +74,7 @@ export const ADDRESS_MISSING = "Enter the sync address, starting with https://."
 /** Advanced: moving this device to another sync address needs the password again. */
 export const ADDRESS_LINE = "To use a different sync address, enter it and your password, then Save.";
 export const KEPT_LINE =
-  "Your password itself is never kept. A key made from it is stored on this device so sync can run by itself; Sign out removes it.";
+  "Your password itself is never kept. Keys made from it are stored on this device so sync can run by itself and your journal can open; Sign out removes them.";
 
 /** The server limits wrong passwords (5 per 15 minutes). */
 export const LOCKOUT_LINE =
@@ -208,6 +231,62 @@ function PasswordForm({
 }
 
 /**
+ * Change password (fix round 1, review I3): the current password (`current-password`) and the
+ * new one (`new-password`) in one real form with the username, so a password manager offers to
+ * update its entry only for this form, and only once it goes (after the sync server accepted the
+ * new one). On any failure both fields keep what was typed and the form stays.
+ */
+function ChangePasswordForm({
+  username,
+  busy,
+  onChange,
+  onDone,
+}: {
+  username: string;
+  busy: boolean;
+  onChange: (current: string, next: string) => Promise<boolean>;
+  onDone: () => void;
+}) {
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [working, setWorking] = useState(false);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy || working) return;
+    setWorking(true);
+    try {
+      if (await onChange(current, next)) {
+        setCurrent("");
+        setNext("");
+        onDone();
+      }
+    } finally {
+      setWorking(false);
+    }
+  }
+
+  return (
+    <form method="post" aria-label={CHANGE_PASSWORD} onSubmit={(e) => void onSubmit(e)}>
+      <HiddenUsername name={username} />
+      <label className="form-field">
+        <span className="form-label">{CURRENT_PASSWORD_LABEL}</span>
+        <input type="password" name="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+      </label>
+      <label className="form-field">
+        <span className="form-label">{NEW_PASSWORD_LABEL}</span>
+        <input type="password" name="new-password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} />
+      </label>
+      <div className="form-actions">
+        <button type="submit" className="btn-secondary" disabled={busy || working}>
+          {CHANGE_PASSWORD}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/**
  * Sync, and signing in (simple sign-in, 1 Dec 2026).
  * - Not signed in here: "Sign in" (username, password; the sync address under Advanced;
  *   pairing codes under Other ways to sign in). The SignInGate shows the same, with "Use
@@ -234,6 +313,14 @@ export function SyncPage({
   const addressEdited = useRef(false);
   const [accountName, setAccountNameShown] = useState("");
   const [busy, setBusy] = useState(false);
+  // Signing in from the Sign in form or a code (fix round 1, review I5/M4): the form stays until
+  // the sync server has accepted the password; a refused or unchecked one leaves nothing saved.
+  const [signingIn, setSigningIn] = useState(false);
+  const verifying = useRef(false);
+  // What a verified sign-in says once accepted (a code may say the journal needs the password once).
+  const acceptedNote = useRef(SIGNED_IN);
+  // Change password went through: its form goes (only then may a password manager update).
+  const [changed, setChanged] = useState(false);
   const [note, setNote] = useState("");
   const [problem, setProblem] = useState("");
   // Pairing (pair a device by QR code). "Pair another device" shows this device's v2 code (its
@@ -249,7 +336,7 @@ export function SyncPage({
   const [confirming, setConfirming] = useState<{ code: Extract<PairingPayload, { v: 2 }>; serverUrl: string } | null>(null);
   // Saving settings or pairing runs several steps (a key derived between writes): no automatic
   // update until they are done (fix round 1, M1).
-  useUpdateHold(busy || confirming !== null, "pairing");
+  useUpdateHold(busy || signingIn || confirming !== null, "pairing");
   const confirmingRef = useRef(confirming);
   confirmingRef.current = confirming;
   useEffect(
@@ -302,58 +389,140 @@ export function SyncPage({
     };
   }
 
-  /** Sign in (or Sign in again, Change password, Advanced's Save) with a typed password. */
-  async function signIn(name: string, password: string, done = SIGNED_IN) {
-    if (name) {
-      await setAccountName(controller.db, name).catch(() => undefined);
-      setAccountNameShown(cleanAccountName(name));
-    }
-    const ok = await commit(password, done);
-    if (ok) finishGate();
+  /** True when the sync server accepted exactly `token` in a whole run (the engine records it). */
+  async function accepted(token: string): Promise<boolean> {
+    return (await getMeta<string>(controller.db, "acceptedToken").catch(() => undefined)) === token;
   }
 
-  /** On the Sign in screen: the app shows, unless the password was refused. */
-  function finishGate() {
-    if (!gate) return;
-    if (controller.getState().status === "needs-passphrase") {
-      setNote(""); // the refusal itself is shown (state.message)
-      return;
+  /** Keeps the username, only once its password was accepted (review M1). */
+  async function keepName(name: string) {
+    if (!name) return;
+    await setAccountName(controller.db, name).catch(() => undefined);
+    setAccountNameShown(cleanAccountName(name));
+  }
+
+  /**
+   * Signing in on a device that isn't (the Sign in form, a code there): `save` is the usual save
+   * (commit or commitCode). It counts only once the sync server has accepted that token. Refused,
+   * or not checkable (offline, waiting after wrong tries): the device goes back to signed out as
+   * it was, with nothing of that try kept (its token, its journal candidate and pending wrap),
+   * and the form stays, so a browser never takes it for a successful sign-in (review I5, M4, M5).
+   */
+  async function verifiedSignIn(save: () => Promise<string | null>, name = ""): Promise<boolean> {
+    verifying.current = true;
+    acceptedNote.current = SIGNED_IN;
+    setSigningIn(true);
+    try {
+      const token = await save();
+      if (!token) return false;
+      if (await accepted(token)) {
+        await keepName(name);
+        setProblem("");
+        setNote(acceptedNote.current);
+        gate?.onSignedIn();
+        return true;
+      }
+      const refused = controller.getState().status === "needs-passphrase";
+      try {
+        await stopSyncing(controller.db);
+        await controller.db.transaction("rw", controller.db.syncMeta, () => retireCandidateForToken(controller.db, token));
+      } catch {
+        /* shown below either way */
+      }
+      controller.clearError();
+      await controller.reload();
+      setSavedSecret(null);
+      setNote("");
+      setProblem(refused ? WRONG_PASSWORD : CANT_CHECK);
+      return false;
+    } finally {
+      verifying.current = false;
+      setSigningIn(false);
     }
-    gate.onSignedIn();
+  }
+
+  /** Sign in again (a refused password, signed-in view) or Advanced's Save: the usual save. */
+  async function saveAgain(name: string, password: string, done = SIGNED_IN) {
+    const token = await commit(password, done);
+    if (token && (await accepted(token))) await keepName(name);
+  }
+
+  /**
+   * Change password (fix round 1, review I3): the current password must be the one this device
+   * signs in with; then the usual save with the new one (the re-key logic is unchanged). True
+   * only once the sync server has accepted the new one, so the form (and a password manager's
+   * "update password?") goes only then.
+   */
+  async function changePassword(current: string, next: string): Promise<boolean> {
+    setNote("");
+    setProblem("");
+    if (!current || !next) {
+      setProblem(PASSWORD_MISSING);
+      return false;
+    }
+    try {
+      const token = await getMeta<string>(controller.db, "token");
+      if (!token) {
+        setProblem(SIGN_IN_FIRST); // a refused password: Sign in again comes first
+        return false;
+      }
+      if ((await deriveToken(current)) !== token) {
+        setProblem(NOT_CURRENT_PASSWORD);
+        return false;
+      }
+    } catch {
+      setProblem("That didn't work. Try again.");
+      return false;
+    }
+    if (current === next) {
+      setProblem(SAME_PASSWORD);
+      return false;
+    }
+    const token = await commit(next, "");
+    if (!token) return false;
+    if (await accepted(token)) {
+      setNote(PASSWORD_CHANGED);
+      return true;
+    }
+    setNote("");
+    setProblem(controller.getState().status === "needs-passphrase" ? CHANGE_REFUSED : CHANGE_UNCHECKED);
+    return false;
   }
 
   /**
    * Save: the one routine for a typed password and for a scanned or pasted v1 pairing code.
-   * Derives the sync token and the journal's candidate key from `secret`. True once saved.
+   * Derives the sync token and the journal's candidate key from `secret`. The token once saved
+   * (and synced, or tried), else null.
    */
-  async function commit(secret: string, done = SIGNED_IN): Promise<boolean> {
-    if (busy) return false;
+  async function commit(secret: string, done = SIGNED_IN): Promise<string | null> {
+    if (busy) return null;
     setNote("");
     setProblem("");
     const serverUrl = address.trim();
     if (!validAddress(serverUrl)) {
       setProblem(ADDRESS_MISSING);
-      return false;
+      return null;
     }
     if (!secret) {
       setProblem(PASSWORD_MISSING);
-      return false;
+      return null;
     }
     setShown(null);
     setSavedSecret(null);
     // Sign in stays disabled until the whole save (both derivations) is done, so two never
     // overlap (security re-review, fix round 2).
     setBusy(true);
+    let token: string;
     try {
-      const token = await deriveToken(secret);
+      token = await deriveToken(secret);
       await saveSyncSettings(controller.db, { serverUrl, token });
       controller.clearError();
       await controller.reload();
-      if (!gate) setNote(done); // the Sign in screen goes once done (or says the password was refused)
+      if (!verifying.current && done) setNote(done); // a sign-in says so only once accepted
     } catch {
       setProblem("That did not save. Try again.");
       setBusy(false);
-      return false;
+      return null;
     }
     setSavedSecret(secret);
     // The journal's key from the same password is only a candidate, bound to this token: it
@@ -369,7 +538,7 @@ export function SyncPage({
     }
     await sync;
     await confirmJournalKey(controller.db).catch(() => undefined);
-    return true;
+    return token;
   }
 
   /**
@@ -379,11 +548,10 @@ export function SyncPage({
    * is asked before a non-default address is used. The secret becomes a candidate key only when
    * nothing here contradicts it, confirmed only by the journal's verifier (review I1).
    */
-  async function commitCode(code: Extract<PairingPayload, { v: 2 }>, addressConfirmed = false) {
+  async function commitCode(code: Extract<PairingPayload, { v: 2 }>, addressConfirmed = false): Promise<string | null> {
     let handedOver = false; // the secret now waits in `confirming`
-    let ok = false;
     try {
-      if (busy) return;
+      if (busy) return null;
       setNote("");
       setProblem("");
       let v: Awaited<ReturnType<typeof checkPairingCode>>;
@@ -391,17 +559,17 @@ export function SyncPage({
         v = await checkPairingCode(controller.db, code, { typed: address.trim() });
       } catch {
         setProblem("That didn't work. Try again.");
-        return;
+        return null;
       }
       if (!v.ok) {
         setProblem(v.why === "other-address" ? otherAddressLine(v.serverUrl) : v.why === "other-journal" ? OTHER_JOURNAL : BAD_CODE_ADDRESS);
-        return;
+        return null;
       }
       if (v.confirmAddress && !addressConfirmed) {
         confirmingRef.current?.code.secret?.fill(0);
         setConfirming({ code, serverUrl: v.serverUrl });
         handedOver = true;
-        return;
+        return null;
       }
       setShown(null);
       setSavedSecret(null);
@@ -412,11 +580,13 @@ export function SyncPage({
         setAddress(v.serverUrl);
         controller.clearError();
         await controller.reload();
-        if (!gate) setNote(v.journalNeedsPassphrase ? TYPE_PASSPHRASE_ONCE : SIGNED_IN);
+        const said = v.journalNeedsPassphrase ? TYPE_PASSPHRASE_ONCE : SIGNED_IN;
+        if (verifying.current) acceptedNote.current = said;
+        else setNote(said);
       } catch {
         setProblem("That did not save. Try again.");
         setBusy(false);
-        return;
+        return null;
       }
       const journal =
         code.secret && v.journal === "new" ? saveJournalKeyFromPairing(controller.db, code.secret, code.token).catch(() => undefined) : undefined;
@@ -429,11 +599,10 @@ export function SyncPage({
       }
       await sync;
       await confirmJournalKey(controller.db).catch(() => undefined);
-      ok = true;
+      return code.token;
     } finally {
       if (!handedOver) code.secret?.fill(0);
     }
-    if (ok) finishGate();
   }
 
   /** "Use this address" / Cancel on a new device's address question. */
@@ -441,15 +610,15 @@ export function SyncPage({
     const c = confirming;
     setConfirming(null);
     if (!c) return;
-    if (use) void commitCode(c.code, true);
+    if (use) void (signInView ? verifiedSignIn(() => commitCode(c.code, true)) : commitCode(c.code, true));
     else c.code.secret?.fill(0);
   }
 
-  /** A scanned or pasted code of either version. */
+  /** A scanned or pasted code of either version (on the Sign in form: counted once accepted). */
   async function takeCode(code: PairingPayload) {
-    if (code.v === 1) {
-      if (await commit(code.passphrase)) finishGate();
-    } else await commitCode(code);
+    const save = () => (code.v === 1 ? commit(code.passphrase) : commitCode(code));
+    if (signInView) await verifiedSignIn(save);
+    else await save();
   }
 
   /**
@@ -542,6 +711,9 @@ export function SyncPage({
     setSavedSecret(null);
     try {
       await stopSyncing(controller.db);
+      // Signing out also locks the journal here (fix round 1, review I2): its keys go, every
+      // sealed entry stays.
+      await lockJournalHere(controller.db);
       await controller.reload();
       setNote(SIGNED_OUT);
     } catch {
@@ -552,7 +724,9 @@ export function SyncPage({
   const waiting = state.pendingCount;
   // A refused password is never offered as a code.
   const canPair = state.configured && state.status !== "needs-passphrase";
-  const signedIn = state.syncOn && !gate;
+  // The Sign in view: on the Sign in screen, while signed out, and while a sign-in is being checked.
+  const signInView = Boolean(gate) || !state.syncOn || signingIn;
+  const signedIn = !signInView;
 
   const addressField = (
     <label className="form-field">
@@ -607,10 +781,11 @@ export function SyncPage({
           username={accountName}
           askUsername
           submit={SIGN_IN_BUTTON}
-          busy={busy}
+          busy={busy || signingIn}
           check={check(true)}
-          onCommit={(n, p) => signIn(n, p)}
+          onCommit={(n, p) => verifiedSignIn(() => commit(p), n).then(() => undefined)}
         >
+          <p>{USERNAME_HINT}</p>
           <p>{JOURNAL_PASSWORD_LINE}</p>
           <details className="signin-fold">
             <summary>{ADVANCED}</summary>
@@ -624,7 +799,7 @@ export function SyncPage({
           <summary>{OTHER_WAYS}</summary>
           <p>{OTHER_WAYS_LINE}</p>
           {confirmAddress}
-          <ScanPairingCode busy={busy || confirming !== null} onCode={takeCode} />
+          <ScanPairingCode busy={busy || signingIn || confirming !== null} onCode={takeCode} />
         </details>
         {gate && (
           <div className="form-actions">
@@ -683,7 +858,7 @@ export function SyncPage({
             submit={SIGN_IN_BUTTON}
             busy={busy}
             check={check(true)}
-            onCommit={(n, p) => signIn(n, p)}
+            onCommit={(n, p) => saveAgain(n, p)}
           />
         </section>
       )}
@@ -698,21 +873,11 @@ export function SyncPage({
       </div>
       <p>{SIGN_OUT_LINE}</p>
 
+      {/* Stays mounted after a refusal too: only a change the server took makes it go. */}
       <details className="signin-fold">
         <summary>{CHANGE_PASSWORD}</summary>
         <p>{CHANGE_PASSWORD_LINE}</p>
-        <PasswordForm
-          label={CHANGE_PASSWORD}
-          username={accountName}
-          askUsername={false}
-          passwordLabel={NEW_PASSWORD_LABEL}
-          autoComplete="new-password"
-          submit={CHANGE_PASSWORD}
-          secondary
-          busy={busy}
-          check={check(false)}
-          onCommit={(n, p) => signIn(n, p, "Saved.")}
-        />
+        {changed ? null : <ChangePasswordForm username={accountName} busy={busy} onChange={changePassword} onDone={() => setChanged(true)} />}
       </details>
 
       <details className="signin-fold">
@@ -758,7 +923,7 @@ export function SyncPage({
           secondary
           busy={busy}
           check={check(false)}
-          onCommit={(n, p) => signIn(n, p, "Saved.")}
+          onCommit={(n, p) => saveAgain(n, p, "Saved.")}
           top={
             <>
               <p>{ADDRESS_LINE}</p>

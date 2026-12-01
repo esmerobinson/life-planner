@@ -3,6 +3,9 @@
  * Advanced, the journal's Unlock): present for autofill, invisible and out of the tab order.
  */
 export function HiddenUsername({ name }: { name: string }) {
+  // None kept here (a device signed in before usernames, or by a code): nothing for a password
+  // manager to save a blank-username entry from (review M3).
+  if (!name) return null;
   return (
     <input
       type="text"
@@ -11,7 +14,7 @@ export function HiddenUsername({ name }: { name: string }) {
       value={name}
       readOnly
       tabIndex={-1}
-      aria-hidden="true"
+      aria-label="Username"
       className="visually-hidden"
     />
   );

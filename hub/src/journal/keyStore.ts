@@ -873,3 +873,29 @@ export async function repairJournal(db: HubDB): Promise<number> {
   }
   return fixed;
 }
+
+// ---- sign out locks the journal here (simple sign-in, fix round 1, review I2) ------------
+
+/**
+ * "Sign out": this device can no longer open the journal without the password. Removes the
+ * confirmed key (and with it this device's sealed copy of S), any candidate, a pending wrap
+ * (its KEK opens a keywrap row) and the device wrap key. Every sealed row stays, here and on
+ * the server, and signing in again (or the password in Unlock) opens them as before: the
+ * journal key never changes. The repair pass runs first; a retired key is kept only while a
+ * row here is still sealed with it (only the repair pass uses those, never to show anything),
+ * so no row can become unreadable for good.
+ */
+export async function lockJournalHere(db: HubDB): Promise<void> {
+  await repairJournal(db).catch(() => 0);
+  await db.transaction("rw", db.syncMeta, db.journal, async () => {
+    for (const k of [JOURNAL_KEY_META, JOURNAL_CANDIDATE_META, JOURNAL_PENDING_WRAP_META, JOURNAL_DEVICE_WRAP_META]) {
+      await db.syncMeta.delete(k);
+    }
+    const retired = await loadRetired(db);
+    if (retired.length === 0) return;
+    const sealedWith = new Set((await db.journal.toArray()).filter((r) => r.kind !== KEYWRAP_KIND).map((r) => r.fp));
+    const still = retired.filter((k) => sealedWith.has(k.fp));
+    if (still.length === 0) await db.syncMeta.delete(JOURNAL_RETIRED_META);
+    else await db.syncMeta.put({ key: JOURNAL_RETIRED_META, value: still });
+  });
+}

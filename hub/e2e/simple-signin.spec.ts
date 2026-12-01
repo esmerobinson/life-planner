@@ -165,8 +165,14 @@ for (const width of [390, 1280]) {
       await expect(b.page.getByText(/^Last synced /)).toBeVisible({ timeout: 30_000 });
       await noSidewaysScroll(b.page);
       await shoot(b.page, `signin-sync-page-${width}`);
+      // The Together box keeps its own autofill section (fix round 1, I4).
+      const together = b.page.getByRole("form", { name: "Sign in to Together" });
+      if (await together.count()) {
+        await expect(together.locator('input[type="password"]')).toHaveAttribute("autocomplete", "section-together current-password");
+        await expect(together.locator('input[type="email"]')).toHaveAttribute("autocomplete", "section-together username");
+      }
       await b.page.getByRole("button", { name: "Sign out" }).click();
-      await expect(b.page.getByText("Signed out. Sync is off on this device.")).toBeVisible();
+      await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible();
       await expect(b.page.getByRole("form", { name: "Sign in", exact: true }).getByLabel("Username")).toHaveValue(USERNAME);
       const token = await b.page.evaluate(async () => {
         const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);
@@ -177,7 +183,16 @@ for (const width of [390, 1280]) {
       // Opened again, the signed-out device shows the Sign in screen.
       await b.page.goto("/");
       await expect(b.page.getByRole("form", { name: "Sign in", exact: true })).toBeVisible();
-      await expect(b.page.getByRole("button", { name: "Use without signing in" })).toBeVisible();
+      // The shared-browser probe (fix round 1, I2): the next person skips signing in, and the
+      // journal is locked; only the password opens it again.
+      await b.page.getByRole("button", { name: "Use without signing in" }).click();
+      await b.page.goto("/journal/notes");
+      await expect(b.page.getByRole("heading", { name: "Unlock journal" })).toBeVisible({ timeout: 30_000 });
+      await expect(b.page.getByText(STEADY)).toHaveCount(0);
+      await shoot(b.page, `signin-signed-out-journal-locked-${width}`);
+      await b.page.getByRole("form", { name: "Unlock journal" }).getByLabel("Password", { exact: true }).fill(PASSWORD);
+      await b.page.getByRole("button", { name: "Unlock" }).click();
+      await expect(b.page.getByRole("region", { name: "Notes to myself" }).getByText(STEADY).first()).toBeVisible({ timeout: 60_000 });
 
       await a.context.close();
       await b.context.close();
@@ -189,7 +204,38 @@ for (const width of [390, 1280]) {
       const b = await device(browser, server, width);
       await b.page.goto("/");
       await signIn(b.page, "fake-wrong-e2e-password");
-      await expect(b.page.getByText("Your password was not accepted. Sign in again to keep syncing.")).toBeVisible({ timeout: 30_000 });
+      await expect(b.page.getByText("That password wasn't accepted. Check it and try again.")).toBeVisible({ timeout: 30_000 });
+      await expect(b.page.getByRole("form", { name: "Sign in", exact: true })).toBeVisible();
+      await b.context.close();
+    });
+
+    test("fix round 1 (I5): the server waiting (429) or unreachable keeps Sign in; nothing is saved", async ({ browser }) => {
+      test.setTimeout(120_000);
+      const server = new FakeSyncServer(await deriveToken(PASSWORD));
+      const b = await device(browser, server, width);
+      // 429 for every sync request, as during the lockout.
+      await b.context.route(`${ADDRESS}/v1/sync`, (route) =>
+        route.request().method() === "OPTIONS"
+          ? route.fulfill({ status: 204, headers: CORS })
+          : route.fulfill({ status: 429, headers: { ...CORS, "retry-after": "900", "content-type": "application/json" }, body: '{"error":"rate_limited"}' }),
+      );
+      await b.page.goto("/");
+      await signIn(b.page);
+      await expect(b.page.getByText("Couldn't check your password right now. Try again in a moment.")).toBeVisible({ timeout: 30_000 });
+      await expect(b.page.getByRole("form", { name: "Sign in", exact: true })).toBeVisible();
+      const token = await b.page.evaluate(async () => {
+        const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);
+        const { db } = await at("/src/data/db.ts");
+        return (await db.syncMeta.get("token"))?.value ?? null;
+      });
+      expect(token).toBeNull();
+      // Unreachable: the same.
+      await b.context.unroute(`${ADDRESS}/v1/sync`);
+      await b.context.unroute(`${ADDRESS}/**`);
+      await b.context.route(`${ADDRESS}/**`, (route) => route.abort("internetdisconnected"));
+      await b.page.reload();
+      await signIn(b.page);
+      await expect(b.page.getByText("Couldn't check your password right now. Try again in a moment.")).toBeVisible({ timeout: 30_000 });
       await expect(b.page.getByRole("form", { name: "Sign in", exact: true })).toBeVisible();
       await b.context.close();
     });

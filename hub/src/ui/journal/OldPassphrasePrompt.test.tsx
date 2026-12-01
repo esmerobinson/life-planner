@@ -41,6 +41,7 @@ it("Sync page: after Change password to the new one, it asks for the old one onc
 
   // Change password (simple sign-in): the same save as the old Sync page Save, logic unchanged.
   const change = await screen.findByRole("form", { name: "Change password" });
+  await userEvent.type(within(change).getByLabelText("Current password"), OLD);
   const newField = within(change).getByLabelText("New password");
   expect(newField).toHaveAttribute("autocomplete", "new-password");
   await userEvent.type(newField, NEW);

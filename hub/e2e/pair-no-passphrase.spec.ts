@@ -276,7 +276,7 @@ test("a fresh Sync page visit shows a code with no passphrase; the phone scans i
   // Stop syncing on the phone removes the sync token, as on a device set up by typing.
   await b.page.getByRole("button", { name: "Hide" }).click();
   await b.page.getByRole("button", { name: "Sign out" }).click();
-  await expect(b.page.getByText("Signed out. Sync is off on this device.")).toBeVisible();
+  await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible();
   const token = await b.page.evaluate(async () => {
     const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);
     const { db } = await at("/src/data/db.ts");
@@ -325,13 +325,13 @@ test("a device whose passphrase was refused offers no code at all", async ({ bro
   await setUpByTyping(a.page);
   (server as unknown as { token: string }).token = await deriveToken(NEW_PASS); // the passphrase changed elsewhere
   await a.page.getByRole("button", { name: "Sync now" }).click();
-  await expect(a.page.getByText("The passphrase was not accepted. Enter it again to keep syncing.")).toBeVisible({ timeout: 30_000 });
+  await expect(a.page.getByText("Your password was not accepted. Sign in again to keep syncing.")).toBeVisible({ timeout: 30_000 });
   await expect(a.page.getByRole("button", { name: "Pair another device" })).toHaveCount(0);
   await expect(a.page.getByLabel("Password for the pairing code")).toHaveCount(0);
   await a.page.goto("/");
   await a.page.goto("/sync");
   await expect(a.page.getByRole("heading", { name: "Pair a device" })).toBeVisible();
-  await expect(a.page.getByText("The passphrase was not accepted. Enter it again to keep syncing.")).toBeVisible();
+  await expect(a.page.getByText("Your password was not accepted. Sign in again to keep syncing.")).toBeVisible();
   await expect(a.page.getByRole("button", { name: "Pair another device" })).toHaveCount(0);
   await a.context.close();
 });

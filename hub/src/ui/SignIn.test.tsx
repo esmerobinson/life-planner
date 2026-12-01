@@ -9,14 +9,17 @@ import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings } from "../sync/engine";
 import { deriveToken } from "../sync/token";
 import { ACCOUNT_NAME_META, SIGN_IN_SKIPPED_KEY, getAccountName, setAccountName } from "../sync/account";
 import { loadJournalKey } from "../journal/keyStore";
+import App from "../App";
 import { pairingTextV2 } from "../pairing/pairingText";
 import { deriveJournalSecret } from "../journal/crypto";
 import { keyFor, verifierRow } from "../test/journalKey";
 import { renderApp } from "../test/renderApp";
 import { SignInGate } from "./SignInGate";
 import {
-  CONFIRM_ADDRESS_BUTTON, JOURNAL_PASSWORD_LINE, SIGNED_OUT, SKIP_BUTTON, SyncPage, USERNAME_MISSING, signedInAs,
+  CANT_CHECK, CHANGE_REFUSED, CONFIRM_ADDRESS_BUTTON, JOURNAL_PASSWORD_LINE, NOT_CURRENT_PASSWORD, PASSWORD_CHANGED, SIGNED_OUT, SIGN_OUT_LINE,
+  SKIP_BUTTON, SyncPage, USERNAME_MISSING, WRONG_PASSWORD, signedInAs,
 } from "./SyncPage";
+import { TogetherBox } from "./together/TogetherBox";
 
 // Simple sign-in (1 Dec 2026). Fictional names and passwords only.
 const PASSWORD = "fake-simple-signin-password-for-tests-5b2e";
@@ -193,9 +196,15 @@ describe("the Sign in screen (a device that isn't set up)", () => {
     const user = userEvent.setup();
     gate();
     await signIn(user, { password: "fake-wrong-password" });
-    expect(await screen.findByText("Your password was not accepted. Sign in again to keep syncing.", {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByText(WRONG_PASSWORD, {}, { timeout: 8000 })).toBeInTheDocument();
     expect(screen.queryByText(APP)).toBeNull();
     expect(screen.queryByText("Signed in.")).toBeNull();
+    // Nothing of that try is kept: sync stays off here (review M5), no username, no journal candidate.
+    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await getMeta(db, "needsPassphrase")).toBeUndefined();
+    expect(await getAccountName(db)).toBe("");
+    expect(await db.syncMeta.get("journalCandidate")).toBeUndefined();
+    expect(await db.syncMeta.get("journalPendingWrap")).toBeUndefined();
     // The right one then signs in.
     await signIn(user);
     expect(await screen.findByText(APP, {}, { timeout: 8000 })).toBeInTheDocument();
@@ -276,25 +285,61 @@ describe("the Sync page when signed in", () => {
     expect(await screen.findByText("Signed in on this device.")).toBeInTheDocument();
   });
 
-  it("Change password: the new password field for a password manager (with the username), the same save as before", async () => {
-    await saveSyncSettings(db, { serverUrl: ADDRESS, token: await deriveToken("fake-old-password-for-tests") });
+  it("Change password: current and new password in one form; the form goes only once the server takes the new one", async () => {
+    const OLD = "fake-old-password-for-tests";
+    const server = new FakeSyncServer(await deriveToken(OLD));
+    await saveSyncSettings(db, { serverUrl: ADDRESS, token: await deriveToken(OLD) });
     await setAccountName(db, USERNAME);
     const user = userEvent.setup();
-    page();
+    render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
     const form = await screen.findByRole("form", { name: "Change password" });
     expect(form).toHaveAttribute("method", "post");
     const hidden = form.querySelector<HTMLInputElement>('input[autocomplete="username"]')!;
-    await waitFor(() => expect(hidden).toHaveValue(USERNAME));
+    expect(hidden).toHaveValue(USERNAME);
     expect(hidden).toHaveAttribute("tabindex", "-1");
-    const field = within(form).getByLabelText("New password");
-    expect(field).toHaveAttribute("type", "password");
-    expect(field).toHaveAttribute("autocomplete", "new-password");
-    await user.type(field, PASSWORD);
+    const current = within(form).getByLabelText("Current password");
+    expect(current).toHaveAttribute("autocomplete", "current-password");
+    const next = within(form).getByLabelText("New password");
+    expect(next).toHaveAttribute("type", "password");
+    expect(next).toHaveAttribute("autocomplete", "new-password");
+
+    // Not the current password: nothing changes.
+    await user.type(current, "fake-not-the-current-one");
+    await user.type(next, PASSWORD);
     await user.click(within(form).getByRole("button", { name: "Change password" }));
-    await waitFor(async () => expect(await getMeta(db, "token")).toBe(token));
-    expect(field).toHaveValue("");
+    expect(await screen.findByText(NOT_CURRENT_PASSWORD)).toBeInTheDocument();
+    expect(await getMeta(db, "token")).toBe(await deriveToken(OLD));
+
+    // The server hasn't got the new one yet: refused, the form stays (no "update password?").
+    await user.clear(current);
+    await user.type(current, OLD);
+    await user.click(within(form).getByRole("button", { name: "Change password" }));
+    expect(await screen.findByText(CHANGE_REFUSED, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Change password" })).toBe(form);
+    expect(screen.getByRole("form", { name: "Sign in again" })).toBeInTheDocument();
+    // Sign in again with the current one, as the line says.
+    const again = screen.getByRole("form", { name: "Sign in again" });
+    await user.type(within(again).getByLabelText("Password"), OLD);
+    await user.click(within(again).getByRole("button", { name: "Sign in" }));
+    const oldToken = await deriveToken(OLD);
+    await waitFor(async () => expect(await getMeta(db, "acceptedToken")).toBe(oldToken), { timeout: 8000 });
+    await waitFor(() => expect(screen.queryByRole("form", { name: "Sign in again" })).toBeNull(), { timeout: 8000 });
+
+    // Set on the server: accepted, and only now the form goes.
+    (server as unknown as { token: string }).token = token;
+    const form2 = await screen.findByRole("form", { name: "Change password" }, { timeout: 8000 });
+    // What she typed is still there (the form kept it after the refusal): she just tries again.
+    expect(within(form2).getByLabelText("Current password")).toHaveValue(OLD);
+    expect(within(form2).getByLabelText("New password")).toHaveValue(PASSWORD);
+    // The sign-in's journal step may still be finishing (the button waits for it).
+    await waitFor(() => expect(within(form2).getByRole("button", { name: "Change password" })).toBeEnabled(), { timeout: 8000 });
+    await user.click(within(form2).getByRole("button", { name: "Change password" }));
+    expect(await screen.findByText(PASSWORD_CHANGED, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Change password" })).toBeNull();
+    expect(await getMeta(db, "token")).toBe(token);
     expect(await everythingStored()).not.toContain(PASSWORD);
-  });
+    expect(await everythingStored()).not.toContain(OLD);
+  }, 30_000);
 
   it("Sign out stops sync (the old Stop syncing), keeps the data, and offers Sign in with the username filled", async () => {
     await saveSyncSettings(db, { serverUrl: ADDRESS, token });
@@ -303,6 +348,7 @@ describe("the Sync page when signed in", () => {
       status: "open", createdAt: "2026-10-01", touchedAt: "2026-10-01" });
     const user = userEvent.setup();
     page();
+    expect(await screen.findByText(SIGN_OUT_LINE)).toBeInTheDocument();
     await user.click(await screen.findByRole("button", { name: "Sign out" }));
     expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
     expect(await getMeta(db, "token")).toBeUndefined();
@@ -327,5 +373,120 @@ describe("unlocking the journal", () => {
     await waitFor(() => expect(hidden).toHaveValue(USERNAME));
     // The pairing code is folded away here too.
     expect(screen.getByText("Other ways to unlock", { selector: "summary" })).toBeInTheDocument();
+  });
+});
+
+describe("fix round 1 (security review)", () => {
+  it("I5: the server answering 429 (wrong tries) keeps the Sign in screen, saves nothing and says so", async () => {
+    const server = new FakeSyncServer(token);
+    server.inject({ status: 429, body: { error: "rate_limited" }, headers: { "Retry-After": "900" } });
+    const user = userEvent.setup();
+    gate(server);
+    const form = await signIn(user, { password: "fake-wrong-password-again" });
+    expect(await screen.findByText(CANT_CHECK, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(screen.queryByText(APP)).toBeNull();
+    expect(screen.getByRole("form", { name: "Sign in" })).toBe(form);
+    expect(screen.queryByText("Signed in.")).toBeNull();
+    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await getMeta(db, "needsPassphrase")).toBeUndefined();
+    expect(await db.syncMeta.get("journalCandidate")).toBeUndefined();
+  });
+
+  it("I5: offline (the server can't be reached) keeps the Sign in screen too", async () => {
+    const server = new FakeSyncServer(token);
+    server.inject({ networkError: true }, { networkError: true }, { networkError: true });
+    const user = userEvent.setup();
+    gate(server);
+    await signIn(user);
+    expect(await screen.findByText(CANT_CHECK, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(screen.queryByText(APP)).toBeNull();
+    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await loadJournalKey(db)).toBeUndefined();
+  });
+
+  it("M4: on the Sync page a wrong password keeps the Sign in form (not swapped for Sign in again)", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
+    const form = await signIn(user, { password: "fake-typo-password" });
+    expect(await screen.findByText(WRONG_PASSWORD, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Sign in" })).toBe(form);
+    expect(screen.queryByRole("form", { name: "Sign in again" })).toBeNull();
+  });
+
+  it("I2: the shared-browser probe: Sign out locks the journal; 'Use without signing in' can't open it; the password still does", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const first = gate(server);
+    await signIn(user);
+    await screen.findByText(APP, {}, { timeout: 8000 });
+    await waitFor(async () => expect(await loadJournalKey(db)).toBeTruthy(), { timeout: 8000 });
+    const sealed = (await db.journal.toArray()).map((r) => r.id).sort();
+    expect(sealed).toContain("verifier");
+    first.view.unmount();
+
+    // She signs out on the Sync page.
+    const page = render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
+    await user.click(await screen.findByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText(SIGNED_OUT)).toBeInTheDocument();
+    expect(await loadJournalKey(db)).toBeUndefined();
+    for (const k of ["journalKey", "journalCandidate", "journalPendingWrap", "journalDeviceWrap"]) {
+      expect(await db.syncMeta.get(k)).toBeUndefined();
+    }
+    // Every sealed row stays.
+    expect((await db.journal.toArray()).map((r) => r.id).sort()).toEqual(sealed);
+    page.unmount();
+
+    // The next person: the Sign in screen, "Use without signing in", then the Journal.
+    localStorage.clear();
+    const next = gate(server);
+    await user.click(await screen.findByRole("button", { name: SKIP_BUTTON }));
+    await screen.findByText(APP);
+    next.view.unmount();
+    renderApp("/journal/morning", "2026-10-28");
+    expect(await screen.findByRole("heading", { name: "Unlock journal" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("Today's morning page")).toBeNull();
+    expect(await loadJournalKey(db)).toBeUndefined();
+    // Her password opens it again (nothing sealed was lost).
+    await user.type(within(screen.getByRole("form", { name: "Unlock journal" })).getByLabelText("Password"), PASSWORD);
+    await user.click(screen.getByRole("button", { name: "Unlock" }));
+    expect(await screen.findByLabelText("Today's morning page", {}, { timeout: 8000 })).toBeInTheDocument();
+  }, 30_000);
+
+  it("I4: the Together sign-in is its own autofill section, never Esmeworld's username and password", async () => {
+    gate();
+    const esme = await screen.findByRole("form", { name: "Sign in" });
+    render(<TogetherBox />);
+    const together = await screen.findByRole("form", { name: "Sign in to Together" });
+    expect(together).toHaveAttribute("name", "together");
+    const email = together.querySelector('input[type="email"]')!;
+    const pass = together.querySelector('input[type="password"]')!;
+    expect(email).toHaveAttribute("autocomplete", "section-together username");
+    expect(email).toHaveAttribute("name", "together-email");
+    expect(pass).toHaveAttribute("autocomplete", "section-together current-password");
+    expect(pass).toHaveAttribute("name", "together-password");
+    const ours = [...esme.querySelectorAll("input")].map((i) => [i.getAttribute("name"), i.getAttribute("autocomplete")]);
+    for (const [name, auto] of ours) {
+      expect(name ?? "").not.toMatch(/together/);
+      expect(auto ?? "").not.toMatch(/section-together/);
+    }
+  });
+
+  it("M7: every sign-in form's submit is prevented (the password never goes anywhere)", async () => {
+    gate();
+    const form = await screen.findByRole("form", { name: "Sign in" });
+    const event = new Event("submit", { bubbles: true, cancelable: true });
+    form.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it("M7: the app itself puts the Sign in screen in front on a fresh device, and not on a signed-in one", async () => {
+    const view = render(<App />);
+    expect(await screen.findByRole("form", { name: "Sign in" })).toBeInTheDocument();
+    view.unmount();
+    await saveSyncSettings(db, { serverUrl: ADDRESS, token });
+    render(<App />);
+    await waitFor(() => expect(document.querySelector(".app-shell")).not.toBeNull());
+    expect(screen.queryByRole("form", { name: "Sign in" })).toBeNull();
   });
 });
