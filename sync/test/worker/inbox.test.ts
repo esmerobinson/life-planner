@@ -39,6 +39,14 @@ describe("credentials", () => {
     expect((await call("/v1/inbox/pending")).status).toBe(200);
   });
 
+  it("wrong inbox tokens count in their own bucket: they never lock the same address out of sync", async () => {
+    const ip = "203.0.113.77";
+    for (let i = 0; i < 8; i++) await call("/v1/inbox/status", { token: "f".repeat(64), ip });
+    expect((await call("/v1/inbox/status", { token: inbox(), ip })).status).toBe(429); // the inbox is limited
+    expect((await call("/v1/inbox/pending", { ip })).status).toBe(200); // her sync is not
+    expect((await call("/v1/export", { ip })).status).toBe(200);
+  });
+
   it("without INBOX_TOKEN_HASH Claude's side is off (503), the devices' side still works", async () => {
     const off = { envOverride: { INBOX_TOKEN_HASH: undefined } };
     const response = await call("/v1/inbox/key", { token: inbox(), ...off });

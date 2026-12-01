@@ -138,7 +138,9 @@ async function authenticate(request: Request, env: Env, now: number, inboxHash?:
   const expected = inboxHash ?? configuredHash(env.SYNC_TOKEN_HASH);
   if (!expected) throw new HttpError(500, "server_misconfigured");
 
-  const bucket = clientBucket(request);
+  // The inbox's failures count in their own bucket, so a misconfigured Claude script can't lock
+  // her devices' sync out (the global cap still counts both).
+  const bucket = inboxHash ? `inbox:${clientBucket(request)}` : clientBucket(request);
   const valid = await presentsValidToken(request, expected);
   const limit = valid ? await checkBucket(env.DB, bucket, now) : await recordFailure(env.DB, bucket, now);
   if (limit.limited) throw new HttpError(429, "rate_limited", { "Retry-After": String(limit.retryAfter) });
