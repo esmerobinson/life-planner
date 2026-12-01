@@ -386,13 +386,86 @@ export interface Meeting {
    */
   status: "on" | "cancelled" | "deleted" | "purged";
   deletedAt?: ISODate;
-  /** Later phases (calendars, suggestions); never set in Phase 1. */
+  /**
+   * Meetings Phase 2 (1 Dec 2026): imported from a calendar. The row then holds only HER changes
+   * (any field she set wins); everything else comes from its calendar copy (MeetSrc), so title,
+   * date, start and how may be missing on the stored row. Screens never read such a row directly:
+   * they read its view (domain/meetings.ts meetingView), which always has them.
+   */
   src?: { table: "meetsrc"; id: string };
+  /** The suggestion she accepted to make it. */
   fromSuggestion?: string;
+  /** She said "Keep it" after the calendar cancelled it (or she declined it there). */
   keepDespiteCancel?: boolean;
+  /** She said "Still on" after it went from the calendar without a cancellation. */
+  stillOn?: boolean;
+  /** An all-day calendar event (only ever on a view: typed meetings always have a time). */
   allDay?: boolean;
   privateOnDue?: boolean;
   createdAt: ISODate;
   /** Sync stamp, as on Item. */
+  updatedAt?: number;
+}
+
+/**
+ * A calendar copy (Meetings Phase 2, 1 Dec 2026): one calendar event as the calendar says it, in
+ * the synced table `meetsrc`, written ONLY by its calendar's writer (her Mac, for Apple Calendar:
+ * data/calendarSync.ts). Her own changes are never here. domain/meetsrc.ts holds the rules; the
+ * sync Worker checks the same (sync/src/meetsrc.ts).
+ */
+export interface MeetSrc {
+  /** "ek-<32 hex>" (Apple Calendar, through the Mac) or "gcal-<32 hex>" (Google, later). */
+  id: string;
+  kind: "ek" | "gcal";
+  status: "confirmed" | "cancelled" | "gone" | "purged";
+  /** Absent only on a purged tombstone, as are the fields below up to myResponse. */
+  title: string;
+  /** A moment with its offset ("2026-12-03T10:00:00-05:00"), or a day ("YYYY-MM-DD") when allDay. */
+  startsAt: string;
+  endsAt?: string;
+  allDay?: boolean;
+  /** Her calendar's name ("Work"). */
+  calendar: string;
+  /** Which calendar, hashed on the Mac (16 hex). */
+  cal?: string;
+  /** The event's iCalendar UID, hashed (32 hex). */
+  uidHash?: string;
+  place?: string;
+  link?: string;
+  people?: string[];
+  myResponse: "accepted" | "tentative" | "needsAction" | "declined" | "organizer";
+  /** Successful reads in a row it wasn't in (at 2: "gone"). */
+  missed?: number;
+  createdAt?: ISODate;
+  updatedAt?: number;
+}
+
+/**
+ * A suggestion (Meetings Phase 2): a meeting found but not yet accepted, waiting on Home. In Phase
+ * 2 only invites she hasn't answered (`via: "invite"`, words from its calendar copy). Synced table
+ * `suggestions`; domain/suggestions.ts holds the rules (the Worker's: sync/src/suggestions.ts).
+ */
+export interface Suggestion {
+  id: string;
+  kind: "new" | "change" | "cancel";
+  via: "invite" | "whatsapp" | "email";
+  status: "waiting" | "accepted" | "dismissed" | "expired" | "purged";
+  src?: { table: "meetsrc"; id: string };
+  /** "Invite · Work". */
+  label?: string;
+  meetingId?: string;
+  reason?: "not-meeting" | "not-going" | "have-it" | "never-chat";
+  decidedAt?: ISODate;
+  expiresAt?: ISODate;
+  /** Phase 3 (chats, email): its own words. */
+  title?: string;
+  date?: ISODate;
+  start?: string;
+  end?: string;
+  place?: string;
+  link?: string;
+  people?: string[];
+  snippet?: string;
+  createdAt: ISODate;
   updatedAt?: number;
 }

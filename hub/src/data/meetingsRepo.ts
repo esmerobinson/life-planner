@@ -2,10 +2,14 @@
 // tracker (data/changeTracking.ts), which checks the row (domain/meetings.ts validMeeting) and marks
 // it to sync. Emptying the Bin (repo.ts emptyBin) turns binned meetings into content-free tombstones.
 
+// Meetings Phase 2 (1 Dec 2026): a meeting imported from a calendar is stored as only HER changes;
+// every read here gives its view (domain/meetings.ts meetingView: the calendar copy with her
+// changes on top), and an edit of one stores only what differs from the calendar (overridesOf).
+
 import { db } from "./db";
 import { newId } from "../domain/ids";
-import { MEETING_LIMITS } from "../domain/meetings";
-import type { AreaId, ISODate, Meeting } from "../domain/types";
+import { deviceZone, meetingView, MEETING_LIMITS, overridesOf, type MeetingView } from "../domain/meetings";
+import type { AreaId, ISODate, Meeting, MeetSrc } from "../domain/types";
 
 /** What she fills in: the rest (id, status, dates) is the app's. */
 export type MeetingInput = Pick<Meeting, "title" | "date" | "start" | "how"> &
@@ -23,9 +27,16 @@ export function withHttps(link: string): string {
   return `https://${t.replace(/^http:\/\//i, "")}`;
 }
 
+/** Never taken from an edit: the app's own fields, and a view's (meetingView) extras. */
+const NOT_EDITABLE = [
+  "id", "src", "status", "createdAt", "updatedAt", "deletedAt", "fromSuggestion", "keepDespiteCancel", "stillOn", "allDay",
+  "from", "cal", "upstream",
+] as const;
+
 /** What she typed, tidied: trimmed, blanks left out, a link given https://, at most 8 people. */
-function tidy<T extends MeetingPatch>(input: T): T {
+export function tidy<T extends MeetingPatch>(input: T): T {
   const out: Record<string, unknown> = { ...input };
+  for (const k of NOT_EDITABLE) delete out[k];
   if (typeof out.title === "string") out.title = out.title.trim();
   for (const k of OPTIONAL_TEXT) {
     if (!(k in out)) continue;
@@ -52,25 +63,61 @@ export async function createMeeting(input: MeetingInput, today: ISODate): Promis
   return (await db.meetings.get(row.id)) ?? row; // as stored, with its updatedAt
 }
 
-/** Edits a meeting that is on (not in the Bin). A field given as undefined is removed. */
-export async function updateMeeting(id: string, patch: MeetingPatch, _today: ISODate): Promise<void> {
+/**
+ * Edits a meeting that is on (not in the Bin). A field given as undefined is removed. For one
+ * imported from a calendar only what differs from the calendar is kept (her day and time together).
+ */
+export async function updateMeeting(id: string, patch: MeetingPatch, _today: ISODate, zone: string = deviceZone()): Promise<void> {
+  await db.transaction("rw", db.meetings, db.meetsrc, async () => {
+    const m = await db.meetings.get(id);
+    if (!m || (m.status !== "on" && m.status !== "cancelled")) return;
+    const { updatedAt: _u, ...rest } = m;
+    let changes: Partial<Meeting> = tidy(patch);
+    if (m.src) {
+      const view = meetingView(m, await db.meetsrc.get(m.src.id), zone);
+      if (!view?.cal) return; // its calendar copy isn't here: nothing to compare with
+      const edited = { ...view, ...changes };
+      changes = { ...changes, ...overridesOf(edited, view.cal) };
+    }
+    await db.meetings.put(compact({ ...rest, ...changes }) as Meeting);
+  });
+}
+
+/** Sets flags of hers on a meeting (Keep it, Still on): nothing else changes. */
+async function setFlag(id: string, flag: Partial<Pick<Meeting, "keepDespiteCancel" | "stillOn">>): Promise<void> {
   await db.transaction("rw", db.meetings, async () => {
     const m = await db.meetings.get(id);
     if (!m || (m.status !== "on" && m.status !== "cancelled")) return;
     const { updatedAt: _u, ...rest } = m;
-    await db.meetings.put(compact({ ...rest, ...tidy(patch) }) as Meeting);
+    await db.meetings.put({ ...rest, ...flag });
   });
 }
 
-export async function getMeeting(id: string): Promise<Meeting | undefined> {
-  return db.meetings.get(id);
+/** "Keep it": the calendar cancelled it (or she declined it there), and she is going anyway. */
+export const keepMeeting = (id: string) => setFlag(id, { keepDespiteCancel: true });
+
+/** "Still on": it went from the calendar without a cancellation, and it is still on. */
+export const stillOnMeeting = (id: string) => setFlag(id, { stillOn: true });
+
+/** The meetings rows as views (an imported one whose calendar copy isn't here is left out). */
+async function viewsOf(rows: Meeting[], zone: string): Promise<MeetingView[]> {
+  const ids = [...new Set(rows.flatMap((m) => (m.src ? [m.src.id] : [])))];
+  const srcs = ids.length ? await db.meetsrc.bulkGet(ids) : [];
+  const byId = new Map<string, MeetSrc>();
+  srcs.forEach((s) => s && byId.set(s.id, s));
+  return rows.map((m) => meetingView(m, m.src ? byId.get(m.src.id) : undefined, zone)).filter((v): v is MeetingView => v !== null);
 }
 
-/** Her meetings (not in the Bin), soonest first. */
-export async function listMeetings(): Promise<Meeting[]> {
-  const all = await db.meetings.toArray();
-  return all
-    .filter((m) => m.status === "on" || m.status === "cancelled")
+/** One meeting as screens see it. */
+export async function getMeeting(id: string, zone: string = deviceZone()): Promise<MeetingView | undefined> {
+  const m = await db.meetings.get(id);
+  return m ? (await viewsOf([m], zone))[0] : undefined;
+}
+
+/** Her meetings (not in the Bin), soonest first, as screens see them. */
+export async function listMeetings(zone: string = deviceZone()): Promise<MeetingView[]> {
+  const all = (await db.meetings.toArray()).filter((m) => m.status === "on" || m.status === "cancelled");
+  return (await viewsOf(all, zone))
     .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
 }
 
@@ -83,9 +130,9 @@ export async function deleteMeeting(id: string, today: ISODate): Promise<void> {
   });
 }
 
-/** Binned meetings, newest deletion first. */
-export async function listMeetingBin(): Promise<Meeting[]> {
-  const bin = await db.meetings.where("status").equals("deleted").toArray();
+/** Binned meetings, newest deletion first (an imported one whose calendar copy has gone is left out). */
+export async function listMeetingBin(zone: string = deviceZone()): Promise<MeetingView[]> {
+  const bin = await viewsOf(await db.meetings.where("status").equals("deleted").toArray(), zone);
   return bin.sort((a, b) => (b.deletedAt ?? "").localeCompare(a.deletedAt ?? "") || (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
 }
 

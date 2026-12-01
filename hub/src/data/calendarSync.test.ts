@@ -1,0 +1,256 @@
+import { db } from "./db";
+import {
+  calendarToday, CalendarRunner, defaultPicks, loadCalendarSettings, pushIfChanged, resetCalendarSyncForTests, runCalendarSync,
+  saveCalendarSettings, CALENDAR_SETTINGS_KEY,
+} from "./calendarSync";
+import { acceptSuggestion, dismissSuggestion, listWaitingSuggestions, undoDismissSuggestion } from "./suggestionsRepo";
+import { createMeeting, deleteMeeting, getMeeting, keepMeeting, listMeetings, stillOnMeeting, updateMeeting } from "./meetingsRepo";
+import { fakeEvent, installFakeCalendar, removeFakeCalendar, type FakeCalendar } from "../test/fakeCalendar";
+
+// Wednesday 2 December 2026, 9am on the Mac (made-up calendars and events only).
+const NOW = new Date(2026, 11, 2, 9, 0, 0);
+const TODAY = calendarToday(NOW);
+const ZONE = "America/New_York";
+let cal: FakeCalendar;
+
+beforeEach(async () => {
+  for (const t of [db.meetings, db.meetsrc, db.suggestions, db.pending, db.quarantine]) await t.clear();
+  localStorage.removeItem(CALENDAR_SETTINGS_KEY);
+  resetCalendarSyncForTests();
+  cal = installFakeCalendar();
+});
+afterEach(() => removeFakeCalendar());
+
+const run = () => runCalendarSync(NOW);
+const meetings = () => listMeetings(ZONE);
+
+describe("Apple Calendar in", () => {
+  it("first time: her usual calendars are read (not subscribed ones, never Esmeworld's own)", async () => {
+    expect(defaultPicks(cal.calendars)).toEqual(["cal-home", "cal-work"]);
+    await run();
+    expect(loadCalendarSettings().picked).toEqual(["cal-home", "cal-work"]);
+    const read = cal.calls.find((c) => c.action === "events")!;
+    expect(read).toMatchObject({ from: "2026-12-01", calendars: ["cal-home", "cal-work"] });
+  });
+
+  it("an event she made appears as a meeting (on her clock), waiting to sync; its rows are stamped as designed", async () => {
+    cal.events = [fakeEvent(1, { location: "Pretend Clinic" })];
+    const r = await run();
+    expect(r).toMatchObject({ kind: "ok", read: 1, made: 1, suggested: 0 });
+    const [m] = await meetings();
+    expect(m).toMatchObject({ title: "Pretend event 1", date: "2026-12-03", start: "10:00", end: "11:00", how: "in-person", place: "Pretend Clinic", from: { calendar: "Pretend Home" } });
+    const src = (await db.meetsrc.toArray())[0]!;
+    expect(src.id).toMatch(/^ek-[0-9a-f]{32}$/);
+    expect(JSON.stringify(src)).not.toContain("uid-1@example.invalid"); // the UID only hashed
+    expect(src.updatedAt).toBeGreaterThan(1);
+    const row = (await db.meetings.toArray())[0]!;
+    expect(row.updatedAt).toBe(1); // her changes, on any device, always win
+    expect(await db.pending.get(["meetings", row.id])).toMatchObject({ updatedAt: 1 });
+    expect(await db.pending.get(["meetsrc", src.id])).toBeTruthy();
+  });
+
+  it("a second run with nothing changed writes nothing", async () => {
+    cal.events = [fakeEvent(1)];
+    await run();
+    await db.pending.clear();
+    await run();
+    expect(await db.pending.count()).toBe(0);
+  });
+
+  it("her edit of an imported meeting stores only what she changed; the calendar's later changes still come in", async () => {
+    cal.events = [fakeEvent(1)];
+    await run();
+    const [m] = await meetings();
+    await updateMeeting(m!.id, { ...m!, title: "My title", travelMin: 10 } as never, TODAY, ZONE);
+    const row = (await db.meetings.get(m!.id))!;
+    expect(row).toMatchObject({ title: "My title", travelMin: 10 });
+    expect(row.start).toBeUndefined();
+    expect(row.date).toBeUndefined();
+    expect(row).not.toHaveProperty("from"); // a view's extras are never stored
+    expect(row).not.toHaveProperty("cal");
+    cal.events = [fakeEvent(1, { start: "2026-12-03T14:00:00-05:00", end: "2026-12-03T15:00:00-05:00" })];
+    await run();
+    expect((await meetings())[0]).toMatchObject({ title: "My title", start: "14:00", travelMin: 10 });
+    // A meeting run of the Mac never writes her row again.
+    expect((await db.meetings.get(m!.id))!.title).toBe("My title");
+  });
+
+  it("cancelled in the calendar: shown cancelled until Keep it", async () => {
+    cal.events = [fakeEvent(1)];
+    await run();
+    cal.events = [fakeEvent(1, { status: "cancelled" })];
+    await run();
+    const [m] = await meetings();
+    expect(m).toMatchObject({ status: "cancelled", upstream: "cancelled" });
+    await keepMeeting(m!.id);
+    expect((await meetings())[0]).toMatchObject({ status: "on" });
+  });
+
+  it("gone (missing twice): still on, asking; Still on stops asking; Remove bins it and the calendar never brings it back", async () => {
+    cal.events = [fakeEvent(1), fakeEvent(2)];
+    await run();
+    cal.events = [fakeEvent(2)];
+    await run();
+    expect((await meetings()).find((m) => m.title === "Pretend event 1")!.upstream).toBeUndefined();
+    await run();
+    const gone = (await meetings()).find((m) => m.title === "Pretend event 1")!;
+    expect(gone).toMatchObject({ status: "on", upstream: "gone" });
+    await stillOnMeeting(gone.id);
+    expect((await getMeeting(gone.id, ZONE))!.upstream).toBeUndefined();
+    await deleteMeeting(gone.id, TODAY);
+    cal.events = [fakeEvent(1), fakeEvent(2)];
+    await run();
+    expect((await meetings()).map((m) => m.title)).toEqual(["Pretend event 2"]);
+  });
+
+  it("a calendar she unticks: its meetings leave; ticking it again brings them back", async () => {
+    cal.events = [fakeEvent(1)];
+    await run();
+    saveCalendarSettings({ picked: ["cal-work"] });
+    await run();
+    expect(await meetings()).toEqual([]);
+    saveCalendarSettings({ picked: ["cal-home", "cal-work"] });
+    await run();
+    expect((await meetings()).map((m) => m.title)).toEqual(["Pretend event 1"]);
+  });
+
+  it("no access: nothing read, nothing written, and it says so calmly", async () => {
+    cal.access = "denied";
+    cal.events = [fakeEvent(1)];
+    expect(await run()).toEqual({ kind: "no-access", access: "denied" });
+    expect(await db.meetsrc.count()).toBe(0);
+    expect(loadCalendarSettings().last).toMatchObject({ ok: false, problem: "access" });
+  });
+
+  it("a read that fails changes nothing (nothing is taken for gone)", async () => {
+    cal.events = [fakeEvent(1)];
+    await run();
+    cal.failEvents = true;
+    await run();
+    await run();
+    expect((await meetings())[0]!.upstream).toBeUndefined();
+    expect((await db.meetsrc.toArray())[0]!.missed).toBeUndefined();
+  });
+});
+
+describe("invites she hasn't answered: suggestions", () => {
+  beforeEach(async () => {
+    cal.events = [fakeEvent(1, { my: "pending", calendarId: "cal-work", calendarTitle: "Pretend Work", link: "https://meet.example.com/x" })];
+    await run();
+  });
+
+  it("wait on Home with what the calendar says; never a meeting by themselves", async () => {
+    expect(await meetings()).toEqual([]);
+    const [w] = await listWaitingSuggestions(TODAY, ZONE);
+    expect(w!.suggestion).toMatchObject({ via: "invite", status: "waiting", label: "Invite · Pretend Work" });
+    expect(w!.view).toMatchObject({ title: "Pretend event 1", date: "2026-12-03", start: "10:00", how: "call", link: "https://meet.example.com/x" });
+  });
+
+  it("Accept makes the meeting (the same id the Mac would give it), once", async () => {
+    const [w] = await listWaitingSuggestions(TODAY, ZONE);
+    const id = await acceptSuggestion(w!.suggestion.id, TODAY, {}, ZONE);
+    expect(id).toBe(`m-${w!.suggestion.src!.id}`);
+    expect((await meetings()).map((m) => m.title)).toEqual(["Pretend event 1"]);
+    expect(await listWaitingSuggestions(TODAY, ZONE)).toEqual([]);
+    expect((await db.suggestions.get(w!.suggestion.id))!).toMatchObject({ status: "accepted", meetingId: id, decidedAt: TODAY });
+    // Later she accepts it in Calendar too: still one meeting.
+    cal.events = [fakeEvent(1, { my: "accepted", calendarId: "cal-work", calendarTitle: "Pretend Work" })];
+    await run();
+    expect(await meetings()).toHaveLength(1);
+  });
+
+  it("Edit, then save: her changes are kept as hers", async () => {
+    const [w] = await listWaitingSuggestions(TODAY, ZONE);
+    await acceptSuggestion(w!.suggestion.id, TODAY, { ...w!.view, title: "Edited", notes: "Bring the pretend card" } as never, ZONE);
+    const row = (await db.meetings.toArray())[0]!;
+    expect(row).toMatchObject({ title: "Edited", notes: "Bring the pretend card", fromSuggestion: w!.suggestion.id, id: `m-${w!.suggestion.src!.id}` });
+    expect(row.start).toBeUndefined();
+    expect(row).not.toHaveProperty("from");
+    expect(row).not.toHaveProperty("cal");
+    expect(row).not.toHaveProperty("link"); // the same as the calendar's: not hers
+  });
+
+  it("Dismiss: it leaves Home and isn't suggested again; Undo brings it back", async () => {
+    const [w] = await listWaitingSuggestions(TODAY, ZONE);
+    await dismissSuggestion(w!.suggestion.id, TODAY);
+    expect(await listWaitingSuggestions(TODAY, ZONE)).toEqual([]);
+    await run();
+    expect(await listWaitingSuggestions(TODAY, ZONE)).toEqual([]);
+    await undoDismissSuggestion(w!.suggestion.id);
+    expect(await listWaitingSuggestions(TODAY, ZONE)).toHaveLength(1);
+  });
+
+  it("dismissed, then accepted in Calendar: imported as usual", async () => {
+    const [w] = await listWaitingSuggestions(TODAY, ZONE);
+    await dismissSuggestion(w!.suggestion.id, TODAY);
+    cal.events = [fakeEvent(1, { my: "accepted", calendarId: "cal-work", calendarTitle: "Pretend Work" })];
+    await run();
+    expect(await meetings()).toHaveLength(1);
+  });
+
+  it("its day over: it no longer waits (it expires by itself)", async () => {
+    expect(await listWaitingSuggestions("2026-12-04", ZONE)).toEqual([]);
+  });
+});
+
+describe("the Esmeworld calendar (Apple Calendar out)", () => {
+  it("a meeting made here is pushed; edits and deletes follow; imported ones never are", async () => {
+    cal.events = [fakeEvent(1)];
+    const m = await createMeeting({ title: "Pretend lunch", date: "2026-12-04", start: "12:30", how: "in-person", place: "Pretend Cafe", tz: ZONE }, TODAY);
+    await run();
+    expect([...cal.pushed.values()]).toEqual([{ key: m.id, title: "Pretend lunch", date: "2026-12-04", start: "12:30", tz: ZONE, place: "Pretend Cafe" }]);
+    await updateMeeting(m.id, { start: "13:00" }, TODAY);
+    expect(await pushIfChanged(NOW)).toBe(true);
+    expect(cal.pushed.get(m.id)!.start).toBe("13:00");
+    expect(await pushIfChanged(NOW)).toBe(false); // nothing changed: no push
+    await deleteMeeting(m.id, TODAY);
+    expect(await pushIfChanged(NOW)).toBe(true);
+    expect(cal.pushed.size).toBe(0);
+  });
+
+  it("a push that fails is tried again on the next change or run", async () => {
+    cal.failPush = true;
+    await createMeeting({ title: "Pretend lunch", date: "2026-12-04", start: "12:30", how: "call" }, TODAY);
+    expect(await run()).toEqual({ kind: "error", problem: "push" });
+    cal.failPush = false;
+    expect(await pushIfChanged(NOW)).toBe(true);
+    expect(cal.pushed.size).toBe(1);
+  });
+});
+
+describe("when runs happen", () => {
+  it("one at a time; one asked for meanwhile runs once after; coming back at most once a minute", async () => {
+    let t = 0;
+    let runs = 0;
+    let release!: () => void;
+    const runner = new CalendarRunner(
+      () => new Promise((r) => { runs++; release = () => r({ kind: "ok", read: 0, written: 0, made: 0, suggested: 0 }); }),
+      async () => false,
+      () => t,
+    );
+    const first = runner.runNow();
+    void runner.runNow();
+    void runner.runNow();
+    expect(runs).toBe(1);
+    release();
+    await first;
+    await new Promise((r) => setTimeout(r, 0));
+    expect(runs).toBe(2);
+    release();
+    await new Promise((r) => setTimeout(r, 0));
+    t = 30_000;
+    runner.runSoon();
+    expect(runs).toBe(2);
+    t = 200_000;
+    runner.runSoon();
+    expect(runs).toBe(3);
+    release();
+  });
+
+  it("does nothing off the Mac (no bridge)", () => {
+    removeFakeCalendar();
+    const runner = new CalendarRunner(async () => { throw new Error("never"); });
+    const stop = runner.start();
+    stop();
+  });
+});
