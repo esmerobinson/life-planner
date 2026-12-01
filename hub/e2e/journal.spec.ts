@@ -96,7 +96,15 @@ async function walkThrough(page: Page, prefix: string) {
   const cal = page.getByRole("group", { name: "Morning pages calendar" });
   await expect(cal).toBeVisible();
   await expect(page.locator(".journal-streak")).toContainText("3 days in a row");
-  await expect(cal.locator(".journal-day.on")).not.toHaveCount(0);
+  // The calendar shows this month: only the pages seeded above that fall in it are marked (none
+  // on the 1st of a month, say).
+  const inMonth = [-1, -2, -3, -6, -7].filter((n) => {
+    const d = new Date();
+    const m = d.getMonth();
+    d.setDate(d.getDate() + n);
+    return d.getMonth() === m;
+  }).length;
+  await expect(cal.locator(".journal-day.on")).toHaveCount(inMonth);
   await shoot(page, `${prefix}-calendar`);
 
   await page.getByLabel("Today's morning page").fill(
