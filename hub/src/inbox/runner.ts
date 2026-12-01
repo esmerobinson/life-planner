@@ -1,4 +1,5 @@
-// When the Claude inbox runs (filer.ts): once when the app opens, and after each sync run that
+// When the Claude inbox runs (filer.ts): once when the app opens (filing only: no key is made
+// before this session's first sync has pulled any key another device made), and after each sync run that
 // finishes with a newer "last synced" (so drops are filed soon after they arrive, and a filed
 // drop is reported once the sync after it has sent her words). One run at a time; a trigger
 // during a run asks for one more. Holds the latest outcome for the Mental health exercise tab.
@@ -17,7 +18,10 @@ export class InboxRunner {
   private running: Promise<void> | null = null;
   private again = false;
 
-  constructor(private readonly runOnce: () => Promise<InboxOutcome>) {}
+  /** A sync run finished in this session (then, and only then, a run may make the inbox key). */
+  private synced = false;
+
+  constructor(private readonly runOnce: (opts: { mayMakeKey: boolean }) => Promise<InboxOutcome>) {}
 
   getState = (): InboxOutcome | null => this.last;
 
@@ -32,6 +36,7 @@ export class InboxRunner {
       const s = sync.getState();
       if (s.status === "syncing" || s.lastSyncedAt === null || s.lastSyncedAt === seen) return;
       seen = s.lastSyncedAt;
+      this.synced = true;
       void this.run();
     });
     void this.run(); // the app opening
@@ -47,7 +52,7 @@ export class InboxRunner {
       do {
         this.again = false;
         try {
-          this.last = await this.runOnce();
+          this.last = await this.runOnce({ mayMakeKey: this.synced });
         } catch {
           this.last = { kind: "unavailable" };
         }
@@ -63,4 +68,4 @@ export class InboxRunner {
 }
 
 /** The app's one runner, on the browser's fetch. */
-export const inboxRunner = new InboxRunner(() => runInbox({ fetch: (input, init) => fetch(input, init) }));
+export const inboxRunner = new InboxRunner(({ mayMakeKey }) => runInbox({ fetch: (input, init) => fetch(input, init), mayMakeKey }));

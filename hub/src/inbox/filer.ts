@@ -57,6 +57,12 @@ export interface InboxEnv {
   fetch: typeof fetch;
   /** Today (tests); else the app's today. */
   today?: ISODate;
+  /**
+   * A sync run has finished in THIS session before this run (so this device has pulled, and
+   * retried its quarantine for, any key another device made). Only then may a key be made: a
+   * stale "first pull done" from an earlier session is not enough (review 1).
+   */
+  mayMakeKey?: boolean;
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -98,7 +104,9 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
   };
 
   const firstPullDone = (await getMeta<boolean>(db, "firstPullDone")) === true;
-  const keys = await ensureInboxKey(jk, firstPullDone, today);
+  // A key row held in quarantine (from before an update) is a key: never make another beside it.
+  const heldKey = (await db.quarantine.where("[table+id]").between(["journal", "inbox-key:"], ["journal", "inbox-key:\uffff"]).count()) > 0;
+  const keys = await ensureInboxKey(jk, env.mayMakeKey === true && firstPullDone && !heldKey, today);
   if (!(await publishKeys(keys, base, call))) return { kind: "unavailable" };
 
   const res = await call("/v1/inbox/pending");

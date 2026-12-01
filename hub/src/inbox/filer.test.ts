@@ -56,7 +56,8 @@ function servers() {
   return { sync, inbox, claude: { serverUrl: SERVER, token: INBOX_TOKEN } };
 }
 
-const run = (inbox: FakeInboxServer): Promise<InboxOutcome> => runInbox({ fetch: inbox.fetch, today: TODAY });
+/** A run after a sync in this session (as the runner makes it once a sync has finished). */
+const run = (inbox: FakeInboxServer): Promise<InboxOutcome> => runInbox({ fetch: inbox.fetch, today: TODAY, mayMakeKey: true });
 const sync = async (inbox: FakeInboxServer, d: HubDB = db) => expect((await syncOnce({ db: d, fetch: inbox.fetch })).kind).toBe("ok");
 const ok = (o: InboxOutcome) => {
   if (o.kind !== "ok") throw new Error(`inbox run: ${o.kind}`);
@@ -96,6 +97,29 @@ describe("the key", () => {
     expect(inbox.calls.filter((c) => c.path === "/v1/inbox/keys")).toHaveLength(1); // remembered
     expect(await db.journal.where("kind").equals("inbox-key").count()).toBe(1); // never a second key
     expect(inbox.calls.every((c) => c.token === TOKEN)).toBe(true); // the device only ever uses its sync token
+  });
+
+  it("a device opening the app makes no key before this session's sync has pulled the one already made (review 1)", async () => {
+    const { inbox } = servers();
+    await readyDevice(inbox);
+    const kid = inbox.keys[0]!.kid;
+    // Another device, already set up in an earlier session ("first pull done"), with the key not pulled yet.
+    await freshDevice();
+    await db.syncMeta.put({ key: "firstPullDone", value: true });
+    ok(await runInbox({ fetch: inbox.fetch, today: TODAY })); // the opening run
+    expect(await db.journal.where("kind").equals("inbox-key").count()).toBe(0);
+    await sync(inbox);
+    ok(await run(inbox));
+    expect((await readInboxKeys(jk)).map((k) => k.kid)).toEqual([kid]);
+    expect(inbox.keys).toHaveLength(1);
+  });
+
+  it("a key row held in quarantine (from before an update) is a key: none is made beside it (review 1)", async () => {
+    const { inbox } = servers();
+    await sync(inbox);
+    await db.quarantine.put({ table: "journal", id: "inbox-key:0123456789abcdef", updatedAt: 5, data: { pretend: true }, reason: "pretend", cursor: 0 });
+    ok(await run(inbox));
+    expect(await db.journal.where("kind").equals("inbox-key").count()).toBe(0);
   });
 
   it("another device takes the key that is already there instead of making its own", async () => {

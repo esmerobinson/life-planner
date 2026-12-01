@@ -41,14 +41,14 @@ let making: Promise<HeldInboxKey[]> | null = null;
 
 /**
  * The inbox keys here, making one first when there is none this journal key opens, and only
- * once this device has pulled everything the server had (`firstPullDone`). Never makes a second
- * key while one is here.
+ * when `mayMake` (filer.ts: a sync finished in this session, first pull done, no key row held in
+ * quarantine). Never makes a second key while one is here.
  */
-export function ensureInboxKey(jk: JournalKey, firstPullDone: boolean, today: ISODate): Promise<HeldInboxKey[]> {
+export function ensureInboxKey(jk: JournalKey, mayMake: boolean, today: ISODate): Promise<HeldInboxKey[]> {
   if (making) return making;
   const p = (async () => {
     const have = await readInboxKeys(jk);
-    if (have.length > 0 || !firstPullDone) return have;
+    if (have.length > 0 || !mayMake) return have;
     const k = await newInboxKey();
     const row = await inboxKeyRows.seal(jk, today, k.kid, { v: 1, kid: k.kid, pub: k.pub, jwk: k.jwk, at: Date.now() });
     await inboxKeyRows.write(jk, row);

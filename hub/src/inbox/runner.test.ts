@@ -13,9 +13,11 @@ function fakeSync() {
 
 it("runs on opening and after each finished sync, never during one; overlapping triggers make one more run", async () => {
   let runs = 0;
+  const allowed: boolean[] = [];
   let release: () => void = () => undefined;
-  const runner = new InboxRunner(async () => {
+  const runner = new InboxRunner(async ({ mayMakeKey }) => {
     runs++;
+    allowed.push(mayMakeKey);
     await new Promise<void>((r) => (release = r));
     return { kind: "off" } satisfies InboxOutcome;
   });
@@ -32,6 +34,8 @@ it("runs on opening and after each finished sync, never during one; overlapping 
   await new Promise((r) => setTimeout(r, 0));
   expect(runs).toBe(2);
   expect(runner.getState()).toEqual({ kind: "off" });
+  // The opening run may not make the inbox key; a run after this session's sync may (review 1).
+  expect(allowed).toEqual([false, true]);
   sync.set({ status: "idle", lastSyncedAt: 2 }); // same "last synced": nothing
   expect(runs).toBe(2);
   stop();

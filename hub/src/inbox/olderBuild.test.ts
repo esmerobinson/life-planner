@@ -51,7 +51,7 @@ async function newerDeviceFiles() {
   const inbox = new FakeInboxServer(server, INBOX_TOKEN);
   const go = async () => {
     expect((await syncOnce({ db, fetch: inbox.fetch })).kind).toBe("ok");
-    await runInbox({ fetch: inbox.fetch, today: TODAY });
+    await runInbox({ fetch: inbox.fetch, today: TODAY, mayMakeKey: true });
   };
   await go();
   await go();
