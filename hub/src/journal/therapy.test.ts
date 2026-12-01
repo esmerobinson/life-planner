@@ -1,4 +1,5 @@
 import {
+  homeworkPrompt, quickItems,
   byDay, carriedCopies, currentSession, homeworkDone, homeworkRows, isTherapyEntry, newItem, sessionDays, therapyFilled, therapyKey, toCarry,
   weekLast, type TherapyItem,
 } from "./therapy";
@@ -91,4 +92,29 @@ describe("carry over", () => {
 it("done items count on the day she ticked them", () => {
   const list = [{ date: S1, items: [item({ done: "2026-11-25" }), item(), item({ title: "", done: "2026-11-26" })] }];
   expect(homeworkDone(list).map((d) => d.date)).toEqual(["2026-11-25"]);
+});
+
+describe("quick entry (Esme, 1 Dec 2026: homework every Monday and Tuesday)", () => {
+  it("each line is one item; list marks and blank lines dropped; a long line keeps every word", () => {
+    const long = `Pretend ${"word ".repeat(60)}end`;
+    const items = quickItems(`- Pretend one\n• Pretend two\n\n  3. Pretend three \n* Pretend four\n[ ] Pretend five\n${long}`);
+    expect(items.slice(0, 5).map((i) => i.title)).toEqual(["Pretend one", "Pretend two", "Pretend three", "Pretend four", "Pretend five"]);
+    expect(items.every((i) => i.done === null && i.by === null && i.note === "")).toBe(true);
+    expect(items[5]!.title.length).toBeLessThanOrEqual(200);
+    expect(items[5]!.details).toBe(long.trim());
+    expect(new Set(items.map((i) => i.id)).size).toBe(6);
+    expect(quickItems(" \n\n")).toEqual([]);
+    expect(quickItems(Array.from({ length: 40 }, (_, i) => `Pretend ${i}`).join("\n"))).toHaveLength(30);
+  });
+
+  it("Home's prompt: on Monday and Tuesday, until a session that week has homework", () => {
+    const MON = "2026-11-30";
+    expect(homeworkPrompt([], MON)).toBe(true);
+    expect(homeworkPrompt([], S2)).toBe(true); // Tuesday
+    expect(homeworkPrompt([], "2026-12-02")).toBe(false); // Wednesday
+    expect(homeworkPrompt([], "2026-11-29")).toBe(false); // Sunday
+    expect(homeworkPrompt([{ date: S1, items: [item()] }], S2)).toBe(true); // last week's doesn't count
+    expect(homeworkPrompt([{ date: MON, items: [item()] }], S2)).toBe(false);
+    expect(homeworkPrompt([{ date: MON, items: [item({ title: "" })] }], S2)).toBe(true); // nothing written
+  });
 });

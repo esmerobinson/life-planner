@@ -1,8 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /* Therapy homework in a real browser (WRITTEN, NOT RUN in the build session: no browser there):
-   the Journal's "Therapy homework" tab, + Session for today, + Homework with a title and details,
-   saved as she types; the item is a green row on Home until she ticks it; ticked done, it leaves
+   on Mondays and Tuesdays Home asks "Add this week's therapy homework"; the Journal's "Therapy
+   homework" tab opens straight into the quick entry (no session this week), a pasted list makes
+   one item per line; details saved as she types; the item is a green row on Home until she ticks it; ticked done, it leaves
    Home and the Mental health exercise row ticks; a note on how it went; everything still there
    after a reload; no sideways scroll. FICTIONAL words only; the sync address is a made-up one that
    never answers. Set SHOTS_DIR to save screenshots. */
@@ -55,19 +56,36 @@ for (const width of [1280, 390]) {
   test.describe(`at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    test("a session's homework: saved as she types, a green row on Home until ticked, still there after a reload", async ({ page }) => {
-      await unlocked(page, "/journal/therapy");
+    test("a session's homework: quick entry, saved as she types, a green row on Home until ticked, still there after a reload", async ({ page }) => {
+      await unlocked(page, "/");
+      // Mondays and Tuesdays only (the app's 3am day): Home asks for this week's homework.
+      const dow = await page.evaluate(async () => {
+        const dates = await import(/* @vite-ignore */ "/src/domain/dates.ts" as string);
+        return new Date(`${dates.todayISO()}T12:00:00`).getDay();
+      });
+      const prompt = page.getByRole("list", { name: "Journal" }).getByRole("button", { name: "Add this week's therapy homework" });
+      if (dow === 1 || dow === 2) {
+        await expect(prompt).toBeVisible();
+        await prompt.click();
+        await expect(page).toHaveURL(/\/journal\/therapy$/);
+      } else {
+        await expect(page.getByRole("list", { name: "Journal" }).getByRole("button", { name: "Mental health exercise" })).toBeVisible();
+        await expect(prompt).toHaveCount(0);
+        await page.goto("/journal/therapy");
+      }
       const tab = page.getByRole("region", { name: "Therapy homework" });
-      await expect(tab.getByText("No homework yet. After your next session, add it here.")).toBeVisible();
-      await tab.getByRole("button", { name: "+ Session" }).click();
-      await tab.getByLabel("Day of the session").selectOption({ label: "Today" });
-      await tab.getByRole("button", { name: "Add", exact: true }).click();
+      const quick = tab.getByRole("group", { name: "Add this week's homework" });
+      await expect(quick.getByLabel("Day of the session")).toHaveValue(await page.evaluate(async () => (await import(/* @vite-ignore */ "/src/domain/dates.ts" as string)).todayISO()));
+      await quick.getByLabel("Homework, one per line (you can paste a list)").fill(`- ${TITLE}\n• Pretend Fennick second item`);
+      await noSidewaysScroll(page);
+      await shoot(page, `therapy-quick-${width}`);
+      await quick.getByRole("button", { name: "Save" }).click();
       await expect(tab.getByRole("heading", { name: /^Session · / })).toBeVisible();
-      await tab.getByRole("button", { name: "+ Homework" }).click();
-      await tab.getByLabel("What to do").fill(TITLE);
-      await tab.getByLabel("Details (optional)").fill("Pretend four in, four out");
-      await tab.getByLabel("What to do").blur();
-      await expect.poll(async () => (await stored(page))?.title).toBe(TITLE);
+      await expect(quick).toHaveCount(0);
+      await expect(tab.getByLabel("What to do").first()).toHaveValue(TITLE);
+      await tab.getByLabel("Details (optional)").first().fill("Pretend four in, four out");
+      await tab.getByLabel("Details (optional)").first().blur();
+      await expect.poll(async () => (await stored(page))?.details).toBe("Pretend four in, four out");
       await noSidewaysScroll(page);
       await shoot(page, `therapy-tab-${width}`);
 
@@ -75,6 +93,7 @@ for (const width of [1280, 390]) {
       await page.goto("/");
       const row = page.getByRole("list", { name: "Journal" }).getByRole("button", { name: TITLE });
       await expect(row).toBeVisible();
+      await expect(prompt).toHaveCount(0); // this week's is added
       await expect(row.locator("xpath=ancestor::li[1]")).toContainText("Therapy homework · by ");
       await noSidewaysScroll(page);
       await shoot(page, `therapy-home-row-${width}`);
@@ -84,12 +103,12 @@ for (const width of [1280, 390]) {
       // Ticked done, with a note: off Home's list, and the Mental health exercise row ticks.
       const tab2 = page.getByRole("region", { name: "Therapy homework" });
       await tab2.getByRole("checkbox", { name: `Done: ${TITLE}` }).check();
-      await tab2.getByLabel("How did it go? (optional)").fill("Pretend it helped a bit");
-      await tab2.getByLabel("How did it go? (optional)").blur();
+      await tab2.getByLabel("How did it go? (optional)").first().fill("Pretend it helped a bit");
+      await tab2.getByLabel("How did it go? (optional)").first().blur();
       await expect.poll(async () => (await stored(page))?.note).toBe("Pretend it helped a bit");
       await page.reload();
-      await expect(page.getByRole("region", { name: "Therapy homework" }).getByLabel("What to do")).toHaveValue(TITLE);
-      await expect(page.getByRole("region", { name: "Therapy homework" }).getByLabel("How did it go? (optional)")).toHaveValue("Pretend it helped a bit");
+      await expect(page.getByRole("region", { name: "Therapy homework" }).getByLabel("What to do").first()).toHaveValue(TITLE);
+      await expect(page.getByRole("region", { name: "Therapy homework" }).getByLabel("How did it go? (optional)").first()).toHaveValue("Pretend it helped a bit");
       await expect(page.getByRole("region", { name: "Therapy homework" }).getByRole("checkbox", { name: `Done: ${TITLE}` })).toBeChecked();
 
       await page.goto("/");

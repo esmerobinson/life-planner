@@ -56,6 +56,7 @@ export function JournalRows({ today }: { today: ISODate }) {
   // after the Mental health exercise (PROVISIONAL place, for Design). Never a streak, never "late";
   // the box ticks itself (in the Therapy homework tab), and a done item leaves the list.
   const homework = view.state === "ok" ? view.homework : [];
+  const prompt = view.state === "ok" && view.homeworkPrompt;
   return (
     <ul className="strip-list journal-rows" aria-label="Journal">
       {rows.map((r) => (
@@ -67,11 +68,15 @@ export function JournalRows({ today }: { today: ISODate }) {
             right={r.status && <Streak n={r.status.streak} week={r.status.week} always />}
             onOpen={() => navigate(tabPath(r.tab))}
           />
+          {r.tab === "exercise" && prompt && (
+            // Mondays and Tuesdays until this week's session is added (Esme, 1 Dec 2026).
+            <JournalRow title={THERAPY_WORDS.homePrompt} tick="todo" onOpen={() => navigate(tabPath("therapy"))} />
+          )}
           {r.tab === "exercise" &&
             homework.map((h) => (
               <JournalRow
                 key={`${h.session}|${h.id}`}
-                title={h.title}
+                title={h.title || THERAPY_WORDS.homeUntitled}
                 tick="todo"
                 meta={THERAPY_WORDS.homeMeta(shortDay(h.by))}
                 onOpen={() => navigate(tabPath("therapy"))}

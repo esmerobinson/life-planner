@@ -1,6 +1,6 @@
 import { db } from "./db";
 import {
-  deleteTherapySession, homeworkDoneItems, listTherapySessions, readTherapySession, saveTherapySession, type FormSession,
+  homeworkDoneItems, listTherapySessions, readTherapySession, saveTherapySession, type FormSession,
 } from "./repo";
 import { validJournal } from "./validate";
 import { doneToday, newItem, type TherapyFields, type TherapyItem } from "../journal/therapy";
@@ -68,7 +68,12 @@ it("another device's version is never cleared: both show until she picks one", a
   expect([day.fields, day.others[0]!.fields].map((f) => f.items[0]!.note).sort()).toEqual(["", "Pretend phone note"]);
 });
 
-it("deleting a session replaces every version listed: nothing of it is left, and nothing counts", async () => {
+/** The tab's Delete: the box saves a deletion over the version shown. */
+async function del(jk: Awaited<ReturnType<typeof key>>, device: string, seen: string[]) {
+  await saveTherapySession(jk, device, { items: [], deleted: true }, { date: S1, seen: [...seen], submittedAt: null });
+}
+
+it("deleting a session (the tab's Delete) replaces every version listed: nothing of it is left, and nothing counts", async () => {
   clock(`${S1}T18:00:00`);
   const jk = await key();
   const a = item({ done: S1 });
@@ -76,7 +81,7 @@ it("deleting a session replaces every version listed: nothing of it is left, and
   await saveTherapySession(jk, PHONE, { items: [a, item({ title: "Pretend other" })] }, session(S1));
   const day = await readTherapySession(jk, S1);
   expect(day.others).toHaveLength(1);
-  await deleteTherapySession(jk, MAC, day);
+  await del(jk, MAC, day.seen);
   const after = await readTherapySession(jk, S1);
   expect(after.fields.items).toEqual([]);
   expect(after.others).toEqual([]);
@@ -105,4 +110,47 @@ it("counts like an exercise card done that day: the Mental health row's days, th
   const facts = await readJournalFacts(jk);
   expect(facts.exercise).toEqual([{ date: "2026-11-25", card: `therapy:${a.id}` }]);
   expect(facts.chapters).toEqual([]); // never in a workbook
+});
+
+// Privacy review I1 (P4).
+it("a delete is a tombstone: another device's older version written after it never brings the session back by itself", async () => {
+  clock(`${S1}T18:00:00`);
+  const jk = await key();
+  const a = item({ title: "Pretend Quindle kept" });
+  await saveTherapySession(jk, MAC, { items: [a] }, session(S1));
+  const before = await readTherapySession(jk, S1);
+  await del(jk, PHONE, before.seen);
+  // The Mac hadn't synced: it ticks the item over the version it still shows.
+  await saveTherapySession(jk, MAC, { items: [{ ...a, done: S1 }] }, { date: S1, seen: [...before.seen], submittedAt: null });
+  const day = await readTherapySession(jk, S1);
+  expect(day.fields.items).toEqual([]);
+  expect(day.others.map((o) => o.fields.items[0]!.done)).toEqual([S1]);
+  expect(await homeworkDoneItems(jk)).toEqual([]);
+  // Listed (so she can choose), but with nothing of it counted or shown as homework.
+  expect((await listTherapySessions(jk)).map((s) => [s.date, s.fields.items.length])).toEqual([[S1, 0]]);
+  // Removing that version: gone for good.
+  const { removeTherapyVersion } = await import("./repo");
+  await removeTherapyVersion(jk, MAC, day.others[0]!);
+  expect(await listTherapySessions(jk)).toEqual([]);
+  // A new session that day afterwards starts over the deletion.
+  const again = await readTherapySession(jk, S1);
+  await saveTherapySession(jk, MAC, { items: [item({ title: "Pretend new" })] }, { date: S1, seen: [...again.seen], submittedAt: null });
+  expect((await readTherapySession(jk, S1)).fields.items.map((i) => i.title)).toEqual(["Pretend new"]);
+});
+
+it("a card and a homework item done the same day: one Mental health day, one farm exercise day", async () => {
+  clock("2026-11-25T18:00:00");
+  const { journalDay } = await import("../together/testKit");
+  const { jk } = await journalDay("2026-11-25", { exercise: true });
+  await saveTherapySession(jk, MAC, { items: [item({ done: "2026-11-25" })] }, session(S1));
+  const { readExerciseProgress, mentalWorkDays } = await import("./repo");
+  const { mentalHealthDays } = await import("../journal/rows");
+  const days = mentalHealthDays((await readExerciseProgress(jk)).marks, await mentalWorkDays(jk));
+  expect([...days]).toEqual(["2026-11-25"]);
+  const { readJournalFacts } = await import("../farm/journalFacts");
+  const { counters } = await import("../farm/earning");
+  const facts = await readJournalFacts(jk);
+  expect(facts.exercise).toHaveLength(2); // goals count each (a card, an item)
+  const c = counters({ start: "2026-11-01", today: "2026-11-25", items: [], goals: [], todayDone: [], journal: facts });
+  expect(c.get("exercise-days")).toBe(1);
 });

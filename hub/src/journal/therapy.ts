@@ -17,7 +17,7 @@
 // Home only until its week ends.
 
 import { isObj, isStr } from "../data/validate";
-import { addDays, isValidISODate, todayISO } from "../domain/dates";
+import { addDays, isValidISODate, mondayOf, todayISO } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import type { FormRules, VersionStamp } from "./routine";
 
@@ -52,6 +52,12 @@ export interface TherapyItem {
 /** A session's homework: its items, in her order. */
 export interface TherapyFields {
   items: TherapyItem[];
+  /**
+   * The session was deleted (privacy review I1): a tombstone, with no items. It holds the session
+   * deleted over any version that didn't see it (another device's, written before it synced) until
+   * she uses or removes that version (data/routineRepo.ts).
+   */
+  deleted?: true;
 }
 
 /** One sealed version (the same stamp as the daily log's and the weekly reviews'; never Done). */
@@ -80,12 +86,14 @@ export function isTherapyEntry(v: unknown): v is TherapyEntry {
     (v.doneOn === undefined || (isStr(v.doneOn) && isValidISODate(v.doneOn)));
   return (
     stampOk && Array.isArray(v.items) && v.items.length <= MAX_THERAPY_ITEMS && v.items.every(isTherapyItem) &&
-    new Set((v.items as TherapyItem[]).map((i) => i.id)).size === v.items.length
+    new Set((v.items as TherapyItem[]).map((i) => i.id)).size === v.items.length &&
+    (v.deleted === undefined || (v.deleted === true && v.items.length === 0))
   );
 }
 
 /** Only the session's own answers (nothing else a version holds). */
 export function therapyFields(f: TherapyFields): TherapyFields {
+  if (f.deleted) return { items: [], deleted: true };
   return {
     items: f.items.map((i) => ({
       id: i.id, title: i.title, details: i.details, by: i.by, done: i.done, note: i.note, ...(i.from ? { from: i.from } : {}),
@@ -101,7 +109,7 @@ export const therapyFilled = (f: TherapyFields): boolean => f.items.some(itemFil
 
 /** The same homework (two versions with these are one, as she sees it). */
 export const therapyKey = (f: TherapyFields): string =>
-  JSON.stringify(f.items.filter(itemFilled).map((i) => [i.id, i.title.trim(), i.details.trim(), i.by, i.done, i.note.trim(), i.from ?? null]));
+  f.deleted ? "deleted" : JSON.stringify(f.items.filter(itemFilled).map((i) => [i.id, i.title.trim(), i.details.trim(), i.by, i.done, i.note.trim(), i.from ?? null]));
 
 export const THERAPY_RULES: FormRules<TherapyFields> = { key: therapyKey, filled: therapyFilled, empty: EMPTY_THERAPY };
 
@@ -214,6 +222,47 @@ export function homeworkDone(sessions: readonly SessionLike[]): { date: ISODate;
   for (const s of sessions) for (const i of s.items) if (itemFilled(i) && i.done) out.push({ date: i.done, id: i.id });
   return out;
 }
+
+// ---- quick entry (Esme, 1 Dec 2026: "I will get homework every week on mondays and tuesdays") -----
+
+/** A list mark at a line's start ("- ", "• ", "* ", "1. ", "2) ", "[ ] "), dropped. */
+const LIST_MARK = /^\s*(?:[-•*·‣◦]|\d{1,3}[.)]|\[[ xX]?\])\s+/;
+
+/**
+ * Her lines as new items: one per line with something on it, list marks dropped, at most
+ * MAX_THERAPY_ITEMS. A line longer than a title keeps every word: the title is its start (cut at a
+ * space, with "…"), the whole line its details.
+ */
+export function quickItems(text: string): TherapyItem[] {
+  const out: TherapyItem[] = [];
+  for (const raw of text.split(/\r\n|\r|\n/)) {
+    const line = raw.replace(LIST_MARK, "").trim();
+    if (!line || out.length >= MAX_THERAPY_ITEMS) continue;
+    if (line.length <= MAX_THERAPY_TITLE) {
+      out.push({ ...newItem(), title: line });
+      continue;
+    }
+    const cut = line.slice(0, MAX_THERAPY_TITLE - 1);
+    const at = cut.lastIndexOf(" ");
+    out.push({ ...newItem(), title: `${(at > 40 ? cut.slice(0, at) : cut).trimEnd()}…`, details: line.slice(0, MAX_THERAPY_TEXT) });
+  }
+  return out;
+}
+
+/**
+ * Home's "Add this week's therapy homework" (Esme, 1 Dec 2026): on Mondays and Tuesdays, until a
+ * session this week (Monday on) has homework written in it.
+ */
+export function homeworkPrompt(sessions: readonly SessionLike[], today: ISODate): boolean {
+  const dow = new Date(`${today}T12:00:00`).getDay();
+  if (dow !== 1 && dow !== 2) return false;
+  const monday = mondayOf(today);
+  return !sessions.some((s) => s.date >= monday && s.date <= today && s.items.some(itemFilled));
+}
+
+/** Whether a session this week (Monday on, up to today) has homework: else the tab opens on the quick entry. */
+export const sessionThisWeek = (sessions: readonly SessionLike[], today: ISODate): boolean =>
+  sessions.some((s) => s.date >= mondayOf(today) && s.date <= today && s.items.some(itemFilled));
 
 /** An item's id as goals and the farm count it (never a card file's id). */
 export const HOMEWORK_PREFIX = "therapy:";

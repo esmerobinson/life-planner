@@ -437,15 +437,27 @@ const lines = (...xs: (string | false | undefined)[]) => xs.filter((x): x is str
  * Every day's therapy homework block, before `today`: each session's day (the session, every item
  * with its status) and each day she ticked items done (those items). `unknown`: a session's day
  * where nothing of it opens here (held back like a card's day that won't open). Pure.
+ *
+ * Private (privacy review C1): an item's words (title, details, note) go only when NONE of the
+ * days that carry them (its session's day and its done day) is in `priv` (that day's Mental health
+ * exercise ticked private); otherwise both days carry only a count of it. Each item's key holds
+ * its words and whether it is private, so an edit, a cleared note or a private tick on either day
+ * changes the key on every day that carried it, and the next automatic run takes those words out.
  */
 export function therapyDays(
-  sessions: readonly (SessionLike & { unreadable?: number })[], today: ISODate,
+  sessions: readonly (SessionLike & { unreadable?: number })[], today: ISODate, priv: ReadonlySet<ISODate> = new Set(),
 ): { days: Map<ISODate, TherapyDay>; unknown: Set<ISODate> } {
   const unknown = new Set<ISODate>();
   const carried = carriedIds(sessions);
-  type Acc = { session?: { day: string; full: string[]; items: number; done: number }; done: string[]; keys: string[]; partial: boolean };
+  type Acc = {
+    session?: { day: string; full: string[]; items: number; done: number; hidden: number; hiddenDone: number };
+    done: string[];
+    doneHidden: number;
+    keys: string[];
+    partial: boolean;
+  };
   const acc = new Map<ISODate, Acc>();
-  const at = (d: ISODate): Acc => acc.get(d) ?? (acc.set(d, { done: [], keys: [], partial: false }), acc.get(d)!);
+  const at = (d: ISODate): Acc => acc.get(d) ?? (acc.set(d, { done: [], doneHidden: 0, keys: [], partial: false }), acc.get(d)!);
   for (const s of [...sessions].sort((a, b) => a.date.localeCompare(b.date))) {
     const items = s.items.filter(itemFilled);
     const bad = (s.unreadable ?? 0) > 0;
@@ -454,35 +466,50 @@ export function therapyDays(
       if (bad && s.date < today) unknown.add(s.date);
       continue;
     }
+    const hidden = (i: TherapyItem) => priv.has(s.date) || (i.done !== null && priv.has(i.done));
+    const key = (kind: string, i: TherapyItem) =>
+      [`${kind}:${s.date}:${i.id}`, itemName(i), i.details.trim(), i.note.trim(), hidden(i) ? "private" : "shared"].join("\n");
     if (s.date < today) {
       const day = at(s.date);
       day.partial ||= bad;
+      const shown = items.filter((i) => !hidden(i));
+      const kept = items.filter(hidden);
       day.session = {
         day: shortDay(s.date),
         items: items.length,
         done: items.filter((i) => i.done !== null).length,
-        full: items.map((i) => {
+        hidden: kept.length,
+        hiddenDone: kept.filter((i) => i.done !== null).length,
+        full: shown.map((i) => {
           const moved = carried.get(i.id);
           const status = i.done ? TT.doneOn(shortDay(i.done)) : moved ? TT.carriedTo(shortDay(moved)) : TT.notDoneYet;
           return lines(`**${itemName(i)}**`, said(i.details) && clean(i.details), [TT.by(shortDay(byDay(i, s.date, next))), status].join(SEP), said(i.note) && TT.note(clean(i.note)));
         }),
       };
-      for (const i of items) day.keys.push(`therapy:${s.date}:${i.id}\n${itemName(i)}`);
+      for (const i of items) day.keys.push(key("therapy", i));
     }
     for (const i of items) {
       if (!i.done || i.done === s.date || !(i.done < today)) continue;
       const day = at(i.done);
       day.partial ||= bad;
-      day.done.push(lines(`**${itemName(i)}**`, [TT.done, TT.fromSession(shortDay(s.date))].join(SEP), said(i.note) && TT.note(clean(i.note))));
-      day.keys.push(`therapy-done:${i.id}\n${itemName(i)}`);
+      if (hidden(i)) day.doneHidden++;
+      else day.done.push(lines(`**${itemName(i)}**`, [TT.done, TT.fromSession(shortDay(s.date))].join(SEP), said(i.note) && TT.note(clean(i.note))));
+      day.keys.push(key("therapy-done", i));
     }
   }
   const out = new Map<ISODate, TherapyDay>();
   for (const [date, a] of acc) {
-    const parts = [...(a.session ? [lines(TT.session(a.session.day)), ...a.session.full] : []), ...a.done];
-    const full = parts.length ? `${TT.heading}\n${parts.join("\n\n")}` : "";
-    const counts = [a.session && TT.sessionCount(a.session.day, a.session.items, a.session.done), a.done.length > 0 && TT.doneCount(a.done.length)];
-    if (!full) continue;
+    const se = a.session;
+    const doneCount = a.done.length + a.doneHidden;
+    const sessionPart = se
+      ? [TT.session(se.day), ...se.full, ...(se.hidden > 0 ? [TT.keptPrivate(se.hidden, se.hiddenDone)] : [])]
+      : [];
+    const donePart = [...a.done, ...(a.doneHidden > 0 ? [a.done.length > 0 ? TT.moreDoneKeptPrivate(a.doneHidden) : TT.doneCount(a.doneHidden)] : [])];
+    const parts = [...sessionPart, ...donePart];
+    if (parts.length === 0) continue;
+    // The session line sits right under the heading; every other part after a blank line.
+    const full = `${TT.heading}\n${parts.join("\n\n")}`;
+    const counts = [se && TT.sessionCount(se.day, se.items, se.done), doneCount > 0 && TT.doneCount(doneCount)];
     out.set(date, { full, titles: lines(TT.heading, ...counts), keys: a.keys, partial: a.partial });
   }
   return { days: out, unknown };
@@ -539,10 +566,12 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     earlier.set(r.day, { qas: reviewQAs(r.fields), words });
   }
   // Therapy homework: its session days and its done days (a session that won't open holds its days to titles only).
-  const { days: therapy, unknown: therapyUnknown } = therapyDays(
-    (await listTherapySessions(jk)).map((t) => ({ date: t.date, items: t.fields.items, unreadable: t.unreadable })),
-    today,
-  );
+  const sessions = (await listTherapySessions(jk)).map((t) => ({ date: t.date, items: t.fields.items, unreadable: t.unreadable }));
+  // Each day that carries homework words: ticked private (C1: a tick on either of an item's days keeps it off both).
+  const priv = new Set<ISODate>();
+  const carriers = new Set(sessions.flatMap((t) => [t.date, ...t.items.flatMap((i) => (i.done ? [i.done] : []))]));
+  for (const d of carriers) if (d < today && (await readSharePrivate(jk, d)).exercise) priv.add(d);
+  const { days: therapy, unknown: therapyUnknown } = therapyDays(sessions, today, priv);
   for (const d of therapyUnknown) {
     bad.add(d);
     unknown.add(d);

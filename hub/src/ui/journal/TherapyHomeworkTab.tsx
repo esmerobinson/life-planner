@@ -8,7 +8,8 @@ import type { JournalKey } from "../../journal/crypto";
 import { dayLabel } from "../../journal/freeform";
 import {
   byDay, carriedCopies, carriedIds, currentSession, doneToday, itemFilled, itemTitle, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT,
-  MAX_THERAPY_TITLE, newItem, nextSession, sessionDays, shortDay, THERAPY_RULES, therapyFields, toCarry, type SessionLike, type TherapyItem,
+  MAX_THERAPY_TITLE, newItem, nextSession, quickItems, sessionDays, sessionThisWeek, shortDay, THERAPY_RULES, therapyFields, toCarry,
+  type SessionLike, type TherapyItem,
 } from "../../journal/therapy";
 import { PrivateDayTick } from "../together/PrivateDayTick";
 import { TOGETHER_META } from "../../together/store";
@@ -87,26 +88,27 @@ export function TherapyHomeworkTab({ jk, today, deviceId }: { jk: JournalKey; to
     };
   };
   const past = sessions.filter((s) => s.date !== top);
+  // No session this week: the quick entry opens by itself (Esme, 1 Dec 2026), above last week's.
+  const quick = picking || (!adding && !sessionThisWeek(like, today));
   return (
     <>
       <section className="routine-placeholder" aria-label={W.tab}>
         <h3>{W.tab}</h3>
         <p className="journal-muted">{W.intro}</p>
-        {top ? (
-          <SessionCard key={top} jk={jk} deviceId={deviceId} info={info(top, true)} top />
-        ) : (
-          <p className="journal-muted">{W.empty}</p>
-        )}
-        {picking ? (
-          <NewSession
+        {quick && (
+          <QuickEntry
+            jk={jk}
+            deviceId={deviceId}
             today={today}
-            onPick={(d) => {
+            onSaved={(d) => {
               setAdding(d);
               setPicking(false);
             }}
-            onCancel={() => setPicking(false)}
+            onCancel={picking ? () => setPicking(false) : undefined}
           />
-        ) : (
+        )}
+        {top && <SessionCard key={top} jk={jk} deviceId={deviceId} info={info(top, true)} top />}
+        {!quick && (
           <button type="button" className="btn-secondary" onClick={() => setPicking(true)}>
             {W.addSession}
           </button>
@@ -130,11 +132,40 @@ export function TherapyHomeworkTab({ jk, today, deviceId }: { jk: JournalKey; to
   );
 }
 
-/** The day picker for a new session: today and the 7 days before (nothing saved until an item is written). */
-function NewSession({ today, onPick, onCancel }: { today: ISODate; onPick: (d: ISODate) => void; onCancel: () => void }) {
+/**
+ * The quick entry (Esme, 1 Dec 2026: homework every Monday and Tuesday): the session's day (today
+ * first, or one of the 7 days before) and one box where each line is one item, so a pasted list
+ * works. Nothing is saved until Save; a failed save keeps every word. Items go after any already in
+ * that day's session.
+ */
+function QuickEntry({
+  jk, deviceId, today, onSaved, onCancel,
+}: { jk: JournalKey; deviceId: string; today: ISODate; onSaved: (d: ISODate) => void; onCancel?: () => void }) {
   const [day, setDay] = useState(today);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  const items = quickItems(text);
+  async function save() {
+    if (items.length === 0 || busy) return;
+    setBusy(true);
+    setProblem("");
+    try {
+      const shown = await readTherapySession(jk, day);
+      const room = MAX_THERAPY_ITEMS - shown.fields.items.length;
+      if (room < items.length) throw new Error(W.tooMany);
+      await saveTherapySession(jk, deviceId, { items: [...shown.fields.items, ...items] }, { date: day, seen: [...shown.seen], submittedAt: null });
+      setText("");
+      onSaved(day);
+    } catch (e) {
+      setProblem(e instanceof Error && e.message === W.tooMany ? W.tooMany : W.saveProblem);
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
-    <div role="group" aria-label={W.addSession}>
+    <div role="group" aria-label={W.quickHeading} className="therapy-session">
+      <h4>{W.quickHeading}</h4>
       <label className="form-field">
         <span className="form-label">{W.sessionDay}</span>
         <select value={day} onChange={(e) => setDay(e.target.value)}>
@@ -145,14 +176,21 @@ function NewSession({ today, onPick, onCancel }: { today: ISODate; onPick: (d: I
           ))}
         </select>
       </label>
+      <label className="form-field">
+        <span className="form-label">{W.quickLines}</span>
+        <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
+      </label>
       <div className="form-actions">
-        <button type="button" onClick={() => onPick(day)}>
-          {W.startSession}
+        <button type="button" disabled={items.length === 0 || busy} onClick={() => void save()}>
+          {W.quickSave}
         </button>
-        <button type="button" className="btn-secondary" onClick={onCancel}>
-          {W.cancel}
-        </button>
+        {onCancel && (
+          <button type="button" className="btn-secondary" onClick={onCancel}>
+            {W.cancel}
+          </button>
+        )}
       </div>
+      {problem && <p role="alert">{problem}</p>}
     </div>
   );
 }
@@ -165,6 +203,7 @@ function SessionCard({ jk, deviceId, info, top = false }: { jk: JournalKey; devi
     <div className="therapy-session">
       <h4>{W.session(shortDay(info.date))}</h4>
       {day && day.unreadable > 0 && <p className="journal-muted">{W.unreadable}</p>}
+      {day && day.fields.deleted && day.others.length > 0 && <p>{W.deletedWithOther}</p>}
       <SessionCtx.Provider value={info}>
         {day && <FormBox key={info.date} jk={jk} deviceId={deviceId} day={day} newDate={info.date} spec={THERAPY_SPEC} />}
       </SessionCtx.Provider>
@@ -335,7 +374,8 @@ function ItemBoxes({ value, set, flush }: { value: TherapyFields; set: (f: Thera
             <button
               type="button"
               onClick={() => {
-                set({ items: [] }, true);
+                // A real deletion (a tombstone): another device's older version can't bring it back by itself.
+                set({ items: [], deleted: true }, true);
                 setAsking(null);
               }}
             >

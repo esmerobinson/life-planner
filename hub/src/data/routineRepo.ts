@@ -22,12 +22,12 @@ import { addDays, mondayOf, todayISO } from "../domain/dates";
 import type { ISODate, JournalRow } from "../domain/types";
 import type { JournalKey } from "../journal/crypto";
 import {
-  DAY_LOG_RULES, MAX_LOG_NOTE, MAX_REVIEW_TEXT, mergeVersions, seenToken, WEEK_REVIEW_RULES, dayLogFields, weekReviewFields,
+  DAY_LOG_RULES, MAX_LOG_NOTE, MAX_REVIEW_TEXT, mergeVersions, names, seenToken, WEEK_REVIEW_RULES, dayLogFields, weekReviewFields,
   type DayLogFields, type FormDay, type FormRules, type FormVersion, type RawVersion, type WeekReviewFields,
 } from "../journal/routine";
 import { WEEKLY_REVIEW_RULES, WEEKLY_TEXTS, weeklyReviewFields, type WeeklyReviewFields } from "../journal/weeklyReview";
 import {
-  homeworkDone, itemFilled, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT, MAX_THERAPY_TITLE, THERAPY_RULES, therapyFields, type TherapyFields,
+  EMPTY_THERAPY, homeworkDone, itemFilled, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT, MAX_THERAPY_TITLE, THERAPY_RULES, therapyFields, type TherapyFields,
 } from "../journal/therapy";
 
 export type { DayLogFields, FormDay, FormVersion, WeekReviewFields, WeeklyReviewFields, TherapyFields };
@@ -86,6 +86,11 @@ const deviceOf = (row: JournalRow) => {
 };
 
 async function merged<F>(jk: JournalKey, spec: Spec<F>, rows: JournalRow[]): Promise<FormDay<F>> {
+  const { versions, unreadable } = await rawVersions(jk, spec, rows);
+  return mergeVersions(versions, unreadable, spec.rules);
+}
+
+async function rawVersions<F>(jk: JournalKey, spec: Spec<F>, rows: JournalRow[]): Promise<{ versions: RawVersion<F>[]; unreadable: number }> {
   const versions: RawVersion<F>[] = [];
   let unreadable = 0;
   for (const row of rows) {
@@ -100,7 +105,7 @@ async function merged<F>(jk: JournalKey, spec: Spec<F>, rows: JournalRow[]): Pro
       submittedAt: e.submittedAt, ...(e.doneOn ? { doneOn: e.doneOn } : {}), at: e.at, seen: e.seen ?? [], settled: e.settled ?? [],
     });
   }
-  return mergeVersions(versions, unreadable, spec.rules);
+  return { versions, unreadable };
 }
 
 const rowsOf = (kind: FormKind) => db.journal.where("kind").equals(kind).toArray();
@@ -310,42 +315,66 @@ export async function reviewDoneDays(jk: JournalKey): Promise<Set<ISODate>> {
 
 // ---- therapy homework (its own tab; journal/therapy.ts) -------------------------------------------
 
-/** A session's homework (by the session's day): the newest version, and every other one not replaced. */
-export async function readTherapySession(jk: JournalKey, date: ISODate): Promise<FormDay<TherapyFields>> {
-  return merged(jk, THERAPY, (await db.journal.where("date").equals(date).toArray()).filter((r) => r.kind === "therapy"));
+/**
+ * A session's homework, merged like any form's, but with a delete that holds (privacy review I1):
+ * a deletion (`deleted`, a tombstone) that no version has replaced (`seen`) or set aside (`settled`)
+ * keeps the session deleted, even under a newer version from a device that hadn't seen it. That
+ * version is listed (`others`) for her to use (which sets the deletion aside) or remove; until
+ * then nothing of it is homework anywhere (the tab, Home, counts, Together).
+ */
+async function mergedTherapy(jk: JournalKey, rows: JournalRow[]): Promise<FormDay<TherapyFields> & { deleted?: true }> {
+  const { versions, unreadable } = await rawVersions(jk, THERAPY, rows);
+  const replaced = names(versions.flatMap((v) => v.seen));
+  const setAside = names(versions.flatMap((v) => [...v.seen, ...(v.settled ?? [])]));
+  const tomb = versions.filter((v) => v.fields.deleted && !setAside(v)).sort((a, b) => b.at - a.at || b.id.localeCompare(a.id))[0];
+  if (!tomb) return mergeVersions(versions, unreadable, THERAPY.rules);
+  // Every other live version with homework in it, as the box lists other versions.
+  const rest = mergeVersions(versions.filter((v) => !v.fields.deleted && !replaced(v)), 0, THERAPY.rules);
+  const others = [...(rest.id ? [rest as FormVersion<TherapyFields>] : []), ...rest.others]
+    .filter((v) => THERAPY.rules.filled(v.fields))
+    .map(({ id, date, device, fields, submittedAt, doneOn, at, seen }) => ({ id, date, device, fields, submittedAt, doneOn, at, seen }));
+  return {
+    id: tomb.id, date: tomb.date, device: tomb.device, fields: { ...EMPTY_THERAPY, deleted: true }, submittedAt: null, doneOn: null,
+    at: tomb.at, seen: [seenToken(tomb)], settledTokens: tomb.settled ?? [], done: false, day: tomb.date, others, unreadable, deleted: true,
+  };
 }
 
-/** Every session with homework, by its day, newest first (a session with nothing written left out). */
-export async function listTherapySessions(jk: JournalKey): Promise<({ date: ISODate } & FormDay<TherapyFields>)[]> {
+/** A session's homework (by the session's day): the newest version, and every other one not replaced. */
+export async function readTherapySession(jk: JournalKey, date: ISODate): Promise<FormDay<TherapyFields> & { deleted?: true }> {
+  return mergedTherapy(jk, (await db.journal.where("date").equals(date).toArray()).filter((r) => r.kind === "therapy"));
+}
+
+/** Every session with homework (or another version to choose from), by its day, newest first. */
+export async function listTherapySessions(jk: JournalKey): Promise<({ date: ISODate } & FormDay<TherapyFields> & { deleted?: true })[]> {
   const rows = await rowsOf("therapy");
-  const out: ({ date: ISODate } & FormDay<TherapyFields>)[] = [];
+  const out: ({ date: ISODate } & FormDay<TherapyFields> & { deleted?: true })[] = [];
   for (const date of [...new Set(rows.map((r) => r.date))].sort((a, b) => b.localeCompare(a))) {
-    const day = await merged(jk, THERAPY, rows.filter((r) => r.date === date));
+    const day = await mergedTherapy(jk, rows.filter((r) => r.date === date));
     if (shows(day, THERAPY.rules) || day.unreadable > 0) out.push({ ...day, date });
   }
   return out;
 }
 
-/** Saves the session's homework as she goes (no Done: each item has its own done day). */
+/**
+ * Saves the session's homework as she goes (no Done: each item has its own done day). A deletion
+ * (`deleted`, the tab's Delete) replaces the version shown and every other version listed, so
+ * nothing of the session is left; it stays a tombstone (mergedTherapy).
+ */
 export async function saveTherapySession(jk: JournalKey, deviceId: string, fields: TherapyFields, session: FormSession): Promise<string> {
   const ids = fields.items.map((i) => i.id);
   if (new Set(ids).size !== ids.length) throw new Error("Each homework item is listed once.");
   if (session.submittedAt !== null) throw new Error("Therapy homework has no Done.");
-  return saveForm(jk, THERAPY, deviceId, fields, session, false);
+  if (fields.deleted) {
+    const day = await readTherapySession(jk, session.date);
+    for (const t of [...day.seen, ...day.others.flatMap((o) => o.seen)]) if (!session.seen.includes(t)) session.seen.push(t);
+    session.seen.splice(0, Math.max(0, session.seen.length - 64));
+    return saveForm(jk, THERAPY, deviceId, { items: [], deleted: true }, session, false);
+  }
+  return saveForm(jk, THERAPY, deviceId, { items: fields.items }, session, false);
 }
 
 export const removeTherapyVersion = (jk: JournalKey, deviceId: string, version: FormVersion<TherapyFields>) =>
   removeForm(jk, THERAPY, deviceId, version);
-
-/**
- * Deletes a whole session (she confirmed): one new, empty version that replaces the version shown
- * and every other one listed, so nothing of it is left (Together takes its words out on the next run).
- */
-export async function deleteTherapySession(jk: JournalKey, deviceId: string, day: FormDay<TherapyFields>): Promise<string> {
-  const seen = [...new Set([...day.seen, ...day.others.flatMap((o) => o.seen)])];
-  if (!day.id || seen.length === 0) return "";
-  return removeForm(jk, THERAPY, deviceId, { ...day, seen: seen.slice(0, 64) });
-}
 
 /** Every item done, on the day she ticked it (Mental health work that day; journal/therapy.ts). */
 export async function homeworkDoneItems(jk: JournalKey): Promise<{ date: ISODate; id: string }[]> {

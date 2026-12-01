@@ -13,11 +13,14 @@ export const THERAPY_WORDS = {
   empty: "No homework yet. After your next session, add it here.",
   /** A session's own heading: "Session · Tue 1 Dec". */
   session: (day: string) => `Session · ${day}`,
-  /** The control that opens the new session's day picker. */
+  /** The control that opens the quick entry for another session. */
   addSession: "+ Session",
-  /** The day picker for a new session (today and the 7 days before). */
+  /** The quick entry (Esme, 1 Dec 2026): opens by itself when there's no session this week. */
+  quickHeading: "Add this week's homework",
+  /** Its day (today and the 7 days before; today first). */
   sessionDay: "Day of the session",
-  startSession: "Add",
+  quickLines: "Homework, one per line (you can paste a list)",
+  quickSave: "Save",
   cancel: "Cancel",
   /** The control under a session's items. */
   addItem: "+ Homework",
@@ -63,9 +66,15 @@ export const THERAPY_WORDS = {
     day === "Today" ? "Keep today's answers private" : day === "Yesterday" ? "Keep yesterday's answers private" : `Keep the answers for ${day} private`,
   /** How the homework goes to Together, under the ticks (only where Together is in use). */
   togetherLine:
-    "In Together, each session's homework goes on the session's day, and each item you tick goes on the day you tick it. Ticking a day private sends only how many.",
+    "In Together, each session's homework goes on the session's day, and each item you tick also goes on the day you tick it. If either of those days is ticked private, that item's words go on neither: only how many.",
+  /** A session deleted here while another device still had a version of it. */
+  deletedWithOther: "This session was deleted. Another device still had a version of it, below: use it to bring the session back, or remove it.",
   /** Home's row: its small line. */
   homeMeta: (by: string) => `Therapy homework · by ${by}`,
+  /** Home's row for an item with no title. */
+  homeUntitled: "Therapy homework",
+  /** Home's row on Mondays and Tuesdays until this week's session is added (Esme's words). */
+  homePrompt: "Add this week's therapy homework",
 } as const;
 
 /** Together's block for therapy homework (journal notes; the heading is Esme's). */
@@ -86,4 +95,7 @@ export const THERAPY_TOGETHER = {
   sessionCount: (day: string, items: number, done: number) =>
     `Session · ${day} · ${items === 1 ? "1 item" : `${items} items`}, ${done} done`,
   doneCount: (n: number) => (n === 1 ? "1 item done" : `${n} items done`),
+  /** In a shared day's block: items whose words are kept off because one of their days is ticked private. */
+  keptPrivate: (n: number, done: number) => `${n === 1 ? "1 item" : `${n} items`} kept private, ${done} done`,
+  moreDoneKeptPrivate: (n: number) => `${n === 1 ? "1 more item" : `${n} more items`} done, kept private`,
 } as const;

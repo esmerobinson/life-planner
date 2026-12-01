@@ -1,5 +1,5 @@
 import { db } from "../data/db";
-import { deleteTherapySession, readTherapySession, saveSharePrivate, saveTherapySession, type FormSession } from "../data/repo";
+import { readTherapySession, saveSharePrivate, saveTherapySession, type FormSession } from "../data/repo";
 import { newItem, type TherapyItem } from "../journal/therapy";
 import { confirmedDevice, keyFor } from "../test/journalKey";
 import { readJournalDays } from "./journalNotes";
@@ -27,6 +27,18 @@ const key = async () => {
 };
 const item = (over: Partial<TherapyItem>): TherapyItem => ({ ...newItem(), ...over });
 const fresh = (date: string): FormSession => ({ date, seen: [], submittedAt: null });
+/** The tab's own Delete: the box saves a deletion that replaces every version shown (a tombstone). */
+async function deleteSession(jk: Awaited<ReturnType<typeof key>>, date: string, device = DEVICE) {
+  const day = await readTherapySession(jk, date);
+  await saveTherapySession(jk, device, { items: [], deleted: true }, { date, seen: [...day.seen], submittedAt: null });
+}
+/** A change made in the tab (a new version over the one shown). */
+async function edit(jk: Awaited<ReturnType<typeof key>>, date: string, change: (items: TherapyItem[]) => TherapyItem[]) {
+  const day = await readTherapySession(jk, date);
+  await saveTherapySession(jk, DEVICE, { items: change(day.fields.items) }, { date, seen: [...day.seen], submittedAt: null });
+}
+const noWrites = (fake: { requests: { url: string; method: string }[] }, from: number) =>
+  expect(fake.requests.slice(from).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
 
 /** A session on S: one item done on DONE with details and a note, one not done with its own by day. */
 async function homework() {
@@ -77,7 +89,7 @@ describe("the day's note", () => {
     const { jk } = await homework();
     expect((await readJournalDays(jk, S)).exercise!.notes.size).toBe(0);
     expect((await readJournalDays(jk, "2026-11-25")).exercise!.notes.has(S)).toBe(true);
-    await deleteTherapySession(jk, DEVICE, await readTherapySession(jk, S));
+    await deleteSession(jk, S);
     expect((await readJournalDays(jk, "2026-11-30")).exercise!.notes.size).toBe(0);
   });
 
@@ -122,20 +134,75 @@ describe("Send now", () => {
     expect(rec.violations).toEqual([]);
   });
 
-  it("ticked private after it went: the next automatic run takes the words out (and never puts them back)", async () => {
+  it("the session's day ticked private after it went: the next automatic run takes the item's words out of BOTH days", async () => {
     const c = clock("2026-11-30T10:00:00");
     const fake = await signedIn(c);
     const { jk } = await homework();
     await send(fake, c);
     expect(liveNote(fake, S)).toContain(SECRET[2]);
+    expect(liveNote(fake, DONE)).toContain(SECRET[2]);
     await saveSharePrivate(jk, S, "exercise", true);
     c.advance(60_000);
     await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
     expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n${SESSION_TITLES}`);
-    expect(liveNote(fake, DONE)).toContain(SECRET[2]); // its own day isn't ticked
+    expect(liveNote(fake, DONE)).toBe(`Therapy homework\n\n${H}\n\n${DONE_TITLES}`);
+    // Send now never puts them back while the session's day is private.
     c.advance(60_000);
     await send(fake, c);
     expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n${SESSION_TITLES}`);
+    for (const w of SECRET.slice(0, 3)) expect(JSON.stringify(liveDays(fake))).not.toContain(w);
+  });
+
+  // Privacy review C1 (P1): Tuesday's session, Thursday's tick and note, Thursday ticked private.
+  it("only the done day ticked private (before Send now): that item's words go on NEITHER day; the other item still goes", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk } = await homework();
+    await saveSharePrivate(jk, DONE, "exercise", true);
+    const rec = guardedFetch(fake.fetch, () => SECRET.slice(0, 3), c.now);
+    expect(await sendToTogether({ fetch: rec.fetch, now: c.now, batchPauseMs: 0 })).toMatchObject({ kind: "ok", refused: 0 });
+    expect(rec.violations).toEqual([]);
+    expect(liveNote(fake, DONE)).toBe(`Therapy homework\n\n${H}\n\n${DONE_TITLES}`);
+    expect(liveNote(fake, S)).toBe(
+      `Therapy homework\n\n${H}\n\n### Therapy homework\nSession · Tue 24 Nov\n\n**${SECRET[3]}**\nBy Fri 27 Nov · Not done yet\n\n1 item kept private, 1 done`,
+    );
+  });
+
+  // Privacy review C1 (P2).
+  it("only the session's day ticked private (before Send now): its items' words never go on a done day", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk } = await homework();
+    await saveSharePrivate(jk, S, "exercise", true);
+    const rec = guardedFetch(fake.fetch, () => SECRET, c.now);
+    await sendToTogether({ fetch: rec.fetch, now: c.now, batchPauseMs: 0 });
+    expect(rec.violations).toEqual([]);
+    expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n${SESSION_TITLES}`);
+    expect(liveNote(fake, DONE)).toBe(`Therapy homework\n\n${H}\n\n${DONE_TITLES}`);
+  });
+
+  // Privacy review C1 (P3).
+  it("the done day ticked private after the session's day went: the next automatic run takes the note out of the session's day", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk } = await homework();
+    await send(fake, c);
+    await saveSharePrivate(jk, DONE, "exercise", true);
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    for (const d of [S, DONE]) for (const w of SECRET.slice(0, 3)) expect(liveNote(fake, d) ?? "").not.toContain(w);
+    expect(liveNote(fake, DONE)).toBe(`Therapy homework\n\n${H}\n\n${DONE_TITLES}`);
+  });
+
+  it("with a card the same day: the card's words still go; the homework counts once in the summary", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk } = await journalDay(DONE, { exercise: true });
+    await saveTherapySession(jk, DEVICE, { items: [item({ title: SECRET[0], note: SECRET[2], done: DONE })] }, fresh(S));
+    await send(fake, c);
+    expect(liveNote(fake, DONE)).toMatch(/^1 exercise · Therapy homework\n/);
+    expect(liveNote(fake, DONE)).toContain("Pretend exercise answer");
+    expect(liveNote(fake, DONE)).toContain(SECRET[2]);
   });
 
   it("an item deleted after it went: the next automatic run takes the day's words out; Send now puts the rest back", async () => {
@@ -158,16 +225,89 @@ describe("Send now", () => {
     expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n### Therapy homework\nSession · Tue 24 Nov\n\n**${SECRET[3]}**\nBy Fri 27 Nov · Not done yet`);
   });
 
-  it("a whole session deleted after it went: the next automatic run marks its days deleted", async () => {
+  it("a whole session deleted after it went (the tab's Delete): the next automatic run marks its days deleted", async () => {
     const c = clock("2026-11-30T10:00:00");
     const fake = await signedIn(c);
     const { jk } = await homework();
     await send(fake, c);
-    await deleteTherapySession(jk, DEVICE, await readTherapySession(jk, S));
+    await deleteSession(jk, S);
     c.advance(60_000);
     await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
     expect(liveDays(fake)).toEqual([]);
   });
+
+  // Privacy review I1 (P4): another device's older version never brings a deleted session back.
+  it("deleted on one device, ticked on another that hadn't synced: still deleted; nothing goes back to Together until she chooses", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk, a, b } = await homework();
+    await send(fake, c);
+    const before = await readTherapySession(jk, S);
+    await deleteSession(jk, S, "device-pretend-phone-1");
+    // The Mac, still on the version before the delete, ticks an item.
+    await saveTherapySession(jk, DEVICE, { items: [a, { ...b, done: "2026-11-29" }] }, { date: S, seen: [...before.seen], submittedAt: null });
+    const day = await readTherapySession(jk, S);
+    expect(day.fields.items).toEqual([]);
+    expect(day.others).toHaveLength(1); // listed, for her to use or remove
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveDays(fake)).toEqual([]);
+    const rec = guardedFetch(fake.fetch, () => SECRET, c.now);
+    await sendToTogether({ fetch: rec.fetch, now: c.now, batchPauseMs: 0 });
+    expect(rec.violations).toEqual([]);
+    expect(liveDays(fake)).toEqual([]);
+    // She uses the Mac's version: it is back (and goes with Send now).
+    const other = day.others[0]!;
+    await saveTherapySession(jk, DEVICE, other.fields, { date: S, seen: [...other.seen], settled: [...day.seen], submittedAt: null });
+    expect((await readTherapySession(jk, S)).fields.items.map((i) => i.title)).toEqual([SECRET[0], SECRET[3]]);
+    c.advance(60_000);
+    await send(fake, c);
+    expect(liveNote(fake, S)).toContain(SECRET[3]);
+  });
+
+  it("retitled after it went: the old title comes out on the next automatic run", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk } = await homework();
+    await send(fake, c);
+    await edit(jk, S, (items) => items.map((i) => (i.title === SECRET[3] ? { ...i, title: "Pretend renamed" } : i)));
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveNote(fake, S)).toBe(`Therapy homework\n\n${H}\n\n${SESSION_TITLES}`);
+    expect(JSON.stringify(liveDays(fake))).not.toContain(SECRET[3]);
+  });
+
+  it("unticked after it went: the done day comes out on the next automatic run", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const { jk } = await homework();
+    await send(fake, c);
+    await edit(jk, S, (items) => items.map((i) => ({ ...i, done: null })));
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveNote(fake, DONE)).toBeUndefined();
+  });
+
+  // Privacy review I4 (P6).
+  for (const field of ["note", "details"] as const) {
+    it(`a ${field} cleared after it went: those words come out on the next automatic run`, async () => {
+      const c = clock("2026-11-30T10:00:00");
+      const fake = await signedIn(c);
+      const { jk } = await homework();
+      await send(fake, c);
+      const words = field === "note" ? SECRET[2]! : SECRET[1]!;
+      await edit(jk, S, (items) => items.map((i) => ({ ...i, [field]: "" })));
+      c.advance(60_000);
+      const before = fake.requests.length;
+      await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+      expect(fake.requests.length).toBeGreaterThan(before);
+      for (const d of [S, DONE]) expect(liveNote(fake, d) ?? "").not.toContain(words);
+      // Another automatic run: nothing more.
+      const n = fake.requests.length;
+      await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+      noWrites(fake, n);
+    });
+  }
 
   it("an automatic run never sends homework Together hasn't had", async () => {
     const c = clock("2026-11-30T10:00:00");

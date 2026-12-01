@@ -5,7 +5,8 @@ import { db } from "../../data/db";
 import { mentalWorkDays, readTherapySession, saveTherapySession } from "../../data/repo";
 import { newItem, type TherapyItem } from "../../journal/therapy";
 import { confirmedDevice, keyFor } from "../../test/journalKey";
-import { clock, emptyDb } from "../../together/testKit";
+import { clock, emptyDb, liveDays, signedIn } from "../../together/testKit";
+import { sendToTogether } from "../../together/sender";
 import { JournalRows } from "../JournalCard";
 import { TherapyHomeworkTab } from "./TherapyHomeworkTab";
 import { THERAPY_WORDS as W } from "./therapyWording";
@@ -29,19 +30,46 @@ async function key() {
 const item = (over: Partial<TherapyItem>): TherapyItem => ({ ...newItem(), ...over });
 const region = () => screen.getByRole("region", { name: W.tab });
 
+const quick = () => screen.findByRole("group", { name: W.quickHeading });
+
+it("no session this week: opens straight into the quick entry; each line is one item (a pasted list too)", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  const q = await quick();
+  expect(within(q).getByLabelText(W.sessionDay)).toHaveDisplayValue("Today");
+  expect(within(q).getByRole("button", { name: W.quickSave })).toBeDisabled();
+  await userEvent.click(within(q).getByLabelText(W.quickLines));
+  await userEvent.paste("- Pretend Marrowind walk\n• Pretend list three things\n\nPretend call Fenna");
+  await userEvent.click(within(q).getByRole("button", { name: W.quickSave }));
+  expect(await screen.findByRole("heading", { name: W.session("Tue 1 Dec") })).toBeInTheDocument();
+  expect((await readTherapySession(jk, S2)).fields.items.map((i) => i.title)).toEqual(["Pretend Marrowind walk", "Pretend list three things", "Pretend call Fenna"]);
+  expect(screen.queryByRole("group", { name: W.quickHeading })).toBeNull();
+  // + Session opens it again (for another day), here with the day chosen.
+  await userEvent.click(screen.getByRole("button", { name: W.addSession }));
+  expect(within(await quick()).getByLabelText(W.sessionDay)).toBeInTheDocument();
+});
+
+it("a session last week but none this week: the quick entry still opens first, above last week's", async () => {
+  clock(`${S2}T18:00:00`);
+  const jk = await key();
+  await saveTherapySession(jk, MAC, { items: [item({ title: "Pretend old one" })] }, { date: S1, seen: [], submittedAt: null });
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  expect(await quick()).toBeInTheDocument();
+});
+
 it("adds a session, saves an item as she types, ticks it done (Mental health work today); all still there after a reload", async () => {
   clock(`${S2}T18:00:00`);
   const jk = await key();
   const view = render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
-  expect(await screen.findByText(W.empty)).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: W.addSession }));
-  await userEvent.selectOptions(screen.getByLabelText(W.sessionDay), "Today");
-  await userEvent.click(screen.getByRole("button", { name: W.startSession }));
+  const q = await quick();
+  await userEvent.type(within(q).getByLabelText(W.quickLines), "Pretend Marrowind walk");
+  await userEvent.click(within(q).getByRole("button", { name: W.quickSave }));
   expect(await screen.findByRole("heading", { name: W.session("Tue 1 Dec") })).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: W.addItem }));
-  await userEvent.type(screen.getByLabelText(W.title), "Pretend Marrowind walk");
+  expect(await screen.findByLabelText(W.title)).toHaveValue("Pretend Marrowind walk");
   await userEvent.type(screen.getByLabelText(W.details), "Pretend ten minutes");
   await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items[0]).toMatchObject({ title: "Pretend Marrowind walk", details: "Pretend ten minutes", by: null, done: null }), { timeout: 3000 });
+  expect(await db.journal.where("kind").equals("therapy").count()).toBeGreaterThan(0);
   expect(screen.getByLabelText(W.by)).toHaveDisplayValue(W.byNextSession("Tue 8 Dec"));
 
   await userEvent.click(screen.getByRole("checkbox", { name: W.doneTick("Pretend Marrowind walk") }));
@@ -102,8 +130,26 @@ it("removing an item and deleting a session each ask first", async () => {
   await waitFor(async () => expect((await readTherapySession(jk, S2)).fields.items.map((i) => i.title)).toEqual(["Pretend two"]));
   await userEvent.click(screen.getByRole("button", { name: W.deleteSession }));
   await userEvent.click(screen.getByRole("button", { name: W.deleteSessionYes }));
-  expect(await screen.findByText(W.empty)).toBeInTheDocument();
+  expect(await quick()).toBeInTheDocument(); // no session this week now
   expect((await readTherapySession(jk, S2)).fields.items).toEqual([]);
+});
+
+// Privacy review I2: the tab's own Delete, all the way to Together.
+it("Delete in the tab takes the session out of Together on the next automatic run", async () => {
+  const c = clock(`${S2}T18:00:00`);
+  const fake = await signedIn(c);
+  const jk = await key();
+  await saveTherapySession(jk, MAC, { items: [item({ title: "Pretend Wyrmwick secret", note: "Pretend Wyrmwick note", done: S1 })] }, { date: S1, seen: [], submittedAt: null });
+  await sendToTogether({ fetch: fake.fetch, now: c.now, batchPauseMs: 0 });
+  expect(JSON.stringify(liveDays(fake))).toContain("Pretend Wyrmwick note");
+  render(<TherapyHomeworkTab jk={jk} today={S2} deviceId={MAC} />);
+  // Last week's session is the newest: it sits under the quick entry, open to change.
+  await userEvent.click(await screen.findByRole("button", { name: W.deleteSession }));
+  await userEvent.click(screen.getByRole("button", { name: W.deleteSessionYes }));
+  await waitFor(async () => expect((await readTherapySession(jk, S1)).fields.items).toEqual([]));
+  c.advance(60_000);
+  await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+  expect(liveDays(fake)).toEqual([]);
 });
 
 function At() {
@@ -134,4 +180,37 @@ it("Home: each item not done is a green row until it's done or its week ends; a 
   await waitFor(() => expect(within(ex).getByRole("checkbox")).toHaveAttribute("aria-checked", "true"));
   await userEvent.click(rowOf);
   expect(await screen.findByText("At /journal/therapy")).toBeInTheDocument();
+});
+
+function renderHome(today: string) {
+  return render(
+    <MemoryRouter initialEntries={["/"]}>
+      <Routes>
+        <Route path="/" element={<JournalRows today={today} />} />
+        <Route path="/journal/:tab" element={<At />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+it("Home on Monday and Tuesday: \"Add this week's therapy homework\" until a session this week has homework; a tap opens the tab", async () => {
+  clock("2026-11-30T09:00:00");
+  const jk = await key();
+  const view = renderHome("2026-11-30");
+  const add = await screen.findByRole("button", { name: W.homePrompt });
+  await userEvent.click(add);
+  expect(await screen.findByText("At /journal/therapy")).toBeInTheDocument();
+  view.unmount();
+  cleanup();
+  // Wednesday: not asked.
+  renderHome("2026-12-02");
+  await screen.findByRole("button", { name: "Mental health exercise" });
+  expect(screen.queryByRole("button", { name: W.homePrompt })).toBeNull();
+  cleanup();
+  // Tuesday with this week's session added: gone; its item shows instead.
+  await saveTherapySession(jk, MAC, { items: [item({ title: "" , details: "Pretend untitled details" })] }, { date: "2026-11-30", seen: [], submittedAt: null });
+  renderHome(S2);
+  const untitled = await screen.findByRole("button", { name: W.homeUntitled });
+  expect(untitled).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: W.homePrompt })).toBeNull();
 });

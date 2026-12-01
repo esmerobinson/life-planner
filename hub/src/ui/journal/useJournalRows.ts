@@ -5,7 +5,7 @@ import type { ISODate } from "../../domain/types";
 import { planExercise } from "../../journal/exercise";
 import { loadJournalKey } from "../../journal/keyStore";
 import { checkinDoneDays, mentalHealthDays, rowStatus, type RowStatus } from "../../journal/rows";
-import { homeworkDone, homeworkRows, itemFilled, type HomeworkRow } from "../../journal/therapy";
+import { homeworkDone, homeworkPrompt, homeworkRows, itemFilled, type HomeworkRow } from "../../journal/therapy";
 import { loadTimeout } from "./loadTimeout";
 import { useDbChanges } from "./useJournalKey";
 
@@ -22,6 +22,8 @@ export type JournalRowsView =
       exercise: RowStatus & { card: { day: number; theme: string } | null };
       /** Therapy homework not done yet in its week (Home's own rows; journal/therapy.ts). */
       homework: HomeworkRow[];
+      /** Monday or Tuesday with no session this week yet: "Add this week's therapy homework". */
+      homeworkPrompt: boolean;
     };
 
 /**
@@ -64,6 +66,7 @@ export function useJournalRows(today: ISODate): JournalRowsView {
           checkin: rowStatus(checkinDoneDays(checkins), today),
           exercise: { ...rowStatus(mentalHealthDays(progress.marks, worked), today), card: card && { day: card.day, theme: card.theme } },
           homework: homeworkRows(sessions, today),
+          homeworkPrompt: homeworkPrompt(sessions, today),
         };
       }
     } catch {
