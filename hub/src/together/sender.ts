@@ -40,7 +40,7 @@ import type { JournalKey } from "../journal/crypto";
 import { loadJournalKey } from "../journal/keyStore";
 import { coupleOf, normaliseTogetherUrl, refreshSession, rest, signInWithPassword, validTogetherUrl, type CallResult, type Fetch } from "./client";
 import { togetherId } from "./ids";
-import { dayNote, PART_HEADINGS, PART_SUMMARY, PARTS, readJournalDays, type DayNote, type DayNotes, type JournalDays, type Part } from "./journalNotes";
+import { dayNote, exerciseTitlesKeeping, PART_HEADINGS, PART_SUMMARY, PARTS, readJournalDays, type DayNote, type DayNotes, type JournalDays, type Part } from "./journalNotes";
 import {
   readAuth, readSent, saveSent, TOGETHER_META, TOGETHER_SENT_META, withTogetherLock,
   type SentDay, type TogetherAuth, type TogetherSent,
@@ -620,31 +620,36 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
     PARTS.some((p) => parts[p] === "unknown" || (partial(p) && rec?.live && rec.parts[p] === "answers")) ||
     (ctx.restoredUnpulled && !!rec?.live && (hasAnswers(rec) || PARTS.every((p) => parts[p] === null)));
 
-  /** The hashes of the exercise part's freeform work now (card id and title), sorted. */
-  const freeformNow = async (): Promise<string[]> => {
+  /** The exercise part's freeform work now: each entry's key (card id and title) and its hash. */
+  const freeformHashes = async (): Promise<Map<string, string>> => {
     const ex = parts.exercise;
     const keys = ex && ex !== "unknown" ? (ex.note.freeform?.keys ?? []) : [];
-    return (await Promise.all(keys.map((k) => ctx.hash(k)))).sort();
+    return new Map(await Promise.all(keys.map(async (k) => [k, await ctx.hash(k)] as const)));
   };
+  const freeformNow = async (): Promise<string[]> => [...(await freeformHashes()).values()].sort();
 
   /**
    * Every part with titles and questions only (a part that wouldn't open: its heading). Only ever
-   * takes words out: a freeform title goes only if Together already has it (else the exercise part
-   * goes without any freeform work until Send now).
+   * takes words out: each freeform entry's title goes only if Together already has it (its title
+   * is her own words); an exercise part with nothing else left keeps its heading, so the day stays.
    */
   const titlesOnly = async (): Promise<Want> => {
     const out: { summary: string; text: string }[] = [];
     const held: SentDay["parts"] = {};
-    let freeform: string[] | undefined;
+    let freeform: string[] = [];
     for (const p of PARTS) {
       const v = parts[p];
       let known = v && v !== "unknown" ? { titles: v.note.titles, summary: v.note.summary } : null;
       const ff = v && v !== "unknown" ? v.note.freeform : undefined;
       if (ff) {
-        const now = await freeformNow();
+        const hashes = await freeformHashes();
         const had = new Set(rec?.freeform ?? []);
-        if (now.every((h) => had.has(h))) freeform = now;
-        else known = { titles: ff.titles, summary: ff.summary };
+        const keep = (k: string) => had.has(hashes.get(k) ?? "");
+        freeform = ff.keys.filter(keep).map((k) => hashes.get(k)!).sort();
+        if (freeform.length !== ff.keys.length) {
+          known = exerciseTitlesKeeping(ff, keep);
+          if (!known.titles) known = { titles: PART_HEADINGS[p], summary: PART_SUMMARY[p] };
+        }
       }
       const text = known ? known.titles : v === "unknown" && rec?.parts[p] ? PART_HEADINGS[p] : "";
       if (text) {
@@ -652,7 +657,7 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
         held[p] = "titles";
       }
     }
-    return out.length ? { note: dayNote(out), parts: held, ...(freeform?.length ? { freeform } : {}) } : null;
+    return out.length ? { note: dayNote(out), parts: held, ...(freeform.length ? { freeform } : {}) } : null;
   };
 
   /**

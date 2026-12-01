@@ -94,12 +94,21 @@ export interface DayNote {
    */
   earlier?: { summary: string; text: string; answers: boolean }[];
   /**
-   * The exercise part's freeform work (one she deleted isn't here), as "<card id>\n<title>" (in
-   * memory only: the sender keeps only their hashes), and the part without any of it: what an
-   * automatic run sends when a freeform title in `titles` never went to Together (its title is her
-   * own words, so an automatic run, which only takes words out, never adds it).
+   * The exercise part's freeform work (one she deleted isn't here): `keys`, "<card id>\n<title>"
+   * per entry (in memory only: the sender keeps only their hashes), and what the part's titles are
+   * made from, so an automatic run (which only takes words out) can leave out each entry whose
+   * title Together never had (its title is her own words): exerciseTitlesKeeping.
    */
-  freeform?: { keys: string[]; titles: string; summary: string };
+  freeform?: { keys: string[]; cards: { title: string; qas: QA[]; key?: string }[]; review: boolean };
+}
+
+/**
+ * The exercise part's titles with only the freeform work `keep` says (every card kept). Empty
+ * titles: nothing of the part is left.
+ */
+export function exerciseTitlesKeeping(ff: NonNullable<DayNote["freeform"]>, keep: (key: string) => boolean): { titles: string; summary: string } {
+  const cards = ff.cards.filter((c) => c.key === undefined || keep(c.key));
+  return { titles: exerciseSection(cards, [], false, ff.review), summary: exerciseSummary(cards.length, ff.review) };
 }
 
 /**
@@ -475,12 +484,10 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     }
     const research = researchBullets(learned.text, hl.list);
     const old = earlier.get(date);
-    const plain = done.filter((d) => d.ff === undefined);
-    const keys = done.flatMap((d) => (d.ff !== undefined ? [`${d.ff}\n${d.title}`] : []));
+    const keyed = done.map(({ ff, ...d }) => (ff !== undefined ? { ...d, key: `${ff}\n${d.title}` } : d));
+    const keys = keyed.flatMap((d) => ("key" in d && d.key ? [d.key] : []));
     notes.set(date, {
-      ...(keys.length > 0
-        ? { freeform: { keys, titles: exerciseSection(plain, [], false, !!review), summary: exerciseSummary(plain.length, !!review) } }
-        : {}),
+      ...(keys.length > 0 ? { freeform: { keys, cards: keyed, review: !!review } } : {}),
       titles: exerciseSection(done, [], false, !!review),
       full: exerciseSection(done, research, true, !!review),
       summary: exerciseSummary(done.length, !!review),

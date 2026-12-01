@@ -203,4 +203,40 @@ describe("Send now", () => {
     expect(liveNote(fake, "2026-11-28")).not.toContain("Pretend deleted title");
     expect(liveNote(fake, "2026-11-28")).toContain("### Pretend kept title");
   });
+
+  // Third review, 1 Dec 2026: entry by entry, never the whole day for one new title.
+  it("a day of only freeform work, one deleted and one added, then an automatic run: the sent title stays, the day stays in Together", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const a = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend gone title", "Pretend words A");
+    await addFreeform(jk, "2026-11-28", DEVICE, "Pretend sent title", "Pretend words B");
+    expect(await send(fake, c)).toMatchObject({ kind: "ok" });
+    await deleteFreeform(jk, "2026-11-28", DEVICE, a, "Pretend gone title");
+    await addFreeform(jk, "2026-11-28", DEVICE, "Pretend NEW title", "Pretend words C");
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveDays(fake)).toHaveLength(1);
+    expect(liveNote(fake, "2026-11-28")).toBe(`1 exercise\n\n${H}\n\n### Pretend sent title`);
+  });
+
+  it("only new entries left after a delete (private tick too): the day stays with the heading only, no words at all", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const a = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend first", "Pretend words A");
+    expect(await send(fake, c)).toMatchObject({ kind: "ok" });
+    await deleteFreeform(jk, "2026-11-28", DEVICE, a, "Pretend first");
+    await addFreeform(jk, "2026-11-28", DEVICE, "Pretend NEW title", "Pretend words C");
+    await saveSharePrivate(jk, "2026-11-28", "exercise", true);
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(liveDays(fake)).toHaveLength(1);
+    const note = liveNote(fake, "2026-11-28")!;
+    expect(note).not.toContain("Pretend");
+    expect(note).toContain(H);
+    const before = fake.requests.length;
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(fake.requests.slice(before).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
+  });
 });
