@@ -45,7 +45,7 @@ test("an existing v1 database upgrades with every row kept, stamped and pending"
         };
       }),
   );
-  expect(stored.version).toBe(90); // Dexie version 9 (content, content planning)
+  expect(stored.version).toBe(100); // Dexie version 10 (content, content planning; v9 is Meetings Phase 2's)
   expect(stored.items).toHaveLength(1);
   expect(typeof stored.items[0]!.updatedAt).toBe("number");
   expect(stored.pending).toHaveLength(2);

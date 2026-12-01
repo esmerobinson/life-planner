@@ -119,10 +119,11 @@ export class HubDB extends Dexie {
     // v8: meetings (Meetings Phase 1). New and empty, so nothing to stamp. A meeting row that
     // arrived before this version (kept in quarantine as an unknown table) applies on the next sync.
     this.version(8).stores({ meetings: "id, status, date" });
-    // v9: content planning (cards and the Reel Lab import). New and empty, so nothing to stamp. A
+    // v9 is Meetings Phase 2's (branch meetings-phase2); Dexie allows the gap until it merges.
+    // v10: content planning (cards and the Reel Lab import). New and empty, so nothing to stamp. A
     // content row that arrived before this version (kept in quarantine as an unknown table)
     // applies on the next sync.
-    this.version(9).stores({ content: "id, kind, status" });
+    this.version(10).stores({ content: "id, kind, status" });
     installChangeTracking(this);
     // Before anything reads the journal key: remove key rows WebKit can't read back (their
     // `get` never answers there and would hang every journal read). See unreadableKeys.ts.
