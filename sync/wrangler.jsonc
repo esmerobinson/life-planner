@@ -34,4 +34,6 @@
   // Secrets (never committed): SYNC_TOKEN_HASH (set with tools/set-passphrase.mjs);
   // DUE_TOKEN and DUE_BASE_URL (wrangler secret put …; without both no reminder is ever sent).
   // Due's address is a secret too, so a local `wrangler dev` never reaches the real Due.
+  // INBOX_TOKEN_HASH (wrangler secret put …): the Claude inbox's token hash (src/inbox.ts); unset,
+  // Claude's side of the inbox answers 503.
 }

@@ -8,6 +8,7 @@ import { corsHeaders, preflightHeaders } from "./cors";
 import { runDueAfterSync, runDueReminders, isDueConfigured, type DueDeps } from "./due/cron";
 import type { Env } from "./env";
 import { exportResponse } from "./export";
+import { addDrop, dropStatus, inboxKey, pendingDrops, registerKey, reportDrops } from "./inbox";
 import { errorResponse, HttpError, json, jsonText, MAX_BODY_BYTES, readJsonBody } from "./http";
 import { PINTEREST_TIMEOUT_MS, pinterestBoardResponse } from "./pinterest";
 import { checkBucket, clientBucket, recordFailure } from "./ratelimit";
@@ -46,7 +47,18 @@ const ROUTES = new Map<string, "GET" | "POST">([
   ["/v1/sync", "POST"],
   ["/v1/export", "GET"],
   ["/v1/pinterest-board", "GET"],
+  // Claude inbox (inbox.ts). Claude's side: the inbox token only.
+  ["/v1/inbox/key", "GET"],
+  ["/v1/inbox/drop", "POST"],
+  ["/v1/inbox/status", "GET"],
+  // Esme's devices: the sync token only.
+  ["/v1/inbox/keys", "POST"],
+  ["/v1/inbox/pending", "GET"],
+  ["/v1/inbox/report", "POST"],
 ]);
+
+/** The paths only the inbox token opens (and the sync token never does). */
+const INBOX_TOKEN_PATHS = new Set(["/v1/inbox/key", "/v1/inbox/drop", "/v1/inbox/status"]);
 
 export async function handle(request: Request, env: Env, overrides: Partial<Deps> = {}): Promise<Response> {
   const deps: Deps = { ...DEFAULT_DEPS, ...overrides };
@@ -79,7 +91,20 @@ export async function handle(request: Request, env: Env, overrides: Partial<Deps
 async function route(path: string, request: Request, env: Env, deps: Deps): Promise<Response> {
   if (path === "/v1/health") return json(200, { ok: true, version: 1 });
 
+  if (INBOX_TOKEN_PATHS.has(path)) {
+    const hash = configuredHash(env.INBOX_TOKEN_HASH);
+    if (!hash) throw new HttpError(503, "inbox_not_configured");
+    await authenticate(request, env, deps.now(), hash);
+    if (path === "/v1/inbox/key") return inboxKey(env.DB);
+    if (path === "/v1/inbox/drop") return addDrop(env.DB, request, deps.now());
+    return dropStatus(env.DB);
+  }
+
   await authenticate(request, env, deps.now());
+
+  if (path === "/v1/inbox/keys") return registerKey(env.DB, request, deps.now());
+  if (path === "/v1/inbox/pending") return pendingDrops(env.DB);
+  if (path === "/v1/inbox/report") return reportDrops(env.DB, request, deps.now());
 
   if (path === "/v1/sync") {
     const body = await readJsonBody(request, MAX_BODY_BYTES);
@@ -104,12 +129,13 @@ async function route(path: string, request: Request, env: Env, deps: Deps): Prom
 }
 
 /**
+ * `inboxHash`: the Claude inbox's paths check the inbox token instead of the sync token.
  * Correct token: 429 if the caller's bucket is at its limit (even then: no oracle), else pass.
  * Wrong or missing token: one atomic conditional insert records it while the bucket is under
  * its limit; 429 if it was not recorded or the global cap was already reached, else 401.
  */
-async function authenticate(request: Request, env: Env, now: number): Promise<void> {
-  const expected = configuredHash(env.SYNC_TOKEN_HASH);
+async function authenticate(request: Request, env: Env, now: number, inboxHash?: string): Promise<void> {
+  const expected = inboxHash ?? configuredHash(env.SYNC_TOKEN_HASH);
   if (!expected) throw new HttpError(500, "server_misconfigured");
 
   const bucket = clientBucket(request);
