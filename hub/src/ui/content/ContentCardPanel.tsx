@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { addCardTodo, cardTodos, deleteCard, getReelLab, setPostReminder, tickItem, untickItem, updateCard, type CardPatch } from "../../data/repo";
+import {
+  addCardTodo, cardTodos, deleteCard, getReelLab, reminderOn as isReminderOn, setPostReminder, tickItem, untickItem, updateCard, type CardPatch,
+} from "../../data/repo";
 import { CONTENT_LIMITS, CONTENT_STAGES, isContentLink, isContentTime, type ContentCard, type ContentStage } from "../../domain/content";
 import type { ISODate, Item } from "../../domain/types";
 import { withHttps } from "../../data/meetingsRepo";
@@ -105,10 +107,26 @@ export function ContentCardPanel({
   const panel = usePanel();
   const boardUrl = useBoardUrl();
   const [d, setD] = useState<Draft>(() => draftOf(card));
+  /** The card as the draft last saw it: a field equal to it is one she hasn't touched (review I3). */
+  const [base, setBase] = useState<Draft>(() => draftOf(card));
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (p: Partial<Draft>) => setD((cur) => ({ ...cur, ...p }));
-  const reminderOn = Boolean(card.reminderId && items.some((i) => i.id === card.reminderId && (i.status === "open" || i.status === "done")));
+  const reminderOn = isReminderOn(items, card);
+  // The card changed beside the panel (the Board, the Schedule, another device): the fields she
+  // hasn't touched follow it; the ones she has keep what she typed.
+  const fresh = draftOf(card);
+  const changed = (Object.keys(fresh) as (keyof Draft)[]).some((k) => fresh[k] !== base[k]);
+  useEffect(() => {
+    if (!changed) return;
+    setD((cur) => {
+      const next = { ...cur } as Record<keyof Draft, string>;
+      for (const k of Object.keys(fresh) as (keyof Draft)[]) if (cur[k] === base[k]) next[k] = fresh[k];
+      return next as Draft;
+    });
+    setBase(fresh);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [changed]);
 
   async function save(e: FormEvent) {
     e.preventDefault();
@@ -118,7 +136,8 @@ export function ContentCardPanel({
     const link = d.link.trim() ? withHttps(d.link) : "";
     const postedUrl = d.postedUrl.trim() ? withHttps(d.postedUrl) : "";
     if ((link && !isContentLink(link)) || (postedUrl && !isContentLink(postedUrl))) return setMessage(W.badLink);
-    const patch: CardPatch = {
+    // Only what she changed in the panel (review I3): never a stage or day changed beside it.
+    const all: CardPatch = {
       title,
       stage: d.stage,
       postDate: d.postDate || undefined,
@@ -127,6 +146,11 @@ export function ContentCardPanel({
       link: link || undefined,
       postedUrl: postedUrl || undefined,
     };
+    const patch: CardPatch = {};
+    for (const k of Object.keys(all) as (keyof CardPatch)[]) {
+      const field = (k === "postTime" ? "postTime" : k) as keyof Draft;
+      if (d[field] !== base[field] || (k === "postTime" && d.postDate !== base.postDate)) (patch as Record<string, unknown>)[k] = all[k];
+    }
     setMessage("");
     setBusy(true);
     try {

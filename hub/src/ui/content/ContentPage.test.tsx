@@ -103,18 +103,25 @@ describe("the Board", () => {
     await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).postDate).toBe("2026-12-04"));
   });
 
-  it("a card opens in the side panel: edit it, remind me to post, add a to-do, delete it", async () => {
+  it("a card opens in the side panel: a post day switches Remind me on by itself; off sticks; add a to-do; delete it", async () => {
     await db.content.put(card("lamp", { stage: "edited" }));
     renderApp("/area/content", TODAY);
     await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
-    const panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
+    let panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
     expect(within(panel).getByText("Pick a post day to get a reminder.")).toBeInTheDocument();
     fireEvent.change(within(panel).getByLabelText("Post on"), { target: { value: "2026-12-04" } });
     fireEvent.change(within(panel).getByLabelText("Time (optional)"), { target: { value: "18:00" } });
-    await user().click(within(panel).getByRole("checkbox", { name: /Remind me to post/ }));
-    await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).reminderId).toBeTruthy());
-    const reminder = await db.items.get(((await db.content.get("lamp")) as ContentCard).reminderId!);
-    expect(reminder).toMatchObject({ title: "Post: Pretend lamp", pinnedDate: "2026-12-04", time: "18:00", areaId: "content", contentId: "lamp" });
+    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect(await db.items.get("post:lamp")).toBeTruthy());
+    expect(await db.items.get("post:lamp")).toMatchObject({ title: "Post: Pretend lamp", pinnedDate: "2026-12-04", time: "18:00", areaId: "content", contentId: "lamp", status: "open" });
+
+    await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
+    panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
+    const remind = within(panel).getByRole("checkbox", { name: /Remind me to post/ });
+    expect(remind).toBeChecked();
+    await user().click(remind);
+    await waitFor(async () => expect((await db.items.get("post:lamp"))!.status).toBe("deleted"));
+    expect(((await db.content.get("lamp")) as ContentCard).noReminder).toBe(true);
 
     await user().type(within(panel).getByRole("textbox", { name: "New to-do for this card" }), "Film the pretend lamp");
     await user().click(within(panel).getByRole("button", { name: "Add" }));
@@ -122,8 +129,42 @@ describe("the Board", () => {
 
     await user().click(within(panel).getByRole("button", { name: "Delete: Pretend lamp" }));
     await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).status).toBe("deleted"));
-    expect((await db.items.get(reminder!.id))!.status).toBe("deleted");
-   }, 20_000); // many steps: room for a busy machine
+  }, 20_000); // many steps: room for a busy machine
+});
+
+describe("the card panel's Save (review I3)", () => {
+  it("writes only what she changed in the panel: a move to Posted made beside it stays, and its reminder stays done", async () => {
+    await db.content.put(card("lamp", { stage: "edited", postDate: "2026-12-04" }));
+    renderApp("/area/content", TODAY);
+    await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
+    const panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
+    // Beside the open panel she moves the card to Posted (the Board's Move to…).
+    await user().click(screen.getByRole("button", { name: "Move to: Pretend lamp" }));
+    await user().click(within(screen.getByRole("group", { name: "Move Pretend lamp to" })).getByRole("button", { name: "Posted" }));
+    await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).stage).toBe("posted"));
+    // The panel follows what she hasn't touched.
+    await waitFor(() => expect((within(panel).getByLabelText("Stage") as HTMLSelectElement).value).toBe("posted"));
+    await user().type(within(panel).getByLabelText("Notes"), "Pretend note");
+    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).notes).toBe("Pretend note"));
+    const after = (await db.content.get("lamp")) as ContentCard;
+    expect(after).toMatchObject({ stage: "posted", postedOn: TODAY, postDate: "2026-12-04" });
+    expect((await db.items.get("post:lamp"))?.status).not.toBe("open");
+  }, 20_000);
+
+  it("a field she changed is saved even when another changed beside it", async () => {
+    await db.content.put(card("zine", { stage: "idea" }));
+    renderApp("/area/content", TODAY);
+    await user().click(await screen.findByRole("button", { name: "Pretend zine" }));
+    const panel = await screen.findByRole("complementary", { name: "Pretend zine" });
+    await user().selectOptions(within(panel).getByLabelText("Stage"), "scripted");
+    // Another device (sync) gives it a day meanwhile.
+    await db.content.put({ ...((await db.content.get("zine")) as ContentCard), postDate: "2026-12-11" });
+    await waitFor(() => expect((within(panel).getByLabelText("Post on") as HTMLInputElement).value).toBe("2026-12-11"));
+    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect(((await db.content.get("zine")) as ContentCard).stage).toBe("scripted"));
+    expect(((await db.content.get("zine")) as ContentCard).postDate).toBe("2026-12-11");
+  }, 20_000);
 });
 
 describe("the Posting schedule", () => {
