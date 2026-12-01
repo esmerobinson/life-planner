@@ -9,6 +9,7 @@ import { todayISO } from "../domain/dates";
 import { dayLabel } from "../domain/display";
 import { usePhone } from "./usePhone";
 import { DueSection } from "./DueSection";
+import { CalendarsCard } from "./CalendarsCard";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -214,6 +215,7 @@ export function RemindersPage() {
         </p>
       )}
       <DueSection />
+      <CalendarsCard />
     </section>
   );
 }
