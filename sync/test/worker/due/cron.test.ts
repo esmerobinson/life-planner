@@ -60,7 +60,7 @@ describe("Due reminders: the cron run", () => {
 
   it("reads her to-dos and settings from D1 and fills Due", async () => {
     await put([
-      { table: "prefs", data: prefsRow({ plan: "09:00", review: "21:00", leadMinutes: 15 }) },
+      { table: "prefs", data: prefsRow({ plan: "09:00", review: "21:00", leadMinutes: 15, alarms: true }) },
       { table: "items", data: todo("late", { due: "2026-11-10", priority: 1 }) },
       { table: "items", data: todo("habit", { recur: ["mon"], doneDates: ["2026-11-14"] }) },
       { table: "items", data: todo("meeting", { pinnedDate: "2026-11-16", time: "15:00", notes: "secret page words" }) },

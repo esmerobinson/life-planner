@@ -17,8 +17,10 @@
 // no longer read.
 //
 // `alarms` / `alarmMinutes` (25 Nov 2026): appointments and meetings (timed to-dos) also get an
-// ALARM this many minutes before (default on, 5), sent to Due with `alarm: true` so the Due
-// iPhone app can ring it like a Clock alarm (AlarmKit). The ordinary Due reminder still comes
+// ALARM this many minutes before (default 5), sent to Due with `alarm: true` so the Due
+// iPhone app can ring it like a Clock alarm (AlarmKit). OFF by default until Due honours the
+// flag (Oliver's agent, 25 Nov: the server drops it today); then flip DEFAULT_DUE_PREFS.alarms
+// (Core, 1 Dec: "ship it switched off"). The ordinary Due reminder still comes
 // `leadMinutes` before (default 30, Esme 25 Nov 2026: "half hour before ... then an alarm 5 mins
 // before"). No page writes these two yet: the defaults apply.
 // Writing (POST /v1/sync): a "due" row whose known fields are malformed is refused (400
@@ -70,7 +72,7 @@ export const DEFAULT_DUE_PREFS: DuePrefs = {
   countNudge: "14:00",
   nudge: "13:00",
   leadMinutes: 30,
-  alarms: true,
+  alarms: false,
   alarmMinutes: 5,
   lines: [],
 };

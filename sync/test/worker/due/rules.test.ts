@@ -9,7 +9,8 @@ import { CITIES, sunsetUtc } from "../../../src/due/sun";
 const at = (local: string) => Date.parse(`${local}-05:00`);
 const MORNING = at("2026-11-16T08:00:00");
 // The rules below were written for a 15-minute lead; the default is 30 now (25 Nov 2026).
-const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, leadMinutes: 15, ...p });
+// Alarms on here, so the alarm rules are exercised (they ship off: see prefs.ts).
+const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, leadMinutes: 15, alarms: true, ...p });
 const todo = (id: string, p: Partial<DueItem> = {}): DueItem => ({
   id, title: `Pretend ${id}`, kind: "task", status: "open", areaId: "admin", priority: 2, ...p,
 });
@@ -257,10 +258,14 @@ describe("Due reminder rules", () => {
   describe("alarms for appointments and meetings (25 Nov 2026)", () => {
     const pick = (l: ReturnType<typeof run>, kind: string) => l.filter((r) => r.kind === kind).map((r) => [r.key, r.at, r.title]);
 
-    it("by default: the Due reminder half an hour before, then an alarm 5 minutes before", () => {
-      const list = wantedReminders({ items: [todo("dentist", { pinnedDate: "2026-11-16", time: "15:00" })], prefs: { ...DEFAULT_DUE_PREFS, on: true }, now: MORNING });
+    it("by default: the Due reminder half an hour before; alarms are off until Due honours them", () => {
+      const item = todo("dentist", { pinnedDate: "2026-11-16", time: "15:00" });
+      const list = wantedReminders({ items: [item], prefs: { ...DEFAULT_DUE_PREFS, on: true }, now: MORNING });
       expect(pick(list, "timed")).toEqual([["esmeworld-20261116-t-dentist", at("2026-11-16T14:30:00"), "Pretend dentist"]]);
-      expect(pick(list, "alarm")).toEqual([["esmeworld-20261116-a-dentist", at("2026-11-16T14:55:00"), "Pretend dentist"]]);
+      expect(list.some((r) => r.kind === "alarm")).toBe(false);
+      // Switched on: an alarm 5 minutes before.
+      const on = wantedReminders({ items: [item], prefs: { ...DEFAULT_DUE_PREFS, on: true, alarms: true }, now: MORNING });
+      expect(pick(on, "alarm")).toEqual([["esmeworld-20261116-a-dentist", at("2026-11-16T14:55:00"), "Pretend dentist"]]);
     });
 
     it("alarmMinutes moves it; alarms off makes none", () => {
