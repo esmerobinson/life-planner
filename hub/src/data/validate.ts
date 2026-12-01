@@ -331,6 +331,7 @@ export function journalId(kind: JournalRow["kind"], date: string, suffix?: strin
       return suffix === undefined ? kind : `${kind}:${suffix}`;
     case "stars":
     case "keywrap":
+    case "inbox-key":
       return `${kind}:${suffix ?? ""}`;
     case "set":
     case "morning":
@@ -349,6 +350,8 @@ function validJournalId(kind: JournalRow["kind"], date: string, id: string): boo
   if (kind === "cards") return id === "cards" || CARDS_CHUNK.test(id);
   // A passphrase's wrap is named only by its key-wrap key's fingerprint.
   if (kind === "keywrap") return KEYWRAP_ID.test(id);
+  // The Claude inbox's key row (inbox/keys.ts): named only by the key's id.
+  if (kind === "inbox-key") return /^inbox-key:[0-9a-f]{16}$/.test(id);
   // A private tick is one row per part of the day (Together link).
   if (kind === "share") return id === `share:${date}:exercise` || id === `share:${date}:checkin`;
   if (["page", "photo", "draft", "answer", "exercise", "exercise-entry", "note", "note-read", "learned", "day-log", "week-review", "weekly-review"].includes(kind)) {

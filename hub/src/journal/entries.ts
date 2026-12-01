@@ -217,6 +217,23 @@ export interface ShareEntry {
   at: number;
 }
 
+/**
+ * The Claude inbox's key pair (inbox/keys.ts), in its own row `inbox-key:<kid>`: the private key
+ * as a JWK (P-256), sealed with the journal key like every row, so only her devices can open what
+ * Claude drops. `pub`: base64 of the raw public point (what Claude seals to).
+ */
+export interface InboxKeyEntry {
+  v: 1;
+  kid: string;
+  pub: string;
+  jwk: { kty: "EC"; crv: "P-256"; x: string; y: string; d: string };
+  at: number;
+}
+
+const isInboxKeyEntry = (v: unknown): v is InboxKeyEntry =>
+  isObj(v) && v.v === 1 && isStr(v.kid) && /^[0-9a-f]{16}$/.test(v.kid) && isStr(v.pub) && num(v.at) &&
+  isObj(v.jwk) && v.jwk.kty === "EC" && v.jwk.crv === "P-256" && isStr(v.jwk.x) && isStr(v.jwk.y) && isStr(v.jwk.d);
+
 /** The most a "what I learned today" box holds (characters). */
 export const MAX_LEARNED = 4000;
 
@@ -316,6 +333,8 @@ export const ENTRY_CHECK = {
   "week-review": isWeekReviewEntry,
   // One version of a week's review in its own tab (v2; journal/weeklyReview.ts).
   "weekly-review": isWeeklyReviewEntry,
+  // The Claude inbox's private key (inbox/keys.ts).
+  "inbox-key": (v: unknown): v is InboxKeyEntry => isInboxKeyEntry(v),
 } as const;
 
 /** Words in a text (for "N of 1,000 words"). */

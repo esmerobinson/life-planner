@@ -325,6 +325,8 @@ export const JOURNAL_KINDS = [
   "page", "photo", "draft", "answer", "set", "settings", "verifier", "morning", "checkin", "cards", "exercise", "stars",
   "exercise-entry", "note", "note-read", "keywrap", "share", "learned",
   "highlight", "day-log", "week-review", "weekly-review",
+  // The Claude inbox's private key (inbox/keys.ts): `inbox-key:<16 hex kid>`.
+  "inbox-key",
 ] as const;
 export type JournalKind = (typeof JOURNAL_KINDS)[number];
 
