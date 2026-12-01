@@ -2,7 +2,7 @@
 // year of use, with ids that DO match the days searched (re-review R-I1).
 
 import { DEFAULT_DUE_PREFS, type DuePrefs } from "../../src/due/prefs";
-import type { DueMeeting } from "../../src/due/meetings";
+import { dueMeetingOf, type DueMeeting, type DueMeetingFields, type DueSrcFields } from "../../src/due/meetings";
 import type { DueItem } from "../../src/due/rules";
 
 export interface Case {
@@ -103,3 +103,22 @@ export function bigMeetings(c: Case, n = 60): DueMeeting[] {
     ...(i % 13 === 0 ? { alerts: "off" } : {}),
   }));
 }
+
+/**
+ * Meetings Phase 2: the same 60 meetings as the cron's SQL hands them over, half of them imported
+ * from a calendar (a meetings row pointing at a calendar copy). `meetingsOf` turns them into what
+ * the rules read, as the cron does (dueMeetingOf: a Date.parse and her wall clock per imported one).
+ */
+export function bigMeetingRows(c: Case, n = 60): { row: DueMeetingFields; src: DueSrcFields | null }[] {
+  return bigMeetings(c, n).map((m, i) => {
+    if (i % 2) return { row: { ...m }, src: null };
+    const { title, date, start, how: _h, ...rest } = m;
+    return {
+      row: { ...rest, srcId: `ek-${pad(i, 32)}` },
+      src: { title, startsAt: `${date}T${start}:00-05:00`, status: "confirmed", myResponse: "accepted" },
+    };
+  });
+}
+
+export const meetingsOf = (rows: { row: DueMeetingFields; src: DueSrcFields | null }[], tz: string): DueMeeting[] =>
+  rows.map((r) => dueMeetingOf(r.row, r.src, tz)).filter((m): m is DueMeeting => m !== null);

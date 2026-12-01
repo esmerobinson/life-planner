@@ -25,7 +25,7 @@
 
 import type { Env } from "../env";
 import { DueClient } from "./client";
-import type { DueMeeting } from "./meetings";
+import { dueMeetingOf, type DueMeeting, type DueSrcFields } from "./meetings";
 import { DUE_PREFS_ID, PREFS_TABLE, readDuePrefs } from "./prefs";
 import { reconcile, type CancelLog, type RunReport } from "./reconcile";
 import { dayToken, wantedReminders, type DueItem, type TodayPicks } from "./rules";
@@ -168,21 +168,36 @@ interface ItemRow {
 // Her meetings that are on, dated today, tomorrow or the day after (a meeting before 3am belongs
 // to the day before; Review names tomorrow's first): only the fields the rules need, never the
 // place, link, people or notes. ?1 today, ?2 tomorrow, ?3 the day after, ?4 the limit.
+// Meetings Phase 2: a meeting imported from a calendar (`src`) has its calendar copy (meetsrc)
+// joined in; without a day of its own it is chosen by the copy's day (?5 the day before today to
+// ?6 three days on: the copy's day is in its own offset, so a little wider; dueMeetingOf then puts
+// it on her clock). Only whether the copy has a place, never the place itself.
 const MEETINGS_SQL = `
-SELECT id,
-  json_extract(data, '$.title') AS title,
-  json_extract(data, '$.date') AS date,
-  json_extract(data, '$.start') AS start,
-  json_extract(data, '$.how') AS how,
-  json_extract(data, '$.status') AS status,
-  json_extract(data, '$.travelMin') AS travelMin,
-  json_extract(data, '$.readyMin') AS readyMin,
-  json_extract(data, '$.alerts') AS alerts
-FROM rows
-WHERE tbl = 'meetings' AND json_valid(data)
-  AND json_extract(data, '$.status') = 'on'
-  AND json_extract(data, '$.date') IN (?1, ?2, ?3)
-ORDER BY json_extract(data, '$.date'), json_extract(data, '$.start'), id
+SELECT m.id,
+  json_extract(m.data, '$.title') AS title,
+  json_extract(m.data, '$.date') AS date,
+  json_extract(m.data, '$.start') AS start,
+  json_extract(m.data, '$.how') AS how,
+  json_extract(m.data, '$.status') AS status,
+  json_extract(m.data, '$.travelMin') AS travelMin,
+  json_extract(m.data, '$.readyMin') AS readyMin,
+  json_extract(m.data, '$.alerts') AS alerts,
+  json_extract(m.data, '$.src.id') AS srcId,
+  json_extract(m.data, '$.keepDespiteCancel') AS keepDespiteCancel,
+  json_extract(s.data, '$.title') AS sTitle,
+  json_extract(s.data, '$.startsAt') AS sStartsAt,
+  json_extract(s.data, '$.allDay') AS sAllDay,
+  json_extract(s.data, '$.status') AS sStatus,
+  json_extract(s.data, '$.myResponse') AS sMyResponse,
+  json_extract(s.data, '$.place') IS NOT NULL AS sHasPlace
+FROM rows AS m
+LEFT JOIN rows AS s ON s.tbl = 'meetsrc' AND s.id = json_extract(m.data, '$.src.id') AND json_valid(s.data)
+WHERE m.tbl = 'meetings' AND json_valid(m.data)
+  AND json_extract(m.data, '$.status') = 'on'
+  AND (json_extract(m.data, '$.date') IN (?1, ?2, ?3)
+       OR (json_extract(m.data, '$.date') IS NULL AND s.id IS NOT NULL
+           AND substr(json_extract(s.data, '$.startsAt'), 1, 10) BETWEEN ?5 AND ?6))
+ORDER BY COALESCE(json_extract(m.data, '$.date'), json_extract(s.data, '$.startsAt')), json_extract(m.data, '$.start'), m.id
 LIMIT ?4`;
 /** The most meetings one run reads (three days' worth; CPU). */
 export const MAX_MEETING_ROWS = 60;
@@ -197,21 +212,34 @@ interface MeetingRow {
   travelMin: unknown;
   readyMin: unknown;
   alerts: unknown;
+  srcId: unknown;
+  keepDespiteCancel: unknown;
+  sTitle: unknown;
+  sStartsAt: unknown;
+  sAllDay: unknown;
+  sStatus: unknown;
+  sMyResponse: unknown;
+  sHasPlace: unknown;
 }
 
-function toMeeting(r: MeetingRow): DueMeeting | null {
-  if (typeof r.title !== "string" || typeof r.date !== "string" || typeof r.start !== "string" || typeof r.how !== "string") return null;
-  return {
-    id: r.id,
-    title: r.title,
-    date: r.date,
-    start: r.start,
-    how: r.how,
-    status: typeof r.status === "string" ? r.status : "",
-    ...(typeof r.travelMin === "number" ? { travelMin: r.travelMin } : {}),
-    ...(typeof r.readyMin === "number" ? { readyMin: r.readyMin } : {}),
-    ...(typeof r.alerts === "string" ? { alerts: r.alerts } : {}),
+function toMeeting(r: MeetingRow, tz: string): DueMeeting | null {
+  const src: DueSrcFields | null = r.sStartsAt === null || r.sStartsAt === undefined ? null : {
+    title: r.sTitle,
+    startsAt: r.sStartsAt,
+    allDay: r.sAllDay === 1 || r.sAllDay === true,
+    status: r.sStatus,
+    myResponse: r.sMyResponse,
+    // Only whether there is one (it makes the meeting in person): the place itself is never read.
+    place: r.sHasPlace === 1 ? "x" : undefined,
   };
+  return dueMeetingOf(
+    {
+      id: r.id, title: r.title, date: r.date, start: r.start, how: r.how, status: r.status, travelMin: r.travelMin,
+      readyMin: r.readyMin, alerts: r.alerts, srcId: r.srcId ?? undefined, keepDespiteCancel: r.keepDespiteCancel === 1 || r.keepDespiteCancel === true,
+    },
+    src,
+    tz,
+  );
 }
 
 // The day's kept picks (plain JSON in `prefs`, like the Due settings).
@@ -284,19 +312,20 @@ async function readPrefs(db: D1Database): Promise<unknown> {
 async function readItems(
   db: D1Database,
   day: string,
+  tz: string,
 ): Promise<{ items: DueItem[]; ticked: boolean; fill?: TodayPicks; meetings: DueMeeting[] }> {
   const fillId = `today-fill:${day}`;
   const [items, ticked, fill, meetings] = await db.batch([
     db.prepare(ITEMS_SQL).bind(day, addDays(day, 1), MAX_ITEM_ROWS, weekdayOf(day), fillId, mondayOf(day)),
     db.prepare(TICKED_SQL).bind(day),
     db.prepare(FILL_SQL).bind(fillId),
-    db.prepare(MEETINGS_SQL).bind(day, addDays(day, 1), addDays(day, 2), MAX_MEETING_ROWS),
+    db.prepare(MEETINGS_SQL).bind(day, addDays(day, 1), addDays(day, 2), MAX_MEETING_ROWS, addDays(day, -1), addDays(day, 3)),
   ]);
   return {
     items: (items!.results as unknown as ItemRow[]).map(toItem).filter((x): x is DueItem => x !== null),
     ticked: (ticked!.results[0] as { ticked: number } | undefined)?.ticked === 1,
     fill: picksOf((fill!.results[0] as { data?: unknown } | undefined)?.data, day),
-    meetings: (meetings!.results as unknown as MeetingRow[]).map(toMeeting).filter((x): x is DueMeeting => x !== null),
+    meetings: (meetings!.results as unknown as MeetingRow[]).map((r) => toMeeting(r, tz)).filter((x): x is DueMeeting => x !== null),
   };
 }
 
@@ -363,7 +392,7 @@ export async function runDueReminders(env: Env, deps: DueDeps, fromSync = false)
     if (!prefs.on && (await metaGet(env.DB, "due_off_clean")) === 1) return { kind: "skipped", reason: "off_and_clean" };
     const day = appDay(now, prefs.timeZone);
     const { items, ticked, fill, meetings } = prefs.on
-      ? await readItems(env.DB, day)
+      ? await readItems(env.DB, day, prefs.timeZone)
       : { items: [], ticked: false, fill: undefined, meetings: [] };
     const wanted = wantedReminders({ items, prefs, now, tickedToday: ticked, fill, meetings });
     const client = new DueClient({
