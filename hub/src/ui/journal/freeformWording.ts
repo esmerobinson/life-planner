@@ -25,6 +25,11 @@ export const FREEFORM_WORDS = {
   keepWriting: "Keep writing",
   edit: "Edit",
   delete: "Delete",
+  /**
+   * Under the form for an earlier day (the tab's own tick is today's): that day's private tick
+   * (Together), the same tick as the Together box's for that day.
+   */
+  privateTick: (day: string) => (day === "Yesterday" ? "Keep yesterday's answers private" : `Keep the answers for ${day} private`),
   deleteQuestion: "Delete this freeform work?",
   deleteYes: "Delete it",
   deleteNo: "Keep it",

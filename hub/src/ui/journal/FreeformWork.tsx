@@ -5,6 +5,7 @@ import type { JournalKey } from "../../journal/crypto";
 import {
   cleanTitle, dayLabel, freeformDays, freeformLines, freeformReady, MAX_FREEFORM_TEXT, MAX_FREEFORM_TITLE,
 } from "../../journal/freeform";
+import { PrivateDayTick } from "../together/PrivateDayTick";
 import { AutoGrowTextarea } from "../useAutoGrow";
 import { FREEFORM_WORDS as W } from "./freeformWording";
 import { ALSO_SUBMITTED, EARLIER_VERSION, UNSENT_DRAFT, whenWritten } from "./ResponseView";
@@ -34,8 +35,10 @@ export const forgetFreeformDraft = (): void => void (addDraft = null);
  * opened (Cancel asks first when anything differs from it).
  */
 function FreeformForm({
-  today, initial, original, chooseDay, onChange, onSave, onCancel,
+  jk, today, initial, original, chooseDay, onChange, onSave, onCancel,
 }: {
+  /** For an earlier day's private tick (privacy review, 1 Dec 2026). */
+  jk: JournalKey;
   today: ISODate;
   initial: Fields;
   original: Pick<Fields, "title" | "text">;
@@ -100,6 +103,12 @@ function FreeformForm({
         <AutoGrowTextarea className="journal-answer exercise-response" rows={6} value={f.text} onChange={(e) => set({ text: e.target.value })} />
       </label>
       {f.text.length > MAX_FREEFORM_TEXT && <p className="journal-muted">{W.textTooLong}</p>}
+      {/* An earlier day has no tick on the tab (its tick is today's): that day's own private tick
+          here, so back-dated work can be kept from Together where it is written (privacy review,
+          1 Dec 2026). Saved at once, like every private tick. Placement provisional. */}
+      {f.date !== today && (
+        <PrivateDayTick key={f.date} jk={jk} date={f.date} part="exercise" label={W.privateTick(dayLabel(f.date, today))} />
+      )}
       {asking ? (
         <div className="btn-group">
           <p>{W.discardQuestion}</p>
@@ -160,6 +169,7 @@ export function FreeformAdd({ jk, today, deviceId, todayId }: { jk: JournalKey; 
   return (
     <div className="exercise-card exercise-boxed">
       <FreeformForm
+        jk={jk}
         today={today}
         initial={start}
         original={{ title: "", text: "" }}
@@ -217,6 +227,7 @@ export function FreeformEntry({
     const was = { title: entry.theme, text: entry.text };
     return (
       <FreeformForm
+        jk={jk}
         today={today}
         initial={{ date: entry.date, ...was }}
         original={was}

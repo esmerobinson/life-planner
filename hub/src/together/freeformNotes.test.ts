@@ -112,4 +112,46 @@ describe("Send now", () => {
     expect(fake.requests.slice(before).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
     expect(JSON.stringify((await readSent(db))!.days)).toBe(sentBefore);
   });
+
+  // Privacy review, 1 Dec 2026: an explicit Delete means gone, so the words don't wait for a press.
+  it("deleted after it went: the next automatic run takes the day's answers out (titles only); Send now puts the rest back", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const keep = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend kept", "Pretend kept words");
+    const gone = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend secret title", "Pretend secret words");
+    expect(await send(fake, c)).toMatchObject({ kind: "ok", refused: 0 });
+    expect(liveNote(fake, "2026-11-28")).toContain("Pretend secret words");
+    expect((await readSent(db))!.days!["2026-11-28"].freeform).toEqual([keep, gone].sort());
+
+    await deleteFreeform(jk, "2026-11-28", DEVICE, gone, "Pretend secret title");
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    const hidden = liveNote(fake, "2026-11-28");
+    expect(hidden).not.toContain("Pretend secret");
+    expect(hidden).not.toContain("Pretend kept words");
+    expect(hidden).toContain("### Pretend kept");
+    // Another automatic run: nothing more goes.
+    const before = fake.requests.length;
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(fake.requests.slice(before).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
+
+    c.advance(60_000);
+    expect(await send(fake, c)).toMatchObject({ kind: "ok", refused: 0 });
+    expect(liveNote(fake, "2026-11-28")).toBe(`1 exercise\n\n${H}\n\n### Pretend kept\nPretend kept words`);
+  });
+
+  it("an entry edited after it went (not deleted): the automatic run leaves it for Send now, as before", async () => {
+    const c = clock("2026-11-30T10:00:00");
+    const fake = await signedIn(c);
+    const jk = await key();
+    const id = await addFreeform(jk, "2026-11-28", DEVICE, "Pretend title", "Pretend first words");
+    expect(await send(fake, c)).toMatchObject({ kind: "ok" });
+    const { editFreeform } = await import("../data/repo");
+    await editFreeform(jk, "2026-11-28", DEVICE, id, "Pretend title", "Pretend second words");
+    const before = fake.requests.length;
+    c.advance(60_000);
+    await sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+    expect(fake.requests.slice(before).filter((r) => r.url.includes("/rest/v1/challenge_days") && r.method !== "GET")).toEqual([]);
+  });
 });

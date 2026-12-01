@@ -606,7 +606,7 @@ async function notAllSent(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>
   return !rec?.live || rec.hash !== (await ctx.hash(dayNote(out)));
 }
 
-type Want = { note: string; parts: SentDay["parts"] } | null | "skip";
+type Want = { note: string; parts: SentDay["parts"]; freeform?: string[] } | null | "skip";
 
 async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): Promise<void> {
   const { sent } = ctx;
@@ -656,10 +656,19 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
         ];
         if ((await ctx.hash(dayNote(with_(old.text, old.summary)))) !== rec.hash) continue;
         const now = old.answers ? ex.note.full : ex.note.titles;
-        return { note: dayNote(with_(now, ex.note.summary)), parts: { ...rec.parts } };
+        return { note: dayNote(with_(now, ex.note.summary)), parts: { ...rec.parts }, ...(rec.freeform ? { freeform: rec.freeform } : {}) };
       }
     }
     return null;
+  };
+
+  /** Freeform work that went with her answers is no longer in the day (deleted). */
+  const freeformGone = (): boolean => {
+    if (!rec?.live || rec.parts.exercise !== "answers" || !rec.freeform?.length) return false;
+    const ex = parts.exercise;
+    if (ex === "unknown") return false; // can't tell: constrained above
+    const now = new Set(ex?.note.freeform ?? []);
+    return rec.freeform.some((id) => !now.has(id));
   };
 
   /** The note that may go right now (the ticks are read again each time: bug #42). */
@@ -673,7 +682,9 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
       // new waits for "Send now".
       if (!rec?.live) return "skip";
       if (PARTS.every((p) => parts[p] === null)) return null;
-      return hide ? titlesOnly() : ((await earlierReview()) ?? "skip");
+      // Freeform work that went with her answers and has been deleted since: the day's answers
+      // come out now (titles only; Send now puts the rest back), never waiting for a press.
+      return hide || freeformGone() ? titlesOnly() : ((await earlierReview()) ?? "skip");
     }
     // A press: answers at once (after a Replace, only once sync has caught up).
     const due = !ctx.restoredUnpulled;
@@ -690,7 +701,9 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
       sentParts[p] = full && v.note.full !== v.note.titles ? "answers" : "titles";
     }
     // One summary line first (titles only, kept on a private day), then the parts.
-    return out.length ? { note: dayNote(out), parts: sentParts } : null;
+    const ex = parts.exercise;
+    const freeform = sentParts.exercise === "answers" && ex && ex !== "unknown" ? ex.note.freeform : undefined;
+    return out.length ? { note: dayNote(out), parts: sentParts, ...(freeform?.length ? { freeform } : {}) } : null;
   };
 
   const first = await want();
@@ -711,8 +724,8 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
   // Set aside until it changes or Send now; but hiding answers is tried again every run.
   if (sent.refused[date]?.hash === h && sent.refused[date].what !== "hide") return;
   const id = await dayId(ctx.challengeId, date);
-  const record = async (w: { note: string; parts: SentDay["parts"] }) => {
-    ctx.days[date] = { hash: await ctx.hash(w.note), live: true, parts: w.parts };
+  const record = async (w: { note: string; parts: SentDay["parts"]; freeform?: string[] }) => {
+    ctx.days[date] = { hash: await ctx.hash(w.note), live: true, parts: w.parts, ...(w.freeform?.length ? { freeform: w.freeform } : {}) };
     delete sent.refused[date];
     await ctx.save();
   };

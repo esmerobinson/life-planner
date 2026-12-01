@@ -39,6 +39,12 @@ export interface SentDay {
   live: boolean;
   /** The parts it holds, and whether with her answers (an unknown note: taken as answers). */
   parts: Partial<Record<Part, "titles" | "answers">>;
+  /**
+   * The freeform work (its card ids) that went WITH her answers (privacy review, 1 Dec 2026): one
+   * deleted since makes the next automatic run take the day's answers out (titles only), so a
+   * deleted entry's words never wait for Send now. Absent: none, or sent by an earlier build.
+   */
+  freeform?: string[];
 }
 
 /** Why something is set aside: it couldn't be copied, or something couldn't be hidden. */

@@ -179,3 +179,19 @@ it("today's work ticks Home's Mental health exercise row", async () => {
   const r = (await screen.findByRole("button", { name: "Mental health exercise" })).closest("li")!;
   await waitFor(() => expect(within(r).getByRole("checkbox")).toHaveAttribute("aria-checked", "true"));
 });
+
+// Privacy review, 1 Dec 2026: back-dated work has its own day's private tick where it is written.
+it("an earlier day chosen: that day's private tick under the form, saved for that day at once; none for today", async () => {
+  const { readSharePrivate } = await import("../../data/repo");
+  renderApp("/journal", TODAY);
+  const f = await openForm();
+  expect(within(f).queryByRole("checkbox")).toBeNull();
+  await userEvent.selectOptions(within(f).getByLabelText(W.day), YESTERDAY);
+  const tick = await within(f).findByRole("checkbox", { name: "Keep yesterday's answers private" });
+  await waitFor(() => expect(tick).toBeEnabled());
+  await userEvent.click(tick);
+  await waitFor(async () => expect((await readSharePrivate(jk, YESTERDAY)).exercise).toBe(true));
+  expect((await readSharePrivate(jk, TODAY)).exercise).toBe(false);
+  await userEvent.selectOptions(within(f).getByLabelText(W.day), "2026-11-27");
+  expect(await within(f).findByRole("checkbox", { name: "Keep the answers for Fri 27 Nov private" })).not.toBeChecked();
+});

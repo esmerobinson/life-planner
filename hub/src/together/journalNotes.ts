@@ -57,6 +57,7 @@ import type { ISODate } from "../domain/types";
 import { mondayOf } from "../domain/dates";
 import type { JournalKey } from "../journal/crypto";
 import { trackTitle, type CardPart } from "../journal/exercise";
+import { isFreeformId } from "../journal/freeform";
 import type { HighlightEntry } from "../journal/highlights";
 import { PROMPTS } from "../journal/prompts";
 import { checkedIn } from "../journal/rows";
@@ -92,6 +93,8 @@ export interface DayNote {
    * the cards went with her answers (so `full` replaces it), else titles only (`titles`).
    */
   earlier?: { summary: string; text: string; answers: boolean }[];
+  /** The exercise part: the freeform work in it (card ids "freeform:<id>"; one she deleted isn't). */
+  freeform?: string[];
 }
 
 /**
@@ -467,7 +470,9 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     }
     const research = researchBullets(learned.text, hl.list);
     const old = earlier.get(date);
+    const freeform = cardIds.filter(isFreeformId).sort();
     notes.set(date, {
+      ...(freeform.length > 0 ? { freeform } : {}),
       titles: exerciseSection(done, [], false, !!review),
       full: exerciseSection(done, research, true, !!review),
       summary: exerciseSummary(done.length, !!review),
