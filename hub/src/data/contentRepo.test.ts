@@ -1,7 +1,7 @@
 import { db } from "./db";
 import {
   addCardTodo, cardFrom, cardTodos, createCard, deleteCard, deleteItem, emptyBin, getCard, getReelLab, importReelLab, listCardBin, listCards,
-  makeCardFrom, postReminderTitle, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
+  importPlannerPosts, makeCardFrom, postReminderTitle, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
   updateCard,
 } from "./repo";
 import { exportBackup, NEWER_BACKUP, parseBackup, restoreBackup } from "./backup";
@@ -270,6 +270,30 @@ describe("Reel Lab", () => {
     // Once that card is in the Bin, a new one can be made.
     await deleteCard(a.id, today);
     expect((await makeCardFrom(input, today)).id).not.toBe(a.id);
+  });
+});
+
+describe("the Reel Lab Planner's posts (Esme, 1 Dec: keep both planners; one way, Reel Lab → Board)", () => {
+  const posts = [
+    { id: "p000pretend1", title: "Pretend tarot box", stage: "filmed" as const, date: "2026-12-04", hook: "you won't guess" },
+    { id: "p000pretend2", title: "Pretend gravy", stage: "idea" as const },
+  ];
+
+  it("each post becomes a Board card, marked as from the Planner; a dated one gets its reminder", async () => {
+    expect(await importPlannerPosts(posts, today)).toBe(2);
+    const tarot = (await getCard("rlp-p000pretend1"))!;
+    expect(tarot).toMatchObject({ title: "Pretend tarot box", stage: "filmed", postDate: "2026-12-04", from: { kind: "planner", ref: "p000pretend1" } });
+    expect((await db.items.get(reminderIdFor(tarot.id)))!.status).toBe("open");
+  });
+
+  it("never twice: an import again makes nothing new and leaves her edits; a card she binned isn't brought back", async () => {
+    await importPlannerPosts(posts, today);
+    await updateCard("rlp-p000pretend1", { title: "Pretend tarot box, my words", stage: "edited" }, today);
+    await deleteCard("rlp-p000pretend2", today);
+    expect(await importPlannerPosts([...posts, { id: "p000pretend3", title: "Pretend new one", stage: "idea" as const }], today)).toBe(1);
+    expect((await getCard("rlp-p000pretend1"))!).toMatchObject({ title: "Pretend tarot box, my words", stage: "edited" });
+    expect((await getCard("rlp-p000pretend2"))!.status).toBe("deleted");
+    expect((await listCards()).map((c) => c.id).sort()).toEqual(["rlp-p000pretend1", "rlp-p000pretend3"]);
   });
 });
 

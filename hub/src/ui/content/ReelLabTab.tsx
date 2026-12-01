@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import Dexie from "dexie";
-import { cardFrom, getReelLab, importReelLab, makeCardFrom } from "../../data/repo";
+import { cardFrom, getReelLab, importPlannerPosts, importReelLab, makeCardFrom } from "../../data/repo";
 import { cardFromBrief, cardFromPick, readReelLabExport, type ContentCard, type ReelLabBrief, type ReelLabPick, type ReelLabSnapshot } from "../../domain/content";
 import { isValidISODate } from "../../domain/dates";
 import { dayLabel, shortDate } from "../../domain/display";
@@ -8,6 +8,9 @@ import type { ISODate } from "../../domain/types";
 import { DATA_ERROR, useSaveError } from "../messages";
 import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
+
+/** The largest file the import reads. */
+const MAX_FILE_BYTES = 2 * 1024 * 1024;
 
 /** The last import, re-read whenever the database changes (an import here, or one from another device). */
 function useReelLab(): { lab: ReelLabSnapshot | undefined; loaded: boolean; failed: boolean } {
@@ -35,6 +38,8 @@ function CardButton({
   title, made, make,
 }: { title: string; made: ContentCard | undefined; make: () => Promise<ContentCard | undefined> }) {
   const panel = usePanel();
+  // One tap makes one card (review M4): the button waits while it saves.
+  const [busy, setBusy] = useState(false);
   if (made) {
     return (
       <button type="button" className="btn-secondary content-on-board" aria-label={W.onBoardLabel(title)} onClick={() => panel?.open(made.id)}>
@@ -43,7 +48,16 @@ function CardButton({
     );
   }
   return (
-    <button type="button" className="btn-secondary content-make" aria-label={W.makeCardLabel(title)} onClick={() => void make()}>
+    <button
+      type="button"
+      className="btn-secondary content-make"
+      aria-label={W.makeCardLabel(title)}
+      disabled={busy}
+      onClick={() => {
+        setBusy(true);
+        void make().finally(() => setBusy(false));
+      }}
+    >
       {W.makeCard}
     </button>
   );
@@ -74,6 +88,8 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    // A file this big isn't an export (hers is about 10 KB): never read it (review M3).
+    if (file.size > MAX_FILE_BYTES) return setMessage(W.notAnExport);
     let raw: unknown;
     try {
       raw = JSON.parse(await file.text());
@@ -81,13 +97,21 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
       return setMessage(W.notAnExport);
     }
     const read = readReelLabExport(raw, today);
-    if (!read.ok) return setMessage(W.notAnExport);
+    if (!read.ok) return setMessage(read.reason === "tooBig" ? W.tooBig : W.notAnExport);
+    // An older export (one left in Downloads, say) never replaces a newer import (review M3).
+    const here = lab?.exportedAt;
+    if (here && read.snapshot.exportedAt && read.snapshot.exportedAt < here) return setMessage(W.olderExport);
+    let made = 0;
     try {
       await importReelLab(read.snapshot);
+      if (read.posts.length) made = await importPlannerPosts(read.posts, today);
     } catch {
       return setMessage(W.importFailed);
     }
-    setMessage(W.imported(read.snapshot.briefs.length, read.snapshot.picks.length, read.skipped));
+    setMessage(
+      W.imported(read.snapshot.briefs.length, read.snapshot.picks.length, read.skipped) +
+        (read.posts.length ? W.plannerImported(read.posts.length, made) : ""),
+    );
     await onChanged();
   }
 

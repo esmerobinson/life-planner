@@ -34,7 +34,7 @@ export function CardLine({ card, today, showStage = false }: { card: ContentCard
       </span>,
     );
   }
-  if (card.from) parts.push(<span key="from" className="content-from">{W.fromReelLab}</span>);
+  if (card.from) parts.push(<span key="from" className="content-from">{card.from.kind === "planner" ? W.fromPlanner : W.fromReelLab}</span>);
   if (!parts.length) return null;
   return (
     <div className="strip-meta content-line">

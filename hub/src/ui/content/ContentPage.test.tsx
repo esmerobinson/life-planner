@@ -22,23 +22,27 @@ const user = () => userEvent.setup({ advanceTimers: () => undefined });
 const column = (name: RegExp) => screen.findByRole("region", { name });
 
 describe("the Content area's tabs", () => {
-  it("opens on the Board; Reel Lab, Posting schedule and To-dos & ideas are tabs; the tab goes in the URL and is remembered", async () => {
+  it("opens on Board & to-dos; Reel Lab and Posting schedule are tabs; the tab goes in the URL and is remembered", async () => {
     renderApp("/area/content", TODAY);
     const tabs = await screen.findByRole("tablist", { name: "Content" });
-    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board", "Reel Lab", "Posting schedule", "To-dos & ideas"]);
-    expect(within(tabs).getByRole("tab", { name: "Board" })).toHaveAttribute("aria-selected", "true");
+    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule"]);
+    expect(within(tabs).getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
     await user().click(within(tabs).getByRole("tab", { name: "Posting schedule" }));
     expect(currentUrl).toContain("tab=schedule");
     expect(await screen.findByRole("heading", { name: "Coming up" })).toBeInTheDocument();
     expect(localStorage.getItem("esmeworld.contentTab")).toBe("schedule");
   });
 
-  it("To-dos & ideas is the area page as before, under the same tabs", async () => {
+  it("the first tab shows the Board and her content to-dos together (Esme, 1 Dec); the old ?tab=todos opens it", async () => {
     await db.items.add({ id: "t1", kind: "task", title: "Pretend to-do", links: [], areaId: "content", priority: 2, status: "open", createdAt: TODAY, touchedAt: TODAY });
+    await db.content.put(card("lamp"));
     renderApp("/area/content?tab=todos", TODAY);
     expect(await screen.findByRole("checkbox", { name: /Pretend to-do/ })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "To-dos & ideas" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /^Idea, 1 card/ })).toHaveTextContent("Pretend lamp");
+    expect(screen.getByRole("heading", { name: "Content to-dos", level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
+    // One page title.
+    expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Content"]);
   });
 
   it("other areas have no tabs", async () => {
@@ -114,6 +118,8 @@ describe("the Board", () => {
     await user().click(within(panel).getByRole("button", { name: "Save" }));
     await waitFor(async () => expect(await db.items.get("post:lamp")).toBeTruthy());
     expect(await db.items.get("post:lamp")).toMatchObject({ title: "Post: Pretend lamp", pinnedDate: "2026-12-04", time: "18:00", areaId: "content", contentId: "lamp", status: "open" });
+    // Save closes the panel (Back): let that finish before opening it again.
+    await waitFor(() => expect(screen.queryByRole("complementary", { name: "Pretend lamp" })).toBeNull());
 
     await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
     panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
@@ -236,6 +242,32 @@ describe("Reel Lab", () => {
     const panel = await screen.findByRole("complementary", { name: "Pretend lamp build" });
     expect(panel).toHaveTextContent("From Reel Lab brief I-901");
    }, 20_000); // many steps: room for a busy machine
+
+  it("an export with Planner posts makes them Board cards, once (Esme, 1 Dec: keep both planners)", async () => {
+    renderApp("/area/content?tab=reellab", TODAY);
+    await screen.findByText("Nothing imported yet.");
+    const withPosts = { ...exportFile, posts: [{ id: "p000pretend1", title: "Pretend tarot box", status: "Filmed", date: "2026-12-04" }] };
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
+    await user().upload(input, new File([JSON.stringify(withPosts)], "esmeworld-export.json", { type: "application/json" }));
+    expect(await screen.findByText(/1 Planner post: 1 new card on the Board\./)).toBeInTheDocument();
+    expect((await db.content.get("rlp-p000pretend1")) as ContentCard).toMatchObject({ stage: "filmed", from: { kind: "planner", ref: "p000pretend1" } });
+    await user().upload(input, new File([JSON.stringify({ ...withPosts, exportedAt: "2026-12-01T11:00:00Z" })], "esmeworld-export.json", { type: "application/json" }));
+    expect(await screen.findByText(/1 Planner post: 0 new cards on the Board\./)).toBeInTheDocument();
+    await user().click(screen.getByRole("tab", { name: "Board & to-dos" }));
+    expect(await screen.findByRole("region", { name: /^Filmed, 1 card/ })).toHaveTextContent("From Reel Lab planner");
+  }, 20_000);
+
+  it("an older export than the one already here changes nothing (review M3)", async () => {
+    renderApp("/area/content?tab=reellab", TODAY);
+    await screen.findByText("Nothing imported yet.");
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
+    await user().upload(input, new File([JSON.stringify(exportFile)], "a.json", { type: "application/json" }));
+    await screen.findByText("Imported 1 brief and 1 starred reel.");
+    const older = { ...exportFile, exportedAt: "2026-11-30T10:00:00Z", briefs: [] };
+    await user().upload(input, new File([JSON.stringify(older)], "b.json", { type: "application/json" }));
+    expect(await screen.findByText("That export is older than the one already here. Nothing changed.")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Briefs" })).toHaveTextContent("Pretend lamp build");
+  });
 
   it("a file that isn't an export changes nothing", async () => {
     renderApp("/area/content?tab=reellab", TODAY);

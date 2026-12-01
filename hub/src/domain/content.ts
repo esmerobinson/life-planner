@@ -386,7 +386,32 @@ export function compact<T extends object>(row: T): T {
 /** The file the reel-lab exporter writes (LIB/tools/export_esmeworld.py): its format name. */
 export const REELLAB_FORMAT = "esmeworld-reellab";
 
-export type ReelLabImport = { ok: true; snapshot: ReelLabSnapshot; skipped: number } | { ok: false };
+/** One post from the Reel Lab artifact's Planner tab, as the export carries it (made into a Board card). */
+export interface PlannerPost {
+  /** The Planner's own doc id. */
+  id: string;
+  title: string;
+  stage: ContentStage;
+  date?: ISODate;
+  notes?: string;
+  hook?: string;
+}
+
+export type ReelLabImport =
+  | { ok: true; snapshot: ReelLabSnapshot; posts: PlannerPost[]; skipped: number }
+  | { ok: false; reason?: "tooBig" };
+
+/** The most a Planner export brings in at once. */
+export const MAX_PLANNER_POSTS = 300;
+/**
+ * The Reel Lab row's most, encoded as the sync request carries it (the Worker refuses rows over
+ * 1,000,000 bytes: review M2). Leaves room for the request's own fields.
+ */
+export const MAX_REELLAB_BYTES = 900_000;
+const PLANNER_ID = /^[A-Za-z0-9_-]{1,64}$/;
+
+/** A Planner post's card id: from the post's own, so it is never made twice, on any device. */
+export const plannerCardId = (postId: string) => `rlp-${postId}`;
 
 /**
  * Turns the reel-lab export file (already parsed JSON) into the Reel Lab row: every text trimmed
@@ -447,6 +472,25 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
       hook: str(p.hook, CONTENT_LIMITS.hook),
     }));
   }
+  const posts: PlannerPost[] = [];
+  const seenPosts = new Set<string>();
+  for (const p of Array.isArray(raw.posts) ? raw.posts : []) {
+    const id = isObj(p) && typeof p.id === "string" && PLANNER_ID.test(p.id) ? p.id : undefined;
+    const title = isObj(p) ? str(p.title, CONTENT_LIMITS.title) : undefined;
+    if (!isObj(p) || !id || !title || seenPosts.has(id) || posts.length >= MAX_PLANNER_POSTS) {
+      skipped++;
+      continue;
+    }
+    seenPosts.add(id);
+    posts.push(compact({
+      id,
+      title,
+      stage: stageOfBrief(typeof p.status === "string" ? p.status : "idea"),
+      date: date(p.date),
+      notes: str(p.notes, CONTENT_LIMITS.notes - CONTENT_LIMITS.hook - 10),
+      hook: str(p.hook, CONTENT_LIMITS.hook),
+    }));
+  }
   const snapshot: ReelLabSnapshot = compact({
     id: REELLAB_ID,
     kind: "reellab" as const,
@@ -457,7 +501,20 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
     briefs,
     picks,
   });
-  return { ok: true, snapshot, skipped };
+  if (new TextEncoder().encode(JSON.stringify(JSON.stringify(snapshot))).length > MAX_REELLAB_BYTES) return { ok: false, reason: "tooBig" };
+  return { ok: true, snapshot, posts, skipped };
+}
+
+/** The card a Planner post becomes: its stage and day, its hook and notes as the card's notes. */
+export function cardFromPlannerPost(p: PlannerPost): CardFromReelLab & { id: string } {
+  return compact({
+    id: plannerCardId(p.id),
+    title: p.title,
+    stage: p.stage,
+    postDate: p.date,
+    notes: [p.hook && `Hook: ${p.hook}`, p.notes].filter(Boolean).join("\n") || undefined,
+    from: { kind: "planner" as const, ref: p.id },
+  });
 }
 
 /** A new card from Reel Lab (Make it a card): what it starts with. */

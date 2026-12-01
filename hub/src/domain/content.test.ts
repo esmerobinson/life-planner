@@ -1,6 +1,6 @@
 import { GOOD_CARD, INVALID_CONTENT, VALID_CONTENT } from "../../../sync/shared/contentRows";
 import {
-  boardColumns, cardFromBrief, cardFromPick, lateCards, monthReview, postedLog, readReelLabExport, scheduleWeeks, shiftMonth,
+  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, plannerCardId, lateCards, monthReview, postedLog, readReelLabExport, scheduleWeeks, shiftMonth,
   stageOfBrief, stagePatch, undatedScheduled, unplannedCards, validContent, type ContentCard,
 } from "./content";
 
@@ -189,5 +189,45 @@ describe("Reel Lab", () => {
       notes: "Projector",
     });
     expect(cardFromPick({ code: "PRETEND02" }).title).toBe("PRETEND02");
+  });
+
+  it("reads the Planner's posts when the export has them: tidied, duplicates and unusable ones left out", () => {
+    const r = readReelLabExport(file({
+      posts: [
+        { id: "p000pretend1", title: " Pretend tarot box ", status: "Filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess", pillar: "Make" },
+        { id: "p000pretend2", title: "Pretend gravy", status: "Idea", date: "" },
+        { id: "p000pretend1", title: "A repeat", status: "Idea" },
+        { id: "bad id!", title: "Pretend", status: "Idea" },
+        { id: "p000pretend3", title: "", status: "Idea" },
+      ],
+    }), today);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.posts).toEqual([
+      { id: "p000pretend1", title: "Pretend tarot box", stage: "filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess" },
+      { id: "p000pretend2", title: "Pretend gravy", stage: "idea" },
+    ]);
+    expect(r.skipped).toBe(6); // 3 from the briefs and picks above, 3 posts
+    // An export without posts (an older exporter) is fine.
+    const older = readReelLabExport(file(), today);
+    expect(older.ok && older.posts).toEqual([]);
+  });
+
+  it("a Planner post becomes a card with an id from the post's (so it is never made twice, on any device)", () => {
+    expect(plannerCardId("p000pretend1")).toBe("rlp-p000pretend1");
+    expect(cardFromPlannerPost({ id: "p000pretend1", title: "Pretend tarot box", stage: "filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess" })).toEqual({
+      id: "rlp-p000pretend1", title: "Pretend tarot box", stage: "filmed", postDate: "2026-12-04",
+      notes: "Hook: you won't guess\nBatch with the lamp", from: { kind: "planner", ref: "p000pretend1" },
+    });
+  });
+
+  it("refuses an export too big to sync as one row (review M2)", () => {
+    const big = Array.from({ length: 100 }, (_, i) => ({
+      id: `I-${i}`, title: "t".repeat(200), status: "idea", concept: "c".repeat(1200), postedUrl: `https://example.com/${"u".repeat(1900)}`,
+      formats: Array(12).fill("f".repeat(80)), inspiredBy: Array(8).fill("@".repeat(80)),
+    }));
+    const picks = Array.from({ length: 200 }, (_, i) => ({ code: `P${i}`, url: `https://example.com/${"u".repeat(1900)}`, premise: "p".repeat(600), take: "t".repeat(600) }));
+    const r = readReelLabExport(file({ briefs: big, picks }), today);
+    expect(r).toEqual({ ok: false, reason: "tooBig" });
   });
 });

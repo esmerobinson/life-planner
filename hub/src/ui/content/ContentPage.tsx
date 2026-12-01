@@ -10,8 +10,11 @@ import { ContentSchedule } from "./ContentSchedule";
 import { CONTENT_WORDS as W } from "./contentWords";
 import { ReelLabTab } from "./ReelLabTab";
 
-/** The Content area's tabs (Esme, 1 Dec 2026: Board, Reel Lab, Posting schedule), then its usual page. */
-export const CONTENT_TABS = ["board", "reellab", "schedule", "todos"] as const;
+/**
+ * The Content area's tabs (Esme, 1 Dec 2026): the Board with her content to-dos under it, Reel Lab,
+ * Posting schedule. ("todos", the separate tab of the first build, opens the first tab.)
+ */
+export const CONTENT_TABS = ["board", "reellab", "schedule"] as const;
 export type ContentTab = (typeof CONTENT_TABS)[number];
 
 /** The URL parameter naming the open tab (`?tab=schedule`), so a link or Back lands on it. */
@@ -20,11 +23,12 @@ export const TAB_PARAM = "tab";
 export const CONTENT_TAB_KEY = "esmeworld.contentTab";
 
 const isTab = (v: unknown): v is ContentTab => typeof v === "string" && (CONTENT_TABS as readonly string[]).includes(v);
+/** A tab from a link or this device's memory; the first build's "todos" is the first tab now. */
+const tabOf = (v: unknown): ContentTab | undefined => (v === "todos" ? "board" : isTab(v) ? v : undefined);
 
 function readTab(): ContentTab {
   try {
-    const v = localStorage.getItem(CONTENT_TAB_KEY);
-    return isTab(v) ? v : "board";
+    return tabOf(localStorage.getItem(CONTENT_TAB_KEY)) ?? "board";
   } catch {
     return "board";
   }
@@ -41,10 +45,10 @@ function saveTab(tab: ContentTab) {
 const tabId = (t: ContentTab) => `content-tab-${t}`;
 const panelId = (t: ContentTab) => `content-panel-${t}`;
 
-/** The tab that takes the focus once the row is drawn again (the To-dos tab draws the area page). */
+/** The tab that takes the focus once the row is drawn again. */
 let focusNext: ContentTab | null = null;
 
-/** Board | Reel Lab | Posting schedule | To-dos & ideas: Home's tab row (the app's pressed pills), arrow keys move along. */
+/** Board & to-dos | Reel Lab | Posting schedule: Home's tab row (the app's pressed pills), arrow keys move along. */
 function ContentTabList({ tab, onChoose }: { tab: ContentTab; onChoose: (t: ContentTab) => void }) {
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -84,20 +88,20 @@ function ContentTabList({ tab, onChoose }: { tab: ContentTab; onChoose: (t: Cont
 }
 
 /**
- * The Content area page (content planning, 1 Dec 2026): Board, Reel Lab and Posting schedule, then
- * To-dos (the area page every area has). The Board and the Schedule show the SAME cards: a post
- * day set on either puts the card on the Schedule. The tab is in the URL (?tab=) and remembered on
- * this device.
+ * The Content area page (content planning, 1 Dec 2026): Board & to-dos (the Board, then the area
+ * page every area has: her content to-dos, ideas, habits, goals), Reel Lab and Posting schedule.
+ * The Board and the Schedule show the SAME cards: a post day set on either puts the card on the
+ * Schedule. The tab is in the URL (?tab=) and remembered on this device.
  */
 export function ContentPage({ today }: { today: ISODate }) {
   const [params, setParams] = useSearchParams();
   const fromUrl = params.get(TAB_PARAM);
-  const tab: ContentTab = isTab(fromUrl) ? fromUrl : readTab();
+  const tab: ContentTab = tabOf(fromUrl) ?? readTab();
   const { cards, refresh, loaded, error } = useHubData(today);
   const shell = useContext(ShellContext);
-  // The shell's Add opens as a to-do in Content here, as on the area page's All view (the To-dos
-  // tab is that page and sets its own). Cards are added on the Board ("Add idea").
-  useAddDefaults("task", tab === "todos" ? undefined : "content");
+  // The shell's Add opens as a to-do in Content here, as on the area page's All view (the first tab
+  // shows that page under the Board, and it sets its own). Cards are added on the Board ("Add idea").
+  useAddDefaults("task", tab === "board" ? undefined : "content");
 
   function choose(t: ContentTab) {
     saveTab(t);
@@ -111,17 +115,19 @@ export function ContentPage({ today }: { today: ISODate }) {
     await shell?.refresh();
   }
 
-  const tabs = <ContentTabList tab={tab} onChoose={choose} />;
-  if (tab === "todos") return <AreaPage today={today} tabs={tabs} panelId={panelId("todos")} tabLabelledBy={tabId("todos")} />;
   return (
     <section className="area-page content-page">
       <h1>{W.tabList}</h1>
-      {tabs}
+      <ContentTabList tab={tab} onChoose={choose} />
       <div role="tabpanel" id={panelId(tab)} aria-labelledby={tabId(tab)} className="content-panel">
         {error ? (
           <p>{error}</p>
         ) : !loaded ? null : tab === "board" ? (
-          <ContentBoard cards={cards} today={today} onChanged={changed} />
+          // The Board on top, her content to-dos below (Esme, 1 Dec 2026); stacked at every width.
+          <div className="content-board-and-todos">
+            <ContentBoard cards={cards} today={today} onChanged={changed} />
+            <AreaPage today={today} embedded={W.todosHeading} />
+          </div>
         ) : tab === "schedule" ? (
           <ContentSchedule cards={cards} today={today} onChanged={changed} />
         ) : (

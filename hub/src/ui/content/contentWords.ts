@@ -8,7 +8,9 @@ import type { ISODate } from "../../domain/types";
  */
 export const CONTENT_WORDS = {
   // The tabs on the Content area page (her three, then the area's usual page)
-  tabs: { board: "Board", reellab: "Reel Lab", schedule: "Posting schedule", todos: "To-dos & ideas" },
+  tabs: { board: "Board & to-dos", reellab: "Reel Lab", schedule: "Posting schedule" },
+  /** Under the Board on the first tab: the Content area page (her content to-dos, ideas, habits, goals). */
+  todosHeading: "Content to-dos",
   tabList: "Content",
   /** The Board's columns. */
   stages: {
@@ -42,6 +44,7 @@ export const CONTENT_WORDS = {
   postedLine: (date: ISODate, today: ISODate) => `Posted ${dayLabel(date, today)}`,
   late: (days: number) => `${days} ${days === 1 ? "day" : "days"} late`,
   fromReelLab: "From Reel Lab",
+  fromPlanner: "From Reel Lab planner",
   /** For screen readers on the Board: "Filmed column, 3 cards". */
   columnLabel: (stage: string, n: number) => `${stage}, ${n} ${n === 1 ? "card" : "cards"}`,
   // The Posting schedule
@@ -90,6 +93,7 @@ export const CONTENT_WORDS = {
   noTodos: "No to-dos yet.",
   fromBrief: (id: string) => `From Reel Lab brief ${id}`,
   fromPick: (code: string) => `From starred reel ${code}`,
+  fromPlannerPanel: "From Reel Lab planner (made once; later changes there don't come across yet)",
   openBoard: "Open the Reel Lab board",
   // Reel Lab
   reelLabIntro: "Your briefs and starred reels from Reel Lab. Make one a card to put it on the Board.",
@@ -97,7 +101,12 @@ export const CONTENT_WORDS = {
   importHelp: "Choose esmeworld-export.json from your video-library folder (made by /reel-lab).",
   imported: (briefs: number, picks: number, skipped: number) =>
     `Imported ${briefs} ${briefs === 1 ? "brief" : "briefs"} and ${picks} starred ${picks === 1 ? "reel" : "reels"}${skipped ? ` (${skipped} left out)` : ""}.`,
+  /** After the line above, when the export carried Planner posts. */
+  plannerImported: (posts: number, made: number) =>
+    ` ${posts} Planner ${posts === 1 ? "post" : "posts"}: ${made} new ${made === 1 ? "card" : "cards"} on the Board.`,
   notAnExport: "That file isn't a Reel Lab export. Nothing changed.",
+  tooBig: "That export is too big to bring in. Nothing changed.",
+  olderExport: "That export is older than the one already here. Nothing changed.",
   importFailed: "The import didn't work. Nothing changed.",
   lastImported: (day: string) => `Last imported ${day}`,
   nothingImported: "Nothing imported yet.",

@@ -216,7 +216,7 @@ export function ContentCardPanel({
         <h2 className="form-full">{card.title}</h2>
         {card.from && (
           <p className="form-full strip-meta content-from">
-            {card.from.kind === "brief" ? W.fromBrief(card.from.ref) : W.fromPick(card.from.ref)}
+            {card.from.kind === "brief" ? W.fromBrief(card.from.ref) : card.from.kind === "pick" ? W.fromPick(card.from.ref) : W.fromPlannerPanel}
             {boardUrl && (
               <>
                 {" · "}

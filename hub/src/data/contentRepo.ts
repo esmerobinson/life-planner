@@ -12,8 +12,8 @@
 import { db } from "./db";
 import { newId } from "../domain/ids";
 import {
-  compact, CONTENT_LIMITS, isLiveCard, REELLAB_ID, stagePatch,
-  type ContentCard, type ContentRow, type ContentStage, type ReelLabSnapshot,
+  cardFromPlannerPost, compact, CONTENT_LIMITS, isLiveCard, REELLAB_ID, stagePatch,
+  type ContentCard, type PlannerPost, type ContentRow, type ContentStage, type ReelLabSnapshot,
 } from "../domain/content";
 import type { ISODate, Item } from "../domain/types";
 
@@ -292,8 +292,28 @@ export function cardFrom(cards: readonly ContentCard[], kind: NonNullable<Conten
   return cards.find((c) => c.status === "on" && c.from?.kind === kind && c.from.ref === ref);
 }
 
-/** Make it a card: a new card from a Reel Lab brief or reel, unless one is on the Board already. */
+/** Make it a card: a new card from a Reel Lab brief or reel, unless one is on the Board already (one transaction: review M4). */
 export async function makeCardFrom(input: CardInput & { from: NonNullable<ContentCard["from"]> }, today: ISODate): Promise<ContentCard> {
-  const there = cardFrom(await listCards(), input.from.kind, input.from.ref);
-  return there ?? createCard(input, today);
+  return db.transaction("rw", db.content, db.items, async () => {
+    const there = cardFrom(await listCards(), input.from.kind, input.from.ref);
+    return there ?? createCard(input, today);
+  });
+}
+
+/**
+ * The Reel Lab artifact's Planner posts (Esme, 1 Dec 2026: keep both planners): each becomes a Board
+ * card "From Reel Lab planner", its id from the post's, so it is made once (on any device). One way
+ * for now: a card already made (edited, or in the Bin) is left as it is. Returns how many were new.
+ */
+export async function importPlannerPosts(posts: readonly PlannerPost[], today: ISODate): Promise<number> {
+  return db.transaction("rw", db.content, db.items, async () => {
+    let made = 0;
+    for (const p of posts) {
+      const input = cardFromPlannerPost(p);
+      if (await db.content.get(input.id)) continue;
+      await createCard(input, today);
+      made++;
+    }
+    return made;
+  });
 }
