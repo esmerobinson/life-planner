@@ -6,6 +6,10 @@
 // with the UUID version (8, "custom") and RFC variant bits set. A day of her challenge is
 // `day` + "<challenge id>:<date>", version 1: one row per day, its note overwritten in place.
 // (`habit` and `tally` ids are only worked out to clean up what an earlier build made.)
+//
+// Oliver's to-dos (todos.ts) use the same rule the other way round: the Esmeworld to-do made
+// for one is `item` + its Together id (so two devices signed in make the same to-do, never two),
+// and a tick sent from here logs `done` + "<todo id>:<done_at>" in `todo_events`.
 
 export const TOGETHER_ID_PREFIX = "esmeworld-together-v1";
 
@@ -13,7 +17,7 @@ export const TOGETHER_ID_PREFIX = "esmeworld-together-v1";
  * What a Together id is for: one day of her challenge (`challenge_days`), or, only to clean up
  * what an earlier build made, one of the two habits or a day's tally.
  */
-export type TogetherIdKind = "day" | "habit" | "tally";
+export type TogetherIdKind = "day" | "habit" | "tally" | "item" | "done";
 
 export async function togetherId(kind: TogetherIdKind, id: string, version: number): Promise<string> {
   const input = new TextEncoder().encode(`${TOGETHER_ID_PREFIX}:${kind}:${id}:${version}`);

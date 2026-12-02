@@ -2,8 +2,9 @@
 // check-in days in her existing Together challenge ("BPD research", renamed once to "Mental
 // Health Work"; challenge brief, Esme 2026-11-09): one `challenge_days` row per day, its note
 // holding both parts (journalNotes.ts). Each row counts towards the challenge exactly like a
-// "Log today" she made by hand. Nothing else goes: no to-dos, no habits. One way only: nothing is
-// read back except her couple id and which challenge is hers.
+// "Log today" she made by hand. None of her own to-dos or habits go. The one thing read back:
+// the to-dos Oliver gives her (todos.ts, Esme 2026-12-01), which come into her Inbox, and whose
+// ticks go both ways (only `done_at` is ever written to one of them).
 //
 // Sending is manual (Esme, 2026-11-09): only "Send now" sends (mode "send"). Every day up to and
 // including today with anything new or changed goes at once, with her answers and research
@@ -26,7 +27,7 @@
 //   the box), the rest goes on. A 401: one refresh is tried; if that fails too, or a refresh is
 //   refused, stop, forget the tokens and ask her to sign in again. Nothing else is affected.
 // - What an earlier build made (two habit to-dos and their tallies) is marked deleted once, then
-//   forgotten. To-dos are never written otherwise.
+//   forgotten. To-dos are never made or deleted; only Oliver's to-dos' `done_at` (todos.ts).
 
 import { db as appDb, type HubDB } from "../data/db";
 import { listDayLogs, readSharePrivate } from "../data/repo";
@@ -40,6 +41,7 @@ import type { JournalKey } from "../journal/crypto";
 import { loadJournalKey } from "../journal/keyStore";
 import { coupleOf, normaliseTogetherUrl, refreshSession, rest, signInWithPassword, validTogetherUrl, type CallResult, type Fetch } from "./client";
 import { togetherId } from "./ids";
+import { SYNC_OLIVER_TODOS, syncOliverTodos, type TodoLink, type TodoSummary } from "./todos";
 import { dayNote, exerciseTitlesKeeping, PART_HEADINGS, PART_SUMMARY, PARTS, readJournalDays, type DayNote, type DayNotes, type JournalDays, type Part } from "./journalNotes";
 import {
   readAuth, readSent, saveSent, TOGETHER_META, TOGETHER_SENT_META, withTogetherLock,
@@ -88,6 +90,8 @@ export interface SendEnv {
   batchPauseMs?: number;
   /** The daily log's two challenges (routineChallenges.ts); default SEND_ROUTINE_CHALLENGES. */
   routineChallenges?: boolean;
+  /** Oliver's to-dos (todos.ts); default SYNC_OLIVER_TODOS. */
+  oliverTodos?: boolean;
 }
 
 class Stop extends Error {
@@ -363,6 +367,15 @@ async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
     }
     // What an earlier build made (habits, tallies) is marked deleted, once; needs no journal key.
     await cleanUpHabits(ctx);
+    // Oliver's to-dos (todos.ts): read, brought in, ticks both ways. Every run, press or not
+    // (a tick is hers to send, not her words); needs no journal key or challenge.
+    if (env.oliverTodos ?? SYNC_OLIVER_TODOS.on) {
+      const remoteWins = await restoreHold(db, sent, now());
+      ctx.todos = await syncOliverTodos(ctx.todoLink(), { retryRefused: env.retryRefused, remoteWins }).catch((e: unknown) => {
+        if (e instanceof Stop) throw e;
+        return null; // a fault here never stops her journal days
+      });
+    }
     // Her challenge is looked up (and renamed) only on a press; a hide needs only days sent before.
     const challengeId = ctx.mode === "send" ? await findChallenge(ctx) : (sent.challenge?.id ?? null);
     if (!challengeId) return done(false);
@@ -417,6 +430,8 @@ class Ctx {
     return this.env.mode ?? "send";
   }
   challengeId = "";
+  /** What Oliver's to-dos did this run (null: a fault; undefined: didn't run). */
+  todos?: TodoSummary | null;
   private refreshedAfter401 = false;
   constructor(
     readonly db: HubDB,
@@ -440,6 +455,17 @@ class Ctx {
 
   save(): Promise<void> {
     return saveSent(this.db, this.sent);
+  }
+
+  /** What Oliver's to-dos need: her ids, the clock and this run's requests. */
+  todoLink(): TodoLink {
+    return {
+      db: this.db,
+      userId: this.auth.userId,
+      coupleId: this.auth.coupleId,
+      now: () => this.now(),
+      call: (method, path, body, prefer) => this.call(method, path, body, prefer),
+    };
   }
 
   async hash(text: string): Promise<string> {

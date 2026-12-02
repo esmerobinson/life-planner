@@ -8,6 +8,7 @@
 import { db as appDb } from "../data/db";
 import { sendToTogether, type SendOutcome } from "./sender";
 import { readSent } from "./store";
+import { todosWanted } from "./todos";
 
 /** Automatic (hiding) runs on opening or coming back into view: at most this often (no storm). */
 export const HELD_RUN_GAP_MS = 60_000;
@@ -40,12 +41,14 @@ export class TogetherRunner {
     /**
      * An automatic (hiding) run is worth starting without a sync: something is in Together that a
      * tick made here could need hidden (a day sent with answers), or a hiding run stopped at its
-     * limit, or a stop with removing is unfinished.
+     * limit, or a stop with removing is unfinished, or Oliver's to-dos are due a read (todos.ts).
      */
     private readonly held: () => Promise<boolean> = async () => {
       const s = await readSent(appDb);
       if (!s) return false;
-      return s.backlog === true || s.removing === true || Object.values(s.days ?? {}).some((d) => d.live && Object.values(d.parts).includes("answers"));
+      if (s.backlog === true || s.removing === true || Object.values(s.days ?? {}).some((d) => d.live && Object.values(d.parts).includes("answers"))) return true;
+      // Oliver's to-dos: a read is due (every TODO_READ_GAP_MS), or a tick's event is waiting.
+      return todosWanted(appDb, Date.now());
     },
   ) {}
 

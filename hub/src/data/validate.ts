@@ -72,6 +72,7 @@ export function validItem(r: unknown): r is Item {
         r.doneDates.every((d) => isStr(d) && isValidISODate(d)))) &&
     optStamp(r.updatedAt) &&
     validSource(r.source) &&
+    validTogetherLink(r.together) &&
     // Sessions are checked for their shape only. What makes a project (a to-do that does not
     // repeat) is domain/projects.ts isProject: an older app version may turn a project into an
     // idea and keep its sessions, and that row must still apply here (fix round 1, I-3).
@@ -259,6 +260,12 @@ const optText = (v: unknown) => v === undefined || (isStr(v) && v.length <= MAX_
 function validGoalSource(v: unknown) {
   if (v === undefined) return true;
   return isObj(v) && v.kind === "obsidian" && isStr(v.key);
+}
+
+/** Absent, or `{ id }`: a Together to-do's id (at most 64 characters, nothing else in it). */
+function validTogetherLink(v: unknown) {
+  if (v === undefined) return true;
+  return isObj(v) && Object.keys(v).length === 1 && isStr(v.id) && v.id !== "" && v.id.length <= 64;
 }
 
 function validSource(v: unknown) {

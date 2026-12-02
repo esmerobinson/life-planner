@@ -64,7 +64,9 @@ it("the record asks for a hiding run without a sync: a day in Together with answ
   const { db } = await import("../data/db");
   const { saveSent } = await import("./store");
   const { emptyDb } = await import("./testKit");
+  const { SYNC_OLIVER_TODOS } = await import("./todos");
   await emptyDb();
+  SYNC_OLIVER_TODOS.on = false; // Oliver's to-dos ask for runs of their own (oliverTodosRunner.test.ts)
   const base = { userId: "u", since: "2026-11-01", salt: "s", refused: {} };
   const send = vi.fn(async () => ({ kind: "ok" as const, sent: 0, refused: 0 }));
   const check = async (rec: Record<string, unknown> | null) => {
