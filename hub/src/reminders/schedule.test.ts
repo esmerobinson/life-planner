@@ -293,13 +293,16 @@ describe("reviews", () => {
     ]);
   });
 
-  it("monthly on the last Sunday looks back on that month", () => {
-    const out = computeSchedule(
-      input({ now: { date: "2026-11-25", time: "12:00" }, settings: only({ monthly: { on: true, when: "last-sunday", time: "10:00" } }) }),
-    );
+  it("monthly on the last Sunday names the letter it opens (the month before: fix round 2, M1)", () => {
+    const settings = only({ monthly: { on: true, when: "last-sunday", time: "10:00" } });
+    const out = computeSchedule(input({ now: { date: "2026-11-25", time: "12:00" }, settings }));
     expect(out).toEqual([
-      { id: "monthly:2026-11-29", at: "2026-11-29T10:00", title: "November review", body: "Your month is ready to look back on.", path: "/journal/monthly-review" },
+      { id: "monthly:2026-11-29", at: "2026-11-29T10:00", title: "October review", body: "Your month is ready to look back on.", path: "/journal/monthly-review" },
     ]);
+    // October's letter already opened here: no reminder.
+    expect(computeSchedule(input({
+      now: { date: "2026-11-25", time: "12:00" }, settings, reviewsDone: { weeks: new Set(), months: new Set(["2026-10"]) },
+    }))).toEqual([]);
   });
 
   it("monthly: skipped once that month is reviewed", () => {

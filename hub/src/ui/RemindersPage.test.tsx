@@ -58,7 +58,7 @@ describe("Reminders page (4A, a simple list)", () => {
     // The workbook card (2 Dec 2026): on, at 6pm, with its words.
     expect(screen.getByLabelText("Workbook card time")).toHaveValue("18:00");
     expect(screen.getByRole("button", { name: "Workbook card: On" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("“Mental health exercise: Your workbook card is waiting.”")).toBeInTheDocument();
+    expect(screen.getByText("“Esmeworld: Your card is waiting.”")).toBeInTheDocument();
     expect(screen.getByLabelText("Weekly review day")).toHaveValue("sun");
     expect(screen.getByLabelText("Monthly review day")).toHaveValue("first");
     expect(screen.getByRole("button", { name: "Morning pages: On" })).toHaveAttribute("aria-pressed", "true");

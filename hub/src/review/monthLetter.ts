@@ -59,7 +59,7 @@ export interface MonthLetterFacts {
   goals: { reached: { id: string; title: string }[]; going: { id: string; title: string; n: number; of: number }[] };
   /** Null while the journal is locked here. */
   journal: {
-    /** Days with Mental health work: a card done (or tracker day), or a weekly review done. */
+    /** Days with Mental health work: a card done (or tracker day), a weekly review or a month's reflections done. */
     mentalHealthDays: ISODate[];
     /** Workbook cards done (one per card per day). */
     cards: number;
@@ -163,9 +163,11 @@ export function monthLetterFacts(input: MonthLetterInput): MonthLetterFacts {
   let j: MonthLetterFacts["journal"] = null;
   if (journal) {
     const cards = journal.exercise.filter((e) => within(e.date));
+    // Weekly reviews only (a month's reflections are Mental health work, never a "weekly review").
     const reviews = [...(journal.reviews ?? [])].filter(within);
+    const reflected = (journal.monthReviews ?? []).map((m) => m.day).filter(within);
     j = {
-      mentalHealthDays: [...new Set([...cards.map((e) => e.date), ...reviews])].sort(),
+      mentalHealthDays: [...new Set([...cards.map((e) => e.date), ...reviews, ...reflected])].sort(),
       cards: cards.length,
       weeklyReviews: reviews.length,
       chapters: journal.chapters.filter((c) => within(c.doneOn)).length,

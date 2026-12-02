@@ -303,9 +303,15 @@ export async function reviewWeekDone(jk: JournalKey, monday: ISODate): Promise<b
  * weekly reviews themselves, together/journalNotes.ts), so a reflection never adds a Together day.
  */
 export async function reviewDoneDays(jk: JournalKey): Promise<Set<ISODate>> {
+  const out = await weeklyReviewDoneDays(jk);
+  for (const m of await monthReflectionsDone(jk)) out.add(m.day);
+  return out;
+}
+
+/** The days a WEEKLY review was done (either kind), one per week: never a month's reflections (fix round 2, I1). */
+export async function weeklyReviewDoneDays(jk: JournalKey): Promise<Set<ISODate>> {
   const out = new Set<ISODate>();
   for (const w of await listReviewWeeks(jk)) if (w.day) out.add(w.day);
-  for (const m of await monthReflectionsDone(jk)) out.add(m.day);
   return out;
 }
 

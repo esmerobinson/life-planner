@@ -139,7 +139,7 @@ for (const width of [390, 1280]) {
   test(`the workbook card reminder: on at 6pm, can be moved and turned off (${width}px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/reminders");
-    await expect(page.getByText("“Mental health exercise: Your workbook card is waiting.”")).toBeVisible();
+    await expect(page.getByText("“Esmeworld: Your card is waiting.”")).toBeVisible();
     await expect(page.getByLabel("Workbook card time")).toHaveValue("18:00");
     await page.getByLabel("Workbook card time").fill("19:30");
     await page.getByRole("button", { name: "Workbook card: On" }).click();

@@ -11,7 +11,7 @@ import { saveReminderSettings } from "./settings";
 
 // The workbook card reminder (Esme's brief, 2 Dec 2026): the Due Worker can't read the sealed
 // journal, so THIS device checks, at 6pm by default (a setting), whether today's Mental health
-// exercise is done, and if not the Mac shows "Your workbook card is waiting". Gone once done; off
+// exercise is done, and if not the Mac shows "Your card is waiting" (a neutral banner: fix round 2). Gone once done; off
 // in settings. Only titles and app paths cross the bridge, never journal text. Fictional data.
 
 const WED = "2026-11-04";
@@ -54,7 +54,7 @@ describe("the schedule (pure)", () => {
 
   it("today's card not done: a gentle reminder at her time, opening the exercise; done: none", () => {
     expect(remindersOn(input(), WED)).toEqual([
-      { id: `exercise:${WED}`, at: `${WED}T18:00`, title: "Mental health exercise", body: "Your workbook card is waiting.", path: "/journal/exercise" },
+      { id: `exercise:${WED}`, at: `${WED}T18:00`, title: "Esmeworld", body: "Your card is waiting.", path: "/journal/exercise" },
     ]);
     expect(remindersOn(input({ exerciseDone: new Set([WED]) }), WED)).toEqual([]);
     expect(remindersOn(input({ settings: onlyExercise({ time: "21:15" }) }), WED)[0]!.at).toBe(`${WED}T21:15`);
@@ -88,7 +88,7 @@ describe("on the Mac (the bridge)", () => {
     expect(first.reminders!.map((r) => r.id)).toEqual(expect.arrayContaining([`exercise:${WED}`]));
     expect(first.keepToday).toContain(`exercise:${WED}`);
     expect(first.reminders!.find((r) => r.id === `exercise:${WED}`)).toEqual({
-      id: `exercise:${WED}`, at: `${WED}T18:00`, title: "Mental health exercise", body: "Your workbook card is waiting.", path: "/journal/exercise",
+      id: `exercise:${WED}`, at: `${WED}T18:00`, title: "Esmeworld", body: "Your card is waiting.", path: "/journal/exercise",
     });
 
     // She does today's card: today's reminder goes (pending and, if shown, from Notification Center).

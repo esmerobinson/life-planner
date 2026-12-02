@@ -27,7 +27,7 @@ export interface JournalFacts {
   checkins: ReadonlySet<ISODate>;
   /** Exercise cards done (or tracker days logged): one per card per day. */
   exercise: readonly { date: ISODate; card: string }[];
-  /** Days with a weekly review (or a month's reflections) done: Mental health work, counted as exercise days (Esme, 16 Nov and 2 Dec 2026). */
+  /** Days with a weekly review done: Mental health work, counted as exercise days (Esme, 16 Nov 2026). Never a month's reflections. */
   reviews?: ReadonlySet<ISODate>;
   /** Months with done reflections and the day each was done: monthly reviews (Esme, 2 Dec 2026). */
   monthReviews?: readonly { month: string; day: ISODate }[];
@@ -286,7 +286,9 @@ export function counters(input: EarningInput): Counters {
     ...sessions,
     ...items.filter(kept).flatMap((it) => (it.sessions ?? []).map((s) => s.doneOn)),
     ...input.todayDone.filter(after),
-    ...(journal ? [...journal.morning, ...journal.checkins, ...journal.exercise.map((e) => e.date), ...(journal.reviews ?? [])].filter(after) : []),
+    ...(journal
+      ? [...journal.morning, ...journal.checkins, ...journal.exercise.map((e) => e.date), ...(journal.reviews ?? []), ...(journal.monthReviews ?? []).map((m) => m.day)].filter(after)
+      : []),
   ].filter((d): d is ISODate => after(d) && d <= today));
   set("returns", gaps(days([start, ...active]), 3));
   for (const month of new Set(active.map((d) => MONTHS[Number(d.slice(5, 7)) - 1]!))) set(`month:${month}`, 1);

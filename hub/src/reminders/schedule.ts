@@ -208,8 +208,9 @@ export function remindersOn(input: Omit<ScheduleInput, "now" | "days">, day: ISO
     out.push({ id: `checkin:${day}`, at: at(s.checkin.time), title: "Daily check-in", body: "A few questions to close the day.", path: "/journal/check-in" });
   }
   // The workbook card: only "done or not" is known here, never what she wrote. Gone once it's done.
+  // A neutral banner (fix round 2): nothing on her screen says what it is about.
   if (s.exercise.on && !input.exerciseDone?.has(day)) {
-    out.push({ id: `exercise:${day}`, at: at(s.exercise.time), title: "Mental health exercise", body: "Your workbook card is waiting.", path: EXERCISE_PATH });
+    out.push({ id: `exercise:${day}`, at: at(s.exercise.time), title: "Esmeworld", body: "Your card is waiting.", path: EXERCISE_PATH });
   }
 
   if (s.todos.on) {
@@ -255,7 +256,9 @@ export function remindersOn(input: Omit<ScheduleInput, "now" | "days">, day: ISO
 
   if (s.monthly.on) {
     const isDay = s.monthly.when === "first" ? day.endsWith("-01") : day === lastSundayOf(day);
-    const month = s.monthly.when === "first" ? previousMonth(day) : day.slice(0, 7);
+    // The letter it opens is always the month before the reminder's day (the Monthly review tab opens
+    // last month's), so the name, the "done" check and the tap all mean that month (fix round 2, M1).
+    const month = previousMonth(day);
     if (isDay && !input.reviewsDone?.months.has(month)) {
       out.push({
         id: `monthly:${day}`,
