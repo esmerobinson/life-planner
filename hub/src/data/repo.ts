@@ -3,7 +3,7 @@ import { MAX_GOAL_NOTES, MAX_GOAL_TEXT, MAX_MONTH_GOALS, MAX_MONTH_LOG, MAX_MONT
 import { newId } from "../domain/ids";
 import { pictureIds, shownPictureIds } from "../domain/page";
 import { deferBinPhotos, noteRemovedPhotos, purgeAllowed, sweepIn } from "./photoPurge";
-import { COPIES_KEY, copyPictureIds } from "./restoreCopies";
+import { COPIES_KEY, picturesOf, splitCopiesFor } from "./restoreCopies";
 import { addDays, isValidISODate, mondayOf, monthOf } from "../domain/dates";
 import { plannedFromLastMonth } from "../domain/goalCounts";
 import { isHabit, validPerWeek, withDoneDate, withoutDoneDate } from "../domain/habits";
@@ -919,12 +919,20 @@ export async function emptyBin(today: ISODate, only?: { items: string[]; goals: 
     if (goalTombs.length) await db.goals.bulkPut(goalTombs);
     const rows = new Set([...bin.map((i) => i.id), ...goals.map((g) => g.id)]);
     const gone = bin.flatMap((i) => i.didPhotosGone ?? []);
+    // Their older copies from a backup go too (bug #50 fix round 1, I2): none of her words stay,
+    // and their pictures go through the same purge as the rows' own.
+    const copies = splitCopiesFor((await db.syncMeta.get(COPIES_KEY))?.value, rows);
+    if (copies.gone.length) {
+      if (copies.keep.length) await db.syncMeta.put({ key: COPIES_KEY, value: copies.keep });
+      else await db.syncMeta.delete(COPIES_KEY);
+    }
+    const shownByCopies = copies.gone.flatMap(picturesOf);
     if (!(await purgeAllowed())) {
       // Sync set up and not caught up yet this session: the photos wait (re-review RM1).
-      await deferBinPhotos(rows, [...[...bin, ...goals].flatMap(shownPictureIds), ...gone]);
+      await deferBinPhotos(rows, [...[...bin, ...goals].flatMap(shownPictureIds), ...shownByCopies, ...gone]);
       return tombs.length + goalTombs.length + meetings.length;
     }
-    await purgePictures([...bin, ...goals].flatMap(shownPictureIds));
+    await purgePictures([...[...bin, ...goals].flatMap(shownPictureIds), ...shownByCopies]);
     // Photos removed earlier from what was just emptied go too, grace period or not (review I1),
     // with the ones its notes list as removed (on any device).
     await sweepIn(Date.now(), rows, gone);
@@ -1023,7 +1031,6 @@ async function purgePictures(ids: string[]): Promise<void> {
   const stillShown = new Set<string>();
   await db.items.each((i) => shownPictureIds(i).forEach((id) => stillShown.add(id)));
   await db.goals.each((g) => shownPictureIds(g).forEach((id) => stillShown.add(id)));
-  for (const id of copyPictureIds(await db.syncMeta.get(COPIES_KEY))) stillShown.add(id); // an older copy from a backup (bug #50)
   const tombs: FileRow[] = [];
   for (const id of gone) {
     if (stillShown.has(id)) continue;

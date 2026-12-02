@@ -1,79 +1,183 @@
 // Bug #50: an "Older copy from your backup" (data/restoreCopies.ts), shown like the journal's
-// "Earlier version" lines: read-only, under a plain line saying what it is, so nothing she wrote
-// is out of reach. Use this copy / Remove this copy. In a to-do's or goal's panel (its own
-// copies) and on the Backup page (every copy, the only place a copy of an emptied to-do shows).
+// "Earlier version" lines: read-only, under a plain line saying what it is and when it was kept,
+// so nothing she wrote is out of reach. In a to-do's or goal's panel (its own copies) and on the
+// Backup page (every copy, the only place a copy of an emptied to-do shows).
+// Fix round 1 (review I3): each copy says what the to-do or goal is like NOW. In the Bin: no Use,
+// "Restore from Bin first" instead. Emptied: no Use. Changed since the copy was kept: said. A
+// picture emptied since shows as "no longer available". Rows waiting for an app update (their
+// synced copy can't be read yet) are shown too, with "Send this device's version".
 // PLACEHOLDER look (CLAUDE.md art direction): magenta dashed outline, system font
 // (styles/restoreCopies.css). Wording is provisional too (Esme's call).
 
 import Dexie from "dexie";
-import { useCallback, useEffect, useState } from "react";
-import { COPY_LABEL, listRestoreCopies, removeRestoreCopy, applyRestoreCopy, type HeldTable, type RestoreCopy } from "../data/restoreCopies";
+import { Fragment, useCallback, useEffect, useState } from "react";
+import { db } from "../data/db";
+import { restoreFromBin, restoreGoalFromBin } from "../data/repo";
+import {
+  applyRestoreCopy, COPY_LABEL, listRestoreCopies, picturesOf, releaseHeld, removeRestoreCopy, waitingForUpdate,
+  type HeldTable, type RestoreCopy,
+} from "../data/restoreCopies";
+import { pictureIds } from "../domain/page";
+import type { FileRow, ISODate } from "../domain/types";
 import { whenWritten } from "./journal/ResponseView";
 
 export const USE_COPY = "Use this copy";
 export const REMOVE_COPY = "Remove this copy";
+export const RESTORE_FIRST = "Restore from Bin first";
+export const SEND_MINE = "Send this device's version";
 export const COPY_NOT_SAVED = "That copy could not be used. Nothing was changed.";
 /** Over the Backup page's list. */
 export const COPIES_HEADING = "Older copies from your backup";
+export const WAITING_HEADING = "Waiting for an app update";
+export const PICTURE_SHOWN = "[Picture]";
+export const PICTURE_GONE = "[Picture no longer available]";
+
+const noun = (t: HeldTable) => (t === "items" ? "to-do" : "goal");
+export const inBinLine = (t: HeldTable) => `This ${noun(t)} is in the Bin. Restore it from the Bin before using this copy.`;
+export const emptiedLine = (t: HeldTable) => `This ${noun(t)} was emptied from the Bin, so this copy can't be used. You can still read it.`;
+export const changedLine = (t: HeldTable) => `This ${noun(t)} has changed since this copy was kept.`;
+export const waitingLine = (t: HeldTable) =>
+  `This ${noun(t)} isn't syncing yet: its synced version comes from a newer version of the app. Update the app to settle it, or send this device's version (it replaces the newer one).`;
 
 const STATUS_WORDS: Record<string, string> = {
   open: "Open", done: "Done", archived: "Archived", deleted: "In the Bin", purged: "Emptied from the Bin",
 };
 
-/** Every copy (or one row's), re-read whenever anything is stored. */
-function useCopies(only?: { table: HeldTable; id: string }) {
-  const [copies, setCopies] = useState<RestoreCopy[]>([]);
+interface Live {
+  copies: RestoreCopy[];
+  /** The to-do or goal as it is now, per copy key. */
+  now: Map<string, { status?: string; updatedAt?: number; title?: string } | undefined>;
+  /** Picture ids the copies show that are gone (emptied, or not on this device). */
+  gone: Set<string>;
+  waiting: { table: HeldTable; id: string; title?: string }[];
+}
+
+/** Every copy (or one row's), and the rows waiting for an update, re-read whenever anything is stored. */
+function useLive(only?: { table: HeldTable; id: string }): Live {
+  const [live, setLive] = useState<Live>({ copies: [], now: new Map(), gone: new Set(), waiting: [] });
   const table = only?.table;
   const id = only?.id;
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<Live> => {
     const all = await listRestoreCopies();
-    return table ? all.filter((c) => c.table === table && c.id === id) : all;
+    const copies = table ? all.filter((c) => c.table === table && c.id === id) : all;
+    const now = new Map<string, { status?: string; updatedAt?: number } | undefined>();
+    const gone = new Set<string>();
+    for (const c of copies) {
+      now.set(c.key, (await db.table(c.table).get(c.id)) as { status?: string; updatedAt?: number } | undefined);
+      for (const p of picturesOf(c)) {
+        const f = (await db.files.get(p)) as FileRow | undefined;
+        if (!f || f.status === "purged" || f.data === "") gone.add(p);
+      }
+    }
+    const waiting = [];
+    for (const w of await waitingForUpdate()) {
+      if (table && (w.table !== table || w.id !== id)) continue;
+      waiting.push({ ...w, title: ((await db.table(w.table).get(w.id)) as { title?: string } | undefined)?.title });
+    }
+    return { copies, now, gone, waiting };
   }, [table, id]);
   useEffect(() => {
-    let live = true;
-    const read = () => void load().then((c) => live && setCopies(c), () => undefined);
+    let on = true;
+    const read = () => void load().then((l) => on && setLive(l), () => undefined);
     read();
     Dexie.on.storagemutated.subscribe(read);
     return () => {
-      live = false;
+      on = false;
       Dexie.on.storagemutated.unsubscribe(read);
     };
   }, [load]);
-  return copies;
+  return live;
 }
 
-/** The copies of one to-do or goal, under its page. Nothing when there are none. */
-export function RestoreCopiesOf({ table, id, onChanged }: { table: HeldTable; id: string; onChanged?: () => Promise<void> | void }) {
-  const copies = useCopies({ table, id });
-  if (copies.length === 0) return null;
+interface Props {
+  today: ISODate;
+  onChanged?: () => Promise<void> | void;
+}
+
+/** The copies of one to-do or goal (and a waiting note), under its page. Nothing when there are none. */
+export function RestoreCopiesOf({ table, id, today, onChanged }: Props & { table: HeldTable; id: string }) {
+  const live = useLive({ table, id });
+  if (live.copies.length === 0 && live.waiting.length === 0) return null;
   return (
     <section className="restore-copies">
-      {copies.map((c) => (
-        <CopyView key={c.key} copy={c} onChanged={onChanged} />
+      {live.waiting.map((w) => (
+        <WaitingView key={w.id} table={w.table} id={w.id} />
+      ))}
+      {live.copies.map((c) => (
+        <CopyView key={c.key} copy={c} live={live} today={today} onChanged={onChanged} />
       ))}
     </section>
   );
 }
 
-/** Every copy, for the Backup page. Nothing when there are none. */
-export function RestoreCopiesList({ onChanged }: { onChanged?: () => Promise<void> | void }) {
-  const copies = useCopies();
-  if (copies.length === 0) return null;
+/** Every copy and every waiting row, for the Backup page. Nothing when there are none. */
+export function RestoreCopiesList({ today, onChanged }: Props) {
+  const live = useLive();
   return (
-    <section className="restore-copies">
-      <h2>{COPIES_HEADING}</h2>
-      {copies.map((c) => (
-        <CopyView key={c.key} copy={c} onChanged={onChanged} withTitle />
-      ))}
-    </section>
+    <>
+      {live.waiting.length > 0 && (
+        <section className="restore-copies">
+          <h2>{WAITING_HEADING}</h2>
+          {live.waiting.map((w) => (
+            <WaitingView key={`${w.table}:${w.id}`} table={w.table} id={w.id} title={w.title ?? ""} />
+          ))}
+        </section>
+      )}
+      {live.copies.length > 0 && (
+        <section className="restore-copies">
+          <h2>{COPIES_HEADING}</h2>
+          {live.copies.map((c) => (
+            <CopyView key={c.key} copy={c} live={live} today={today} onChanged={onChanged} withTitle />
+          ))}
+        </section>
+      )}
+    </>
   );
 }
 
-function CopyView({ copy, onChanged, withTitle }: { copy: RestoreCopy; onChanged?: () => Promise<void> | void; withTitle?: boolean }) {
+function WaitingView({ table, id, title }: { table: HeldTable; id: string; title?: string }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="restore-copy" role="group" aria-label={WAITING_HEADING}>
+      {title !== undefined && <p className="restore-copy-title">{title || "(no title)"}</p>}
+      <p>{waitingLine(table)}</p>
+      <div className="form-actions">
+        <button type="button" className="btn-secondary" disabled={busy} onClick={() => {
+          setBusy(true);
+          void releaseHeld(table, id).finally(() => setBusy(false));
+        }}>
+          {SEND_MINE}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Her notes as text, each picture line as "[Picture]" or "[Picture no longer available]". */
+function NotesText({ notes, gone }: { notes: string; gone: ReadonlySet<string> }) {
+  const lines = notes.split("\n");
+  return (
+    <p className="restore-copy-text">
+      {lines.map((line, i) => {
+        const ids = pictureIds(line);
+        const text = ids.length ? ids.map((p) => (gone.has(p) ? PICTURE_GONE : PICTURE_SHOWN)).join(" ") : line;
+        return (
+          <Fragment key={i}>
+            {i > 0 && "\n"}
+            {text}
+          </Fragment>
+        );
+      })}
+    </p>
+  );
+}
+
+function CopyView({ copy, live, today, onChanged, withTitle }: Props & { copy: RestoreCopy; live: Live; withTitle?: boolean }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const row = copy.row as { title?: string; status?: string; why?: string; notes?: string; did?: { note?: string }[] };
-  const label = `${COPY_LABEL[copy.from]} · ${whenWritten(copy.keptAt)}`;
+  const now = live.now.get(copy.key);
+  const label = `${COPY_LABEL[copy.from]} · kept ${whenWritten(copy.keptAt)}`;
   async function act(fn: () => Promise<void>) {
     if (busy) return;
     setBusy(true);
@@ -88,20 +192,34 @@ function CopyView({ copy, onChanged, withTitle }: { copy: RestoreCopy; onChanged
     }
   }
   const did = (row.did ?? []).map((d) => d.note).filter((n): n is string => typeof n === "string" && n.trim() !== "");
+  const inBin = now?.status === "deleted";
+  const emptied = now?.status === "purged";
+  const changed = !inBin && !emptied && typeof now?.updatedAt === "number" && now.updatedAt > copy.keptAt;
   return (
     <div className="restore-copy" role="group" aria-label={label}>
       <p className="restore-copy-label">{label}</p>
+      {inBin && <p>{inBinLine(copy.table)}</p>}
+      {emptied && <p>{emptiedLine(copy.table)}</p>}
+      {changed && <p>{changedLine(copy.table)}</p>}
       {(withTitle || row.title) && <p className="restore-copy-title">{row.title || "(no title)"}</p>}
       {row.status && STATUS_WORDS[row.status] && <p>{STATUS_WORDS[row.status]}</p>}
       {row.why && <p className="restore-copy-text">{row.why}</p>}
-      {row.notes && <p className="restore-copy-text">{row.notes}</p>}
+      {row.notes && <NotesText notes={row.notes} gone={live.gone} />}
       {did.map((n, i) => (
         <p key={i} className="restore-copy-text">{`What I did: ${n}`}</p>
       ))}
       <div className="form-actions">
-        <button type="button" disabled={busy} onClick={() => void act(() => applyRestoreCopy(copy.key))}>
-          {USE_COPY}
-        </button>
+        {inBin && (
+          <button type="button" disabled={busy} onClick={() => void act(() =>
+            copy.table === "items" ? restoreFromBin(copy.id, today) : restoreGoalFromBin(copy.id, today))}>
+            {RESTORE_FIRST}
+          </button>
+        )}
+        {!inBin && !emptied && (
+          <button type="button" disabled={busy} onClick={() => void act(() => applyRestoreCopy(copy.key))}>
+            {USE_COPY}
+          </button>
+        )}
         <button type="button" className="btn-secondary" disabled={busy} onClick={() => void act(() => removeRestoreCopy(copy.key))}>
           {REMOVE_COPY}
         </button>

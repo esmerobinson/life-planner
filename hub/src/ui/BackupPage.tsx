@@ -218,7 +218,7 @@ export function BackupPage({ today }: { today: ISODate }) {
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
 
-      <RestoreCopiesList onChanged={() => void shell?.refresh()} />
+      <RestoreCopiesList today={today} onChanged={() => void shell?.refresh()} />
 
       <details>
         <summary>Import from a file</summary>

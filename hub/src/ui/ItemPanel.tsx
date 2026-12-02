@@ -583,7 +583,7 @@ export function ItemPanel({
       )}
       <PageEditor value={notes.value} onChange={notes.set} onBlur={notes.flush} today={today} />
       <DidPanel item={item} today={today} onChanged={onChanged} />
-      <RestoreCopiesOf table="items" id={item.id} onChanged={onChanged} />
+      <RestoreCopiesOf table="items" id={item.id} today={today} onChanged={onChanged} />
       </div>
     </div>
   );

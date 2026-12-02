@@ -583,7 +583,7 @@ export function GoalPanel({
       <section>
         <h3 className="peek-sec">Notes</h3>
         <PageEditor value={notes.value} onChange={notes.set} onBlur={notes.flush} today={today} maxLength={MAX_GOAL_NOTES} />
-        <RestoreCopiesOf table="goals" id={goal.id} onChanged={onChanged} />
+        <RestoreCopiesOf table="goals" id={goal.id} today={today} onChanged={onChanged} />
       </section>
       {/* Delete goal: to the Bin (restorable there), after the same confirm step as Empty bin. */}
       {!asking ? (

@@ -29,7 +29,7 @@ import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
 import { retireCandidateForToken, writeAcceptedKeyWrap } from "../journal/keyStore";
 import { SYNC_TABLES, type HubDB, type SyncTable } from "../data/db";
-import { COPIES_KEY, copyPictureIds, HELD_TABLES, keepRestoreCopy, readHeld, sameRow, writeHeld, type Held, type HeldTable } from "../data/restoreCopies";
+import { HELD_TABLES, keepRestoreCopy, readHeld, sameRow, writeHeld, type Held, type HeldTable } from "../data/restoreCopies";
 import { ticksKey } from "../data/sessionTicks";
 
 /** The deployed sync server. The Sync page offers it when no address is saved (still editable). */
@@ -505,8 +505,11 @@ async function applyReply(
     // The rest (the server never had them) are sent from now on. One the server has but this
     // version can't read yet stays held (unsent) until an update reads it (retryQuarantine).
     if (!reply.hasMore && hold.held) {
+      // Only a copy that came in this pull counts (fix round 1, I4): a stale quarantine row from
+      // before never keeps a row held.
+      const waiting = hold.held.quarantined ?? {};
       for (const t of HELD_TABLES) {
-        for (const id of Object.keys(hold.held[t])) if (!(await db.quarantine.get([t, id]))) delete hold.held[t][id];
+        for (const id of Object.keys(hold.held[t])) if (!waiting[t]?.[id]) delete hold.held[t][id];
       }
       hold.dirty = true;
     }
@@ -558,6 +561,7 @@ async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[], 
   if (restored !== undefined && VALID_ROW[c.table]({ ...c.data, id: c.id, updatedAt: c.updatedAt })) {
     const table = c.table as HeldTable;
     delete hold!.held![table][c.id];
+    if (hold!.held!.quarantined?.[table]) delete hold!.held!.quarantined[table]![c.id];
     hold!.dirty = true;
     const mine = (await db.table(table).get(c.id)) as Item | Goal | undefined;
     if (mine && c.updatedAt > restored && mine.updatedAt !== restored) {
@@ -575,8 +579,13 @@ async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[], 
     }
   }
   const waiting = await db.pending.get([c.table, c.id]);
-  // A held row's unreadable copy goes to quarantine whatever waits here (her edit stays held, unsent).
+  // A held row's unreadable copy goes to quarantine whatever waits here: her edit stays held,
+  // unsent, marked as waiting for an app update (shown to her; she may send hers: releaseHeld).
   if (restored !== undefined && !VALID_ROW[c.table]({ ...c.data, id: c.id, updatedAt: c.updatedAt })) {
+    const t = c.table as HeldTable;
+    const flags = (hold!.held!.quarantined ??= {});
+    (flags[t] ??= {})[c.id] = true;
+    hold!.dirty = true;
     const q = await db.quarantine.get([c.table, c.id]);
     if (!q || q.updatedAt <= c.updatedAt) {
       await db.quarantine.put({
@@ -661,7 +670,6 @@ async function keepPicturesStillShown(db: HubDB, emptied: Map<string, { local: F
   };
   await db.items.each(note);
   await db.goals.each(note);
-  for (const id of copyPictureIds(await db.syncMeta.get(COPIES_KEY))) shown.add(id); // an older copy from a backup shows it (bug #50)
   for (const [id, { local, stamp }] of emptied) {
     if (!shown.has(id)) continue;
     // A later page brought a newer version of this picture: that one stands.
@@ -696,6 +704,9 @@ async function retryQuarantine(db: HubDB): Promise<number> {
     const hold: Hold = { held: await readHeld(db), dirty: false };
     for (const q of await db.quarantine.toArray()) {
       if (!isSyncTable(q.table)) continue; // kept for a later version that knows the table
+      // A held row settles only against a copy from a pull after the Replace (fix round 1, I4):
+      // an older quarantine row waits, untouched, until the hold ends.
+      if (hold.held && isHeldTable(q.table) && hold.held[q.table][q.id] !== undefined && !hold.held.quarantined?.[q.table]?.[q.id]) continue;
       const row = { ...q.data, id: q.id, updatedAt: q.updatedAt };
       if (!VALID_ROW[q.table](row)) continue; // still unreadable
       await db.quarantine.delete([q.table, q.id]);
