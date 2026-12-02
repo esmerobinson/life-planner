@@ -476,3 +476,43 @@ h2.journal-row-heading {
   image-rendering: pixelated;
   background: url("../assets/farm/fx-sparkle.png") 0 0 / 180px 60px no-repeat;
 }
+
+/* ---- The Repeating page (app design queue, 2026-11-17; Esme: "A is best option here").
+   Values copied from that mockup (app-queue.html):
+   1·2 A: seven day buttons always on each row, 28px circles, 12px 600 letters, --track when off
+   and the app's green (--bar-fill #98c293) when on, 4px apart, 6px under the title; Stop repeating
+   and Delete in a "…" menu (the Move-to menu's look, .pop-menu above).
+   1·3 A: "By area" / "This week" pressed pills (6px apart, 14px text). The week itself is Home's
+   This week view with only the repeats (homeTabs.css .week-*, copied from the same mockup). ---- */
+.day-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.day-buttons button.day-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}
+
+.day-buttons button.day-button[aria-pressed="true"] {
+  background: var(--bar-fill);
+}
+
+.repeat-views {
+  gap: 6px;
+}
+
+.repeat-views button {
+  font-size: 14px;
+}

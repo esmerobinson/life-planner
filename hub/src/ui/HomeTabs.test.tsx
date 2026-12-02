@@ -79,7 +79,9 @@ describe("Home's tabs", () => {
   it("the underlined Repeating link is gone from the footer; Habits has a Manage repeats button", async () => {
     renderApp("/", TODAY);
     await screen.findByRole("tablist", { name: "Home" });
-    expect(screen.queryByRole("link", { name: "Repeating" })).toBeNull();
+    // Repeating's only link is its sidebar row (Esme's pick A, 2026-11-17), not the footer.
+    expect(document.querySelector(".sidebar-footer a[href='/repeating']")).toBeNull();
+    expect(screen.getAllByRole("link", { name: "Repeating" })).toHaveLength(1);
     await openTab("Habits");
     expect(await screen.findByRole("link", { name: "Manage repeats" })).toHaveAttribute("href", "/repeating");
   });

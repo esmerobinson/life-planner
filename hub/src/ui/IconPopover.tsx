@@ -22,6 +22,16 @@ export const REPEAT_GLYPH = (
   </svg>
 );
 
+/* "More" dots (app design queue, 2026-11-17, Esme's pick A for Repeating rows): copied from
+   that mockup's {{DOTS}} glyph, three 0.9 dots on the 16px box, currentColor. */
+export const DOTS_GLYPH = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false">
+    <circle cx="3.5" cy="8" r=".9" fill="currentColor" />
+    <circle cx="8" cy="8" r=".9" fill="currentColor" />
+    <circle cx="12.5" cy="8" r=".9" fill="currentColor" />
+  </svg>
+);
+
 /* Milestone flag (round 3): drawn by the implementer in the calendar/arrow style (16px
    box, 1.6 stroke, currentColor); the drawing is unreviewed. */
 export const FLAG_GLYPH = (
