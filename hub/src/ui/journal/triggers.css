@@ -1,0 +1,44 @@
+/* PLACEHOLDER look for Triggers (nothing here is designed): magenta, the system font, no easing,
+   like the daily log's and weekly review's (routine.css). The Design session decides the real look
+   and placement (the tab, the Journal's and Home's "Log a trigger", the weekly review's line);
+   nothing here may be taken as a choice. No red anywhere. */
+.trigger-placeholder,
+.trigger-placeholder * {
+  font-family: system-ui, sans-serif;
+  transition: none !important;
+  animation: none !important;
+}
+a.trigger-log-link {
+  display: inline-block;
+  border: 2px dashed magenta;
+  color: magenta;
+  padding: 4px 8px;
+  margin: 8px 0;
+}
+.trigger-week-count {
+  border: 1px dashed magenta;
+  padding: 4px 8px;
+}
+.trigger-week h4,
+.trigger-week summary,
+.trigger-box h4 {
+  color: magenta;
+}
+.trigger-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.trigger-list > li {
+  border-top: 1px dashed magenta;
+  padding: 8px 0;
+}
+.trigger-box input[type="text"],
+.trigger-box input[type="datetime-local"] {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.trigger-fight {
+  border-left: 2px dashed magenta;
+  padding-left: 8px;
+}

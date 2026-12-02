@@ -53,9 +53,9 @@ it("the moment input: local time both ways; a moment much later than now is refu
 });
 
 it("by week: newest week first, newest first within; counts a week", () => {
-  const e = (day: string, when: string) => ({ day, when: at(when) });
+  const e = (day: string, when: string) => ({ day, fields: { when: at(when) } });
   const list = [e("2026-11-24", "2026-11-24T10:00"), e("2026-12-01", "2026-12-01T09:00"), e("2026-12-01", "2026-12-01T21:00")];
-  expect(byWeek(list).map((w) => [w.week, w.entries.map((x) => x.when)])).toEqual([
+  expect(byWeek(list).map((w) => [w.week, w.entries.map((x) => x.fields.when)])).toEqual([
     ["2026-11-30", [at("2026-12-01T21:00"), at("2026-12-01T09:00")]],
     ["2026-11-23", [at("2026-11-24T10:00")]],
   ]);

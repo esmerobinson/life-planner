@@ -205,7 +205,7 @@ export function fromLocalInput(value: string, now: number): number | null {
 export interface DatedEntry {
   /** The day it belongs to (app day of `when`). */
   day: ISODate;
-  when: number;
+  fields: { when: number };
 }
 
 /** Entries by week (Monday), newest week first, each week's newest first. */
@@ -217,7 +217,7 @@ export function byWeek<E extends DatedEntry>(entries: readonly E[]): { week: ISO
   }
   return [...weeks.entries()]
     .sort((a, b) => b[0].localeCompare(a[0]))
-    .map(([week, list]) => ({ week, entries: [...list].sort((a, b) => b.when - a.when) }));
+    .map(([week, list]) => ({ week, entries: [...list].sort((a, b) => b.fields.when - a.fields.when) }));
 }
 
 /** How many entries belong to the week (by its Monday). */

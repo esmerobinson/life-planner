@@ -158,3 +158,15 @@ it("a row another key sealed: listed as can't open, never shown", async () => {
   expect(list[0]!.unreadable).toBe(1);
   expect(await shownTriggers(jk)).toEqual([]);
 });
+
+it("a moment moved twice in one box session keeps every day it belonged to (the box's own row keeps its days)", async () => {
+  clock("2026-12-01T21:40:00");
+  const jk = await key();
+  const tid = newTriggerId("2026-12-01");
+  const s = session(tid);
+  const f = fields();
+  await saveTrigger(jk, MAC, s, { ...f, when: new Date("2026-11-29T20:00:00").getTime() });
+  // The box still holds the days it opened with (none): the row's own days stay.
+  await saveTrigger(jk, MAC, s, { ...f, when: new Date("2026-11-30T20:00:00").getTime() });
+  expect((await readTrigger(jk, tid)).fields.days).toEqual(["2026-11-29", "2026-11-30", "2026-12-01"]);
+});

@@ -11,6 +11,12 @@ export const TRIGGER_WORDS = {
   log: "Log a trigger",
   /** The new entry's box. */
   newHeading: "New trigger",
+  /** An entry opened with Edit (the box's name for screen readers). */
+  editHeading: "Trigger",
+  /** The list's name. */
+  past: "Logged triggers",
+  /** Under an entry with another device's version waiting. */
+  othersLine: "Another version of this is saved too. Open it with Edit to choose.",
   when: "When",
   /** Under "When", when the 3am rule puts it on the day before. */
   countsFor: (day: string) => `This goes under ${day} (your day ends at 3am).`,

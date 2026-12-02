@@ -11,6 +11,9 @@ export const JOURNAL_TABS = [
   { id: "check-in", path: "/journal/check-in", title: "Daily check-in" },
   { id: "read-back", path: "/journal/read-back", title: "Read back" },
   { id: "notes", path: "/journal/notes", title: "Notes to myself" },
+  // Triggers (Esme, 14 Nov and 1 Dec 2026): its own tab, last (PROVISIONAL place, for Design). No
+  // tick or streak of its own, and not in Read back (its weeks are its history).
+  { id: "triggers", path: "/journal/triggers", title: "Triggers" },
 ] as const;
 
 export type JournalTabId = (typeof JOURNAL_TABS)[number]["id"];
@@ -19,8 +22,8 @@ export type JournalTabId = (typeof JOURNAL_TABS)[number]["id"];
  * The tabs that tick themselves and show a streak (Read back, Notes to myself and the weekly
  * review never do: a done review ticks the Mental health exercise's).
  */
-export type TickingTabId = Exclude<JournalTabId, "read-back" | "notes" | "weekly-review">;
-export const ticks = (id: JournalTabId): id is TickingTabId => id !== "read-back" && id !== "notes" && id !== "weekly-review";
+export type TickingTabId = Exclude<JournalTabId, "read-back" | "notes" | "weekly-review" | "triggers">;
+export const ticks = (id: JournalTabId): id is TickingTabId => id !== "read-back" && id !== "notes" && id !== "weekly-review" && id !== "triggers";
 
 export const tabPath = (id: JournalTabId): string => JOURNAL_TABS.find((t) => t.id === id)!.path;
 
@@ -35,14 +38,14 @@ export const TAB_FOR_HASH: Record<string, JournalTabId> = {
  * A Journal part Read back shows (every tab but Read back itself, and her highlights). Weekly
  * reviews (both kinds) read back inside the Mental health exercise part, as before.
  */
-export type ReadBackPart = Exclude<JournalTabId, "read-back" | "weekly-review"> | "highlights";
+export type ReadBackPart = Exclude<JournalTabId, "read-back" | "weekly-review" | "triggers"> | "highlights";
 
 /**
  * Read back's parts (2026-11-05, option B): every tab with something to read back, in the
  * tabs' order, then Highlights. Each opens at `/journal/read-back?part=<id>`; with no part, the tiles.
  */
 export const READ_BACK_PARTS = [
-  ...(JOURNAL_TABS.filter((t) => t.id !== "read-back" && t.id !== "weekly-review") as { id: ReadBackPart; title: string }[]),
+  ...(JOURNAL_TABS.filter((t) => t.id !== "read-back" && t.id !== "weekly-review" && t.id !== "triggers") as { id: ReadBackPart; title: string }[]),
   // Highlights (2026-11-06): a fifth part after the tabs' four; its place is provisional (Design).
   { id: "highlights", title: "Highlights" },
 ] as { id: ReadBackPart; title: string }[];

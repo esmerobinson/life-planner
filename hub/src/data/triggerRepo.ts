@@ -194,13 +194,17 @@ async function writeVersion(
   const settled = session.settled.filter((x) => x !== id && !x.startsWith(`${id}@`)).slice(-64);
   // Strictly newer than this row's last write and than every version it names (which one shows
   // never depends on the clock).
-  const prevAt = (await atOf(jk, id)) ?? 0;
+  const prevRow = await db.journal.get(id);
+  const prev = prevRow ? await triggerRows.open(jk, prevRow) : null;
+  const prevAt = prev?.state === "ok" ? prev.entry.at : 0;
+  // The days its own row carried stay carried (a moment moved twice never drops the day between).
+  const prevDays = prev?.state === "ok" ? prev.entry.days : [];
   const now = Date.now();
   const at = opts.at ?? Math.max(now, prevAt + 1, (await newestNamed(jk, [...seen, ...settled])) + 1);
   // An emptied version carries no days (nothing of it goes anywhere).
   const body = fields.deleted
     ? { ...EMPTY_TRIGGER, deleted: true as const }
-    : { ...triggerFields(fields), days: triggerFilled(fields) ? carryingDays(fields, now) : [] };
+    : { ...triggerFields(fields), days: triggerFilled(fields) ? carryingDays({ ...fields, days: [...prevDays, ...fields.days] }, now) : [] };
   const entry: TriggerEntry = { v: 1, ...body, submittedAt: null, at, ...(seen.length ? { seen } : {}), ...(settled.length ? { settled } : {}) };
   if (!isTriggerEntry(entry)) throw new Error(TRIGGER_TOO_LONG);
   await triggerRows.write(jk, [await triggerRows.seal(jk, filed, id.slice(`trigger:${filed}:`.length), entry)]);
