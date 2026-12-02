@@ -135,15 +135,17 @@ for (const width of [1280, 390]) {
       await expect(todos.getByRole("button", { name: "See more: Storyboard the pretend trailer" })).toBeVisible();
     });
 
-    test("the goal panel's Show on Home toggle", async ({ page }) => {
+    // Goals v2: "Show on Home" became Focus (Home shows the focus goals), in the goal's … menu.
+    test("a goal's … menu puts it in focus (Home shows the focus goals)", async ({ page }) => {
       await seedWorld(page);
-      await page.goto("/goals?open=g2");
-      const toggle = page.getByRole("button", { name: "Show on Home" });
-      await expect(toggle).toHaveAttribute("aria-pressed", "false");
-      await toggle.click();
-      await expect(toggle).toHaveAttribute("aria-pressed", "true");
+      await page.goto("/goals");
+      const strip = page.locator(".gv2-strip").first();
+      const title = (await strip.getAttribute("aria-label"))!;
+      await strip.getByRole("button", { name: `More for ${title}` }).click();
+      await page.getByRole("button", { name: "Focus", exact: true }).click();
+      await expect(page.locator("article.gv2-card", { hasText: title })).toBeVisible();
       expect(await sideways(page)).toBe(true);
-      await shoot(page, `goal-show-on-home-${width}`);
+      await shoot(page, `goal-focus-${width}`);
     });
   });
 }

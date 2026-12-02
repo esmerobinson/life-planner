@@ -38,7 +38,8 @@ async function open(page: Page, width: number, time = `${DAY}T10:00:00`) {
   });
   await seed(page, {
     items: [habit("h-vit", "Vitamins (pretend)"), habit("h-plan", "Plan my day (pretend)")],
-    goals: [{ id: "g1", title: "Learn pretend watercolour", areaId: "art", kind: "practice", monthlyTarget: 4, milestones: [], createdAt: "2026-11-01", onHome: true }],
+    // Goals v2: Home's goals column shows the focus goals.
+    goals: [{ id: "g1", title: "Learn pretend watercolour", areaId: "art", kind: "practice", monthlyTarget: 4, milestones: [], createdAt: "2026-11-01", onHome: true, focus: 1 }],
   });
   await page.reload();
   await expect(page.getByText("0 of 10 today")).toBeVisible();
@@ -220,14 +221,14 @@ for (const height of [900, 800]) {
     await expect(routine(page)).toBeVisible();
     const every = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
     const names = ["Plan my day", "Review my day", "Vitamins", "Up by 8am + light", "Wind down", "Stretch", "Water the plants", "Read a page", "Tidy the desk"];
-    const goal = (id: string, title: string, areaId: string): Row => ({
-      id, title, areaId, kind: "practice", monthlyTarget: 4, milestones: [], createdAt: "2026-11-01", onHome: true,
+    const goal = (id: string, title: string, areaId: string, focus: number): Row => ({
+      id, title, areaId, kind: "practice", monthlyTarget: 4, milestones: [], createdAt: "2026-11-01", onHome: true, focus,
     });
     await seed(page, {
       items: names.map((t, i) => ({
         id: `h${i}`, kind: "task", title: `${t} (pretend)`, links: [], areaId: "mind", priority: 2, status: "open", createdAt: "2026-11-01", touchedAt: "2026-11-01", recur: every,
       })),
-      goals: [goal("g1", "Learn pretend watercolour", "art"), goal("g2", "Post twice a week (pretend)", "content"), goal("g3", "Pretend calm", "mind")],
+      goals: [goal("g1", "Learn pretend watercolour", "art", 1), goal("g2", "Post twice a week (pretend)", "content", 2), goal("g3", "Pretend calm", "mind", 3)],
     });
     await page.reload();
     await expect(page.locator(".home-goals .goal-mini")).toHaveCount(3);

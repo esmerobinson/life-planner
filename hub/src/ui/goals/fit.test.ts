@@ -32,6 +32,12 @@ describe("the phone's fit (review N2)", () => {
     expect(l.card).toBeGreaterThanOrEqual(CARD_MICRO);
   });
 
+  it("600×500 (a wide phone): four cards go two across, so they fit without tightening", () => {
+    const h = phoneMainHeight({ w: 600, h: 500, safeTop: 0, safeBottom: 0 });
+    expect(phoneLayout(h, 4, 1, 600).tight).toBe(false);
+    expect(phoneLayout(h, 4, 1, 600).card).toBeGreaterThanOrEqual(CARD_SLIM);
+  });
+
   it("few goals never fold or tighten", () => {
     expect(phoneLayout(SE, 1, 3)).toMatchObject({ fold: false, tight: false });
     expect(phoneLayout(SE, 0, 5)).toMatchObject({ fold: false, tight: false });
@@ -47,9 +53,23 @@ describe("the phone's slim card rules are not overridden (review N2)", () => {
     expect(plain).toBeGreaterThan(0);
     expect(slim).toBeGreaterThan(plain);
     expect(micro).toBeGreaterThan(slim);
-    expect(css.slice(slim, micro)).toContain(".gv2.is-phone .gv2-card .gv2-band {");
-    expect(css.slice(slim, micro)).toContain(".gv2.is-phone .gv2-card .gv2-body {");
+    expect(css.slice(slim, micro)).toContain(".gv2 .gv2-card.gv2-card .gv2-band {");
+    expect(css.slice(slim, micro)).toContain(".gv2 .gv2-card.gv2-card .gv2-body {");
   });
+  it("fix round 3: the item panel's goal picker can't widen the panel; the phone strip shows its deadline chip", () => {
+    expect(css).toMatch(/\.gv2-goal-pick select \{\s*width: 100%;/);
+    expect(css).toMatch(/\.gv2-goal-pick > span,\s*\.gv2-goal-pick select \{\s*min-width: 0;\s*max-width: 100%;/);
+    expect(css).not.toMatch(/\.gv2\.is-phone \.gv2-strip-foot \{\s*display: none;/);
+  });
+
+  it("fix round 3: drops are measured classes in the design's order, not guessed heights", () => {
+    const order = [".d1 .gv2-ifthen-full", ".d2 .gv2-checkpoint", ".d3 .gv2-drop-chips", ".d4 .gv2-drop-overall", ".d5 .gv2-ifthen", ".d6 .gv2-feed"];
+    const at = order.map((sel) => css.indexOf(`.gv2-card${sel}`));
+    expect(at.every((i) => i > 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(css).not.toMatch(/@container gv2card \(max-height: (560|440|360|300|230)px\)/);
+  });
+
   it("on the phone the shelves take only their own height", () => {
     expect(css).toMatch(/\.gv2\.is-phone \.gv2-shelves \{\s*flex: none;/);
   });

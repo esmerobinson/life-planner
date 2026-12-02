@@ -10,11 +10,31 @@ import { focusGoals, isActiveGoal, shelfGoals } from "../domain/goalsV2";
 import type { ISODate } from "../domain/types";
 import { useAddDefaults } from "./addContext";
 import { GOAL_AREAS_MIND_FIRST, NAV } from "./areas";
-import { useGoalActions, useFitCount, type LinkKind } from "./goals/bits";
+import { useGoalActions, type LinkKind } from "./goals/bits";
 import { setSetupOffered } from "../data/repo";
 import { FocusCard, PhoneFocusCard, ShelfStrip, useShelves } from "./goals/cards";
 import { SetupSheet } from "./goals/setup";
 import { phoneLayout } from "./goals/fit";
+import { cutBy, spills, useDropLevel } from "./goals/useDrop";
+
+/** The page's squeeze steps: fold "Other goals", hide the section headings, move "Other goals" to the header. */
+const PAGE_DROPS = 3;
+
+/** Something essential doesn't fit: a focus card's status line is cut, or a card or the phone's strips run past the page. */
+/** A shelf's last strip or its "+N more" is cut off by the shelves' box. */
+function shelfCut(body: HTMLElement): boolean {
+  const box = body.closest(".gv2-shelves");
+  const last = [...body.querySelectorAll(".gv2-strip, .gv2-more")].pop();
+  return !!box && !!last && cutBy(last, box);
+}
+
+export function pageOverflows(main: HTMLElement): boolean {
+  for (const card of main.querySelectorAll(".gv2-card")) {
+    const status = card.querySelector(".gv2-status");
+    if ((status && cutBy(status, card)) || cutBy(card, main)) return true;
+  }
+  return main.closest(".gv2.is-phone") !== null && spills(main.querySelector(".gv2-shelves"));
+}
 import { ChangeFocusSheet, GoalListSheet, InactiveSheet, LinkSheet, NewGoalSheet } from "./goals/sheets";
 import { useGoalsModel } from "./goals/useGoalsModel";
 import { GOAL_WORDS } from "./goals/words";
@@ -49,20 +69,24 @@ function useFillHeight(): [React.RefObject<HTMLElement>, number | undefined] {
 }
 
 /** The element's height, measured (undefined without layout, as in tests). */
-function useElementHeight(): [React.RefObject<HTMLDivElement>, number | undefined] {
+function useElementHeight(): [React.RefObject<HTMLDivElement>, number | undefined, number | undefined] {
   const ref = useRef<HTMLDivElement>(null);
   const [h, setH] = useState<number | undefined>(undefined);
+  const [w, setW] = useState<number | undefined>(undefined);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () => setH(el.clientHeight > 0 ? el.clientHeight : undefined);
+    const measure = () => {
+      setH(el.clientHeight > 0 ? el.clientHeight : undefined);
+      setW(el.clientWidth > 0 ? el.clientWidth : undefined);
+    };
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  return [ref, h];
+  return [ref, h, w];
 }
 
 type Open =
@@ -90,7 +114,7 @@ export function GoalsPage({ today }: { today: ISODate }) {
   const [open, setOpen] = useState<Open>(null);
   const [line, setLine] = useState<string | null>(null);
   const [ref, height] = useFillHeight();
-  const [mainRef, mainHeight] = useElementHeight();
+  const [mainRef, mainHeight, mainWidth] = useElementHeight();
 
   const saved = useCallback(async () => {
     await refresh();
@@ -113,9 +137,15 @@ export function GoalsPage({ today }: { today: ISODate }) {
   const inactiveCount = goals.filter((g) => !isActiveGoal(g)).length;
   // Phone (design 5.2, review I7): "Other goals" folds into one strip when the cards and every strip
   // can't share the height; the cards then take the room back.
-  const fit = phone && mainHeight !== undefined ? phoneLayout(mainHeight, focus.length, shelf.length) : null;
-  const collapsed = fit?.fold === true;
-  const tight = fit?.tight === true;
+  // The phone's estimate is only a starting point; the page then measures itself (fix round 3): while
+  // a focus card's status line is cut off (or the phone's strips spill), it folds "Other goals" into
+  // one strip, then hides the two section headings, then moves "Other goals" behind a header button.
+  const fit = phone && mainHeight !== undefined ? phoneLayout(mainHeight, focus.length, shelf.length, mainWidth) : null;
+  const start = !fit ? 0 : fit.tight ? 2 : fit.fold ? 1 : 0;
+  const [squeezeRef, squeeze] = useDropLevel<HTMLDivElement>(PAGE_DROPS, pageOverflows, start, (el) => el.closest(".gv2"));
+  const collapsed = squeeze >= 1 && shelf.length > 0;
+  const tight = squeeze >= 2;
+  const hideOthers = squeeze >= 3 && shelf.length > 0;
   // The round + on this page adds a goal (in the first shelf's area, else Mind).
   useAddDefaults("goal", (shelves[0]?.area.id ?? GOAL_AREAS_MIND_FIRST[0]!.id) as never);
 
@@ -134,7 +164,7 @@ export function GoalsPage({ today }: { today: ISODate }) {
   return (
     <section
       ref={ref}
-      className={`goals-page gv2${phone ? " is-phone" : ""}${tight ? " is-tight" : ""}${focus.length === 0 ? " no-focus" : ""}${shelf.length === 0 ? " no-shelf" : ""}`}
+      className={`goals-page gv2${phone ? " is-phone" : ""}${tight ? " is-tight" : ""}${hideOthers ? " is-hidden-others" : ""}${focus.length === 0 ? " no-focus" : ""}${shelf.length === 0 ? " no-shelf" : ""}`}
       style={height !== undefined ? { height } : undefined}
     >
       <header className="gv2-head">
@@ -149,6 +179,11 @@ export function GoalsPage({ today }: { today: ISODate }) {
             // The "Focus · Change" heading is hidden visually when it's tight: Change moves here.
             <button type="button" className="quiet-link" onClick={() => setOpen({ kind: "focus" })}>
               {GOAL_WORDS.changeFocusShort}
+            </button>
+          )}
+          {hideOthers && (
+            <button type="button" className="quiet-link" onClick={() => setOpen({ kind: "list", title: GOAL_WORDS.otherGoals, ids: shelf.map((g) => g.id) })}>
+              {GOAL_WORDS.otherGoalsCount(shelf.length)}
             </button>
           )}
           <button type="button" className="btn-secondary" onClick={() => setOpen({ kind: "inactive" })}>
@@ -185,7 +220,10 @@ export function GoalsPage({ today }: { today: ISODate }) {
           )}
         </div>
       )}
-      <div className="gv2-main" ref={mainRef}>
+      <div className="gv2-main" ref={(el) => {
+        (mainRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+        (squeezeRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
+      }}>
       {focus.length > 0 && (
         <div className="gv2-sub">
           <h2>{GOAL_WORDS.focus}</h2>
@@ -216,7 +254,7 @@ export function GoalsPage({ today }: { today: ISODate }) {
         </div>
       )}
       {shelf.length > 0 && (
-        <div className="gv2-sub">
+        <div className="gv2-sub gv2-sub-others">
           <h2>{GOAL_WORDS.otherGoals}</h2>
           {focus.length === 0 && (
             <button type="button" className="quiet-link" onClick={() => setOpen({ kind: "focus" })}>
@@ -227,7 +265,7 @@ export function GoalsPage({ today }: { today: ISODate }) {
       )}
       {shelf.length > 0 && (
         <div className={collapsed ? "gv2-shelves is-collapsed" : "gv2-shelves"}>
-          {phone ? (
+          {phone || collapsed ? (
             !collapsed ? (
               <ul className="gv2-strips" aria-label={GOAL_WORDS.otherGoals}>
                 {shelf.map((g) => (
@@ -322,8 +360,10 @@ function ShelfList({
   goals: Parameters<typeof ShelfStrip>[0]["goal"][]; months: Map<string, Parameters<typeof ShelfStrip>[0]["month"]>; today: ISODate;
   actions: Parameters<typeof ShelfStrip>[0]["actions"]; onMore: () => void;
 }) {
-  const [ref, fit] = useFitCount(96, goals.length);
-  const shown = goals.length <= fit ? goals : goals.slice(0, Math.max(1, fit - 1));
+  // Measured (fix round 3): while the last strip (or "+N more") is cut off by the shelves' box, one
+  // more goal waits behind "+N more".
+  const [ref, hidden] = useDropLevel<HTMLDivElement>(Math.max(0, goals.length - 1), shelfCut, 0, (el) => el.closest(".gv2-main"));
+  const shown = goals.slice(0, goals.length - hidden);
   return (
     <div className="gv2-shelf-body" ref={ref}>
       <ul className="gv2-shelf-goals" style={{ ["--gv2-n" as string]: Math.min(shown.length, 3) }}>

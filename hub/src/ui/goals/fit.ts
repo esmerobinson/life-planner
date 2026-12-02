@@ -31,11 +31,18 @@ export interface PhoneLayout {
   card: number;
 }
 
-/** How the phone's main area (`h` px, below the header) is shared by `focus` cards and `shelf` strips. */
-export function phoneLayout(h: number, focus: number, shelf: number): PhoneLayout {
-  const gaps = Math.max(0, focus - 1) * CARD_GAP;
+/** A phone this wide (2 × the 220px card minimum + a gap) shows focus cards two across (goalsV2.css). */
+export const TWO_COLUMNS_FROM = 448;
+
+/**
+ * How the phone's main area (`h` px tall, `w` wide, below the header) is shared by `focus` cards and
+ * `shelf` strips. Only a starting point: the page then measures itself (useDrop.ts).
+ */
+export function phoneLayout(h: number, focus: number, shelf: number, w = 0): PhoneLayout {
+  const rows = w >= TWO_COLUMNS_FROM && focus >= 2 ? Math.ceil(focus / 2) : focus;
+  const gaps = Math.max(0, rows - 1) * CARD_GAP;
   const heads = (focus ? SUB_H : 0) + (shelf ? SUB_H : 0);
-  const per = (rest: number) => (focus ? rest / focus : Infinity);
+  const per = (rest: number) => (rows ? rest / rows : Infinity);
   const strips = shelf ? shelf * STRIP_H + (shelf - 1) * STRIP_GAP + (focus ? FOCUS_MARGIN : 0) : 0;
   const open = per(h - heads - strips - gaps);
   if (open >= CARD_SLIM) return { fold: false, tight: false, card: open };

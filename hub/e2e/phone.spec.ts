@@ -158,11 +158,12 @@ for (const width of [360, 390, 430]) {
       });
     }
 
-    test("the Choose goals pop-up (a full-screen sheet) does not scroll sideways", async ({ page }) => {
+    // Goals v2: Choose goals became Change focus (a full-screen sheet on the phone).
+    test("the Change focus sheet (full screen) does not scroll sideways", async ({ page }) => {
       await seedPretendWorld(page);
       await page.goto("/goals");
-      await page.getByRole("button", { name: "Choose goals" }).click();
-      await expect(page.getByRole("dialog", { name: "Goals on Home" })).toBeVisible();
+      await page.getByRole("button", { name: /^Change( focus)?$/ }).first().click();
+      await expect(page.getByRole("dialog", { name: "Change focus" })).toBeVisible();
       const m = await sideways(page);
       expect(m.scrollWidth).toBeLessThanOrEqual(m.innerWidth);
     });
@@ -230,6 +231,8 @@ test.describe("phone layout at 390px", () => {
     for (const path of ["/sync", "/goals", "/"]) {
       await page.goto(path);
       if (path === "/") await page.getByRole("button", { name: "Add" }).click();
+      // Goals v2: the Goals page has no form of its own; its fields are in the New goal sheet.
+      if (path === "/goals") await page.getByRole("button", { name: "+ New goal" }).click();
       const fields = page.locator(".app-content").locator("input:not([type=checkbox]):not([type=file]), textarea, select");
       expect(await fields.count()).toBeGreaterThan(0);
       const sizes = await fields.evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));

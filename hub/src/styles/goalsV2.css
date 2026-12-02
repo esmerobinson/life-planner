@@ -73,7 +73,7 @@
 
 /* ---- focus row ---- */
 .gv2-focus {
-  flex: var(--gv2-focus-grow) 1 0;
+  flex: 1 1 0;
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(var(--gv2-n, 1), minmax(0, 1fr));
@@ -335,41 +335,48 @@
   outline: 1px dashed var(--placeholder);
 }
 
-/* Content drops, text never shrinks (design 5.1): when the card's height runs out, parts go from the
-   bottom of the importance order. Heights are placeholders for the Design session. */
-@container gv2card (max-height: 560px) {
-  .gv2-ifthen-full { display: none; }
-  .gv2-ifthen-short { display: inline; }
+/* Content drops, text never shrinks (design 5.1). Measured on the real layout (ui/goals/useDrop.ts,
+   fix round 3): while the card's content doesn't fit, the next part in this order goes. The band and
+   the status line never go. */
+.gv2-card.d1 .gv2-ifthen-full { display: none; }
+.gv2-card.d1 .gv2-ifthen-short { display: inline; }
+.gv2-card.d2 .gv2-checkpoint { display: none; }
+.gv2-card.d2 .gv2-cp-chip { display: inline-block; }
+.gv2-card.d3 .gv2-drop-chips { display: none; }
+.gv2-card.d4 .gv2-drop-overall,
+.gv2-card.d4 .gv2-checkpoint { display: none; }
+.gv2-card.d5 .gv2-ifthen { display: none; }
+.gv2-card.d6 .gv2-feed { display: none; }
+
+/* The status line takes its own height first; whatever comes after it gives way. */
+.gv2-body > .gv2-status {
+  flex: none;
 }
-@container gv2card (max-height: 440px) {
-  .gv2-cp-full { display: none; }
-  .gv2-cp-chip { display: inline-block; }
+
+.gv2-body {
+  overflow: hidden;
 }
-@container gv2card (max-height: 360px) {
-  .gv2-drop-chips { display: none; }
-}
-@container gv2card (max-height: 300px) {
-  .gv2-drop-overall,
-  .gv2-checkpoint { display: none; }
-}
-@container gv2card (max-height: 230px) {
-  .gv2-ifthen,
-  .gv2-feed { display: none; }
-}
+
 @container gv2card (max-height: 120px) {
   .gv2-drop-next { display: none; }
 }
 
 /* ---- shelves ---- */
+/* Shelves take their own height, up to their share of the page; the focus cards take the rest, so
+   a card never gives up a part while space sits empty under the shelves (fix round 3: "Part of" was
+   hidden at 1280). */
 .gv2-shelves {
-  flex: var(--gv2-shelf-grow) 1 0;
+  flex: 0 1 auto;
+  max-height: calc(100% * var(--gv2-shelf-grow) / (var(--gv2-focus-grow) + var(--gv2-shelf-grow)));
   min-height: 0;
+  overflow: hidden;
   display: flex;
   gap: var(--gv2-gap);
 }
 
 .gv2.no-focus .gv2-shelves {
-  flex-grow: 1;
+  flex: 1 1 0;
+  max-height: none;
 }
 
 .gv2-shelf {
@@ -526,45 +533,65 @@
   flex: 1;
 }
 
+/* The deadline chip sits beside the status line (same row, so no taller; fix round 3: "By 31 Dec"
+   was hidden on the phone). */
 .gv2.is-phone .gv2-strip-foot {
-  display: none;
+  margin-top: 0;
+  flex: none;
+  align-self: center;
 }
 
-/* Phone, short cards (reviews I7, N2): the band and the status line never go. AFTER the plain phone
-   rules above, with one more class, so these win. Slim (≤110px): the band's padding and the menu
+/* Short cards, on any window (reviews I7, N2; fix round 3: 800×600 too): the band and the status line
+   never go. AFTER the plain rules above, with more classes, so these win. Slim (≤110px): the band's padding and the menu
    button shrink and the area icon goes; the title stays one line, same size, never shrunk ("Next:"
    went at 120px). Micro (≤60px): the "N of M" words go too. Heights mirror ui/goals/fit.ts. */
 @container gv2card (max-height: 110px) {
-  .gv2.is-phone .gv2-card .gv2-band {
+  .gv2 .gv2-card.gv2-card .gv2-band {
     padding: 2px 10px;
     gap: 6px;
   }
-  .gv2.is-phone .gv2-card .gv2-band img {
+  .gv2 .gv2-card.gv2-card .gv2-band img {
     display: none;
   }
-  .gv2.is-phone .gv2-card .gv2-band button.icon {
+  .gv2 .gv2-card.gv2-card .gv2-band button.icon {
     height: 24px;
   }
-  .gv2.is-phone .gv2-card .gv2-band-title {
+  .gv2 .gv2-card.gv2-card .gv2-band-title {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .gv2.is-phone .gv2-card .gv2-body {
+  .gv2 .gv2-card.gv2-card .gv2-body {
     padding: 4px 10px;
     gap: 4px;
   }
-  .gv2.is-phone .gv2-card .gv2-status-row {
+  .gv2 .gv2-card.gv2-card .gv2-status-row {
     margin-bottom: 2px;
   }
 }
 @container gv2card (max-height: 60px) {
-  .gv2.is-phone .gv2-card .gv2-body {
+  .gv2 .gv2-card.gv2-card .gv2-body {
     padding: 2px 10px;
   }
-  .gv2.is-phone .gv2-card .gv2-status-row .gv2-muted {
+  .gv2 .gv2-card.gv2-card .gv2-status-row .gv2-muted {
     display: none;
   }
+}
+
+/* A phone wide enough for two cards side by side (2 × the 220px minimum + a gap) uses two columns,
+   halving the height four cards need (fix round 3: 600×500). */
+@container gv2page (min-width: 448px) {
+  .gv2.is-phone .gv2-focus.n2,
+  .gv2.is-phone .gv2-focus.n3,
+  .gv2.is-phone .gv2-focus.n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* With no room even for one strip, "Other goals" waits behind the header's button (fix round 3). */
+.gv2.is-hidden-others .gv2-shelves,
+.gv2.is-hidden-others .gv2-sub-others {
+  display: none;
 }
 
 /* Tight (ui/goals/fit.ts): even folded, the cards need the headings' room. The headings stay for
@@ -825,9 +852,36 @@
   margin-right: 12px;
 }
 
+/* The item panel's goal picker never widens the panel (fix round 3: the phone's panels scrolled
+   sideways to 638px): the select and the goal's chip shrink to the column and cut long titles. */
 .gv2-goal-pick {
-  display: inline-flex;
+  display: flex;
   gap: 6px;
   align-items: center;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gv2-goal-pick > span,
+.gv2-goal-pick select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gv2-goal-pick select {
+  width: 100%;
+}
+
+.gv2-goal-pick .chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.peek-props .gv2-placeholder input {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }

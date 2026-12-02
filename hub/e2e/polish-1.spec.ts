@@ -114,12 +114,16 @@ for (const width of [1280, 390]) {
         .toEqual([yesterday]);
     });
 
-    test("Cancel in a goal's Edit puts its month goals back", async ({ page }) => {
+    // Goals v2: month goals are history, shown read-only under Past months, never edited; Cancel in
+    // Edit leaves the goal exactly as it was.
+    test("Cancel in a goal's Edit changes nothing; old month goals stay, read-only, under Past months", async ({ page }) => {
       await page.goto("/");
       await expect(page.getByText("Nothing planned for today.").first()).toBeVisible();
       const today = await pageDate(page, 0);
       await page.evaluate(
         async ([t]) => {
+          const [y, m] = t!.split("-").map(Number);
+          const last = m === 1 ? `${y! - 1}-12` : `${y}-${String(m! - 1).padStart(2, "0")}`;
           const db: IDBDatabase = await new Promise((res, rej) => {
             const r = indexedDB.open("life-hub");
             r.onsuccess = () => res(r.result);
@@ -128,10 +132,10 @@ for (const width of [1280, 390]) {
           await new Promise<void>((res, rej) => {
             const tx = db.transaction(["goals"], "readwrite");
             tx.objectStore("goals").put({
-              id: "gm", title: "Pretend calm", areaId: "mind", kind: "practice", milestones: [], createdAt: t,
+              id: "gm", title: "Pretend calm", areaId: "mind", kind: "practice", milestones: [], createdAt: `${last}-01`,
               monthGoals: [
-                { id: "a", month: t!.slice(0, 7), kind: "count", title: "Sessions", target: 5 },
-                { id: "b", month: t!.slice(0, 7), kind: "step", title: "Book a pretend class" },
+                { id: "a", month: last, kind: "count", title: "Sessions", target: 5 },
+                { id: "b", month: last, kind: "step", title: "Book a pretend class", done: true },
               ],
             });
             tx.oncomplete = () => res();
@@ -143,14 +147,15 @@ for (const width of [1280, 390]) {
       );
       await page.goto("/goals?open=gm");
       const panel = page.getByRole("complementary", { name: "Pretend calm" });
+      await expect(panel.getByText(/Book a pretend class/)).toBeVisible();
+      await expect(panel.getByRole("button", { name: /Remove Book a pretend class|\+1/ })).toHaveCount(0);
       await panel.getByRole("button", { name: "Edit" }).click();
-      await panel.getByRole("button", { name: "Remove Book a pretend class" }).click();
-      await expect(panel.getByText("Book a pretend class")).toHaveCount(0);
+      await panel.getByLabel("Title").fill("Pretend calm, renamed");
       await sideways(page);
-      await shoot(page, `goal-edit-removed-${width}`);
+      await shoot(page, `goal-edit-typed-${width}`);
       await panel.getByRole("button", { name: "Cancel" }).click();
-      await expect(panel.getByText("Book a pretend class")).toBeVisible();
-      await expect(panel.getByText("Sessions")).toBeVisible();
+      await expect(panel.getByRole("heading", { level: 2, name: "Pretend calm" })).toBeVisible();
+      await expect(panel.getByText(/Book a pretend class/)).toBeVisible();
       await sideways(page);
       await shoot(page, `goal-edit-cancelled-${width}`);
     });

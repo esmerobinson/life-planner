@@ -128,7 +128,9 @@ test.describe("at 1280px", () => {
     await expect(peek.getByRole("heading", { level: 2, name: "Finish the pretend relationship book" })).toBeVisible();
     // The legacy milestones became flagged tasks: 1 done of 3 flagged (2 migrated + t3).
     await expect(peek.getByText("Overall", { exact: true })).toBeVisible();
-    await expect(peek.getByRole("progressbar", { name: "Overall 1/3" })).toBeVisible();
+    // Goals v2: the Overall bar counts steps (flagged to-dos; project sessions too).
+    await expect(peek.getByText("1 of 3 steps")).toBeVisible();
+    await expect(peek.getByRole("progressbar", { name: /: Overall$/ })).toBeVisible();
     await expect(peek.getByRole("list", { name: "To come" }).getByText("Draft pretend Part 2")).toBeVisible();
     await expect(peek.getByRole("list", { name: "Completed" }).getByText("Outline all pretend parts")).toBeVisible();
     await shoot(page, "desktop-1280-goal-panel-view");

@@ -18,6 +18,19 @@ import { FLAG_GLYPH, REPEAT_GLYPH } from "../IconPopover";
 import { usePanel } from "../panelContext";
 import { ProgressBar } from "../ProgressBar";
 import { deadlineChip, GoalMenu, StatusLine, useFitCount, type GoalActions } from "./bits";
+import { cutBy, dropClasses, spills, useDropLevel } from "./useDrop";
+
+/** A focus card's drop order (design 5.1): if-then to one line, checkpoint to a chip, the chips, Overall, if-then, What feeds it. */
+export const CARD_DROPS = 6;
+
+/** The card's content doesn't fit: its body spills, the status line is cut, or What feeds it has no room for one line. */
+export function cardOverflows(card: HTMLElement): boolean {
+  const body = card.querySelector(".gv2-body");
+  const status = card.querySelector(".gv2-status");
+  const feed = card.querySelector<HTMLElement>(".gv2-feed-lines");
+  const feedShown = feed && feed.offsetParent !== null && feed.querySelector("li");
+  return spills(body) || (!!status && cutBy(status, card)) || (!!feedShown && feed!.clientHeight < 19);
+}
 import { GOAL_WORDS } from "./words";
 
 /** The goal's title, opening it in the side panel (full screen on the phone). */
@@ -80,9 +93,10 @@ export function FocusCard({
   const [feedRef, fits] = useFitCount(26, lines);
   const shown = Math.min(lines, lines > fits ? Math.max(0, fits - 1) : fits);
   const panel = usePanel();
+  const [cardRef, drop] = useDropLevel<HTMLElement>(CARD_DROPS, cardOverflows);
 
   return (
-    <article className="gv2-card" aria-label={goal.title}>
+    <article ref={cardRef} className={`gv2-card${dropClasses(drop)}`} data-drop={drop} aria-label={goal.title}>
       <div className="gv2-band" style={{ background: nav?.tile }}>
         {nav && <img src={nav.icon} alt="" width={30} height={30} />}
         <h3 className="gv2-band-title">
@@ -95,6 +109,8 @@ export function FocusCard({
         <div className="gv2-chips gv2-drop-chips">
           <span className="goal-chip">{deadlineChip(goal, today)}</span>
           {dream && <span className="goal-chip gv2-dream-chip">{GOAL_WORDS.partOf(dream.title)}</span>}
+          {/* The checkpoint as a chip joins this row when its own line has to go (drop step 2). */}
+          {cp && <span className="goal-chip gv2-cp-chip">{GOAL_WORDS.checkpointChip(cp.cp.target, shortDate(cp.cp.by, today))}</span>}
         </div>
         {overall && (
           <div className="gv2-overall gv2-drop-overall">
@@ -112,7 +128,6 @@ export function FocusCard({
                 ? GOAL_WORDS.checkpointPassed(shortDate(cp.cp.by, today), cp.at, cp.cp.target)
                 : GOAL_WORDS.checkpoint(cp.cp.target, shortDate(cp.cp.by, today), cp.state === "next" ? cp.toGo : 0)}
             </span>
-            <span className="goal-chip gv2-cp-chip">{GOAL_WORDS.checkpointChip(cp.cp.target, shortDate(cp.cp.by, today))}</span>
           </div>
         )}
         {plan && (
