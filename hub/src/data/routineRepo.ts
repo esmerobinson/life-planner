@@ -26,8 +26,11 @@ import {
   type DayLogFields, type FormDay, type FormRules, type FormVersion, type RawVersion, type WeekReviewFields,
 } from "../journal/routine";
 import { WEEKLY_REVIEW_RULES, WEEKLY_TEXTS, weeklyReviewFields, type WeeklyReviewFields } from "../journal/weeklyReview";
+import {
+  isMonth, MAX_MONTH_REFLECTION, MONTH_REFLECTION_RULES, monthReflectionFields, reflectionDate, type MonthReflectionFields,
+} from "../journal/monthReflection";
 
-export type { DayLogFields, FormDay, FormVersion, WeekReviewFields, WeeklyReviewFields };
+export type { DayLogFields, FormDay, FormVersion, MonthReflectionFields, WeekReviewFields, WeeklyReviewFields };
 
 /** Thrown for answers longer than a box holds. */
 export const TOO_LONG = "That's too long to save. Nothing was changed.";
@@ -64,6 +67,13 @@ const WEEKLY_REVIEW: Spec<WeeklyReviewFields> = {
   rules: WEEKLY_REVIEW_RULES,
   fields: weeklyReviewFields as (e: never) => WeeklyReviewFields,
   tooLong: (f) => (Object.keys(WEEKLY_TEXTS) as (keyof typeof WEEKLY_TEXTS)[]).some((k) => f[k].length > WEEKLY_TEXTS[k]),
+};
+
+const MONTH_REFLECTION: Spec<MonthReflectionFields> = {
+  kind: "month-reflection",
+  rules: MONTH_REFLECTION_RULES,
+  fields: monthReflectionFields as (e: never) => MonthReflectionFields,
+  tooLong: (f) => f.text.length > MAX_MONTH_REFLECTION,
 };
 
 const suffixOf = (row: JournalRow) => row.id.slice(`${row.kind}:${row.date}:`.length);
@@ -295,3 +305,36 @@ export async function reviewDoneDays(jk: JournalKey): Promise<Set<ISODate>> {
   for (const w of await listReviewWeeks(jk)) if (w.day) out.add(w.day);
   return out;
 }
+
+// ---- a month's reflections (monthly review; journal/monthReflection.ts) ------------------------------
+
+/** A month's reflections ("YYYY-MM"): the newest version, and every other one not replaced. */
+export async function readMonthReflection(jk: JournalKey, month: string): Promise<FormDay<MonthReflectionFields>> {
+  if (!isMonth(month)) throw new Error("A month is YYYY-MM.");
+  const rows = (await db.journal.where("date").equals(reflectionDate(month)).toArray()).filter((r) => r.kind === "month-reflection");
+  return merged(jk, MONTH_REFLECTION, rows);
+}
+
+/** Every month with reflections, as "YYYY-MM", newest first (empty months left out). */
+export async function listMonthReflections(jk: JournalKey): Promise<({ month: string } & FormDay<MonthReflectionFields>)[]> {
+  const rows = (await rowsOf("month-reflection")).filter((r) => r.date.endsWith("-01"));
+  const out: ({ month: string } & FormDay<MonthReflectionFields>)[] = [];
+  for (const date of [...new Set(rows.map((r) => r.date))].sort((a, b) => b.localeCompare(a))) {
+    const day = await merged(jk, MONTH_REFLECTION, rows.filter((r) => r.date === date));
+    if (shows(day, MONTH_REFLECTION.rules)) out.push({ ...day, month: date.slice(0, 7) });
+  }
+  return out;
+}
+
+/** Only ever filed under the month's first day (the month is chosen, so the day written can't say it). */
+export async function saveMonthReflection(
+  jk: JournalKey, deviceId: string, fields: MonthReflectionFields, session: FormSession, submit = false,
+): Promise<string> {
+  if (!/^\d{4}-\d{2}-01$/.test(session.date) || !isMonth(session.date.slice(0, 7))) {
+    throw new Error("A month's reflections are filed under its first day.");
+  }
+  return saveForm(jk, MONTH_REFLECTION, deviceId, fields, session, submit);
+}
+
+export const removeMonthReflectionVersion = (jk: JournalKey, deviceId: string, version: FormVersion<MonthReflectionFields>) =>
+  removeForm(jk, MONTH_REFLECTION, deviceId, version);

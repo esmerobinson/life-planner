@@ -6,6 +6,7 @@ import { isObj, isStr } from "../data/validate";
 import { isHighlightEntry } from "./highlights";
 import { isDayLogEntry, isWeekReviewEntry } from "./routine";
 import { isWeeklyReviewEntry } from "./weeklyReview";
+import { isMonthReflectionEntry } from "./monthReflection";
 import { MAX_CARD_DAY, MAX_CARD_ID, MAX_PARTS, PART_KINDS, readStoredSet, type PartKind, type PartValue } from "./exercise";
 
 /** One finished morning page ("I'm done"). Hidden for MORNING_LOCK_DAYS from its date. */
@@ -333,6 +334,8 @@ export const ENTRY_CHECK = {
   "week-review": isWeekReviewEntry,
   // One version of a week's review in its own tab (v2; journal/weeklyReview.ts).
   "weekly-review": isWeeklyReviewEntry,
+  // One version of a month's reflections (monthly review; journal/monthReflection.ts).
+  "month-reflection": isMonthReflectionEntry,
   // The Claude inbox's private key (inbox/keys.ts).
   "inbox-key": (v: unknown): v is InboxKeyEntry => isInboxKeyEntry(v),
 } as const;

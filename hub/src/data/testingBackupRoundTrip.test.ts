@@ -72,13 +72,17 @@ async function journalRows(): Promise<{ rows: JournalRow[]; photo: FileRow }> {
     "day-log": `${dev}_0a1b2c`, "week-review": `${dev}_3d4e5f`,
     // The weekly review in its own tab (v2): one version.
     "weekly-review": `${dev}_6a7b8c`,
+    // A month's reflections (monthly review): one version.
+    "month-reflection": `${dev}_9d0e1f`,
     // The Claude inbox's sealed key row: named by its key id.
     "inbox-key": "fedcba9876543210",
   };
   const rows: JournalRow[] = [];
   for (const kind of JOURNAL_KINDS) {
-    const id = journalId(kind, "2026-10-04", suffix[kind]);
-    rows.push({ id, kind, date: "2026-10-04", fp: jk.fp, ...(await sealJson(jk.key, { v: 1, pretend: kind }, journalAad(id))) });
+    // A month's reflections are filed under the month's first day.
+    const date = kind === "month-reflection" ? "2026-10-01" : "2026-10-04";
+    const id = journalId(kind, date, suffix[kind]);
+    rows.push({ id, kind, date, fp: jk.fp, ...(await sealJson(jk.key, { v: 1, pretend: kind }, journalAad(id))) });
   }
   // The day's other private tick (each part is its own row), if this branch knows ticks.
   if ((JOURNAL_KINDS as readonly string[]).includes("share")) {
