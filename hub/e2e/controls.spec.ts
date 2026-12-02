@@ -11,7 +11,7 @@ test("approved soft-pill control styles in real Chrome", async ({ page }) => {
   expect(a.bg).toBe("rgb(152, 194, 147)");
 
   const inbox = page.getByRole("link", { name: "Inbox" }).first();
-  expect(await inbox.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(212, 209, 195)");
+  expect(await inbox.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(228, 207, 164)"); // --track #e4cfa4 (Ipanema)
 
   await add.click();
   await page.getByRole("button", { name: "More options" }).click();
@@ -20,7 +20,7 @@ test("approved soft-pill control styles in real Chrome", async ({ page }) => {
     const s = getComputedStyle(el);
     return { bg: s.backgroundColor, r: s.borderTopLeftRadius };
   });
-  expect(i).toEqual({ bg: "rgb(227, 221, 205)", r: "12px" });
+  expect(i).toEqual({ bg: "rgb(244, 230, 196)", r: "12px" });
 
   // Keyboard focus ring is the magenta placeholder.
   await page.locator("body").click({ position: { x: 5, y: 5 } });
