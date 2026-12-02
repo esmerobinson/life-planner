@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { RestoreCopiesOf } from "./RestoreCopies";
 import { isActive } from "../domain/goalCounts";
 import { getItem, makeBook, saveItemNotes, setBookStatus, unBook, updateItem } from "../data/repo";
 import { CHANGED_TO_BOOK, leftReadingList, MOVED_TO_READING_LIST, useRowUndo, useSessionsUndo } from "./undoSessions";
@@ -582,6 +583,7 @@ export function ItemPanel({
       )}
       <PageEditor value={notes.value} onChange={notes.set} onBlur={notes.flush} today={today} />
       <DidPanel item={item} today={today} onChanged={onChanged} />
+      <RestoreCopiesOf table="items" id={item.id} onChanged={onChanged} />
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ import Dexie from "dexie";
 import { db, HubDB } from "../data/db";
 import { exportBackup, restoreBackup } from "../data/backup";
 import { createGoal, createItem, saveItemNotes, tickItem, updateGoal, updateItem } from "../data/repo";
-import { listRestoreCopies, removeRestoreCopy, useRestoreCopy } from "../data/restoreCopies";
+import { listRestoreCopies, removeRestoreCopy, applyRestoreCopy } from "../data/restoreCopies";
 import { noteRemovedPhotos, sweepRemovedPhotos, PHOTO_PURGE_GRACE_MS } from "../data/photoPurge";
 import type { Goal, Item } from "../domain/types";
 import { FakeSyncServer } from "./fakeServer";
@@ -350,7 +350,7 @@ describe("choosing a copy", () => {
   it("Use this copy: her copy becomes the to-do on every device, and the version it replaced is kept as a copy", async () => {
     const { server, phone, id } = await r1();
     const [copy] = await listRestoreCopies(db);
-    await useRestoreCopy(copy!.key);
+    await applyRestoreCopy(copy!.key);
     expect((await db.items.get(id))?.notes).toBe("Pretend base. Mac words");
     const after = await listRestoreCopies(db);
     expect(after).toHaveLength(1);

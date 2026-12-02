@@ -89,7 +89,7 @@ export async function removeRestoreCopy(key: string, d: HubDB = db): Promise<voi
  * The version it replaces is kept as a copy ("replaced") unless it is the same, so this choice
  * loses nothing either. Throws (nothing changed) if the copy can't be saved.
  */
-export async function useRestoreCopy(key: string, d: HubDB = db): Promise<void> {
+export async function applyRestoreCopy(key: string, d: HubDB = db): Promise<void> {
   await d.transaction("rw", d.items, d.goals, d.syncMeta, async () => {
     const list = await listRestoreCopies(d);
     const copy = list.find((c) => c.key === key);

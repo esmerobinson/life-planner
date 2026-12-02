@@ -4,6 +4,7 @@ import { backupParts, NotJsonError, readBackupJson } from "../data/backupParts";
 import { requestPersistence, type PersistenceStatus } from "../data/storage";
 import type { ISODate } from "../domain/types";
 import { ImportPanel } from "./ImportPanel";
+import { RestoreCopiesList } from "./RestoreCopies";
 import { ShellContext } from "./shellContext";
 import { syncController, useSyncState } from "../sync";
 import { mergeBlocked, REPLACE_OFF_WHILE_SYNCING, replaceBlocked, WAITING_FIRST_SYNC } from "../data/syncGate";
@@ -216,6 +217,8 @@ export function BackupPage({ today }: { today: ISODate }) {
 
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
+
+      <RestoreCopiesList onChanged={() => void shell?.refresh()} />
 
       <details>
         <summary>Import from a file</summary>
