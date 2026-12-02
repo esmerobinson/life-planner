@@ -96,20 +96,36 @@ export function isCallLink(link: string): boolean {
 
 const MAP_LINK = /^https:\/\/(maps\.apple\.com|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+\/maps|goo\.gl\/maps|maps\.app\.goo\.gl)(\/|\?|$)/i;
 /** Room-like names and calls (re-review R-I2, Esme 2 Dec): not somewhere to travel to. */
-const NOT_A_PLACE = /\b(room|rm|sala|conf(erence)?|meeting room|floor|andar|desk|mesa|zoom|teams|meet|webex|whereby|facetime|skype|call|phone|online|virtual|remote|tbd|tba|office|escrit[oó]rio)\b/i;
+const NOT_A_PLACE = /(^|[^\p{L}])(room|rm|sala|conf(erence)?|meeting room|floor|andar|desk|mesa|zoom|teams|google meet|webex|whereby|facetime|skype|call|phone|online|virtual|remote|tbd|tba|office|escrit[oó]rio)([^\p{L}]|$)/iu;
+/** A street word (fix round 3, F-I2): with a number, an address. */
+const STREET = /(^|[^\p{L}])(street|st|road|rd|avenue|ave|av|avenida|lane|ln|boulevard|blvd|way|drive|dr|square|sq|place|pl|terrace|close|court|ct|crescent|hill|rua|r|pra[cç]a|travessa|estrada|alameda|largo|rodovia|calle|via)\.?([^\p{L}]|$)/iu;
+
+/**
+ * There is a street address in it (fix round 3, F-I2): a part (between commas) with a number and a
+ * street word, or a part with a number and nothing room-like in it ("Av. da Liberdade 110",
+ * "12 Main St", "High St 5"), next to whatever else is said ("3º andar", "sala 305", "Office").
+ */
+export function hasAddress(location: string): boolean {
+  const parts = location.split(/[,;\n]/).map((p) => p.trim()).filter(Boolean);
+  if (parts.some((p) => /\d/.test(p) && STREET.test(p))) return true;
+  return parts.length > 1 && parts.some((p) => /\d/.test(p) && !NOT_A_PLACE.test(p));
+}
 
 /**
  * A location that is somewhere to go to (review C2; Esme, 2 Dec 2026, re-review R-I2): any named
  * place ("Smile Clinic", a street address), a map link, or a place she has switched to in person
- * before (`known`, lower-case). Only room-like names (Room, Rm, Meeting room, Office, Floor, Desk,
- * Sala…), a video or call, another web address, or nothing make it a call (one alert), until she
- * switches it to in person.
+ * before (`known`, lower-case), and a street address even when it also names a floor, room or
+ * office ("Av. da Liberdade 110, 3º andar": fix round 3, F-I2). Only room-like names WITHOUT an
+ * address (Room, Rm, Meeting room, Office, Floor, Desk, Sala…), a video or call, another web
+ * address, or nothing make it a call (one alert), until she switches it to in person.
  */
 export function looksLikePlace(location: string | undefined, known: ReadonlySet<string>): boolean {
   const l = (location ?? "").trim();
   if (!l) return false;
   if (known.has(l.toLowerCase())) return true;
   if (/^https?:\/\//i.test(l)) return MAP_LINK.test(l);
+  // A street address is somewhere to go, whatever floor, room or office it also names (F-I2).
+  if (hasAddress(l)) return true;
   return !NOT_A_PLACE.test(l);
 }
 

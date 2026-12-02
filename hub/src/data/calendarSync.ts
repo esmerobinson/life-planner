@@ -327,8 +327,11 @@ export async function pushCalendar(now = new Date()): Promise<{ ok: boolean; pus
   const t = now.getTime();
   const allowed = new Set<string>();
   retryPushAfterMs = null;
+  // Write times later than now (the Mac's clock went back: fix round 3, F-I1) are forgotten:
+  // only real past writes count, so a held change never waits days, and nothing spins.
+  for (const key of Object.keys(state.writes)) state.writes[key] = state.writes[key]!.filter((w) => w <= t && t - w < 86_400_000);
   for (const key of pending) {
-    const recent = (state.writes[key] ?? []).filter((w) => t - w < 86_400_000);
+    const recent = state.writes[key] ?? [];
     if (recent.length >= PUSH_MAX_A_DAY) {
       console.warn("calendar_push_rate_limit");
       continue; // the day's limit: it waits for tomorrow (or the next 15-minute run after)
@@ -337,7 +340,7 @@ export async function pushCalendar(now = new Date()): Promise<{ ok: boolean; pus
     if (t - last < PUSH_MIN_GAP_MS) {
       console.warn("calendar_push_rate_limit");
       // Held by the one-a-minute limit: the runner tries again once it has passed.
-      retryPushAfterMs = Math.max(retryPushAfterMs ?? 0, PUSH_MIN_GAP_MS - (t - last) + 1000);
+      retryPushAfterMs = clampPushDelay(Math.max(retryPushAfterMs ?? 0, PUSH_MIN_GAP_MS - (t - last) + 1000));
       continue;
     }
     allowed.add(key);
@@ -348,7 +351,7 @@ export async function pushCalendar(now = new Date()): Promise<{ ok: boolean; pus
   for (const e of plan.events) {
     if (!allowed.has(e.key) || handedBack.has(e.key)) continue;
     state.fp[e.key] = fingerprint(e);
-    state.writes[e.key] = [...(state.writes[e.key] ?? []).filter((w) => t - w < 86_400_000), t];
+    state.writes[e.key] = [...(state.writes[e.key] ?? []), t];
   }
   const changed = r.edited.length ? await applyCalendarEdits(r.edited, calendarToday(now)) : [];
   // Her Calendar edits are in the meetings now, and the events already show them: never pushed back.
@@ -396,6 +399,19 @@ let lastPushSignature: string | null = null;
 /** A write held by the one-a-minute limit: try again after this long (the runner does). */
 let retryPushAfterMs: number | null = null;
 export const pushRetryAfterMs = () => retryPushAfterMs;
+/** For tests: as if a push had been held this long. */
+export function forcePushRetryForTests(ms: number | null): void {
+  retryPushAfterMs = ms;
+}
+
+/**
+ * A push timer's wait: never negative, never more than the one-a-minute limit plus a second
+ * (fix round 3, F-I1: a wait over 2^31 ms runs at once in browsers, which would spin).
+ */
+export function clampPushDelay(ms: number): number {
+  if (!Number.isFinite(ms)) return 1_000;
+  return Math.min(Math.max(Math.round(ms), 1_000), PUSH_MIN_GAP_MS + 1_000);
+}
 
 /** The push alone, only when the meetings to push changed since the last one. */
 export async function pushIfChanged(now = new Date()): Promise<boolean> {
@@ -494,9 +510,9 @@ export class CalendarRunner {
           // A write held by the one-a-minute limit goes once that minute has passed (only that limit:
           // the day's limit never retries by itself).
           const retry = pushRetryAfterMs();
-          if (retry !== null) this.pushSoon(retry);
+          if (retry !== null) this.pushSoon(clampPushDelay(retry));
         });
-    }, delay);
+    }, clampPushDelay(delay));
   }
 
   /** Starts watching (the Mac only). Returns the stop. */

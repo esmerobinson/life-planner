@@ -1,8 +1,10 @@
 import { vi } from "vitest";
 import { db } from "./db";
+import { leaveByTime, meetingRows, meetingWhere } from "../domain/meetings";
 import {
   calendarToday, CalendarRunner, defaultPicks, loadCalendarSettings, pickedOf, pushIfChanged, resetCalendarSyncForTests, runCalendarSync,
   saveCalendarSettings, setCalendarPicked, setCalendarPrivate, CALENDAR_SETTINGS_KEY, PUSH_STATE_KEY, pushRetryAfterMs,
+  clampPushDelay, forcePushRetryForTests,
 } from "./calendarSync";
 import { acceptSuggestion, dismissSuggestion, listWaitingSuggestions, undoDismissSuggestion } from "./suggestionsRepo";
 import { createMeeting, deleteMeeting, getMeeting, keepMeeting, listMeetings, stillOnMeeting, updateMeeting } from "./meetingsRepo";
@@ -427,5 +429,68 @@ describe("fix round 2: an edit in Calendar is imported once, then everything is 
     const writes = (JSON.parse(localStorage.getItem(PUSH_STATE_KEY)!) as { writes: Record<string, number[]> }).writes[m.id]!;
     expect(writes.length).toBe(20);
     warn.mockRestore();
+  });
+});
+
+describe("fix round 3: the Mac clock goes back (F-I1)", () => {
+  it("write times in the future are ignored: no hold for days, no burst, and the change reaches Calendar at once", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const m = await createMeeting({ title: "Pretend dinner", date: "2026-12-04", start: "21:00", how: "call" }, TODAY);
+    await run(); // written at NOW
+    const back = new Date(NOW.getTime() - 30 * 86_400_000); // the clock put back 30 days
+    await updateMeeting(m.id, { start: "21:30" }, TODAY);
+    const pushes = () => cal.calls.filter((c) => c.action === "push").length;
+    const before = pushes();
+    expect(await pushIfChanged(back)).toBe(true);
+    expect(cal.pushed.get(m.id)!.start).toBe("21:30");
+    expect(pushRetryAfterMs()).toBeNull();
+    expect(await pushIfChanged(back)).toBe(false);
+    expect(pushes()).toBe(before + 1);
+    // The future write time is gone from the record (only real past writes count).
+    const writes = (JSON.parse(localStorage.getItem(PUSH_STATE_KEY)!) as { writes: Record<string, number[]> }).writes[m.id]!;
+    expect(writes.every((w) => w <= back.getTime())).toBe(true);
+    warn.mockRestore();
+  });
+
+  it("a hold right after a write waits at most 61 seconds", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const m = await createMeeting({ title: "Pretend dinner", date: "2026-12-04", start: "21:00", how: "call" }, TODAY);
+    await run();
+    await updateMeeting(m.id, { start: "21:30" }, TODAY);
+    await pushIfChanged(new Date(NOW.getTime() + 5_000));
+    expect(pushRetryAfterMs()).toBeGreaterThan(0);
+    expect(pushRetryAfterMs()).toBeLessThanOrEqual(61_000);
+    warn.mockRestore();
+  });
+
+  it("the runner never schedules a timer that is negative or huge", () => {
+    expect(clampPushDelay(-5)).toBe(1_000);
+    expect(clampPushDelay(Number.NaN)).toBe(1_000);
+    expect(clampPushDelay(2_592_061_000)).toBe(61_000);
+    expect(clampPushDelay(3_000)).toBe(3_000);
+  });
+
+  it("a runner whose pushes stay held never spins (at most one push a minute)", async () => {
+    vi.useFakeTimers();
+    let calls = 0;
+    const runner = new CalendarRunner(async () => ({ kind: "ok", read: 0, written: 0, made: 0, suggested: 0 }), async () => { calls++; return false; });
+    forcePushRetryForTests(2_592_061_000); // as a clock set back 30 days once made it
+    runner.pushSoon();
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(calls).toBeLessThanOrEqual(3);
+    forcePushRetryForTests(null);
+    vi.useRealTimers();
+  });
+});
+
+describe("fix round 3: an address with a floor or room is in person on Home and in This week (F-I2)", () => {
+  it("imported with its address, in person: the address shows and when to leave; This week shows the address", async () => {
+    cal.events = [fakeEvent(1, { location: "Clínica Dentária, Av. da Liberdade 110, 3º andar" })];
+    await run();
+    const [m] = await meetings();
+    expect(m).toMatchObject({ how: "in-person", place: "Clínica Dentária, Av. da Liberdade 110, 3º andar" });
+    expect(meetingWhere(m!)).toEqual({ place: "Clínica Dentária, Av. da Liberdade 110, 3º andar" });
+    expect(leaveByTime(m!)).toBe("09:35");
+    expect(meetingRows([m!], "2026-11-30", TODAY)[0]!.detail).toBe("Clínica Dentária, Av. da Liberdade 110, 3º andar");
   });
 });

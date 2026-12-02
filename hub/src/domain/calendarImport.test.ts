@@ -349,3 +349,26 @@ describe("fix round 2: two series with one title (re-review R-I1)", () => {
     expect(plan.srcs.every((s) => s.status === "confirmed" && s.missed === undefined)).toBe(true);
   });
 });
+
+describe("fix round 3: an address is in person even when it names a floor, room or office (F-I2)", () => {
+  it.each([
+    ["Clínica Dentária, Av. da Liberdade 110, 3º andar", true],
+    ["Consultório, Rua X 12, sala 305", true],
+    ["Rua X 12, sala 305", true],
+    ["Dr Smith's Office, 12 Main St", true],
+    ["Escritório de Advogados, Rua Augusta 5", true],
+    ["Post Office, High St 5", true],
+    ["Meet & Greet Café", true],
+    ["https://maps.apple.com/?q=Pretend+Office", true],
+    // Room-like text without an address is still a call.
+    ["Room 4.02", false],
+    ["Room 4, Building B", false],
+    ["Sala 305", false],
+    ["3º andar", false],
+    ["Office", false],
+    ["Microsoft Teams Meeting", false],
+    ["Google Meet", false],
+  ])("%s → in person %s", (location, want) => {
+    expect(looksLikePlace(location, new Set())).toBe(want);
+  });
+});
