@@ -201,6 +201,30 @@ describe("Send now and the automatic runs", () => {
     expect(liveNote(fake, MON)).toBe(note("### Triggers\n1 trigger logged"));
   });
 
+  // Privacy review I1: a row of the entry that won't open here never keeps a removal from running.
+  it("a version that won't open arrives, then a day she only WROTE in is ticked private: the next automatic run still takes the words out", async () => {
+    const c = clock(`${TUE}T10:00:00`);
+    const fake = await signedIn(c);
+    const jk = await key();
+    const s = await log(jk, FIGHT(), TUE); // Monday night's fight, logged on Tuesday
+    await send(fake, c);
+    expect(liveNote(fake, MON)).toContain(SECRET[1]);
+    const other = await keyFor("fake-journal-someone-else");
+    const { sealJson, journalAad } = await import("../journal/crypto");
+    const id = `${s.tid}_${PHONE}_0000beef`;
+    await db.journal.put({ id, kind: "trigger", date: TUE, fp: other.fp, ...(await sealJson(other.key, { v: 1 }, journalAad(id))) });
+    await saveSharePrivate(jk, TUE, "exercise", true);
+    await hide(fake, c);
+    expect(liveNote(fake, MON)).toBe(note("### Triggers\n1 trigger logged"));
+    for (const w of SECRET) expect(JSON.stringify(liveDays(fake))).not.toContain(w);
+    // Send now never puts them back while the row won't open (or the day is private).
+    const rec = guardedFetch(fake.fetch, () => SECRET, c.now);
+    c.advance(60_000);
+    await sendToTogether({ fetch: rec.fetch, now: c.now, batchPauseMs: 0 });
+    expect(rec.violations).toEqual([]);
+    expect(liveNote(fake, MON)).toBe(note("### Triggers\n1 trigger logged"));
+  });
+
   it("an entry deleted after it went: the next automatic run takes its words out (a day with nothing left is marked deleted); Send now puts the rest back", async () => {
     const c = clock(`${TUE}T10:00:00`);
     const fake = await signedIn(c);

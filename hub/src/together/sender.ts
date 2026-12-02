@@ -697,7 +697,10 @@ async function sendDay(ctx: Ctx, date: ISODate, parts: Record<Part, PartView>): 
   const want = async (): Promise<Want> => {
     const ticks = await readSharePrivate(ctx.jk!, date);
     const hide = !!rec?.live && PARTS.some((p) => rec.parts[p] === "answers" && ticks[p]);
-    if (constrained) return hide ? await titlesOnly() : "skip";
+    // Only ever hidden, never built up. A removal needs nothing opened: freeform work or a trigger
+    // gone or changed since it went (a trigger's key changes when ANY day carrying its words is
+    // ticked private, not only this one: trigger review I1) takes the words out even here.
+    if (constrained) return hide || (await freeformGone()) ? await titlesOnly() : "skip";
     if (ctx.mode === "hide") {
       // An automatic run only takes words out: a private tick (titles and questions only), a day
       // with nothing left (marked deleted), or an earlier build's weekly review words. Anything
