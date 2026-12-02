@@ -3,10 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 import { db } from "../data/db";
-import { addSuggestedGoal, createGoal, createItem, deleteGoal, setGoalOnHome, tickItem } from "../data/repo";
+import { createGoal, createItem, setFocusOrder, tickItem } from "../data/repo";
 import { AppShell } from "./AppShell";
-import type { Goal } from "../domain/types";
-import { HomePage, homeGoals } from "./HomePage";
+import { HomePage } from "./HomePage";
 import { currentUrl, renderApp } from "../test/renderApp";
 import { Route, Routes, useLocation } from "react-router-dom";
 
@@ -45,10 +44,11 @@ describe("HomePage", () => {
     expect(screen.getByRole("button", { name: "Morning pages" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Daily check-in" })).toBeEnabled();
     expect(screen.queryByText("Coming in a later update")).toBeNull();
-    expect(await screen.findByRole("progressbar", { name: /3\/10/ })).toBeInTheDocument();
-    const card = screen.getByRole("link", { name: "Write more" }).closest("li")!;
+    await setFocusOrder([goal.id]);
+    const card = (await screen.findByRole("link", { name: "Write more" })).closest("li")!;
     expect(card).toHaveClass("goal-mini");
-    expect(card).toHaveTextContent("3 / 10 this month");
+    // Goals v2: the status word and this month's bar, not a streak.
+    expect(card).toHaveTextContent("Needs a next step");
   });
 
   it("home with no data renders three calm empty states and no console errors", async () => {
@@ -56,7 +56,7 @@ describe("HomePage", () => {
     const { container } = renderHome();
     expect(await screen.findByText("Nothing planned for today.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Morning pages" })).toBeInTheDocument();
-    expect(await screen.findByText("No monthly targets yet.")).toBeInTheDocument();
+    expect(await screen.findByText(/No goals yet/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Go to goals" })).toHaveAttribute("href", "/goals");
     expect(container.textContent).not.toMatch(/NaN/);
     expect(screen.queryByRole("alert")).toBeNull();
@@ -131,145 +131,44 @@ describe("HomePage", () => {
     expect(follows(todos, habits)).toBe(true);
   });
 
-  it("daily goals chosen for Home are not green rows: they show in the Goals column only", async () => {
-    await addSuggestedGoal("suggested-bpd-practice", TODAY);
-    await addSuggestedGoal("suggested-journal-daily", TODAY);
+  it("goals v2: the column shows the focus goals in focus order (inactive never), with the status word, bar and month dots", async () => {
+    const a = await createGoal({ title: "Pretend A", areaId: "art", kind: "practice" }, TODAY);
+    const b = await createGoal({ title: "Pretend B", areaId: "mind", kind: "practice" }, TODAY);
+    await createGoal({ title: "Pretend shelf", areaId: "mind", kind: "practice" }, TODAY);
+    await createItem({ kind: "task", title: "Pretend habit", areaId: "art", priority: 2, recur: ["tue"], goalId: a.id }, TODAY);
+    await setFocusOrder([a.id, b.id]);
     renderHome();
     const column = await screen.findByRole("complementary", { name: "Goals this month" });
-    expect(await within(column).findByRole("link", { name: "BPD practice every day" })).toBeInTheDocument();
-    expect(within(column).getByRole("link", { name: "Journal daily" })).toBeInTheDocument();
-    await screen.findByText("Nothing planned for today.");
-    expect(screen.queryByRole("list", { name: "Daily goals" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "BPD practice every day" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Journal daily" })).toBeNull();
-    const green = [...document.querySelectorAll(".journal-row .strip-title")].map((t) => t.textContent);
-    expect(green).toEqual(["Mental health exercise", "Morning pages", "Daily check-in"]);
-  });
-
-  it("goals without a target are not listed as bars", async () => {
-    await createGoal({ title: "Targetless", areaId: "mind", kind: "practice" }, TODAY);
-    renderHome();
-    expect(await screen.findByText("Choose which goals show here.")).toBeInTheDocument();
-    expect(screen.queryByText("Targetless")).toBeNull();
-    expect(screen.queryByRole("progressbar")).toBeNull();
-  });
-
-  it("with goals chosen for Home, the column shows only those (active ones), Mind first, then sidebar order", async () => {
-    await createGoal({ title: "Pretend target goal", areaId: "art", kind: "practice", monthlyTarget: 4 }, TODAY);
-    const body = await createGoal({ title: "Pretend long run", areaId: "body", kind: "practice" }, TODAY);
-    const admin = await createGoal({ title: "Pretend tidy papers", areaId: "admin", kind: "practice", monthlyTarget: 2 }, TODAY);
-    const mind = await createGoal({ title: "Pretend calm", areaId: "mind", kind: "practice", onHome: true }, TODAY);
-    await createGoal({ title: "Pretend resting", areaId: "mind", kind: "practice", onHome: true, active: false }, TODAY);
-    await setGoalOnHome(body.id, true);
-    await setGoalOnHome(admin.id, true);
-    renderHome();
-    const column = await screen.findByRole("complementary", { name: "Goals this month" });
-    // The goal cards only (Today's routine sits under them in the same column).
     const cards = () => within(column).getAllByRole("listitem").filter((li) => li.classList.contains("goal-mini"));
-    await vi.waitFor(() => expect(cards()).toHaveLength(3));
-    // Mind first; then Admin comes before Body in the sidebar. The inactive goal never shows.
-    expect(cards().map((li) => li.querySelector(".goal-mini-link")!.textContent)).toEqual([
-      "Pretend calm",
-      "Pretend tidy papers",
-      "Pretend long run",
-    ]);
-    expect(mind.onHome).toBe(true);
-    expect(within(column).queryByText("Pretend target goal")).toBeNull();
-    expect(within(column).queryByText("No monthly targets yet.")).toBeNull();
+    await vi.waitFor(() => expect(cards()).toHaveLength(2));
+    expect(cards().map((li) => li.querySelector(".goal-mini-link")!.textContent)).toEqual(["Pretend A", "Pretend B"]);
+    expect(cards()[0]).toHaveTextContent("On track");
+    expect(cards()[1]).toHaveTextContent("Needs a next step");
+    expect(cards()[0]!.querySelectorAll(".goal-dot")).toHaveLength(6);
+    expect(column.textContent).not.toMatch(/in a row/);
   });
 
-  it("Choose goals is a pop-up: active goals by area as cards; a tap puts one on Home at once; Done closes", async () => {
-    await createGoal({ title: "Pretend target goal", areaId: "art", kind: "practice", monthlyTarget: 4 }, TODAY);
-    const mind = await createGoal({ title: "Pretend calm", areaId: "mind", kind: "practice" }, TODAY);
-    const binned = await createGoal({ title: "Pretend binned", areaId: "mind", kind: "practice" }, TODAY);
-    await createGoal({ title: "Pretend resting", areaId: "mind", kind: "practice", active: false }, TODAY);
-    await deleteGoal(binned.id, TODAY);
+  it("goals but none in focus: one line and Change focus, which opens the sheet", async () => {
+    const g = await createGoal({ title: "Pretend calm", areaId: "mind", kind: "practice" }, TODAY);
     renderHome();
     const column = await screen.findByRole("complementary", { name: "Goals this month" });
-    // Nothing chosen yet: the goals with a monthly target show, as before.
-    expect(await within(column).findByText("Pretend target goal")).toBeInTheDocument();
-    expect(within(column).queryByText("Pretend calm")).toBeNull();
-
-    await userEvent.click(within(column).getByRole("button", { name: "Choose goals" }));
-    const sheet = screen.getByRole("dialog", { name: "Goals on Home" });
-    expect(sheet).toHaveAttribute("aria-modal", "true");
-    expect(within(sheet).getByText("0 chosen")).toBeInTheDocument();
-    const groups = within(sheet).getAllByRole("region").map((r) => r.getAttribute("aria-label"));
-    expect(groups).toEqual(["Mind", "Art"]);
-    expect(within(sheet).queryByText("Pretend binned")).toBeNull();
-    expect(within(sheet).queryByText("Pretend resting")).toBeNull();
-    expect(sheet).not.toHaveTextContent(/On Home|Not on Home/);
-    await userEvent.click(within(sheet).getByRole("button", { name: "Pretend calm" }));
-    await vi.waitFor(async () => expect((await db.goals.get(mind.id))!.onHome).toBe(true));
-    expect(within(sheet).getByRole("button", { name: "Pretend calm" })).toHaveAttribute("aria-pressed", "true");
-    expect(within(sheet).getByText("1 chosen")).toBeInTheDocument();
-    await userEvent.click(within(sheet).getByRole("button", { name: "Done" }));
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(await within(column).findByRole("link", { name: "Pretend calm" })).toBeInTheDocument();
-    expect(within(column).queryByText("Pretend target goal")).toBeNull();
-
-    // Escape closes too; focus goes back to Choose goals.
-    await userEvent.click(within(column).getByRole("button", { name: "Choose goals" }));
-    await userEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Pretend calm" }));
-    await vi.waitFor(async () => expect(await db.goals.get(mind.id)).not.toHaveProperty("onHome"));
-    await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(within(column).getByRole("button", { name: "Choose goals" })).toHaveFocus();
-    expect(await within(column).findByRole("link", { name: "Pretend target goal" })).toBeInTheDocument();
+    expect(await within(column).findByText("Choose up to 4 focus goals to see them here.")).toBeInTheDocument();
+    await userEvent.click(within(column).getByRole("button", { name: "Change focus" }));
+    const sheet = within(screen.getByRole("dialog", { name: "Change focus" }));
+    await userEvent.click(sheet.getByRole("button", { name: /Pretend calm/ }));
+    await vi.waitFor(async () => expect((await db.goals.get(g.id))!.focus).toBe(1));
   });
 
-  it("the pop-up keeps focus inside (Tab from the last card goes to the first control)", async () => {
-    await createGoal({ title: "Pretend calm", areaId: "mind", kind: "practice" }, TODAY);
+  it("no Change focus before there are any goals", async () => {
     renderHome();
-    const column = await screen.findByRole("complementary", { name: "Goals this month" });
-    await userEvent.click(await within(column).findByRole("button", { name: "Choose goals" }));
-    const sheet = screen.getByRole("dialog");
-    within(sheet).getByRole("button", { name: "Pretend calm" }).focus();
-    await userEvent.tab();
-    expect(within(sheet).getByRole("button", { name: "Done" })).toHaveFocus();
-    await userEvent.tab({ shift: true });
-    expect(within(sheet).getByRole("button", { name: "Pretend calm" })).toHaveFocus();
+    expect(await screen.findByText(/No goals yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Change focus" })).toBeNull();
   });
 
-  it("goals all set not to show (onHome false) fall back to the goals with a monthly target", async () => {
-    const a = await createGoal({ title: "Pretend target goal", areaId: "art", kind: "practice", monthlyTarget: 4 }, TODAY);
-    await db.goals.update(a.id, { onHome: false });
-    renderHome();
-    const column = await screen.findByRole("complementary", { name: "Goals this month" });
-    expect(await within(column).findByRole("link", { name: "Pretend target goal" })).toBeInTheDocument();
-  });
-
-  it("goals but none chosen and none with a monthly target: the heading, one line and Choose goals", async () => {
-    await createGoal({ title: "Targetless", areaId: "mind", kind: "practice" }, TODAY);
-    renderHome();
-    const column = await screen.findByRole("complementary", { name: "Goals this month" });
-    expect(within(column).getByRole("heading", { level: 2, name: "Goals this month" })).toBeInTheDocument();
-    expect(await within(column).findByText("Choose which goals show here.")).toBeInTheDocument();
-    expect(within(column).getByRole("button", { name: "Choose goals" })).toBeInTheDocument();
-  });
-
-  it("homeGoals: chosen first; else monthly targets; else nothing (the column still shows)", () => {
-    const g = (id: string, extra: Record<string, unknown> = {}) =>
-      ({ id, title: id, areaId: "art", kind: "practice", milestones: [], createdAt: TODAY, ...extra }) as Goal;
-    expect(homeGoals([g("a", { monthlyTarget: 2 }), g("b")], [], TODAY)).toEqual({ goals: [g("a", { monthlyTarget: 2 })], chosen: false });
-    expect(homeGoals([g("a", { monthlyTarget: 2 }), g("b", { onHome: true })], [], TODAY).goals.map((x) => x.id)).toEqual(["b"]);
-    expect(homeGoals([g("a", { onHome: false, monthlyTarget: 2 })], [], TODAY).goals.map((x) => x.id)).toEqual(["a"]);
-    expect(homeGoals([g("b")], [], TODAY).goals).toEqual([]);
-  });
-
-  it("no Choose goals link before there are any goals", async () => {
-    renderHome();
-    expect(await screen.findByText("No monthly targets yet.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Choose goals" })).toBeNull();
-  });
-
-  it("ticking a goal pick on Home updates the goal bar without navigation", async () => {
-    const goal = await createGoal({ title: "Write more", areaId: "writing", kind: "practice", monthlyTarget: 10 }, TODAY);
-    for (let i = 0; i < 3; i++) {
-      const it = await createItem({ kind: "task", title: `Finished ${i}`, areaId: "writing", priority: 3, goalId: goal.id }, TODAY);
-      await tickItem(it.id, TODAY);
-    }
-    await createItem({ kind: "task", title: "Open goal task", areaId: "writing", priority: 3, due: TODAY, goalId: goal.id }, TODAY);
+  it("ticking a focus goal's to-do on Home updates its month without navigation", async () => {
+    const goal = await createGoal({ title: "Write more", areaId: "writing", kind: "practice" }, TODAY);
+    for (let i = 0; i < 2; i++) await createItem({ kind: "task", title: `Due ${i}`, areaId: "writing", priority: 3, due: TODAY, goalId: goal.id }, TODAY);
+    await setFocusOrder([goal.id]);
     render(
       <MemoryRouter initialEntries={["/"]}>
         <Routes>
@@ -279,11 +178,10 @@ describe("HomePage", () => {
         </Routes>
       </MemoryRouter>,
     );
-    const bar = await screen.findByRole("progressbar", { name: /3\/10/ });
-    expect(bar).toHaveAttribute("aria-valuenow", "30");
-    await userEvent.click(await screen.findByRole("checkbox", { name: "Mark done: Open goal task" }));
-    const updated = await screen.findByRole("progressbar", { name: /4\/10/ });
-    expect(updated).toHaveAttribute("aria-valuenow", "40");
+    const column = await screen.findByRole("complementary", { name: "Goals this month" });
+    expect(await within(column).findByText("0 of 2 this month")).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("checkbox", { name: "Mark done: Due 0" }));
+    expect(await within(column).findByText("1 of 2 this month")).toBeInTheDocument();
   });
 });
 

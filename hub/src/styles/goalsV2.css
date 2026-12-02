@@ -1,0 +1,833 @@
+/* Goals v2 (goals-redesign design, approved 30 Nov 2026): Layout A "Spotlight and shelves" (Esme,
+   7 Nov 2026; mockup esmeworld-notes design/goals-2026-11-06 frameA.png / phoneA.png). Values copied
+   from that mockup are marked "mockup"; every size the Design session will tune is a custom property
+   below (the focus/shelf split, the minimum card width, the drop heights). Anything without an
+   approved look (the if-then block, the sheets' new groupings, paging, the setup sheet, dream cards)
+   carries the magenta placeholder outline and the system font, and nothing animates. */
+
+.gv2 {
+  /* Design session: the focus/shelf height split (placeholder: the mockup's, about 3 : 2). */
+  --gv2-focus-grow: 3;
+  --gv2-shelf-grow: 2;
+  /* Design session: the narrowest a focus card may be before the row goes 2 × 2 (placeholder 220px). */
+  --gv2-card-min: 220px;
+  --gv2-gap: 16px; /* mockup */
+  /* Extra room below the page, on top of the content area's real bottom padding (read by the page:
+     96px on the Mac, 126px + the safe area on the phone, add.css; review I6). */
+  --gv2-bottom-room: 0px;
+  container: gv2page / inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.gv2 h1,
+.gv2 h2 {
+  margin: 0;
+}
+
+.gv2-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  margin-bottom: 10px;
+}
+
+.gv2-head-actions {
+  display: flex;
+  gap: var(--gap-buttons, 8px);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.gv2-sub {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: none;
+  margin: 0 0 10px; /* mockup .a-sub */
+}
+
+.gv2-sub h2 {
+  font-size: 18px; /* mockup */
+}
+
+.gv2-explainer {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.gv2-muted {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.gv2-xs {
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+/* ---- focus row ---- */
+.gv2-focus {
+  flex: var(--gv2-focus-grow) 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--gv2-n, 1), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gv2-gap);
+  margin-bottom: 24px; /* mockup */
+}
+
+.gv2-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gv2.no-shelf .gv2-focus {
+  flex-grow: 1;
+  margin-bottom: 0;
+}
+
+/* Four across only while each card keeps its minimum width; else 2 × 2. A container query can't read
+   a custom property, so 940px is 4 × --gv2-card-min (220px) + 3 gaps + the page's own padding: change
+   both together (review M8). */
+@container gv2page (max-width: 940px) {
+  .gv2:not(.is-phone) .gv2-focus.n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gv2-card {
+  container: gv2card / size;
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gv2-band {
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  padding: 12px 14px; /* mockup */
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: none;
+}
+
+.gv2-band-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.gv2-band-title a,
+.gv2-strip-title {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gv2-band-title a:hover,
+.gv2-band-title a:focus-visible,
+.gv2-strip-title:hover,
+.gv2-strip-title:focus-visible {
+  text-decoration: underline;
+}
+
+.gv2-body {
+  padding: 12px 14px 14px; /* mockup */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.gv2-status-row,
+.gv2-status.is-needs {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.gv2-status-word {
+  font-weight: 700;
+}
+
+.gv2-pace {
+  position: relative;
+  overflow: visible;
+}
+
+.gv2-pace .progress-fill {
+  border-radius: inherit;
+}
+
+/* The pace mark (mockup S1): where she'd be by today if she did everything planned so far. */
+.gv2-pace-line {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.gv2-pace.is-mini {
+  height: 6px; /* mockup .h6 */
+}
+
+.gv2-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gv2-dream-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gv2-overall .goal-lbl,
+.gv2-checkpoint {
+  font-size: 13px;
+}
+
+.gv2-cp-chip,
+.gv2-ifthen-short {
+  display: none;
+}
+
+/* Placeholder: anything without an approved look (Design session). */
+.gv2-placeholder {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 2px;
+  font-family: system-ui, sans-serif;
+}
+
+.gv2-ifthen {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+  flex: none;
+}
+
+.gv2-ifthen-open {
+  all: unset;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.gv2-ifthen-open:focus-visible {
+  outline: 2px solid var(--placeholder);
+}
+
+.gv2-feed {
+  background: var(--row);
+  border-radius: var(--radius-tile);
+  padding: 10px; /* mockup .feed */
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  flex: 1;
+  min-height: 0;
+}
+
+.gv2-feed-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.gv2-feed-head .quiet-link {
+  font-weight: 400;
+}
+
+.gv2-feed-lines {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gv2-feed-lines ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gv2-feed-i {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 19px;
+}
+
+.gv2-feed-glyph svg,
+.gv2-box {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  display: inline-block;
+}
+
+.gv2-box {
+  border-radius: 4px;
+  border: 1.5px solid var(--sage);
+  background: var(--panel);
+}
+
+.gv2-feed-name {
+  all: unset;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gv2-feed-name:focus-visible {
+  outline: 2px solid var(--placeholder);
+}
+
+.gv2-feed-n {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.8;
+  white-space: nowrap;
+  padding-left: 8px;
+}
+
+/* Journal-link lines on a card: the mint Journal rows are approved for Home; on cards their look is
+   for the Design session to confirm, so a placeholder outline marks them. */
+.gv2-feed-journal {
+  background: var(--mint);
+  border-radius: 6px;
+  padding: 0 6px;
+  outline: 1px dashed var(--placeholder);
+}
+
+/* Content drops, text never shrinks (design 5.1): when the card's height runs out, parts go from the
+   bottom of the importance order. Heights are placeholders for the Design session. */
+@container gv2card (max-height: 560px) {
+  .gv2-ifthen-full { display: none; }
+  .gv2-ifthen-short { display: inline; }
+}
+@container gv2card (max-height: 440px) {
+  .gv2-cp-full { display: none; }
+  .gv2-cp-chip { display: inline-block; }
+}
+@container gv2card (max-height: 360px) {
+  .gv2-drop-chips { display: none; }
+}
+@container gv2card (max-height: 300px) {
+  .gv2-drop-overall,
+  .gv2-checkpoint { display: none; }
+}
+@container gv2card (max-height: 230px) {
+  .gv2-ifthen,
+  .gv2-feed { display: none; }
+}
+@container gv2card (max-height: 120px) {
+  .gv2-drop-next { display: none; }
+}
+
+/* ---- shelves ---- */
+.gv2-shelves {
+  flex: var(--gv2-shelf-grow) 1 0;
+  min-height: 0;
+  display: flex;
+  gap: var(--gv2-gap);
+}
+
+.gv2.no-focus .gv2-shelves {
+  flex-grow: 1;
+}
+
+.gv2-shelf {
+  container: gv2shelf / size;
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  padding: 12px; /* mockup */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: var(--gv2-span, 1) 1 0;
+}
+
+.gv2-shelf-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px; /* mockup */
+  margin: 0;
+}
+
+.gv2-strip-tile {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.gv2-shelf-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gv2-shelf-goals,
+.gv2-strips,
+.gv2-paged {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gv2-shelf-goals {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(var(--gv2-n, 1), minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
+}
+
+.gv2-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gv2-strip-top {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.gv2-strip-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.gv2-strip-foot {
+  margin-top: auto;
+  font-size: 12px;
+}
+
+/* Strips shrink to title and status word before anything is hidden. */
+@container gv2shelf (max-height: 170px) {
+  .gv2-strip .progress-bar,
+  .gv2-strip-foot,
+  .gv2-strip .gv2-muted { display: none; }
+}
+
+.gv2-more {
+  align-self: flex-start;
+  font-size: 13px;
+}
+
+/* ---- phone (Layout A's phone frame, fitted) ---- */
+.gv2.is-phone .gv2-shelves {
+  overflow: hidden;
+}
+
+/* On the phone "Other goals" takes only its own height (folded or not; ui/goals/fit.ts makes sure its
+   strips fit), and the focus cards take the rest (review N2). */
+.gv2.is-phone .gv2-shelves {
+  flex: none;
+}
+
+.gv2.is-phone.no-shelf .gv2-focus,
+.gv2.is-phone .gv2-focus {
+  flex: 1 1 0;
+}
+
+
+.gv2.is-phone .gv2-focus {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.gv2.is-phone .gv2-band {
+  padding: 10px 12px; /* mockup phone */
+}
+
+.gv2.is-phone .gv2-band-title {
+  font-size: 15px; /* mockup phone */
+}
+
+.gv2.is-phone .gv2-body {
+  padding: 10px 12px 12px;
+  gap: 8px;
+}
+
+.gv2.is-phone .gv2-shelves {
+  display: block;
+}
+
+.gv2-strips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gv2.is-phone .gv2-strip {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gv2.is-phone .gv2-strip-top {
+  flex: 1 1 100%;
+}
+
+.gv2.is-phone .gv2-strip .gv2-status {
+  flex: 1;
+}
+
+.gv2.is-phone .gv2-strip-foot {
+  display: none;
+}
+
+/* Phone, short cards (reviews I7, N2): the band and the status line never go. AFTER the plain phone
+   rules above, with one more class, so these win. Slim (≤110px): the band's padding and the menu
+   button shrink and the area icon goes; the title stays one line, same size, never shrunk ("Next:"
+   went at 120px). Micro (≤60px): the "N of M" words go too. Heights mirror ui/goals/fit.ts. */
+@container gv2card (max-height: 110px) {
+  .gv2.is-phone .gv2-card .gv2-band {
+    padding: 2px 10px;
+    gap: 6px;
+  }
+  .gv2.is-phone .gv2-card .gv2-band img {
+    display: none;
+  }
+  .gv2.is-phone .gv2-card .gv2-band button.icon {
+    height: 24px;
+  }
+  .gv2.is-phone .gv2-card .gv2-band-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gv2.is-phone .gv2-card .gv2-body {
+    padding: 4px 10px;
+    gap: 4px;
+  }
+  .gv2.is-phone .gv2-card .gv2-status-row {
+    margin-bottom: 2px;
+  }
+}
+@container gv2card (max-height: 60px) {
+  .gv2.is-phone .gv2-card .gv2-body {
+    padding: 2px 10px;
+  }
+  .gv2.is-phone .gv2-card .gv2-status-row .gv2-muted {
+    display: none;
+  }
+}
+
+/* Tight (ui/goals/fit.ts): even folded, the cards need the headings' room. The headings stay for
+   screen readers; Change focus moves to the header. */
+.gv2.is-tight .gv2-sub {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.gv2-other-all {
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Floor (design 5.1): below 320 × 480 the page may scroll as a last resort. */
+@media (max-width: 319px), (max-height: 479px) {
+  .gv2 {
+    height: auto !important;
+    overflow: visible;
+  }
+}
+
+/* ---- the "…" menu (mockup .menu) ---- */
+.gv2-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+  font-size: 14px;
+}
+
+.gv2-menu button {
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.gv2-menu-head {
+  font-size: 13px;
+  opacity: 0.8;
+  padding: 6px 10px 2px;
+}
+
+.gv2-menu hr {
+  border: 0;
+  border-top: 1px solid var(--track);
+  margin: 4px 6px;
+}
+
+/* ---- sheets (placeholders: new groupings, paged to fit, never scrolled) ---- */
+.gv2-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: min(86vh, 760px);
+  overflow: hidden;
+}
+
+.gv2-ask {
+  height: auto;
+}
+
+.gv2-fill {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gv2-paged {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gv2-pager {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.gv2-link-new {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.gv2-link-row .choose-card,
+.gv2-focus-list .choose-card,
+.gv2-paged .choose-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.gv2-focus-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gv2-focus-list li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.gv2-setup-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gv2-setup-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.gv2-inactive-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gv2-empty {
+  flex: 1;
+}
+
+.gv2-empty-dreams {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gv2-message,
+.gv2-line {
+  flex: none;
+  margin: 0 0 8px;
+}
+
+/* ---- Dream board: dreams (placeholders; their place and look are for the Design session) ---- */
+.gv2-dreams {
+  margin-bottom: var(--gap-section, 32px);
+}
+
+.gv2-dream-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.gv2-dream {
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gv2-dream-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gv2-dream-top h3 {
+  margin: 0;
+}
+
+.gv2-dream-why {
+  margin: 0;
+  font-size: 13px;
+}
+
+.gv2-dream-goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---- goal panel bits ---- */
+.gv2-pills {
+  margin-top: 8px;
+}
+
+.gv2-panel-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.gv2-cp-list,
+.gv2-ifthen-list,
+.gv2-record {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.gv2-measure,
+.gv2-cp-form,
+.gv2-ifthen-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.gv2-feed-row {
+  list-style: none;
+}
+
+.gv2-journal-row {
+  background: var(--mint);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gv2-record-note {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+
+.gv2-link-choice {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.gv2-goal-pick {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}

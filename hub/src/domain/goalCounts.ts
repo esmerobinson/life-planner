@@ -51,6 +51,17 @@ export function daysInMonth(month: string): number {
   return Number(endOfMonth(y!, m!).slice(8));
 }
 
+/**
+ * The days an item counts for a goal by link: all its tick-offs while it is linked now; up to the
+ * day it moved for a goal it fed before (goals v2, review C1: moving a habit never takes an older
+ * goal's history away). Empty when it never fed the goal.
+ */
+export function linkedTickOffs(goal: Goal, it: Item): ISODate[] {
+  if (it.goalId === goal.id) return tickOffDates(it);
+  const until = (it.formerGoals ?? []).filter((f) => f.goalId === goal.id).map((f) => f.until).sort().pop();
+  return until === undefined ? [] : tickOffDates(it).filter((d) => d <= until);
+}
+
 /** Every event the goal's sources hold, each once (a linked to-do in the counted area too). */
 export function goalEvents(goal: Goal, src: GoalSources): GoalEvent[] {
   const out = new Map<string, ISODate>();
@@ -61,7 +72,7 @@ export function goalEvents(goal: Goal, src: GoalSources): GoalEvent[] {
     if (s === "journal") for (const d of src.journalDays) out.set(`journal:${d}`, d);
     else if (s === "exercise") for (const e of src.exercise ?? []) out.set(`exercise:${e.date}:${e.card}`, e.date);
     else if (s === "linked") {
-      for (const it of src.items) if (it.goalId === goal.id && isSortedTask(it)) addItem(it);
+      for (const it of src.items) if (isSortedTask(it)) for (const d of linkedTickOffs(goal, it)) out.set(`item:${it.id}:${d}`, d);
     } else {
       for (const it of src.items) if (it.areaId === s.area && isSortedTask(it)) addItem(it);
     }
@@ -105,7 +116,7 @@ const hasLegacyTarget = (goal: Goal): boolean => (goal.monthlyTarget ?? 0) > 0;
 
 /** The tick-offs the older monthly target counted: linked to-dos ticked done and linked habit sessions. */
 function legacyTickOffs(goal: Goal, src: GoalSources): ISODate[] {
-  return src.items.filter((it) => it.goalId === goal.id && isSortedTask(it)).flatMap(tickOffDates);
+  return src.items.filter(isSortedTask).flatMap((it) => linkedTickOffs(goal, it));
 }
 
 /** The older monthly target's count for "YYYY-MM" (the number the goal cards' month bar showed). */

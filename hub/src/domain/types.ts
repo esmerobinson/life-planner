@@ -56,6 +56,18 @@ export interface Item {
    * keeps it as it is.
    */
   remindAt?: string;
+  /**
+   * Goals v2 (Esme, 9 Nov 2026): a habit's "After I…" anchor, stored without the words "After I"
+   * ("water the plants"). At most MAX_AFTER characters. An older app version keeps it as it is.
+   */
+  after?: string;
+  /**
+   * Goals v2 (review C1): the goals it fed before it moved, each up to the day it moved. Older
+   * months' counts (month goals, monthly targets, "counts itself: linked") still count its ticks up
+   * to then, so moving a habit to a new goal never takes an old goal's history away. Newest last, at
+   * most MAX_FORMER_GOALS. An older app version keeps it as it is.
+   */
+  formerGoals?: { goalId: string; until: ISODate }[];
   weekOf?: ISODate;
   hiddenOn?: ISODate;
   completedAt?: ISODate;
@@ -215,6 +227,78 @@ export interface MonthGoal {
   auto?: boolean;
 }
 
+/**
+ * Goals v2: where a Journal link reads from (a calm goal's bridge to the encrypted Journal,
+ * read in memory, never copied into the goal row):
+ * - "exercise": days with a Mental health exercise done (weekly review days count);
+ * - "checkin": days checked in; "morning": morning pages days;
+ * - "together": days with an exercise or a check-in;
+ * - "workbook-bpd" / "workbook-dbt": cards done of the workbook (Overall only, never "this month").
+ */
+export const JOURNAL_LINK_SOURCES = ["exercise", "checkin", "morning", "together", "workbook-bpd", "workbook-dbt"] as const;
+export type JournalLinkSource = (typeof JOURNAL_LINK_SOURCES)[number];
+
+/** One Journal link on a goal (goals v2). */
+export interface JournalLink {
+  id: string;
+  source: JournalLinkSource;
+  /** 1–7: N days a week, any days. Absent: every day. */
+  perWeek?: number;
+  /** The day it was added: planning counts from it. Absent: from the goal's createdAt. */
+  since?: ISODate;
+}
+
+/** An if-then plan on a goal (goals v2): "If <if> → then I'll <then>". */
+export interface IfThen {
+  id: string;
+  if: string;
+  then: string;
+}
+
+/** A dated target on the goal's Overall number (goals v2): "2,000 by 31 Dec". */
+export interface Checkpoint {
+  id: string;
+  by: ISODate;
+  target: number;
+}
+
+/** A number she updates for something the app can't see (goals v2): "140 of 600 jars". */
+export interface Measure {
+  unit: string;
+  target: number;
+  /** Each update, oldest first; the latest MAX_MEASURE_LOG kept. */
+  log?: { on: ISODate; value: number }[];
+  /** Hidden from the goal (review I5): its updates are kept, and "Show the number" brings it back. */
+  hidden?: true;
+}
+
+/** What a goal's Overall bar shows (goals v2). Absent: worked out (measure, then steps). */
+export const OVERALL_KINDS = ["steps", "measure", "workbook-bpd", "workbook-dbt"] as const;
+export type OverallKind = (typeof OVERALL_KINDS)[number];
+
+/**
+ * A dream (goals v2, Dream board): a row in the `goals` table with `kind: "dream"`, so it syncs,
+ * backs up, goes to the Bin and undoes like a goal. An older app version's validator refuses the
+ * kind, so it keeps a dream in quarantine and never shows it as a goal. `listGoals()` never returns
+ * one; `listDreams()` does. Whether it is being worked on is worked out from its goals, not stored.
+ */
+export interface Dream {
+  id: string;
+  kind: "dream";
+  title: string;
+  /** Her one or two lines, at most MAX_DREAM_WHY characters. */
+  why?: string;
+  /** For its tile (and older validators). */
+  areaId: AreaId;
+  notes?: string;
+  /** Always [] (older validators need the field). */
+  milestones: Milestone[];
+  createdAt: ISODate;
+  status?: "deleted" | "purged";
+  deletedAt?: ISODate;
+  updatedAt?: number;
+}
+
 export interface Goal {
   id: string;
   title: string;
@@ -242,6 +326,20 @@ export interface Goal {
   /** The goal's monthly goals ("November goals"), every month's, oldest first. */
   monthGoals?: MonthGoal[];
   source?: { kind: "obsidian"; key: string };
+  // ---- goals v2 (all optional; an older app version ignores and keeps them) ----
+  /** Its one parent dream. Absent: "Not part of a dream yet". */
+  dreamId?: string;
+  /** 1–4: its place in the spotlight. Absent: not a focus goal. */
+  focus?: number;
+  /** Marked Done (a done goal also has `active: false`). */
+  doneOn?: ISODate;
+  measure?: Measure;
+  overall?: OverallKind;
+  /** At most MAX_CHECKPOINTS. */
+  checkpoints?: Checkpoint[];
+  /** At most MAX_IF_THEN. */
+  ifThen?: IfThen[];
+  journalLinks?: JournalLink[];
   createdAt: ISODate;
   /**
    * Absent for a live goal. "deleted": in the Bin (restorable); "purged": emptied from the

@@ -20,6 +20,7 @@ import { addUpdateHold, clearPageEdits } from "../native/updateHolds";
 import { DbClosedNotice } from "./DbClosedNotice";
 import { db } from "../data/db";
 import { migrateMilestones } from "../data/migrateMilestones";
+import { migrateGoalsV2 } from "../data/goalsV2Repo";
 import { PanelProvider } from "./panelContext";
 import { SidePanel } from "./SidePanel";
 import { isSearchShortcut, SearchDialog } from "./SearchDialog";
@@ -45,7 +46,7 @@ const CLOCK_CHECK_MS = 60_000;
 export function AppShell() {
   const [, setClock] = useState(0); // bumped on focus/visibility/interval so `today` is re-read
   const today = todayISO();
-  const { items, goals, meetings, refresh } = useHubData(today);
+  const { items, goals, meetings, dreams, refresh } = useHubData(today);
   const [adding, setAdding] = useState(false);
   // Where Add opens pre-set, as the current page says (addContext.ts); read when it opens.
   const [addDefaults, setAddDefaults] = useState<AddDefaults | null>(null);
@@ -116,6 +117,16 @@ export function AppShell() {
     });
     await refresh();
     setVersion((v) => v + 1);
+    // Goals v2 (design 4.7): the start month and Journal links from "counts from"; same gate,
+    // idempotent. After the refresh, so nothing waits on it; views re-read only if it wrote.
+    const wrote = await migrateGoalsV2(todayISO()).catch((e: unknown) => {
+      console.warn("Goals v2 migration did not run:", e);
+      return 0;
+    });
+    if (wrote > 0) {
+      await refresh();
+      setVersion((v) => v + 1);
+    }
   }, [refresh]);
 
   useEffect(() => {
@@ -290,7 +301,7 @@ export function AppShell() {
           </ErrorGuard>
           <SidePanel items={items} goals={goals} meetings={meetings} today={today} onChanged={changed} />
           {searching && (
-            <SearchDialog items={items} goals={goals} meetings={meetings} today={today} phone={phone} onClose={() => setSearching(false)} />
+            <SearchDialog items={items} goals={goals} meetings={meetings} dreams={dreams} today={today} phone={phone} onClose={() => setSearching(false)} />
           )}
           {didAsk && (
             <WhatIDidSheet

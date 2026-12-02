@@ -238,7 +238,7 @@ describe("VisionPage", () => {
 
   it("shows the heading", async () => {
     show(server(ok(0)).fetchFn);
-    expect(screen.getByRole("heading", { level: 1, name: "Vision board" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Dream board" })).toBeInTheDocument();
     await screen.findByText(/Set up Sync on this device/);
     expect(screen.queryByRole("button", { name: "Refresh" })).toBeNull();
   });

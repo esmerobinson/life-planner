@@ -8,14 +8,14 @@ import { addDays } from "../domain/dates";
 import { dayLabel, shortDate } from "../domain/display";
 import { HABIT_WORDS, isFlexible, weekProgress } from "../domain/habits";
 import { isProject } from "../domain/projects";
-import type { Goal, ISODate, Item, Meeting } from "../domain/types";
+import type { Dream, Goal, ISODate, Item, Meeting } from "../domain/types";
 import { timeLabel } from "../domain/display";
 import { MORNING_LOCK_DAYS } from "../journal/entries";
 import { AREA_CHOICES } from "../ui/areas";
 import { didLog, type LogEntry } from "../domain/whatIDid";
 
 /** The result groups, in the order they show. */
-export const GROUPS = ["todos", "meetings", "projects", "ideas", "books", "goals", "notes", "did", "journal"] as const;
+export const GROUPS = ["todos", "meetings", "projects", "ideas", "books", "goals", "dreams", "notes", "did", "journal"] as const;
 export type Group = (typeof GROUPS)[number];
 export const GROUP_LABEL: Record<Group, string> = {
   todos: "To-dos",
@@ -24,6 +24,7 @@ export const GROUP_LABEL: Record<Group, string> = {
   ideas: "Ideas",
   books: "Books",
   goals: "Goals",
+  dreams: "Dreams",
   notes: "Notes",
   did: "What I did",
   journal: "Journal",
@@ -168,10 +169,23 @@ function itemDoc(it: Item, today: ISODate): Doc {
 function goalDoc(g: Goal, today: ISODate): Doc {
   const area = areaName(g.areaId);
   const notes = plainNotes(g.notes ?? "");
+  // Goals v2: its if-then plans are found too (they are unlocked, like goal notes).
+  const extra = (g.ifThen ?? []).map((p) => `If ${p.if} → then I'll ${p.then}`);
   return {
-    id: g.id, group: "goals", noun: "goal", title: g.title, extra: [], notes, tile: g.areaId, areaLabel: area,
+    id: g.id, group: "goals", noun: "goal", title: g.title, extra, notes, tile: g.areaId, areaLabel: area,
     meta: `Goal · ${area}${g.deadline ? ` · By ${shortDate(g.deadline, today)}` : ""}`,
-    lowTitle: fold(g.title), lowExtra: [], lowNotes: fold(notes), made: g.createdAt,
+    lowTitle: fold(g.title), lowExtra: extra.map(fold), lowNotes: fold(notes), made: g.createdAt,
+  };
+}
+
+/** A dream (goals v2): found by its title and its line, opening the Dream board. */
+function dreamDoc(d: Dream): Doc {
+  const area = areaName(d.areaId);
+  const notes = d.why ?? "";
+  return {
+    id: d.id, group: "dreams", noun: "dream", title: d.title, extra: [], notes, tile: d.areaId, areaLabel: area,
+    meta: "Dream", lowTitle: fold(d.title), lowExtra: [], lowNotes: fold(notes), made: d.createdAt,
+    open: { path: "/dreams" },
   };
 }
 
@@ -207,8 +221,9 @@ function meetingDoc(m: Meeting, today: ISODate): Doc {
 }
 
 /** The search index: built once per open (or when the lists change), then queried as she types. */
-export function buildIndex(items: Item[], goals: Goal[], today: ISODate, meetings: Meeting[] = []): Doc[] {
+export function buildIndex(items: Item[], goals: Goal[], today: ISODate, meetings: Meeting[] = [], dreams: Dream[] = []): Doc[] {
   return [
+    ...dreams.filter((d) => d.status === undefined).map(dreamDoc),
     ...meetings.filter((m) => m.status === "on").map((m) => meetingDoc(m, today)),
     ...items.filter((i) => i.status === "open" || i.status === "done").map((i) => itemDoc(i, today)),
     ...goals.filter((g) => g.status === undefined).map((g) => goalDoc(g, today)),
@@ -260,7 +275,7 @@ function toHit(d: Doc, group: Group, words: string[]): Hit {
   if (group === "notes") sub = snippet(d.notes, words);
   else sub = d.group === "books" ? d.extra[0] : d.extra.find((_, i) => words.some((w) => d.lowExtra[i].includes(w)));
   const meta = group === "notes" ? `Note on a${d.noun === "idea" ? "n" : ""} ${d.noun} · ${d.areaLabel}` : d.meta;
-  return { id: d.id, title: d.title, ...(sub ? { sub } : {}), meta, tile: d.tile, open: { panel: d.id } };
+  return { id: d.id, title: d.title, ...(sub ? { sub } : {}), meta, tile: d.tile, open: d.open ?? { panel: d.id } };
 }
 
 /** Text in bold and plain runs: every match of every word, overlaps merged. */

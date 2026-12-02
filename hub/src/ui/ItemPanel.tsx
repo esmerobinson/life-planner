@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { isActive } from "../domain/goalCounts";
+import { AfterField, GoalPicker, goalChoices } from "./goals/GoalPicker";
 import { getItem, makeBook, saveItemNotes, setBookStatus, unBook, updateItem } from "../data/repo";
 import { CHANGED_TO_BOOK, leftReadingList, MOVED_TO_READING_LIST, useRowUndo, useSessionsUndo } from "./undoSessions";
 import { BOOK_AREA, BOOK_LIMITS, BOOK_STATUSES, BOOK_STATUS_LABEL, bookLine, isBook, isWebLink } from "../domain/books";
@@ -503,21 +503,29 @@ export function ItemPanel({
             <span className="peek-key">Goal</span>
             {editing ? (
               <select aria-label="Goal" value={fields.goalId} onChange={(e) => setFields({ ...fields, goalId: e.target.value })}>
-                <option value="">None</option>
-                {goals.filter((g) => isActive(g) || g.id === item.goalId).map((g) => (
+                {goalChoices(goals, item.goalId).map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.title}
                   </option>
                 ))}
+                <option value="">None</option>
               </select>
-            ) : goal ? (
-              <span>
-                <button type="button" className="chip chip-link" onClick={() => panel?.open(goal.id)}>
-                  {goal.title}
-                </button>
-              </span>
             ) : (
-              <span>None</span>
+              // Goals v2: a one-tap picker, no Edit needed (focus goals first, then by area).
+              <span className="gv2-goal-pick">
+                <GoalPicker item={item} goals={goals} today={today} onChanged={onChanged} />
+                {goal && (
+                  <button type="button" className="chip chip-link" onClick={() => panel?.open(goal.id)}>
+                    {goal.title}
+                  </button>
+                )}
+              </span>
+            )}
+            {!editing && isHabit(item) && (
+              <>
+                <span className="peek-key">After I…</span>
+                <AfterField item={item} today={today} onChanged={onChanged} />
+              </>
             )}
             {(editing ? fields.goalId : goal) && (
               <>
