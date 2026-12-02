@@ -346,6 +346,8 @@ export function journalId(kind: JournalRow["kind"], date: string, suffix?: strin
 function validJournalId(kind: JournalRow["kind"], date: string, id: string): boolean {
   // One version of a highlight: `highlight:<date>:<16 hex hid>_<deviceId>_<8 hex vid>` (highlightRepo.ts).
   if (kind === "highlight") return id.startsWith(`highlight:${date}:`) && HIGHLIGHT_SUFFIX.test(id.slice(`highlight:${date}:`.length));
+  // One version of a trigger entry: `trigger:<date>:<16 hex tid>_<deviceId>_<8 hex vid>` (triggerRepo.ts).
+  if (kind === "trigger") return id.startsWith(`trigger:${date}:`) && HIGHLIGHT_SUFFIX.test(id.slice(`trigger:${date}:`.length));
   if (kind === "stars") return id.startsWith("stars:") && SUFFIX.test(id.slice("stars:".length));
   if (kind === "cards") return id === "cards" || CARDS_CHUNK.test(id);
   // A passphrase's wrap is named only by its key-wrap key's fingerprint.
