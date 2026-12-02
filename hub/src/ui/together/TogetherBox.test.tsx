@@ -41,7 +41,7 @@ it("never signed in: only what it is and the sign-in form; no Together lines, no
   expect(screen.getByText(W.onlyThisDevice)).toBeInTheDocument();
   for (const t of [W.privateWarning, W.notEncrypted, W.howItSends]) expect(screen.queryByText(t)).toBeNull();
   expect(screen.queryByText(W.privateHeading)).toBeNull();
-  expect(W.intro).toContain("To-dos never go");
+  expect(W.intro).toContain("Your own to-dos never go");
 });
 
 it("signed in: says plainly what goes (her challenge, no habits), that it goes on Send now, that private or editing replaces and removing only hides", async () => {

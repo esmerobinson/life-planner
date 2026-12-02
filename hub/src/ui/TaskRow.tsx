@@ -13,6 +13,7 @@ import { isBook } from "../domain/books";
 import { usePanel } from "./panelContext";
 import { ScheduleMenu } from "./ScheduleMenu";
 import { playTickSparkle } from "./tickSparkle";
+import { FROM_OLIVER } from "../together/todos";
 
 /**
  * A strip's tick handler. `saved` (from TaskRow) plays the sparkle on the ticked box: call it as
@@ -57,7 +58,8 @@ const OWN_CLICK = "button, a, input, select, textarea, summary, label";
 
 /**
  * A strip's title: the repeat symbol for a habit, the flag for a milestone, then the
- * title. Inside the app shell it is a button that opens the side panel.
+ * title, and "From Oliver" on a to-do Oliver gave her in Together (together/todos.ts).
+ * Inside the app shell it is a button that opens the side panel.
  */
 export function StripTitle({ item, untyped = false }: { item: Item; untyped?: boolean }) {
   const panel = usePanel();
@@ -75,6 +77,10 @@ export function StripTitle({ item, untyped = false }: { item: Item; untyped?: bo
         </span>
       )}
       {item.title}
+      {item.together && (
+        // PLACEHOLDER (magenta outline, system font): wording and look are the Design session's.
+        <span className="from-together"> {FROM_OLIVER}</span>
+      )}
     </>
   );
   return panel ? (
