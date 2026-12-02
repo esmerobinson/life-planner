@@ -122,6 +122,8 @@ describe("the goal panel (view)", () => {
     await userEvent.click(p.getByRole("button", { name: "Edit" }));
     expect(p.queryByRole("option", { name: "Daily" })).toBeNull();
     expect(p.queryByLabelText("Monthly target")).toBeNull();
+    // Dreams load after the lists: wait for this one in the picker before choosing it.
+    await vi.waitFor(() => expect(p.getByLabelText("Dream").querySelector(`option[value="${d.id}"]`)).not.toBeNull());
     await userEvent.selectOptions(p.getByLabelText("Dream"), d.id);
     await userEvent.type(p.getByLabelText("Deadline"), "2028-04-19");
     await userEvent.type(p.getByLabelText("Unit"), "cards");
