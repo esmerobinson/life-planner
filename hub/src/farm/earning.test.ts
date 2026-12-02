@@ -1,6 +1,6 @@
 import type { Goal, ISODate, Item, Weekday } from "../domain/types";
 import { COLLECTION, GROUPS, STICKERS, STICKER_BY_KEY, asset, hintFor, ruleOf, stickersIn } from "./catalogue";
-import { allEarned, clipItems, counters, derivedEarned, workbookProgress, type EarningInput, type JournalFacts } from "./earning";
+import { allEarned, clipItems, counters, derivedEarned, reached, workbookProgress, type EarningInput, type JournalFacts } from "./earning";
 
 // The v2 milestone table (tmp/game-design.md section 7), copied here by hand so the art pack's
 // manifest is checked against the design, not against itself. Pacing re-spaced by Esme on
@@ -73,11 +73,11 @@ describe("the 170 stickers match game design v2", () => {
 
   it("journal stickers are marked, and the parts not built yet can't be earned", () => {
     expect(STICKERS.filter((s) => s.journal).map((s) => s.group).sort()).toEqual(
-      [...Array(12).fill("glasshouse"), ...Array(14).fill("pond"), ...Array(10).fill("aquarium"), "lane", "lane"].sort(),
+      // The Harvest table's 5 (farmhouse): monthly reviews are reflections in the journal (2 Dec 2026).
+      [...Array(12).fill("glasshouse"), ...Array(14).fill("pond"), ...Array(10).fill("aquarium"), "lane", "lane", ...Array(5).fill("farmhouse")].sort(),
     );
-    expect(STICKERS.filter((s) => s.later).map((s) => s.set)).toEqual([
-      ...Array(6).fill("Kitchen"), ...Array(5).fill("Harvest table"),
-    ]);
+    // Monthly reviews are built (Esme, 2 Dec 2026): only the weekly reviews' Kitchen waits.
+    expect(STICKERS.filter((s) => s.later).map((s) => s.set)).toEqual([...Array(6).fill("Kitchen")]);
   });
 
   it("an earning rule it can't read is an error, not a silent never", () => {
@@ -236,6 +236,24 @@ describe("counters", () => {
       reviews: new Set(["2026-11-02", "2026-11-08"]),
     };
     expect(counters(input({ journal })).get("exercise-days")).toBe(2);
+  });
+
+  it("a month with a done reflection is a monthly review (Harvest table), counted from the start, and its day is Mental health work", () => {
+    const journal: JournalFacts = {
+      ...NO_JOURNAL,
+      exercise: [{ date: "2026-11-02", card: "a" }],
+      monthReviews: [
+        { month: "2026-11", day: "2026-11-02" },
+        { month: "2026-10", day: "2026-11-02" },
+        { month: "2026-09", day: "2026-10-15" }, // before the start: not counted
+      ],
+    };
+    const c = counters(input({ journal }));
+    expect(c.get("monthly-reviews")).toBe(2);
+    expect(c.get("exercise-days")).toBe(1); // the same day as a card: once
+    const harvest = STICKERS.filter((s) => s.set === "Harvest table");
+    expect(harvest.filter((s) => reached(s, c)).map((s) => s.rule.at)).toEqual([1]);
+    expect(counters(input()).get("monthly-reviews")).toBeUndefined(); // locked journal: waits
   });
 
   it("the parts not built yet are never earned", () => {

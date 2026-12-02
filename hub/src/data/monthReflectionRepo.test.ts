@@ -1,5 +1,7 @@
 import { db } from "./db";
-import { listMonthReflections, readMonthReflection, removeMonthReflectionVersion, saveMonthReflection, type FormSession } from "./repo";
+import {
+  listMonthReflections, monthReflectionsDone, readMonthReflection, removeMonthReflectionVersion, reviewDoneDays, saveMonthReflection, type FormSession,
+} from "./repo";
 import { validJournal } from "./validate";
 import { MAX_MONTH_REFLECTION } from "../journal/monthReflection";
 import { confirmedDevice, keyFor } from "../test/journalKey";
@@ -70,4 +72,18 @@ it("two devices' versions both stay until she chooses; every month is listed new
     ["2026-11", "Pretend from the phone"],
     ["2026-10", "Pretend October"],
   ]);
+});
+
+it("a done reflection is Mental health work on the day she pressed Done (one per month); a draft isn't", async () => {
+  const c = clock("2026-12-02T10:00:00");
+  const jk = await key();
+  await saveMonthReflection(jk, MAC, { text: "Pretend November" }, session("2026-11"), true);
+  c.set("2026-12-03T01:30:00"); // the 3am rule: still the 2nd
+  await saveMonthReflection(jk, MAC, { text: "Pretend October" }, session("2026-10"), true);
+  await saveMonthReflection(jk, MAC, { text: "Pretend September draft" }, session("2026-09"));
+  expect(await monthReflectionsDone(jk)).toEqual([
+    { month: "2026-11", day: "2026-12-02" },
+    { month: "2026-10", day: "2026-12-02" },
+  ]);
+  expect([...(await reviewDoneDays(jk))]).toEqual(["2026-12-02"]);
 });

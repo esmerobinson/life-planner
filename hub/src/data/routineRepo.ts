@@ -296,13 +296,16 @@ export async function reviewWeekDone(jk: JournalKey, monday: ISODate): Promise<b
 }
 
 /**
- * The days a weekly review was done (Done pressed, something answered): Mental health work, like a
- * card done (the Journal's green row, its week bars, the farm). One per week, whichever kind: the
- * day she pressed Done.
+ * The days a review was done (Done pressed, something answered): Mental health work, like a card
+ * done (the Journal's green row, its week bars, the farm, the workbook reminder). A weekly review:
+ * one per week, whichever kind. A month's reflections (Esme, 2 Dec 2026): one per month. Each on
+ * the day she pressed Done. On this device only: Together never reads this (its notes read the
+ * weekly reviews themselves, together/journalNotes.ts), so a reflection never adds a Together day.
  */
 export async function reviewDoneDays(jk: JournalKey): Promise<Set<ISODate>> {
   const out = new Set<ISODate>();
   for (const w of await listReviewWeeks(jk)) if (w.day) out.add(w.day);
+  for (const m of await monthReflectionsDone(jk)) out.add(m.day);
   return out;
 }
 
@@ -334,6 +337,14 @@ export async function saveMonthReflection(
     throw new Error("A month's reflections are filed under its first day.");
   }
   return saveForm(jk, MONTH_REFLECTION, deviceId, fields, session, submit);
+}
+
+/**
+ * The months with done reflections (Done pressed, something written), newest first, each with the
+ * day she pressed Done: a monthly review (the Rio "monthly reviews" stickers) and Mental health work.
+ */
+export async function monthReflectionsDone(jk: JournalKey): Promise<{ month: string; day: ISODate }[]> {
+  return (await listMonthReflections(jk)).filter((m) => m.done).map((m) => ({ month: m.month, day: m.day }));
 }
 
 export const removeMonthReflectionVersion = (jk: JournalKey, deviceId: string, version: FormVersion<MonthReflectionFields>) =>

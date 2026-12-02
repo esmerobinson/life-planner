@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 import { db } from "../data/db";
-import { saveWeeklyReview } from "../data/repo";
+import { saveMonthReflection, saveWeeklyReview } from "../data/repo";
 import { EMPTY_WEEKLY_REVIEW } from "../journal/weeklyReview";
 import { markLetterOpened } from "../review/seen";
 import { DEVICE, emptyDb, journalDay } from "../together/testKit";
@@ -115,6 +115,18 @@ describe("on the Mac (the bridge)", () => {
     await saveWeeklyReview(jk, DEVICE, { ...EMPTY_WEEKLY_REVIEW, proud: "Pretend proud" }, { date: "2026-11-02", seen: [], submittedAt: null }, true);
     await rescheduleReminders(true);
     expect(last(mac).reminders!.map((r) => r.id)).not.toContain("exercise:2026-11-08");
+  });
+
+  it("a month's reflections done today count too (Esme, 2 Dec 2026)", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 2, 9, 0));
+    await saveReminderSettings(onlyExercise());
+    const mac = fakeMac();
+    const { jk } = await journalDay("2026-12-02", { exercise: false });
+    await saveMonthReflection(jk, DEVICE, { text: "Pretend month" }, { date: "2026-11-01", seen: [], submittedAt: null }, true);
+    await rescheduleReminders(true);
+    expect(last(mac).reminders!.map((r) => r.id)).not.toContain("exercise:2026-12-02");
+    expect(last(mac).reminders!.map((r) => r.id)).toContain("exercise:2026-12-03");
   });
 
   it("turned off: no workbook reminder at all", async () => {
