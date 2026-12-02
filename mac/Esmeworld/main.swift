@@ -729,13 +729,16 @@ final class FilesBridge: NSObject, WKScriptMessageHandlerWithReply {
 ///        | { error: "access" | "input" }
 ///      Never an event's notes: only a known video-call link in them (Zoom, Meet, Teams, FaceTime,
 ///      Webex, Whereby).
-///   { action: "push", from, to: "YYYY-MM-DD", events: [{ key, title, date, start, end?, tz?, place?, link? }] (≤ 1000),
-///     remove: [key] }
-///      → { ok: true, created, updated, removed, skipped, edited: [{ key, title, date, start, end?, place? }] }
+///   { action: "push", from, to: "YYYY-MM-DD", events: [{ key, title, date, start, end?, tz?, place?, link?,
+///     allDay?, write? }] (≤ 1000), remove: [key] }
+///      → { ok: true, created, updated, removed, skipped,
+///          edited: [{ key, title, date, start, end?, place?, allDay?, endNextDay? }] }
 ///        | { error: "access" | "input" | "calendar" | "save" }
-///      Puts these into the Esmeworld calendar: each event carries its meeting's id and a stamp of
-///      what was written in its URL (esmeworld://app/meeting/<key>?c=…&f=…), so it is found again
-///      and her own changes in Calendar are told apart (handed back in `edited`, never undone). Only
+///      Puts these into the Esmeworld calendar: each event carries its meeting's id and a stamp of its
+///      content as EventKit holds it (esmeworld://app/meeting/<key>?c=…), so it is found again and her
+///      own changes in Calendar are told apart: handed back once in `edited`, never undone, and
+///      stamped as seen. An existing event is rewritten only when `write` (her meeting changed since
+///      the last push: re-review R-C1). Only
 ///      the events of `remove` (meetings she deleted) are removed. One without such a URL (she added
 ///      it herself) is never touched. No alarms (Due does the reminding). A meeting it can't take
 ///      is skipped (`skipped`).
@@ -821,6 +824,10 @@ final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
         let zone: TimeZone
         let place: String?
         let link: String?
+        /** An all-day meeting (from an all-day edit she made in Calendar). */
+        var allDay = false
+        /** Her meeting changed since the last push (the page decides): only then is an existing event written. */
+        var write = true
     }
 
     /// One pushed event, checked; its times worked out in its zone (end: an hour on when absent).
@@ -842,15 +849,22 @@ final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
         day.hour = h
         day.minute = m
         guard let start = cal.date(from: day) else { return nil }
+        let allDay = o["allDay"] as? Bool == true
         var end = start.addingTimeInterval(3600)
-        if let e = o["end"] {
+        if allDay {
+            guard let next = cal.date(byAdding: .day, value: 1, to: start) else { return nil }
+            end = next
+        } else if let e = o["end"] {
             guard let (eh, em) = time(e) else { return nil }
             day.hour = eh
             day.minute = em
             guard let d = cal.date(from: day), d > start else { return nil }
             end = d
         }
-        return PushItem(key: key, title: title, start: start, end: end, zone: zone, place: place, link: link)
+        var item = PushItem(key: key, title: title, start: start, end: end, zone: zone, place: place, link: link)
+        item.allDay = allDay
+        item.write = o["write"] as? Bool ?? true
+        return item
     }
 
     static func accessName() -> String {
@@ -1150,26 +1164,36 @@ final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
         return String(h, radix: 16)
     }
 
-    /// What she can change in Calendar: title, times, location (never the notes).
-    static func contentStamp(title: String, start: Date, end: Date, place: String?) -> String {
+    /// What she can change in Calendar: title, times, all-day, location (never the notes).
+    static func contentStamp(title: String, start: Date, end: Date, allDay: Bool, place: String?) -> String {
         fnv([title.trimmingCharacters(in: .whitespacesAndNewlines), String(Int(start.timeIntervalSince1970)),
-             String(Int(end.timeIntervalSince1970)), (place ?? "").trimmingCharacters(in: .whitespacesAndNewlines)].joined(separator: "\u{1}"))
+             String(Int(end.timeIntervalSince1970)), allDay ? "1" : "0",
+             (place ?? "").trimmingCharacters(in: .whitespacesAndNewlines)].joined(separator: "\u{1}"))
     }
 
-    static func stamps(_ item: PushItem) -> (content: String, full: String) {
-        let c = contentStamp(title: item.title, start: item.start, end: item.end, place: item.place)
-        return (c, fnv(c + "\u{1}" + (item.link ?? "") + "\u{1}" + item.zone.identifier))
+    /// The stamp of an event as EventKit holds it (both sides read the same way: re-review R-C1).
+    static func contentStamp(of e: EKEvent) -> String {
+        contentStamp(title: e.title ?? "", start: e.startDate, end: e.endDate, allDay: e.isAllDay, place: e.location)
     }
 
-    /// An Esmeworld event's URL: its meeting and what was last written (to tell her edits apart).
-    static func keyURL(_ key: String, content: String, full: String) -> URL {
-        URL(string: "esmeworld://app/meeting/\(key)?c=\(content)&f=\(full)")!
+    /// An Esmeworld event's URL: its meeting and the stamp of its content when last written or seen.
+    static func keyURL(_ key: String, content: String) -> URL {
+        URL(string: "esmeworld://app/meeting/\(key)?c=\(content)")!
     }
 
-    /// The stamps in an Esmeworld event's URL.
+    /// The stamp in an Esmeworld event's URL.
     static func stamps(of url: URL?) -> (content: String?, full: String?) {
         guard let url, let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems else { return (nil, nil) }
         return (items.first { $0.name == "c" }?.value, items.first { $0.name == "f" }?.value)
+    }
+
+    /// After a save, the stamp is made from the event as EventKit now holds it (it may round an
+    /// all-day end, or tidy a location), so reading it back never looks like her edit.
+    private static func settle(_ e: EKEvent, _ key: String, _ s: EKEventStore) throws {
+        let now = contentStamp(of: e)
+        guard stamps(of: e.url).content != now else { return }
+        e.url = keyURL(key, content: now)
+        try s.save(e, span: .thisEvent, commit: false)
     }
 
     /// Fix round 1 (review I6): an event is REMOVED only when its meeting's key is in `remove`
@@ -1226,24 +1250,36 @@ final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
             var edited: [[String: Any]] = []
             do {
                 for item in items {
-                    let want = Self.stamps(item)
                     if let e = have.removeValue(forKey: item.key) {
-                        let stamped = Self.stamps(of: e.url)
-                        let now = Self.contentStamp(title: e.title ?? "", start: e.startDate, end: e.endDate, place: e.location)
-                        if now != stamped.content && now != want.content {
-                            // She changed it in Calendar: left as she made it, handed back as hers.
+                        let stamped = Self.stamps(of: e.url).content
+                        let now = Self.contentStamp(of: e)
+                        if let stamped, now != stamped {
+                            // She changed it in Calendar (her iPhone too): left as she made it, handed
+                            // back ONCE, and stamped as seen, so the next read is a no-op (re-review R-C1).
                             edited.append(Self.edit(of: e, key: item.key, zone: item.zone))
+                            e.url = Self.keyURL(item.key, content: now)
+                            try s.save(e, span: .thisEvent, commit: false)
                             continue
                         }
-                        if stamped.content == want.content && stamped.full == want.full && now == want.content { continue }
-                        try Self.write(e, item, want)
+                        // Written only when HER meeting changed since the last push (never because
+                        // of a change that came from Calendar).
+                        guard item.write else {
+                            if stamped == nil {
+                                e.url = Self.keyURL(item.key, content: now)
+                                try s.save(e, span: .thisEvent, commit: false)
+                            }
+                            continue
+                        }
+                        try Self.write(e, item)
                         try s.save(e, span: .thisEvent, commit: false)
+                        try Self.settle(e, item.key, s)
                         updated += 1
                     } else {
                         let e = EKEvent(eventStore: s)
                         e.calendar = esme
-                        try Self.write(e, item, want)
+                        try Self.write(e, item)
                         try s.save(e, span: .thisEvent, commit: false)
+                        try Self.settle(e, item.key, s)
                         created += 1
                     }
                 }
@@ -1262,15 +1298,15 @@ final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
     }
 
-    private static func write(_ e: EKEvent, _ item: PushItem, _ want: (content: String, full: String)) throws {
+    private static func write(_ e: EKEvent, _ item: PushItem) throws {
         e.title = item.title
-        e.isAllDay = false
-        e.timeZone = item.zone
+        e.isAllDay = item.allDay
+        e.timeZone = item.allDay ? nil : item.zone
         e.startDate = item.start
         e.endDate = item.end
         e.location = item.place
         e.notes = item.link
-        e.url = keyURL(item.key, content: want.content, full: want.full)
+        e.url = keyURL(item.key)
         e.alarms = nil // Due does the reminding: she is never told twice
     }
 
@@ -1281,14 +1317,18 @@ final class CalendarBridge: NSObject, WKScriptMessageHandlerWithReply {
         let s = cal.dateComponents([.year, .month, .day, .hour, .minute], from: e.startDate)
         let en = cal.dateComponents([.year, .month, .day, .hour, .minute], from: e.endDate)
         var o: [String: Any] = [
-            "key": key, "title": String((e.title ?? "").prefix(120)),
+            "key": key, "title": String((e.title ?? "").prefix(500)),
             "date": String(format: "%04d-%02d-%02d", s.year ?? 0, s.month ?? 0, s.day ?? 0),
             "start": String(format: "%02d:%02d", s.hour ?? 0, s.minute ?? 0),
         ]
-        if en.year == s.year && en.month == s.month && en.day == s.day && e.endDate > e.startDate {
-            o["end"] = String(format: "%02d:%02d", en.hour ?? 0, en.minute ?? 0)
+        if e.isAllDay {
+            o["allDay"] = true
+        } else if en.year == s.year && en.month == s.month && en.day == s.day {
+            if e.endDate > e.startDate { o["end"] = String(format: "%02d:%02d", en.hour ?? 0, en.minute ?? 0) }
+        } else if e.endDate > e.startDate {
+            o["endNextDay"] = true // the meeting keeps 23:59 (the page clamps it)
         }
-        if let l = e.location?.trimmingCharacters(in: .whitespacesAndNewlines), !l.isEmpty { o["place"] = String(l.prefix(200)) }
+        if let l = e.location?.trimmingCharacters(in: .whitespacesAndNewlines), !l.isEmpty { o["place"] = String(l.prefix(500)) }
         return o
     }
 
@@ -2604,9 +2644,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             check(field("pushRemove", "remove") as? Int == 1, "calendar: only valid keys of deleted meetings are removed (never a pushed one)")
             check(CalendarBridge.isCallLink("https://pretend.zoom.us/j/1") && !CalendarBridge.isCallLink("https://docs.example.com/agenda?token=x")
                   && !CalendarBridge.isCallLink("https://zoom.us.example.com/j/1"), "calendar: only known video-call links are kept")
-            let st = CalendarBridge.stamps(of: CalendarBridge.keyURL("k1", content: "c1", full: "f1"))
-            check(st.content == "c1" && st.full == "f1" && CalendarBridge.key(of: CalendarBridge.keyURL("k1", content: "c1", full: "f1")) == "k1",
-                  "calendar: an event's stamps and key read back")
+            let st = CalendarBridge.stamps(of: CalendarBridge.keyURL("k1", content: "c1"))
+            check(st.content == "c1" && CalendarBridge.key(of: CalendarBridge.keyURL("k1", content: "c1")) == "k1",
+                  "calendar: an event's stamp and key read back")
+            let allDay = CalendarBridge.pushItem(["key": "k3", "title": "Pretend", "date": "2026-12-03", "start": "00:00", "tz": "UTC", "allDay": true, "write": false])
+            check(allDay?.allDay == true && allDay?.write == false && allDay.map { $0.end.timeIntervalSince($0.start) } == 86_400,
+                  "calendar: an all-day meeting is a whole day; write=false is kept")
             check(CalendarBridge.fnv("x") == CalendarBridge.fnv("x") && CalendarBridge.fnv("x") != CalendarBridge.fnv("y"), "calendar: stamps are stable")
             check(field("eventsOk", "selfTest") as? Bool == true, "calendar: a good read is checked, then never reads her calendars")
             check(field("pushOk", "checked") as? Int == 2, "calendar: a good push is checked, then never writes")
