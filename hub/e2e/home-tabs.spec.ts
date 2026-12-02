@@ -86,8 +86,8 @@ for (const width of [1280, 390]) {
       await expect(day(page, "Wednesday, today")).toBeVisible();
       await page.getByRole("tab", { name: "Habits" }).click();
       await expect(page.getByRole("tabpanel", { name: "Habits" })).toBeVisible();
-      // The footer's underlined Repeating link is gone.
-      await expect(page.getByRole("link", { name: "Repeating", exact: true })).toHaveCount(0);
+      // The footer's underlined Repeating link is gone (Repeating has its own sidebar row / phone app instead).
+      await expect(page.locator('.sidebar-footer a[href="/repeating"]')).toHaveCount(0);
       await noSideways(page);
     });
 

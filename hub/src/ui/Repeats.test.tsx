@@ -183,12 +183,22 @@ describe("the Repeating page", () => {
 });
 
 describe("how to get there", () => {
+  it("Repeating has its own sidebar row under Goals (Esme's pick A, 2026-11-17), and isn't a footer link", async () => {
+    renderApp("/", TODAY);
+    const main = await screen.findByRole("navigation", { name: "Main" });
+    const links = within(main).getAllByRole("link");
+    const at = links.findIndex((l) => l.textContent === "Repeating");
+    expect(links[at]).toHaveAttribute("href", "/repeating");
+    expect(links[at - 1]).toHaveTextContent("Goals");
+    expect(screen.getAllByRole("link", { name: "Repeating" })).toHaveLength(1);
+  });
+
   it("Home's Habits tab has Manage repeats (the footer's underlined Repeating link is gone, 25 Nov 2026)", async () => {
     renderApp("/", TODAY);
     await userEvent.click(await screen.findByRole("tab", { name: "Habits" }));
     const link = await screen.findByRole("link", { name: "Manage repeats" });
     expect(link).toHaveAttribute("href", "/repeating");
-    expect(screen.queryByRole("link", { name: "Repeating" })).toBeNull();
+    expect(document.querySelector(".sidebar-footer a[href='/repeating']")).toBeNull();
   });
 
   it("each area's Habits box ends with a Manage repeats link", async () => {
