@@ -10,15 +10,18 @@
 //   Replace, the server's row is kept exactly as it is and hers is kept here as an "Older copy
 //   from your backup". Nothing is merged, so nothing can be repeated, made too long or made
 //   invalid, and a Bin or emptied status from another device stays.
-// - If that pull's copy is one this version can't read, the row stays held ("waiting for an app
-//   update"), shown to her, until an update reads it or she chooses to send hers (releaseHeld).
+// - If that pull's copy is one this version can't read and she edited the row, it stays held
+//   ("Waiting for an app update", shown to her) until an update reads it; it then settles as above.
+//   It is never sent meanwhile (fix round 2, C1/I1: no "send mine" choice). A row she never edited
+//   is simply released: the server's copy wins as usual.
 // - She chooses: Use this copy (it becomes the row, a normal edit that syncs; the version it
 //   replaces is kept as a copy in turn), never over a to-do or goal in the Bin or emptied
 //   (fix round 1 I3); or Remove this copy.
 // - Copies keep no picture alive (fix round 1 I1): a picture another device emptied is emptied
-//   here too, and the copy says "no longer available". A copy that goes (removed, expired after
-//   30 days, past the newest 3 for its row, or its row emptied from the Bin here) notes its
-//   pictures for the usual sweep, which deletes only what no to-do or goal shows.
+//   here too, and the copy says "no longer available". Copies never expire and are never capped
+//   (fix round 2, C2/I2): one goes only when she removes it, uses it, or empties its row from the
+//   Bin here; its pictures are then noted for the usual sweep, which deletes only what no to-do
+//   or goal shows.
 
 import { db, type HubDB } from "./db";
 import { pictureIds, shownPictureIds } from "../domain/page";
@@ -38,10 +41,6 @@ export type Held = Record<HeldTable, Record<string, number>> & {
 
 export const HELD_KEY = "restoreHeld";
 export const COPIES_KEY = "restoreCopies";
-/** A copy is forgotten this long after it was kept. */
-export const COPY_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-/** The newest copies kept per to-do or goal. */
-export const MAX_COPIES_PER_ROW = 3;
 
 /** Placeholder wording (Esme's call): Use this copy over a to-do or goal in the Bin or emptied. */
 export const COPY_OVER_BIN = "This is in the Bin or was emptied, so the copy was not used. Nothing was changed.";
@@ -89,74 +88,37 @@ export async function waitingForUpdate(d: HubDB = db): Promise<{ table: HeldTabl
   );
 }
 
-/**
- * Her choice for a row waiting for an app update: send this device's version (it is no longer
- * held, so the next sync sends her edit; the unreadable copy stays in quarantine as before).
- */
-export async function releaseHeld(table: HeldTable, id: string, d: HubDB = db): Promise<void> {
-  await d.transaction("rw", d.syncMeta, async () => {
-    const held = await readHeld(d);
-    if (!held) return;
-    delete held[table][id];
-    if (held.quarantined?.[table]) delete held.quarantined[table]![id];
-    await writeHeld(d, held);
-  });
-}
-
-const fresh = (c: RestoreCopy, now: number) => c.keptAt + COPY_TTL_MS > now;
 const stored = (v: unknown): RestoreCopy[] => (Array.isArray(v) ? (v as RestoreCopy[]) : []);
 
-/** Every copy not yet expired, oldest first (inside the caller's transaction if it includes syncMeta). */
+/** Every copy, oldest first (inside the caller's transaction if it includes syncMeta). Never expired or capped. */
 export async function listRestoreCopies(d: HubDB = db): Promise<RestoreCopy[]> {
-  const now = Date.now();
-  return stored((await d.syncMeta.get(COPIES_KEY))?.value).filter((c) => fresh(c, now));
+  return stored((await d.syncMeta.get(COPIES_KEY))?.value);
 }
 
 /** The pictures a copy shows (its page's and its What I did photos). */
 export const picturesOf = (c: RestoreCopy): string[] =>
   shownPictureIds(c.row as { notes?: string; didPhotos?: Item["didPhotos"] });
 
-/** `list` without expired copies and with only the newest MAX_COPIES_PER_ROW per row; and what went. */
-function prune(list: RestoreCopy[], now = Date.now()): { keep: RestoreCopy[]; gone: RestoreCopy[] } {
-  const keep: RestoreCopy[] = [];
-  const gone: RestoreCopy[] = [];
-  const perRow = new Map<string, number>();
-  for (const c of [...list].reverse()) {
-    const k = `${c.table}\u0000${c.id}`;
-    const n = perRow.get(k) ?? 0;
-    if (!fresh(c, now) || n >= MAX_COPIES_PER_ROW) gone.push(c);
-    else {
-      perRow.set(k, n + 1);
-      keep.unshift(c);
-    }
-  }
-  return { keep, gone };
-}
-
 /**
- * Stores `list` (pruned); copies that went, with `dropped`, have their pictures noted for the
- * usual sweep. Inside the caller's transaction, which must include syncMeta.
+ * Stores `list`; the `dropped` copies have their pictures noted for the usual sweep. Inside the
+ * caller's transaction, which must include syncMeta.
  */
 async function writeCopies(d: HubDB, list: RestoreCopy[], dropped: RestoreCopy[] = []) {
-  const { keep, gone } = prune(list);
-  if (keep.length === 0) await d.syncMeta.delete(COPIES_KEY);
-  else await d.syncMeta.put({ key: COPIES_KEY, value: keep });
+  if (list.length === 0) await d.syncMeta.delete(COPIES_KEY);
+  else await d.syncMeta.put({ key: COPIES_KEY, value: list });
   // Only when there are any: awaiting a helper that does no IndexedDB work loses Dexie's transaction.
-  for (const c of [...gone, ...dropped]) if (picturesOf(c).length) await noteRemovedPhotos(c.id, picturesOf(c), d);
+  for (const c of dropped) if (picturesOf(c).length) await noteRemovedPhotos(c.id, picturesOf(c), d);
 }
 
 /**
- * Adds a copy. Inside the caller's transaction, which must include syncMeta. Flat on purpose (no
- * further async helper unless a pruned copy has pictures): the sync engine calls it deep inside
- * its apply transaction, where each extra awaited layer risks losing Dexie's zone.
+ * Adds a copy (every copy is kept: no expiry, no cap). Inside the caller's transaction, which must
+ * include syncMeta. Flat on purpose: the sync engine calls it deep inside its apply transaction,
+ * where each extra awaited layer risks losing Dexie's zone.
  */
 export async function keepRestoreCopy(d: HubDB, copy: Omit<RestoreCopy, "key" | "keptAt">): Promise<void> {
   const list = stored((await d.syncMeta.get(COPIES_KEY))?.value);
   list.push({ ...copy, key: crypto.randomUUID(), keptAt: Date.now() });
-  const { keep, gone } = prune(list);
-  await d.syncMeta.put({ key: COPIES_KEY, value: keep });
-  const pictures = gone.flatMap((c) => picturesOf(c).map((id) => [c.id, id] as const));
-  for (const [row, id] of pictures) await noteRemovedPhotos(row, [id], d);
+  await d.syncMeta.put({ key: COPIES_KEY, value: list });
 }
 
 /** Forgets one copy. The to-do or goal is unchanged; the copy's pictures go to the usual sweep. */

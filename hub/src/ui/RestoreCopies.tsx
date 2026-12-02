@@ -5,7 +5,9 @@
 // Fix round 1 (review I3): each copy says what the to-do or goal is like NOW. In the Bin: no Use,
 // "Restore from Bin first" instead. Emptied: no Use. Changed since the copy was kept: said. A
 // picture emptied since shows as "no longer available". Rows waiting for an app update (their
-// synced copy can't be read yet) are shown too, with "Send this device's version".
+// synced copy can't be read yet) are shown too, as a note only: they settle when the app updates
+// (fix round 2: nothing can send them meanwhile). Every copy is kept; past 3 for a row, the
+// older ones fold away (shown on opening), never dropped.
 // PLACEHOLDER look (CLAUDE.md art direction): magenta dashed outline, system font
 // (styles/restoreCopies.css). Wording is provisional too (Esme's call).
 
@@ -14,7 +16,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { db } from "../data/db";
 import { restoreFromBin, restoreGoalFromBin } from "../data/repo";
 import {
-  applyRestoreCopy, COPY_LABEL, listRestoreCopies, picturesOf, releaseHeld, removeRestoreCopy, waitingForUpdate,
+  applyRestoreCopy, COPY_LABEL, listRestoreCopies, picturesOf, removeRestoreCopy, waitingForUpdate,
   type HeldTable, type RestoreCopy,
 } from "../data/restoreCopies";
 import { pictureIds } from "../domain/page";
@@ -24,7 +26,9 @@ import { whenWritten } from "./journal/ResponseView";
 export const USE_COPY = "Use this copy";
 export const REMOVE_COPY = "Remove this copy";
 export const RESTORE_FIRST = "Restore from Bin first";
-export const SEND_MINE = "Send this device's version";
+/** Past this many copies of one row, the older ones fold away (never dropped). */
+export const SHOWN_COPIES = 3;
+export const moreCopies = (n: number) => `${n} older ${n === 1 ? "copy" : "copies"}`;
 export const COPY_NOT_SAVED = "That copy could not be used. Nothing was changed.";
 /** Over the Backup page's list. */
 export const COPIES_HEADING = "Older copies from your backup";
@@ -37,7 +41,7 @@ export const inBinLine = (t: HeldTable) => `This ${noun(t)} is in the Bin. Resto
 export const emptiedLine = (t: HeldTable) => `This ${noun(t)} was emptied from the Bin, so this copy can't be used. You can still read it.`;
 export const changedLine = (t: HeldTable) => `This ${noun(t)} has changed since this copy was kept.`;
 export const waitingLine = (t: HeldTable) =>
-  `This ${noun(t)} isn't syncing yet: its synced version comes from a newer version of the app. Update the app to settle it, or send this device's version (it replaces the newer one).`;
+  `This ${noun(t)} isn't syncing yet: its synced version comes from a newer version of the app. Your changes here are kept, and are sorted out when this app updates.`;
 
 const STATUS_WORDS: Record<string, string> = {
   open: "Open", done: "Done", archived: "Archived", deleted: "In the Bin", purged: "Emptied from the Bin",
@@ -101,11 +105,9 @@ export function RestoreCopiesOf({ table, id, today, onChanged }: Props & { table
   return (
     <section className="restore-copies">
       {live.waiting.map((w) => (
-        <WaitingView key={w.id} table={w.table} id={w.id} />
+        <WaitingView key={w.id} table={w.table} />
       ))}
-      {live.copies.map((c) => (
-        <CopyView key={c.key} copy={c} live={live} today={today} onChanged={onChanged} />
-      ))}
+      <Folded copies={live.copies} render={(c) => <CopyView key={c.key} copy={c} live={live} today={today} onChanged={onChanged} />} />
     </section>
   );
 }
@@ -119,36 +121,53 @@ export function RestoreCopiesList({ today, onChanged }: Props) {
         <section className="restore-copies">
           <h2>{WAITING_HEADING}</h2>
           {live.waiting.map((w) => (
-            <WaitingView key={`${w.table}:${w.id}`} table={w.table} id={w.id} title={w.title ?? ""} />
+            <WaitingView key={`${w.table}:${w.id}`} table={w.table} title={w.title ?? ""} />
           ))}
         </section>
       )}
       {live.copies.length > 0 && (
         <section className="restore-copies">
           <h2>{COPIES_HEADING}</h2>
-          {live.copies.map((c) => (
-            <CopyView key={c.key} copy={c} live={live} today={today} onChanged={onChanged} withTitle />
-          ))}
+          <Folded copies={live.copies} render={(c) => <CopyView key={c.key} copy={c} live={live} today={today} onChanged={onChanged} withTitle />} />
         </section>
       )}
     </>
   );
 }
 
-function WaitingView({ table, id, title }: { table: HeldTable; id: string; title?: string }) {
-  const [busy, setBusy] = useState(false);
+/**
+ * Each row's copies, newest first: the newest SHOWN_COPIES shown, the older ones folded under
+ * "N older copies" (all there on opening; nothing is ever dropped).
+ */
+function Folded({ copies, render }: { copies: RestoreCopy[]; render: (c: RestoreCopy) => JSX.Element }) {
+  const rows = new Map<string, RestoreCopy[]>();
+  for (const c of copies) {
+    const k = `${c.table}\u0000${c.id}`;
+    rows.set(k, [c, ...(rows.get(k) ?? [])]);
+  }
+  return (
+    <>
+      {[...rows].map(([k, list]) => (
+        <Fragment key={k}>
+          {list.slice(0, SHOWN_COPIES).map(render)}
+          {list.length > SHOWN_COPIES && (
+            <details className="restore-copies-more">
+              <summary>{moreCopies(list.length - SHOWN_COPIES)}</summary>
+              {list.slice(SHOWN_COPIES).map(render)}
+            </details>
+          )}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+function WaitingView({ table, title }: { table: HeldTable; title?: string }) {
   return (
     <div className="restore-copy" role="group" aria-label={WAITING_HEADING}>
+      <p className="restore-copy-label">{WAITING_HEADING}</p>
       {title !== undefined && <p className="restore-copy-title">{title || "(no title)"}</p>}
       <p>{waitingLine(table)}</p>
-      <div className="form-actions">
-        <button type="button" className="btn-secondary" disabled={busy} onClick={() => {
-          setBusy(true);
-          void releaseHeld(table, id).finally(() => setBusy(false));
-        }}>
-          {SEND_MINE}
-        </button>
-      </div>
     </div>
   );
 }

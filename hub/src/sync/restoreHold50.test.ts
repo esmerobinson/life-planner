@@ -13,8 +13,7 @@ import { db, HubDB } from "../data/db";
 import { exportBackup, restoreBackup } from "../data/backup";
 import { createGoal, createItem, deleteItem, emptyBin, restoreFromBin, saveItemNotes, tickItem, updateGoal, updateItem } from "../data/repo";
 import {
-  applyRestoreCopy, COPIES_KEY, COPY_OVER_BIN, COPY_TTL_MS, keepRestoreCopy, listRestoreCopies, MAX_COPIES_PER_ROW, readHeld,
-  releaseHeld, removeRestoreCopy, waitingForUpdate,
+  applyRestoreCopy, COPIES_KEY, COPY_OVER_BIN, keepRestoreCopy, listRestoreCopies, readHeld, removeRestoreCopy, waitingForUpdate,
 } from "../data/restoreCopies";
 import { sweepRemovedPhotos, PHOTO_PURGE_GRACE_MS } from "../data/photoPurge";
 import type { Goal, Item } from "../domain/types";
@@ -507,46 +506,92 @@ describe("fix round 1", () => {
     expect(await readHeld(db)).toBeNull();
   });
 
-  it("I4: a held row whose only server copy (this pull's) is unreadable stays held, is listed as waiting, and goes when she chooses", async () => {
+  /** The phone, on a newer build, writes a row this version can't read straight to the server. */
+  async function newerPhone(server: FakeSyncServer, id: string, patch: Record<string, unknown>) {
+    const data = { ...server.data("items", id)!, areaId: "pretend-future-area", ...patch, updatedAt: Date.now() };
+    const res = await server.fetch(`${SERVER}/v1/sync`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId: "pretend-newer-phone", cursor: 0, changes: [{ table: "items", id, updatedAt: data.updatedAt, data }] }),
+    });
+    expect(res.status).toBe(200);
+  }
+  /** "The update": this version can now read the held row (its area made readable here). */
+  async function update(id: string) {
+    const q = (await db.quarantine.get(["items", id]))!;
+    await db.quarantine.put({ ...q, data: { ...q.data, areaId: "writing" } });
+  }
+
+  it("C1 (W1): the phone's unreadable edit is NEWER than hers: the row waits (never sent), and after the update hers is a copy", async () => {
+    const server = new FakeSyncServer(TOKEN);
+    await saveSyncSettings(db, { serverUrl: SERVER, token: TOKEN });
+    const id = await task("Pretend first notes")();
+    await sync(db, server);
+    const backup = JSON.parse(JSON.stringify(await exportBackup(TODAY)));
+    await stopSyncing(db);
+    await restoreBackup(backup, "replace");
+    await later();
+    await saveItemNotes(id, "Pretend Mac words", TODAY); // hers first...
+    await later();
+    await newerPhone(server, id, { notes: "Pretend newer phone words" }); // ...then the phone's, newer
+    await saveSyncSettings(db, { serverUrl: SERVER, token: TOKEN });
+    await sync(db, server);
+    await sync(db, server);
+    expect(await waitingForUpdate(db)).toEqual([{ table: "items", id }]);
+    expect((await db.pending.get(["items", id]))?.stuck).toBeUndefined(); // waiting, never stuck
+    expect(server.data("items", id)?.notes).toBe("Pretend newer phone words"); // never sent over it
+    expect(JSON.stringify(server.requests.map((r) => r.body))).not.toContain("Pretend Mac words");
+    await update(id);
+    await sync(db, server);
+    expect((await db.items.get(id))?.notes).toBe("Pretend newer phone words");
+    expect(server.data("items", id)?.notes).toBe("Pretend newer phone words");
+    const [copy] = await listRestoreCopies(db);
+    expect((copy!.row as Item).notes).toBe("Pretend Mac words");
+    expect(await waitingForUpdate(db)).toEqual([]);
+  });
+
+  it("I1 (W2): the phone (newer build) binned it: the row waits, and after the update it stays in the Bin, hers a copy", async () => {
+    const server = new FakeSyncServer(TOKEN);
+    const { phone, id } = await story({
+      server,
+      make: task("Pretend first notes"),
+      phone: (_p, id) => newerPhone(server, id, { status: "deleted", deletedAt: TODAY }),
+      mac: (id) => saveItemNotes(id, "Pretend Mac words", TODAY),
+    });
+    await sync(db, server);
+    expect(await waitingForUpdate(db)).toEqual([{ table: "items", id }]);
+    expect(server.data("items", id)?.status).toBe("deleted");
+    await update(id);
+    await sync(db, server);
+    expect((await db.items.get(id))?.status).toBe("deleted");
+    expect(server.data("items", id)?.status).toBe("deleted");
+    expect(server.data("items", id)?.notes).not.toBe("Pretend Mac words");
+    await sync(phone, server);
+    expect(JSON.stringify(await phone.items.get(id))).not.toContain("Pretend Mac words");
+    const [copy] = await listRestoreCopies(db);
+    expect((copy!.row as Item).notes).toBe("Pretend Mac words");
+  });
+
+  it("rm1: a restored row she never edited, whose server copy can't be read: no waiting note; released, the server's copy wins as usual", async () => {
     const server = new FakeSyncServer(TOKEN);
     const { id } = await story({
       server,
       make: task("Pretend first notes"),
-      phone: async (_p, id) => {
-        const data = { ...server.data("items", id)!, areaId: "pretend-future-area", notes: "Pretend future notes", updatedAt: Date.now() };
-        await server.fetch(`${SERVER}/v1/sync`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ deviceId: "pretend-newer-phone", cursor: 0, changes: [{ table: "items", id, updatedAt: data.updatedAt, data }] }),
-        });
-      },
-      mac: (id) => saveItemNotes(id, "Pretend Mac notes", TODAY),
+      phone: (_p, id) => newerPhone(server, id, { notes: "Pretend future notes" }),
     });
-    await sync(db, server);
+    expect(await waitingForUpdate(db)).toEqual([]);
+    expect(await readHeld(db)).toBeNull();
     await sync(db, server);
     expect(server.data("items", id)?.notes).toBe("Pretend future notes");
-    expect(await waitingForUpdate(db)).toEqual([{ table: "items", id }]);
-    expect((await db.pending.get(["items", id]))?.stuck).toBeUndefined(); // waiting, never stuck
-    await releaseHeld("items", id);
-    expect(await waitingForUpdate(db)).toEqual([]);
+    await update(id);
     await sync(db, server);
-    expect(server.data("items", id)?.notes).toBe("Pretend Mac notes");
+    expect((await db.items.get(id))?.notes).toBe("Pretend future notes");
+    expect(await listRestoreCopies(db)).toHaveLength(0);
   });
 
-  it("m1: at most the newest 3 copies per row are kept", async () => {
+  it("C2: copies never expire: one kept 40 days ago is still shown and still stored after other copies change", async () => {
     const row = (await db.items.get(await task("Pretend notes")()))!;
-    for (let n = 0; n < 5; n++) {
-      await db.transaction("rw", db.syncMeta, () => keepRestoreCopy(db, { table: "items", id: row.id, row: { ...row, notes: `Pretend copy ${n}` }, from: "backup" }));
-      await later();
-    }
-    const kept = await listRestoreCopies(db);
-    expect(MAX_COPIES_PER_ROW).toBe(3);
-    expect(kept.map((c) => (c.row as Item).notes)).toEqual(["Pretend copy 2", "Pretend copy 3", "Pretend copy 4"]);
-  });
-
-  it("copies expire after 30 days", async () => {
-    const row = (await db.items.get(await task("Pretend notes")()))!;
-    const old = Date.now() - COPY_TTL_MS - 1000;
+    const old = Date.now() - 40 * 24 * 60 * 60 * 1000;
     await db.syncMeta.put({
       key: COPIES_KEY,
       value: [
@@ -554,8 +599,40 @@ describe("fix round 1", () => {
         { key: "pretend-new", table: "items", id: row.id, row: { ...row, notes: "Pretend new copy" }, keptAt: Date.now(), from: "backup" },
       ],
     });
-    expect((await listRestoreCopies(db)).map((c) => c.key)).toEqual(["pretend-new"]);
+    expect((await listRestoreCopies(db)).map((c) => c.key)).toEqual(["pretend-old", "pretend-new"]);
     await removeRestoreCopy("pretend-new");
-    expect((await db.syncMeta.get(COPIES_KEY))?.value).toBeUndefined(); // the expired one is gone from storage too
+    await db.transaction("rw", db.syncMeta, () => keepRestoreCopy(db, { table: "items", id: row.id, row: { ...row, notes: "Pretend newest" }, from: "backup" }));
+    expect((await listRestoreCopies(db)).map((c) => (c.row as Item).notes)).toEqual(["Pretend old copy", "Pretend newest"]);
+  });
+
+  it("I2: no cap: every copy of a row is kept (five kept, five there)", async () => {
+    const row = (await db.items.get(await task("Pretend notes")()))!;
+    for (let n = 0; n < 5; n++) {
+      await db.transaction("rw", db.syncMeta, () => keepRestoreCopy(db, { table: "items", id: row.id, row: { ...row, notes: `Pretend copy ${n}` }, from: "backup" }));
+    }
+    expect((await listRestoreCopies(db)).map((c) => (c.row as Item).notes)).toEqual([0, 1, 2, 3, 4].map((n) => `Pretend copy ${n}`));
+  });
+
+  it("I2 (X2): four Replace + edit rounds on one to-do: all four of her versions are kept", async () => {
+    const server = new FakeSyncServer(TOKEN);
+    await saveSyncSettings(db, { serverUrl: SERVER, token: TOKEN });
+    const id = await task("Pretend first notes")();
+    await sync(db, server);
+    const phone = await newPhone();
+    await sync(phone, server);
+    for (let n = 1; n <= 4; n++) {
+      const backup = JSON.parse(JSON.stringify(await exportBackup(TODAY)));
+      await later();
+      await phoneItem(phone, id, (i) => ({ ...i, notes: `Pretend phone ${n}` }));
+      await sync(phone, server);
+      await stopSyncing(db);
+      await restoreBackup(backup, "replace");
+      await later();
+      await saveItemNotes(id, `Pretend Mac ${n}`, TODAY);
+      await saveSyncSettings(db, { serverUrl: SERVER, token: TOKEN });
+      await sync(db, server);
+    }
+    const notes = (await listRestoreCopies(db)).map((c) => (c.row as Item).notes);
+    for (let n = 1; n <= 4; n++) expect(notes).toContain(`Pretend Mac ${n}`);
   });
 });

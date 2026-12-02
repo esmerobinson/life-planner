@@ -13,7 +13,7 @@ import type { Goal, Item } from "../domain/types";
 import { renderApp } from "../test/renderApp";
 import { BackupPage } from "./BackupPage";
 import {
-  changedLine, COPIES_HEADING, emptiedLine, inBinLine, PICTURE_GONE, PICTURE_SHOWN, REMOVE_COPY, RESTORE_FIRST, SEND_MINE, USE_COPY,
+  changedLine, COPIES_HEADING, emptiedLine, inBinLine, moreCopies, PICTURE_GONE, PICTURE_SHOWN, REMOVE_COPY, RESTORE_FIRST, USE_COPY,
   WAITING_HEADING, waitingLine,
 } from "./RestoreCopies";
 import { HELD_KEY, waitingForUpdate } from "../data/restoreCopies";
@@ -151,7 +151,7 @@ describe("fix round 1: what the to-do is like now", () => {
     expect(text).not.toContain("file:");
   });
 
-  it("a row waiting for an app update is shown, with Send this device's version", async () => {
+  it("a row waiting for an app update is shown as a note only: nothing offers to send it (fix round 2, C1/I1)", async () => {
     const t = await createItem({ kind: "task", title: "Pretend waiting job", areaId: "art", priority: 2 }, TODAY);
     await db.syncMeta.put({ key: HELD_KEY, value: { items: { [t.id]: 5 }, goals: {}, quarantined: { items: { [t.id]: true } } } });
     vi.stubGlobal("navigator", { storage: { persist: async () => true } });
@@ -160,7 +160,26 @@ describe("fix round 1: what the to-do is like now", () => {
     const waiting = within(screen.getByRole("group", { name: WAITING_HEADING }));
     expect(waiting.getByText("Pretend waiting job")).toBeInTheDocument();
     expect(waiting.getByText(waitingLine("items"))).toBeInTheDocument();
-    await userEvent.click(waiting.getByRole("button", { name: SEND_MINE }));
-    await vi.waitFor(async () => expect(await waitingForUpdate()).toEqual([]));
+    expect(waiting.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("button", { name: /send/i })).toBeNull();
+    expect(await waitingForUpdate()).toEqual([{ table: "items", id: t.id }]);
+  });
+
+  it("more than 3 copies of a to-do: all are there, the older ones folded, none dropped (fix round 2, I2)", async () => {
+    const t = await createItem({ kind: "task", title: "Pretend job", areaId: "art", priority: 2 }, TODAY);
+    await db.syncMeta.put({
+      key: COPIES_KEY,
+      value: [0, 1, 2, 3, 4].map((n) => ({
+        key: `pretend-copy-${n}`, table: "items", id: t.id, from: "backup", row: { ...t, notes: `Pretend copy ${n}` }, keptAt: Date.now() + n,
+      })),
+    });
+    renderApp(`/area/art?open=${t.id}`, TODAY);
+    const panel = within(await screen.findByRole("complementary", { name: "Pretend job" }));
+    await panel.findByText("Pretend copy 4");
+    for (const n of [0, 1, 2, 3, 4]) expect(panel.getByText(`Pretend copy ${n}`)).toBeInTheDocument();
+    const fold = panel.getByText(moreCopies(2)).closest("details")!;
+    expect(within(fold).getByText("Pretend copy 0")).toBeInTheDocument();
+    expect(within(fold).getByText("Pretend copy 1")).toBeInTheDocument();
+    expect(within(fold).queryByText("Pretend copy 4")).toBeNull();
   });
 });

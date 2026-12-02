@@ -579,12 +579,21 @@ async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[], 
     }
   }
   const waiting = await db.pending.get([c.table, c.id]);
-  // A held row's unreadable copy goes to quarantine whatever waits here: her edit stays held,
-  // unsent, marked as waiting for an app update (shown to her; she may send hers: releaseHeld).
+  // A held row's unreadable copy goes to quarantine whatever waits here. If she edited the row
+  // since the Replace, it stays held, unsent, marked "waiting for an app update" (shown to her);
+  // the update settles it as above, so a newer server copy wins and hers becomes a copy. There is
+  // no way to send it meanwhile (fix round 2, C1/I1). A row she never edited is released: the
+  // server's copy wins by the usual rules (rm1).
   if (restored !== undefined && !VALID_ROW[c.table]({ ...c.data, id: c.id, updatedAt: c.updatedAt })) {
     const t = c.table as HeldTable;
-    const flags = (hold!.held!.quarantined ??= {});
-    (flags[t] ??= {})[c.id] = true;
+    const mine = (await db.table(t).get(c.id)) as { updatedAt?: number } | undefined;
+    if (mine && mine.updatedAt !== restored) {
+      const flags = (hold!.held!.quarantined ??= {});
+      (flags[t] ??= {})[c.id] = true;
+    } else {
+      delete hold!.held![t][c.id];
+      if (hold!.held!.quarantined?.[t]) delete hold!.held!.quarantined[t]![c.id];
+    }
     hold!.dirty = true;
     const q = await db.quarantine.get([c.table, c.id]);
     if (!q || q.updatedAt <= c.updatedAt) {
