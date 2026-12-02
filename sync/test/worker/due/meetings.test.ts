@@ -426,7 +426,7 @@ describe("Due: a full day of meetings (review C2)", () => {
     expect(dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, { ...roomSrc(1), inPerson: true }, "America/New_York")!.how).toBe("in-person");
   });
 
-  it("too many to send one by one: never dropped; the closest are merged ('2 meetings at …')", () => {
+  it("too many to send one by one: never dropped; the closest are merged (each keeps its words)", () => {
     // 10 in person at 9:00, 9:30 … 13:30 (2 alerts each = 20) and a dentist at 17:30.
     const many = Array.from({ length: 10 }, (_, i) => meeting(`w${i}`, { title: `Pretend in-person ${i}`, start: `${String(9 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`, travelMin: 0 + 15, readyMin: 20 }));
     const list = mine(run([...many, meeting("dentist", { title: "Pretend dentist", start: "17:30" })], at("2026-11-16T06:00:00")));
@@ -434,7 +434,7 @@ describe("Due: a full day of meetings (review C2)", () => {
     const text = list.map((r) => r.title).join(" | ");
     for (let i = 0; i < 10; i++) expect(text).toContain(`Pretend in-person ${i}`);
     expect(text).toContain("Pretend dentist");
-    expect(list.some((r) => /^\d meetings (at|from) /.test(r.title))).toBe(true);
+    expect(list.some((r) => / · /.test(r.title))).toBe(true);
   });
 
   it("the merging is stable: the same day gives the same alerts on every run", () => {
@@ -451,8 +451,8 @@ describe("Due: cancelled, replaced, private (review C1, I3, privacy)", () => {
     const m = dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, { ...src, missed: 2 } as never, "America/New_York")!;
     expect(m.status).toBe("cancelled");
   });
-  it("an occurrence replaced by a 'this and future' split: no alerts, even after Keep it", () => {
-    const m = dueMeetingOf({ id: "m", status: "on", srcId: "ek-1", keepDespiteCancel: true }, { ...src, status: "replaced" }, "America/New_York")!;
+  it("an occurrence replaced by a 'this and future' split: no alerts (until Keep it: fix round 2)", () => {
+    const m = dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, { ...src, status: "replaced" }, "America/New_York")!;
     expect(m.status).toBe("cancelled");
   });
   it("Private on Due: Due sees 'Meeting', never the title (the meeting's own choice, else its calendar's)", () => {
@@ -495,5 +495,54 @@ describe("Due cron: fix round 1", () => {
     await put(rows);
     await runAt(MORNING);
     expect(activeKeys()).toContain("esmeworld-20261116-m-m-ek-1-a");
+  });
+});
+
+// ---- Fix round 2 (re-review, 2 Dec 2026) --------------------------------------------------------
+
+describe("fix round 2: replaced, Keep it, all-day typed, private duplicates", () => {
+  const src = { title: "Pretend therapy", startsAt: "2026-11-16T11:00:00-05:00", status: "replaced", myResponse: "accepted", inPerson: true };
+  it("Keep it or Still on beats 'replaced' (a split taken wrongly never hides her meeting for good)", () => {
+    expect(dueMeetingOf({ id: "m", status: "on", srcId: "ek-1" }, src, "America/New_York")!.status).toBe("cancelled");
+    expect(dueMeetingOf({ id: "m", status: "on", srcId: "ek-1", keepDespiteCancel: true }, src, "America/New_York")!.status).toBe("on");
+  });
+  it("a typed all-day meeting (from an all-day edit in Calendar) gets no timed alert", () => {
+    const m = dueMeetingOf({ id: "m", title: "Pretend fair", date: "2026-11-16", start: "00:00", how: "call", status: "on", allDay: true }, null, "UTC")!;
+    expect(m.allDay).toBe(true);
+    expect(mine(run([m]))).toEqual([]);
+  });
+  it("a typed duplicate of a private-calendar meeting stays private (R-M3)", () => {
+    const list = run([meeting("a-typed", { title: "Pretend therapy", travelMin: 0 }), meeting("m-ek-1", { title: "Pretend therapy", travelMin: 0, private: true })]);
+    expect(JSON.stringify(list)).not.toContain("Pretend therapy");
+  });
+});
+
+describe("fix round 2: merged alerts keep their words (R-M1)", () => {
+  it("each meeting's own lead stays ('Get ready: …', 'Leave now: …'), and it fires at the earliest real alert", () => {
+    const many = Array.from({ length: 10 }, (_, i) => meeting(`w${i}`, { title: `Pretend visit ${i}`, start: `${String(9 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`, travelMin: 15, readyMin: 20 }));
+    const all = [...many, meeting("dentist", { title: "Pretend dentist", start: "17:30" })];
+    const list = mine(run(all, at("2026-11-16T06:00:00")));
+    const merged = list.filter((r) => / · /.test(r.title) || /meetings/.test(r.title));
+    expect(merged.length).toBeGreaterThan(0);
+    for (const r of merged) {
+      expect(r.title).not.toMatch(/^\d+ meetings/);
+      expect(r.title).toMatch(/(Get ready|Leave now|Coming up): /);
+    }
+    // Never earlier than the earliest alert it holds: the soonest alert of the day is still first.
+    const firstReal = Math.min(...list.map((r) => r.at));
+    expect(list[0]!.at).toBe(firstReal);
+  });
+});
+
+describe("Due cron: fix round 2, un-merging never re-sends (R-M2)", () => {
+  it("7 in-person meetings merged to 12; one cancelled mid-morning: nothing already sent is sent again", async () => {
+    const rows = Array.from({ length: 7 }, (_, i) => ({ table: "meetings", data: row(`v${i}`, { title: `Pretend visit ${i}`, start: `${String(9 + i).padStart(2, "0")}:00` }) }));
+    await put([{ table: "prefs", data: prefsRow }, ...rows], at("2026-11-16T06:00:00") - 1000);
+    await scheduled(dueEnv(), { now: () => at("2026-11-16T06:00:00"), dueFetch: due.fetch });
+    const before = due.mutations().filter((c) => c.method === "POST").length;
+    await put([{ table: "meetings", data: row("v6", { title: "Pretend visit 6", start: "15:00", status: "deleted", deletedAt: "2026-11-16" }) }], at("2026-11-16T09:04:00"));
+    await scheduled(dueEnv(), { now: () => at("2026-11-16T09:05:00"), dueFetch: due.fetch });
+    const late = due.mutations().slice(before).filter((c) => c.method === "POST" && Date.parse(`${String(c.body!.dueAt)}-05:00`) <= at("2026-11-16T09:07:00"));
+    expect(late.map((c) => [c.body!.title, c.body!.dueAt])).toEqual([]);
   });
 });

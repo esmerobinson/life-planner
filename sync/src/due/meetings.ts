@@ -63,6 +63,10 @@ export interface DueMeetingFields {
   /** The calendar copy's id it points at (`src.id`), if imported. */
   srcId?: unknown;
   keepDespiteCancel?: unknown;
+  /** She said "Still on" (it also keeps one taken for a series split). */
+  stillOn?: unknown;
+  /** A typed all-day meeting (an all-day edit she made in Calendar). */
+  allDay?: unknown;
   /** Hers: true or false; absent: her calendar's choice (the copy's privateOnDue). */
   privateOnDue?: unknown;
 }
@@ -101,7 +105,10 @@ export function dueMeetingOf(row: DueMeetingFields, src: DueSrcFields | null, tz
   const status = typeof row.status === "string" ? row.status : "";
   if (row.srcId === undefined || row.srcId === null) {
     if (!isText(row.title) || typeof row.date !== "string" || typeof row.start !== "string" || typeof row.how !== "string") return null;
-    return { id: row.id, title: row.title, date: row.date, start: row.start, how: row.how, status, ...own, ...(row.privateOnDue === true ? { private: true } : {}) };
+    return {
+      id: row.id, title: row.title, date: row.date, start: row.start, how: row.how, status, ...own,
+      ...(row.privateOnDue === true ? { private: true } : {}), ...(row.allDay === true ? { allDay: true } : {}),
+    };
   }
   if (!src || src.status === "purged" || !isText(src.title) || typeof src.startsAt !== "string") return null;
   const allDay = src.allDay === true;
@@ -124,8 +131,10 @@ export function dueMeetingOf(row: DueMeetingFields, src: DueSrcFields | null, tz
   // In person only when the Mac judged the location a real place (review C2): a room name, a video
   // link or nothing is a call (one alert). Her own choice ("how") always wins.
   const how = typeof row.how === "string" ? row.how : src.inPerson === true ? "in-person" : "call";
-  // Replaced by a "this and future" split (review I3): never alerted, whatever she said before.
-  const cancelled = src.status === "replaced" || ((src.status === "cancelled" || src.myResponse === "declined") && row.keepDespiteCancel !== true);
+  // Replaced by a "this and future" split (review I3, confirmed over two reads): no alerts, unless
+  // she said Keep it or Still on (re-review R-I1: a split taken wrongly never hides her meeting).
+  const kept = row.keepDespiteCancel === true || row.stillOn === true;
+  const cancelled = (src.status === "replaced" && !kept) || ((src.status === "cancelled" || src.myResponse === "declined") && row.keepDespiteCancel !== true);
   const priv = typeof row.privateOnDue === "boolean" ? row.privateOnDue : src.privateOnDue === true;
   return {
     id: row.id,
@@ -149,10 +158,21 @@ export function distinctMeetings(meetings: readonly DueMeeting[]): DueMeeting[] 
   const order = [...meetings].filter(isLiveMeeting).sort(
     (a, b) => Number(a.alerts === "off") - Number(b.alerts === "off") || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
+  const kept = new Map<string, DueMeeting>();
   for (const m of order) {
     const key = `${m.date} ${m.allDay ? "all-day" : m.start} ${m.title.trim().replace(/\s+/g, " ").toLowerCase()}`;
-    if (seen.has(key)) continue;
+    const have = kept.get(key);
+    if (have) {
+      // Private if either is (re-review R-M3): a typed copy never shows a private calendar's title.
+      if (m.private && !have.private) {
+        const priv = { ...have, private: true };
+        kept.set(key, priv);
+        out[out.indexOf(have)] = priv;
+      }
+      continue;
+    }
     seen.add(key);
+    kept.set(key, m);
     out.push(m);
   }
   return out;
@@ -178,6 +198,8 @@ export function timeLabel(time: string): string {
 }
 
 const MINUTE = 60_000;
+/** Merging prefers alerts of the same kind: a different kind counts as this much further apart. */
+const DAY_PENALTY = 86_400_000;
 const whole = (v: unknown, max: number): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= max;
 
 /** A meeting that is on, with a title, a real day and time (all-day ones too). */
@@ -248,15 +270,13 @@ function joinedTitle(group: Alert[]): string {
 }
 
 /**
- * Alerts merged so none is dropped: "2 meetings at 3:00pm: Dentist, Ana" (all at one time), else
- * "3 meetings from 9:20am: …". PROVISIONAL WORDING.
+ * Alerts merged so none is dropped (only above MAX_MEETING_ALERTS a day): each keeps its own lead
+ * and time. It goes off at the first (the earliest real alert it holds). PROVISIONAL WORDING.
  */
 function crowdTitle(group: Alert[], tz: string): string {
-  const names = [...new Set(group.map((a) => a.name ?? a.short))];
-  if (names.length === 1) return group.map((a) => a.title).join(" · ");
-  const first = timeLabel(wallTime(group[0]!.at, tz));
-  const same = group.every((a) => timeLabel(wallTime(a.at, tz)) === first);
-  return `${names.length} meetings ${same ? "at" : "from"} ${first}: ${names.join(", ")}`;
+  // Each meeting keeps its own words (re-review R-M1): "Get ready: Dentist 4:20pm · Leave now: Visit 9 4:35pm".
+  const parts = group.map((a) => `${LEAD[a.part]}: ${a.name ?? a.short} ${timeLabel(wallTime(a.at, tz))}`);
+  return [...new Set(parts)].join(" · ");
 }
 
 /**
@@ -313,10 +333,10 @@ export function meetingAlerts(
   const merged = new Set<Alert[]>();
   while (groups.length > MAX_MEETING_ALERTS) {
     let best = 0;
-    for (let i = 1; i < groups.length - 1; i++) {
-      const gap = (j: number) => groups[j + 1]![0]!.at - groups[j]!.at(-1)!.at;
-      if (gap(i) < gap(best)) best = i;
-    }
+    // Same kinds first (two "Leave now"s before a "Get ready" and a "Leave now"), then the closest.
+    const sameKind = (j: number) => groups[j]!.every((a) => a.part === groups[j + 1]![0]!.part) && groups[j + 1]!.every((a) => a.part === groups[j]![0]!.part);
+    const gap = (j: number) => groups[j + 1]![0]!.at - groups[j]!.at(-1)!.at + (sameKind(j) ? 0 : DAY_PENALTY);
+    for (let i = 1; i < groups.length - 1; i++) if (gap(i) < gap(best)) best = i;
     const joined = [...groups[best]!, ...groups[best + 1]!];
     groups.splice(best, 2, joined);
     merged.add(joined);
@@ -329,6 +349,7 @@ export function meetingAlerts(
     const title = group.length === 1 ? first.title : merged.has(group) ? crowdTitle(group, tz) : joinedTitle(group);
     const w: Wanted = {
       key: first.key, kind: "meeting", title: short(title), at: first.at, maxCancels: MEETING_MAX_CANCELS,
+      ...(group.length > 1 ? { covers: group.slice(1).map((a) => a.key) } : {}),
     };
     if (!due) w.sendAt = now + MINUTE;
     out.push(w);

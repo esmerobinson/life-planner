@@ -117,6 +117,12 @@ export interface Wanted {
   sendAt?: number;
   /** How many of our own cancellations a day before it is left as it is (reconcile.ts; default 3). */
   maxCancels?: number;
+  /**
+   * The other alerts a joined meeting alert holds (their own keys). A late send (`sendAt`) never
+   * goes when this key or any of these was already sent today (re-review R-M2: a merge or un-merge
+   * during the day must never ping her twice).
+   */
+  covers?: string[];
 }
 
 export interface RulesInput {

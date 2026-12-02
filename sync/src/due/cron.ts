@@ -79,10 +79,11 @@ RETURNING value`;
 const META_GET_SQL = "SELECT value FROM meta WHERE key = ?1";
 const META_SET_SQL = "INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value";
 // Both logs: `due_s:` (sent) and `due_x:` (cancelled) sort next to each other.
-const LOGS_SQL = "SELECT substr(key, 5, 1) AS log, substr(key, 7) AS id, value FROM meta WHERE (key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;')";
+// And `due_c:` (fix round 2): keys of alerts held inside a joined meeting alert that was sent.
+const LOGS_SQL = "SELECT substr(key, 5, 1) AS log, substr(key, 7) AS id, value FROM meta WHERE (key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;') OR (key >= 'due_c:' AND key < 'due_c;')";
 const RECORD_CANCEL_SQL = "INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO NOTHING";
 const RECORD_SENT_SQL = "INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value";
-const FORGET_LOGS_SQL = "DELETE FROM meta WHERE ((key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;')) AND value < ?1";
+const FORGET_LOGS_SQL = "DELETE FROM meta WHERE ((key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;') OR (key >= 'due_c:' AND key < 'due_c;')) AND value < ?1";
 
 const PREFS_SQL = "SELECT data FROM rows WHERE tbl = ?1 AND id = ?2";
 
@@ -186,6 +187,8 @@ SELECT m.id,
   json_extract(m.data, '$.src.id') AS srcId,
   json_extract(m.data, '$.keepDespiteCancel') AS keepDespiteCancel,
   json_extract(m.data, '$.privateOnDue') AS privateOnDue,
+  json_extract(m.data, '$.stillOn') AS stillOn,
+  json_extract(m.data, '$.allDay') AS allDay,
   json_extract(s.data, '$.title') AS sTitle,
   json_extract(s.data, '$.startsAt') AS sStartsAt,
   json_extract(s.data, '$.allDay') AS sAllDay,
@@ -226,6 +229,8 @@ interface MeetingRow {
   sInPerson: unknown;
   sPrivate: unknown;
   privateOnDue: unknown;
+  stillOn: unknown;
+  allDay: unknown;
 }
 
 function toMeeting(r: MeetingRow, tz: string): DueMeeting | null {
@@ -242,6 +247,7 @@ function toMeeting(r: MeetingRow, tz: string): DueMeeting | null {
     {
       id: r.id, title: r.title, date: r.date, start: r.start, how: r.how, status: r.status, travelMin: r.travelMin,
       readyMin: r.readyMin, alerts: r.alerts, srcId: r.srcId ?? undefined, keepDespiteCancel: r.keepDespiteCancel === 1 || r.keepDespiteCancel === true,
+      stillOn: r.stillOn === 1 || r.stillOn === true, allDay: r.allDay === 1 || r.allDay === true,
       ...(r.privateOnDue === 1 || r.privateOnDue === true ? { privateOnDue: true } : r.privateOnDue === 0 || r.privateOnDue === false ? { privateOnDue: false } : {}),
     },
     src,
@@ -348,13 +354,20 @@ async function cancelLog(db: D1Database, now: number): Promise<CancelLog> {
   const { results } = await db.prepare(LOGS_SQL).all<{ log: string; id: string; value: number }>();
   const cancelled = new Set<string>();
   const sent = new Map<string, number>();
+  const covered = new Map<string, number>();
   for (const r of results) {
     if (r.log === "x") cancelled.add(r.id);
+    else if (r.log === "c") covered.set(r.id, r.value);
     else sent.set(r.id, r.value);
   }
   return {
     cancelled,
     sent,
+    covered,
+    recordCovered: async (list) => {
+      await db.batch(list.map((c) => db.prepare(RECORD_SENT_SQL).bind(`due_c:${c.key}`, c.at)));
+      for (const c of list) covered.set(c.key, c.at);
+    },
     record: async (ids) => {
       await db.batch(ids.map((id) => db.prepare(RECORD_CANCEL_SQL).bind(`due_x:${id}`, now)));
       for (const id of ids) cancelled.add(id);

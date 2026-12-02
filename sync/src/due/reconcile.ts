@@ -45,6 +45,9 @@ export interface CancelLog {
   record(ids: readonly string[]): Promise<void>;
   /** Called AFTER the POSTs, with only those Due took (or already had). */
   recordSent(sent: readonly { id: string; at: number }[]): Promise<void>;
+  /** Keys of alerts held inside a joined meeting alert that was sent (re-review R-M2), with when. */
+  covered?: ReadonlyMap<string, number>;
+  recordCovered?(list: readonly { key: string; at: number }[]): Promise<void>;
 }
 
 export interface Create {
@@ -55,6 +58,8 @@ export interface Create {
   at: number;
   /** Its older versions, cancelled once it is in. */
   replaces: string[];
+  /** The other alerts it holds (a joined meeting alert): logged as sent with it. */
+  covers?: string[];
 }
 
 export interface Plan {
@@ -106,6 +111,7 @@ export function planCalls(
   cancelledByUs: ReadonlySet<string>,
   now: number,
   sentByUs: ReadonlyMap<string, number> = new Map(),
+  covered: ReadonlyMap<string, number> = new Map(),
 ): Plan {
   const byKey = new Map<string, DueRemote[]>();
   for (const r of remote) if (isOurs(r)) push(byKey, keyOf(r.id), r);
@@ -139,10 +145,13 @@ export function planCalls(
     }
     const at = w.sendAt ?? w.at;
     if (at <= now) continue; // gone off already: Due would drop it; an older version stays
+    // A late send (an alert whose time has passed) only if nothing it holds was sent before: a
+    // meeting alert merged or un-merged during the day is never sent again (re-review R-M2).
+    if (w.sendAt !== undefined && [w.key, ...(w.covers ?? [])].some((k) => (byKey.get(k) ?? []).length > 0 || (logged.get(k) ?? []).length > 0 || covered.has(k))) continue;
     if (mine.filter((id) => cancelledByUs.has(id)).length >= (w.maxCancels ?? MAX_CANCELS_PER_KEY)) continue;
     let g = 1;
     while (here.has(generation(base, g))) g++;
-    create.push({ id: generation(base, g), key: w.key, title: w.title, at, replaces: active.map((r) => r.id) });
+    create.push({ id: generation(base, g), key: w.key, title: w.title, at, replaces: active.map((r) => r.id), ...(w.covers?.length ? { covers: w.covers } : {}) });
   }
   return { cancel, create, replaced };
 }
@@ -189,11 +198,12 @@ export async function reconcile(client: DueClient, wanted: readonly Wanted[], op
     }
   };
   try {
-    plan = planCalls(wanted, await client.reminders(opts.days, opts.from), opts.log.cancelled, opts.now, opts.log.sent);
+    plan = planCalls(wanted, await client.reminders(opts.days, opts.from), opts.log.cancelled, opts.now, opts.log.sent, opts.log.covered);
     // What she ticked off goes first ("done means cancelled").
     await cancelAll(plan.cancel);
     const older = [...plan.replaced];
     const sent: { id: string; at: number }[] = [];
+    const covered: { key: string; at: number }[] = [];
     try {
       for (const c of plan.create) {
         const result = await client.create(body(c, opts.timeZone));
@@ -201,12 +211,14 @@ export async function reconcile(client: DueClient, wanted: readonly Wanted[], op
         else {
           done.created++; // "exists": that very version is there already
           sent.push({ id: c.id, at: c.at });
+          for (const k of c.covers ?? []) covered.push({ key: k, at: c.at });
           older.push(...c.replaces);
         }
       }
     } finally {
       // Even when the run stops part-way: what Due took is logged.
       if (sent.length) await opts.log.recordSent(sent);
+      if (covered.length) await opts.log.recordCovered?.(covered);
     }
     // Older versions go only once their replacements are in.
     await cancelAll(older);

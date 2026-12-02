@@ -49,9 +49,14 @@ export const VIEW_CASES: ViewCase[] = [
     want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "in-person", status: "cancelled" },
   },
   {
-    name: "replaced by a 'this and future' split: cancelled, even after Keep it (review I3)",
-    row: { ...STUB, keepDespiteCancel: true }, src: { ...GOOD_MEETSRC, status: "replaced", recurring: true }, tz: "America/New_York",
+    name: "replaced by a 'this and future' split: cancelled (review I3)",
+    row: STUB, src: { ...GOOD_MEETSRC, status: "replaced", recurring: true }, tz: "America/New_York",
     want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "in-person", status: "cancelled" },
+  },
+  {
+    name: "replaced, but she said Keep it: on (re-review R-I1)",
+    row: { ...STUB, keepDespiteCancel: true }, src: { ...GOOD_MEETSRC, status: "replaced", recurring: true }, tz: "America/New_York",
+    want: { title: "Pretend check-up", date: "2026-12-03", start: "10:00", how: "in-person", status: "on" },
   },
   {
     name: "no place: a call",
