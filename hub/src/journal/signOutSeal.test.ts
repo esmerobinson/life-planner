@@ -2,7 +2,7 @@ import { db } from "../data/db";
 import { fileAad, openBytes, sealBytes, toBase64 } from "./crypto";
 import {
   ACCEPTED_TOKEN_META, JOURNAL_PENDING_WRAP_META, JOURNAL_RETIRED_META, SIGNED_OUT_SEAL_META, confirmJournalKey, journalSecretForPairing,
-  loadJournalKey, saveJournalKeyFromSync, sealJournalForSignOut, unlockJournal,
+  loadJournalKey, restoreSignedOutJournal, saveJournalKeyFromSync, sealJournalForSignOut, unlockJournal,
 } from "./keyStore";
 import { confirmedDevice, keyFor, verifierRow } from "../test/journalKey";
 import { saveSyncSettings } from "../sync/engine";
@@ -84,12 +84,14 @@ describe("Sign out's journal seal", () => {
     expect(a).not.toBe(b);
   });
 
-  it("signing in again on that device with the password restores it too", async () => {
+  it("the restore Sign in runs once the server accepted the password brings it back; another password doesn't", async () => {
     await syncsWith(PASS);
     await openWithSecret();
     const fp = (await loadJournalKey(db))!.fp;
     await sealJournalForSignOut(db, PASS);
-    await saveJournalKeyFromSync(db, PASS);
+    expect(await restoreSignedOutJournal(db, "fake-not-her-password")).toBe(false);
+    expect(await db.syncMeta.get(SIGNED_OUT_SEAL_META)).toBeTruthy();
+    expect(await restoreSignedOutJournal(db, PASS)).toBe(true);
     expect((await loadJournalKey(db))!.fp).toBe(fp);
   });
 

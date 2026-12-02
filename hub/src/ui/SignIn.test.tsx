@@ -8,7 +8,8 @@ import { SyncController } from "../sync/controller";
 import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings } from "../sync/engine";
 import { deriveToken } from "../sync/token";
 import { ACCOUNT_NAME_META, SIGN_IN_SKIPPED_KEY, getAccountName, setAccountName } from "../sync/account";
-import { confirmJournalKey, loadJournalKey } from "../journal/keyStore";
+import { confirmJournalKey, loadJournalKey, unlockJournal } from "../journal/keyStore";
+const unlockJournalDirect = (p: string) => unlockJournal(db, p);
 import App from "../App";
 import { pairingTextV2 } from "../pairing/pairingText";
 import { deriveJournalSecret } from "../journal/crypto";
@@ -608,5 +609,90 @@ describe("fix round 1 (security review)", () => {
     expect(await getMeta(db, "token")).toBe(token);
     release();
     await waitFor(() => expect(within(screen.getByRole("form", { name: "Sign out" })).getByRole("button", { name: "Sign out" })).toBeEnabled(), { timeout: 8000 });
+  }, 30_000);
+
+});
+
+describe("fix round 2c (FI1): a failed sign-in on a signed-out device never opens its sealed journal", () => {
+  /** Signs in on the Sign in screen, then signs out with the password: the journal is sealed here. */
+  async function sealedDevice(user: ReturnType<typeof userEvent.setup>, server: FakeSyncServer) {
+    const first = gate(server);
+    await signIn(user);
+    await screen.findByText(APP, {}, { timeout: 8000 });
+    await waitFor(async () => expect(await loadJournalKey(db)).toBeTruthy(), { timeout: 8000 });
+    first.view.unmount();
+    const page = render(<SyncPage controller={new SyncController({ db, fetch: server.fetch })} />);
+    const out = await screen.findByRole("form", { name: "Sign out" });
+    await user.type(within(out).getByLabelText("Password"), PASSWORD);
+    await user.click(within(out).getByRole("button", { name: "Sign out" }));
+    await screen.findByText(SIGNED_OUT, {}, { timeout: 8000 });
+    page.unmount();
+    localStorage.clear();
+    const seal = (await db.syncMeta.get("journalSignedOutSeal"))?.value;
+    expect(seal).toBeTruthy();
+    expect(await loadJournalKey(db)).toBeUndefined();
+    return seal;
+  }
+
+  /** Still sealed exactly as before, nothing usable left, sync off. */
+  async function stillSealed(seal: unknown) {
+    expect((await db.syncMeta.get("journalSignedOutSeal"))?.value).toEqual(seal);
+    expect(await loadJournalKey(db)).toBeUndefined();
+    expect(await db.syncMeta.get("journalCandidate")).toBeUndefined();
+    expect(await db.syncMeta.get("journalPendingWrap")).toBeUndefined();
+    expect(await getMeta(db, "token")).toBeUndefined();
+    expect(await confirmJournalKey(db)).toBe("locked");
+  }
+
+  it("offline (the reviewer's F-SHARED-OFFLINE): stays sealed", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const seal = await sealedDevice(user, server);
+    server.inject({ networkError: true }, { networkError: true }, { networkError: true });
+    gate(server);
+    await signIn(user);
+    expect(await screen.findByText(CANT_CHECK, {}, { timeout: 8000 })).toBeInTheDocument();
+    await stillSealed(seal);
+  }, 30_000);
+
+  it("refused, the password changed on the server since (the reviewer's F-SHARED-401): stays sealed", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const seal = await sealedDevice(user, server);
+    (server as unknown as { token: string }).token = await deriveToken("fake-newer-server-password-5a0b");
+    gate(server);
+    await signIn(user);
+    expect(await screen.findByText(WRONG_PASSWORD, {}, { timeout: 8000 })).toBeInTheDocument();
+    await stillSealed(seal);
+  }, 30_000);
+
+  it("429 (waiting after wrong tries): stays sealed", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const seal = await sealedDevice(user, server);
+    server.inject({ status: 429, body: { error: "rate_limited" }, headers: { "Retry-After": "900" } });
+    gate(server);
+    await signIn(user);
+    expect(await screen.findByText(CANT_CHECK, {}, { timeout: 8000 })).toBeInTheDocument();
+    await stillSealed(seal);
+  }, 30_000);
+
+  it("accepted: the same journal comes back from the seal, and the seal goes", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    await sealedDevice(user, server);
+    gate(server);
+    await signIn(user);
+    expect(await screen.findByText(APP, {}, { timeout: 8000 })).toBeInTheDocument();
+    await waitFor(async () => expect((await loadJournalKey(db))?.fp).toBe((await keyFor(PASSWORD)).fp), { timeout: 8000 });
+    expect(await db.syncMeta.get("journalSignedOutSeal")).toBeUndefined();
+  }, 30_000);
+
+  it("Unlock (local, explicit) still opens the seal with the password, no server needed", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    await sealedDevice(user, server);
+    expect(await unlockJournalDirect(PASSWORD)).toBe("ok");
+    expect(await db.syncMeta.get("journalSignedOutSeal")).toBeUndefined();
   }, 30_000);
 });

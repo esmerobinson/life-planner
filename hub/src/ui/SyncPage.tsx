@@ -5,7 +5,7 @@ import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings, stopSyncing } from "../syn
 import { deriveToken } from "../sync/token";
 import { cleanAccountName, getAccountName, MAX_ACCOUNT_NAME, setAccountName } from "../sync/account";
 import {
-  confirmJournalKey, giveOldPassphrase, loadJournalKey, retireCandidateForToken, sealJournalForSignOut, saveJournalKeyFromPairing, saveJournalKeyFromSync,
+  confirmJournalKey, giveOldPassphrase, journalSealedHere, loadJournalKey, restoreSignedOutJournal, retireCandidateForToken, sealJournalForSignOut, saveJournalKeyFromPairing, saveJournalKeyFromSync,
 } from "../journal/keyStore";
 import { checkPairingCode } from "../pairing/acceptCode";
 import { confirmDeviceOwner, windowFocused } from "../pairing/deviceOwner";
@@ -399,6 +399,10 @@ export function SyncPage({
   }
   // What a verified sign-in says once accepted (a code may say the journal needs the password once).
   const acceptedNote = useRef(SIGNED_IN);
+  // On a signed-out (sealed) device, a sign-in's journal step waits until the server has accepted
+  // the password: a failed sign-in leaves the seal and the locked journal exactly as they were
+  // (fix round 2c, FI1). The typed password waits here, in memory only, for that moment.
+  const deferredJournal = useRef<{ secret: string } | null>(null);
   // Change password went through: its form goes (only then may a password manager update).
   const [changed, setChanged] = useState(false);
   const [note, setNote] = useState("");
@@ -511,6 +515,16 @@ export function SyncPage({
       const token = await save();
       if (!token) return false;
       if (await accepted(token)) {
+        const deferred = deferredJournal.current;
+        deferredJournal.current = null;
+        if (deferred) {
+          // Accepted: now the sealed journal comes back (or, for a password it wasn't sealed
+          // with, the usual journal step runs).
+          if (!(await restoreSignedOutJournal(controller.db, deferred.secret).catch(() => false))) {
+            await saveJournalKeyFromSync(controller.db, deferred.secret).catch(() => undefined);
+            await confirmJournalKey(controller.db).catch(() => undefined);
+          }
+        }
         await keepName(name);
         setProblem("");
         setNote(acceptedNote.current);
@@ -531,6 +545,7 @@ export function SyncPage({
       setProblem(refused ? WRONG_PASSWORD : CANT_CHECK);
       return false;
     } finally {
+      deferredJournal.current = null; // never kept past this sign-in
       verifying.current = false;
       setSigningIn(false);
     }
@@ -627,7 +642,9 @@ export function SyncPage({
     // can't seal anything until the verifier or the server accepting exactly this token
     // confirms it (review C1). Sync is saved either way; a failure here only means the Journal
     // asks to unlock.
-    const journal = saveJournalKeyFromSync(controller.db, secret).catch(() => undefined);
+    const sealed = verifying.current && (await journalSealedHere(controller.db).catch(() => false));
+    if (sealed) deferredJournal.current = { secret };
+    const journal = sealed ? Promise.resolve(undefined) : saveJournalKeyFromSync(controller.db, secret).catch(() => undefined);
     const sync = controller.syncNow();
     try {
       await journal;
@@ -689,8 +706,14 @@ export function SyncPage({
         setBusy(false);
         return null;
       }
+      // A signed-out (sealed) device: the code's journal part isn't used by a sign-in that is
+      // still being checked (FI1); once signed in, her password in Unlock reopens the seal.
+      const sealed = verifying.current && (await journalSealedHere(controller.db).catch(() => false));
+      if (sealed) acceptedNote.current = TYPE_PASSPHRASE_ONCE;
       const journal =
-        code.secret && v.journal === "new" ? saveJournalKeyFromPairing(controller.db, code.secret, code.token).catch(() => undefined) : undefined;
+        !sealed && code.secret && v.journal === "new"
+          ? saveJournalKeyFromPairing(controller.db, code.secret, code.token).catch(() => undefined)
+          : undefined;
       const sync = controller.syncNow();
       try {
         await journal;

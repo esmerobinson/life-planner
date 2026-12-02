@@ -684,8 +684,8 @@ export async function giveOldPassphrase(db: HubDB, passphrase: string): Promise<
  * being typed. Its KEK waits as the pending wrap.
  */
 export async function saveJournalKeyFromSync(db: HubDB, passphrase: string): Promise<JournalKeyState> {
-  // A device signed out with this password: its journal comes back first, exactly as it was.
-  await restoreSignedOutJournal(db, passphrase).catch(() => false);
+  // A device signed out (sealed) is NOT restored here: Sign in reopens it only once the server
+  // has accepted the password (SyncPage, fix round 2c, FI1). Unlock reopens it locally.
   const [m, kek, token] = await Promise.all([fromPassphrase(passphrase), deriveKeyWrapKey(passphrase), deriveToken(passphrase)]);
   try {
     await storeCandidate(db, { ...m, kek }, token, "since-token-saved");
