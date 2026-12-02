@@ -70,6 +70,8 @@ export const MEETING_WORDS = {
   cancelledIn: (source: string) => `Cancelled in ${source}`,
   keepIt: "Keep it",
   goneFrom: (source: string) => `Not in ${source} any more. Still on?`,
+  /** A series split "this and future" (seen over two reads): struck through, with Keep it. */
+  movedIn: (source: string) => `Moved to a new series in ${source}`,
   stillOn: "Still on",
   remove: "Remove",
   allDay: "All day",

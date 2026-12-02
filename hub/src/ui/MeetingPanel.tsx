@@ -205,9 +205,9 @@ export function MeetingPanel({
         <h2 className="form-full">{name}</h2>
         {from && <p className="form-full meeting-from">{W.from(source, from.calendar)}</p>}
         {suggestion && <p className="form-full meeting-from">{W.noReply}</p>}
-        {meeting?.upstream === "cancelled" && (
+        {(meeting?.upstream === "cancelled" || meeting?.upstream === "replaced") && (
           <p className="form-full meeting-upstream">
-            {W.cancelledIn(source)}{" "}
+            {meeting.upstream === "replaced" ? W.movedIn(source) : W.cancelledIn(source)}{" "}
             <button type="button" disabled={busy} onClick={() => void answer(() => keepMeeting(meeting.id))}>
               {W.keepIt}
             </button>

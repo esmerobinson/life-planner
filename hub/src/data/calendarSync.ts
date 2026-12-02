@@ -14,8 +14,7 @@ import { keepOwnStamps, onLocalWrite } from "./changeTracking";
 import { db } from "./db";
 import { addDays } from "../domain/dates";
 import { keySource, planImport, READ_DAYS, stableCalendarKey, type CalEvent, type EventKeys } from "../domain/calendarImport";
-import { pushPlan } from "../domain/calendarPush";
-import { updateMeeting } from "./meetingsRepo";
+import { pushPlan, type PushEvent } from "../domain/calendarPush";
 import type { ISODate, Meeting, MeetSrc } from "../domain/types";
 import {
   calendarAccess, CALENDAR_CHANGED_EVENT, hasCalendarBridge, listCalendars, pushEvents, readEvents, type CalendarAccess, type CalendarEdit,
@@ -171,15 +170,16 @@ async function applyPlan(plan: ReturnType<typeof planImport>): Promise<{ made: n
 }
 
 /**
- * Places she has marked in person (lower-case): a typed meeting in person with a place, or an
- * imported one she switched to in person (its calendar's place). An event there is in person too.
+ * Places she has switched to in person (lower-case): an imported meeting whose How she set to in
+ * person herself. An event there is in person too, even a room. Typed meetings never count: they
+ * are in person by default, so a typed "Room 4.02" would bring room alerts back (re-review R-M8).
  */
 export function knownPlacesOf(meetings: Meeting[], srcs: MeetSrc[]): Set<string> {
   const byId = new Map(srcs.map((s) => [s.id, s]));
   const out = new Set<string>();
   for (const m of meetings) {
-    if (m.status === "purged" || m.how !== "in-person") continue;
-    const place = m.place ?? (m.src ? byId.get(m.src.id)?.place : undefined);
+    if (m.status === "purged" || m.how !== "in-person" || !m.src) continue;
+    const place = m.place ?? byId.get(m.src.id)?.place;
     if (place?.trim()) out.add(place.trim().toLowerCase());
   }
   return out;
@@ -231,40 +231,132 @@ async function mayRemove(): Promise<boolean> {
   return (await db.syncMeta.get("firstPullDone"))?.value === true;
 }
 
+/** What the Mac last pushed for each meeting, and when it wrote each (this Mac's own record). */
+export const PUSH_STATE_KEY = "esmeworld.calendarPush";
+/** Hard limits on writes to one Esmeworld event (re-review R-C1): never a loop. */
+export const PUSH_MIN_GAP_MS = 60_000;
+export const PUSH_MAX_A_DAY = 20;
+
+interface PushState {
+  /** Per meeting: the fingerprint of what Esmeworld last wrote (or took from Calendar). */
+  fp: Record<string, string>;
+  /** Per meeting: when Esmeworld wrote its event (ms), the last day's only. */
+  writes: Record<string, number[]>;
+}
+
+function loadPushState(): PushState {
+  try {
+    const v = JSON.parse(localStorage.getItem(PUSH_STATE_KEY) ?? "{}") as Partial<PushState>;
+    return { fp: typeof v.fp === "object" && v.fp ? v.fp : {}, writes: typeof v.writes === "object" && v.writes ? v.writes : {} };
+  } catch {
+    return { fp: {}, writes: {} };
+  }
+}
+
+function savePushState(s: PushState): void {
+  try {
+    localStorage.setItem(PUSH_STATE_KEY, JSON.stringify(s));
+  } catch {
+    // never fatal: at worst one more write
+  }
+}
+
+const fingerprint = (e: PushEvent) => JSON.stringify(e);
+
 /** The meetings to push now, and their signature (a push is skipped when it hasn't changed). */
 async function currentPush(now: Date) {
   const plan = pushPlan(await db.meetings.toArray(), calendarToday(now));
   const remove = (await mayRemove()) ? plan.remove : [];
-  return { plan, remove, signature: JSON.stringify({ ...plan, remove }) };
+  const state = loadPushState();
+  // Her meeting changed since the last push (or was never pushed): only then is its event written.
+  const pending = plan.events.filter((e) => state.fp[e.key] !== fingerprint(e)).map((e) => e.key);
+  return { plan, remove, pending, signature: JSON.stringify({ events: plan.events, remove }) };
+}
+
+/**
+ * Her change in Calendar, as a meeting can hold it (both sides normalised the same way: re-review
+ * R-C1): the title cut to 120, the place to 200; all-day as all-day; an end on a later day clamped
+ * to 23:59; an end not after the start dropped.
+ */
+export function normaliseEdit(e: CalendarEdit): Pick<Meeting, "title" | "date" | "start"> & Partial<Pick<Meeting, "end" | "place" | "allDay">> {
+  const title = e.title.trim().slice(0, 120).trim();
+  const place = e.place?.trim().slice(0, 200).trim();
+  if (e.allDay) return { title, date: e.date, start: "00:00", allDay: true, ...(place ? { place } : {}) };
+  const end = e.endNextDay ? "23:59" : e.end && e.end > e.start ? e.end : undefined;
+  return { title, date: e.date, start: e.start, ...(end && end > e.start ? { end } : {}), ...(place ? { place } : {}) };
 }
 
 /**
  * Her changes in Calendar to Esmeworld events (her iPhone too) become her changes to the meetings
- * (review I6): title, day, time, end and place. Only for a meeting made here that is on.
+ * (review I6), normalised (normaliseEdit). A meeting already as she made it is not written again
+ * (re-review R-C1). Only for a meeting made here that is on. Returns the meetings changed.
  */
-export async function applyCalendarEdits(edits: CalendarEdit[], today: ISODate): Promise<number> {
-  let n = 0;
+export async function applyCalendarEdits(edits: CalendarEdit[], _today: ISODate): Promise<string[]> {
+  const changed: string[] = [];
   for (const e of edits) {
-    const m = await db.meetings.get(e.key);
-    if (!m || m.src || m.status !== "on") continue;
-    await updateMeeting(e.key, { title: e.title, date: e.date, start: e.start, end: e.end, ...(e.place !== undefined || m.how === "in-person" ? { place: e.place } : {}) }, today);
-    n++;
+    const next = normaliseEdit(e);
+    if (!next.title) continue;
+    const done = await db.transaction("rw", db.meetings, async () => {
+      const m = await db.meetings.get(e.key);
+      if (!m || m.src || m.status !== "on") return false;
+      const fields = ["title", "date", "start", "end", "place", "allDay"] as const;
+      const want = { ...next, allDay: next.allDay === true ? true : undefined, place: next.place ?? (m.how === "in-person" ? undefined : m.place) };
+      if (fields.every((k) => (m[k] ?? undefined) === (want[k] ?? undefined))) return false;
+      const { updatedAt: _u, ...rest } = m;
+      const row: Record<string, unknown> = { ...rest };
+      for (const k of fields) {
+        if (want[k] === undefined) delete row[k];
+        else row[k] = want[k];
+      }
+      await db.meetings.put(row as unknown as Meeting);
+      return true;
+    });
+    if (done) changed.push(e.key);
   }
-  return n;
+  return changed;
 }
 
-/** Makes the Esmeworld calendar hold the meetings made here (step 2). */
+/**
+ * Makes the Esmeworld calendar hold the meetings made here (step 2). An event is written only
+ * when HER meeting changed since the last push (a stored fingerprint), at most once a minute and
+ * 20 times a day per event (logged); never because of a change that came from Calendar.
+ */
 export async function pushCalendar(now = new Date()): Promise<{ ok: boolean; pushed: number; edited: number; signature: string }> {
-  let { plan, remove, signature } = await currentPush(now);
-  const r = await pushEvents(plan.from, plan.to, plan.events, remove);
-  let edited = 0;
-  if (r.kind === "ok" && r.edited.length) {
-    edited = await applyCalendarEdits(r.edited, calendarToday(now));
-    // Her changes are in: the next push stamps those events as they are.
-    ({ signature } = await currentPush(now));
-    signature = `edited:${signature}`;
+  const { plan, remove, pending } = await currentPush(now);
+  const state = loadPushState();
+  const t = now.getTime();
+  const allowed = new Set<string>();
+  retryPushAfterMs = null;
+  for (const key of pending) {
+    const recent = (state.writes[key] ?? []).filter((w) => t - w < 86_400_000);
+    if (recent.length >= PUSH_MAX_A_DAY) {
+      console.warn("calendar_push_rate_limit");
+      continue; // the day's limit: it waits for tomorrow (or the next 15-minute run after)
+    }
+    const last = Math.max(-Infinity, ...recent);
+    if (t - last < PUSH_MIN_GAP_MS) {
+      console.warn("calendar_push_rate_limit");
+      // Held by the one-a-minute limit: the runner tries again once it has passed.
+      retryPushAfterMs = Math.max(retryPushAfterMs ?? 0, PUSH_MIN_GAP_MS - (t - last) + 1000);
+      continue;
+    }
+    allowed.add(key);
   }
-  return { ok: r.kind === "ok", pushed: plan.events.length, edited, signature };
+  const r = await pushEvents(plan.from, plan.to, plan.events.map((e) => ({ ...e, write: allowed.has(e.key) })), remove);
+  if (r.kind !== "ok") return { ok: false, pushed: plan.events.length, edited: 0, signature: "" };
+  const handedBack = new Set(r.edited.map((e) => e.key));
+  for (const e of plan.events) {
+    if (!allowed.has(e.key) || handedBack.has(e.key)) continue;
+    state.fp[e.key] = fingerprint(e);
+    state.writes[e.key] = [...(state.writes[e.key] ?? []).filter((w) => t - w < 86_400_000), t];
+  }
+  const changed = r.edited.length ? await applyCalendarEdits(r.edited, calendarToday(now)) : [];
+  // Her Calendar edits are in the meetings now, and the events already show them: never pushed back.
+  const after = await currentPush(now);
+  for (const e of after.plan.events) if (handedBack.has(e.key)) state.fp[e.key] = fingerprint(e);
+  for (const key of Object.keys(state.fp)) if (!after.plan.events.some((e) => e.key === key)) delete state.fp[key];
+  savePushState(state);
+  return { ok: true, pushed: plan.events.length, edited: changed.length, signature: after.signature };
 }
 
 /** One whole run (import, then push). Never throws. */
@@ -301,12 +393,15 @@ export async function runCalendarSync(now = new Date()): Promise<CalendarRun> {
 
 /** The last push's signature (this page's): a push with the same meetings is skipped. */
 let lastPushSignature: string | null = null;
+/** A write held by the one-a-minute limit: try again after this long (the runner does). */
+let retryPushAfterMs: number | null = null;
+export const pushRetryAfterMs = () => retryPushAfterMs;
 
 /** The push alone, only when the meetings to push changed since the last one. */
 export async function pushIfChanged(now = new Date()): Promise<boolean> {
   if ((await calendarAccess()) !== "full") return false;
-  const { signature } = await currentPush(now);
-  if (signature === lastPushSignature) return false;
+  const { signature, pending } = await currentPush(now);
+  if (signature === lastPushSignature && pending.length === 0) return false;
   const r = await pushCalendar(now);
   if (r.ok) lastPushSignature = r.signature;
   return r.ok;
@@ -315,6 +410,11 @@ export async function pushIfChanged(now = new Date()): Promise<boolean> {
 /** For tests: forget the last push. */
 export function resetCalendarSyncForTests(): void {
   lastPushSignature = null;
+  try {
+    localStorage.removeItem(PUSH_STATE_KEY);
+  } catch {
+    // nothing to forget
+  }
 }
 
 /** The parts of the sync controller the runner watches. */
@@ -383,13 +483,20 @@ export class CalendarRunner {
   }
 
   /** A meeting changed here or arrived by sync: push soon (only if the meetings to push changed). */
-  pushSoon(): void {
+  pushSoon(delay = PUSH_DEBOUNCE_MS): void {
     if (this.pushTimer) clearTimeout(this.pushTimer);
     this.pushTimer = setTimeout(() => {
       this.pushTimer = null;
       if (this.running) return; // the run in flight pushes too
-      void this.push().catch(() => false);
-    }, PUSH_DEBOUNCE_MS);
+      void this.push()
+        .catch(() => false)
+        .then(() => {
+          // A write held by the one-a-minute limit goes once that minute has passed (only that limit:
+          // the day's limit never retries by itself).
+          const retry = pushRetryAfterMs();
+          if (retry !== null) this.pushSoon(retry);
+        });
+    }, delay);
   }
 
   /** Starts watching (the Mac only). Returns the stop. */

@@ -262,3 +262,18 @@ describe("fix round 1: Private on Due in the panel", () => {
     expect(within(panel).getByRole("checkbox", { name: /Private on Due/ })).toBeChecked();
   });
 });
+
+describe("fix round 2: moved to a new series (re-review R-I1)", () => {
+  it("struck through, said calmly, and Keep it brings it back with its alerts", async () => {
+    const u = user();
+    await db.meetsrc.put(src(SRC, { status: "replaced", recurring: true }));
+    await db.meetings.put(stub(SRC));
+    renderApp("/", TODAY);
+    const s = await section();
+    const row = (await within(s).findByText("Pretend check-up")).closest("li")!;
+    expect(row).toHaveClass("is-cancelled");
+    expect(row).toHaveTextContent("Moved to a new series in Apple Calendar");
+    await u.click(within(row).getByRole("button", { name: "Keep it: Pretend check-up" }));
+    await waitFor(() => expect(within(s).getByText("Pretend check-up").closest("li")).not.toHaveClass("is-cancelled"));
+  });
+});

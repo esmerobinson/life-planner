@@ -1,7 +1,8 @@
+import { vi } from "vitest";
 import { db } from "./db";
 import {
   calendarToday, CalendarRunner, defaultPicks, loadCalendarSettings, pickedOf, pushIfChanged, resetCalendarSyncForTests, runCalendarSync,
-  saveCalendarSettings, setCalendarPicked, setCalendarPrivate, CALENDAR_SETTINGS_KEY,
+  saveCalendarSettings, setCalendarPicked, setCalendarPrivate, CALENDAR_SETTINGS_KEY, PUSH_STATE_KEY, pushRetryAfterMs,
 } from "./calendarSync";
 import { acceptSuggestion, dismissSuggestion, listWaitingSuggestions, undoDismissSuggestion } from "./suggestionsRepo";
 import { createMeeting, deleteMeeting, getMeeting, keepMeeting, listMeetings, stillOnMeeting, updateMeeting } from "./meetingsRepo";
@@ -197,13 +198,15 @@ describe("the Esmeworld calendar (Apple Calendar out)", () => {
     cal.events = [fakeEvent(1)];
     const m = await createMeeting({ title: "Pretend lunch", date: "2026-12-04", start: "12:30", how: "in-person", place: "Pretend Cafe", tz: ZONE }, TODAY);
     await run();
-    expect([...cal.pushed.values()]).toEqual([{ key: m.id, title: "Pretend lunch", date: "2026-12-04", start: "12:30", tz: ZONE, place: "Pretend Cafe" }]);
+    expect([...cal.pushed.values()]).toEqual([{ key: m.id, title: "Pretend lunch", date: "2026-12-04", start: "12:30", place: "Pretend Cafe" }]);
+    expect(cal.calls.find((c) => c.action === "push")!.events).toEqual([expect.objectContaining({ key: m.id, tz: ZONE, write: true })]);
     await updateMeeting(m.id, { start: "13:00" }, TODAY);
-    expect(await pushIfChanged(NOW)).toBe(true);
+    const later = new Date(NOW.getTime() + 61_000);
+    expect(await pushIfChanged(later)).toBe(true);
     expect(cal.pushed.get(m.id)!.start).toBe("13:00");
-    expect(await pushIfChanged(NOW)).toBe(false); // nothing changed: no push
+    expect(await pushIfChanged(later)).toBe(false); // nothing changed: no push
     await deleteMeeting(m.id, TODAY);
-    expect(await pushIfChanged(NOW)).toBe(true);
+    expect(await pushIfChanged(later)).toBe(true);
     expect(cal.pushed.size).toBe(0);
   });
 
@@ -325,13 +328,24 @@ describe("fix round 1: the Esmeworld calendar never loses what she did (I6)", ()
 });
 
 describe("fix round 1: in person and private on Due", () => {
-  it("a room name is a call; a place she marked in person before is in person", async () => {
-    cal.events = [fakeEvent(1, { location: "Room 4.02" }), fakeEvent(2, { location: "Pretend Gym", start: "2026-12-04T10:00:00-05:00" })];
-    await createMeeting({ title: "Pretend workout", date: "2026-11-20", start: "09:00", how: "in-person", place: "Pretend Gym" }, TODAY);
+  it("a room name is a call; a named place is in person (Esme, 2 Dec)", async () => {
+    cal.events = [fakeEvent(1, { location: "Room 4.02" }), fakeEvent(2, { location: "Smile Clinic", start: "2026-12-04T10:00:00-05:00" })];
     await run();
     const list = await meetings();
     expect(list.find((m) => m.title === "Pretend event 1")).toMatchObject({ how: "call", place: "Room 4.02" });
     expect(list.find((m) => m.title === "Pretend event 2")).toMatchObject({ how: "in-person" });
+  });
+
+  it("a room she switched to in person counts next time; a typed meeting there never does (re-review R-M8)", async () => {
+    await createMeeting({ title: "Pretend typed", date: "2026-11-20", start: "09:00", how: "in-person", place: "Room 4.02" }, TODAY);
+    cal.events = [fakeEvent(1, { location: "Room 4.02" })];
+    await run();
+    const [m] = (await meetings()).filter((x) => x.title === "Pretend event 1");
+    expect(m!.how).toBe("call");
+    await updateMeeting(m!.id, { ...m!, how: "in-person" } as never, TODAY, ZONE);
+    cal.events = [fakeEvent(1, { location: "Room 4.02" }), fakeEvent(2, { location: "Room 4.02", start: "2026-12-04T10:00:00-05:00" })];
+    await run();
+    expect((await meetings()).find((x) => x.title === "Pretend event 2")!.how).toBe("in-person");
   });
 
   it("a calendar she made private: its meetings are private on Due (her own choice still wins)", async () => {
@@ -342,5 +356,76 @@ describe("fix round 1: in person and private on Due", () => {
     expect(m!.privateOnDue).toBe(true);
     await updateMeeting(m!.id, { privateOnDue: false } as never, TODAY, ZONE);
     expect((await meetings())[0]!.privateOnDue).toBe(false);
+  });
+});
+
+// ---- Fix round 2 (re-review R-C1): never a push loop ----------------------------------------------
+
+describe("fix round 2: an edit in Calendar is imported once, then everything is quiet (R-C1)", () => {
+  const settle = async () => {
+    for (let i = 0; i < 3; i++) await run();
+    for (let i = 0; i < 3; i++) await pushIfChanged(NOW);
+  };
+  const quiet = async (key: string) => {
+    const before = { writes: cal.writes, stamp: (await db.meetings.get(key))!.updatedAt, pushes: cal.calls.filter((c) => c.action === "push").length };
+    expect(await pushIfChanged(NOW)).toBe(false);
+    for (let i = 0; i < 3; i++) await run();
+    expect(cal.writes).toBe(before.writes); // nothing written to Calendar again
+    expect((await db.meetings.get(key))!.updatedAt).toBe(before.stamp); // her meeting not written again (no sync, no Due run)
+    expect(await pushIfChanged(NOW)).toBe(false);
+    return before;
+  };
+  it.each([
+    ["the end dragged past midnight", { end: undefined, endNextDay: true }, { end: "23:59" }],
+    ["made all-day", { allDay: true, start: "00:00", end: undefined }, { allDay: true, start: "00:00", end: undefined }],
+    ["a title over 120 characters", { title: "T".repeat(200) }, { title: "T".repeat(120) }],
+    ["a place over 200 characters", { place: "P".repeat(300) }, { place: "P".repeat(200) }],
+    ["zero length (the end at the start)", { end: "21:00" }, { end: undefined }],
+    ["moved and renamed", { start: "20:00", end: "20:30", title: "Pretend late dinner" }, { start: "20:00", end: "20:30", title: "Pretend late dinner" }],
+  ] as const)("%s", async (_name, edit, want) => {
+    const m = await createMeeting({ title: "Pretend dinner", date: "2026-12-04", start: "21:00", end: "22:00", how: "in-person", place: "Pretend Bistro" }, TODAY);
+    await run();
+    const created = cal.writes;
+    cal.editInCalendar(m.id, edit as never);
+    await run(); // the one import of her edit
+    const row = (await db.meetings.get(m.id))!;
+    for (const [k, v] of Object.entries(want)) expect(row[k as keyof typeof row]).toEqual(v);
+    expect(cal.writes).toBe(created + 1); // only the stamp: "seen"
+    await settle();
+    await quiet(m.id);
+  });
+
+  it("only a change of HER meeting is pushed; a Calendar change is never pushed back", async () => {
+    const m = await createMeeting({ title: "Pretend dinner", date: "2026-12-04", start: "21:00", how: "call" }, TODAY);
+    await run();
+    cal.editInCalendar(m.id, { start: "21:30" });
+    await run();
+    const writes = cal.writes;
+    await updateMeeting(m.id, { title: "Pretend dinner with Bea" }, TODAY);
+    expect(await pushIfChanged(new Date(NOW.getTime() + 61_000))).toBe(true);
+    expect(cal.pushed.get(m.id)).toMatchObject({ title: "Pretend dinner with Bea", start: "21:30" });
+    expect(cal.writes).toBe(writes + 1);
+  });
+
+  it("a hard limit: one write per event a minute, 20 a day (logged)", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const m = await createMeeting({ title: "Pretend dinner", date: "2026-12-04", start: "21:00", how: "call" }, TODAY);
+    await run(); // made at NOW
+    await updateMeeting(m.id, { start: "21:05" }, TODAY);
+    await pushIfChanged(NOW); // the same minute: held back
+    expect(cal.pushed.get(m.id)!.start).toBe("21:00");
+    expect(warn).toHaveBeenCalledWith("calendar_push_rate_limit");
+    expect(pushRetryAfterMs()).toBeGreaterThan(0);
+    const later = new Date(NOW.getTime() + 61_000);
+    await pushIfChanged(later);
+    expect(cal.pushed.get(m.id)!.start).toBe("21:05");
+    // 20 writes in a day, then no more that day.
+    for (let i = 2; i <= 25; i++) {
+      await updateMeeting(m.id, { start: `21:${String(5 + i).padStart(2, "0")}` }, TODAY);
+      await pushIfChanged(new Date(NOW.getTime() + i * 61_000));
+    }
+    const writes = (JSON.parse(localStorage.getItem(PUSH_STATE_KEY)!) as { writes: Record<string, number[]> }).writes[m.id]!;
+    expect(writes.length).toBe(20);
+    warn.mockRestore();
   });
 });

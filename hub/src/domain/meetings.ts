@@ -126,8 +126,10 @@ export const isOn = (m: Meeting): boolean => m.status === "on";
  * Shown on Home and in This week: on, or cancelled by its calendar (struck through, with Keep it,
  * until its day is over: her decision, 25 Nov 2026). One she cancelled herself isn't shown.
  */
-export const isShown = (m: MeetingView): boolean => m.status === "on" || (m.status === "cancelled" && m.upstream === "cancelled");
-// (A "replaced" one, from a series split "this and future", is never shown: its new series is.)
+export const isShown = (m: MeetingView): boolean =>
+  m.status === "on" || (m.status === "cancelled" && (m.upstream === "cancelled" || m.upstream === "replaced"));
+// A "replaced" one (a series split "this and future", seen over two reads) shows struck through,
+// "Moved to a new series", with Keep it (re-review R-I1), until its day is over.
 
 const byWhen = (a: Meeting, b: Meeting) =>
   a.date.localeCompare(b.date) || Number(!a.allDay) - Number(!b.allDay) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title);
@@ -171,7 +173,8 @@ export function meetingRows(meetings: MeetingView[], monday: ISODate, _today: IS
     .filter((m) => isShown(m) && m.date >= monday && m.date <= sunday)
     .sort(byWhen)
     .map((m) => {
-      const detail = m.upstream === "cancelled" && m.status === "cancelled" ? CANCELLED_LINE : m.how === "call" ? CALL_LINE : m.place;
+      const detail = m.status === "cancelled" && m.upstream === "cancelled" ? CANCELLED_LINE
+        : m.status === "cancelled" && m.upstream === "replaced" ? MOVED_LINE : m.how === "call" ? CALL_LINE : m.place;
       return {
         key: `meeting:${m.id}`, kind: "meeting" as const, date: m.date, title: m.title, ...(m.allDay ? {} : { time: m.start }), areaId: m.areaId, openId: m.id,
         done: false, tickable: false, ...(detail ? { detail } : {}), ...(m.status === "cancelled" ? { cancelled: true } : {}),
@@ -181,6 +184,8 @@ export function meetingRows(meetings: MeetingView[], monday: ISODate, _today: IS
 
 /** PROVISIONAL WORDING: a meeting its calendar cancelled, in This week (struck through too). */
 export const CANCELLED_LINE = "Cancelled in the calendar";
+/** PROVISIONAL WORDING: an occurrence of a series split "this and future", in This week. */
+export const MOVED_LINE = "Moved to a new series in the calendar";
 
 // ---- Meetings Phase 2: meetings imported from a calendar ----------------------------------------
 
@@ -279,7 +284,9 @@ export function meetingView(row: Meeting, src: MeetSrc | undefined, zone: string
   // Private on Due: hers if she chose, else her calendar's default.
   if (row.privateOnDue === undefined && src.privateOnDue === true) view.privateOnDue = true;
   if (src.status === "replaced") {
-    // A series split "this and future" (review I3): never shown or alerted, whatever she said.
+    // A series split "this and future" (review I3): no alerts, unless she said Keep it or Still on
+    // (re-review R-I1: a split taken wrongly never hides her meeting).
+    if (row.keepDespiteCancel === true || row.stillOn === true) return view;
     view.upstream = "replaced";
     if (view.status === "on") view.status = "cancelled";
     return view;

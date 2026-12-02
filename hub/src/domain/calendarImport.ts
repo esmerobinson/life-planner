@@ -95,22 +95,22 @@ export function isCallLink(link: string): boolean {
 }
 
 const MAP_LINK = /^https:\/\/(maps\.apple\.com|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+\/maps|goo\.gl\/maps|maps\.app\.goo\.gl)(\/|\?|$)/i;
-const NOT_A_PLACE = /\b(room|rm|sala|conf(erence)?|meeting room|floor|andar|zoom|teams|meet|webex|whereby|facetime|skype|call|phone|online|virtual|remote|tbd|tba|office|escrit[oó]rio)\b/i;
-const STREET = /\b(street|st|road|rd|avenue|ave|av|avenida|lane|ln|boulevard|blvd|way|drive|dr|square|sq|place|pl|terrace|close|court|ct|crescent|hill|rua|r\.|pra[cç]a|travessa|estrada|alameda|largo|rodovia|calle|via)\b/i;
+/** Room-like names and calls (re-review R-I2, Esme 2 Dec): not somewhere to travel to. */
+const NOT_A_PLACE = /\b(room|rm|sala|conf(erence)?|meeting room|floor|andar|desk|mesa|zoom|teams|meet|webex|whereby|facetime|skype|call|phone|online|virtual|remote|tbd|tba|office|escrit[oó]rio)\b/i;
 
 /**
- * A location that is a real place to go to (review C2): a map link, a place she has marked in
- * person before (`known`, lower-case), or a street address (a number and a street word, or a
- * number and a comma). A room name, a video link, "Office" or nothing is not: such a meeting is a
- * call (one alert), until she switches it to in person.
+ * A location that is somewhere to go to (review C2; Esme, 2 Dec 2026, re-review R-I2): any named
+ * place ("Smile Clinic", a street address), a map link, or a place she has switched to in person
+ * before (`known`, lower-case). Only room-like names (Room, Rm, Meeting room, Office, Floor, Desk,
+ * Sala…), a video or call, another web address, or nothing make it a call (one alert), until she
+ * switches it to in person.
  */
 export function looksLikePlace(location: string | undefined, known: ReadonlySet<string>): boolean {
   const l = (location ?? "").trim();
   if (!l) return false;
   if (known.has(l.toLowerCase())) return true;
-  if (/^https:\/\//i.test(l)) return MAP_LINK.test(l);
-  if (NOT_A_PLACE.test(l)) return false;
-  return /\d/.test(l) && (STREET.test(l) || l.includes(","));
+  if (/^https?:\/\//i.test(l)) return MAP_LINK.test(l);
+  return !NOT_A_PLACE.test(l);
 }
 
 const RESPONSE: Record<CalEvent["my"], MeetSrc["myResponse"]> = {
@@ -284,7 +284,9 @@ export function planImport(input: ImportInput): ImportPlan {
     const successor = present.some(
       (p) => p.recurring && p.uidHash !== series && p.cal === gone[0]!.cal && titleKey(p.title) === title && srcDay(p.startsAt) >= addDays(from, -1),
     );
-    if (successor) gone.forEach((g) => replaced.add(g.id));
+    // Only on the second read in a row that shows it (re-review R-I1), as "gone" needs: a partial
+    // read never hides a real meeting. Until then they are only missed, and keep their alerts.
+    if (successor) gone.forEach((g) => (g.missed ?? 0) >= 1 && replaced.add(g.id));
   }
   for (const before of missing) {
     if (replaced.has(before.id)) {

@@ -29,6 +29,8 @@ export interface PushEvent {
   tz?: string;
   place?: string;
   link?: string;
+  /** An all-day meeting (from an all-day edit she made in Calendar). */
+  allDay?: true;
 }
 
 /** The events the Esmeworld calendar should hold for the days from yesterday to PUSH_DAYS ahead, and the meetings she deleted. */
@@ -38,8 +40,8 @@ export function pushPlan(meetings: Meeting[], today: ISODate): { from: ISODate; 
   const events = meetings
     .filter((m) => !m.src && m.status === "on" && typeof m.title === "string" && m.date >= from && m.date <= to)
     .map((m): PushEvent => ({
-      key: m.id, title: m.title, date: m.date, start: m.start,
-      ...(m.end && m.end > m.start ? { end: m.end } : {}),
+      key: m.id, title: m.title, date: m.date, start: m.allDay ? "00:00" : m.start,
+      ...(m.allDay ? { allDay: true as const } : m.end && m.end > m.start ? { end: m.end } : {}),
       ...(m.tz ? { tz: m.tz } : {}),
       ...(m.how === "in-person" && m.place ? { place: m.place } : {}),
       ...(m.how === "call" && m.link ? { link: m.link } : {}),

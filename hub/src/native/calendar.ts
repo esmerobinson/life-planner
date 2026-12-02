@@ -133,11 +133,16 @@ export async function readEvents(from: ISODate, days: number, calendars: string[
 /** A change she made in Calendar to an Esmeworld event (her iPhone too): it becomes her change. */
 export interface CalendarEdit {
   key: string;
+  /** As she typed it (up to 500 characters; the meeting keeps 120). */
   title: string;
   date: ISODate;
   start: string;
   end?: string;
   place?: string;
+  /** She made it all-day. */
+  allDay?: boolean;
+  /** Its end is on a later day than its start (the meeting keeps 23:59). */
+  endNextDay?: boolean;
 }
 
 export type PushResult =
@@ -153,13 +158,16 @@ const HHMM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 export function editOf(v: unknown): CalendarEdit | null {
   const o = obj(v);
   const key = str(o?.key, 128);
-  const title = str(o?.title, 120)?.trim();
+  const title = str(o?.title, 500)?.trim();
   const date = str(o?.date, 10);
   const start = str(o?.start, 5);
   if (!o || !key || !title || !date || !DAY_RE.test(date) || !start || !HTTP_TIME(start)) return null;
   const end = str(o.end, 5);
-  const place = str(o.place, 200)?.trim();
-  return { key, title, date: date as ISODate, start, ...(end && HTTP_TIME(end) ? { end } : {}), ...(place ? { place } : {}) };
+  const place = str(o.place, 500)?.trim();
+  return {
+    key, title, date: date as ISODate, start, ...(end && HTTP_TIME(end) ? { end } : {}), ...(place ? { place } : {}),
+    ...(o.allDay === true ? { allDay: true } : {}), ...(o.endNextDay === true ? { endNextDay: true } : {}),
+  };
 }
 const HTTP_TIME = (t: string) => HHMM_RE.test(t);
 
@@ -168,7 +176,7 @@ const HTTP_TIME = (t: string) => HHMM_RE.test(t);
  * events of `remove` (meetings she deleted). Never removes anything else. Events she changed in
  * Calendar are left as she made them and come back in `edited`.
  */
-export async function pushEvents(from: ISODate, to: ISODate, events: PushEvent[], remove: string[] = []): Promise<PushResult> {
+export async function pushEvents(from: ISODate, to: ISODate, events: (PushEvent & { write?: boolean })[], remove: string[] = []): Promise<PushResult> {
   if (!hasCalendarBridge()) return { kind: "unavailable" };
   const r = await ask({ action: "push", from, to, events, remove });
   if (!r) return { kind: "error" };

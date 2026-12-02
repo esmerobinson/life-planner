@@ -167,7 +167,7 @@ function MeetingLine({
   const panel = usePanel();
   const [problem, setProblem] = useState("");
   const past = isPast(m, clock.date, clock.time);
-  const cancelled = m.status === "cancelled" && m.upstream === "cancelled";
+  const cancelled = m.status === "cancelled" && (m.upstream === "cancelled" || m.upstream === "replaced");
   const where = meetingWhere(m);
   const leave = m.date === today && !past && !cancelled && !m.allDay ? leaveByTime(m) : undefined;
   const when = m.allDay ? W.allDay : `${timeLabel(m.start)}${m.end ? `–${timeLabel(m.end)}` : ""}`;
@@ -202,7 +202,7 @@ function MeetingLine({
         {leave && <span className="meeting-leave">{W.leaveBy(timeLabel(leave))}</span>}
         {cancelled && (
           <span className="meeting-upstream">
-            {W.cancelledIn(source)}{" "}
+            {m.upstream === "replaced" ? W.movedIn(source) : W.cancelledIn(source)}{" "}
             <button type="button" onClick={() => void act(() => keepMeeting(m.id))} aria-label={`${W.keepIt}: ${m.title}`}>
               {W.keepIt}
             </button>

@@ -12,11 +12,13 @@ export interface FakeCalendar {
   calendars: { id: string; title: string; source: string; kind: string; writable: boolean; esmeworld: boolean }[];
   events: CalEvent[];
   /** The Esmeworld calendar's events, by key (as they are now). */
-  pushed: Map<string, PushEvent>;
-  /** What Esmeworld last wrote to each (the bridge's stamp in the event's URL). */
+  pushed: Map<string, FakeEsmeEvent>;
+  /** The stamp in each event's URL (its content when Esmeworld last wrote or saw it). */
   stamped: Map<string, string>;
   /** She changes an Esmeworld event in Calendar (her iPhone). */
-  editInCalendar(key: string, p: Partial<PushEvent>): void;
+  editInCalendar(key: string, p: Partial<FakeEsmeEvent>): void;
+  /** Every write to the Esmeworld calendar (made, changed, re-stamped). */
+  writes: number;
   calls: { action: string; [k: string]: unknown }[];
   opened: string[];
   failEvents: boolean;
@@ -36,6 +38,7 @@ export function installFakeCalendar(p: Partial<FakeCalendar> = {}): FakeCalendar
     events: [],
     pushed: new Map(),
     stamped: new Map(),
+    writes: 0,
     editInCalendar(key, p) {
       cal.pushed.set(key, { ...cal.pushed.get(key)!, ...p });
     },
@@ -62,30 +65,41 @@ export function installFakeCalendar(p: Partial<FakeCalendar> = {}): FakeCalendar
         case "push": {
           if (cal.access !== "full") return { error: "access" };
           if (cal.failPush) return { error: "save" };
-          const want = msg.events as PushEvent[];
+          const want = msg.events as (PushEvent & { write?: boolean })[];
           const remove = new Set((msg.remove as string[] | undefined) ?? []);
-          const seen = (e: PushEvent) => JSON.stringify({ t: e.title, d: e.date, s: e.start, e: e.end ?? null, p: e.place ?? null });
           let created = 0, updated = 0, removed = 0;
           const edited: unknown[] = [];
           // Only events of meetings she deleted go; nothing else is ever removed.
-          for (const k of remove) if (cal.pushed.delete(k)) { cal.stamped.delete(k); removed++; }
-          for (const e of want) {
-            const had = cal.pushed.get(e.key);
+          for (const k of remove) if (cal.pushed.delete(k)) { cal.stamped.delete(k); removed++; cal.writes++; }
+          for (const item of want) {
+            const had = cal.pushed.get(item.key);
             if (!had) {
+              const e = eventOf(item);
+              cal.pushed.set(item.key, e);
+              cal.stamped.set(item.key, contentOf(e));
               created++;
-              cal.pushed.set(e.key, e);
-              cal.stamped.set(e.key, seen(e));
+              cal.writes++;
               continue;
             }
-            if (seen(had) === seen(e)) { cal.stamped.set(e.key, seen(e)); continue; }
-            if (seen(had) !== cal.stamped.get(e.key)) {
-              // She changed it in Calendar: left as she made it, and handed back.
-              edited.push({ key: had.key, title: had.title, date: had.date, start: had.start, ...(had.end ? { end: had.end } : {}), ...(had.place ? { place: had.place } : {}) });
+            if (contentOf(had) !== cal.stamped.get(item.key)) {
+              // She changed it in Calendar: left as she made it, handed back once, and re-stamped
+              // as seen, so the next read is a no-op (as the Mac app does).
+              edited.push({
+                key: item.key, title: had.title, date: had.date, start: had.start,
+                ...(had.end ? { end: had.end } : {}), ...(had.place ? { place: had.place } : {}),
+                ...(had.allDay ? { allDay: true } : {}), ...(had.endNextDay ? { endNextDay: true } : {}),
+              });
+              cal.stamped.set(item.key, contentOf(had));
+              cal.writes++;
               continue;
             }
+            if (item.write === false) continue; // her meeting hasn't changed since the last push
+            const e = eventOf(item);
+            if (contentOf(e) === contentOf(had)) continue;
+            cal.pushed.set(item.key, e);
+            cal.stamped.set(item.key, contentOf(e));
             updated++;
-            cal.pushed.set(e.key, e);
-            cal.stamped.set(e.key, seen(e));
+            cal.writes++;
           }
           return { ok: true, created, updated, removed, edited };
         }
@@ -101,6 +115,26 @@ export function installFakeCalendar(p: Partial<FakeCalendar> = {}): FakeCalendar
   w.webkit = { ...(w.webkit ?? {}), messageHandlers: { ...(w.webkit?.messageHandlers ?? {}), esmeworldCalendar: handler } };
   return cal;
 }
+
+/** An event in the pretend Esmeworld calendar. */
+export interface FakeEsmeEvent {
+  key: string;
+  title: string;
+  date: string;
+  start: string;
+  end?: string;
+  place?: string;
+  allDay?: boolean;
+  /** Its end is on a later day (the meeting can't hold that). */
+  endNextDay?: boolean;
+}
+
+const eventOf = (e: PushEvent & { allDay?: boolean }): FakeEsmeEvent => ({
+  key: e.key, title: e.title, date: e.date, start: e.allDay ? "00:00" : e.start,
+  ...(e.end && !e.allDay ? { end: e.end } : {}), ...(e.place ? { place: e.place } : {}), ...(e.allDay ? { allDay: true } : {}),
+});
+const contentOf = (e: FakeEsmeEvent) =>
+  JSON.stringify([e.title, e.date, e.start, e.end ?? null, e.place ?? null, e.allDay === true, e.endNextDay === true]);
 
 export function removeFakeCalendar(): void {
   const w = window as unknown as { webkit?: { messageHandlers?: Record<string, unknown> } };

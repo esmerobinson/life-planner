@@ -92,3 +92,15 @@ describe("which invites wait on Home", () => {
     expect(suggestionIdOf(SRC_ID)).toBe(GOOD_SUGGESTION.id);
   });
 });
+
+describe("fix round 2: a replaced occurrence can be kept (re-review R-I1)", () => {
+  const stub = { id: meetingIdOf(SRC_ID), src: { table: "meetsrc", id: SRC_ID }, areaId: "admin", status: "on", createdAt: "2026-12-01" } as unknown as Meeting;
+  const src = { ...(GOOD_MEETSRC as unknown as MeetSrc), status: "replaced" as const, recurring: true };
+  it("shown struck through as moved to a new series, with Keep it; kept, it is on", () => {
+    const v = meetingView(stub, src, "America/New_York")!;
+    expect(v).toMatchObject({ status: "cancelled", upstream: "replaced" });
+    expect(upcomingMeetings([v], "2026-12-01").flatMap((d) => d.meetings)).toHaveLength(1);
+    expect(meetingView({ ...stub, keepDespiteCancel: true }, src, "America/New_York")).toMatchObject({ status: "on" });
+    expect(meetingView({ ...stub, stillOn: true }, src, "America/New_York")!.upstream).toBeUndefined();
+  });
+});

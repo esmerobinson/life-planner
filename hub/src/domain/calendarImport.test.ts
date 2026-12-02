@@ -206,11 +206,21 @@ describe("fix round 1: cancelled then deleted (C1)", () => {
 describe("fix round 1: in person only at a real place (C2)", () => {
   it.each([
     ["Room 4.02", false],
+    ["Rm 12", false],
+    ["Meeting room B", false],
+    ["Floor 3", false],
+    ["Desk 14", false],
     ["Sala 3", false],
     ["Zoom", false],
     ["Microsoft Teams Meeting", false],
     ["https://meet.google.com/abc-defg-hij", false],
+    ["https://docs.example.com/agenda", false],
     ["Office", false],
+    ["", false],
+    // Esme, 2 Dec 2026 (re-review R-I2): a named place with no street address is somewhere to go.
+    ["Smile Clinic", true],
+    ["Hospital da Luz", true],
+    ["Pret Oxford Circus", true],
     ["12 Pretend Street, Springfield", true],
     ["Rua Inventada 45, Rio", true],
     ["https://maps.apple.com/?q=Pretend+Clinic", true],
@@ -218,15 +228,16 @@ describe("fix round 1: in person only at a real place (C2)", () => {
   ])("%s → in person %s", (location, want) => {
     expect(looksLikePlace(location, new Set())).toBe(want);
   });
-  it("a place she has marked in person before counts, whatever it looks like", () => {
-    expect(looksLikePlace("Pretend Gym", new Set(["pretend gym"]))).toBe(true);
+  it("a place she has switched to in person before counts, even a room", () => {
+    expect(looksLikePlace("Room 9", new Set(["room 9"]))).toBe(true);
   });
   it("the copy says so (inPerson) and keeps the words as its place", () => {
     const k = keys(1);
     expect(srcOf({ ...ev(1).event, location: "Room 4.02" }, k)).toMatchObject({ place: "Room 4.02" });
     expect(srcOf({ ...ev(1).event, location: "Room 4.02" }, k)!.inPerson).toBeUndefined();
     expect(srcOf({ ...ev(1).event, location: "12 Pretend Street, Springfield" }, k)!.inPerson).toBe(true);
-    expect(srcOf({ ...ev(1).event, location: "Pretend Gym" }, k, { knownPlaces: new Set(["pretend gym"]) })!.inPerson).toBe(true);
+    expect(srcOf({ ...ev(1).event, location: "Smile Clinic" }, k)!.inPerson).toBe(true);
+    expect(srcOf({ ...ev(1).event, location: "Room 9" }, k, { knownPlaces: new Set(["room 9"]) })!.inPerson).toBe(true);
   });
 });
 
@@ -279,8 +290,14 @@ describe("fix round 1: a series split 'this and future' (I3)", () => {
     // Split from the 10th: the old series keeps the 3rd; a new series (new UID) at 11:00 from the 10th.
     const newer = [series(ev(20, { uid: "new-series", recurring: true, title: "Pretend class", start: "2026-12-10T11:00:00-05:00", end: undefined, occurrence: "2026-12-10T16:00:00Z" }), "b"),
       series(ev(21, { uid: "new-series", recurring: true, title: "Pretend class", start: "2026-12-17T11:00:00-05:00", end: undefined, occurrence: "2026-12-17T16:00:00Z" }), "b")];
-    const plan = planImport(input({ events: [occ(1, "2026-12-03"), ...newer], existing }));
-    const byId = new Map(plan.srcs.map((s) => [s.id, s]));
+    // First read: only missed (alerts kept); the second read in a row confirms it (re-review R-I1).
+    const first = planImport(input({ events: [occ(1, "2026-12-03"), ...newer], existing }));
+    const once = new Map(first.srcs.map((s) => [s.id, s]));
+    expect(once.get(`ek-${hex(2)}`)).toMatchObject({ status: "confirmed", missed: 1 });
+    expect(once.get(`ek-${hex(3)}`)).toMatchObject({ status: "confirmed", missed: 1 });
+    const after = existing.map((e) => once.get(e.id) ?? e);
+    const second = planImport(input({ events: [occ(1, "2026-12-03"), ...newer], existing: after }));
+    const byId = new Map(second.srcs.map((s) => [s.id, s]));
     expect(byId.get(`ek-${hex(2)}`)).toMatchObject({ status: "replaced" });
     expect(byId.get(`ek-${hex(3)}`)).toMatchObject({ status: "replaced" });
     expect(byId.has(`ek-${hex(1)}`)).toBe(false);
@@ -306,5 +323,29 @@ describe("fix round 1: one event in two calendars never flip-flops (M4)", () => 
     const both = { picked: new Set([CAL, "cal-work"]), pickedCals: new Set([CALKEY, "ffeeddccbbaa9988"]) };
     expect(planImport(input({ events: [a, b], ...both })).srcs[0]!.cal).toBe(CALKEY);
     expect(planImport(input({ events: [b, a], ...both })).srcs[0]!.cal).toBe(CALKEY);
+  });
+});
+
+describe("fix round 2: two series with one title (re-review R-I1)", () => {
+  // "Therapy" on Mondays (series A) and Thursdays (series B), in one calendar.
+  const series = (e: { event: CalEvent; keys: EventKeys }, h: string) => ({ ...e, keys: { ...e.keys, uidHash: h.repeat(32) } });
+  const mon = ["2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28"].map((d, i) =>
+    series(ev(30 + i, { uid: "a", recurring: true, title: "Therapy", start: `${d}T10:00:00-05:00`, end: undefined, occurrence: `${d}T15:00:00Z` }), "a"));
+  const thu = ["2026-12-03", "2026-12-10", "2026-12-17", "2026-12-24"].map((d, i) =>
+    series(ev(40 + i, { uid: "b", recurring: true, title: "Therapy", start: `${d}T10:00:00-05:00`, end: undefined, occurrence: `${d}T15:00:00Z` }), "b"));
+  const stored = [...mon, ...thu].map(({ event, keys: k }) => ({ ...srcOf(event, k)!, createdAt: "2026-11-28" }));
+
+  it("one partial read without the Monday series: never replaced, only missed (alerts kept)", () => {
+    const plan = planImport(input({ events: thu, existing: stored }));
+    expect(plan.srcs).toHaveLength(4);
+    expect(plan.srcs.every((s) => s.status === "confirmed" && s.missed === 1)).toBe(true);
+  });
+
+  it("the next good read brings everything back as it was", () => {
+    const once = planImport(input({ events: thu, existing: stored }));
+    const after = stored.map((e) => once.srcs.find((s) => s.id === e.id) ?? e);
+    const plan = planImport(input({ events: [...mon, ...thu], existing: after }));
+    expect(plan.srcs).toHaveLength(4);
+    expect(plan.srcs.every((s) => s.status === "confirmed" && s.missed === undefined)).toBe(true);
   });
 });
