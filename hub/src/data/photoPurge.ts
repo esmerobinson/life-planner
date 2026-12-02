@@ -14,6 +14,7 @@
 import { db, type HubDB } from "./db";
 import { SESSION_STARTED_AT } from "./session";
 import { shownPictureIds } from "../domain/page";
+import { COPIES_KEY, copyPictureIds } from "./restoreCopies";
 import type { FileRow } from "../domain/types";
 
 /** How long a removed photo is kept before it is deleted: room to put it back (an undo, another device). */
@@ -113,6 +114,7 @@ export async function sweepIn(
   const shown = new Set<string>();
   await d.items.each((i) => shownPictureIds(i).forEach((id) => shown.add(id)));
   await d.goals.each((g) => shownPictureIds(g).forEach((id) => shown.add(id)));
+  for (const id of copyPictureIds(await d.syncMeta.get(COPIES_KEY))) shown.add(id); // an older copy from a backup (bug #50)
   const tombs: FileRow[] = [];
   for (const id of ids) {
     if (shown.has(id)) continue;

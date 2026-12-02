@@ -3,6 +3,7 @@ import { MAX_GOAL_NOTES, MAX_GOAL_TEXT, MAX_MONTH_GOALS, MAX_MONTH_LOG, MAX_MONT
 import { newId } from "../domain/ids";
 import { pictureIds, shownPictureIds } from "../domain/page";
 import { deferBinPhotos, noteRemovedPhotos, purgeAllowed, sweepIn } from "./photoPurge";
+import { COPIES_KEY, copyPictureIds } from "./restoreCopies";
 import { addDays, isValidISODate, mondayOf, monthOf } from "../domain/dates";
 import { plannedFromLastMonth } from "../domain/goalCounts";
 import { isHabit, validPerWeek, withDoneDate, withoutDoneDate } from "../domain/habits";
@@ -1022,6 +1023,7 @@ async function purgePictures(ids: string[]): Promise<void> {
   const stillShown = new Set<string>();
   await db.items.each((i) => shownPictureIds(i).forEach((id) => stillShown.add(id)));
   await db.goals.each((g) => shownPictureIds(g).forEach((id) => stillShown.add(id)));
+  for (const id of copyPictureIds(await db.syncMeta.get(COPIES_KEY))) stillShown.add(id); // an older copy from a backup (bug #50)
   const tombs: FileRow[] = [];
   for (const id of gone) {
     if (stillShown.has(id)) continue;
