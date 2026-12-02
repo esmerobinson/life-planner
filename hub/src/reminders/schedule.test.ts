@@ -289,7 +289,7 @@ describe("reviews", () => {
       input({ now: { date: "2026-10-28", time: "12:00" }, settings: only({ monthly: { on: true, when: "first", time: "10:00" } }) }),
     );
     expect(out).toEqual([
-      { id: "monthly:2026-11-01", at: "2026-11-01T10:00", title: "October review", body: "Your month is ready to look back on.", path: "/" },
+      { id: "monthly:2026-11-01", at: "2026-11-01T10:00", title: "October review", body: "Your month is ready to look back on.", path: "/journal/monthly-review" },
     ]);
   });
 
@@ -298,7 +298,7 @@ describe("reviews", () => {
       input({ now: { date: "2026-11-25", time: "12:00" }, settings: only({ monthly: { on: true, when: "last-sunday", time: "10:00" } }) }),
     );
     expect(out).toEqual([
-      { id: "monthly:2026-11-29", at: "2026-11-29T10:00", title: "November review", body: "Your month is ready to look back on.", path: "/" },
+      { id: "monthly:2026-11-29", at: "2026-11-29T10:00", title: "November review", body: "Your month is ready to look back on.", path: "/journal/monthly-review" },
     ]);
   });
 
@@ -369,7 +369,7 @@ describe("app-days (a day runs 3am to 3am)", () => {
       input({ now: { date: "2026-12-28", time: "12:00" }, settings: only({ monthly: { on: true, when: "first", time: "10:00" } }) }),
     );
     expect(out).toEqual([
-      { id: "monthly:2027-01-01", at: "2027-01-01T10:00", title: "December review", body: "Your month is ready to look back on.", path: "/" },
+      { id: "monthly:2027-01-01", at: "2027-01-01T10:00", title: "December review", body: "Your month is ready to look back on.", path: "/journal/monthly-review" },
     ]);
     // 01:00 on the 1st is still the 31st's app-day: the 1st's monthly reminder is still ahead.
     const night = computeSchedule(
@@ -392,8 +392,8 @@ describe("filled up to the cap", () => {
     expect(out).toHaveLength(MAX_SCHEDULED);
     expect(ats(out)).toEqual([...ats(out)].sort());
     expect(MAX_SCHEDULED).toBeLessThan(64);
-    // Defaults: about two a day, so it reaches weeks ahead, not just 7 days.
-    expect(out[out.length - 1].at > "2026-11-25").toBe(true);
+    // Defaults: about three a day (the workbook card's included), so it reaches weeks ahead, not just 7 days.
+    expect(out[out.length - 1].at > "2026-11-20").toBe(true);
   });
 
   it("stops at MAX_DAYS when only a few are on", () => {

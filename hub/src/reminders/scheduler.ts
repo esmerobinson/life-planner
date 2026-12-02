@@ -6,11 +6,12 @@
 import Dexie from "dexie";
 import { useEffect } from "react";
 import { db } from "../data/db";
-import { listMorningDone, readCheckinDay } from "../data/repo";
+import { listMorningDone, readCheckinDay, readExerciseProgress, reviewDoneDays } from "../data/repo";
 import { todayISO } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import { loadJournalKey } from "../journal/keyStore";
-import { checkedIn } from "../journal/rows";
+import { checkedIn, mentalHealthDays } from "../journal/rows";
+import { loadMonthLetterMarks, MONTH_LETTER_EVENT } from "../review/seen";
 import { hasNativeReminders, sendSchedule } from "./bridge";
 import { computeSchedule, localNow, msToDayChange, remindersOn, type ScheduleInput, type ScheduledReminder } from "./schedule";
 import { loadReminderSettings, REMINDERS_CHANGED_EVENT } from "./settings";
@@ -21,34 +22,44 @@ const SETTLE_MS = 1500;
 /**
  * Which app-days the journal things are done. Morning pages: finished pages and photos are
  * known from their rows' clear kind and date (no key needed; the key adds older-shape rows).
- * The check-in needs the key; without it (not set up, or locked) it's null and the schedule
- * keeps that reminder. Only "done or not" is read here.
+ * The check-in and the Mental health exercise need the key; without it (not set up, or locked)
+ * they're null and the schedule keeps those reminders. Only "done or not" is read here, in
+ * memory: nothing she wrote is read, and nothing read here goes anywhere but this schedule.
  */
-async function journalDone(today: ISODate): Promise<{ morning: Set<ISODate>; checkin: Set<ISODate> | null }> {
+async function journalDone(today: ISODate): Promise<{ morning: Set<ISODate>; checkin: Set<ISODate> | null; exercise: Set<ISODate> | null }> {
   const rows = await db.journal.where("kind").anyOf("page", "photo").toArray();
   const morning = new Set(rows.map((r) => r.date));
   try {
     const jk = await loadJournalKey(db);
-    if (!jk) return { morning, checkin: null };
-    const [all, day] = await Promise.all([listMorningDone(jk), readCheckinDay(jk, today)]);
+    if (!jk) return { morning, checkin: null, exercise: null };
+    const [all, day, progress, reviews] = await Promise.all([
+      listMorningDone(jk), readCheckinDay(jk, today), readExerciseProgress(jk), reviewDoneDays(jk),
+    ]);
     for (const d of all) morning.add(d);
-    return { morning, checkin: new Set(checkedIn(day) ? [today] : []) };
+    // The Journal's green row: a card done (or a tracker day logged), or a weekly review done.
+    const exercise = mentalHealthDays(progress.marks, reviews);
+    return { morning, checkin: new Set(checkedIn(day) ? [today] : []), exercise: exercise.has(today) ? new Set([today]) : new Set() };
   } catch {
-    return { morning, checkin: null };
+    return { morning, checkin: null, exercise: null };
   }
 }
 
 /** Everything the schedule is worked out from, read from the database. */
 async function scheduleInput(clock: Date): Promise<{ input: ScheduleInput; today: ISODate }> {
   const today = todayISO(clock); // the app-day (3am to 3am)
-  const [settings, items, journal] = await Promise.all([
+  const [settings, items, journal, letters] = await Promise.all([
     loadReminderSettings(),
     db.items.where("status").equals("open").toArray(),
     journalDone(today),
+    loadMonthLetterMarks().catch(() => ({ opened: [] as string[], hidden: [] as string[] })),
   ]);
   return {
     today,
-    input: { settings, now: localNow(clock), items, morningDone: journal.morning, checkinDone: journal.checkin },
+    input: {
+      settings, now: localNow(clock), items, morningDone: journal.morning, checkinDone: journal.checkin, exerciseDone: journal.exercise,
+      // A month letter already opened here needs no reminder.
+      reviewsDone: { weeks: new Set(), months: new Set(letters.opened) },
+    },
   };
 }
 
@@ -134,6 +145,7 @@ export function useReminderScheduler(): void {
     armDayChange();
     Dexie.on.storagemutated.subscribe(soon);
     window.addEventListener(REMINDERS_CHANGED_EVENT, soon);
+    window.addEventListener(MONTH_LETTER_EVENT, soon);
     window.addEventListener("focus", soon);
     document.addEventListener("visibilitychange", onVisible);
     return () => {
@@ -141,6 +153,7 @@ export function useReminderScheduler(): void {
       clearTimeout(dayChange);
       Dexie.on.storagemutated.unsubscribe(soon);
       window.removeEventListener(REMINDERS_CHANGED_EVENT, soon);
+      window.removeEventListener(MONTH_LETTER_EVENT, soon);
       window.removeEventListener("focus", soon);
       document.removeEventListener("visibilitychange", onVisible);
     };

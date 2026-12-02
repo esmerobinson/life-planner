@@ -44,22 +44,26 @@ const renderPage = () =>
 const stored = async () => (await db.syncMeta.get(REMINDER_SETTINGS_KEY))?.value as typeof DEFAULT_REMINDER_SETTINGS | undefined;
 
 describe("Reminders page (4A, a simple list)", () => {
-  it("lists the six reminders with their words, times and On / Off, as in the mockup", async () => {
+  it("lists the seven reminders with their words, times and On / Off, as in the mockup", async () => {
     renderPage();
     expect(screen.getByRole("heading", { name: "Reminders" })).toBeInTheDocument();
     // The first list is this device's reminders (the Due section below has its own).
     const rows = within((await screen.findAllByRole("list"))[0]!).getAllByRole("listitem");
     expect(rows.map((r) => r.querySelector(".rem-name")!.textContent)).toEqual([
-      "Morning pages", "Daily check-in", "To-dos and deadlines", "Project session today", "Weekly review", "Monthly review",
+      "Morning pages", "Daily check-in", "Workbook card", "To-dos and deadlines", "Project session today", "Weekly review", "Monthly review",
     ]);
     expect(screen.getByText("“Morning pages: Three pages, before anything else.”")).toBeInTheDocument();
     expect(screen.getByLabelText("Morning pages time")).toHaveValue("08:30");
     expect(screen.getByLabelText("Daily check-in time")).toHaveValue("20:00");
+    // The workbook card (2 Dec 2026): on, at 6pm, with its words.
+    expect(screen.getByLabelText("Workbook card time")).toHaveValue("18:00");
+    expect(screen.getByRole("button", { name: "Workbook card: On" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("“Mental health exercise: Your workbook card is waiting.”")).toBeInTheDocument();
     expect(screen.getByLabelText("Weekly review day")).toHaveValue("sun");
     expect(screen.getByLabelText("Monthly review day")).toHaveValue("first");
     expect(screen.getByRole("button", { name: "Morning pages: On" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Monthly review: Off" })).toHaveAttribute("aria-pressed", "false");
-    expect(rows[5]).toHaveClass("off");
+    expect(rows[6]).toHaveClass("off");
     expect(screen.getByRole("checkbox", { name: "Deadlines: also the day before" })).toBeChecked();
   });
 

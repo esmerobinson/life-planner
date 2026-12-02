@@ -1796,12 +1796,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             return JSON.stringify({
               h1: (document.querySelector('h1')?.textContent || '').trim(),
               rows: document.querySelectorAll('.rem-row').length,
+              workbook: Array.from(document.querySelectorAll('.rem-name')).some((n) => (n.textContent || '').trim() === 'Workbook card'),
               mac: (document.querySelector('.rem-intro')?.textContent || '').includes('on this Mac'),
             });
             """)
             say("reminders.page h1=\(page["h1"] ?? "nil") rows=\(page["rows"] ?? "nil") mac=\(page["mac"] as? Bool ?? false)")
             check(page["h1"] as? String == "Reminders", "Reminders page")
-            check(page["rows"] as? Int == 6, "Reminders page has six rows")
+            // Seven since the workbook card reminder (monthly-review branch, 2 Dec 2026).
+            check(page["rows"] as? Int == 7, "Reminders page has seven rows")
+            check(page["workbook"] as? Bool == true, "Reminders page has the workbook card reminder")
             check(page["mac"] as? Bool == true, "Reminders page knows it is in the Mac app")
 
             // The bridge's time parsing (checked here, whether or not notifications are allowed).
