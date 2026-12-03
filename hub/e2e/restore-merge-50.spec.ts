@@ -69,6 +69,8 @@ test("#50: an edit after Replace keeps the newer synced notes; hers show as an o
   // Stop syncing, Replace with the older backup, edit the same notes.
   await page.goto("/sync");
   await page.getByRole("button", { name: "Stop syncing on this device" }).click();
+  // Stop has saved before leaving the page (a navigation straight after the click can abort it).
+  await expect(page.getByRole("button", { name: "Stop syncing on this device" })).toHaveCount(0);
   await page.goto("/backup");
   await page.getByLabel("Backup file").setInputFiles(file);
   await page.getByLabel("Replace everything").check();
