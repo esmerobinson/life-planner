@@ -137,8 +137,11 @@ export function shortDay(date: ISODate): string {
   return new Date(y!, m! - 1, d!).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
 }
 
-/** Ticked done now: the app day (3am rule). */
-export const doneToday = (now = new Date()): ISODate => todayISO(now);
+/**
+ * The app day (3am rule) of a moment. The tab never calls this with the device clock: a tick or a
+ * note takes the app's own `today` (the same day every other part of the app is on).
+ */
+export const doneToday = (now: Date): ISODate => todayISO(now);
 
 /** The days she can file a new session under: today first, then each day before it. */
 export const sessionDays = (today: ISODate): ISODate[] => Array.from({ length: THERAPY_DAYS_BACK + 1 }, (_, i) => addDays(today, -i));

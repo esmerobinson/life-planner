@@ -10,7 +10,7 @@ import { addDays } from "../../domain/dates";
 import type { JournalKey } from "../../journal/crypto";
 import { dayLabel } from "../../journal/freeform";
 import {
-  byDay, carriedCopies, carriedIds, currentSession, doneToday, itemFilled, itemTitle, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT,
+  byDay, carriedCopies, carriedIds, currentSession, itemFilled, itemTitle, MAX_THERAPY_ITEMS, MAX_THERAPY_TEXT,
   MAX_THERAPY_TITLE, newItem, nextSession, quickSplit, sessionDays, sessionThisWeek, shortDay, THERAPY_RULES, therapyFields, toCarry,
   type SessionLike, type TherapyItem,
 } from "../../journal/therapy";
@@ -349,7 +349,7 @@ function ItemBoxes({ value, set, flush }: { value: TherapyFields; set: (f: Thera
         <fieldset key={i.id} className="therapy-item">
           <legend className="visually-hidden">{itemTitle(i) || W.title}</legend>
           <label className="form-check">
-            <input type="checkbox" checked={i.done !== null} aria-label={W.doneTick(itemTitle(i))} onChange={(e) => put(i.id, { done: e.target.checked ? doneToday() : null }, true)} />{" "}
+            <input type="checkbox" checked={i.done !== null} aria-label={W.doneTick(itemTitle(i))} onChange={(e) => put(i.id, { done: e.target.checked ? info.today : null }, true)} />{" "}
             {i.done ? W.doneOn(shortDay(i.done)) : W.notDoneYet}
           </label>
           {i.from && info.origin.has(i.from) && <p className="journal-muted">{W.carriedFrom(shortDay(info.origin.get(i.from)!))}</p>}
@@ -369,7 +369,7 @@ function ItemBoxes({ value, set, flush }: { value: TherapyFields; set: (f: Thera
               ))}
             </select>
           </label>
-          <NoteBox label={W.note} value={i.note} max={MAX_THERAPY_TEXT} onChange={(t) => put(i.id, { note: t, noteOn: doneToday() })} onBlur={flush} />
+          <NoteBox label={W.note} value={i.note} max={MAX_THERAPY_TEXT} onChange={(t) => put(i.id, { note: t, noteOn: info.today })} onBlur={flush} />
           {asking === i.id ? (
             <div role="group" aria-label={W.removeItemAsk}>
               <p>{W.removeItemAsk}</p>
