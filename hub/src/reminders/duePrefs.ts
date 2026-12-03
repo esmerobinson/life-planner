@@ -25,6 +25,7 @@
 import { isGoalsPrefsId, validGoalsPrefsRow, type GoalsPrefsRow } from "../domain/goalPrefs";
 import { isRoutineRowId, validRoutineRow, type RoutineRow } from "../domain/dailyRoutine";
 import { isTodayFillRowId, validTodayFillRow, type TodayFillRow } from "../domain/todayFill";
+import { isPtRowId, validPtRow, type PtRow } from "../portuguese/rows";
 
 export const DUE_PREFS_ID = "due";
 export const MAX_LINES = 50;
@@ -109,13 +110,14 @@ export function isTimeZone(tz: unknown): tz is string {
 }
 
 /** Every row the synced `prefs` table holds: the Due settings, Today's routine, Today's picks, goals v2's settings. */
-export type PrefsRow = DuePrefsRow | RoutineRow | TodayFillRow | GoalsPrefsRow;
+export type PrefsRow = DuePrefsRow | RoutineRow | TodayFillRow | GoalsPrefsRow | PtRow;
 
 /** One prefs row is valid (sync, local writes): the "due" row, a routine row, or a today-fill row. */
 export function validPrefs(r: unknown): r is PrefsRow {
   if (isObj(r) && isRoutineRowId(r.id)) return validRoutineRow(r);
   if (isObj(r) && isTodayFillRowId(r.id)) return validTodayFillRow(r);
   if (isObj(r) && isGoalsPrefsId(r.id)) return validGoalsPrefsRow(r);
+  if (isObj(r) && isPtRowId(r.id)) return validPtRow(r);
   return validDuePrefs(r);
 }
 
