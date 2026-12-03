@@ -1,0 +1,142 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { loadChapter, type Chapter } from "../../portuguese/content";
+import { Reader } from "./Reader";
+
+let observers: MockIO[] = [];
+class MockIO {
+  targets = new Set<Element>();
+  constructor(public cb: (e: Partial<IntersectionObserverEntry>[]) => void) {
+    observers.push(this);
+  }
+  observe(el: Element) {
+    this.targets.add(el);
+  }
+  unobserve(el: Element) {
+    this.targets.delete(el);
+  }
+  disconnect() {
+    this.targets.clear();
+  }
+  takeRecords() {
+    return [];
+  }
+}
+
+/** Tell the reader which paragraphs (0-based) are in view. */
+function view(root: HTMLElement, inView: number[]) {
+  const all = [...root.querySelectorAll("[data-para]")];
+  act(() => {
+    for (const o of observers) {
+      o.cb(all.map((el, i) => ({ target: el, isIntersecting: inView.includes(i) })));
+    }
+  });
+}
+
+let chapter: Chapter;
+beforeEach(async () => {
+  observers = [];
+  localStorage.clear();
+  vi.stubGlobal("IntersectionObserver", MockIO);
+  chapter = (await loadChapter(2))!;
+});
+
+const kinds = { "o#the": "common" as const };
+const setup = (over: Partial<React.ComponentProps<typeof Reader>> = {}) => {
+  const onPick = vi.fn();
+  const onFinished = vi.fn();
+  const r = render(
+    <Reader chapter={chapter} selected={null} onPick={onPick} onFinished={onFinished} finished={false} kinds={kinds} {...over} />,
+  );
+  return { ...r, onPick, onFinished };
+};
+
+describe("<Reader>", () => {
+  it("renders entry tokens as buttons named by their text, others as plain text", () => {
+    const { container } = setup();
+    expect(screen.getAllByRole("button", { name: "Agora" }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: "título" })).toBeNull();
+    expect(container.textContent).toContain("título");
+  });
+
+  it("phrases are pt-phrase buttons, common words pt-common", () => {
+    setup();
+    expect(screen.getByRole("button", { name: "a pena na mão" })).toHaveClass("pt-phrase");
+    expect(screen.getAllByRole("button", { name: "o" })[0]).toHaveClass("pt-common");
+    expect(screen.getAllByRole("button", { name: "Agora" })[0]).not.toHaveClass("pt-common");
+  });
+
+  it("clicking a word reports its entry key and 0-based paragraph", () => {
+    const { onPick } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "fi-la" }));
+    expect(onPick).toHaveBeenCalledWith({ key: "fi-la#i-had-it", phrase: false, text: "fi-la", para: 1, why: "fi-la" });
+  });
+
+  it("clicking a phrase reports the phrase key and phrase true", () => {
+    const { onPick } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "a pena na mão" }));
+    expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ key: "a-pena-na-mão#phrase", phrase: true, text: "a pena na mão" }));
+  });
+
+  it("marks the selected entry", () => {
+    setup({ selected: "fi-la#i-had-it" });
+    expect(screen.getByRole("button", { name: "fi-la" })).toHaveClass("sel");
+  });
+
+  it("toggles the English for a paragraph", () => {
+    setup();
+    const en = chapter.paragraphs[0].en;
+    expect(screen.queryByText(en)).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: /English for this paragraph/ })[0]);
+    expect(screen.getByText(en)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Hide English/ }));
+    expect(screen.queryByText(en)).toBeNull();
+  });
+
+  it("header shows page and progress", () => {
+    setup();
+    expect(screen.getByText(/of 308 · this chapter: pages 5–7/)).toBeInTheDocument();
+    expect(screen.getByText("Page 5")).toBeInTheDocument();
+    expect(screen.getByText(/Paragraph 1 of 5 · about 2 min left/)).toBeInTheDocument();
+  });
+
+  it("follows the topmost paragraph in view", () => {
+    const { container } = setup();
+    view(container, [2, 3]);
+    expect(screen.getByText(/Paragraph 3 of 5/)).toBeInTheDocument();
+  });
+
+  it("shows a page marker only where the page changes", () => {
+    setup();
+    expect(screen.getAllByText("— p. 5 —")).toHaveLength(1);
+  });
+
+  it("offers Finished chapter once the last paragraph is in view", () => {
+    const { container, onFinished } = setup();
+    expect(screen.queryByRole("button", { name: "Finished chapter" })).toBeNull();
+    view(container, [4]);
+    fireEvent.click(screen.getByRole("button", { name: "Finished chapter" }));
+    expect(onFinished).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads Finished ✓ when finished", () => {
+    const { container } = setup({ finished: true });
+    view(container, [4]);
+    expect(screen.getByRole("button", { name: "Finished ✓" })).toBeInTheDocument();
+  });
+
+  it("saves the position and restores it on mount", () => {
+    const { container, unmount } = setup();
+    view(container, [3]);
+    expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
+    unmount();
+    setup();
+    expect(screen.getByText(/Paragraph 4 of 5/)).toBeInTheDocument();
+  });
+
+  it("shows the finish button when there is no IntersectionObserver", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    setup();
+    expect(screen.getByRole("button", { name: "Finished chapter" })).toBeInTheDocument();
+  });
+});
