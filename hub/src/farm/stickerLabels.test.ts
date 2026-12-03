@@ -23,9 +23,9 @@ describe("the Stickers page's labels", () => {
     }
   });
 
-  it("says what a to-do sticker is for: the area, the count, and the area's own tile colour", () => {
+  it("says what a to-do sticker is for: the area, the count, and the area's colour (Writing: pink, as its tile)", () => {
     const writing = STICKERS.find((s) => s.rule.source === "todos:writing" && s.rule.at === 10)!;
-    expect(labelOf(writing)).toEqual({ top: "Writing", big: "10", unit: "to-dos", colour: "#e6aeaf" });
+    expect(labelOf(writing)).toEqual({ top: "Writing", big: "10", unit: "to-dos", colour: "#ef8fb1" });
     const first = STICKERS.find((s) => s.rule.source === "todos:mind" && s.rule.at === 1)!;
     expect(labelOf(first).unit).toBe("to-do");
     expect(groupOf(byKey("cleared-writing"))).toBe("cleared");

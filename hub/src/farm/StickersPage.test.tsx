@@ -42,7 +42,7 @@ describe("the Stickers page", () => {
     expect(notYet.textContent).toContain("10 to-dos ticked off in Writing");
     // The sticker's own label says what it's for.
     expect(notYet.querySelector("svg")!.textContent).toContain("WRITING");
-    expect(notYet.querySelector("svg")!.textContent).toContain("to-dos");
+    expect(notYet.querySelector("svg")!.textContent).toContain("TO-DOS");
 
     // A repeatable sticker earned 3 times shows ×3.
     expect(within(container.querySelector('[data-sticker="cleared-mind"]') as HTMLElement).getByText("×3")).toBeInTheDocument();
