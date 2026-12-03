@@ -186,6 +186,7 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
           {notHidden > 0 && <p role="alert">{W.notHidden(notHidden)}</p>}
           {notCopied > 0 && <p>{W.setAside(notCopied)}</p>}
           {/* Oliver's to-dos (PLACEHOLDER lines: wording and look are the Design session's). */}
+          {todos && <p role="status" className="together-warning">{W.todosOpen(todoLines.open)}</p>}
           {todos?.unreadable && <p role="status" className="together-warning">{W.todosUnreadable}</p>}
           {todoLines.refused > 0 && <p role="alert" className="together-warning">{W.todosRefused(todoLines.refused)}</p>}
           {todoLines.needsNote > 0 && <p className="together-warning">{W.todosNeedNote(todoLines.needsNote)}</p>}

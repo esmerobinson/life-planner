@@ -164,7 +164,7 @@ describe("changes and deletions follow", () => {
     expect(todoWrites(fake)).toEqual([]);
   });
 
-  it("deleted (or declined) in Together: to her Bin; brought back there: back out", async () => {
+  it("deleted (or declined) in Together: archived here (never deleted); brought back there: back out", async () => {
     const { c, fake } = await setUp();
     give(fake, A);
     give(fake, id(2));
@@ -173,8 +173,9 @@ describe("changes and deletions follow", () => {
     fake.editTodo(A, { deleted_at: new Date(c.now()).toISOString() });
     fake.editTodo(id(2), { declined_at: new Date(c.now()).toISOString() });
     await auto(fake, c);
-    expect(await itemOf(A)).toMatchObject({ status: "deleted", deletedAt: "2026-12-02" });
-    expect((await itemOf(id(2)))?.status).toBe("deleted");
+    expect(await itemOf(A)).toMatchObject({ status: "archived" });
+    expect((await itemOf(A))?.deletedAt).toBeUndefined();
+    expect((await itemOf(id(2)))?.status).toBe("archived");
     c.advance(60_000);
     fake.editTodo(A, { deleted_at: null });
     await auto(fake, c);
@@ -183,7 +184,7 @@ describe("changes and deletions follow", () => {
     expect(todoWrites(fake)).toEqual([]);
   });
 
-  it("gone from Together altogether: the daily full read puts it in her Bin", async () => {
+  it("gone from Together altogether: the daily full read archives it", async () => {
     const { c, fake } = await setUp();
     give(fake, A);
     await auto(fake, c);
@@ -193,7 +194,7 @@ describe("changes and deletions follow", () => {
     expect((await itemOf(A))?.status).toBe("open"); // only what changed was read
     c.advance(24 * 60 * 60_000);
     await auto(fake, c);
-    expect((await itemOf(A))?.status).toBe("deleted");
+    expect((await itemOf(A))?.status).toBe("archived");
   });
 
   it("one she binned, emptied, or turned into something else is left alone both ways", async () => {

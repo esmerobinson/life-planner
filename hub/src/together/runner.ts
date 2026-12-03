@@ -10,6 +10,9 @@ import { sendToTogether, type SendOutcome } from "./sender";
 import { readSent } from "./store";
 import { todosWanted } from "./todos";
 
+/** While the app is open, Oliver's to-dos are looked at this often: a tick that couldn't go is retried. */
+export const TODO_RETRY_MS = 60_000;
+
 /** Automatic (hiding) runs on opening or coming back into view: at most this often (no storm). */
 export const HELD_RUN_GAP_MS = 60_000;
 
@@ -50,6 +53,8 @@ export class TogetherRunner {
       // Oliver's to-dos: a read is due (every TODO_READ_GAP_MS), or a tick's event is waiting.
       return todosWanted(appDb, Date.now());
     },
+    /** Oliver's to-dos want a run (a tick waiting, or a read due): checked every TODO_RETRY_MS. */
+    private readonly todosDue: () => Promise<boolean> = () => todosWanted(appDb, Date.now()),
   ) {}
 
   /** The last run started because answers were held (bug #68), for the once-a-minute limit. */
@@ -85,7 +90,16 @@ export class TogetherRunner {
     };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
     void this.runIfHeld(); // the app opening
+    // A tick that couldn't go (offline, a sync that can't run) is retried in about a minute, and
+    // Oliver's to-dos are read again when due, with no sync or return to the app needed.
+    const timer = setInterval(() => {
+      if (this.inFlight) return;
+      void this.todosDue()
+        .catch(() => false)
+        .then((due) => (due ? this.run({ mode: "hide" }) : undefined));
+    }, TODO_RETRY_MS);
     return () => {
+      clearInterval(timer);
       off();
       if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
     };

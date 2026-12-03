@@ -239,7 +239,8 @@ export function TaskRow({
   const habit = !untyped && isHabit(item);
   // A project (2C) stays on its list after a tick (it logs a session), so its box shows only `crossed`.
   const project = !untyped && isProject(item);
-  const tick = !untyped && isTask && onTick !== undefined;
+  // One of Oliver's to-dos can be ticked even unsorted in the Inbox (it goes to Together).
+  const tick = (!untyped || !!item.together) && isTask && onTick !== undefined;
   const box = useTickBox(item, today, { onTick, onUntick, crossed });
   return (
     <li

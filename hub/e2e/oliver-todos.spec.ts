@@ -6,7 +6,7 @@ import { pageDate } from "./helpers";
    a FAKE Together server (made-up address, key, users and words; it never contacts anything
    real): sign in on the Sync page; a to-do Oliver gave her comes into her Inbox marked "From
    Oliver" with its due date; ticking it here marks it done in Together; one done in Together is
-   ticked off here; one he deletes goes to her Bin. Her own to-dos never go. The look is a
+   ticked off here; one he deletes is archived here. Her own to-dos never go. The look is a
    placeholder. Set SHOTS_DIR to save screenshots.
    Written 2 Dec 2026 without a browser to run it in: NOT RUN yet. */
 
@@ -115,10 +115,10 @@ for (const width of [1280, 390]) {
       await box.getByRole("button", { name: "Send now" }).click();
       await expect.poll(async () => (await items(page)).find((i) => i.together?.id === T2)?.status).toBe("done");
 
-      // Deleted in Together: to her Bin.
+      // Deleted in Together: archived here (never deleted).
       fake.editTodo(T1, { deleted_at: new Date().toISOString() });
       await box.getByRole("button", { name: "Send now" }).click();
-      await expect.poll(async () => (await items(page)).find((i) => i.together?.id === T1)?.status).toBe("deleted");
+      await expect.poll(async () => (await items(page)).find((i) => i.together?.id === T1)?.status).toBe("archived");
 
       // Never made or deleted a to-do there; her own never went.
       expect(fake.todos.size).toBe(2);

@@ -17,6 +17,8 @@ import { FLAG_GLYPH } from "./IconPopover";
 import { useSaveError } from "./messages";
 import { usePanel } from "./panelContext";
 import { PanelTop } from "./PanelTop";
+import { OliverTodoTick } from "./together/OliverTodoTick";
+import "./together/together.css";
 import type { EscapeHandler } from "./SidePanel";
 import { PageEditor } from "./PageEditor";
 import { ProjectSummary, SessionList } from "./ProjectPanel";
@@ -332,6 +334,7 @@ export function ItemPanel({
       {saveError && <p className="form-message">{saveError}</p>}
       {fieldError && <p className="form-message">{fieldError}</p>}
       <RepeatBox item={item} today={today} onChanged={onChanged} />
+      <OliverTodoTick item={item} today={today} onChanged={onChanged} />
       <div className="peek-props">
         {!inbox && (
           <>

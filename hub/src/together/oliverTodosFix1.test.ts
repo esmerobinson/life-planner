@@ -742,3 +742,74 @@ describe("fix round 3", () => {
     expect((await itemOf(X))!.updatedAt).toBe(1);
   });
 });
+
+// ---- round 4 (the duplicate branch's list) -------------------------------------------------------
+
+describe("round 4", () => {
+  it("deleted or declined in Together: the to-do is archived here (never deleted); brought back: back out", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    give(fake, id(2));
+    await run(fake, c);
+    c.advance(60_000);
+    fake.editTodo(X, { deleted_at: new Date(c.now()).toISOString() });
+    fake.editTodo(id(2), { declined_at: new Date(c.now()).toISOString() });
+    await run(fake, c);
+    expect((await itemOf(X))?.status).toBe("archived");
+    expect((await itemOf(id(2)))?.status).toBe("archived");
+    c.advance(60_000);
+    fake.editTodo(X, { deleted_at: null });
+    await run(fake, c);
+    expect((await itemOf(X))?.status).toBe("open");
+    expect(await db.items.count()).toBe(2);
+  });
+
+  it("one she archived herself stays archived when Together brings it back", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    await db.items.update(await itemIdFor(X), { status: "archived" });
+    c.advance(60_000);
+    fake.editTodo(X, { deleted_at: new Date(c.now()).toISOString() });
+    await run(fake, c);
+    c.advance(60_000);
+    fake.editTodo(X, { deleted_at: null });
+    await run(fake, c);
+    expect((await itemOf(X))?.status).toBe("archived");
+  });
+
+  it("a re-signed device (record and sign-in gone, to-dos still here) makes no duplicates", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    give(fake, id(2));
+    await run(fake, c);
+    await db.syncMeta.delete("together");
+    await db.syncMeta.delete("togetherTodos");
+    await signIn(fake, c);
+    await run(fake, c);
+    expect(await db.items.count()).toBe(2);
+    expect((await db.items.toArray()).map((i) => i.together?.id).sort()).toEqual([X, id(2)].sort());
+  });
+
+  it("the box counts how many of Oliver's to-dos are open", async () => {
+    const { todoCounts } = await import("./todos");
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    give(fake, id(2));
+    give(fake, id(3));
+    await run(fake, c);
+    c.advance(60_000);
+    fake.tickInTogether(id(2), ME);
+    fake.editTodo(id(3), { deleted_at: new Date(c.now()).toISOString() });
+    await run(fake, c);
+    expect(todoCounts(await readTodoRecord(db)).open).toBe(1);
+  });
+});

@@ -15,8 +15,8 @@
 //    deleted before it was ever seen is never brought in; one already done only if it was done in
 //    the last DONE_RECENT_MS (shown as done, so recent history isn't missing).
 // 3. FOLLOWS his changes against what Together last said (`base`): a field he changed is copied
-//    over; one only she changed is kept. Deleted or declined there: to her Bin; brought back
-//    there: back out (only if it was this that binned it).
+//    over; one only she changed is kept. Deleted or declined there: ARCHIVED here (never deleted;
+//    coordinator, 3 Dec); brought back there: back out (only if it was this that archived it).
 // 4. TICKS (review C1/I4, 3 Dec; any device, coordinator 3 Dec). Only a tick or untick she made in
 //    Esmeworld, on any of her devices, is ever sent: it is SYNCED on the to-do as her explicit
 //    action (`Item.togetherTick`: the value, the moment, the device; data/togetherTicks.ts), and
@@ -119,8 +119,8 @@ export interface TodoRecord {
   /** The Esmeworld to-do, once brought in (or found here). */
   item?: string;
   base?: Agreed;
-  /** It is in her Bin because Together deleted it (so un-deleting there brings it back). */
-  binned?: true;
+  /** Archived here because Together deleted (or declined) it, so un-deleting there brings it back. */
+  archived?: true;
   /** Emptied from her Bin: left alone for good. */
   gone?: true;
   /** Her tick here waits: Together wants a note with it (tick it there). */
@@ -178,9 +178,10 @@ const saveTodoRecord = (db: HubDB, rec: TogetherTodos) => db.syncMeta.put({ key:
 export const itemIdFor = (togetherTodoId: string) => togetherId("item", togetherTodoId, 1);
 
 /** Counts for the Together box. */
-export function todoCounts(rec: TogetherTodos | undefined, ticks: TickStates = {}): { refused: number; needsNote: number; linked: number } {
+export function todoCounts(rec: TogetherTodos | undefined, ticks: TickStates = {}): { refused: number; needsNote: number; linked: number; open: number } {
   const rows = Object.values(rec?.rows ?? {});
   return {
+    open: rows.filter((r) => r.item && !r.gone && !r.remote.deleted && r.remote.doneAt === null).length,
     refused: Object.values(ticks).filter((t) => t.refused).length,
     needsNote: rows.filter((r) => r.needsNote).length,
     linked: rows.filter((r) => r.item && !r.gone).length,
@@ -333,7 +334,7 @@ export function decide(
       ...(R.description ? { notes: R.description } : {}),
     };
     if (R.doneAt !== null) fresh = withDone(fresh, true, dayOfStamp(R.doneAt));
-    delete r.binned;
+    delete r.archived;
     return { next: { ...r, item: fresh.id, base: agreedFrom(R) }, write: fresh, create: true, drop: hasTick };
   }
   if (item.status === "purged") return { next: { ...r, item: item.id, gone: true }, write: null, drop: hasTick };
@@ -351,15 +352,14 @@ export function decide(
   // Deleted, or brought back, in Together.
   if (R.deleted !== base.deleted || (adopt && R.deleted)) {
     if (R.deleted && (it.status === "open" || it.status === "done")) {
-      it = { ...it, status: "deleted", deletedAt: ctx.today };
-      r.binned = true;
+      it = { ...it, status: "archived" };
+      r.archived = true;
       changed = true;
-    } else if (!R.deleted && r.binned && it.status === "deleted") {
-      const { deletedAt: _d, ...rest } = it;
-      it = { ...rest, status: it.completedAt ? "done" : "open" };
+    } else if (!R.deleted && r.archived && it.status === "archived") {
+      it = { ...it, status: it.completedAt ? "done" : "open" };
       changed = true;
     }
-    if (!R.deleted) delete r.binned;
+    if (!R.deleted) delete r.archived;
     base.deleted = R.deleted;
   }
   if (R.deleted || (it.status !== "open" && it.status !== "done")) {
@@ -575,7 +575,7 @@ async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, itemId: 
   const at = typeof now?.updated_at === "string" ? now.updated_at : null;
   const doneAt = typeof now?.done_at === "string" ? now.done_at : null;
   if (!now || !at || now.deleted_at || now.declined_at) {
-    await settled(link, id, itemId, tick.at); // gone or deleted there: the next read bins it
+    await settled(link, id, itemId, tick.at); // gone or deleted there: the next read archives it
     return "skipped";
   }
   if (tick.phase === "event") {

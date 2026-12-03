@@ -88,3 +88,25 @@ it("the record asks for a hiding run without a sync: a day in Together with answ
   expect(await check({ backlog: true })).toBe(1);
   expect(await check({ removing: true })).toBe(1);
 });
+
+it("a tick that couldn't go (offline) is tried again in about a minute, without a sync or a return to the app", async () => {
+  vi.useFakeTimers();
+  try {
+    const wanted = vi.fn(async () => true);
+    const send = vi.fn(async () => ({ kind: "offline" as const }));
+    const r = new TogetherRunner(send, async () => false, wanted);
+    const stop = r.start({ getState: () => ({ status: "off", lastSyncedAt: null }), subscribe: () => () => undefined });
+    await vi.advanceTimersByTimeAsync(1_000);
+    const first = send.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(61_000);
+    expect(send.mock.calls.length).toBeGreaterThan(first);
+    expect(send).toHaveBeenLastCalledWith({ mode: "hide" });
+    wanted.mockResolvedValue(false);
+    const settled = send.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(5 * 61_000);
+    expect(send.mock.calls.length).toBe(settled); // nothing waiting: no more runs
+    stop();
+  } finally {
+    vi.useRealTimers();
+  }
+});
