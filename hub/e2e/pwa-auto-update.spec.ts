@@ -308,7 +308,9 @@ test("the Sync page's address, typed in: no reload, the text survives", async ({
 test("a select changed in the new-goal form (no text typed): no reload, the choice survives", async ({ page }) => {
   test.setTimeout(90_000);
   await openOldBuild(page, "/goals");
-  const form = page.locator("form").filter({ has: page.getByText("Goal title") });
+  // Goals v2: the new-goal form is the "+ New goal" sheet.
+  await page.getByRole("button", { name: "+ New goal" }).click();
+  const form = page.getByRole("dialog", { name: "New goal" });
   const area = form.getByLabel("Area");
   const other = await area.evaluate((s: HTMLSelectElement) => [...s.options].find((o) => !o.selected)!.value);
   await area.selectOption(other);

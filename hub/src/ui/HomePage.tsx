@@ -1,19 +1,18 @@
 import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useAddDefaults } from "./addContext";
-import { isActive } from "../domain/goalCounts";
-import { monthlyProgress } from "../domain/progress";
-import type { Goal, ISODate, Item } from "../domain/types";
+import { focusGoals, isActiveGoal, monthHistory } from "../domain/goalsV2";
+import type { Goal, ISODate } from "../domain/types";
 import { NAV } from "./areas";
-import { byArea, ChooseGoalsSheet } from "./ChooseGoalsSheet";
-import { GoalMiniCard } from "./GoalTile";
+import { HomeGoalCard } from "./goals/cards";
+import { ChangeFocusSheet } from "./goals/sheets";
+import { useGoalsModel } from "./goals/useGoalsModel";
+import { GOAL_WORDS } from "./goals/words";
 import { ShellContext } from "./shellContext";
-import { useGoalSources } from "./useGoalSources";
 import { FooterLinks } from "./Sidebar";
 import { usePhone } from "./usePhone";
 import { JournalRows } from "./JournalCard";
 import { TodayPanel } from "./TodayPanel";
-import { useHubData } from "./useHubData";
 import { DailyRoutine } from "./DailyRoutine";
 import { HabitsTab } from "./HabitsTab";
 import { useHomeTab, type HomeTab } from "./homeTab";
@@ -98,15 +97,11 @@ function PhoneHome({ today, tab, tabs }: { today: ISODate; tab: HomeTab; tabs: R
 }
 
 /**
- * The Home goals column: the active goals she chose ("Show on Home"), by area with Mind
- * first; when none are chosen, every active goal with a monthly target (the column before
- * choosing existed). Inactive goals never show.
+ * The Home goals column (goals v2, Esme's answer 1, 25 Nov 2026): the focus goals, in focus order,
+ * up to 4. One choice instead of two: "Change focus" replaces Choose goals. Inactive goals never show.
  */
-export function homeGoals(goals: Goal[], items: Item[], today: ISODate): { goals: Goal[]; chosen: boolean } {
-  const live = goals.filter(isActive);
-  const chosen = live.filter((g) => g.onHome === true);
-  if (chosen.length > 0) return { goals: byArea(chosen), chosen: true };
-  return { goals: live.filter((g) => monthlyProgress(g, items, today) !== null), chosen: false };
+export function homeGoals(goals: Goal[]): Goal[] {
+  return focusGoals(goals);
 }
 
 /**
@@ -125,12 +120,11 @@ function DesktopHome({ today, tab, tabs }: { today: ISODate; tab: HomeTab; tabs:
 }
 
 function DesktopToday({ today, tabs }: { today: ISODate; tabs: ReactNode }) {
-  const { items, goals, loaded, error, refresh } = useHubData(today);
-  const { sources } = useGoalSources(items);
+  const { goals, months, ctx, sources, loaded, error, refresh } = useGoalsModel(today);
   const shell = useContext(ShellContext);
   const [choosing, setChoosing] = useState(false);
-  const shown = homeGoals(goals, items, today);
-  const active = goals.filter(isActive);
+  const shown = homeGoals(goals);
+  const active = goals.filter(isActiveGoal);
 
   // One line for the whole page; the Today panel would otherwise repeat it.
   if (error) {
@@ -152,21 +146,21 @@ function DesktopToday({ today, tabs }: { today: ISODate; tabs: ReactNode }) {
         <div className="home-goals-body">
           {loaded && active.length === 0 && (
             <p>
-              No monthly targets yet. <Link to="/goals">Go to goals</Link>
+              No goals yet. <Link to="/goals">Go to goals</Link>
             </p>
           )}
-          {loaded && active.length > 0 && shown.goals.length === 0 && <p>Choose which goals show here.</p>}
-          {shown.goals.length > 0 && (
+          {loaded && active.length > 0 && shown.length === 0 && <p>Choose up to 4 focus goals to see them here.</p>}
+          {shown.length > 0 && (
             <ul className="goal-mini-list">
-              {shown.goals.map((g) => (
-                <GoalMiniCard key={g.id} goal={g} today={today} sources={sources} />
+              {shown.map((g) => (
+                <HomeGoalCard key={g.id} goal={g} month={months.get(g.id)!} dots={monthHistory(g, ctx, today, sources).dots} />
               ))}
             </ul>
           )}
           {loaded && active.length > 0 && (
             <p className="home-choose">
               <button type="button" className="quiet-link" aria-haspopup="dialog" onClick={() => setChoosing(true)}>
-                Choose goals
+                {GOAL_WORDS.changeFocus}
               </button>
             </p>
           )}
@@ -175,7 +169,7 @@ function DesktopToday({ today, tabs }: { today: ISODate; tabs: ReactNode }) {
         </div>
       </aside>
       {choosing && (
-        <ChooseGoalsSheet
+        <ChangeFocusSheet
           goals={goals}
           onChanged={async () => {
             await refresh();

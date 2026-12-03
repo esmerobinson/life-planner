@@ -135,20 +135,23 @@ for (const width of [1280, 390]) {
       await expect(todos.getByRole("button", { name: "See more: Storyboard the pretend trailer" })).toBeVisible();
     });
 
-    test("the goal panel's Show on Home toggle", async ({ page }) => {
+    // Goals v2: "Show on Home" became Focus (Home shows the focus goals), in the goal's … menu.
+    test("a goal's … menu puts it in focus (Home shows the focus goals)", async ({ page }) => {
       await seedWorld(page);
-      await page.goto("/goals?open=g2");
-      const toggle = page.getByRole("button", { name: "Show on Home" });
-      await expect(toggle).toHaveAttribute("aria-pressed", "false");
-      await toggle.click();
-      await expect(toggle).toHaveAttribute("aria-pressed", "true");
+      await page.goto("/goals");
+      const strip = page.locator(".gv2-strip").first();
+      const title = (await strip.getAttribute("aria-label"))!;
+      await strip.getByRole("button", { name: `More for ${title}` }).click();
+      await page.getByRole("button", { name: "Focus", exact: true }).click();
+      await expect(page.locator("article.gv2-card", { hasText: title })).toBeVisible();
       expect(await sideways(page)).toBe(true);
-      await shoot(page, `goal-show-on-home-${width}`);
+      await shoot(page, `goal-focus-${width}`);
     });
   });
 }
 
 test.describe("Home goals at 1280px", () => {
+  test.skip(true, "Goals v2 (30 Nov 2026): Home shows the focus goals and Change focus; see goals-v2.spec.ts");
   test.use({ viewport: { width: 1280, height: 900 } });
 
   test("Choose goals (the pop-up): tap which show on Home; they show by area, Mind first, then sidebar order", async ({ page }) => {

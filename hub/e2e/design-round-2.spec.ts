@@ -59,7 +59,8 @@ async function seedFictionalWorld(page: Page) {
     { ...task("x2", "Pretend idea to sort later", { areaId: "inbox", priority: 2 }), kind: "idea" },
   ];
   const goals: Row[] = [
-    { id: "g1", title: "Draw every week (pretend)", areaId: "art", kind: "practice", monthlyTarget: 4, milestones: [], createdAt: today },
+    // Goals v2: Home's goals column shows the focus goals; g1 is one.
+    { id: "g1", title: "Draw every week (pretend)", areaId: "art", kind: "practice", monthlyTarget: 4, milestones: [], createdAt: today, focus: 1 },
     {
       id: "g2", title: "Finish the pretend essay collection", areaId: "writing", kind: "finite", deadline: `${y}-12-31`,
       monthlyTarget: 6, createdAt: today,
@@ -120,14 +121,15 @@ test("area page: strips, icons, due line, goal card, month count and the done fo
 test("goals, inbox and Home at desktop width", async ({ page }) => {
   await seedFictionalWorld(page);
   await page.goto("/goals");
-  await expect(page.getByRole("heading", { level: 2, name: "Writing" })).toBeVisible();
+  // Goals v2: one shelf per area (a region named after it) under "Other goals"; g1 is in focus.
+  await expect(page.getByRole("region", { name: "Writing" })).toBeVisible();
   await expect(page.getByText("By 31 Dec")).toBeVisible();
   await shoot(page, "goals-1280");
   await page.goto("/inbox");
   await expect(page.getByText("Pretend loose thought to file")).toBeVisible();
   await shoot(page, "inbox-1280");
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Finish the pretend essay collection" })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Goals this month" }).getByRole("link", { name: "Draw every week (pretend)" })).toBeVisible();
   await expect(page.getByText("Draft the pretend essay opening")).toBeVisible();
   await shoot(page, "home-1280");
 });

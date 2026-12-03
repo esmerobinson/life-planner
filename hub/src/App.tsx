@@ -47,6 +47,10 @@ function HomeRoute() {
   return <HomePage today={useShellToday()} />;
 }
 
+function DreamsRoute() {
+  return <VisionPage today={useShellToday()} />;
+}
+
 function GoalsRoute() {
   return <GoalsPage today={useShellToday()} />;
 }
@@ -102,7 +106,7 @@ export function AppRoutes() {
             n.id === "home" ? (
               <Route key={n.id} path={n.path} element={<HomeRoute />} />
             ) : n.id === "vision" ? (
-              <Route key={n.id} path={n.path} element={<VisionPage />} />
+              <Route key={n.id} path={n.path} element={<DreamsRoute />} />
             ) : n.id === "journal" ? (
               <Route key={n.id} path={n.path} element={<JournalRoute />} />
             ) : n.id === "goals" || n.id === "farm" || n.path.startsWith("/area/") ? null : (
@@ -110,6 +114,8 @@ export function AppRoutes() {
             ),
           )}
           <Route path="/today" element={<TodayRedirect />} />
+          {/* The Vision board is the Dream board now (goals v2); old links still open it. */}
+          <Route path="/vision" element={<Navigate to="/dreams" replace />} />
           {/* Home with the quick add open: the address of her home-screen "Add" bookmark (AppShell opens it). */}
           <Route path="/add" element={<HomeRoute />} />
           <Route path="/journal/:tab" element={<JournalRoute />} />

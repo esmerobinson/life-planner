@@ -71,7 +71,7 @@ describe("phone layout (below 700px)", () => {
     const apps = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link");
     expect(apps.map((a) => a.textContent)).toEqual([
       "Goals", "Admin", "Mind", "Writing", "Art", "Content", "Body",
-      "Tech projects", "Production", "Journal", "Vision board", "Esme's Rio",
+      "Tech projects", "Production", "Journal", "Dream board", "Esme's Rio",
     ]);
     expect(apps[4]).toHaveAttribute("href", "/area/art");
     expect(screen.getByRole("heading", { level: 2, name: "Today" })).toBeInTheDocument();
@@ -161,7 +161,7 @@ describe("phoneTitle", () => {
     expect(phoneTitle("/goals")).toBe("Goals");
     expect(phoneTitle("/today")).toBeNull(); // no Today page: /today goes Home
     expect(phoneTitle("/area/tech")).toBe("Tech projects");
-    expect(phoneTitle("/vision")).toBe("Vision board");
+    expect(phoneTitle("/dreams")).toBe("Dream board");
     expect(phoneTitle("/inbox/")).toBe("Inbox");
     expect(phoneTitle("/backup")).toBe("Backup");
     expect(phoneTitle("/sync")).toBe("Sync");

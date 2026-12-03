@@ -14,8 +14,9 @@ async function seedGoals(page: Page) {
     { id: "t2", kind: "task", title: "A fictional long title for a to-do that goes on and on so it has to wrap somewhere", links: [], areaId: "content", priority: 2, status: "open", createdAt: today, touchedAt: today, due: today },
   ];
   const goals = [
-    { id: "g1", title: "Post twice a week (pretend)", areaId: "content", kind: "practice", monthlyTarget: 8, milestones: [], createdAt: today },
-    { id: "g3", title: "Learn pretend watercolour", areaId: "art", kind: "practice", monthlyTarget: 4, milestones: [], createdAt: today },
+    // Goals v2: Home shows the focus goals.
+    { id: "g1", title: "Post twice a week (pretend)", areaId: "content", kind: "practice", monthlyTarget: 8, milestones: [], createdAt: today, focus: 1 },
+    { id: "g3", title: "Learn pretend watercolour", areaId: "art", kind: "practice", monthlyTarget: 4, milestones: [], createdAt: today, focus: 2 },
   ];
   await page.evaluate(
     async ([is, gs]) => {

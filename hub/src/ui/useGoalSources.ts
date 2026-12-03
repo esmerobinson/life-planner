@@ -6,6 +6,9 @@ import type { GoalSources } from "../domain/goalCounts";
 import type { ISODate, Item } from "../domain/types";
 import { loadJournalKey } from "../journal/keyStore";
 import { journalRowDays } from "../journal/rows";
+import type { GoalJournal } from "../domain/goalsV2";
+import { goalJournalOf } from "../farm/earning";
+import { readJournalFacts } from "../farm/journalFacts";
 
 /** A changed-part key (`idb://<db>/<table>/<index>`) in the journal or the key's table. */
 export const touchesJournal = (part: string): boolean => /^idb:\/\/[^/]+\/(journal|syncMeta)(\/|$)/.test(part);
@@ -17,6 +20,8 @@ export interface GoalSourcesView {
   exerciseLocked: boolean;
   /** The journal reads have answered (until then, counts from them are 0). */
   loaded: boolean;
+  /** Goals v2's Journal links read from here (null while the journal is locked on this device). */
+  journal: GoalJournal | null;
 }
 
 /**
@@ -30,7 +35,8 @@ export function useGoalSources(items: readonly Item[]): GoalSourcesView {
     days: Set<ISODate>;
     exercise: { date: ISODate; card: string }[] | null;
     loaded: boolean;
-  }>({ days: new Set(), exercise: null, loaded: false });
+    v2: GoalJournal | null;
+  }>({ days: new Set(), exercise: null, loaded: false, v2: null });
   const latest = useRef(0);
   const mounted = useRef(true);
 
@@ -38,6 +44,7 @@ export function useGoalSources(items: readonly Item[]): GoalSourcesView {
     const id = ++latest.current;
     let days: Set<ISODate> | null = null;
     let exercise: { date: ISODate; card: string }[] | null = null;
+    let v2: GoalJournal | null = null;
     try {
       const jk = await loadJournalKey(db);
       if (jk) {
@@ -46,6 +53,8 @@ export function useGoalSources(items: readonly Item[]): GoalSourcesView {
         const [morning, checkins, progress] = await Promise.all([listMorningDone(jk), listCheckinDays(jk), readExerciseProgress(jk)]);
         days = journalRowDays(morning, checkins);
         exercise = progress.marks.filter((m) => m.done || m.logged).map((m) => ({ date: m.date, card: m.id }));
+        // Goals v2's Journal links: the farm's own in-memory facts (cached, each row opened once).
+        v2 = goalJournalOf(await readJournalFacts(jk).catch(() => null));
       }
     } catch {
       days = null;
@@ -59,7 +68,7 @@ export function useGoalSources(items: readonly Item[]): GoalSourcesView {
         days = new Set(); // nothing counts from the journal on this device
       }
     }
-    if (mounted.current && id === latest.current) setJournal({ days, exercise, loaded: true });
+    if (mounted.current && id === latest.current) setJournal({ days, exercise, loaded: true, v2 });
   }, []);
 
   useEffect(() => {
@@ -85,6 +94,7 @@ export function useGoalSources(items: readonly Item[]): GoalSourcesView {
       sources: { journalDays: journal.days, exercise: journal.exercise, items },
       exerciseLocked: journal.loaded && journal.exercise === null,
       loaded: journal.loaded,
+      journal: journal.v2,
     }),
     [journal, items],
   );

@@ -17,6 +17,7 @@
 // (including no network) leaves every local change pending.
 
 import { applyUntracked } from "../data/changeTracking";
+import { earnedCovers, GOALS_EARNED_ID, unionEarned, type GoalsEarnedRow } from "../domain/goalPrefs";
 import { carrySessionTicks, forgetAcceptedTicks, restampTicks } from "../data/sessionTicks";
 import { shownPictureIds } from "../domain/page";
 import { mergeDidPhotos } from "../domain/whatIDid";
@@ -529,6 +530,25 @@ async function applyReply(
  */
 async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[]): Promise<boolean> {
   const waiting = await db.pending.get([c.table, c.id]);
+  // Goals v2's earned record (review N1): an arriving copy is joined with the one here, entries only
+  // ever added, never last-write-wins. When this device had entries the arriving copy lacks, the
+  // union is written as a new local change (a newer stamp), so it goes back to the server and on to
+  // every other device. (Inline: an extra async helper here lets the transaction commit early.)
+  if (c.table === "prefs" && c.id === GOALS_EARNED_ID && VALID_ROW.prefs({ ...c.data, id: c.id, updatedAt: c.updatedAt })) {
+    const mine = (await db.prefs.get(c.id)) as GoalsEarnedRow | undefined;
+    const theirs = c.data as unknown as GoalsEarnedRow;
+    const joined = unionEarned(mine, theirs);
+    if (earnedCovers(theirs, joined)) {
+      if (mine && typeof mine.updatedAt === "number" && mine.updatedAt > c.updatedAt && !waiting) return false;
+      await db.prefs.put({ ...theirs, id: c.id, updatedAt: c.updatedAt } as GoalsEarnedRow);
+      if (waiting) await db.pending.delete([c.table, c.id]);
+      return true;
+    }
+    const stamp = Math.max(Date.now(), c.updatedAt + 1, (mine?.updatedAt ?? 0) + 1, (waiting?.updatedAt ?? 0) + 1);
+    await db.prefs.put({ id: c.id, ...joined, updatedAt: stamp } as GoalsEarnedRow);
+    await db.pending.put({ table: "prefs", id: c.id, updatedAt: stamp });
+    return true;
+  }
   if (waiting && waiting.updatedAt >= c.updatedAt) return false;
   const local = (await db.table(c.table).get(c.id)) as { updatedAt?: number } | undefined;
   if (!waiting && typeof local?.updatedAt === "number" && local.updatedAt > c.updatedAt) return false; // stale repeat

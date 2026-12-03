@@ -49,9 +49,11 @@ async function livedIn(page: Page) {
       // Her two daily goals (on Home), and a monthly one.
       await repo.addSuggestedGoal("suggested-bpd-practice", today);
       await repo.addSuggestedGoal("suggested-journal-daily", today);
-      await repo.createGoal(
+      const pages = await repo.createGoal(
         { title: "Write pretend pages", areaId: "writing", kind: "practice", monthlyTarget: 12, onHome: true }, today,
       );
+      // Goals v2: Home's goals column shows the focus goals (in focus order).
+      await repo.setFocusOrder(["suggested-bpd-practice", "suggested-journal-daily", pages.id]);
       const all = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
       await repo.createItem({ kind: "task", title: "Pretend breathing practice", areaId: "mind", priority: 2, recur: all, doneDates: [d1] }, today);
       for (const title of ["Water the pretend fern", "Post the made-up letter", "Draft the fictional essay opening"]) {
