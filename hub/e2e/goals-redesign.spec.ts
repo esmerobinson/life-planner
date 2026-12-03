@@ -109,6 +109,7 @@ async function seedGoals(page: Page) {
 }
 
 test.describe("desktop (1280px)", () => {
+  test.skip(true, "Goals v2 (30 Nov 2026) replaced this page: see goals-v2.spec.ts");
   test.use({ viewport: { width: 1280, height: 900 } });
 
   test("Suggested goals: nothing until a tap; each Add makes one; Dismiss hides the card", async ({ page }) => {
@@ -261,6 +262,7 @@ test.describe("desktop (1280px)", () => {
 });
 
 test.describe("phone (390px)", () => {
+  test.skip(true, "Goals v2 (30 Nov 2026) replaced this page: see goals-v2.spec.ts");
   test.use({ viewport: { width: 390, height: 844 } });
 
   async function noSideways(page: Page) {

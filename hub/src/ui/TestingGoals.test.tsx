@@ -27,53 +27,20 @@ beforeEach(async () => {
 afterEach(() => vi.useRealTimers());
 
 describe("Testing: goals, everyday use", () => {
-  it("a double-click on Add under '+ Add a November goal' makes ONE monthly goal", async () => {
-    const g = await createGoal({ title: "Write the pretend novel", areaId: "writing", kind: "practice" }, TODAY);
-    render(
-      <MemoryRouter initialEntries={["/goals"]}>
-        <GoalsPage today={TODAY} />
-      </MemoryRouter>,
-    );
-    await userEvent.click(await screen.findByRole("button", { name: "+ Add a November goal" }));
-    const form = screen.getByRole("form", { name: "Add a November goal" });
-    await userEvent.type(within(form).getByLabelText("Title"), "Writing sessions");
-    await userEvent.type(within(form).getByLabelText("Target"), "12");
-    const add = within(form).getByRole("button", { name: "Add" });
-    fireEvent.click(add);
-    fireEvent.click(add); // the second click of a double-click, before the first save has finished
-    await vi.waitFor(async () => expect((await db.goals.get(g.id))?.monthGoals?.length ?? 0).toBeGreaterThan(0));
-    await new Promise((r) => setTimeout(r, 100));
-    const titles = ((await db.goals.get(g.id))?.monthGoals ?? []).map((m) => m.title);
-    expect(titles).toEqual(["Writing sessions"]);
-  });
-
-  it("a double-click on Add under '+ Add a task' in the goal panel makes ONE task", async () => {
+  it("goals v2: a double-click on Add in the Link sheet makes ONE to-do", async () => {
     const g = await createGoal({ title: "Learn the pretend cello", areaId: "art", kind: "practice" }, TODAY);
     renderApp(`/goals?open=${g.id}`, TODAY);
     const p = within(await screen.findByRole("complementary", { name: /\S/ }));
-    await userEvent.click(p.getByRole("button", { name: "+ Add a task" }));
-    await userEvent.type(p.getByLabelText("New task for this goal"), "Book a first lesson");
-    const add = p.getByRole("button", { name: "Add" });
+    await userEvent.click(p.getByRole("button", { name: "+ Link or add" }));
+    const sheet = within(await screen.findByRole("dialog", { name: /Link to/ }));
+    await userEvent.click(sheet.getByRole("button", { name: "To-do" }));
+    await userEvent.type(sheet.getByLabelText("New to-do"), "Book a first lesson");
+    const add = sheet.getByRole("button", { name: "Add" });
     fireEvent.click(add);
     fireEvent.click(add);
     await vi.waitFor(async () => expect(await db.items.count()).toBeGreaterThan(0));
     await new Promise((r) => setTimeout(r, 100));
-    const titles = (await db.items.toArray()).map((i) => i.title);
-    expect(titles).toEqual(["Book a first lesson"]);
+    expect((await db.items.toArray()).map((i) => i.title)).toEqual(["Book a first lesson"]);
   });
 
-  it("goals in one area are listed oldest first (the order she added them), not by their random ids", async () => {
-    const base: Omit<Goal, "id" | "title" | "createdAt"> = { areaId: "art", kind: "practice", milestones: [] };
-    // Ids as crypto.randomUUID might hand them out: the newer goal happens to get the "smaller" id.
-    await db.goals.put({ ...base, id: "f0a1c2d3-older", title: "Older pretend goal", createdAt: "2026-09-01" });
-    await db.goals.put({ ...base, id: "0b1c2d3e-newer", title: "Newer pretend goal", createdAt: "2026-11-03" });
-    render(
-      <MemoryRouter initialEntries={["/goals"]}>
-        <GoalsPage today={TODAY} />
-      </MemoryRouter>,
-    );
-    const list = await screen.findByRole("list", { name: "Art goals" });
-    const shown = within(list).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(shown).toEqual(["Older pretend goal", "Newer pretend goal"]);
-  });
 });

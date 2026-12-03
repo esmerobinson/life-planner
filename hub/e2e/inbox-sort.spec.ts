@@ -112,8 +112,11 @@ test("sort one by one: To-do, Idea, Goal, Skip, Archive, Delete, Undo and the Bi
   // Where things went.
   await page.goto("/area/content?tab=todos"); // the area page is the To-dos & ideas tab (content planning)
   await expect(page.getByText(/A carousel about first drafts/)).toBeVisible();
+  // Goals v2: a goal sorted from the inbox has nothing feeding it yet, so it waits under Inactive goals.
   await page.goto("/goals");
-  await expect(page.getByText("Try a pretend sound bath class")).toBeVisible();
+  await page.getByRole("button", { name: /^Inactive goals \(\d+\)$/ }).click();
+  await expect(page.getByRole("dialog", { name: "Inactive goals" }).getByText("Try a pretend sound bath class")).toBeVisible();
+  await page.keyboard.press("Escape");
 
   // The Bin: restore, delete again, then empty with a confirmation.
   await page.getByRole("link", { name: "Bin", exact: true }).click();
@@ -163,12 +166,13 @@ test("delete from an area strip and delete a goal: both in the Bin, both restora
   await card(page).getByRole("button", { name: "Goal" }).click();
   await card(page).getByRole("button", { name: "Body" }).click();
   await expect(page.getByText("Filed as Goal in Body")).toBeVisible();
+  // Goals v2: it waits under Inactive goals; its panel's Delete pill sends it to the Bin (with Undo).
   await page.goto("/goals");
-  await page.getByRole("link", { name: "Pretend goal to delete" }).click();
-  await page.getByRole("button", { name: "Delete goal" }).click();
-  await page.getByRole("button", { name: "Confirm" }).click();
+  await page.getByRole("button", { name: /^Inactive goals \(\d+\)$/ }).click();
+  await page.getByRole("dialog", { name: "Inactive goals" }).getByRole("link", { name: "Pretend goal to delete" }).click();
+  await page.locator(".peek").getByRole("button", { name: "Delete", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Goals" })).toBeVisible();
-  await expect(page.getByText("Pretend goal to delete")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Inactive goals (0)" })).toBeVisible();
 
   await page.goto("/bin");
   const bin = page.getByRole("list", { name: "In the bin" });
@@ -179,7 +183,8 @@ test("delete from an area strip and delete a goal: both in the Bin, both restora
   await page.getByRole("button", { name: "Restore: Pretend chore to delete" }).click();
   await expect(page.getByText("The bin is empty.")).toBeVisible();
   await page.goto("/goals");
-  await expect(page.getByText("Pretend goal to delete")).toBeVisible();
+  await page.getByRole("button", { name: "Inactive goals (1)" }).click();
+  await expect(page.getByRole("dialog", { name: "Inactive goals" }).getByText("Pretend goal to delete")).toBeVisible();
   await page.goto("/area/art");
   await expect(page.getByText("Pretend chore to delete")).toBeVisible();
 });

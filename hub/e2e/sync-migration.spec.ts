@@ -48,7 +48,9 @@ test("an existing v1 database upgrades with every row kept, stamped and pending"
   expect(stored.version).toBe(100); // Dexie version 10 (content, content planning; v9 is Meetings Phase 2's)
   expect(stored.items).toHaveLength(1);
   expect(typeof stored.items[0]!.updatedAt).toBe("number");
-  expect(stored.pending).toHaveLength(2);
+  // The two old rows, and goals v2's start month (written by its one-time migration once the app runs).
+  expect(stored.pending).toHaveLength(3);
+  expect((stored.pending as { table: string; id: string }[]).map((p) => `${p.table}:${p.id}`).sort()).toEqual(["goals:old-g", "items:old-1", "prefs:goals-v2:start"]);
 });
 
 test("the Sync page is reachable from the sidebar and keeps the password out of view", async ({ page }) => {

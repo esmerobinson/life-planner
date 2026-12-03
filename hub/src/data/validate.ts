@@ -9,7 +9,11 @@ import { MAX_SESSION_DETAILS, MAX_SESSION_TITLE, MAX_SESSIONS, MIN_SESSIONS } fr
 import { BOOK_LIMITS, isWebLink } from "../domain/books";
 import { validDid, validDidPhotos, validDidPhotosGone } from "../domain/whatIDid";
 import { isRemindAt } from "../domain/remindAt";
-import { AREA_IDS, BOOK_STATUSES, COUNT_SOURCE_KINDS, JOURNAL_KINDS, SOURCE_KINDS, WEEKDAYS, type FileRow, type Goal, type Item, type JournalRow } from "../domain/types";
+import { AREA_IDS, BOOK_STATUSES, COUNT_SOURCE_KINDS, JOURNAL_KINDS, JOURNAL_LINK_SOURCES, OVERALL_KINDS, SOURCE_KINDS, WEEKDAYS, type FileRow, type Goal, type Item, type JournalRow } from "../domain/types";
+import {
+  MAX_AFTER, MAX_FORMER_GOALS, MAX_CHECKPOINTS, MAX_DREAM_WHY, MAX_FOCUS, MAX_IF_THEN, MAX_IF_THEN_TEXT, MAX_JOURNAL_LINKS, MAX_MEASURE_LOG, MAX_MEASURE_NUMBER,
+  MAX_MEASURE_UNIT,
+} from "../domain/goalsV2Limits";
 
 /** The longest goal why / cadence text (characters). */
 export const MAX_GOAL_TEXT = 4000;
@@ -62,6 +66,13 @@ export function validItem(r: unknown): r is Item {
     optDate(r.pinnedDate) &&
     (r.time === undefined || (isStr(r.time) && TIME_OF_DAY.test(r.time))) &&
     (r.remindAt === undefined || isRemindAt(r.remindAt)) &&
+    // Goals v2: a habit's "After I…" anchor.
+    (r.after === undefined || (isStr(r.after) && r.after.trim() !== "" && r.after.length <= MAX_AFTER)) &&
+    // Goals v2 (review C1): the goals it fed before, each up to a day.
+    (r.formerGoals === undefined ||
+      (Array.isArray(r.formerGoals) && r.formerGoals.length <= MAX_FORMER_GOALS &&
+        r.formerGoals.every((f) => isObj(f) && Object.keys(f).every((k) => k === "goalId" || k === "until") &&
+          isStr(f.goalId) && f.goalId !== "" && f.goalId.length <= 128 && isStr(f.until) && isValidISODate(f.until)))) &&
     optDate(r.weekOf) &&
     optDate(r.hiddenOn) &&
     optDate(r.completedAt) &&
@@ -163,8 +174,12 @@ function validSessions(v: unknown): boolean {
   return new Set(v.map((s) => (s as { id: string }).id)).size === v.length;
 }
 
-/** One goal row is valid (backup, sync, local writes). */
+/**
+ * One goal row is valid (backup, sync, local writes). A dream (goals v2) lives in the same table
+ * with `kind: "dream"` and has its own rule (validDream); an older version refuses that kind.
+ */
 export function validGoal(r: unknown): r is Goal {
+  if (isObj(r) && r.kind === "dream") return validDream(r);
   return (
     isObj(r) &&
     isStr(r.id) && r.id !== "" &&
@@ -185,6 +200,7 @@ export function validGoal(r: unknown): r is Goal {
     (r.rhythm === undefined || r.rhythm === "daily") &&
     validCountsFrom(r.countsFrom) &&
     validMonthGoals(r.monthGoals) &&
+    validGoalsV2Fields(r) &&
     optStamp(r.updatedAt) &&
     (r.status === undefined || r.status === "deleted" || r.status === "purged") &&
     optDate(r.deletedAt) &&
@@ -194,6 +210,77 @@ export function validGoal(r: unknown): r is Goal {
         r.monthGoals === undefined && (r.milestones as unknown[]).length === 0)) &&
     (r.monthlyTarget === undefined ||
       (typeof r.monthlyTarget === "number" && Number.isFinite(r.monthlyTarget) && r.monthlyTarget > 0))
+  );
+}
+
+const OVERALL_LIST: readonly string[] = OVERALL_KINDS;
+const LINK_SOURCES: readonly string[] = JOURNAL_LINK_SOURCES;
+const shortId = (v: unknown): v is string => isStr(v) && v !== "" && v.length <= 128;
+const measureNumber = (v: unknown, min: number) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= MAX_MEASURE_NUMBER;
+const onlyKeys = (o: Record<string, unknown>, keys: string[]) => Object.keys(o).every((k) => keys.includes(k));
+const distinctIds = (list: unknown[]) => new Set(list.map((x) => (x as { id: string }).id)).size === list.length;
+const text = (v: unknown, max: number) => isStr(v) && v.trim() !== "" && v.length <= max;
+
+/** Goals v2's fields on a goal (each optional; types.ts Goal says what each is). */
+function validGoalsV2Fields(r: Record<string, unknown>): boolean {
+  return (
+    (r.dreamId === undefined || shortId(r.dreamId)) &&
+    (r.focus === undefined || (Number.isInteger(r.focus) && (r.focus as number) >= 1 && (r.focus as number) <= MAX_FOCUS)) &&
+    optDate(r.doneOn) &&
+    validMeasure(r.measure) &&
+    (r.overall === undefined || OVERALL_LIST.includes(r.overall as string)) &&
+    listOf(r.checkpoints, MAX_CHECKPOINTS, (c) =>
+      isObj(c) && onlyKeys(c, ["id", "by", "target"]) && shortId(c.id) && isStr(c.by) && isValidISODate(c.by) && measureNumber(c.target, 0)) &&
+    listOf(r.ifThen, MAX_IF_THEN, (p) =>
+      isObj(p) && onlyKeys(p, ["id", "if", "then"]) && shortId(p.id) && text(p.if, MAX_IF_THEN_TEXT) && text(p.then, MAX_IF_THEN_TEXT)) &&
+    listOf(r.journalLinks, MAX_JOURNAL_LINKS, (j) =>
+      isObj(j) && onlyKeys(j, ["id", "source", "perWeek", "since"]) && shortId(j.id) && LINK_SOURCES.includes(j.source as string) &&
+      (j.perWeek === undefined || validPerWeek(j.perWeek)) && optDate(j.since))
+  );
+}
+
+/** Absent, or at most `max` entries that each pass, with distinct ids. */
+function listOf(v: unknown, max: number, ok: (x: unknown) => boolean): boolean {
+  return v === undefined || (Array.isArray(v) && v.length <= max && v.every(ok) && distinctIds(v));
+}
+
+/** Absent, or a unit, a target above 0 and a log of dated numbers. */
+function validMeasure(v: unknown): boolean {
+  if (v === undefined) return true;
+  return (
+    isObj(v) && onlyKeys(v, ["unit", "target", "log", "hidden"]) &&
+    (v.hidden === undefined || v.hidden === true) &&
+    text(v.unit, MAX_MEASURE_UNIT) &&
+    measureNumber(v.target, 0) && (v.target as number) > 0 &&
+    (v.log === undefined ||
+      (Array.isArray(v.log) && v.log.length <= MAX_MEASURE_LOG &&
+        v.log.every((e) => isObj(e) && onlyKeys(e, ["on", "value"]) && isStr(e.on) && isValidISODate(e.on) && measureNumber(e.value, 0))))
+  );
+}
+
+const DREAM_KEYS = ["id", "kind", "title", "why", "areaId", "notes", "milestones", "createdAt", "status", "deletedAt", "updatedAt"];
+
+/**
+ * A dream row (goals v2): a title, its line, an area, notes, an empty milestones list (older
+ * validators need it), the Bin fields. Nothing goal-only (a dream has no parent or focus); a
+ * field a later version adds is refused too, so it waits in quarantine.
+ */
+export function validDream(r: unknown): boolean {
+  return (
+    isObj(r) &&
+    onlyKeys(r, DREAM_KEYS) &&
+    r.kind === "dream" &&
+    isStr(r.id) && r.id !== "" &&
+    isStr(r.title) &&
+    AREAS.includes(r.areaId as string) &&
+    Array.isArray(r.milestones) && r.milestones.length === 0 &&
+    isStr(r.createdAt) && isValidISODate(r.createdAt) &&
+    (r.why === undefined || (isStr(r.why) && r.why.length <= MAX_DREAM_WHY)) &&
+    (r.notes === undefined || (isStr(r.notes) && r.notes.length <= MAX_GOAL_NOTES)) &&
+    (r.status === undefined || r.status === "deleted" || r.status === "purged") &&
+    optDate(r.deletedAt) &&
+    optStamp(r.updatedAt) &&
+    (r.status !== "purged" || (r.title === "" && r.why === undefined && r.notes === undefined))
   );
 }
 

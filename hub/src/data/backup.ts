@@ -11,6 +11,8 @@ import { validContent, type ContentRow } from "../domain/content";
 import { isObj, isStr, sealedJournalShape, validFile, validGoal, validItem, validJournal } from "./validate";
 import { FARM_KINDS, validFarm, type FarmRow } from "../farm/state";
 import { JOURNAL_KEY_META, VERIFIER_ID } from "../journal/keyStore";
+import { validPrefs, type PrefsRow } from "../reminders/duePrefs";
+import { earnedCovers, GOALS_EARNED_ID, isGoalsPrefsId, unionEarned, type GoalsEarnedRow } from "../domain/goalPrefs";
 
 export { validFile, validGoal, validItem, validJournal };
 
@@ -42,6 +44,11 @@ export interface BackupFile {
    * backups have none and still load (and an older version ignores the key).
    */
   content?: ContentRow[];
+  /**
+   * Goals v2's synced settings rows ("goals-v2:*": the start month, setup done, the setup sheet's
+   * presets). Optional: older backups have none, and an older version ignores the key.
+   */
+  prefs?: PrefsRow[];
 }
 
 /** For a file that isn't a backup this app can read at all. */
@@ -114,7 +121,9 @@ export function parseBackup(raw: unknown): BackupFile {
     (data.meetings !== undefined &&
       (!Array.isArray(data.meetings) || !data.meetings.every((r) => isObj(r) && isStr(r.id) && r.id !== "") || hasDuplicateIds(data.meetings as Meeting[]))) ||
     (data.content !== undefined &&
-      (!Array.isArray(data.content) || !data.content.every((r) => isObj(r) && isStr(r.id) && r.id !== "") || hasDuplicateIds(data.content as ContentRow[])))
+      (!Array.isArray(data.content) || !data.content.every((r) => isObj(r) && isStr(r.id) && r.id !== "") || hasDuplicateIds(data.content as ContentRow[]))) ||
+    (data.prefs !== undefined &&
+      (!Array.isArray(data.prefs) || !data.prefs.every((r) => isObj(r) && isGoalsPrefsId(r.id)) || hasDuplicateIds(data.prefs as { id: string }[])))
   ) {
     throw new Error(INVALID_BACKUP);
   }
@@ -134,7 +143,7 @@ export function parseBackup(raw: unknown): BackupFile {
 }
 
 export async function exportBackup(today: ISODate): Promise<BackupFile> {
-  return db.transaction("r", [db.items, db.goals, db.files, db.journal, db.farm, db.quarantine, db.meetings, db.content], async () => {
+  return db.transaction("r", [db.items, db.goals, db.files, db.journal, db.farm, db.quarantine, db.meetings, db.content, db.prefs], async () => {
     const journal = new Map((await db.journal.toArray()).map((r) => [r.id, r] as const));
     // Journal rows this version can't read yet are in the backup too, as they arrived (review
     // I3), and a held copy newer than the one here takes its place (re-review m5b).
@@ -167,6 +176,7 @@ export async function exportBackup(today: ISODate): Promise<BackupFile> {
       ...(farmHeld.length ? { farmHeld } : {}),
       meetings: await db.meetings.toArray(),
       content: await db.content.toArray(),
+      prefs: await db.prefs.where("id").startsWith("goals-v2:").toArray(),
     };
   });
 }
@@ -193,7 +203,10 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
   // Farm rows the backup's version held for later are held again (bug #48).
   const farmKnown = (file.farm ?? []).filter(validFarm);
   const farmLaterRows = (file.farm ?? []).filter((r: FarmRow): boolean => !validFarm(r as unknown));
-  return db.transaction("rw", [db.items, db.goals, db.files, db.journal, db.farm, db.syncMeta, db.quarantine, db.meetings, db.content], async () => {
+  // Goals v2 settings this version reads go in; any other (a later version's) waits in quarantine.
+  const prefsKnown = (file.prefs ?? []).filter((r) => validPrefs(r));
+  const prefsLater = (file.prefs ?? []).filter((r) => !validPrefs(r)) as PrefsRow[];
+  return db.transaction("rw", [db.items, db.goals, db.files, db.journal, db.farm, db.syncMeta, db.quarantine, db.meetings, db.content, db.prefs], async () => {
     // Restored rows keep the file's own stamp (its updatedAt, else createdAt), never "now":
     // a copy the server already has, edited since on another device, wins over them.
     keepOwnStamps();
@@ -246,6 +259,8 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
       await db.farm.bulkAdd(farmKnown);
       await db.meetings.bulkAdd(file.meetings ?? []);
       await db.content.bulkAdd(file.content ?? []);
+      await db.prefs.bulkPut(prefsKnown);
+      await holdPrefsForLater(prefsLater);
       await holdForLater(later);
       await holdFarmForLater(farmLaterRows);
       return { addedItems: file.items.filter(notPurged).length, addedGoals: file.goals.filter(notPurged).length, skipped: 0, ...keptCount(later, farmLaterRows) };
@@ -271,6 +286,17 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
     // Content: only the missing rows (a card or Reel Lab import here is this device's own, or newer).
     const haveContent = new Set(await db.content.toCollection().primaryKeys());
     await db.content.bulkAdd((file.content ?? []).filter((c) => !haveContent.has(c.id)));
+    // Goals v2 settings: only the missing ones (one here is this device's own, or newer); the
+    // earned record is joined with the one here instead, entries only ever added (review N7).
+    const havePrefs = new Set(await db.prefs.toCollection().primaryKeys());
+    await db.prefs.bulkAdd(prefsKnown.filter((r) => !havePrefs.has(r.id)));
+    const fileEarned = prefsKnown.find((r) => r.id === GOALS_EARNED_ID) as GoalsEarnedRow | undefined;
+    const hereEarned = fileEarned && havePrefs.has(GOALS_EARNED_ID) ? ((await db.prefs.get(GOALS_EARNED_ID)) as GoalsEarnedRow) : undefined;
+    if (fileEarned && hereEarned) {
+      const joined = unionEarned(hereEarned, fileEarned);
+      if (!earnedCovers(hereEarned, joined)) await db.prefs.put({ id: GOALS_EARNED_ID, ...joined, updatedAt: Date.now() } as GoalsEarnedRow);
+    }
+    await holdPrefsForLater(prefsLater.filter((r) => !havePrefs.has((r as { id: string }).id)));
     await holdForLater(later);
     await holdFarmForLater(farmLaterRows.filter((f) => !haveFarm.has(f.id)));
     const fileVisible = file.items.filter(notPurged).length;
@@ -308,6 +334,19 @@ async function holdFarmForLater(rows: FarmRow[]) {
     if (held && held.updatedAt > updatedAt) continue;
     await db.quarantine.put({
       table: "farm", id: r.id, updatedAt, data: r as unknown as Record<string, unknown>,
+      reason: "From a backup: a later version of the app reads it.", cursor: 0, fromBackup: true,
+    });
+  }
+}
+
+/** Goals v2 settings rows only a later version reads, kept in quarantine (applied after the update). */
+async function holdPrefsForLater(rows: PrefsRow[]) {
+  for (const r of rows) {
+    const updatedAt = typeof r.updatedAt === "number" ? r.updatedAt : 0;
+    const held = await db.quarantine.get(["prefs", r.id]);
+    if (held && held.updatedAt > updatedAt) continue;
+    await db.quarantine.put({
+      table: "prefs", id: r.id, updatedAt, data: r as unknown as Record<string, unknown>,
       reason: "From a backup: a later version of the app reads it.", cursor: 0, fromBackup: true,
     });
   }

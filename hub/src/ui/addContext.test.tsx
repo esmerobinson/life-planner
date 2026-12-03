@@ -74,13 +74,13 @@ describe("the Add form opens pre-set from where Add was pressed", () => {
     await createGoal({ title: "Pretend body goal", areaId: "body", kind: "practice" }, TODAY);
     await createGoal({ title: "Pretend art goal", areaId: "art", kind: "practice" }, TODAY);
     renderApp("/goals", TODAY);
-    await screen.findByRole("heading", { name: "Art", level: 2 }); // Art comes before Body in the sidebar
+    await screen.findByRole("region", { name: "Art" }); // goals v2 shelves: Art comes before Body in the sidebar
     expect(preset(await openAdd())).toEqual({ type: "goal", area: "art" });
   });
 
   it("the Goals page with no goals yet: a goal in the first area shown there (Mind, goals redesign)", async () => {
     renderApp("/goals", TODAY);
-    await screen.findByText("No goals yet.");
+    await screen.findByText(/No goals yet/);
     expect(preset(await openAdd())).toEqual({ type: "goal", area: "mind" });
   });
 

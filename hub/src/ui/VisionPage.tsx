@@ -1,3 +1,5 @@
+import { DreamsSection } from "./goals/Dreams";
+import type { ISODate } from "../domain/types";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { db } from "../data/db";
@@ -50,16 +52,19 @@ function ProblemLine({ problem, showingBoard }: { problem: Problem; showingBoard
 }
 
 /**
- * The Vision board: Esme's public Pinterest board as a borderless collage of just the
+ * The Dream board (renamed from Vision board, Esme 6 Nov 2026): her dreams (goals v2), then Esme's public Pinterest board as a borderless collage of just the
  * photos (VISUAL-LANGUAGE.md "Vision board"; mockup-vision.html tab D). Tapping a photo
  * opens the pin on Pinterest.
  */
 export function VisionPage({
   fetchFn = (input, init) => fetch(input, init),
   now = Date.now,
+  today,
 }: {
   fetchFn?: typeof fetch;
   now?: () => number;
+  /** The app's day (the shell's); without it the dreams aren't shown (the collage alone, as before). */
+  today?: ISODate;
 }) {
   const [board, setBoard] = useState<string | null>(null);
   const [shown, setShown] = useState<CachedBoard | null>(null);
@@ -156,8 +161,10 @@ export function VisionPage({
 
   return (
     <section className="vision-page">
+      {/* Goals v2: the dreams sit above the collage (placement is for the Design session). */}
+      {today && <DreamsSection today={today} />}
       <div className="vision-head">
-        <h1>Vision board</h1>
+        <h1>Dream board</h1>
         {shown && (
           <span className="vision-source">
             from Pinterest · {slug} · {pins.length === 1 ? "1 pin" : `${pins.length} pins`} · updated{" "}

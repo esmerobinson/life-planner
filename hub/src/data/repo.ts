@@ -15,12 +15,14 @@ import {
 } from "../domain/projects";
 import { SUGGESTED_GOALS, suggestedGoalRow } from "../domain/suggestedGoals";
 import { BOOK_AREA, BOOK_FIELDS, BOOK_LIMITS, isBook, isWebLink } from "../domain/books";
+import { MAX_FORMER_GOALS } from "../domain/goalsV2Limits";
 export * from "./journalRepo";
 export * from "./highlightRepo";
 export * from "./routineRepo";
 export * from "./didRepo";
 export * from "./meetingsRepo";
 export * from "./suggestionsRepo";
+export * from "./goalsV2Repo";
 import { meetingTombstone } from "./meetingsRepo";
 export * from "./contentRepo";
 import { cardTombstone, relinkReminder } from "./contentRepo";
@@ -165,7 +167,20 @@ export async function updateGoal(id: string, patch: GoalPatch, _today: ISODate):
  * patch are untouched.
  */
 export async function updateItem(id: string, patch: Partial<Item>, today: ISODate): Promise<void> {
-  await db.items.update(id, { ...patch, touchedAt: today });
+  if (!("goalId" in patch)) {
+    await db.items.update(id, { ...patch, touchedAt: today });
+    return;
+  }
+  // A goal change from any form (the side panel's Edit, …) notes the goal it left, as linkItem
+  // does, so that goal's past months never drop (review N3).
+  await db.transaction("rw", db.items, async () => {
+    const it = await db.items.get(id);
+    if (!it) return;
+    const had = it.goalId;
+    const extra: Partial<Item> =
+      had && had !== patch.goalId ? { formerGoals: [...(it.formerGoals ?? []), { goalId: had, until: today }].slice(-MAX_FORMER_GOALS) } : {};
+    await db.items.update(id, { ...patch, ...extra, touchedAt: today });
+  });
 }
 
 /**
@@ -187,6 +202,8 @@ export async function itemToGoal(itemId: string, areaId: AreaId, today: ISODate)
       areaId: area,
       kind: "practice",
       milestones: [],
+      // Goals v2 (design 5.8): a goal with nothing to do yet is saved inactive ("Add a next step").
+      active: false,
       createdAt: today,
     };
     // A goal's notes are limited to 4000 characters (the backup validator's rule); the full text stays on the item.
@@ -560,9 +577,12 @@ export async function listItems(
     .sort(oldestFirst);
 }
 
-/** Live goals, oldest first, for every list, picker and count. Bin goals (deleted or purged) never appear. */
+/**
+ * Live goals, oldest first, for every list, picker and count. Bin goals (deleted or purged) never
+ * appear, and neither do dreams (goals v2: they share the table; listDreams returns them).
+ */
 export async function listGoals(): Promise<Goal[]> {
-  return (await db.goals.toArray()).filter((g) => g.status === undefined).sort(oldestFirst);
+  return (await db.goals.toArray()).filter((g) => g.status === undefined && (g.kind as string) !== "dream").sort(oldestFirst);
 }
 
 /** Flags a task as one of its goal's milestones, or unflags it (the field is then removed). */

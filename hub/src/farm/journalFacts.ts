@@ -126,6 +126,12 @@ export async function readJournalFacts(jk: JournalKey): Promise<JournalFacts> {
   // Therapy homework ticked done counts like a card done that day (Esme, 1 Dec 2026): one each, on
   // the day she ticked it (never in a workbook: only the card file's ids are). Only ids and days.
   const homework = await homeworkDoneItems(jk).catch(() => []);
+  // Goals v2's workbook links: distinct cards done per book (never more than the book has).
+  const cards: Record<string, number> = {};
+  if (cardsMemo.set) {
+    const done = new Set(marks.filter((m) => m.done).map((m) => m.id));
+    for (const card of cardsMemo.set.cards) if (done.has(card.id)) cards[card.track] = (cards[card.track] ?? 0) + 1;
+  }
   return {
     morning,
     shortPages,
@@ -136,6 +142,7 @@ export async function readJournalFacts(jk: JournalKey): Promise<JournalFacts> {
     ],
     // Only the days (a review row that won't open here is simply not counted).
     reviews: await reviewDoneDays(jk).catch(() => new Set<ISODate>()),
+    cards,
     chapters: books?.chapters ?? [],
     workbooks: books?.workbooks ?? { dbt: null, bpd: null },
   };
