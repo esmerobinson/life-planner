@@ -1,8 +1,8 @@
 /* The Stickers page (2026-12-03; StickersPage.tsx, BadgeSticker.tsx). Look: Esme's reference of
    2026-12-03 ("this design style better"): die-cut badges with a thick white edge and chunky
    outlined words, packed on a black sheet. Sheet black #141414, edge white and the badge colours
-   are EXTRACTED from that reference (stickerLabels.ts INK), awaiting her confirmation. The page
-   around the sheets keeps the app's tokens. Builder's calls, not yet seen by her: one black sheet
+   are EXTRACTED from that reference (stickerLabels.ts INK), approved by her 2026-12-03. The page
+   around the sheets keeps the app's tokens. Seen and approved in the preview: one black sheet
    per group (--radius-panel), the 128px sticker and 136px minimum cell (the grid fills the width:
    "no blank space"), heavy system-ui words (type is still undecided: VISUAL-LANGUAGE.md), the
    dashed outline for a sticker still to earn, the captions, and the chips' places. */

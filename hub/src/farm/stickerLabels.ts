@@ -6,8 +6,8 @@
 //
 // Look (Esme, 2026-12-03, after the first preview: "this design style better", her reference a
 // sheet of die-cut backstage-pass stickers): bold die-cut badges in mixed shapes with a thick
-// white edge, packed on a black sheet. The colours below are EXTRACTED from that reference, not
-// yet confirmed by her; which shape and colour each group gets is the builder's call.
+// white edge, packed on a black sheet. The colours below are EXTRACTED from that reference and
+// approved with the shapes per group ("looks good sure", 2026-12-03).
 
 import type { Source, Sticker } from "./catalogue";
 
