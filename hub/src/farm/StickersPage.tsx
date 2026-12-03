@@ -6,14 +6,16 @@
 //
 // Every sticker is the same one the game used, earned the same way from her real data
 // (catalogue.ts, earning.ts, FarmContext.tsx): nothing earned is lost. Builder's calls, not yet
-// seen by Esme: the grouping, the sticker's oval produce-label drawing, the labels' words, the
-// tilt of an earned sticker, the dashed outline of one still to earn, and the "New" chip.
+// seen by Esme: the grouping, the labels' words, the tilt of an earned sticker, the dashed outline
+// of one still to earn, and the "New" chip. The stickers' look follows her reference of
+// 2026-12-03 (die-cut badges on a black sheet; BadgeSticker.tsx).
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ProgressBar } from "../ui/ProgressBar";
 import { COLLECTION, STICKERS, hintFor, type Sticker } from "./catalogue";
 import { useFarm } from "./FarmContext";
-import { STICKER_GROUPS, codeOf, groupOf, labelOf, tiltOf } from "./stickerLabels";
+import { BadgeSticker } from "./BadgeSticker";
+import { STICKER_GROUPS, groupOf } from "./stickerLabels";
 import { repeatCount } from "./world";
 import "./stickers.css";
 
@@ -67,7 +69,7 @@ export function StickersPage() {
       {groups.map((g) => {
         const got = g.stickers.filter((s) => earned.has(s.key)).length;
         return (
-          <section key={g.key} className="stickers-group" aria-labelledby={`stickers-${g.key}`}>
+          <section key={g.key} className={`stickers-group group-${g.key}`} aria-labelledby={`stickers-${g.key}`}>
             <div className="stickers-group-head">
               <h2 id={`stickers-${g.key}`}>{g.title}</h2>
               <span className="stickers-count">{got} of {g.stickers.length}</span>
@@ -86,12 +88,11 @@ export function StickersPage() {
 }
 
 function StickerCell({ sticker, earned, isNew, times }: { sticker: Sticker; earned: boolean; isNew: boolean; times: number }) {
-  const label = labelOf(sticker);
   const hint = hintFor(sticker);
   return (
     <li className={earned ? "sticker-cell is-earned" : "sticker-cell"} data-sticker={sticker.key}>
       <div className="sticker-art">
-        <FruitSticker sticker={sticker} earned={earned} />
+        <BadgeSticker sticker={sticker} earned={earned} />
         {earned && isNew && <span className="chip sticker-new">New</span>}
         {earned && times > 1 && <span className="chip sticker-times">×{times}</span>}
       </div>
@@ -103,27 +104,3 @@ function StickerCell({ sticker, earned, isNew, times }: { sticker: Sticker; earn
   );
 }
 
-/** One oval produce-style sticker, drawn in SVG: a word round the top, the big middle, a line under, a little code. */
-function FruitSticker({ sticker, earned }: { sticker: Sticker; earned: boolean }) {
-  const { top, big, unit, colour } = labelOf(sticker);
-  const id = `arc-${sticker.key}`;
-  const bigSize = big.length <= 2 ? 30 : big.length <= 3 ? 26 : big.length <= 4 ? 21 : 18;
-  return (
-    <svg className="fruit-sticker" viewBox="0 0 120 96" aria-hidden="true" focusable="false"
-      style={earned ? { transform: `rotate(${tiltOf(sticker.key)}deg)` } : undefined}>
-      <defs>
-        {/* The upper half of an ellipse, left to right, for the word round the top. */}
-        <path id={id} d="M 23 52 A 37 28 0 0 1 97 52" />
-      </defs>
-      <ellipse className="fs-rim" cx="60" cy="48" rx="57" ry="45" />
-      <ellipse className="fs-face" cx="60" cy="48" rx="52" ry="40" style={earned ? { fill: colour } : undefined} />
-      <ellipse className="fs-ring" cx="60" cy="48" rx="46" ry="34" />
-      <text className="fs-top">
-        <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{top.toUpperCase()}</textPath>
-      </text>
-      <text className="fs-big" x="60" y="56" textAnchor="middle" style={{ fontSize: bigSize }}>{big}</text>
-      <text className="fs-unit" x="60" y="69" textAnchor="middle" textLength={unit.length > 16 ? 76 : undefined} lengthAdjust="spacingAndGlyphs">{unit}</text>
-      <text className="fs-code" x="60" y="79" textAnchor="middle">{codeOf(sticker)}</text>
-    </svg>
-  );
-}
