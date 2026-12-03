@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { getItem, getMeeting, listGoals } from "../data/repo";
+import { getItem, getMeeting, listGoals, listWaitingSuggestions } from "../data/repo";
+import { isShown, type MeetingView } from "../domain/meetings";
+import { useWaitingSuggestions } from "./useSuggestions";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
 import { GoalPanel } from "./GoalPanel";
 import { ItemPanel } from "./ItemPanel";
@@ -76,9 +78,12 @@ export function SidePanel({
   const openId = panel?.openId ?? null;
   const item = openId ? items.find((i) => i.id === openId) : undefined;
   const goal = openId && !item ? goals.find((g) => g.id === openId) : undefined;
-  const meeting = openId && !item && !goal ? meetings.find((m) => m.id === openId && m.status === "on") : undefined;
+  const meeting = openId && !item && !goal ? (meetings as MeetingView[]).find((m) => m.id === openId && isShown(m)) : undefined;
   const newMeeting = openId === NEW_MEETING;
-  const shown = Boolean(item || goal || meeting || newMeeting);
+  // Meetings Phase 2: an invite's Edit (`?open=<suggestion id>`): the form filled from it.
+  const { suggestions } = useWaitingSuggestions(today);
+  const suggestion = openId && !item && !goal && !meeting ? suggestions.find((s) => s.suggestion.id === openId) : undefined;
+  const shown = Boolean(item || goal || meeting || newMeeting || suggestion);
 
   // Focus moves into the panel when it opens, and back to what opened it when it closes.
   useEffect(() => {
@@ -110,9 +115,10 @@ export function SidePanel({
   useEffect(() => {
     if (!openId || shown || !close) return;
     let live = true;
-    Promise.all([getItem(openId), listGoals(), getMeeting(openId)]).then(
-      ([it, gs, m]) => {
-        const there = (it && (it.status === "open" || it.status === "done")) || gs.some((g) => g.id === openId) || m?.status === "on";
+    Promise.all([getItem(openId), listGoals(), getMeeting(openId), listWaitingSuggestions(today)]).then(
+      ([it, gs, m, ss]) => {
+        const there = (it && (it.status === "open" || it.status === "done")) || gs.some((g) => g.id === openId) || (m && isShown(m))
+          || ss.some((x) => x.suggestion.id === openId);
         if (live && !there) close(openId);
       },
       () => {},
@@ -120,7 +126,7 @@ export function SidePanel({
     return () => {
       live = false;
     };
-  }, [openId, shown, close]);
+  }, [openId, shown, close, today]);
 
   if (!panel || !shown) return null;
 
@@ -155,7 +161,7 @@ export function SidePanel({
     storeWidth(w);
   }
 
-  const label = item?.title || goal?.title || meeting?.title || (newMeeting ? MEETING_WORDS.newTitle : "");
+  const label = item?.title || goal?.title || meeting?.title || suggestion?.view.title || (newMeeting ? MEETING_WORDS.newTitle : "");
   return (
     <aside
       ref={ref}
@@ -185,8 +191,15 @@ export function SidePanel({
         {goal && (
           <GoalPanel key={goal.id} goal={goal} items={items} today={today} phone={phone} onChanged={onChanged} escape={escape} />
         )}
-        {(meeting || newMeeting) && (
-          <MeetingPanel key={meeting?.id ?? NEW_MEETING} meeting={meeting} today={today} phone={phone} onChanged={onChanged} />
+        {(meeting || newMeeting || suggestion) && (
+          <MeetingPanel
+            key={meeting?.id ?? suggestion?.suggestion.id ?? NEW_MEETING}
+            meeting={meeting}
+            suggestion={meeting ? undefined : suggestion}
+            today={today}
+            phone={phone}
+            onChanged={onChanged}
+          />
         )}
       </div>
     </aside>

@@ -8,7 +8,14 @@
 //     readyMin? (0–240, default 45: "Get ready" this long before leaving), tz?, areaId,
 //     alerts? "on" | "off", status "on" | "cancelled" | "deleted" | "purged", deletedAt?,
 //     createdAt,
-//     src?, fromSuggestion?, keepDespiteCancel?, allDay?, privateOnDue?   (later phases; unused) }
+//     src?, fromSuggestion?, keepDespiteCancel?, stillOn?, allDay?, privateOnDue? }
+//
+// Meetings Phase 2 (1 Dec 2026): a meeting imported from a calendar points at its calendar copy
+// (`src: { table: "meetsrc", id }`, meetsrc.ts) and holds only HER changes ("overrides"): every
+// field she hasn't changed comes from the calendar (due/meetings.ts dueMeetingOf, and the app's
+// meetingView). So title, date, start and how may be missing on a row with `src`; when present they
+// are checked as usual. `keepDespiteCancel`: she said "Keep it" after the calendar cancelled it.
+// `stillOn`: she said "Still on" after it went from the calendar without a cancellation.
 //
 // Writing (POST /v1/sync): a meeting whose known fields are malformed is refused (400
 // bad_change). Unknown fields are allowed, so a later app version can add some. A purged row
@@ -76,12 +83,15 @@ export function validMeetingRow(r: unknown, id: string): boolean {
   if (!opt(r.deletedAt, isMeetingDate)) return false;
   // A tombstone: none of her words or times are kept.
   if (r.status === "purged") return TOMBSTONE_EMPTY.every((k) => r[k] === undefined);
+  // From a calendar: what she hasn't changed comes from there, so these may be missing.
+  const imported = r.src !== undefined;
+  const need = (v: unknown, ok: (v: unknown) => boolean) => (imported ? opt(v, ok) : ok(v));
   return (
-    text(MEETING_LIMITS.title)(r.title) &&
-    isMeetingDate(r.date) &&
-    isMeetingTime(r.start) &&
+    need(r.title, text(MEETING_LIMITS.title)) &&
+    need(r.date, isMeetingDate) &&
+    need(r.start, isMeetingTime) &&
     opt(r.end, isMeetingTime) &&
-    (MEETING_HOWS as readonly unknown[]).includes(r.how) &&
+    need(r.how, (v) => (MEETING_HOWS as readonly unknown[]).includes(v)) &&
     isStr(r.areaId) && AREA.test(r.areaId) &&
     opt(r.place, (v) => isStr(v) && v.length <= MEETING_LIMITS.place) &&
     opt(r.link, isMeetingLink) &&
@@ -94,6 +104,7 @@ export function validMeetingRow(r: unknown, id: string): boolean {
     opt(r.allDay, (v) => typeof v === "boolean") &&
     opt(r.privateOnDue, (v) => typeof v === "boolean") &&
     opt(r.keepDespiteCancel, (v) => typeof v === "boolean") &&
+    opt(r.stillOn, (v) => typeof v === "boolean") &&
     opt(r.fromSuggestion, (v) => isStr(v) && v !== "" && v.length <= MEETING_LIMITS.id) &&
     opt(r.src, validSrc) &&
     opt(r.updatedAt, (v) => typeof v === "number" && Number.isSafeInteger(v) && v > 0)

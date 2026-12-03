@@ -1,5 +1,5 @@
 import Dexie, { type Table } from "dexie";
-import type { FileRow, Item, Goal, JournalRow, Meeting } from "../domain/types";
+import type { FileRow, Item, Goal, JournalRow, Meeting, MeetSrc, Suggestion } from "../domain/types";
 import type { FarmRow } from "../farm/state";
 import type { PrefsRow } from "../reminders/duePrefs";
 import { dropUnreadableKeys } from "../journal/unreadableKeys";
@@ -9,9 +9,11 @@ import { installChangeTracking, legacyStamp, markTransactionUntracked } from "./
  * The tables that sync (files: the pictures on pages, round 3b; journal: the encrypted journal;
  * farm: Esme's Farm's own state, farm/state.ts; prefs: small plain rows: the Due reminder
  * settings the sync Worker reads, reminders/duePrefs.ts, and Today's routine, its steps and
- * per-day ticks, domain/dailyRoutine.ts; meetings: her appointments and calls, domain/meetings.ts).
+ * per-day ticks, domain/dailyRoutine.ts; meetings: her appointments and calls, domain/meetings.ts;
+ * meetsrc: calendar copies, written only by her Mac, domain/meetsrc.ts; suggestions: invites waiting
+ * for her, domain/suggestions.ts).
  */
-export const SYNC_TABLES = ["items", "goals", "files", "journal", "farm", "prefs", "meetings"] as const;
+export const SYNC_TABLES = ["items", "goals", "files", "journal", "farm", "prefs", "meetings", "meetsrc", "suggestions"] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];
 
 /**
@@ -72,6 +74,8 @@ export class HubDB extends Dexie {
   farm!: Table<FarmRow, string>;
   prefs!: Table<PrefsRow, string>;
   meetings!: Table<Meeting, string>;
+  meetsrc!: Table<MeetSrc, string>;
+  suggestions!: Table<Suggestion, string>;
   pending!: Table<PendingChange, [string, string]>;
   syncMeta!: Table<SyncMetaRow, string>;
   quarantine!: Table<QuarantinedRow, [string, string]>;
@@ -116,6 +120,9 @@ export class HubDB extends Dexie {
     // v8: meetings (Meetings Phase 1). New and empty, so nothing to stamp. A meeting row that
     // arrived before this version (kept in quarantine as an unknown table) applies on the next sync.
     this.version(8).stores({ meetings: "id, status, date" });
+    // v9: calendar copies and suggestions (Meetings Phase 2). New and empty, so nothing to stamp;
+    // rows that arrived before this version (quarantined as unknown tables) apply on the next sync.
+    this.version(9).stores({ meetsrc: "id, status", suggestions: "id, status" });
     installChangeTracking(this);
     // Before anything reads the journal key: remove key rows WebKit can't read back (their
     // `get` never answers there and would hang every journal read). See unreadableKeys.ts.

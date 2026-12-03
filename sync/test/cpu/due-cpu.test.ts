@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseDueState, type DueRemote } from "../../src/due/client";
 import { planCalls } from "../../src/due/reconcile";
 import { wantedReminders } from "../../src/due/rules";
-import { ACTIVE_PER_DAY, bigItems, bigMeetings, bigState, CASES, FILL, MATCHING_PER_DAY, PREFS } from "./fixtures";
+import { ACTIVE_PER_DAY, bigItems, bigMeetingRows, bigState, CASES, FILL, MATCHING_PER_DAY, meetingsOf, PREFS } from "./fixtures";
 
 // The CPU of one run's own work (re-review R-I1); the free plan allows 10 ms per invocation.
 // A year of Due (about 10,000 earlier reminders, ids sharing the needle's start, plus the
@@ -40,8 +40,11 @@ describe("Due reminders: CPU of one run, warm", () => {
       const remote = parseDueState(state, c.days);
       expect(errors).not.toHaveBeenCalled();
       errors.mockRestore();
-      const meetings = bigMeetings(c);
-      const rules = best(() => void wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL, meetings }));
+      // Half the meetings come from a calendar (Meetings Phase 2): reading them is timed too.
+      const rows = bigMeetingRows(c);
+      const rules = best(() => void wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL, meetings: meetingsOf(rows, PREFS.timeZone) }));
+      const meetings = meetingsOf(rows, PREFS.timeZone);
+      expect(meetings).toHaveLength(60);
       const wanted = wantedReminders({ items, prefs: PREFS, now: c.now, tickedToday: false, fill: FILL, meetings });
       expect(wanted.filter((w) => w.kind === "meeting").length).toBeGreaterThan(0);
       const plan = best(() => void planCalls(wanted, remote, new Set(), c.now));

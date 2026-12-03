@@ -27,6 +27,8 @@ import { validFile, validGoal, validItem, validJournal } from "../data/validate"
 import { validFarm } from "../farm/state";
 import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
+import { validMeetsrc } from "../domain/meetsrc";
+import { validSuggestion } from "../domain/suggestions";
 import { retireCandidateForToken, writeAcceptedKeyWrap } from "../journal/keyStore";
 import { SYNC_TABLES, type HubDB, type SyncTable } from "../data/db";
 import { HELD_TABLES, keepRestoreCopy, readHeld, sameRow, writeHeld, type Held, type HeldTable } from "../data/restoreCopies";
@@ -115,7 +117,21 @@ export type MetaKey =
  * other table syncs as usual. Without this, each refused row would be split out one by one
  * (farm review I1: 120 rows hit the round cap and stopped other rows syncing).
  */
-export const NEWER_TABLES: readonly SyncTable[] = ["farm", "prefs", "meetings"];
+export const NEWER_TABLES: readonly SyncTable[] = ["farm", "prefs", "meetings", "meetsrc", "suggestions"];
+
+/**
+ * Meetings Phase 2 (review I4): a meeting imported from a calendar (a `meetings` row with `src`)
+ * has no title of its own, which a Worker from before Phase 2 refuses. It is probed like a newer
+ * table, on its own: refused, those rows wait (not stuck, one request a run) and typed meetings and
+ * every other table keep syncing. Held too while calendar copies (meetsrc) are.
+ */
+export const IMPORTED_MEETINGS = "meetings+src";
+/** What is probed before it is sent: the newer tables, and imported meetings. */
+export const NEWER_KINDS: readonly string[] = [...NEWER_TABLES, IMPORTED_MEETINGS];
+/** A change's kind: its table, or IMPORTED_MEETINGS. */
+export const kindOf = (table: string, row: unknown): string =>
+  table === "meetings" && typeof row === "object" && row !== null && (row as { src?: unknown }).src !== undefined ? IMPORTED_MEETINGS : table;
+const tableOfKind = (kind: string) => (kind === IMPORTED_MEETINGS ? "meetings" : kind) as SyncTable;
 
 export async function getMeta<T = unknown>(db: HubDB, key: MetaKey): Promise<T | undefined> {
   return (await db.syncMeta.get(key))?.value as T | undefined;
@@ -210,7 +226,7 @@ export async function stopSyncing(db: HubDB): Promise<void> {
 /** The row check for each synced table (the same one every local write passes). */
 const VALID_ROW: Record<SyncTable, (r: unknown) => boolean> = {
   items: validItem, goals: validGoal, files: validFile, journal: validJournal, farm: validFarm, prefs: validPrefs,
-  meetings: validMeeting,
+  meetings: validMeeting, meetsrc: validMeetsrc, suggestions: validSuggestion,
 };
 /** A table this build syncs (a later build may add more; their rows are skipped here). */
 const isSyncTable = (t: unknown): t is SyncTable => (SYNC_TABLES as readonly unknown[]).includes(t);
@@ -258,13 +274,13 @@ async function run({ db, fetch }: SyncEnv): Promise<SyncOutcome> {
   const knownTables = await getMeta<{ url: string; tables: string[] }>(db, "acceptedTables");
   const acceptedTables = new Set(knownTables?.url === serverUrl ? knownTables.tables : []);
   const heldTables = new Set<string>();
-  const tableProbes = NEWER_TABLES.filter((t) => !acceptedTables.has(t));
+  const tableProbes = NEWER_KINDS.filter((t) => !acceptedTables.has(t));
   /** This device's copies of pictures that arrived emptied (purged) this run, checked once the last page is in. */
   const emptied = new Map<string, { local: FileRow; stamp: number }>();
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     let batch: Batch | null = null;
-    let tableProbe: SyncTable | null = null;
+    let tableProbe: string | null = null;
     while (probes.length === 0 && tableProbes.length > 0 && tableProbe === null) {
       const t = tableProbes.shift()!;
       const one = await buildBatch(db, deviceId, cursor, attempted, heldTables, t);
@@ -333,6 +349,8 @@ async function run({ db, fetch }: SyncEnv): Promise<SyncOutcome> {
       if (res.status === 400 && code === "bad_change" && tableProbe !== null) {
         // This server doesn't take the table yet: its rows wait here (not stuck) for a later run.
         heldTables.add(tableProbe);
+        // Imported meetings point at calendar copies: while those wait, so do they.
+        if (tableProbe === "meetsrc") heldTables.add(IMPORTED_MEETINGS);
         continue;
       }
       if (res.status === 400 && code === "bad_change" && !badChangeRetried && !probing) {
@@ -422,7 +440,8 @@ async function buildBatch(
   cursor: number,
   attempted: Set<string>,
   heldTables: ReadonlySet<string> = new Set(),
-  only?: SyncTable,
+  /** A kind (NEWER_KINDS): one change of it, a probe. */
+  only?: string,
 ) {
   return db.transaction("rw", [...syncTables(db), db.pending, db.syncMeta], async () => {
     // To-dos and goals a Replace restored wait until this device's next full pull has settled
@@ -434,7 +453,8 @@ async function buildBatch(
     const held: string[] = [];
     const base = utf8Length(JSON.stringify({ deviceId, cursor, changes: [] }));
     let bytes = base;
-    const pending = only ? await db.pending.where("[table+id]").between([only, ""], [only, "￿"]).toArray() : await db.pending.toArray();
+    const onlyTable = only ? tableOfKind(only) : undefined;
+    const pending = onlyTable ? await db.pending.where("[table+id]").between([onlyTable, ""], [onlyTable, "￿"]).toArray() : await db.pending.toArray();
     for (const p of pending) {
       const key = keyOf(p.table, p.id);
       if (attempted.has(key) || p.stuck || heldTables.has(p.table)) continue;
@@ -445,6 +465,8 @@ async function buildBatch(
         await db.pending.delete([p.table, p.id]); // the row is gone (e.g. replaced by a restore)
         continue;
       }
+      const kind = kindOf(p.table, row);
+      if (heldTables.has(kind) || (only && kind !== only)) continue;
       const updatedAt = row.updatedAt ?? p.updatedAt;
       const change: WireChange = { table: p.table, id: p.id, updatedAt, data: { ...row, id: p.id, updatedAt } };
       const own = utf8Length(JSON.stringify(change));

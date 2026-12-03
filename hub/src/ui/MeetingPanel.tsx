@@ -1,17 +1,24 @@
 import { useState } from "react";
-import { createMeeting, deleteMeeting, updateMeeting, withHttps, type MeetingInput } from "../data/meetingsRepo";
-import { timeLabel } from "../domain/display";
+import { createMeeting, deleteMeeting, keepMeeting, stillOnMeeting, updateMeeting, withHttps, type MeetingInput } from "../data/meetingsRepo";
+import { acceptSuggestion, type WaitingSuggestion } from "../data/suggestionsRepo";
+import { dayLabel, timeLabel } from "../domain/display";
 import {
-  DEFAULT_READY_MIN, DEFAULT_TRAVEL_MIN, isMeetingLink, isMeetingTime, leaveByTime, MEETING_LIMITS,
+  DEFAULT_READY_MIN, DEFAULT_TRAVEL_MIN, isMeetingLink, isMeetingTime, leaveByTime, MEETING_LIMITS, type MeetingView,
 } from "../domain/meetings";
 import type { ISODate, Meeting } from "../domain/types";
 import { BIN_GLYPH } from "./DeleteButton";
-import { MEETING_WORDS as W } from "./meetingWords";
+import { MEETING_WORDS as W, sourceName } from "./meetingWords";
 import { SAVE_ERROR } from "./messages";
 import { usePanel } from "./panelContext";
 
 /** The side panel's id for a new meeting (+ Meeting): `?open=new-meeting`. */
 export const NEW_MEETING = "new-meeting";
+
+/** What the easy add understood, for the next empty form (+ Meeting) to start with (taken once). */
+let pendingDraft: { title?: string; date?: ISODate; start?: string } | null = null;
+export function setNewMeetingDraft(d: { title?: string; date?: ISODate; start?: string } | null): void {
+  pendingDraft = d;
+}
 
 /** Her device's time zone, when it is one the row accepts (the Due zone may differ; see the report). */
 function deviceZone(): string | undefined {
@@ -35,9 +42,11 @@ interface Draft {
   ready: string;
   people: string;
   notes: string;
+  /** Private on Due: Due sees "Meeting", never the title. */
+  priv: boolean;
 }
 
-const draftOf = (m: Meeting | undefined, today: ISODate): Draft => ({
+const draftOf = (m: Partial<Meeting> | undefined, today: ISODate): Draft => ({
   title: m?.title ?? "",
   date: m?.date ?? today,
   start: m?.start ?? "",
@@ -49,6 +58,7 @@ const draftOf = (m: Meeting | undefined, today: ISODate): Draft => ({
   ready: String(m?.readyMin ?? DEFAULT_READY_MIN),
   people: (m?.people ?? []).join(", "),
   notes: m?.notes ?? "",
+  priv: m?.privateOnDue === true,
 });
 
 const minutes = (text: string, max: number): number | null => {
@@ -64,15 +74,29 @@ const minutes = (text: string, max: number): number | null => {
  * form fields and pills; anything new is a placeholder (meetings.css).
  */
 export function MeetingPanel({
-  meeting, today, phone, onChanged,
-}: { meeting?: Meeting; today: ISODate; phone: boolean; onChanged: () => Promise<void> }) {
+  meeting, suggestion, today, phone, onChanged,
+}: {
+  meeting?: MeetingView;
+  /** Meetings Phase 2: an invite's Edit: the form filled from it; saving accepts it. */
+  suggestion?: WaitingSuggestion;
+  today: ISODate;
+  phone: boolean;
+  onChanged: () => Promise<void>;
+}) {
   const panel = usePanel();
-  const [d, setD] = useState<Draft>(() => draftOf(meeting, today));
+  const [d, setD] = useState<Draft>(() => {
+    if (meeting || suggestion) return draftOf(meeting ?? suggestion!.view, today);
+    const start = pendingDraft;
+    pendingDraft = null;
+    return draftOf(start ?? undefined, today);
+  });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (p: Partial<Draft>) => setD((cur) => ({ ...cur, ...p }));
   const inPerson = d.how === "in-person";
-  const name = meeting?.title ?? W.newTitle;
+  const name = meeting?.title ?? suggestion?.view.title ?? W.newTitle;
+  const from = meeting?.from ?? suggestion?.view.from;
+  const source = sourceName(from?.kind);
   const travel = minutes(d.travel, MEETING_LIMITS.travelMin);
   const leave = inPerson && isMeetingTime(d.start) && travel !== null
     ? leaveByTime({ ...(meeting ?? ({} as Meeting)), how: "in-person", start: d.start, travelMin: travel })
@@ -102,11 +126,14 @@ export function MeetingPanel({
       readyMin: inPerson ? ready! : undefined,
       people: d.people.split(",").map((p) => p.trim().slice(0, MEETING_LIMITS.person)).filter(Boolean),
       notes: d.notes.slice(0, MEETING_LIMITS.notes),
+      // Only when she changed it (an imported meeting otherwise follows its calendar's default).
+      ...(d.priv !== ((meeting ?? suggestion?.view)?.privateOnDue === true) ? { privateOnDue: d.priv } : {}),
     };
     setMessage("");
     setBusy(true);
     try {
       if (meeting) await updateMeeting(meeting.id, fields, today);
+      else if (suggestion) await acceptSuggestion(suggestion.suggestion.id, today, fields);
       else await createMeeting({ ...fields, ...(deviceZone() ? { tz: deviceZone() } : {}) }, today);
     } catch {
       setBusy(false);
@@ -115,6 +142,32 @@ export function MeetingPanel({
     setBusy(false);
     await onChanged();
     panel?.close();
+  }
+
+  /** Keep it / Still on: the calendar's news answered; nothing else changes. */
+  async function answer(fn: () => Promise<void>) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await fn();
+    } catch {
+      setBusy(false);
+      return setMessage(SAVE_ERROR);
+    }
+    setBusy(false);
+    await onChanged();
+  }
+
+  // Fields she changed (saved) that the calendar has differently: "Apple Calendar says … · Use that"
+  // puts the calendar's back in the form (Save then lets the calendar's later changes in again).
+  const cal = meeting?.cal;
+  const differs: { label: string; use: Partial<Draft> }[] = [];
+  if (meeting?.src && cal) {
+    if (cal.title !== undefined && meeting.title !== cal.title) differs.push({ label: `“${cal.title}”`, use: { title: cal.title } });
+    if (cal.date !== undefined && cal.start !== undefined && !meeting.allDay && (meeting.date !== cal.date || meeting.start !== cal.start)) {
+      differs.push({ label: `${dayLabel(cal.date, today)} ${timeLabel(cal.start)}`, use: { date: cal.date, start: cal.start } });
+    }
+    if (cal.place !== undefined && meeting.how === "in-person" && meeting.place !== cal.place) differs.push({ label: cal.place, use: { place: cal.place } });
   }
 
   async function remove() {
@@ -139,7 +192,7 @@ export function MeetingPanel({
             ←
           </button>
         )}
-        <span className="peek-kicker">{W.kicker}</span>
+        <span className="peek-kicker">{suggestion ? W.inviteKicker : W.kicker}</span>
         <span className="peek-top-actions">
           {!phone && (
             <button type="button" className="peek-pill" onClick={() => panel?.close()}>
@@ -150,6 +203,35 @@ export function MeetingPanel({
       </div>
       <form className="form-grid meeting-form" noValidate onSubmit={(e) => void save(e)}>
         <h2 className="form-full">{name}</h2>
+        {from && <p className="form-full meeting-from">{W.from(source, from.calendar)}</p>}
+        {suggestion && <p className="form-full meeting-from">{W.noReply}</p>}
+        {(meeting?.upstream === "cancelled" || meeting?.upstream === "replaced") && (
+          <p className="form-full meeting-upstream">
+            {meeting.upstream === "replaced" ? W.movedIn(source) : W.cancelledIn(source)}{" "}
+            <button type="button" disabled={busy} onClick={() => void answer(() => keepMeeting(meeting.id))}>
+              {W.keepIt}
+            </button>
+          </p>
+        )}
+        {meeting?.upstream === "gone" && (
+          <p className="form-full meeting-upstream">
+            {W.goneFrom(source)}{" "}
+            <button type="button" disabled={busy} onClick={() => void answer(() => stillOnMeeting(meeting.id))}>
+              {W.stillOn}
+            </button>{" "}
+            <button type="button" disabled={busy} onClick={() => void remove()}>
+              {W.remove}
+            </button>
+          </p>
+        )}
+        {differs.map((x) => (
+          <p key={x.label} className="form-full meeting-upstream">
+            {W.calendarSays(source, x.label)}{" "}
+            <button type="button" onClick={() => set(x.use)}>
+              {W.useThat}
+            </button>
+          </p>
+        ))}
         <label className="form-field form-full">
           <span className="form-label">{W.title}</span>
           <input type="text" maxLength={MEETING_LIMITS.title} value={d.title} onChange={(e) => set({ title: e.target.value })} autoFocus={!meeting} />
@@ -203,10 +285,13 @@ export function MeetingPanel({
           <span className="form-label">{W.notes}</span>
           <textarea rows={3} maxLength={MEETING_LIMITS.notes} value={d.notes} onChange={(e) => set({ notes: e.target.value })} />
         </label>
+        <label className="form-full meeting-private">
+          <input type="checkbox" checked={d.priv} onChange={(e) => set({ priv: e.target.checked })} /> {W.privateOnDue}
+        </label>
         {message && <p className="form-message form-full">{message}</p>}
         <div className="form-actions form-full">
           <button type="submit" disabled={busy}>
-            {meeting ? W.saveEdit : W.save}
+            {meeting ? W.saveEdit : suggestion ? W.acceptSave : W.save}
           </button>
           {meeting && (
             <button type="button" className="icon" aria-label={`${W.delete}: ${meeting.title}`} title={W.delete} disabled={busy} onClick={() => void remove()}>

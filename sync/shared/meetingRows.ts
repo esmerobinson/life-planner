@@ -41,6 +41,9 @@ export const VALID_MEETINGS: [string, Record<string, unknown>][] = [
   ["alerts off", m({ alerts: "off" })],
   ["the later phases' fields (unused in Phase 1)", m({ src: { table: "meetsrc", id: "gcal:abc:def" }, fromSuggestion: "s-1", keepDespiteCancel: true, allDay: false, privateOnDue: true })],
   ["a field a later version adds", m({ laterField: { any: 1 } })],
+  ["imported from a calendar, nothing of hers yet (Phase 2)", { id: "m-ek-0123456789abcdef0123456789abcdef", src: { table: "meetsrc", id: "ek-0123456789abcdef0123456789abcdef" }, areaId: "admin", status: "on", createdAt: "2026-12-01", updatedAt: 1 }],
+  ["imported, with her own place and travel time", { id: "m-ek-1", src: { table: "meetsrc", id: "ek-0123456789abcdef0123456789abcdef" }, areaId: "admin", status: "on", createdAt: "2026-12-01", place: "Side door", travelMin: 35 }],
+  ["imported, kept after a cancel / still on", { id: "m-ek-1", src: { table: "meetsrc", id: "ek-0123456789abcdef0123456789abcdef" }, areaId: "admin", status: "on", createdAt: "2026-12-01", keepDespiteCancel: true, stillOn: true }],
   ["120-character title, 200-character place, 8 people, 2000-character notes", m({ title: "t".repeat(120), place: "p".repeat(200), people: Array(8).fill("n".repeat(60)), notes: "x".repeat(2000) })],
 ];
 
@@ -75,6 +78,9 @@ export const INVALID_MEETINGS: [string, Record<string, unknown>][] = [
   ["a source that isn't a calendar row", m({ src: { table: "items", id: "x" } })],
   ["an empty id", m({ id: "" })],
   ["a time zone that isn't one", m({ tz: "not a zone" })],
+  ["imported, with a blank title of hers", { id: "m-ek-1", src: { table: "meetsrc", id: "ek-0123456789abcdef0123456789abcdef" }, areaId: "admin", status: "on", createdAt: "2026-12-01", title: " " }],
+  ["imported, with a start that isn't HH:MM", { id: "m-ek-1", src: { table: "meetsrc", id: "ek-0123456789abcdef0123456789abcdef" }, areaId: "admin", status: "on", createdAt: "2026-12-01", start: "9am" }],
+  ["still on that isn't yes or no", m({ stillOn: "yes" })],
   ["a purged row that still carries its words", { id: "m-1", status: "purged", createdAt: "2026-11-25", title: "Pretend dentist" }],
   ["a purged row that still carries its notes", { id: "m-1", status: "purged", createdAt: "2026-11-25", notes: "x" }],
 ];

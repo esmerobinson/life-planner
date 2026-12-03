@@ -52,7 +52,71 @@ export const MEETING_WORDS = {
   noun: "Meeting",
   binChip: "Meeting",
   searchGroup: "Meetings",
+
+  // ---- Meetings Phase 2 (1 Dec 2026): calendars, invites, the calendar link and the easy add ----
+  /** Home: opens Calendar on that day (the Mac app; the iPhone's Calendar app on the phone). */
+  openCalendar: "Open Calendar",
+  /** Home's easy add: one line, like "Dentist Thu 3pm". */
+  easyLabel: "Add a meeting in one line",
+  easyPlaceholder: "Dentist Thu 3pm",
+  easyAdd: "Add to meetings",
+  /** What the easy add understood, before Add. */
+  easyNeeds: "Add a day and a time, like Thu 3pm",
+  /** The easy add, after adding. */
+  easyAdded: (what: string) => `Added: ${what}`,
+  /** Where an imported meeting came from ("Apple Calendar"). */
+  source: { ek: "Apple Calendar", gcal: "Google Calendar" } as Record<string, string>,
+  from: (source: string, calendar: string) => `From ${source} · ${calendar}`,
+  cancelledIn: (source: string) => `Cancelled in ${source}`,
+  keepIt: "Keep it",
+  goneFrom: (source: string) => `Not in ${source} any more. Still on?`,
+  /** A series split "this and future" (seen over two reads): struck through, with Keep it. */
+  movedIn: (source: string) => `Moved to a new series in ${source}`,
+  stillOn: "Still on",
+  remove: "Remove",
+  allDay: "All day",
+  /** The panel, for a field she changed that the calendar has since changed too. */
+  calendarSays: (source: string, what: string) => `${source} says ${what}`,
+  useThat: "Use that",
+  // Invites she hasn't answered (suggestions)
+  suggestions: (n: number) => `Invites waiting (${n})`,
+  accept: "Accept",
+  edit: "Edit",
+  dismiss: "Dismiss",
+  dismissed: (title: string) => `Dismissed: ${title}`,
+  undo: "Undo",
+  noReply: "Accepting here doesn't reply to the sender.",
+  more: (n: number) => `${n} more`,
+  fewer: "Show fewer",
+  inviteKicker: "Invite",
+  acceptSave: "Accept",
+  video: "Video",
+  /** Home, on the Mac, before she has said whether Esmeworld may see her calendars. */
+  askCalendars: "See your Mac's calendars here too?",
+  askCalendarsYes: "Yes, show them",
+  // The Calendars card (Reminders page, Mac only)
+  cardTitle: "Calendars",
+  cardIntro:
+    "Esmeworld can show the meetings in your Mac's calendars, and put the meetings you add here into an \"Esmeworld\" calendar, so your iPhone has them too.",
+  cardAsk: "Use my calendars",
+  cardDenied:
+    "Esmeworld can't see your calendars. To allow it, open System Settings, then Privacy & Security, then Calendars, and turn on Esmeworld.",
+  cardPick: "Show meetings from:",
+  cardOut: "Meetings you add in Esmeworld go into the \"Esmeworld\" calendar.",
+  cardLast: (time: string) => `Last checked ${time}`,
+  cardCheckNow: "Check now",
+  cardProblem: "Couldn't check your calendars this time. It will try again by itself.",
+  cardEsmeworld: "(Esmeworld's own: never read)",
+  // Fix round 1: privacy
+  /** The panel's tick: Due is told "Meeting" instead of the title. */
+  privateOnDue: "Private on Due (Due only says \"Meeting\")",
+  /** The Calendars card: a calendar's meetings private on Due by default. */
+  cardPrivate: (title: string) => `Private on Due: ${title}`,
+  cardPrivateHint: "Private: Due only says \"Meeting\" for that calendar's meetings (each meeting can change it).",
 };
+
+/** "Apple Calendar" for a calendar copy's kind. */
+export const sourceName = (kind: string | undefined): string => MEETING_WORDS.source[kind ?? "ek"] ?? "the calendar";
 
 /** "Today", "Tomorrow", or "Fri 28 Nov" style (the app's day label). */
 export function meetingDayLabel(date: ISODate, today: ISODate): string {

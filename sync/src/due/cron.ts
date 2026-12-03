@@ -25,7 +25,7 @@
 
 import type { Env } from "../env";
 import { DueClient } from "./client";
-import type { DueMeeting } from "./meetings";
+import { dueMeetingOf, type DueMeeting, type DueSrcFields } from "./meetings";
 import { DUE_PREFS_ID, PREFS_TABLE, readDuePrefs } from "./prefs";
 import { reconcile, type CancelLog, type RunReport } from "./reconcile";
 import { dayToken, wantedReminders, type DueItem, type TodayPicks } from "./rules";
@@ -79,10 +79,11 @@ RETURNING value`;
 const META_GET_SQL = "SELECT value FROM meta WHERE key = ?1";
 const META_SET_SQL = "INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value";
 // Both logs: `due_s:` (sent) and `due_x:` (cancelled) sort next to each other.
-const LOGS_SQL = "SELECT substr(key, 5, 1) AS log, substr(key, 7) AS id, value FROM meta WHERE (key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;')";
+// And `due_c:` (fix round 2): keys of alerts held inside a joined meeting alert that was sent.
+const LOGS_SQL = "SELECT substr(key, 5, 1) AS log, substr(key, 7) AS id, value FROM meta WHERE (key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;') OR (key >= 'due_c:' AND key < 'due_c;')";
 const RECORD_CANCEL_SQL = "INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO NOTHING";
 const RECORD_SENT_SQL = "INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value";
-const FORGET_LOGS_SQL = "DELETE FROM meta WHERE ((key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;')) AND value < ?1";
+const FORGET_LOGS_SQL = "DELETE FROM meta WHERE ((key >= 'due_s:' AND key < 'due_s;') OR (key >= 'due_x:' AND key < 'due_x;') OR (key >= 'due_c:' AND key < 'due_c;')) AND value < ?1";
 
 const PREFS_SQL = "SELECT data FROM rows WHERE tbl = ?1 AND id = ?2";
 
@@ -168,21 +169,42 @@ interface ItemRow {
 // Her meetings that are on, dated today, tomorrow or the day after (a meeting before 3am belongs
 // to the day before; Review names tomorrow's first): only the fields the rules need, never the
 // place, link, people or notes. ?1 today, ?2 tomorrow, ?3 the day after, ?4 the limit.
+// Meetings Phase 2: a meeting imported from a calendar (`src`) has its calendar copy (meetsrc)
+// joined in; without a day of its own it is chosen by the copy's day (?5 the day before today to
+// ?6 three days on: the copy's day is in its own offset, so a little wider; dueMeetingOf then puts
+// it on her clock). Never the copy's place: only whether the Mac judged it a real place (inPerson).
+// Copies dated before today (in their own offset) come last, so they never use up the limit.
 const MEETINGS_SQL = `
-SELECT id,
-  json_extract(data, '$.title') AS title,
-  json_extract(data, '$.date') AS date,
-  json_extract(data, '$.start') AS start,
-  json_extract(data, '$.how') AS how,
-  json_extract(data, '$.status') AS status,
-  json_extract(data, '$.travelMin') AS travelMin,
-  json_extract(data, '$.readyMin') AS readyMin,
-  json_extract(data, '$.alerts') AS alerts
-FROM rows
-WHERE tbl = 'meetings' AND json_valid(data)
-  AND json_extract(data, '$.status') = 'on'
-  AND json_extract(data, '$.date') IN (?1, ?2, ?3)
-ORDER BY json_extract(data, '$.date'), json_extract(data, '$.start'), id
+SELECT m.id,
+  json_extract(m.data, '$.title') AS title,
+  json_extract(m.data, '$.date') AS date,
+  json_extract(m.data, '$.start') AS start,
+  json_extract(m.data, '$.how') AS how,
+  json_extract(m.data, '$.status') AS status,
+  json_extract(m.data, '$.travelMin') AS travelMin,
+  json_extract(m.data, '$.readyMin') AS readyMin,
+  json_extract(m.data, '$.alerts') AS alerts,
+  json_extract(m.data, '$.src.id') AS srcId,
+  json_extract(m.data, '$.keepDespiteCancel') AS keepDespiteCancel,
+  json_extract(m.data, '$.privateOnDue') AS privateOnDue,
+  json_extract(m.data, '$.stillOn') AS stillOn,
+  json_extract(m.data, '$.allDay') AS allDay,
+  json_extract(s.data, '$.title') AS sTitle,
+  json_extract(s.data, '$.startsAt') AS sStartsAt,
+  json_extract(s.data, '$.allDay') AS sAllDay,
+  json_extract(s.data, '$.status') AS sStatus,
+  json_extract(s.data, '$.myResponse') AS sMyResponse,
+  json_extract(s.data, '$.inPerson') AS sInPerson,
+  json_extract(s.data, '$.privateOnDue') AS sPrivate
+FROM rows AS m
+LEFT JOIN rows AS s ON s.tbl = 'meetsrc' AND s.id = json_extract(m.data, '$.src.id') AND json_valid(s.data)
+WHERE m.tbl = 'meetings' AND json_valid(m.data)
+  AND json_extract(m.data, '$.status') = 'on'
+  AND (json_extract(m.data, '$.date') IN (?1, ?2, ?3)
+       OR (json_extract(m.data, '$.date') IS NULL AND s.id IS NOT NULL
+           AND substr(json_extract(s.data, '$.startsAt'), 1, 10) BETWEEN ?5 AND ?6))
+ORDER BY COALESCE(json_extract(m.data, '$.date'), substr(json_extract(s.data, '$.startsAt'), 1, 10)) < ?1,
+  COALESCE(json_extract(m.data, '$.date'), json_extract(s.data, '$.startsAt')), json_extract(m.data, '$.start'), m.id
 LIMIT ?4`;
 /** The most meetings one run reads (three days' worth; CPU). */
 export const MAX_MEETING_ROWS = 60;
@@ -197,21 +219,40 @@ interface MeetingRow {
   travelMin: unknown;
   readyMin: unknown;
   alerts: unknown;
+  srcId: unknown;
+  keepDespiteCancel: unknown;
+  sTitle: unknown;
+  sStartsAt: unknown;
+  sAllDay: unknown;
+  sStatus: unknown;
+  sMyResponse: unknown;
+  sInPerson: unknown;
+  sPrivate: unknown;
+  privateOnDue: unknown;
+  stillOn: unknown;
+  allDay: unknown;
 }
 
-function toMeeting(r: MeetingRow): DueMeeting | null {
-  if (typeof r.title !== "string" || typeof r.date !== "string" || typeof r.start !== "string" || typeof r.how !== "string") return null;
-  return {
-    id: r.id,
-    title: r.title,
-    date: r.date,
-    start: r.start,
-    how: r.how,
-    status: typeof r.status === "string" ? r.status : "",
-    ...(typeof r.travelMin === "number" ? { travelMin: r.travelMin } : {}),
-    ...(typeof r.readyMin === "number" ? { readyMin: r.readyMin } : {}),
-    ...(typeof r.alerts === "string" ? { alerts: r.alerts } : {}),
+function toMeeting(r: MeetingRow, tz: string): DueMeeting | null {
+  const src: DueSrcFields | null = r.sStartsAt === null || r.sStartsAt === undefined ? null : {
+    title: r.sTitle,
+    startsAt: r.sStartsAt,
+    allDay: r.sAllDay === 1 || r.sAllDay === true,
+    status: r.sStatus,
+    myResponse: r.sMyResponse,
+    inPerson: r.sInPerson === 1 || r.sInPerson === true,
+    privateOnDue: r.sPrivate === 1 || r.sPrivate === true,
   };
+  return dueMeetingOf(
+    {
+      id: r.id, title: r.title, date: r.date, start: r.start, how: r.how, status: r.status, travelMin: r.travelMin,
+      readyMin: r.readyMin, alerts: r.alerts, srcId: r.srcId ?? undefined, keepDespiteCancel: r.keepDespiteCancel === 1 || r.keepDespiteCancel === true,
+      stillOn: r.stillOn === 1 || r.stillOn === true, allDay: r.allDay === 1 || r.allDay === true,
+      ...(r.privateOnDue === 1 || r.privateOnDue === true ? { privateOnDue: true } : r.privateOnDue === 0 || r.privateOnDue === false ? { privateOnDue: false } : {}),
+    },
+    src,
+    tz,
+  );
 }
 
 // The day's kept picks (plain JSON in `prefs`, like the Due settings).
@@ -284,19 +325,20 @@ async function readPrefs(db: D1Database): Promise<unknown> {
 async function readItems(
   db: D1Database,
   day: string,
+  tz: string,
 ): Promise<{ items: DueItem[]; ticked: boolean; fill?: TodayPicks; meetings: DueMeeting[] }> {
   const fillId = `today-fill:${day}`;
   const [items, ticked, fill, meetings] = await db.batch([
     db.prepare(ITEMS_SQL).bind(day, addDays(day, 1), MAX_ITEM_ROWS, weekdayOf(day), fillId, mondayOf(day)),
     db.prepare(TICKED_SQL).bind(day),
     db.prepare(FILL_SQL).bind(fillId),
-    db.prepare(MEETINGS_SQL).bind(day, addDays(day, 1), addDays(day, 2), MAX_MEETING_ROWS),
+    db.prepare(MEETINGS_SQL).bind(day, addDays(day, 1), addDays(day, 2), MAX_MEETING_ROWS, addDays(day, -1), addDays(day, 3)),
   ]);
   return {
     items: (items!.results as unknown as ItemRow[]).map(toItem).filter((x): x is DueItem => x !== null),
     ticked: (ticked!.results[0] as { ticked: number } | undefined)?.ticked === 1,
     fill: picksOf((fill!.results[0] as { data?: unknown } | undefined)?.data, day),
-    meetings: (meetings!.results as unknown as MeetingRow[]).map(toMeeting).filter((x): x is DueMeeting => x !== null),
+    meetings: (meetings!.results as unknown as MeetingRow[]).map((r) => toMeeting(r, tz)).filter((x): x is DueMeeting => x !== null),
   };
 }
 
@@ -312,13 +354,20 @@ async function cancelLog(db: D1Database, now: number): Promise<CancelLog> {
   const { results } = await db.prepare(LOGS_SQL).all<{ log: string; id: string; value: number }>();
   const cancelled = new Set<string>();
   const sent = new Map<string, number>();
+  const covered = new Map<string, number>();
   for (const r of results) {
     if (r.log === "x") cancelled.add(r.id);
+    else if (r.log === "c") covered.set(r.id, r.value);
     else sent.set(r.id, r.value);
   }
   return {
     cancelled,
     sent,
+    covered,
+    recordCovered: async (list) => {
+      await db.batch(list.map((c) => db.prepare(RECORD_SENT_SQL).bind(`due_c:${c.key}`, c.at)));
+      for (const c of list) covered.set(c.key, c.at);
+    },
     record: async (ids) => {
       await db.batch(ids.map((id) => db.prepare(RECORD_CANCEL_SQL).bind(`due_x:${id}`, now)));
       for (const id of ids) cancelled.add(id);
@@ -363,7 +412,7 @@ export async function runDueReminders(env: Env, deps: DueDeps, fromSync = false)
     if (!prefs.on && (await metaGet(env.DB, "due_off_clean")) === 1) return { kind: "skipped", reason: "off_and_clean" };
     const day = appDay(now, prefs.timeZone);
     const { items, ticked, fill, meetings } = prefs.on
-      ? await readItems(env.DB, day)
+      ? await readItems(env.DB, day, prefs.timeZone)
       : { items: [], ticked: false, fill: undefined, meetings: [] };
     const wanted = wantedReminders({ items, prefs, now, tickedToday: ticked, fill, meetings });
     const client = new DueClient({

@@ -32,6 +32,7 @@ import { FarmProvider } from "../farm/FarmContext";
 import { Nook } from "../farm/Nook";
 import { ErrorGuard } from "./ErrorGuard";
 import { useReminderScheduler } from "../reminders/scheduler";
+import { calendarRunner } from "../data/calendarSync";
 import { useNativeNavigate } from "../reminders/nativeNavigate";
 import { WhatIDidContext } from "./whatIDid/context";
 import { WhatIDidSheet } from "./whatIDid/WhatIDidSheet";
@@ -143,6 +144,9 @@ export function AppShell() {
   useEffect(() => togetherRunner.start(syncController), []);
   // The Claude inbox: entries Claude dropped are filed after each finished sync run (inbox/runner.ts).
   useEffect(() => inboxRunner.start(syncController), []);
+  // Apple Calendar in and out, on the Mac only (Meetings Phase 2): on launch, coming back, every
+  // 15 minutes, a change in Calendar; the Esmeworld calendar soon after a meeting changes.
+  useEffect(() => calendarRunner.start(syncController), []);
 
   // The shell's Undo line (fix round 1, I-2): e.g. after a project lost its sessions.
   const [undoNote, setUndoNote] = useState<UndoNote | null>(null);

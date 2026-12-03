@@ -111,6 +111,12 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
     <string>NSApplication</string>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>Esmeworld shows the meetings in your calendars with your day, and keeps an Esmeworld calendar of the meetings you add there.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Esmeworld shows the meetings in your calendars with your day, and keeps an Esmeworld calendar of the meetings you add there.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Esmeworld opens Calendar on the day you choose.</string>
 </dict>
 </plist>
 PLIST

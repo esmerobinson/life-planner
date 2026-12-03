@@ -157,7 +157,7 @@ function Row({
     </>
   );
   return (
-    <li className={["week-mini", row.done ? "crossed" : "", row.tickable && item ? "has-tick" : ""].filter(Boolean).join(" ")}>
+    <li className={["week-mini", row.done ? "crossed" : "", row.cancelled ? "is-cancelled" : "", row.tickable && item ? "has-tick" : ""].filter(Boolean).join(" ")}>
       {row.tickable && item && <WeekTick item={item} today={today} done={row.done} onTick={onTick} onUntick={onUntick} />}
       <span className="week-text">
         {row.time && <span className="week-time">{timeLabel(row.time)}</span>}

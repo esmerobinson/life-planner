@@ -34,6 +34,8 @@ export interface WeekRow {
   openId?: string;
   /** Done on that day (shown crossed out). */
   done: boolean;
+  /** A meeting its calendar cancelled (Meetings Phase 2): struck through, never "done". */
+  cancelled?: boolean;
   /** Its box can be ticked here (or unticked, when done today). */
   tickable: boolean;
   /** From before only: the earlier day it was planned or due. */
