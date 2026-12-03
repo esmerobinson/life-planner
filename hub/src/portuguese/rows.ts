@@ -12,7 +12,7 @@ export type PtCardKind = (typeof PT_CARD_KINDS)[number];
 
 const MAX_QUOTE = 500;
 const MAX_NOTE = 1000;
-const MAX_REF = 256;
+const MAX_REF = 600;
 const MAX_FINISHED = 1000;
 
 export interface PtProgressRow { id: "pt:progress"; lastFinished: number; updatedAt?: number }
