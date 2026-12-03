@@ -110,7 +110,7 @@ test("sort one by one: To-do, Idea, Goal, Skip, Archive, Delete, Undo and the Bi
   await expect(page.getByTestId("celebration-placeholder")).toBeVisible();
 
   // Where things went.
-  await page.goto("/area/content");
+  await page.goto("/area/content?tab=todos"); // the area page is the To-dos & ideas tab (content planning)
   await expect(page.getByText(/A carousel about first drafts/)).toBeVisible();
   await page.goto("/goals");
   await expect(page.getByText("Try a pretend sound bath class")).toBeVisible();

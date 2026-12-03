@@ -53,6 +53,8 @@ export function validItem(r: unknown): r is Item {
     optStr(r.notes) &&
     optStrArray(r.tags) &&
     optStr(r.goalId) &&
+    // Content planning (2026-12-01): the card it is for. An older version ignores it.
+    (r.contentId === undefined || (isStr(r.contentId) && r.contentId !== "" && r.contentId.length <= 128)) &&
     optDate(r.due) &&
     (r.recur === undefined || (Array.isArray(r.recur) && r.recur.every((d) => WEEKDAY_LIST.includes(d as string)))) &&
     // "N times a week, any day" (2026-11-25): 1–7. An older version ignores it.

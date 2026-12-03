@@ -166,6 +166,18 @@ page's address, which is `esmeworld://app`.
   Center: if it was done on the phone while the Mac app was not running, the
   Mac may still remind once.
 
+- Reel Lab (the Content area's Reel Lab tab, on the Mac): the page reads Reel Lab's export and pictures from her
+  Documents through the same origin, `esmeworld://app/reel-lab-files/…`. Only an allowlist is
+  served: `reels.json` (from `<folder>/esmeworld/reels.json`, written by
+  `video-library/tools/export_reel_lab.py`) and `reels/<code>/{hook,f1,f2,f3,strip,sheet}.jpg`;
+  anything else (transcripts, `meta.json`, `..`, symlinks out of the folder) is 404. The type comes
+  from the real file after any symlink: only a real `.jpg`/`.jpeg` (at most 2 MB) for a picture and
+  a real `.json` (at most 5 MB) for `reels.json`, sent with `X-Content-Type-Options: nosniff`; a
+  symlink named `hook.jpg` that leads to an `.html` page or a transcript is 404. The folder
+  (`~/Documents/content-research/video-library` by default) is held by the app
+  (`ReelLabBridge`, `esmeworldReelLab`, UserDefaults `EsmeworldReelLabRoot`), only set through
+  the Mac's folder picker. macOS asks once before the app reads Documents.
+
 - "What I did" files (the sheet after ticking a to-do, its side panel section):
   **Attach files** opens the standard Open panel and COPIES each chosen file (never
   moves or deletes it) into `~/Desktop/<Area>/` or `~/Desktop/<Area>/<Project>/`
@@ -253,6 +265,14 @@ and never touch yours; the page's own scheduler is ignored during a self-test
 self-test's reminders are removed at the start (leftovers of a killed run)
 and at the end, through the bridge's queue, then checked to be 0. It never
 takes notification clicks (no delegate in self-test mode).
+
+Reel Lab files: a temporary folder with a made-up `esmeworld/reels.json`, a picture, a
+transcript, `meta.json` and a symlink pointing out of the folder. Nothing is served before a
+folder is chosen; then `reels.json` (application/json) and the `.jpg` (image/jpeg) load, and
+`transcript.txt`, `meta.json`, `..`, the symlink, an unknown picture name and a code that isn't
+one are all 404. So are symlinks inside the folder named like pictures that lead to an `.html` page
+or a transcript, and a picture over 2 MB; answers say `nosniff`; a chosen folder that doesn't
+exist is "not found" and serves nothing.
 
 "What I did" files: through the real bridge, two copies of a made-up file go into a
 temporary root (never your Desktop): the area and project folders are made, the source

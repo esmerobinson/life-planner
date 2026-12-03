@@ -8,6 +8,7 @@ import { DUE_PREFS_ID, PREFS_TABLE, validDuePrefsRow } from "./due/prefs";
 import { MEETINGS_TABLE, validMeetingRow } from "./meetings";
 import { MEETSRC_TABLE, validMeetsrcRow } from "./meetsrc";
 import { SUGGESTIONS_TABLE, validSuggestionRow } from "./suggestions";
+import { CONTENT_TABLE, validContentRow } from "./content";
 import {
   HttpError,
   MAX_CHANGES,
@@ -37,9 +38,10 @@ export const DEFAULT_CHUNK_BYTES = 1_900_000;
  * appointments and calls (Meetings Phase 1, meetings.ts), plain JSON the Due cron reads; every row
  * is checked here and refused when malformed. "meetsrc": calendar copies (Meetings Phase 2,
  * meetsrc.ts), also read by the Due cron; "suggestions": meetings found but not yet accepted
- * (suggestions.ts). Both checked here too.
+ * (suggestions.ts). Both checked here too. "content": her content cards and the Reel Lab import
+ * (content planning, content.ts), plain JSON; every row is checked here and refused when malformed.
  */
-const TABLES = new Set(["items", "goals", "files", "journal", "farm", PREFS_TABLE, MEETINGS_TABLE, MEETSRC_TABLE, SUGGESTIONS_TABLE]);
+const TABLES = new Set(["items", "goals", "files", "journal", "farm", PREFS_TABLE, MEETINGS_TABLE, MEETSRC_TABLE, SUGGESTIONS_TABLE, CONTENT_TABLE]);
 const DEVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
 
 export interface ValidChange {
@@ -112,6 +114,7 @@ export function validateSyncRequest(body: unknown, now: number): SyncRequest {
     if (table === MEETINGS_TABLE && !validMeetingRow(data, id)) throw new HttpError(400, "bad_change");
     if (table === MEETSRC_TABLE && !validMeetsrcRow(data, id)) throw new HttpError(400, "bad_change");
     if (table === SUGGESTIONS_TABLE && !validSuggestionRow(data, id)) throw new HttpError(400, "bad_change");
+    if (table === CONTENT_TABLE && !validContentRow(data, id)) throw new HttpError(400, "bad_change");
     if (!due && touchesDue(table, id, data)) due = true;
     const entry = JSON.stringify({ t: table, i: id, u: updatedAt, d: JSON.stringify(data) });
     const entryBytes = utf8Length(entry);

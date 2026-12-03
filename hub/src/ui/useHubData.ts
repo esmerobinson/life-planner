@@ -2,7 +2,8 @@ import Dexie from "dexie";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ShellContext } from "./shellContext";
 import { DATA_ERROR } from "./messages";
-import { listGoals, listItems, listMeetings } from "../data/repo";
+import { listCards, listGoals, listItems, listMeetings } from "../data/repo";
+import type { ContentCard } from "../domain/content";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
 
 export function useHubData(_today: ISODate): {
@@ -10,6 +11,8 @@ export function useHubData(_today: ISODate): {
   goals: Goal[];
   /** Her meetings, not in the Bin (Meetings Phase 1), soonest first. */
   meetings: Meeting[];
+  /** Her content cards, not in the Bin (content planning). */
+  cards: ContentCard[];
   refresh: () => Promise<void>;
   loaded: boolean;
   error: string | null;
@@ -17,6 +20,7 @@ export function useHubData(_today: ISODate): {
   const [items, setItems] = useState<Item[]>([]);
   const [goals, setGoals] = useState<Goal[]>([]);
   const [meetings, setMeetings] = useState<Meeting[]>([]);
+  const [cards, setCards] = useState<ContentCard[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,11 +31,12 @@ export function useHubData(_today: ISODate): {
   const refresh = useCallback(async () => {
     const id = ++latest.current;
     try {
-      const [i, g, m] = await Promise.all([listItems(), listGoals(), listMeetings()]);
+      const [i, g, m, c] = await Promise.all([listItems(), listGoals(), listMeetings(), listCards()]);
       if (!mounted.current || id !== latest.current) return; // stale or unmounted
       setItems(i);
       setGoals(g);
       setMeetings(m);
+      setCards(c);
       setError(null);
     } catch {
       if (!mounted.current || id !== latest.current) return;
@@ -57,5 +62,5 @@ export function useHubData(_today: ISODate): {
     };
   }, [refresh, version]);
 
-  return { items, goals, meetings, refresh, loaded, error };
+  return { items, goals, meetings, cards, refresh, loaded, error };
 }

@@ -20,6 +20,7 @@ import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
 import { validMeetsrc } from "../domain/meetsrc";
 import { validSuggestion } from "../domain/suggestions";
+import { validContent } from "../domain/content";
 
 /** The synced tables, each with the row check other devices apply and its name in messages. */
 const TRACKED_TABLES: Record<string, { valid: (r: unknown) => boolean; noun: string }> = {
@@ -32,6 +33,7 @@ const TRACKED_TABLES: Record<string, { valid: (r: unknown) => boolean; noun: str
   meetings: { valid: validMeeting, noun: "meeting" },
   meetsrc: { valid: validMeetsrc, noun: "calendar event" },
   suggestions: { valid: validSuggestion, noun: "suggestion" },
+  content: { valid: validContent, noun: "content card" },
 };
 const TRACKED = new Set(Object.keys(TRACKED_TABLES));
 const PENDING = "pending";

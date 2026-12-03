@@ -4,6 +4,7 @@ import { useShellToday } from "./ui/shellContext";
 import { AppShell } from "./ui/AppShell";
 import { NAV } from "./ui/areas";
 import { AreaPage } from "./ui/AreaPage";
+import { ContentPage } from "./ui/content/ContentPage";
 import { BackupPage } from "./ui/BackupPage";
 import { GoalsPage } from "./ui/GoalsPage";
 import { HomePage } from "./ui/HomePage";
@@ -59,7 +60,9 @@ function GoalDetailRoute() {
 }
 
 function AreaRoute() {
-  return <AreaPage today={useShellToday()} />;
+  const today = useShellToday();
+  // Content has its own tabs (content planning): Board, Reel Lab, Posting schedule, To-dos.
+  return useParams().areaId === "content" ? <ContentPage today={today} /> : <AreaPage today={today} />;
 }
 
 function InboxRoute() {

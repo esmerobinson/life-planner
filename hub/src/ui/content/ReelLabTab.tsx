@@ -1,0 +1,173 @@
+import { lazy, Suspense, useMemo, useState, type ChangeEvent } from "react";
+import { cardFrom, importPlannerPosts, importReelLab, importStars, makeCardFrom } from "../../data/repo";
+import { cardFromBrief, readReelLabExport, type ContentCard, type ReelLabBrief } from "../../domain/content";
+import { isValidISODate } from "../../domain/dates";
+import { dayLabel, shortDate } from "../../domain/display";
+import type { ISODate } from "../../domain/types";
+import { DATA_ERROR, useSaveError } from "../messages";
+import { usePanel } from "../panelContext";
+import { CONTENT_WORDS as W } from "./contentWords";
+import { CoachLink } from "./reelLab/CoachLink";
+import { useReelLab } from "./useReelLab";
+import { fromPicks, fromSynced } from "./reelLab/reels";
+
+/** The Library (and the Mac bridge it reads pictures through) loads only when this tab opens. */
+const LibrarySection = lazy(() => import("./reelLab/Library"));
+
+/** The largest file the import reads. */
+const MAX_FILE_BYTES = 2 * 1024 * 1024;
+
+/** "Make it a card", or "On the Board" (opening that card) once one was made from it. */
+function CardButton({
+  title, made, make,
+}: { title: string; made: ContentCard | undefined; make: () => Promise<ContentCard | undefined> }) {
+  const panel = usePanel();
+  // One tap makes one card (review M4): the button waits while it saves.
+  const [busy, setBusy] = useState(false);
+  if (made) {
+    return (
+      <button type="button" className="btn-secondary content-on-board" aria-label={W.onBoardLabel(title)} onClick={() => panel?.open(made.id)}>
+        {W.onBoard}
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="btn-secondary content-make"
+      aria-label={W.makeCardLabel(title)}
+      disabled={busy}
+      onClick={() => {
+        setBusy(true);
+        void make().finally(() => setBusy(false));
+      }}
+    >
+      {W.makeCard}
+    </button>
+  );
+}
+
+function briefMeta(b: ReelLabBrief, today: ISODate): string {
+  const bits = [b.status, b.pillar, b.effort && `Effort ${b.effort}`, b.targetPost && W.target(shortDate(b.targetPost, today))];
+  return bits.filter(Boolean).join(" · ");
+}
+
+/**
+ * Reel Lab (the Content area's tab; reel-lab-spec folded in, 3 Dec 2026): the Coach link, the
+ * import, her briefs and the Reel library. The import is the file /reel-lab writes OUTSIDE the repo
+ * (video-library/esmeworld-export.json): briefs, starred reels, Planner posts, stars, series, the
+ * playbook and the library's text. Importing it saves one synced row (each import replaces the
+ * last), makes each new Planner post a card and stars the board's starred reels once. The
+ * library's pictures never sync: on the Mac the app serves them (and reels.json) from her folder.
+ */
+export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
+  const { lab, loaded, failed } = useReelLab();
+  const { attempt, saveError } = useSaveError();
+  const panel = usePanel();
+  const [message, setMessage] = useState("");
+
+  async function onFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    // A file this big isn't an export (hers is about 10 KB): never read it (review M3).
+    if (file.size > MAX_FILE_BYTES) return setMessage(W.notAnExport);
+    let raw: unknown;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      return setMessage(W.notAnExport);
+    }
+    const read = readReelLabExport(raw, today);
+    if (!read.ok) return setMessage(read.reason === "tooBig" ? W.tooBig : W.notAnExport);
+    // An older export (one left in Downloads, say) never replaces a newer import (review M3).
+    const here = lab?.exportedAt;
+    if (here && read.snapshot.exportedAt && read.snapshot.exportedAt < here) return setMessage(W.olderExport);
+    let made = 0;
+    let starred = 0;
+    try {
+      await importReelLab(read.snapshot);
+      if (read.posts.length) made = await importPlannerPosts(read.posts, today);
+      if (read.stars.length) starred = await importStars(read.stars, today);
+    } catch {
+      return setMessage(W.importFailed);
+    }
+    setMessage(
+      W.imported(read.snapshot.briefs.length, read.snapshot.picks.length, read.skipped) +
+        (read.posts.length ? W.plannerImported(read.posts.length, made) : "") +
+        W.starsImported(starred) +
+        (read.libraryCut ? W.libraryCut(read.libraryCut) : ""),
+    );
+    await onChanged();
+  }
+
+  async function make(input: Parameters<typeof makeCardFrom>[0]): Promise<ContentCard | undefined> {
+    let made: ContentCard | undefined;
+    if (!(await attempt(async () => (made = await makeCardFrom(input, today))))) return undefined;
+    await onChanged();
+    if (made) panel?.open(made.id);
+    return made;
+  }
+
+  const imported = lab && isValidISODate(lab.importedAt) ? dayLabel(lab.importedAt, today) : undefined;
+  // Made again only when the import row itself changes (its stamp), never on another write (review I2).
+  const labStamp = `${lab?.updatedAt ?? ""}|${lab?.importedAt ?? ""}|${lab?.exportedAt ?? ""}`;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const synced = useMemo(() => (lab?.library ? fromSynced(lab.library) : fromPicks(lab?.picks ?? [])), [labStamp]);
+  return (
+    <div className="content-reellab">
+      <p>{W.reelLabIntro}</p>
+      <CoachLink url={lab?.boardUrl} />
+      <div className="form-row content-import">
+        <label className="btn-secondary content-import-button">
+          {W.importButton}
+          <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
+        </label>
+        {lab?.boardUrl && (
+          <a className="quiet-link" href={lab.boardUrl} target="_blank" rel="noreferrer">
+            {W.openBoard}
+          </a>
+        )}
+      </div>
+      <p className="strip-meta">{imported ? W.lastImported(imported) : loaded ? W.nothingImported : ""}</p>
+      <p className="strip-meta">{W.importHelp}</p>
+      {message && (
+        <p className="form-message" role="status">
+          {message}
+        </p>
+      )}
+      {saveError && <p className="form-message">{saveError}</p>}
+      {failed && <p>{DATA_ERROR}</p>}
+      {lab && (
+        <>
+          <section aria-labelledby="reellab-briefs">
+            <h2 id="reellab-briefs">{W.briefs}</h2>
+            {lab.briefs.length === 0 ? (
+              <p>{W.noBriefs}</p>
+            ) : (
+              <ul className="strip-list" aria-label={W.briefs}>
+                {lab.briefs.map((b) => (
+                  <li key={b.id} className="strip no-tick content-brief">
+                    <div className="strip-body">
+                      <div className="strip-title">{b.title}</div>
+                      <div className="strip-meta">{briefMeta(b, today)}</div>
+                      {b.concept && <div className="strip-meta content-concept">{b.concept}</div>}
+                    </div>
+                    <div className="strip-actions">
+                      <CardButton title={b.title} made={cardFrom(cards, "brief", b.id)} make={() => make(cardFromBrief(b, today))} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
+      {loaded && (
+        <Suspense fallback={null}>
+          <LibrarySection synced={synced} cards={cards} today={today} onChanged={onChanged} />
+        </Suspense>
+      )}
+    </div>
+  );
+}

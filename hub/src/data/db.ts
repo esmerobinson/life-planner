@@ -1,5 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { FileRow, Item, Goal, JournalRow, Meeting, MeetSrc, Suggestion } from "../domain/types";
+import type { ContentRow } from "../domain/content";
 import type { FarmRow } from "../farm/state";
 import type { PrefsRow } from "../reminders/duePrefs";
 import { dropUnreadableKeys } from "../journal/unreadableKeys";
@@ -11,9 +12,10 @@ import { installChangeTracking, legacyStamp, markTransactionUntracked } from "./
  * settings the sync Worker reads, reminders/duePrefs.ts, and Today's routine, its steps and
  * per-day ticks, domain/dailyRoutine.ts; meetings: her appointments and calls, domain/meetings.ts;
  * meetsrc: calendar copies, written only by her Mac, domain/meetsrc.ts; suggestions: invites waiting
- * for her, domain/suggestions.ts).
+ * for her, domain/suggestions.ts;
+ * content: her content cards and the Reel Lab import, domain/content.ts).
  */
-export const SYNC_TABLES = ["items", "goals", "files", "journal", "farm", "prefs", "meetings", "meetsrc", "suggestions"] as const;
+export const SYNC_TABLES = ["items", "goals", "files", "journal", "farm", "prefs", "meetings", "meetsrc", "suggestions", "content"] as const;
 export type SyncTable = (typeof SYNC_TABLES)[number];
 
 /**
@@ -76,6 +78,7 @@ export class HubDB extends Dexie {
   meetings!: Table<Meeting, string>;
   meetsrc!: Table<MeetSrc, string>;
   suggestions!: Table<Suggestion, string>;
+  content!: Table<ContentRow, string>;
   pending!: Table<PendingChange, [string, string]>;
   syncMeta!: Table<SyncMetaRow, string>;
   quarantine!: Table<QuarantinedRow, [string, string]>;
@@ -123,6 +126,10 @@ export class HubDB extends Dexie {
     // v9: calendar copies and suggestions (Meetings Phase 2). New and empty, so nothing to stamp;
     // rows that arrived before this version (quarantined as unknown tables) apply on the next sync.
     this.version(9).stores({ meetsrc: "id, status", suggestions: "id, status" });
+    // v10: content planning (cards and the Reel Lab import). New and empty, so nothing to stamp. A
+    // content row that arrived before this version (kept in quarantine as an unknown table)
+    // applies on the next sync.
+    this.version(10).stores({ content: "id, kind, status" });
     installChangeTracking(this);
     // Before anything reads the journal key: remove key rows WebKit can't read back (their
     // `get` never answers there and would hang every journal read). See unreadableKeys.ts.

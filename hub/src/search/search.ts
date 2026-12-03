@@ -9,19 +9,22 @@ import { dayLabel, shortDate } from "../domain/display";
 import { HABIT_WORDS, isFlexible, weekProgress } from "../domain/habits";
 import { isProject } from "../domain/projects";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
+import type { ContentCard } from "../domain/content";
+import { CONTENT_WORDS } from "../ui/content/contentWords";
 import { timeLabel } from "../domain/display";
 import { MORNING_LOCK_DAYS } from "../journal/entries";
 import { AREA_CHOICES } from "../ui/areas";
 import { didLog, type LogEntry } from "../domain/whatIDid";
 
 /** The result groups, in the order they show. */
-export const GROUPS = ["todos", "meetings", "projects", "ideas", "books", "goals", "notes", "did", "journal"] as const;
+export const GROUPS = ["todos", "meetings", "projects", "ideas", "content", "books", "goals", "notes", "did", "journal"] as const;
 export type Group = (typeof GROUPS)[number];
 export const GROUP_LABEL: Record<Group, string> = {
   todos: "To-dos",
   meetings: "Meetings",
   projects: "Projects",
   ideas: "Ideas",
+  content: CONTENT_WORDS.searchGroup,
   books: "Books",
   goals: "Goals",
   notes: "Notes",
@@ -206,10 +209,24 @@ function meetingDoc(m: Meeting, today: ISODate): Doc {
   };
 }
 
+/**
+ * A content card (content planning): found by its title (its notes put it in Notes), opening its
+ * side panel. Meta: "Content · Filmed · Post Tue 8 Dec" (WORDING PROVISIONAL, contentWords.ts).
+ */
+function cardDoc(c: ContentCard, today: ISODate): Doc {
+  const notes = c.notes ?? "";
+  return {
+    id: c.id, group: "content", noun: "content card", title: c.title, extra: [], notes, tile: "content", areaLabel: areaName("content"),
+    meta: CONTENT_WORDS.searchMeta(c, today),
+    lowTitle: fold(c.title), lowExtra: [], lowNotes: fold(notes), made: c.createdAt,
+  };
+}
+
 /** The search index: built once per open (or when the lists change), then queried as she types. */
-export function buildIndex(items: Item[], goals: Goal[], today: ISODate, meetings: Meeting[] = []): Doc[] {
+export function buildIndex(items: Item[], goals: Goal[], today: ISODate, meetings: Meeting[] = [], cards: ContentCard[] = []): Doc[] {
   return [
     ...meetings.filter((m) => m.status === "on").map((m) => meetingDoc(m, today)),
+    ...cards.filter((c) => c.status === "on").map((c) => cardDoc(c, today)),
     ...items.filter((i) => i.status === "open" || i.status === "done").map((i) => itemDoc(i, today)),
     ...goals.filter((g) => g.status === undefined).map((g) => goalDoc(g, today)),
     ...didLog(items, areaName).map((e) => didDoc(e, today)),

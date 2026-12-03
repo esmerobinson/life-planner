@@ -27,7 +27,17 @@ const FILTERS: { id: View; label: string }[] = [
   { id: "goals", label: "Goals" },
 ];
 
-export function AreaPage({ today }: { today: ISODate }) {
+export function AreaPage({
+  today,
+  embedded,
+}: {
+  today: ISODate;
+  /**
+   * Shown inside another page under this heading (the Content area's "Board & to-dos" tab: the
+   * Board on top, this below; Esme, 1 Dec 2026), instead of as its own page with the area's title.
+   */
+  embedded?: string;
+}) {
   const { areaId } = useParams();
   const area = GOAL_AREAS.find((a) => a.id === areaId);
   const { items, goals, refresh, loaded, error } = useHubData(today);
@@ -62,7 +72,7 @@ export function AreaPage({ today }: { today: ISODate }) {
   if (error) {
     return (
       <section className="area-page">
-        <h1>{area.label}</h1>
+        {embedded ? <h2>{embedded}</h2> : <h1>{area.label}</h1>}
         <p>{error}</p>
       </section>
     );
@@ -96,8 +106,9 @@ export function AreaPage({ today }: { today: ISODate }) {
   const journalHabits = area.id === "mind" && (view === "all" || view === "tasks");
 
   return (
-    <section className="area-page">
-      <h1>{area.label}</h1>
+    <section className={embedded ? "area-page area-page-embedded" : "area-page"} aria-labelledby={embedded ? "area-embedded-heading" : undefined}>
+      {embedded ? <h2 id="area-embedded-heading">{embedded}</h2> : <h1>{area.label}</h1>}
+      <>
       {/* The month box: at the top of every area page, directly under the h1 (2026-11-02). */}
       {loaded && <MonthProgress areaId={area.id} items={items} today={today} />}
       {(habits.length > 0 || journalHabits) && (
@@ -209,6 +220,7 @@ export function AreaPage({ today }: { today: ISODate }) {
           ))}
         </ul>
       )}
+      </>
     </section>
   );
 }

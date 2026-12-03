@@ -22,6 +22,8 @@ export * from "./didRepo";
 export * from "./meetingsRepo";
 export * from "./suggestionsRepo";
 import { meetingTombstone } from "./meetingsRepo";
+export * from "./contentRepo";
+import { cardTombstone, relinkReminder } from "./contentRepo";
 import {
   AREA_IDS, type AreaId, type BookStatus, type CountSource, type FileRow, type Goal, type ISODate, type Item, type Milestone, type MonthGoal,
   type Session, type Weekday, WEEKDAYS,
@@ -874,6 +876,8 @@ export async function restoreFromBin(id: string, today: ISODate): Promise<void> 
     const { deletedAt: _d, ...rest } = item;
     await db.items.put({ ...rest, status: item.completedAt ? "done" : "open", touchedAt: today });
   });
+  // A card's "Post: …" reminder is its card's again, in step (content planning, review I2).
+  await relinkReminder(id, today);
 }
 
 /**
@@ -883,17 +887,25 @@ export async function restoreFromBin(id: string, today: ISODate): Promise<void> 
  * goals become tombstones the same way (no title, why, cadence, notes, milestones,
  * deadline, target or source). Pictures on their pages that no other page shows become
  * tombstones too (no image data). Binned meetings become tombstones with none of her words or
- * times. Returns how many were emptied (items, goals and meetings).
+ * times, and binned content cards with none of her words. Returns how many were emptied (items,
+ * goals, meetings and cards).
  */
-export async function emptyBin(today: ISODate, only?: { items: string[]; goals: string[]; meetings?: string[] }): Promise<number> {
+export async function emptyBin(
+  today: ISODate,
+  only?: { items: string[]; goals: string[]; meetings?: string[]; cards?: string[] },
+): Promise<number> {
   // With `only` (the rows the confirmation showed), nothing binned since is purged unasked.
   const pickItem = (i: Item) => !only || only.items.includes(i.id);
   const pickGoal = (g: Goal) => !only || only.goals.includes(g.id);
   const pickMeeting = (id: string) => !only || (only.meetings ?? []).includes(id);
-  return db.transaction("rw", db.items, db.goals, db.files, db.syncMeta, db.meetings, async () => {
+  const pickCard = (id: string) => !only || (only.cards ?? []).includes(id);
+  return db.transaction("rw", [db.items, db.goals, db.files, db.syncMeta, db.meetings, db.content], async () => {
     // Meetings (Phase 1): tombstones with none of her words or times; they hold no pictures.
     const meetings = (await db.meetings.where("status").equals("deleted").toArray()).filter((m) => pickMeeting(m.id));
     if (meetings.length) await db.meetings.bulkPut(meetings.map(meetingTombstone));
+    // Content cards: tombstones with none of her words, days or links; they hold no pictures.
+    const cards = (await db.content.where("status").equals("deleted").toArray()).filter((c) => c.kind === "card" && pickCard(c.id));
+    if (cards.length) await db.content.bulkPut(cards.map((c) => cardTombstone(c as Parameters<typeof cardTombstone>[0])));
     const bin = (await db.items.where("status").equals("deleted").toArray()).filter(pickItem);
     const tombs: Item[] = bin.map((i) => ({
       id: i.id,
@@ -931,13 +943,13 @@ export async function emptyBin(today: ISODate, only?: { items: string[]; goals: 
     if (!(await purgeAllowed())) {
       // Sync set up and not caught up yet this session: the photos wait (re-review RM1).
       await deferBinPhotos(rows, [...[...bin, ...goals].flatMap(shownPictureIds), ...shownByCopies, ...gone]);
-      return tombs.length + goalTombs.length + meetings.length;
+      return tombs.length + goalTombs.length + meetings.length + cards.length;
     }
     await purgePictures([...[...bin, ...goals].flatMap(shownPictureIds), ...shownByCopies]);
     // Photos removed earlier from what was just emptied go too, grace period or not (review I1),
     // with the ones its notes list as removed (on any device).
     await sweepIn(Date.now(), rows, gone);
-    return tombs.length + goalTombs.length + meetings.length;
+    return tombs.length + goalTombs.length + meetings.length + cards.length;
   });
 }
 

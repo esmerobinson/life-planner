@@ -29,6 +29,9 @@ import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
 import { validMeetsrc } from "../domain/meetsrc";
 import { validSuggestion } from "../domain/suggestions";
+import { validContent } from "../domain/content";
+import { keepRemindersInStep } from "../data/contentRepo";
+import { todayISO } from "../domain/dates";
 import { retireCandidateForToken, writeAcceptedKeyWrap } from "../journal/keyStore";
 import { SYNC_TABLES, type HubDB, type SyncTable } from "../data/db";
 import { HELD_TABLES, keepRestoreCopy, readHeld, sameRow, writeHeld, type Held, type HeldTable } from "../data/restoreCopies";
@@ -117,7 +120,7 @@ export type MetaKey =
  * other table syncs as usual. Without this, each refused row would be split out one by one
  * (farm review I1: 120 rows hit the round cap and stopped other rows syncing).
  */
-export const NEWER_TABLES: readonly SyncTable[] = ["farm", "prefs", "meetings", "meetsrc", "suggestions"];
+export const NEWER_TABLES: readonly SyncTable[] = ["farm", "prefs", "meetings", "meetsrc", "suggestions", "content"];
 
 /**
  * Meetings Phase 2 (review I4): a meeting imported from a calendar (a `meetings` row with `src`)
@@ -226,7 +229,7 @@ export async function stopSyncing(db: HubDB): Promise<void> {
 /** The row check for each synced table (the same one every local write passes). */
 const VALID_ROW: Record<SyncTable, (r: unknown) => boolean> = {
   items: validItem, goals: validGoal, files: validFile, journal: validJournal, farm: validFarm, prefs: validPrefs,
-  meetings: validMeeting, meetsrc: validMeetsrc, suggestions: validSuggestion,
+  meetings: validMeeting, meetsrc: validMeetsrc, suggestions: validSuggestion, content: validContent,
 };
 /** A table this build syncs (a later build may add more; their rows are skipped here). */
 const isSyncTable = (t: unknown): t is SyncTable => (SYNC_TABLES as readonly unknown[]).includes(t);
@@ -390,6 +393,10 @@ async function run({ db, fetch }: SyncEnv): Promise<SyncOutcome> {
     }
 
     received += await applyReply(db, batch.changes, batch.pendingVersions, reply, emptied);
+    // Cards replaced by another device's copy: an open post reminder here follows its card (a
+    // tracked change, sent on the next round; review content-reel-lab I1).
+    const cardIds = reply.changes.filter((c) => c.table === "content" && c.data.kind === "card").map((c) => c.id);
+    if (cardIds.length) await keepRemindersInStep(db, cardIds, todayISO());
     if (tableProbe !== null) {
       acceptedTables.add(tableProbe);
       await setMeta(db, "acceptedTables", { url: serverUrl, tables: [...acceptedTables] });
