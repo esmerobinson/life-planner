@@ -4,7 +4,24 @@
 export const TOGETHER_WORDS = {
   heading: "Together",
   intro:
-    "Logs your Mental health exercise and Daily check-in in your “Mental Health Work” challenge in Together, one entry a day, back to your first journal day. To-dos never go. One way only: nothing comes back from Together.",
+    "Logs your Mental health exercise and Daily check-in in your “Mental Health Work” challenge in Together, one entry a day, back to your first journal day. Your own to-dos never go. The to-dos Oliver gives you there come into your Inbox, and ticking one off here ticks it off there too.",
+  // ---- Oliver's to-dos (together/todos.ts; Esme 2026-12-01; PROVISIONAL wording) ----
+  /** In the box once signed in: what comes in, what follows, what goes back. */
+  todosHow:
+    "To-dos Oliver gives you in Together come into your Inbox, marked “From Oliver”, with their due dates. His changes follow, and one he deletes is archived here. One done there is ticked off here. Ticking one off here, on any of your devices, marks it done in Together (sent from this device). Your area, priority and notes stay here; nothing else of yours goes.",
+  todosRefused: (n: number) =>
+    n === 1
+      ? "1 tick on a to-do from Oliver couldn't reach Together. It's ticked here only; Send now tries again."
+      : `${n} ticks on to-dos from Oliver couldn't reach Together. They're ticked here only; Send now tries again.`,
+  todosNeedNote: (n: number) =>
+    n === 1
+      ? "1 to-do from Oliver needs a note when it's ticked off, so it isn't ticked in Together from here. Tick it off in Together."
+      : `${n} to-dos from Oliver need a note when they're ticked off, so they aren't ticked in Together from here. Tick them off in Together.`,
+  /** How many of his to-dos are open (provisional). */
+  todosOpen: (n: number) => (n === 1 ? "1 of Oliver's to-dos is open." : `${n} of Oliver's to-dos are open.`),
+  /** The tick in one of his to-dos' side panel. */
+  panelDone: "Done (ticks it off in Together too)",
+  todosUnreadable: "Couldn't read Oliver's to-dos in Together. It will try again after the next sync.",
   notEncrypted:
     "Together isn't end-to-end encrypted: Oliver, Supabase and anyone with Together's admin key can read what's copied there.",
   /** Sending is manual (Esme, 2026-11-09). */

@@ -9,3 +9,13 @@
   outline: 2px solid var(--placeholder);
   outline-offset: 2px;
 }
+
+/* "From Oliver" on a to-do Oliver gave her in Together (together/todos.ts, ui/TaskRow.tsx
+   StripTitle). NEW and undecided: placeholder (magenta outline, system font); wording and
+   placement provisional (FROM_OLIVER). */
+.from-together {
+  font-family: system-ui, sans-serif;
+  color: magenta;
+  outline: 2px solid var(--placeholder);
+  outline-offset: 2px;
+}

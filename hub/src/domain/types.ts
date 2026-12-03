@@ -136,10 +136,39 @@ export interface Item {
   touchedAt: ISODate;
   source?: { kind: SourceKind; key: string };
   /**
+   * A to-do Oliver gave her in Together (Esme, 1 Dec 2026; together/todos.ts): its Together id.
+   * Its title, due date and done state follow Together; ticking it here marks it done there.
+   * Its own field, not a `source` kind: an older app version's validator refuses an unknown
+   * source kind (the row would wait in quarantine) but ignores, and keeps, an unknown field.
+   */
+  together?: TogetherLink;
+  /**
+   * Her tick or untick of one of Oliver's to-dos, made on any device, waiting for the device
+   * signed in to Together to send it (data/togetherTicks.ts); cleared once settled. Synced; an
+   * older app version keeps it as it is.
+   */
+  togetherTick?: TogetherTick;
+  /**
    * Sync stamp: epoch ms of the latest write, set on EVERY write by the change tracker
    * (data/changeTracking.ts). Optional only so older backups still load.
    */
   updatedAt?: number;
+}
+
+/** Her explicit tick (done) or untick of one of Oliver's to-dos: when (epoch ms) and on which device. */
+export interface TogetherTick {
+  done: boolean;
+  at: number;
+  device?: string;
+  /** The Together row version (`updated_at`) the to-do carried when she did it (TogetherLink.v). */
+  seen?: string;
+}
+
+/** Where an Item came from in Together: the `todos` row's id. */
+export interface TogetherLink {
+  id: string;
+  /** The Together row version (`updated_at`) last copied here: what she sees when she ticks. */
+  v?: string;
 }
 
 /** One "What I did" note on a to-do (domain/whatIDid.ts). */

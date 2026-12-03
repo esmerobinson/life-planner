@@ -85,6 +85,8 @@ export function validItem(r: unknown): r is Item {
         r.doneDates.every((d) => isStr(d) && isValidISODate(d)))) &&
     optStamp(r.updatedAt) &&
     validSource(r.source) &&
+    validTogetherLink(r.together) &&
+    validTogetherTick(r.togetherTick) &&
     // Sessions are checked for their shape only. What makes a project (a to-do that does not
     // repeat) is domain/projects.ts isProject: an older app version may turn a project into an
     // idea and keep its sessions, and that row must still apply here (fix round 1, I-3).
@@ -348,6 +350,25 @@ const optText = (v: unknown) => v === undefined || (isStr(v) && v.length <= MAX_
 function validGoalSource(v: unknown) {
   if (v === undefined) return true;
   return isObj(v) && v.kind === "obsidian" && isStr(v.key);
+}
+
+/**
+ * Absent, or `{ id }`: a Together to-do's id (at most 64 characters). Other keys are allowed, so a
+ * later version can add one without this version holding its rows in quarantine (review M5).
+ */
+function validTogetherLink(v: unknown) {
+  if (v === undefined) return true;
+  return isObj(v) && isStr(v.id) && v.id !== "" && v.id.length <= 64 && (v.v === undefined || (isStr(v.v) && v.v.length <= 64));
+}
+
+/** Absent, or `{ done, at, device? }` (other keys allowed, for a later version). */
+function validTogetherTick(v: unknown) {
+  if (v === undefined) return true;
+  return (
+    isObj(v) && typeof v.done === "boolean" && typeof v.at === "number" && Number.isSafeInteger(v.at) && v.at > 0 &&
+    (v.device === undefined || (isStr(v.device) && v.device.length <= 64)) &&
+    (v.seen === undefined || (isStr(v.seen) && v.seen.length <= 64))
+  );
 }
 
 function validSource(v: unknown) {

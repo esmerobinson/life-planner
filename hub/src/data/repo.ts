@@ -9,6 +9,7 @@ import { plannedFromLastMonth } from "../domain/goalCounts";
 import { isHabit, validPerWeek, withDoneDate, withoutDoneDate } from "../domain/habits";
 import { milestoneTask } from "../domain/milestones";
 import { noteSessionTicks } from "./sessionTicks";
+import { tickFields } from "./togetherTicks";
 import {
   DEFAULT_SESSIONS, MAX_SESSION_DETAILS, MAX_SESSION_TITLE, MAX_SESSIONS, MIN_SESSIONS, doneTodayIndex, isProject, newSessions,
   nextSessionIndex, withSessions,
@@ -240,7 +241,8 @@ export async function tickItem(id: string, today: ISODate): Promise<void> {
       await db.items.update(id, { doneDates: withDoneDate(item.doneDates, today), touchedAt: today });
       return;
     }
-    await db.items.update(id, { status: "done", completedAt: today, touchedAt: today });
+    // One of Oliver's to-dos: her tick goes with it, for Together (data/togetherTicks.ts).
+    await db.items.update(id, { status: "done", completedAt: today, touchedAt: today, ...(await tickFields(item, true)) });
   });
 }
 
@@ -277,7 +279,8 @@ export async function untickItem(id: string, today: ISODate): Promise<void> {
     // days (a habit ticked that day): unticking takes it off there too, so nothing counts it.
     const { completedAt, doneDates, ...rest } = item;
     const left = completedAt ? withoutDoneDate(doneDates, completedAt) : doneDates;
-    await db.items.put({ ...rest, ...(left ? { doneDates: left } : {}), status: "open", touchedAt: today });
+    const tick = item.status === "done" ? await tickFields(item, false) : {};
+    await db.items.put({ ...rest, ...(left ? { doneDates: left } : {}), ...tick, status: "open", touchedAt: today });
   });
 }
 
