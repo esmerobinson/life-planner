@@ -3,7 +3,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { db } from "../../data/db";
 import { readAuth, readSent, type TogetherAuth, type TogetherSent } from "../../together/store";
 import { readTodoRecord, type TogetherTodos } from "../../together/todos";
-import { readTicks, type PendingTicks } from "../../data/togetherTicks";
+import { readTicks, type TickStates } from "../../data/togetherTicks";
 import { togetherRunner, type TogetherRunner } from "../../together/runner";
 
 export interface TogetherView {
@@ -12,7 +12,7 @@ export interface TogetherView {
   /** Oliver's to-dos (together/todos.ts). */
   todos?: TogetherTodos | undefined;
   /** Her ticks of his to-dos waiting on this device (data/togetherTicks.ts). */
-  ticks?: PendingTicks;
+  ticks?: TickStates;
 }
 
 /** The Together settings on this device, kept current (across tabs too). */

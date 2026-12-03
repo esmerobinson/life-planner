@@ -53,7 +53,7 @@ it("the Together box says what comes in and goes back, and counts ticks that cou
   });
   await db.syncMeta.put({
     key: TOGETHER_TICKS_META,
-    value: { a: { to: true, at: 1, refused: "42501" }, b: { to: false, at: 2, refused: "no-row" }, c: { to: true, at: 3 } },
+    value: { a: { at: 1, refused: "42501" }, b: { at: 2, refused: "no-row" }, c: { at: 3 } },
   });
   const runner = makeRunner(async () => new Response("[]"));
   await act(async () => {

@@ -12,17 +12,20 @@
 //    (a Replace) comes back on the next read). It is written with its own old stamp, so a copy the
 //    sync server already has (her edits on another device) wins. Title, due date and details come
 //    from Together; area, priority, notes she writes and everything else are hers. One already
-//    done or deleted before it was ever seen is never brought in.
+//    deleted before it was ever seen is never brought in; one already done only if it was done in
+//    the last DONE_RECENT_MS (shown as done, so recent history isn't missing).
 // 3. FOLLOWS his changes against what Together last said (`base`): a field he changed is copied
 //    over; one only she changed is kept. Deleted or declined there: to her Bin; brought back
 //    there: back out (only if it was this that binned it).
-// 4. TICKS (review C1/I4, 3 Dec). Only a tick or untick she made in Esmeworld ON THIS DEVICE while
-//    signed in here (data/togetherTicks.ts: the value and the moment) is ever sent. Anything else
-//    that differs is never taken for her edit:
+// 4. TICKS (review C1/I4, 3 Dec; any device, coordinator 3 Dec). Only a tick or untick she made in
+//    Esmeworld, on any of her devices, is ever sent: it is SYNCED on the to-do as her explicit
+//    action (`Item.togetherTick`: the value, the moment, the device; data/togetherTicks.ts), and
+//    the device signed in to Together sends it and then clears it. Anything else that differs is
+//    never taken for her edit:
 //    - Together's done state changed since this device last saw it: copied here.
 //    - First contact with a to-do already here (a device signing in for the first time, or the
 //      record lost) and after a Replace: Together's state wins and is adopted here.
-//    - Otherwise a difference (a tick synced from a device not signed in) is left as it is.
+//    - Otherwise a difference with no action (an old copy) is left as it is.
 //    A pending tick is dropped, and Together's state adopted, if Together's row changed after she
 //    made it (never re-ticking something she unticked). Before it is sent the row is read again:
 //    already so in Together, nothing is sent; a done event already live, none is added. A tick
@@ -46,7 +49,7 @@ import type { HubDB } from "../data/db";
 import { mergeBlocked, readSyncGate, withSyncLock } from "../data/syncGate";
 import { keepOwnStamps } from "../data/changeTracking";
 import { formerDeviceIds } from "../data/deviceIds";
-import { clearTicks, readTicks, settleTick, type PendingTick, type PendingTicks } from "../data/togetherTicks";
+import { clearItemTick, clearTicks, readTicks, saveTickState, withoutTick, type TickStates } from "../data/togetherTicks";
 import { todayISO } from "../domain/dates";
 import type { ISODate, Item } from "../domain/types";
 import { isBook } from "../domain/books";
@@ -75,6 +78,18 @@ export const FULL_READ_EVERY_MS = 24 * 60 * 60_000;
  * most ticks sent in one run (the rest next run). An object so tests can make them small.
  */
 export const TODO_LIMITS = { page: 500, pages: 40, ticksPerRun: 50 };
+
+/** A to-do already done when first seen comes in (as done) only if done this recently. */
+export const DONE_RECENT_MS = 7 * 24 * 60 * 60_000;
+
+/** Her action as the sending device sees it: from the to-do, with this device's progress on it. */
+export interface PendingTick {
+  to: boolean;
+  at: number;
+  refused?: string;
+  phase?: "event";
+  ours?: string;
+}
 
 /** What Together last said about one to-do. */
 export interface RemoteTodo {
@@ -161,7 +176,7 @@ const saveTodoRecord = (db: HubDB, rec: TogetherTodos) => db.syncMeta.put({ key:
 export const itemIdFor = (togetherTodoId: string) => togetherId("item", togetherTodoId, 1);
 
 /** Counts for the Together box. */
-export function todoCounts(rec: TogetherTodos | undefined, ticks: PendingTicks = {}): { refused: number; needsNote: number; linked: number } {
+export function todoCounts(rec: TogetherTodos | undefined, ticks: TickStates = {}): { refused: number; needsNote: number; linked: number } {
   const rows = Object.values(rec?.rows ?? {});
   return {
     refused: Object.values(ticks).filter((t) => t.refused).length,
@@ -176,7 +191,9 @@ export async function todosWanted(db: HubDB, now: number): Promise<boolean> {
   const rec = await readTodoRecord(db);
   if (!rec) return true;
   if (rec.lastReadAt === undefined || now - rec.lastReadAt >= TODO_READ_GAP_MS) return true;
-  return Object.values(await readTicks()).some((t) => !t.refused);
+  // An action of hers waiting (made here or synced from another device), not set aside.
+  const states = await readTicks();
+  return !!(await db.items.filter((i) => !!i.togetherTick && !!i.together && !states[i.together.id]?.refused).first());
 }
 
 // ---- reading ------------------------------------------------------------------------------
@@ -284,7 +301,7 @@ export function decide(
   id: string,
   rec: TodoRecord,
   item: Item | undefined,
-  ctx: { today: ISODate; itemId: string; tick?: PendingTick; retryRefused?: boolean; adoptAll?: boolean },
+  ctx: { now: number; today: ISODate; itemId: string; tick?: PendingTick; retryRefused?: boolean; adoptAll?: boolean },
 ): Decision {
   const R = rec.remote;
   const hasTick = !!ctx.tick;
@@ -293,8 +310,9 @@ export function decide(
   delete r.needsNote;
 
   if (!item) {
-    // Never seen open and not here: never brought in (forgotten until it changes).
-    if (!r.item && (R.deleted || R.doneAt !== null)) return { next: null, write: null, drop: hasTick };
+    // Deleted (or done before the last week) when first seen: never brought in (forgotten until it changes).
+    const recent = R.doneAt === null || Date.parse(R.doneAt) >= ctx.now - DONE_RECENT_MS;
+    if (!r.item && (R.deleted || !recent)) return { next: null, write: null, drop: hasTick };
     // Deleted there and not here: nothing to show; remembered (it comes back if brought back).
     if (R.deleted) return { next: { ...r, item: r.item ?? ctx.itemId, base: agreedFrom(R) }, write: null, drop: hasTick };
     // Brought in: the first time, or again when this device lost it (a Replace; review I5).
@@ -376,7 +394,12 @@ export function decide(
   let tick = ctx.tick;
   let out: Pick<Decision, "push" | "drop"> = {};
   let adoptDone = adopt;
-  if (tick && tick.phase !== "event" && olderThan(tick, R)) {
+  if (tick && ctx.adoptAll) {
+    // After a Replace: an action carried in an old copy is never sent.
+    out = { drop: true };
+    tick = undefined;
+    adoptDone = true;
+  } else if (tick && tick.phase !== "event" && olderThan(tick, R)) {
     // Together changed after she ticked: hers is out of date, Together's state wins.
     out = { drop: true };
     tick = undefined;
@@ -437,21 +460,27 @@ export async function syncOliverTodos(link: TodoLink, opts: TodoOpts = {}): Prom
   if (!ok) return sum;
 
   // Decide and save here, under the sync lock (never halfway through a sync run).
-  const pushes: { id: string; tick: PendingTick }[] = [];
+  const pushes: { id: string; itemId: string; tick: PendingTick }[] = [];
   await withSyncLock(db, async () => {
-    const ticks = await readTicks();
+    const states = await readTicks();
     const ids = Object.keys(rec.rows);
     const itemIds = new Map<string, string>();
     for (const id of ids) itemIds.set(id, rec.rows[id]!.item ?? (await itemIdFor(id)));
     for (const id of ids) {
       const row = rec.rows[id]!;
       const itemId = itemIds.get(id)!;
-      const tick = ticks[id];
-      const d = await db.transaction("rw", db.items, async () => {
+      const { d, tick } = await db.transaction("rw", db.items, async () => {
         const item = await db.items.get(itemId);
-        const d = decide(id, row, item, { today: todayISO(new Date(link.now())), itemId, tick, retryRefused: opts.retryRefused, adoptAll: rec.adoptAll });
-        if (d.write && !d.create) await db.items.put(d.write); // over what was read just now
-        return d;
+        const tick = pendingOf(item, states[id]);
+        const now = link.now();
+        const d = decide(id, row, item, { now, today: todayISO(new Date(now)), itemId, tick, retryRefused: opts.retryRefused, adoptAll: rec.adoptAll });
+        if (!d.create) {
+          // Settled or out of date: her action comes off the to-do (with any change Together made).
+          let w = d.write;
+          if (tick && d.drop) w = withoutTick(w ?? item!, tick.at) ?? w;
+          if (w) await db.items.put(w); // over what was read just now
+        }
+        return { d, tick };
       });
       if (d.write && d.create) {
         // New here: its own old stamp, so a copy the server already has (edited on another device) wins.
@@ -463,20 +492,42 @@ export async function syncOliverTodos(link: TodoLink, opts: TodoOpts = {}): Prom
       if (d.write) d.create ? sum.brought++ : sum.changedHere++;
       if (d.next) rec.rows[id] = d.next;
       else delete rec.rows[id];
-      if (tick && d.drop) await settleTick(id, tick.at, null);
-      if (d.push) pushes.push({ id, tick: d.push });
+      if (tick && d.drop) await saveTickState(id, tick.at, null);
+      // Progress kept for an action no longer on the to-do (she made a newer one, or it was settled elsewhere).
+      const st = states[id];
+      if (st && st.at !== tick?.at) await saveTickState(id, st.at, null);
+      if (d.push) pushes.push({ id, itemId, tick: d.push });
     }
     delete rec.adoptAll;
     await saveTodoRecord(db, rec);
   });
 
   for (const p of pushes.slice(0, TODO_LIMITS.ticksPerRun)) {
-    const r = await sendTick(link, rec, p.id, p.tick);
+    const r = await sendTick(link, rec, p.id, p.itemId, p.tick);
     if (r === "sent") sum.ticksSent++;
     else if (r === "refused") sum.refused++;
     await saveTodoRecord(db, rec);
   }
   return sum;
+}
+
+/** Her action on a to-do, with this device's progress on it (if for that same action). */
+function pendingOf(item: Item | undefined, state: TickStates[string] | undefined): PendingTick | undefined {
+  const t = item?.togetherTick;
+  if (!t) return undefined;
+  const mine = state && state.at === t.at ? state : undefined;
+  return {
+    to: t.done,
+    at: t.at,
+    ...(mine?.refused ? { refused: mine.refused } : {}),
+    ...(mine?.phase ? { phase: mine.phase, ours: mine.ours } : {}),
+  };
+}
+
+/** Her action is settled (sent, already so, or out of date): off the to-do and this device's state. */
+async function settled(link: TodoLink, id: string, itemId: string, at: number): Promise<void> {
+  await clearItemTick(itemId, at);
+  await saveTickState(id, at, null);
 }
 
 /** Her done events on a to-do still live, most recent first. */
@@ -492,7 +543,7 @@ async function liveDoneEvents(link: TodoLink, todoId: string, limit: number): Pr
  * date or already so there. Then the done event: one logged only if none of hers is live; on an
  * untick, only her most recent live one is undone.
  */
-async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, tick: PendingTick): Promise<"sent" | "refused" | "skipped"> {
+async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, itemId: string, tick: PendingTick): Promise<"sent" | "refused" | "skipped"> {
   const fresh = await link.call(
     "GET",
     `todos?id=eq.${enc(id)}&couple_id=eq.${enc(link.coupleId)}&owner_id=eq.${enc(link.userId)}&select=id,done_at,deleted_at,declined_at,needs_note,updated_at`,
@@ -503,22 +554,22 @@ async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, tick: Pe
   const at = typeof now?.updated_at === "string" ? now.updated_at : null;
   const doneAt = typeof now?.done_at === "string" ? now.done_at : null;
   if (!now || !at || now.deleted_at || now.declined_at) {
-    await settleTick(id, tick.at, null); // gone or deleted there: the next read bins it
+    await settled(link, id, itemId, tick.at); // gone or deleted there: the next read bins it
     return "skipped";
   }
   if (tick.phase === "event") {
     if (at === tick.ours) await settleEvent(link, id, tick);
-    await settleTick(id, tick.at, null);
+    await settled(link, id, itemId, tick.at);
     return "skipped";
   }
   if (Date.parse(at) > tick.at) {
-    await settleTick(id, tick.at, null); // Together changed after her tick: the next run adopts it
+    await settled(link, id, itemId, tick.at); // Together changed after her tick: the next run adopts it
     return "skipped";
   }
   if ((doneAt !== null) === tick.to) {
     // Already so (her own tick whose reply was lost: its event may still be owed).
     if (tick.to && Date.parse(doneAt!) === tick.at) await settleEvent(link, id, tick);
-    await settleTick(id, tick.at, null);
+    await settled(link, id, itemId, tick.at);
     return "skipped";
   }
   if (tick.to && now.needs_note === true) return "skipped";
@@ -528,7 +579,7 @@ async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, tick: Pe
   const r = await link.call("PATCH", `todos?${filter}&select=id,done_at,updated_at`, { done_at: stamp }, "return=representation");
   const back = r.kind === "ok" && Array.isArray(r.body) && r.body.length === 1 ? (r.body[0] as Record<string, unknown>) : null;
   if (!back) {
-    await settleTick(id, tick.at, { ...tick, refused: r.kind === "refused" ? r.code || String(r.status) : "no-row" });
+    await saveTickState(id, tick.at, { at: tick.at, refused: r.kind === "refused" ? r.code || String(r.status) : "no-row" });
     return "refused";
   }
   const ours = typeof back.updated_at === "string" ? back.updated_at : undefined;
@@ -539,11 +590,10 @@ async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, tick: Pe
   }
   if (TICK_EVENTS.on && ours) {
     // done_at went: only the event is left, while the row stays as this write left it.
-    const next: PendingTick = { to: tick.to, at: tick.at, phase: "event", ours };
-    await settleTick(id, tick.at, next);
-    await settleEvent(link, id, next);
+    await saveTickState(id, tick.at, { at: tick.at, phase: "event", ours });
+    await settleEvent(link, id, { ...tick, phase: "event", ours });
   }
-  await settleTick(id, tick.at, null);
+  await settled(link, id, itemId, tick.at);
   return "sent";
 }
 

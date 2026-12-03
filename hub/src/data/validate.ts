@@ -73,6 +73,7 @@ export function validItem(r: unknown): r is Item {
     optStamp(r.updatedAt) &&
     validSource(r.source) &&
     validTogetherLink(r.together) &&
+    validTogetherTick(r.togetherTick) &&
     // Sessions are checked for their shape only. What makes a project (a to-do that does not
     // repeat) is domain/projects.ts isProject: an older app version may turn a project into an
     // idea and keep its sessions, and that row must still apply here (fix round 1, I-3).
@@ -269,6 +270,15 @@ function validGoalSource(v: unknown) {
 function validTogetherLink(v: unknown) {
   if (v === undefined) return true;
   return isObj(v) && isStr(v.id) && v.id !== "" && v.id.length <= 64;
+}
+
+/** Absent, or `{ done, at, device? }` (other keys allowed, for a later version). */
+function validTogetherTick(v: unknown) {
+  if (v === undefined) return true;
+  return (
+    isObj(v) && typeof v.done === "boolean" && typeof v.at === "number" && Number.isSafeInteger(v.at) && v.at > 0 &&
+    (v.device === undefined || (isStr(v.device) && v.device.length <= 64))
+  );
 }
 
 function validSource(v: unknown) {

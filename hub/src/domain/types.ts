@@ -125,10 +125,23 @@ export interface Item {
    */
   together?: TogetherLink;
   /**
+   * Her tick or untick of one of Oliver's to-dos, made on any device, waiting for the device
+   * signed in to Together to send it (data/togetherTicks.ts); cleared once settled. Synced; an
+   * older app version keeps it as it is.
+   */
+  togetherTick?: TogetherTick;
+  /**
    * Sync stamp: epoch ms of the latest write, set on EVERY write by the change tracker
    * (data/changeTracking.ts). Optional only so older backups still load.
    */
   updatedAt?: number;
+}
+
+/** Her explicit tick (done) or untick of one of Oliver's to-dos: when (epoch ms) and on which device. */
+export interface TogetherTick {
+  done: boolean;
+  at: number;
+  device?: string;
 }
 
 /** Where an Item came from in Together: the `todos` row's id. */

@@ -1,22 +1,24 @@
-// Her ticks and unticks of Oliver's to-dos made on THIS device (review C1/I4, 3 Dec 2026): the
-// only thing the Together link ever sends to one of his to-dos (together/todos.ts). Written by
-// tickItem / untickItem in the same transaction as the tick, and only while this device is signed
-// in to Together: a difference found later (another device, a restore, a first sign-in) is never
-// taken for her edit. One per to-do (the latest wins: an untick replaces a tick waiting to go),
-// with the moment she made it, so the link drops it if Together changed after it.
+// Her ticks and unticks of Oliver's to-dos (review C1/I4, 3 Dec 2026; coordinator, 3 Dec: "ticks
+// made on ANY of her devices must reach Together"): the only thing the Together link ever sends to
+// one of his to-dos (together/todos.ts).
 //
-// Kept in `syncMeta` (this device only: never synced, never in a backup).
+// - The action itself is SYNCED, on the to-do: `Item.togetherTick = { done, at, device }`, set by
+//   tickItem / untickItem in the same write as the tick, on any device. One per to-do (the latest
+//   wins: an untick replaces a tick waiting to go). The device signed in to Together sends it,
+//   drops it if Together changed after `at`, and then clears it. A difference that isn't such an
+//   action (a restore, an old copy, a first sign-in) is never sent.
+// - How the sending device is getting on with it (Together refused it; only its done event is left)
+//   is kept in `syncMeta` (this device only: never synced, never in a backup), by to-do, for the
+//   action made at `at`.
 
 import { db } from "./db";
-import type { Item } from "../domain/types";
-import { TOGETHER_META } from "../together/store";
+import type { Item, TogetherTick } from "../domain/types";
+import { DEVICE_ID_META } from "./deviceIds";
 
 export const TOGETHER_TICKS_META = "togetherTicks";
 
-export interface PendingTick {
-  /** Ticked (true) or unticked (false). */
-  to: boolean;
-  /** Epoch ms she did it (this device's clock). */
+/** The sending device's progress with one to-do's action (the one made at `at`). */
+export interface TickState {
   at: number;
   /** Together refused it (its code): tried again on Send now or a new tick. */
   refused?: string;
@@ -29,39 +31,51 @@ export interface PendingTick {
 }
 
 /** By Together to-do id. */
-export type PendingTicks = Record<string, PendingTick>;
-
-export async function readTicks(): Promise<PendingTicks> {
-  return (((await db.syncMeta.get(TOGETHER_TICKS_META))?.value as PendingTicks | undefined) ?? {});
-}
+export type TickStates = Record<string, TickState>;
 
 /**
- * Notes her tick (or untick) of one of Oliver's to-dos. Call inside a transaction that includes
- * `syncMeta`. Does nothing for any other to-do, or on a device not signed in to Together.
+ * The fields a tick (or untick) of `item` adds to its write: her action for Together, if it is one
+ * of Oliver's to-dos. Call inside a transaction that includes `syncMeta` (for the device id).
  */
-export async function noteTogetherTick(item: Item, to: boolean): Promise<void> {
-  if (!item.together) return;
-  if (!(await db.syncMeta.get(TOGETHER_META))) return;
-  const ticks = await readTicks();
-  ticks[item.together.id] = { to, at: Date.now() };
-  await db.syncMeta.put({ key: TOGETHER_TICKS_META, value: ticks });
+export async function tickFields(item: Item, done: boolean): Promise<Pick<Item, "togetherTick">> {
+  if (!item.together) return {};
+  const device = (await db.syncMeta.get(DEVICE_ID_META))?.value;
+  const tick: TogetherTick = { done, at: Date.now(), ...(typeof device === "string" ? { device } : {}) };
+  return { togetherTick: tick };
 }
 
-/**
- * Replaces (or with null, removes) one to-do's pending tick, only if it is still the one made at
- * `at`: a newer tick she made meanwhile is never lost.
- */
-export async function settleTick(id: string, at: number, next: PendingTick | null): Promise<void> {
+export async function readTicks(): Promise<TickStates> {
+  return (((await db.syncMeta.get(TOGETHER_TICKS_META))?.value as TickStates | undefined) ?? {});
+}
+
+/** Sets one to-do's sending state (replacing any for an older action), or with null removes it if it is for `at`. */
+export async function saveTickState(id: string, at: number, next: TickState | null): Promise<void> {
   await db.transaction("rw", db.syncMeta, async () => {
-    const ticks = await readTicks();
-    if (ticks[id]?.at !== at) return;
-    if (next) ticks[id] = next;
-    else delete ticks[id];
-    await db.syncMeta.put({ key: TOGETHER_TICKS_META, value: ticks });
+    const all = await readTicks();
+    if (next) all[id] = next;
+    else if (all[id]?.at === at) delete all[id];
+    else return;
+    await db.syncMeta.put({ key: TOGETHER_TICKS_META, value: all });
   });
 }
 
-/** Forgets every pending tick (after a Replace: Together's state wins). */
+/** Forgets every sending state on this device. */
 export async function clearTicks(): Promise<void> {
   await db.syncMeta.delete(TOGETHER_TICKS_META);
+}
+
+/** The to-do without its action, if the action is still the one made at `at` (null: nothing to clear). */
+export function withoutTick(item: Item, at: number): Item | null {
+  if (item.togetherTick?.at !== at) return null;
+  const { togetherTick: _t, ...rest } = item;
+  return rest;
+}
+
+/** Clears the action made at `at` from a to-do (a newer one she made meanwhile is kept). */
+export async function clearItemTick(itemId: string, at: number): Promise<void> {
+  await db.transaction("rw", db.items, async () => {
+    const item = await db.items.get(itemId);
+    const next = item && withoutTick(item, at);
+    if (next) await db.items.put(next);
+  });
 }

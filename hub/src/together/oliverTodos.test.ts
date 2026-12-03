@@ -58,14 +58,16 @@ describe("what comes in", () => {
     give(fake, id(5), { type: "habit", target: 1, period: "day" });
     give(fake, id(6), { type: "response" });
     give(fake, id(7), { type: "ownup", needs_note: true });
-    give(fake, id(8), { done_at: "2026-12-01T09:00:00.000Z" });
+    give(fake, id(8), { done_at: new Date("2026-12-01T09:00:00").toISOString() });
     give(fake, id(9), { deleted_at: "2026-12-01T09:00:00.000Z" });
     give(fake, id(10), { created_at: new Date("2026-12-03T09:00:00").toISOString() }); // a created_at ahead of this device's clock
     fake.giveTodo({ id: id(11), couple_id: OTHER_COUPLE, owner_id: ME, created_by: PARTNER, title: "Another couple's" });
 
     expect(await auto(fake, c)).toMatchObject({ kind: "ok" });
     // No delivery gate (Oliver's agent, answer 5: there is no delivered_at): both come at once.
-    expect(await db.items.count()).toBe(2);
+    // One done within the last 7 days comes in too, as done.
+    expect(await db.items.count()).toBe(3);
+    expect(await itemOf(id(8))).toMatchObject({ status: "done", completedAt: "2026-12-01" });
     expect((await itemOf(id(10)))?.status).toBe("open");
     const it = (await itemOf(A))!;
     expect(it).toMatchObject({
@@ -225,11 +227,11 @@ describe("ticks go both ways", () => {
     const tid = await itemIdFor(A);
     c.advance(5 * 60_000);
     await tickItem(tid, today(c));
-    const ticked = (await readTicks())[A]!;
-    expect(ticked.to).toBe(true);
+    const ticked = (await db.items.get(tid))!.togetherTick!;
+    expect(ticked.done).toBe(true);
     await auto(fake, c);
     expect(fake.todos.get(A)!.done_at).toBe(new Date(ticked.at).toISOString());
-    expect(await readTicks()).toEqual({});
+    expect((await db.items.get(tid))!.togetherTick).toBeUndefined(); // settled: cleared
     expect(fake.liveDoneEvents(A)).toEqual([expect.objectContaining({ user_id: ME, kind: "done", at: fake.todos.get(A)!.done_at })]);
     // No echo, no double: what went is agreed.
     clear(fake);
@@ -485,7 +487,7 @@ describe("decide (pure)", () => {
   const item: Item = {
     id: "i", kind: "task", title: "T", links: [], areaId: "inbox", priority: 2, status: "open", createdAt: "2026-12-01", touchedAt: "2026-12-01", together: { id: "t" },
   };
-  const ctx = { today: "2026-12-02", itemId: "i" };
+  const ctx = { now: Date.parse("2026-12-02T10:00:00Z"), today: "2026-12-02", itemId: "i" };
   const done: Item = { ...item, status: "done", completedAt: "2026-12-02" };
 
   it("a difference with no tick from this device is never sent: left as it is, or (adopting) Together's state wins", () => {
