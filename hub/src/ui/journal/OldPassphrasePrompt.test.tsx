@@ -31,7 +31,7 @@ async function preUpdateDevice(server: FakeSyncServer) {
   expect((await syncOnce({ db, fetch: server.fetch })).kind).toBe("ok");
 }
 
-it("Sync page: after Change password to the new one, it asks for the old one once; the right one writes the wrap", async () => {
+it("Sync page: after Save of the new passphrase, it asks for the old one once; the right one writes the wrap", async () => {
   const server = new FakeSyncServer(await deriveToken(OLD));
   await preUpdateDevice(server);
   (server as unknown as { token: string }).token = await deriveToken(NEW);
@@ -39,13 +39,8 @@ it("Sync page: after Change password to the new one, it asks for the old one onc
   render(<SyncPage controller={controller} />);
   expect(screen.queryByRole("heading", { name: OLD_PASSPHRASE_HEADING })).toBeNull();
 
-  // Change password (simple sign-in): the same save as the old Sync page Save, logic unchanged.
-  const change = await screen.findByRole("form", { name: "Change password" });
-  await userEvent.type(within(change).getByLabelText("Current password"), OLD);
-  const newField = within(change).getByLabelText("New password");
-  expect(newField).toHaveAttribute("autocomplete", "new-password");
-  await userEvent.type(newField, NEW);
-  await userEvent.click(within(change).getByRole("button", { name: "Change password" }));
+  await userEvent.type(screen.getByLabelText("Passphrase"), NEW);
+  await userEvent.click(screen.getByRole("button", { name: "Save" }));
   const prompt = (await screen.findByRole("heading", { name: OLD_PASSPHRASE_HEADING }, { timeout: 8000 })).closest("section")!;
   const field = within(prompt).getByLabelText(OLD_PASSPHRASE_LABEL);
 

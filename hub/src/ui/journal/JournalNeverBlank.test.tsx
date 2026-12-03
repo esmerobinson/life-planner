@@ -108,7 +108,7 @@ describe("the key check", () => {
     await expectSectionStrips();
     // Nothing is deleted before she unlocks.
     expect((await db.syncMeta.get(keyStore.JOURNAL_KEY_META))?.key).toBe(keyStore.JOURNAL_KEY_META);
-    await userEvent.type(within(unlock).getByLabelText("Password"), PASS);
+    await userEvent.type(within(unlock).getByLabelText("Sync passphrase"), PASS);
     await userEvent.click(within(unlock).getByRole("button", { name: "Unlock" }));
     // Journal v2 opens on the Exercise tab: unlocking removes the Unlock card and shows the tabs.
     await waitFor(() => expect(screen.queryByRole("region", { name: "Unlock journal" })).toBeNull(), { timeout: 5000 });
@@ -121,9 +121,9 @@ describe("the key check", () => {
     await db.syncMeta.put({ key: keyStore.JOURNAL_KEY_META, value: null });
     renderApp("/journal", TODAY);
     const unlock = await screen.findByRole("region", { name: "Unlock journal" });
-    await userEvent.type(within(unlock).getByLabelText("Password"), "not-the-passphrase");
+    await userEvent.type(within(unlock).getByLabelText("Sync passphrase"), "not-the-passphrase");
     await userEvent.click(within(unlock).getByRole("button", { name: "Unlock" }));
-    expect(await within(unlock).findByRole("alert")).toHaveTextContent("That password doesn't open your journal");
+    expect(await within(unlock).findByRole("alert")).toHaveTextContent("That passphrase doesn't open your journal");
     expect(unlock).toHaveTextContent(UNLOCK_AGAIN_LINE);
   });
 
@@ -139,7 +139,7 @@ describe("the key check", () => {
     await db.journal.put(await verifierRow(jk));
     vi.spyOn(keyStore, "unlockJournal").mockRejectedValue(new DOMException("The object can not be cloned.", "DataCloneError"));
     renderApp("/journal", TODAY);
-    await userEvent.type(await screen.findByLabelText("Password"), PASS);
+    await userEvent.type(await screen.findByLabelText("Sync passphrase"), PASS);
     await userEvent.click(screen.getByRole("button", { name: "Unlock" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(KEYCHAIN_LINE);
   });

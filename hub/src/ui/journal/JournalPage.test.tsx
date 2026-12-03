@@ -62,7 +62,7 @@ describe("locked", () => {
   it("a passphrase that doesn't open the verifier is refused and nothing is kept; the right one opens the journal", async () => {
     await db.journal.put(await verifierRow(jk));
     renderApp("/journal", TODAY);
-    const field = await screen.findByLabelText("Password");
+    const field = await screen.findByLabelText("Sync passphrase");
     await userEvent.type(field, "fake-wrong-passphrase");
     await userEvent.click(screen.getByRole("button", { name: "Unlock" }));
     expect(await screen.findByRole("alert", {}, { timeout: 5000 })).toHaveTextContent("doesn't open your journal");
@@ -76,10 +76,10 @@ describe("locked", () => {
 
   it("without sync set up and no verifier, it says to set up sync first", async () => {
     renderApp("/journal", TODAY);
-    await userEvent.type(await screen.findByLabelText("Password"), PASS);
+    await userEvent.type(await screen.findByLabelText("Sync passphrase"), PASS);
     await userEvent.click(screen.getByRole("button", { name: "Unlock" }));
     const alert = await screen.findByRole("alert", {}, { timeout: 5000 });
-    expect(alert).toHaveTextContent("Sign in on this device first");
+    expect(alert).toHaveTextContent("Set up sync on this device first");
     expect(within(alert).getByRole("link", { name: "Sync" })).toHaveAttribute("href", "/sync");
   });
 
@@ -96,7 +96,7 @@ describe("locked", () => {
         </Routes>
       </MemoryRouter>,
     );
-    await userEvent.type(await screen.findByLabelText("Password"), PASS);
+    await userEvent.type(await screen.findByLabelText("Sync passphrase"), PASS);
     await userEvent.click(screen.getByRole("button", { name: "Unlock" }));
     expect(await screen.findByText(CHECKING_LINE, {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Sync" })).toHaveAttribute("href", "/sync");

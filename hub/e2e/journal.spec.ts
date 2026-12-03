@@ -83,10 +83,10 @@ async function walkThrough(page: Page, prefix: string) {
   await page.goto("/journal");
   await expect(page.getByRole("heading", { name: "Unlock journal" })).toBeVisible();
   await shoot(page, `${prefix}-unlock`);
-  await page.getByLabel("Password", { exact: true }).fill("fake-wrong-passphrase");
+  await page.getByLabel("Sync passphrase").fill("fake-wrong-passphrase");
   await page.getByRole("button", { name: "Unlock" }).click();
   await expect(page.getByRole("alert")).toContainText("doesn't open your journal");
-  await page.getByLabel("Password", { exact: true }).fill(PASS);
+  await page.getByLabel("Sync passphrase").fill(PASS);
   await page.getByRole("button", { name: "Unlock" }).click();
   await expect(page.getByText("Add your exercise cards")).toBeVisible(); // open, on the exercise tab
   await expect(page).toHaveURL(/\/journal\/exercise$/);

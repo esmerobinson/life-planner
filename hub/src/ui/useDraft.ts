@@ -16,36 +16,6 @@ export function runHiddenFlushes(): unknown[] {
   return results;
 }
 
-/** Other tabs of this app: asked to save their drafts now (simple sign-in, Sign out). */
-const DRAFTS_CHANNEL = "esmeworld-drafts";
-let channel: BroadcastChannel | null = null;
-function listenForFlush() {
-  if (channel || typeof BroadcastChannel === "undefined") return;
-  channel = new BroadcastChannel(DRAFTS_CHANNEL);
-  channel.onmessage = (e) => {
-    if (e.data === "flush") runHiddenFlushes();
-  };
-}
-function stopListening() {
-  if (hiddenFlushes.size > 0 || !channel) return;
-  channel.close();
-  channel = null;
-}
-
-/**
- * Saves every draft now: this tab's (awaited), and asks other open tabs to save theirs, giving
- * them `waitMs` (a technical wait, not motion). Used before Sign out seals the journal, so
- * words typed a moment ago in any tab are saved while the journal key is still there.
- */
-export async function flushDraftsEverywhere(waitMs = 600): Promise<void> {
-  await Promise.allSettled(runHiddenFlushes());
-  if (typeof BroadcastChannel === "undefined") return;
-  const c = new BroadcastChannel(DRAFTS_CHANNEL);
-  c.postMessage("flush");
-  c.close();
-  await new Promise((r) => setTimeout(r, waitMs));
-}
-
 /**
  * Calls `flush` when the page is hidden (app switched away, phone locked) or being unloaded:
  * a backgrounded phone app may be ended without any blur or unmount.
@@ -62,12 +32,10 @@ export function useHiddenFlush(flush: () => void): void {
     document.addEventListener("visibilitychange", onHidden);
     window.addEventListener("pagehide", onPageHide);
     hiddenFlushes.add(run);
-    listenForFlush();
     return () => {
       document.removeEventListener("visibilitychange", onHidden);
       window.removeEventListener("pagehide", onPageHide);
       hiddenFlushes.delete(run);
-      stopListening();
     };
   }, []);
 }

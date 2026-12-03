@@ -9,14 +9,14 @@ export const CAMERA_DENIED = "Allow the camera in Settings, or paste the code in
 export const NO_CAMERA = "The camera didn't start here. Paste the code instead.";
 export const NOT_PAIRING = "That isn't an Esmeworld pairing code.";
 export const SCANNER_FAILED = "Couldn't start the scanner. Paste the code instead.";
-export const CODE_FAILED = "Couldn't make a pairing code for this password.";
-export const TOO_LONG = "That password is too long for a pairing code.";
+export const CODE_FAILED = "Couldn't make a pairing code for this passphrase.";
+export const TOO_LONG = "That passphrase is too long for a pairing code.";
 /**
  * Placeholder copy (Esme may reword), 2026-11-17: under a code that sets up sync only (this
  * device has no copy of the journal's secret to put in it).
  */
 export const SYNC_ONLY_NOTE =
-  "This code sets up sync only. On the other device, your journal will ask for your password once. To bring the journal along now, hide this and type your password below.";
+  "This code sets up sync only. On the other device, your journal will ask for your passphrase once. To bring the journal along now, hide this and type your passphrase below.";
 
 /** How often a camera frame is read while scanning, in ms (a technical rate, not an animation). */
 const SCAN_EVERY_MS = 150;

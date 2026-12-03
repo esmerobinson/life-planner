@@ -184,7 +184,7 @@ describe("SyncController", () => {
     server.inject({ status: 401, body: { error: "unauthorized" } });
     started(controller);
     await vi.waitFor(() => expect(controller.getState().status).toBe("needs-passphrase"));
-    expect(controller.getState().message).toBe("Your password was not accepted. Sign in again to keep syncing.");
+    expect(controller.getState().message).toBe("The passphrase was not accepted. Enter it again to keep syncing.");
     await db.items.add(item("a"));
     timers.advance(SYNC_DEBOUNCE_MS + SYNC_INTERVAL_MS * 5);
     window.dispatchEvent(new Event("online"));

@@ -21,7 +21,7 @@ export function FooterLinks() {
       <NavLink to="/what-i-did">What I did</NavLink>{" "}
       <NavLink to="/reminders">Reminders</NavLink>{" "}
       <NavLink to="/backup">Backup</NavLink>{" "}
-      <NavLink to="/sync">{sync.status === "needs-passphrase" ? "Sync (sign in again)" : "Sync"}</NavLink>{" "}
+      <NavLink to="/sync">{sync.status === "needs-passphrase" ? "Sync (needs passphrase)" : "Sync"}</NavLink>{" "}
       <NavLink to="/bin">Bin</NavLink>
     </>
   );

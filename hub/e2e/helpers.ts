@@ -33,30 +33,3 @@ export async function openReadBackPart(page: Page, name: string): Promise<Locato
   await expect(part.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
   return part;
 }
-
-/**
- * Opens a fold (a <details> by its summary's words) if it is closed. Simple sign-in (1 Dec
- * 2026) folds the sync address under "Advanced", pairing codes under "Other ways to sign in" or
- * "Pair a device", and the journal's code under "Other ways to unlock".
- */
-export async function openFold(page: Page, summary: string): Promise<Locator> {
-  const fold = page.locator("details", { has: page.locator("summary", { hasText: new RegExp(`^${summary}$`) }) }).first();
-  await fold.waitFor();
-  if (!(await fold.evaluate((d) => (d as HTMLDetailsElement).open))) await fold.locator("summary").first().click();
-  return fold;
-}
-
-/**
- * Sync page, not signed in: types the sync address (under Advanced), a fictional username and
- * the password, then Sign in. Waits for nothing: callers wait for what they need.
- */
-export async function signInOnSyncPage(page: Page, address: string, password: string, username = "pretend.person@example.test") {
-  const form = page.getByRole("form", { name: "Sign in", exact: true });
-  await form.waitFor();
-  await openFold(page, "Advanced");
-  await form.getByLabel("Sync address").fill(address);
-  await expect(form.getByLabel("Sync address")).toHaveValue(address);
-  await form.getByLabel("Username").fill(username);
-  await form.getByLabel("Password", { exact: true }).fill(password);
-  await form.getByRole("button", { name: "Sign in" }).click();
-}

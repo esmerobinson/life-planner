@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openFold } from "./helpers";
 
 /* Changing the sync passphrase keeps the journal (bugs #3, #4; journal-rekey brief), in a real
    browser at 1280 and 390: a device whose journal was set up before the update saves the new
@@ -73,26 +72,22 @@ async function noSidewaysScroll(page: Page) {
 async function walkThrough(page: Page, prefix: string) {
   await preUpdateDevice(page);
   await page.goto("/sync");
-  // Change password (simple sign-in) wraps the old Sync page Save: logic unchanged. Fix round 1:
-  // the current password too, and the form goes only once the server took the new one.
-  const change = (await openFold(page, "Change password")).getByRole("form", { name: "Change password" });
-  await change.getByLabel("Current password").fill(OLD);
-  await change.getByLabel("New password").fill(NEW);
-  await change.getByRole("button", { name: "Change password" }).click();
-  const prompt = page.getByRole("region", { name: "Type your old password once" });
+  await page.getByLabel("Passphrase", { exact: true }).fill(NEW);
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  const prompt = page.getByRole("region", { name: "Type your old passphrase once" });
   await expect(prompt).toBeVisible({ timeout: 20_000 });
   await noSidewaysScroll(page);
   await shoot(page, `${prefix}-sync-old-passphrase`);
 
-  await prompt.getByLabel("Old password").fill(NEW);
+  await prompt.getByLabel("Old passphrase").fill(NEW);
   await prompt.getByRole("button", { name: "Save" }).click();
   await expect(prompt.getByRole("alert")).toContainText("try the one you first set the journal up with");
-  await expect(prompt.getByLabel("Old password")).toHaveValue("");
+  await expect(prompt.getByLabel("Old passphrase")).toHaveValue("");
   expect(await keywrapRows(page)).toBe(0);
 
-  await prompt.getByLabel("Old password").fill(OLD);
+  await prompt.getByLabel("Old passphrase").fill(OLD);
   await prompt.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Done. Your new password now opens your journal on your other devices too.")).toBeVisible();
+  await expect(page.getByText("Done. Your new passphrase now opens your journal on your other devices too.")).toBeVisible();
   await shoot(page, `${prefix}-sync-done`);
   await expect.poll(() => keywrapRows(page)).toBe(1);
 
@@ -100,7 +95,7 @@ async function walkThrough(page: Page, prefix: string) {
   await page.goto("/journal/morning");
   await expect(page.getByLabel("Today's morning page")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Unlock journal" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Type your old password once" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Type your old passphrase once" })).toHaveCount(0);
 }
 
 async function journalPrompt(page: Page, prefix: string) {
@@ -118,14 +113,14 @@ async function journalPrompt(page: Page, prefix: string) {
     { fresh: NEW, address: ADDRESS, token: newToken },
   );
   await page.goto("/journal/morning");
-  const prompt = page.getByRole("region", { name: "Type your old password once" });
+  const prompt = page.getByRole("region", { name: "Type your old passphrase once" });
   await expect(prompt).toBeVisible({ timeout: 20_000 }); // after the page's own sync
   await expect(page.getByLabel("Today's morning page")).toBeVisible(); // the journal is open under it
   await noSidewaysScroll(page);
   await shoot(page, `${prefix}-journal-old-passphrase`);
-  await prompt.getByLabel("Old password").fill(OLD);
+  await prompt.getByLabel("Old passphrase").fill(OLD);
   await prompt.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Done. Your new password now opens your journal on your other devices too.")).toBeVisible();
+  await expect(page.getByText("Done. Your new passphrase now opens your journal on your other devices too.")).toBeVisible();
   await expect.poll(() => keywrapRows(page)).toBe(1);
 }
 
@@ -138,8 +133,8 @@ async function unlockWording(page: Page, prefix: string) {
     await db.journal.put(await jkey.verifierRow(await jkey.keyFor(old)));
   }, OLD);
   await page.goto("/journal");
-  await expect(page.getByText("If you changed your password, your old one still works")).toBeVisible();
-  await page.getByLabel("Password", { exact: true }).fill(NEW);
+  await expect(page.getByText("If you changed the passphrase, your old one still works")).toBeVisible();
+  await page.getByLabel("Sync passphrase").fill(NEW);
   await page.getByRole("button", { name: "Unlock" }).click();
   await expect(page.getByRole("alert")).toContainText("If you've just changed it, type the new one first on a device where the journal is open");
   await noSidewaysScroll(page);
@@ -186,9 +181,9 @@ async function firstDeviceUnlock(page: Page, prefix: string) {
     { old: OLD, address: ADDRESS },
   );
   await page.goto("/journal");
-  await page.getByLabel("Password", { exact: true }).fill(OLD);
+  await page.getByLabel("Sync passphrase").fill(OLD);
   await page.getByRole("button", { name: "Unlock" }).click();
-  await expect(page.getByText("Checking your password with sync…")).toBeVisible();
+  await expect(page.getByText("Checking your passphrase with sync…")).toBeVisible();
   await noSidewaysScroll(page);
   await shoot(page, `${prefix}-first-device-checking`);
   // The page's own sync can't reach the made-up address: a sync that finishes now accepts it.
@@ -198,7 +193,7 @@ async function firstDeviceUnlock(page: Page, prefix: string) {
     await db.syncMeta.put({ key: "acceptedSeq", value: ((await db.syncMeta.get("acceptedSeq"))?.value ?? 0) + 1 });
   });
   await expect(page.getByText("Add your exercise cards")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText("Checking your password with sync…")).toHaveCount(0);
+  await expect(page.getByText("Checking your passphrase with sync…")).toHaveCount(0);
   const kinds = await page.evaluate(async () => {
     const at = (path: string): Promise<any> => import(/* @vite-ignore */ path);
     const { db } = await at("/src/data/db.ts");

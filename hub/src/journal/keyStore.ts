@@ -545,7 +545,6 @@ export async function confirmJournalKey(db: HubDB): Promise<JournalKeyState> {
   await settleVerifier(db); // a key just confirmed against a damaged verifier seals it afresh
   confirmed = await loadJournalKeyInfo(db);
   if (confirmed) {
-    await dropSealIfConfirmed(db);
     await writeAcceptedKeyWrap(db);
     await repairJournal(db);
     return "confirmed";
@@ -684,8 +683,6 @@ export async function giveOldPassphrase(db: HubDB, passphrase: string): Promise<
  * being typed. Its KEK waits as the pending wrap.
  */
 export async function saveJournalKeyFromSync(db: HubDB, passphrase: string): Promise<JournalKeyState> {
-  // A device signed out (sealed) is NOT restored here: Sign in reopens it only once the server
-  // has accepted the password (SyncPage, fix round 2c, FI1). Unlock reopens it locally.
   const [m, kek, token] = await Promise.all([fromPassphrase(passphrase), deriveKeyWrapKey(passphrase), deriveToken(passphrase)]);
   try {
     await storeCandidate(db, { ...m, kek }, token, "since-token-saved");
@@ -709,8 +706,6 @@ export type UnlockResult = "ok" | "checking" | "wrong" | "no-sync" | "sync-uncon
  */
 export async function unlockJournal(db: HubDB, passphrase: string): Promise<UnlockResult> {
   if (!passphrase) return "wrong";
-  // Signed out here with this password (fix round 2): the seal gives everything back.
-  if (await restoreSignedOutJournal(db, passphrase)) return "ok";
   const verifier = await db.journal.get(VERIFIER_ID);
   if (verifier) {
     let m: { jk: JournalKey; s: Uint8Array } | undefined = await fromPassphrase(passphrase);
@@ -877,161 +872,4 @@ export async function repairJournal(db: HubDB): Promise<number> {
     }
   }
   return fixed;
-}
-
-// ---- sign out seals the journal here (simple sign-in, fix round 2) -----------------------
-//
-// Sign out never destroys a journal key (re-review C1, RI1). With her password proven, this
-// device's copy of S (which IS the journal key's material) is sealed under a key made from that
-// password with a fresh salt, and only then are the usable keys removed. Unlock or Sign in on
-// this device with the same password opens the seal and puts everything back exactly as it was.
-// Retired keys are never removed (they only serve the repair pass, never to show anything, and
-// some photos may still need them). Without a proven password, or without S on this device (a
-// key from before the re-key update), nothing of the journal is touched.
-
-/** syncMeta: this device's journal secret, sealed with a key from her password (Sign out). */
-export const SIGNED_OUT_SEAL_META = "journalSignedOutSeal";
-/** The seal's key: PBKDF2-SHA256 of her password with its own fresh salt (same cost as the others). */
-export const SEAL_ITERATIONS = 200_000;
-const SEAL_SALT_BYTES = 16;
-const sealAad = (fp: string) => `signed-out-seal|${fp}`;
-
-interface SignedOutSeal extends Sealed {
-  v: 1;
-  salt: string;
-  fp: string;
-}
-
-function isSeal(v: unknown): v is SignedOutSeal {
-  const o = v as Partial<SignedOutSeal> | null;
-  return !!o && o.v === 1 && typeof o.salt === "string" && typeof o.fp === "string" && typeof o.iv === "string" && typeof o.ct === "string";
-}
-
-async function sealKeyFor(password: string, salt: Uint8Array): Promise<CryptoKey> {
-  const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(password.normalize("NFC")), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations: SEAL_ITERATIONS },
-    raw,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"],
-  );
-}
-
-export type SignOutJournal = "locked" | "not-open" | "unchecked" | "wrong" | "no-secret";
-
-/**
- * Sign out's journal step. "locked": sealed under the password, usable keys removed. "not-open":
- * no journal key here (any half-made candidate or pending wrap is dropped: they never sealed
- * anything, and typing the password makes them again). "unchecked": no password; nothing
- * touched. "wrong": not one that this device signs in with or that opens its journal; nothing
- * touched. "no-secret": proven, but
- * this device has no copy of S and the password can't give it (a key from before the re-key
- * update, its journal first made with another password); nothing touched.
- * Proof: the password gives this device's sync token (the one the server accepted), or the key
- * made from it the normal way opens the synced verifier, directly or through its keywrap row.
- */
-export async function sealJournalForSignOut(db: HubDB, password: string): Promise<SignOutJournal> {
-  const confirmed = await loadJournalKeyInfo(db);
-  if (!password) return "unchecked";
-  if (!confirmed) {
-    // Nothing to lock, but a password that isn't this device's (when there is one to compare)
-    // is still "wrong": the form then stays, and nothing changes.
-    const token = await meta<string>(db, "token");
-    if (token && (await deriveToken(password)) !== token) return "wrong";
-    await db.transaction("rw", db.syncMeta, async () => {
-      if (await loadJournalKeyInfo(db)) return;
-      await db.syncMeta.delete(JOURNAL_CANDIDATE_META);
-      await db.syncMeta.delete(JOURNAL_PENDING_WRAP_META);
-    });
-    return "not-open";
-  }
-  let s = await deviceSecret(db, confirmed);
-  try {
-    let proven = false;
-    const token = await meta<string>(db, "token");
-    if (token && (await meta<string>(db, ACCEPTED_TOKEN_META)) === token && (await deriveToken(password)) === token) proven = true;
-    if (!proven || !s) {
-      const verifier = await db.journal.get(VERIFIER_ID);
-      const m = await fromPassphrase(password);
-      let got: { jk: JournalKey; s: Uint8Array } | undefined = m.jk.fp === confirmed.fp ? m : (m.s.fill(0), undefined);
-      if (!got) {
-        const kek = await deriveKeyWrapKey(password);
-        const w = await openWrap(db, kek.key, kek.fp);
-        got = w && w.jk.fp === confirmed.fp ? w : (w?.s.fill(0), undefined);
-      }
-      if (got && (!verifier || (await verifierAccepts(got.jk, verifier)))) {
-        proven = true;
-        if (!s) s = got.s;
-        else got.s.fill(0);
-      } else got?.s.fill(0);
-    }
-    if (!proven) return "wrong";
-    if (!s) return "no-secret";
-    if ((await journalKeyFromSecret(s)).fp !== confirmed.fp) return "no-secret";
-    // A device copy of S kept now lets a waiting wrap for a newer password be written first.
-    if (!(await hasDeviceSecret(db, confirmed))) await keepDeviceSecret(db, confirmed, s).catch(() => false);
-    await writeAcceptedKeyWrap(db).catch(() => false);
-    const salt = crypto.getRandomValues(new Uint8Array(SEAL_SALT_BYTES));
-    const sealed = await sealBytes(await sealKeyFor(password, salt), s, sealAad(confirmed.fp));
-    const seal: SignedOutSeal = { v: 1, salt: toBase64(salt), fp: confirmed.fp, ...sealed };
-    return db.transaction("rw", db.syncMeta, async () => {
-      if ((await loadJournalKeyInfo(db))?.id !== confirmed.id) return "unchecked" as const; // changed meanwhile: touch nothing
-      await db.syncMeta.put({ key: SIGNED_OUT_SEAL_META, value: seal });
-      for (const k of [JOURNAL_KEY_META, JOURNAL_CANDIDATE_META, JOURNAL_PENDING_WRAP_META, JOURNAL_DEVICE_WRAP_META]) await db.syncMeta.delete(k);
-      return "locked" as const;
-    });
-  } finally {
-    s?.fill(0);
-  }
-}
-
-/** True when this device's journal was sealed by Sign out (Unlock / Sign in reopen it). */
-export async function journalSealedHere(db: HubDB): Promise<boolean> {
-  return isSeal(await meta(db, SIGNED_OUT_SEAL_META));
-}
-
-/**
- * Unlock and Sign in on a signed-out device: the password that sealed it opens the seal, and
- * the journal key comes back exactly as it was (with this device's own copy of S). False for
- * any other password (nothing changes). A seal left over once a key is confirmed some other way
- * (a pairing code, a password through its wrap) is dropped.
- */
-export async function restoreSignedOutJournal(db: HubDB, password: string): Promise<boolean> {
-  const seal = await meta<unknown>(db, SIGNED_OUT_SEAL_META);
-  if (!isSeal(seal) || !password) return false;
-  if (await loadJournalKeyInfo(db)) {
-    await dropSealIfConfirmed(db);
-    return false;
-  }
-  let s: Uint8Array;
-  try {
-    s = await openBytes(await sealKeyFor(password, fromBase64(seal.salt)), seal, sealAad(seal.fp));
-  } catch {
-    return false; // another password
-  }
-  try {
-    const jk = await journalKeyFromSecret(s);
-    if (jk.fp !== seal.fp) return false;
-    const deviceCopy = await sealForDevice(db, s, jk.fp);
-    const done = await db.transaction("rw", db.syncMeta, async () => {
-      if (await loadJournalKeyInfo(db)) return false;
-      await confirmIn(db, { ...jk, id: crypto.randomUUID(), s: deviceCopy });
-      await db.syncMeta.delete(SIGNED_OUT_SEAL_META);
-      await db.syncMeta.delete(JOURNAL_KEY_LOST_META);
-      return true;
-    });
-    if (done) await confirmJournalKey(db).catch(() => undefined); // the verifier, the repair pass
-    return done;
-  } finally {
-    s.fill(0);
-  }
-}
-
-/** Drops a Sign out seal once a key for that journal is confirmed here again. */
-async function dropSealIfConfirmed(db: HubDB): Promise<void> {
-  await db.transaction("rw", db.syncMeta, async () => {
-    const seal = await meta<unknown>(db, SIGNED_OUT_SEAL_META);
-    if (isSeal(seal) && (await loadJournalKeyInfo(db))?.fp === seal.fp) await db.syncMeta.delete(SIGNED_OUT_SEAL_META);
-  });
 }

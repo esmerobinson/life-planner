@@ -11,7 +11,6 @@ import { InboxPage } from "./ui/InboxPage";
 import { BinPage } from "./ui/BinPage";
 import { SortPage } from "./ui/SortPage";
 import { SyncPage } from "./ui/SyncPage";
-import { SignInGate } from "./ui/SignInGate";
 import { RemindersPage } from "./ui/RemindersPage";
 import { RepeatingPage } from "./ui/RepeatingPage";
 import { VisionPage } from "./ui/VisionPage";
@@ -80,10 +79,7 @@ function BackupRoute() {
 export default function App() {
   return (
     <BrowserRouter>
-      {/* A device that isn't set up shows Sign in first (simple sign-in, 1 Dec 2026). */}
-      <SignInGate>
-        <AppRoutes />
-      </SignInGate>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

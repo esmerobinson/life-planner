@@ -6,13 +6,13 @@ import { useDbChanges } from "./useJournalKey";
 // Placeholder wording (Esme may reword; journal-rekey report lists it). Shown once, on the
 // Sync page and on the Journal, when sync has accepted a new passphrase but this device's
 // journal key was set up before the re-key update, so it can't carry the journal over by itself.
-export const OLD_PASSPHRASE_HEADING = "Type your old password once";
+export const OLD_PASSPHRASE_HEADING = "Type your old passphrase once";
 export const OLD_PASSPHRASE_LINE =
-  "Sync now uses your new password. So that the new one also opens your journal on your other devices, type your old password here once.";
-export const OLD_PASSPHRASE_LABEL = "Old password";
+  "Sync now uses your new passphrase. So that the new one also opens your journal on your other devices, type your old passphrase here once.";
+export const OLD_PASSPHRASE_LABEL = "Old passphrase";
 export const OLD_PASSPHRASE_WRONG =
-  "That password doesn't open your journal. If you've changed it more than once, try the one you first set the journal up with.";
-export const OLD_PASSPHRASE_DONE = "Done. Your new password now opens your journal on your other devices too.";
+  "That passphrase doesn't open your journal. If you've changed it more than once, try the one you first set the journal up with.";
+export const OLD_PASSPHRASE_DONE = "Done. Your new passphrase now opens your journal on your other devices too.";
 const FAILED = "That didn't work. Try again.";
 
 /** Whether this device should ask for the old passphrase, re-checked whenever the database changes. */

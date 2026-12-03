@@ -6,17 +6,6 @@ import { defineConfig } from "@playwright/test";
 const devPort = Number(process.env.E2E_DEV_PORT ?? 5173);
 const previewPort = Number(process.env.E2E_PREVIEW_PORT ?? 4173);
 
-/** Fresh contexts that have chosen "Use without signing in" on these local origins. */
-export function skipSignIn(ports: number[]) {
-  return {
-    cookies: [],
-    origins: ports.map((port) => ({
-      origin: `http://127.0.0.1:${port}`,
-      localStorage: [{ name: "esmeworld.signInSkipped", value: "1" }],
-    })),
-  };
-}
-
 // Real-browser tests on the installed Chrome (no browser download). Each test gets a
 // fresh browser context, so its IndexedDB is empty and never touches real data.
 export default defineConfig({
@@ -26,10 +15,6 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${devPort}`,
     channel: "chrome",
-    // Simple sign-in (1 Dec 2026): a device that isn't set up opens on the Sign in screen. These
-    // tests are about the app itself, so each fresh context has chosen "Use without signing in"
-    // (sync/account.ts). e2e/simple-signin.spec.ts clears this to test the screen.
-    storageState: skipSignIn([devPort, previewPort]),
   },
   webServer: [
     {
