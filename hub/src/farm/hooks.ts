@@ -1,6 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { MOTION_PREF_EVENT, reducedMotion } from "./motion";
-import { canDraw } from "./sprites";
 
 /** A field she types into (the earned moment never interrupts typing). */
 export function isTypingTarget(el: Element | null): boolean {
@@ -67,7 +66,7 @@ export function useTicker(ms: number, on = true): number {
   const [tick, setTick] = useState(0);
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (!on || reduced || !canDraw()) return;
+    if (!on || reduced || /jsdom/i.test(navigator.userAgent)) return;
     const t = setInterval(() => {
       if (document.visibilityState !== "hidden" && document.hasFocus()) setTick((n) => n + 1);
     }, ms);

@@ -1,0 +1,157 @@
+/* The Stickers page (2026-12-03; StickersPage.tsx). Colours are app tokens, or the sidebar tile
+   colours the stickers borrow (stickerLabels.ts). Builder's calls, not yet seen by Esme: the
+   sticker's drawing (a sand rim with the menus' navy shadow at 25%, the tile-colour face, a thin
+   inner ring, words in --text), the 120px sticker, the grid's 136px minimum cell (it fills the
+   width: "no blank space"), the dashed outline for a sticker still to earn, and the chips' places. */
+
+.stickers-page > h1 {
+  margin-top: 0;
+}
+.stickers-total {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--gap-section);
+}
+.stickers-total p {
+  margin: 0;
+}
+.stickers-note {
+  color: var(--sage);
+  font-size: 13px;
+  margin: calc(-1 * var(--space-5)) 0 var(--gap-section);
+}
+
+.stickers-group {
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  padding: var(--pad-card);
+  margin-bottom: var(--gap-section);
+}
+.stickers-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.stickers-group-head h2 {
+  margin: 0;
+}
+.stickers-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage);
+}
+.stickers-blurb {
+  margin: var(--space-1) 0 var(--gap-stack);
+  font-size: 13px;
+  color: var(--sage);
+}
+
+.stickers-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: var(--space-4) var(--space-3);
+}
+.sticker-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.sticker-art {
+  position: relative;
+  width: 120px;
+}
+.fruit-sticker {
+  display: block;
+  width: 120px;
+  height: 96px;
+  overflow: visible;
+}
+.sticker-caption {
+  margin: var(--space-1) 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--sage);
+}
+.sticker-cell.is-earned .sticker-caption {
+  color: var(--text);
+}
+
+/* The drawing. Still to earn: a dashed outline only, its words faint. */
+.fs-rim {
+  fill: none;
+}
+.fs-face {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  opacity: 0.55;
+}
+.fs-ring {
+  fill: none;
+  stroke: none;
+}
+.fruit-sticker text {
+  fill: var(--sage);
+  opacity: 0.7;
+  font-family: inherit;
+}
+.fs-top {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.fs-big {
+  font-weight: 800;
+}
+.fs-unit {
+  font-size: 10px;
+  font-weight: 600;
+}
+.fs-code {
+  font-size: 7px;
+  letter-spacing: 0.06em;
+}
+
+/* Earned: stuck on. */
+.is-earned .fruit-sticker {
+  filter: drop-shadow(0 1px 1.5px rgb(45 63 131 / 25%));
+}
+.is-earned .fs-rim {
+  fill: var(--panel);
+  stroke: var(--track);
+  stroke-width: 1;
+}
+.is-earned .fs-face {
+  stroke: none;
+  opacity: 1;
+}
+.is-earned .fs-ring {
+  stroke: var(--text);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.is-earned .fruit-sticker text {
+  fill: var(--text);
+  opacity: 1;
+}
+
+.sticker-new,
+.sticker-times {
+  position: absolute;
+  font-weight: 700;
+  background: var(--track);
+}
+.sticker-new {
+  top: -4px;
+  right: -6px;
+}
+.sticker-times {
+  bottom: 0;
+  right: -6px;
+}

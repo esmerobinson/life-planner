@@ -241,7 +241,7 @@ export function hintFor(s: Sticker): string {
     case "weekly-reviews": return `${plural(at, "weekly review")}${later}`;
     case "monthly-reviews": return `${plural(at, "monthly review")}${later}`;
     case "reading-books": return `${plural(at, "book")} from the reading list finished`;
-    case "started": return "Opening the farm";
+    case "started": return "Your first day of stickers";
     case "returns":
       return at === 1 ? "Coming back after a few days away" : at === 3 ? "Coming back a third time" : "Coming back a fifth time";
     case "late-ticks": return "Ticking something off after its due date";

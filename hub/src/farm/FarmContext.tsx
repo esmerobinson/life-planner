@@ -48,8 +48,6 @@ export interface FarmView {
   place: (sticker: string) => Promise<void>;
   markArrived: (c: CharacterId) => Promise<void>;
   setOutfit: (c: CharacterId, item: string | null) => Promise<void>;
-  /** She opened an area of Esme's Rio. */
-  markVisited: (area: string) => Promise<void>;
   /** She hid a placed sticker from its scene (true) or showed it again (false); never deleted. */
   setHidden: (sticker: string, hidden: boolean) => Promise<void>;
   /** She moved a placed sticker to another slot of its scene. */
@@ -239,7 +237,6 @@ function FarmEngine({ items: listItems, goals, today, onView }: { items: Item[];
       place: (k) => repo.placeSticker(k, today),
       markArrived: (ch) => repo.markArrived(ch, today),
       setOutfit: repo.setOutfit,
-      markVisited: (area) => repo.markVisited(area, today),
       setHidden: (k, hidden) => repo.setHidden(k, hidden, today),
       moveTo: (k, slot) => repo.moveSticker(k, slot, today),
     }),
