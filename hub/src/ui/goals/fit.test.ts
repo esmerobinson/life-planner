@@ -70,6 +70,12 @@ describe("the phone's slim card rules are not overridden (review N2)", () => {
     expect(css).not.toMatch(/@container gv2card \(max-height: (560|440|360|300|230)px\)/);
   });
 
+  it("fix round 4: a shelf takes its content's height, so it can't use size containment (that makes an auto height 0) or hide strip parts by height", () => {
+    const shelf = css.slice(css.indexOf(".gv2-shelf {"), css.indexOf("}", css.indexOf(".gv2-shelf {")));
+    expect(shelf).not.toMatch(/container:[^;]*\/\s*size/);
+    expect(css).not.toMatch(/@container gv2shelf/);
+  });
+
   it("on the phone the shelves take only their own height", () => {
     expect(css).toMatch(/\.gv2\.is-phone \.gv2-shelves \{\s*flex: none;/);
   });

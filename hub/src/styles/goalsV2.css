@@ -380,7 +380,8 @@
 }
 
 .gv2-shelf {
-  container: gv2shelf / size;
+  /* No size containment: a shelf is as tall as its strips (fix round 4: with it, an auto height was 0
+     and the strips' deadline chips were hidden at desktop). "+N more" is measured instead. */
   background: var(--panel);
   border-radius: var(--radius-panel);
   padding: 12px; /* mockup */
@@ -461,12 +462,7 @@
   font-size: 12px;
 }
 
-/* Strips shrink to title and status word before anything is hidden. */
-@container gv2shelf (max-height: 170px) {
-  .gv2-strip .progress-bar,
-  .gv2-strip-foot,
-  .gv2-strip .gv2-muted { display: none; }
-}
+
 
 .gv2-more {
   align-self: flex-start;

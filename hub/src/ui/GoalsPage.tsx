@@ -39,6 +39,7 @@ import { ChangeFocusSheet, GoalListSheet, InactiveSheet, LinkSheet, NewGoalSheet
 import { useGoalsModel } from "./goals/useGoalsModel";
 import { GOAL_WORDS } from "./goals/words";
 import { ShellContext } from "./shellContext";
+import { usePanel } from "./panelContext";
 import { usePhone } from "./usePhone";
 
 /**
@@ -122,6 +123,13 @@ export function GoalsPage({ today }: { today: ISODate }) {
   }, [refresh, shell]);
   const openLink = useCallback((g: { id: string }, linkKind?: LinkKind, needStep?: boolean) => setOpen({ kind: "link", goalId: g.id, linkKind, needStep }), []);
   const actions = useGoalActions(today, saved, openLink);
+  // Opening a goal from a list sheet (Inactive goals, "+N more") closes the sheet, so the goal's
+  // panel is never left underneath it (fix round 4: its Delete couldn't be reached).
+  const panel = usePanel();
+  const openId = panel?.openId ?? null;
+  useEffect(() => {
+    if (openId && goals.some((g) => g.id === openId)) setOpen((o) => (o && (o.kind === "inactive" || o.kind === "list") ? null : o));
+  }, [openId, goals]);
   // Setup opens by itself ONCE, ever (synced), and only when it can run: her goals file is in and
   // this session's sync is done (review I3, I4). After that only the quiet "Finish setting up" link.
   useEffect(() => {

@@ -118,15 +118,14 @@ export function AppShell() {
     await refresh();
     setVersion((v) => v + 1);
     // Goals v2 (design 4.7): the start month and Journal links from "counts from"; same gate,
-    // idempotent. After the refresh, so nothing waits on it; views re-read only if it wrote.
-    const wrote = await migrateGoalsV2(todayISO()).catch((e: unknown) => {
-      console.warn("Goals v2 migration did not run:", e);
-      return 0;
-    });
-    if (wrote > 0) {
-      await refresh();
-      setVersion((v) => v + 1);
-    }
+    // idempotent. Never awaited (fix round 4): a change's own refresh must not wait on it (a habit's
+    // repeat editor closed late); views re-read only if it wrote.
+    void migrateGoalsV2(todayISO()).then(
+      (wrote) => {
+        if (wrote > 0) void refresh().then(() => setVersion((v) => v + 1));
+      },
+      (e: unknown) => console.warn("Goals v2 migration did not run:", e),
+    );
   }, [refresh]);
 
   useEffect(() => {
