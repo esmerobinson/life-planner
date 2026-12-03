@@ -1,0 +1,56 @@
+{
+  "fi-la#i-had-it": {
+    "key": "fi-la#i-had-it",
+    "kind": "verb",
+    "lemma": "fazer + a",
+    "gloss": "I had it (made)",
+    "note": "Pronouns attached after the verb sound very 1800s. Today: 'mandei construí-la' or, in speech, 'mandei construir ela'.",
+    "verb": {
+      "form": "fiz + a → fi-la: the z drops and the pronoun 'a' becomes 'la'. 'fi-la construir' = I had it built.",
+      "use": "Fazer is irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram; future subjunctive fizer ('se eu fizer'). When the pronoun o/a joins a form ending in -z, -s or -r, the letter drops and o/a becomes lo/la: fiz + a → fi-la.",
+      "ex": [
+        ["Fiz o jantar.","I made dinner."],
+        ["Mandei construir uma casa.","I had a house built (modern way to say 'fi-la construir')."],
+        ["Se você fizer isso, me avisa.","If you do that, let me know (fizer: future subjunctive)."]
+      ]
+    },
+    "modern": {
+      "line": "A casa em que moro é minha; mandei construí-la especialmente… (in speech: mandei construir ela)",
+      "how": "Mandar + infinitive = to have something done (lit. 'to order to do'). Spoken Brazilian puts pronouns before the verb or uses ele/ela as objects: mandei fazer, eu a vi → eu vi ela. Written Brazilian keeps -la/-lo after an infinitive (construí-la), but almost never after a conjugated verb as in fi-la.",
+      "ex": [
+        ["Mandei fazer um vestido.","I had a dress made."],
+        ["Mandei consertar o carro.","I had the car fixed."],
+        ["Vi ela ontem.","I saw her yesterday (spoken)."]
+      ],
+      "left": "Fazer + infinitive still means 'to make someone do': Ele me fez rir = He made me laugh. It's the 'have something done' sense that moved to mandar."
+    }
+  },
+  "fiz#i-made": {
+    "key": "fiz#i-made",
+    "kind": "verb",
+    "lemma": "fazer",
+    "gloss": "I made · I gave",
+    "verb": {
+      "form": "pretérito perfeito · eu. Fazer is irregular: fiz, fez, fizemos, fizeram.",
+      "use": "See fi-la: fazer is very irregular (faço, fiz, fez, fizer, fizesse). Fazer + noun often = 'to give / to do': fazer uma pergunta (ask a question).",
+      "ex": [["Fiz uma pergunta.","I asked a question."],["O que você fez ontem?","What did you do yesterday?"]]
+    }
+  },
+  "flores#flowers": {"key":"flores#flowers","kind":"word","lemma":"flor","gloss":"flowers"},
+  "figuras#figures": {"key":"figuras#figures","kind":"word","lemma":"figura","gloss":"figures"},
+  "fomos#we-went": {
+    "key": "fomos#we-went",
+    "kind": "verb",
+    "lemma": "ir (or ser)",
+    "gloss": "we went · we moved",
+    "verb": {
+      "form": "pretérito perfeito · nós. Ir and ser share this tense: fomos = 'we went' or 'we were'. Context decides; here it's ir.",
+      "use": "Ir and ser share the whole pretérito: fui, foi, fomos, foram, and future subjunctive (for, formos). Look at what follows: a place (para, a) means ir; a description means ser.",
+      "ex": [
+        ["Fomos à praia.","We went to the beach (ir)."],
+        ["Fomos felizes ali.","We were happy there (ser)."],
+        ["Quando formos ao Rio…","When we go to Rio… (future subjunctive)"]
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "passar-a#move-on": {
+    "key": "passar-a#move-on",
+    "kind": "common",
+    "lemma": "passar a + infinitive",
+    "gloss": "to move on to (doing)",
+    "info": "'passo a escrever' = I move on to writing. A useful pattern: 'passou a trabalhar aqui' = he started working here."
+  },
+  "para#to": {
+    "key": "para#to",
+    "kind": "common",
+    "lemma": "para",
+    "gloss": "to · for",
+    "info": "'fomos para a casa' = we went (moved) to the house.",
+    "note": "Spoken Brazilian shortens it to 'pra'."
+  },
+  "porém#however": {
+    "key": "porém#however",
+    "kind": "common",
+    "lemma": "porém",
+    "gloss": "however · though",
+    "note": "Still used, but mainly in writing; in speech 'mas'."
+  },
+  "passo#i-move-on": {
+    "key": "passo#i-move-on",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "I move on",
+    "verb": {
+      "form": "presente · eu. With 'a' + infinitive: to move on to doing something.",
+      "use": "Passar a + infinitive = to move on to / to start doing (and keep doing). Passar on its own = to pass, to spend (time), to iron.",
+      "ex": [
+        ["Passo a escrever o livro.","I move on to writing the book."],
+        ["Ela passou a trabalhar em casa.","She started working from home."],
+        ["Passei o dia na praia.","I spent the day at the beach."]
+      ]
+    }
+  },
+  "põem#put": {
+    "key": "põem#put",
+    "kind": "verb",
+    "lemma": "pôr",
+    "gloss": "(they) put",
+    "verb": {
+      "form": "presente · eles/elas. Pôr is irregular: ponho, põe, pomos, põem.",
+      "use": "Pôr is very irregular, and its forms look unlike the infinitive, so you see pôr itself less than its forms: põe (puts), pôs (put, past), punha (used to put), pusesse (if… put), and puser: future subjunctive, used after se / quando / assim que for something that may happen ('se eu puser' = if I put). Brazilians often say 'colocar' instead of pôr in speech.",
+      "ex": [
+        ["Onde você pôs a chave?","Where did you put the key?"],
+        [
+          "Se você puser sal demais, estraga.",
+          "If you put in too much salt, it'll be ruined. (puser: future subjunctive after 'se')"
+        ],
+        ["Ela põe a mesa todo dia.","She sets the table every day."]
+      ]
+    }
+  },
+  "própria#own": {
+    "key": "própria#own",
+    "kind": "word",
+    "lemma": "próprio",
+    "gloss": "(my) own",
+    "info": "'é própria' = it is my own (I own it, not rented).",
+    "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  },
+  "particular#personal": {"key":"particular#personal","kind":"word","lemma":"particular","gloss":"personal · private · peculiar"},
+  "pintor#painter": {"key":"pintor#painter","kind":"word","lemma":"pintor","gloss":"painter"},
+  "prédio#building": {
+    "key": "prédio#building",
+    "kind": "word",
+    "lemma": "prédio",
+    "gloss": "building",
+    "note": "Today 'prédio' almost always means a block of flats."
+  },
+  "principal#main": {"key":"principal#main","kind":"word","lemma":"principal","gloss":"main"},
+  "pintura#painting": {"key":"pintura#painting","kind":"word","lemma":"pintura","gloss":"painting"},
+  "paredes#walls": {"key":"paredes#walls","kind":"word","lemma":"parede","gloss":"walls"},
+  "pássaros#birds": {"key":"pássaros#birds","kind":"word","lemma":"pássaro","gloss":"birds"},
+  "personagens#characters": {"key":"personagens#characters","kind":"word","lemma":"personagem","gloss":"characters · figures"},
+  "pinturas#paintings": {"key":"pinturas#paintings","kind":"word","lemma":"pintura","gloss":"paintings"},
+  "parecido#alike": {"key":"parecido#alike","kind":"word","lemma":"parecido","gloss":"alike · similar"},
+  "poço#well": {"key":"poço#well","kind":"word","lemma":"poço","gloss":"well"},
+  "pacata#quiet": {
+    "key": "pacata#quiet",
+    "kind": "word",
+    "lemma": "pacato",
+    "gloss": "quiet · peaceful",
+    "note": "Still used: 'uma cidade pacata'."
+  },
+  "por-baixo#phrase": {"key":"por-baixo#phrase","kind":"phrase","lemma":"por baixo","gloss":"underneath"}
+}

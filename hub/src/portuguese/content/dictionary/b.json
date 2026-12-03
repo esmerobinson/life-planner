@@ -1,0 +1,18 @@
+{
+  "bem#well": {"key":"bem#well","kind":"common","lemma":"bem","gloss":"well"},
+  "bastantes#quite-a-few": {
+    "key": "bastantes#quite-a-few",
+    "kind": "word",
+    "lemma": "bastante",
+    "gloss": "quite a few · many",
+    "info": "Agrees in the plural here (bastantes anos).",
+    "note": "Today it usually stays singular as an adverb ('bastante tempo') or you say 'muitos anos'.",
+    "modern": {
+      "line": "Um dia, há muitos anos…",
+      "how": "Muitos/muitas agree with the noun: muitos anos, muitas vezes. Bastante today is usually an adverb that never changes: estudei bastante (I studied quite a lot), bastante tempo.",
+      "ex": [["Faz muitos anos.","It's been many years."],["Ela fala bastante.","She talks quite a lot."]],
+      "left": "Plural bastantes is still correct in formal writing, just rare in speech."
+    }
+  },
+  "bicos#beaks": {"key":"bicos#beaks","kind":"word","lemma":"bico","gloss":"beaks"}
+}
