@@ -36,9 +36,16 @@ async function seed(page: Page) {
         { kind: "task", title: "Blender pretend project", areaId: "art", priority: 2, notes: "Reference folder: market photos from the pretend trip" },
         made,
       );
-      // Enough rows to feel a real list (about 1,000), none matching "market".
-      const many = Array.from({ length: 1000 }, (_, i) => ({ kind: "task", title: `Pretend errand ${i}`, areaId: "admin", priority: 3 }));
-      for (const m of many) await repo.createItem(m, made);
+      // Enough rows to feel a real list (about 1,000), none matching "market". One bulk write (one
+      // transaction, one refresh of the open page): 1,000 single adds took ~25 s on a busy machine
+      // and timed the setup out (housekeeping 1 Dec). Shaped as createItem makes them.
+      const { db } = await at("/src/data/db.ts");
+      const ids = await at("/src/domain/ids.ts");
+      const many = Array.from({ length: 1000 }, (_, i) => ({
+        kind: "task", title: `Pretend errand ${i}`, areaId: "admin", priority: 3,
+        id: ids.newId(), status: "open", links: [], createdAt: made, touchedAt: made,
+      }));
+      await db.items.bulkAdd(many);
     },
     { made, due },
   );
@@ -76,7 +83,8 @@ async function unlockedJournal(page: Page) {
 
 for (const width of [1280, 390]) {
   test.describe(`search at ${width}px`, () => {
-    // Seeding plus typing runs ~25 s on a busy machine: give it room (Testing, 2026-11-05).
+    // Seeding plus typing ran ~25 s on a busy machine (Testing, 2026-11-05); the 1,000 rows are now
+    // one bulk write, the room is kept for the typing and the journal unlock.
     test.describe.configure({ timeout: 60_000 });
     test.use({ viewport: { width, height: width === 390 ? 844 : 900 } });
 

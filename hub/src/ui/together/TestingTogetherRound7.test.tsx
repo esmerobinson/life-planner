@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { exportBackup, restoreBackup } from "../../data/backup";
@@ -18,6 +19,7 @@ import { TOGETHER_WORDS as W } from "./wording";
 // Tests named "BUG:" fail on together-link @c871add.
 
 beforeEach(emptyDb);
+afterEach(() => vi.useRealTimers());
 
 const DAY = "2026-11-04";
 const MAC = "device-pretend-mac-01";
@@ -58,6 +60,21 @@ describe("#65: the restore line in the Together box, after a real Replace", () =
     const c = clock("2026-11-06T09:00:00");
     const fake = fakeTogether(c);
     const runner = new TogetherRunner((o) => sendToTogether({ fetch: fake.fetch, now: c.now, retryRefused: o.retryRefused }));
+    // Each Send now press is awaited to its end (the button reads "Sending…" until then, so a
+    // press in that time found no "Send now": the load flake, housekeeping 1 Dec).
+    const runs: Promise<unknown>[] = [];
+    const send = runner.sendNow.bind(runner);
+    runner.sendNow = () => {
+      const p = send();
+      runs.push(p);
+      return p;
+    };
+    const pressSendNow = async () => {
+      const n = runs.length;
+      await userEvent.click(await screen.findByRole("button", { name: W.sendNow }));
+      expect(runs).toHaveLength(n + 1);
+      await runs[n];
+    };
     render(<TogetherBox runner={runner} fetchFn={fake.fetch} />);
     const form = screen.getByRole("form", { name: "Sign in to Together" });
     await userEvent.type(within(form).getByLabelText(W.address), fake.url);
@@ -67,14 +84,16 @@ describe("#65: the restore line in the Together box, after a real Replace", () =
     await userEvent.click(within(form).getByRole("button", { name: W.signIn }));
     await screen.findByText(W.copying);
     await journalDay("2026-11-06", { exercise: true });
-    await userEvent.click(screen.getByRole("button", { name: W.sendNow }));
-    await waitFor(async () => expect((await readSent(db))?.lastSentAt).toBeDefined());
+    await pressSendNow();
+    expect((await readSent(db))?.lastSentAt).toBeDefined();
     expect(screen.queryByText(W.restoreWaiting)).toBeNull();
     await restoreBackup(JSON.parse(JSON.stringify(await exportBackup("2026-11-06"))), "replace");
-    await userEvent.click(screen.getByRole("button", { name: W.sendNow }));
+    await pressSendNow();
+    expect((await readSent(db))?.waitingRestore).toBe(true);
     expect(await screen.findByText(W.restoreWaiting)).toBeInTheDocument();
     c.advance(24 * 3_600_000);
-    await userEvent.click(screen.getByRole("button", { name: W.sendNow }));
+    await pressSendNow();
+    expect((await readSent(db))?.waitingRestore).toBeFalsy();
     await waitFor(() => expect(screen.queryByText(W.restoreWaiting)).toBeNull());
   });
 
@@ -98,8 +117,20 @@ describe("#65: the restore line in the Together box, after a real Replace", () =
     await runner.sendNow(); // she presses Send now once: the line appears
     expect((await readSent(db))!.waitingRestore).toBe(true);
     c.advance(25 * 3_600_000); // a day and more passes, app open, sync still off
+    // The runner's own once-a-minute limit runs on the device clock: a day passes there too (else
+    // a start-up check that happened to land after the first send blocked this one: load flake).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(Date.now() + 25 * 3_600_000);
+    // Wait for that run itself to end, not a clock (it was a fixed 50 ms).
+    const ended = new Promise<void>((resolve) => {
+      const off = runner.subscribe(() => {
+        if (runner.getState().running) return;
+        off();
+        resolve();
+      });
+    });
     listener();
-    await new Promise((r) => setTimeout(r, 50));
+    await ended;
     stop();
     expect(fake.requests.some((r) => r.body.includes("Pretend exercise answer")), "answers went after the 24 h without Send now").toBe(true);
   });

@@ -137,15 +137,21 @@ export function sessionsIn(it: Item, month: string): number {
 
 /**
  * Home's Habits tab (Esme, 25 Nov 2026: "an easy tab in home"): every active habit (open, sorted
- * out of the Inbox), in the order given. `today`: the ones planned for today, and any ticked today
- * on another day (as Today keeps them); `otherDays`: the rest, on their own days this week.
- * `flexible`: the slot for "N times a week, any day" habits (branch flex-habits), which have no
- * fixed days; empty until that kind exists, and its own test belongs with it.
+ * out of the Inbox), in the order given. `today`: habits on set days planned for today, and any
+ * ticked today on another day (as Today keeps them); `otherDays`: the rest, on their own days this
+ * week. `flexible` ("Any day this week"): the "N times a week, any day" habits until the week is
+ * met, and one ticked today (so a tick never moves it to another group). A flexible habit met on
+ * an earlier day this week is off Today until Monday, so it is with the other days.
  */
 export function habitGroups(items: Item[], today: ISODate): { today: Item[]; otherDays: Item[]; flexible: Item[] } {
   const active = items.filter((it) => isHabit(it) && it.status === "open" && it.areaId !== "inbox");
-  const isToday = (it: Item) => it.recur!.includes(weekdayOf(today)) || doneToday(it, today);
-  return { today: active.filter(isToday), otherDays: active.filter((it) => !isToday(it)), flexible: [] };
+  const anyDay = (it: Item) => isFlexible(it) && (doneToday(it, today) || !weekProgress(it, today)!.met);
+  const isToday = (it: Item) => !isFlexible(it) && (it.recur!.includes(weekdayOf(today)) || doneToday(it, today));
+  return {
+    today: active.filter(isToday),
+    otherDays: active.filter((it) => !isToday(it) && !anyDay(it)),
+    flexible: active.filter(anyDay),
+  };
 }
 
 const ORDER: Weekday[] =["mon", "tue", "wed", "thu", "fri", "sat", "sun"];

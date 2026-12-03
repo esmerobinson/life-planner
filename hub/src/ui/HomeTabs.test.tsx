@@ -217,6 +217,53 @@ describe("Habits", () => {
     expect(screen.queryByRole("dialog", { name: "What did you do?" })).toBeNull();
   });
 
+  // Housekeeping 1 Dec: "N times a week, any day" habits go under Any day this week until the
+  // week is met (they used to land under Today, and Any day this week stayed empty).
+  it("N a week: under Any day this week (ticking there) until the week is met; met earlier: with the other days", async () => {
+    await db.items.bulkPut([
+      todo("walk", { areaId: "body", recur: [...EVERY] }),
+      todo("paint", { areaId: "art", recur: [...EVERY], perWeek: 2 }),
+      todo("swim", { areaId: "body", recur: [...EVERY], perWeek: 1, doneDates: ["2026-11-23"] }),
+    ]);
+    renderApp("/", TODAY);
+    await openTab("Habits");
+    const panel = screen.getByRole("tabpanel", { name: "Habits" });
+    const anyDay = await within(panel).findByRole("list", { name: "Any day this week" });
+    const todays = within(panel).getByRole("list", { name: "Today" });
+    const others = within(panel).getByRole("list", { name: "Other days this week" });
+    expect(within(anyDay).getByText("Pretend paint")).toBeInTheDocument();
+    expect(within(todays).queryByText("Pretend paint")).toBeNull();
+    expect(within(todays).getByText("Pretend walk")).toBeInTheDocument();
+    expect(within(others).getByText("Pretend swim")).toBeInTheDocument();
+    // Ticking it there: it stays there, ticked (the week is not met yet: 1 of 2).
+    await userEvent.click(within(anyDay).getByRole("checkbox", { name: "Mark done: Pretend paint" }));
+    await waitFor(async () => expect((await db.items.get("paint"))!.doneDates).toEqual([TODAY]));
+    expect(await within(anyDay).findByText(/1 of 2 this week/)).toBeInTheDocument();
+  });
+
+  it("a habit in Today's routine is still listed, and says In your routine", async () => {
+    await db.prefs.clear();
+    await db.prefs.bulkPut([
+      { id: "routine-autolinked", updatedAt: 1 },
+      { id: "routine-step:sbreathe", title: "Pretend breathe", order: 20, habitId: "breathe" },
+      { id: "routine-step:spaint", title: "Pretend paint", order: 21, habitId: "paint" },
+    ] as never);
+    await db.items.bulkPut([
+      todo("breathe", { areaId: "body", recur: [...EVERY] }),
+      todo("paint", { areaId: "art", recur: [...EVERY], perWeek: 2 }),
+      todo("sketch", { areaId: "art", recur: [...EVERY] }),
+    ]);
+    renderApp("/", TODAY);
+    await openTab("Habits");
+    const panel = screen.getByRole("tabpanel", { name: "Habits" });
+    const todays = await within(panel).findByRole("list", { name: "Today" });
+    const anyDay = within(panel).getByRole("list", { name: "Any day this week" });
+    const strip = (list: HTMLElement, t: string) => within(list).getByText(t).closest("li")!;
+    await waitFor(() => expect(strip(todays, "Pretend breathe")).toHaveTextContent("In your routine"));
+    expect(strip(anyDay, "Pretend paint")).toHaveTextContent("In your routine");
+    expect(strip(todays, "Pretend sketch")).not.toHaveTextContent("In your routine");
+  });
+
   it("with no habits, a calm line", async () => {
     renderApp("/", TODAY);
     await openTab("Habits");
