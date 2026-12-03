@@ -313,7 +313,8 @@ describe("I3: a saved tick is checked against Together before it goes", () => {
     c.advance(60_000);
     await tickItem(await itemIdFor(X), today(c));
     fake.inject({ networkError: true, when: (r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?") });
-    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    expect(await run(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     c.advance(60_000);
     fake.tickInTogether(X, ME);
     clear(fake);
@@ -424,7 +425,8 @@ describe("I4: only her own ticks on this device go, and never an out-of-date one
     c.advance(60_000);
     await tickItem(await itemIdFor(X), today(c));
     fake.inject({ networkError: true, when: (r) => r.method === "GET" && r.url.includes("/rest/v1/todos?") });
-    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    expect(await run(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     c.advance(60_000);
     fake.editTodo(X, { title: "Pretend renamed by him" });
     clear(fake);
@@ -460,7 +462,8 @@ describe("I4: only her own ticks on this device go, and never an out-of-date one
     c.advance(60_000);
     await tickItem(await itemIdFor(X), today(c));
     fake.inject({ lostReply: true, when: (r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?") });
-    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    expect(await run(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     expect(fake.todos.get(X)!.done_at).not.toBeNull();
     c.advance(60_000);
     await untickItem(await itemIdFor(X), today(c));
@@ -542,7 +545,8 @@ it("TICK_EVENTS switched off with an event still waiting: it never goes", async 
   c.advance(60_000);
   await tickItem(await itemIdFor(X), today(c));
   fake.inject({ networkError: true, when: (r) => r.method === "POST" && r.url.includes("/rest/v1/todo_events") });
-  expect(await run(fake, c)).toEqual({ kind: "offline" });
+  expect(await run(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
   expect(fake.todos.get(X)!.done_at).not.toBeNull();
   expect((await readTicks())[X]).toMatchObject({ phase: "event" });
   TICK_EVENTS.on = false;
@@ -678,7 +682,8 @@ describe("fix round 3", () => {
     c.advance(60_000);
     await tickItem(await itemIdFor(X), today(c));
     fake.inject({ networkError: true, when: (r) => r.method === "POST" && r.url.includes("/rest/v1/todo_events") });
-    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    expect(await run(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     c.advance(60_000);
     fake.untickInTogether(X, ME);
     await run(fake, c);

@@ -269,7 +269,7 @@ function validGoalSource(v: unknown) {
  */
 function validTogetherLink(v: unknown) {
   if (v === undefined) return true;
-  return isObj(v) && isStr(v.id) && v.id !== "" && v.id.length <= 64;
+  return isObj(v) && isStr(v.id) && v.id !== "" && v.id.length <= 64 && (v.v === undefined || (isStr(v.v) && v.v.length <= 64));
 }
 
 /** Absent, or `{ done, at, device? }` (other keys allowed, for a later version). */
@@ -277,7 +277,8 @@ function validTogetherTick(v: unknown) {
   if (v === undefined) return true;
   return (
     isObj(v) && typeof v.done === "boolean" && typeof v.at === "number" && Number.isSafeInteger(v.at) && v.at > 0 &&
-    (v.device === undefined || (isStr(v.device) && v.device.length <= 64))
+    (v.device === undefined || (isStr(v.device) && v.device.length <= 64)) &&
+    (v.seen === undefined || (isStr(v.seen) && v.seen.length <= 64))
   );
 }
 

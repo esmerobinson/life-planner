@@ -142,11 +142,15 @@ export interface TogetherTick {
   done: boolean;
   at: number;
   device?: string;
+  /** The Together row version (`updated_at`) the to-do carried when she did it (TogetherLink.v). */
+  seen?: string;
 }
 
 /** Where an Item came from in Together: the `todos` row's id. */
 export interface TogetherLink {
   id: string;
+  /** The Together row version (`updated_at`) last copied here: what she sees when she ticks. */
+  v?: string;
 }
 
 /** One "What I did" note on a to-do (domain/whatIDid.ts). */

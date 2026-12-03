@@ -329,7 +329,8 @@ describe("ticks go both ways", () => {
     await auto(fake, c);
     await tickItem(await itemIdFor(A), today(c));
     fake.inject({ networkError: true, when: (r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?") });
-    expect(await auto(fake, c)).toEqual({ kind: "offline" });
+    expect(await auto(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     expect(fake.todos.get(A)!.done_at).toBeNull();
     await auto(fake, c);
     expect(fake.todos.get(A)!.done_at).not.toBeNull();
@@ -343,7 +344,8 @@ describe("ticks go both ways", () => {
     c.advance(60_000); // Together stamps the tick later than the to-do's last change
     await tickItem(await itemIdFor(A), today(c));
     fake.inject({ lostReply: true, when: (r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?") });
-    expect(await auto(fake, c)).toEqual({ kind: "offline" });
+    expect(await auto(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     expect(fake.todos.get(A)!.done_at).not.toBeNull();
     expect(fake.liveDoneEvents(A)).toEqual([]);
     clear(fake);
@@ -361,7 +363,8 @@ describe("ticks go both ways", () => {
     await auto(fake, c);
     await tickItem(await itemIdFor(A), today(c));
     fake.inject({ lostReply: true, when: (r) => r.method === "POST" && r.url.includes("/rest/v1/todo_events") });
-    expect(await auto(fake, c)).toEqual({ kind: "offline" });
+    expect(await auto(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     await auto(fake, c);
     expect(fake.liveDoneEvents(A)).toHaveLength(1);
   });
@@ -467,7 +470,8 @@ describe("what it never does, and when it waits", () => {
     const { c, fake } = await setUp();
     give(fake, A);
     fake.inject({ networkError: true, when: (r) => r.method === "GET" && r.url.includes("/rest/v1/todos?") });
-    expect(await auto(fake, c)).toEqual({ kind: "offline" });
+    expect(await auto(fake, c)).toMatchObject({ kind: "ok" }); // her journal run goes on
+    expect((await readTodoRecord(db))?.status?.kind).toBe("offline");
     expect(await db.items.count()).toBe(0);
     await auto(fake, c);
     expect(await db.items.count()).toBe(1);
@@ -486,7 +490,8 @@ describe("decide (pure)", () => {
   const base = { title: "T", description: null, due: null, done: false, deleted: false };
   const remote = { title: "T", description: null, due: null, doneAt: null, deleted: false, needsNote: false, createdAt: "2026-12-01T00:00:00Z", updatedAt: "2026-12-01T00:00:00Z" };
   const item: Item = {
-    id: "i", kind: "task", title: "T", links: [], areaId: "inbox", priority: 2, status: "open", createdAt: "2026-12-01", touchedAt: "2026-12-01", together: { id: "t" },
+    id: "i", kind: "task", title: "T", links: [], areaId: "inbox", priority: 2, status: "open", createdAt: "2026-12-01", touchedAt: "2026-12-01",
+    together: { id: "t", v: "2026-12-01T00:00:00Z" },
   };
   const ctx = { now: Date.parse("2026-12-02T10:00:00Z"), today: "2026-12-02", itemId: "i" };
   const done: Item = { ...item, status: "done", completedAt: "2026-12-02" };

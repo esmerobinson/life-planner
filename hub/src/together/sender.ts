@@ -41,7 +41,7 @@ import type { JournalKey } from "../journal/crypto";
 import { loadJournalKey } from "../journal/keyStore";
 import { coupleOf, normaliseTogetherUrl, refreshSession, rest, signInWithPassword, validTogetherUrl, type CallResult, type Fetch } from "./client";
 import { togetherId } from "./ids";
-import { SYNC_OLIVER_TODOS, syncOliverTodos, type TodoLink, type TodoSummary } from "./todos";
+import { noteTodoStatus, SYNC_OLIVER_TODOS, syncOliverTodos, type TodoLink, type TodoSummary, type TogetherTodos } from "./todos";
 import { dayNote, exerciseTitlesKeeping, PART_HEADINGS, PART_SUMMARY, PARTS, readJournalDays, type DayNote, type DayNotes, type JournalDays, type Part } from "./journalNotes";
 import {
   readAuth, readSent, saveSent, TOGETHER_META, TOGETHER_SENT_META, withTogetherLock,
@@ -85,7 +85,7 @@ export interface SendEnv {
    * unless ticked private. "hide" (the automatic runs: after a sync, on opening): only words
    * taken out, as soon as possible: a private tick, a day removed, an earlier build's clean-up.
    */
-  mode?: "send" | "hide";
+  mode?: "send" | "hide" | "todos";
   /** The pause between batches of a big press (tests: 0). */
   batchPauseMs?: number;
   /** The daily log's two challenges (routineChallenges.ts); default SEND_ROUTINE_CHALLENGES. */
@@ -341,7 +341,54 @@ export async function sendToTogether(env: SendEnv): Promise<SendOutcome> {
   return out ?? { kind: "busy" };
 }
 
+/**
+ * One run: her journal days first, exactly as before; then, only once they are done, Oliver's
+ * to-dos (todos.ts; fix round 5). The to-dos part never stops, delays or changes the journal
+ * run: everything it meets (offline, sign-in, a fault) is caught and kept as its own status, and
+ * it never touches lastSent. Mode "todos" (the runner's own runs) does only the to-dos part.
+ */
 async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
+  if (env.mode === "todos") return runTodosOnly(db, env);
+  const holder: { ctx?: Ctx } = {};
+  const out = await runJournal(db, env, holder);
+  if (out.kind === "ok" && holder.ctx && !holder.ctx.sent.removing && (env.oliverTodos ?? SYNC_OLIVER_TODOS.on)) await todosPart(holder.ctx);
+  return out;
+}
+
+/** The to-dos part, on a run's own requests; never throws. */
+async function todosPart(ctx: Ctx): Promise<void> {
+  let kind: NonNullable<TogetherTodos["status"]>["kind"] = "ok";
+  try {
+    ctx.todos = await syncOliverTodos(ctx.todoLink(), { retryRefused: ctx.env.retryRefused });
+    if (ctx.todos.unreadable) kind = "error";
+  } catch (e) {
+    kind = e instanceof Stop ? (e.why === "auth" ? "needs-sign-in" : "offline") : "error";
+    ctx.todos = null;
+  }
+  await noteTodoStatus(ctx.db, ctx.auth.userId, kind, ctx.now()).catch(() => undefined);
+}
+
+/** A run of the to-dos part alone: no journal request, and her journal record is never saved. */
+async function runTodosOnly(db: HubDB, env: SendEnv): Promise<SendOutcome> {
+  const now = env.now ?? Date.now;
+  if (!(await readAuth(db))) return { kind: "off" };
+  if (!(env.oliverTodos ?? SYNC_OLIVER_TODOS.on)) return { kind: "ok", sent: 0, refused: 0 };
+  let auth: Required<TogetherAuth>;
+  try {
+    auth = (await freshAuth(db, env.fetch, now()))!;
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    return e.why === "auth" ? { kind: "needs-sign-in" } : { kind: "offline" };
+  }
+  const sent = await readSent(db);
+  if (sent?.removing) return { kind: "ok", sent: 0, refused: 0 }; // copying is paused
+  // A copy of her record only for the context: it is never saved here.
+  const ctx = new Ctx(db, env, auth, structuredClone(sent ?? freshSent(auth.userId, now())), null);
+  await todosPart(ctx);
+  return { kind: "ok", sent: ctx.sentCount, refused: 0 };
+}
+
+async function runJournal(db: HubDB, env: SendEnv, holder: { ctx?: Ctx }): Promise<SendOutcome> {
   const now = env.now ?? Date.now;
   if (!(await readAuth(db))) return { kind: "off" };
   try {
@@ -354,6 +401,7 @@ async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
     upgraded(sent, now());
     if (env.retryRefused) sent.refused = {};
     const ctx = new Ctx(db, env, auth, sent, null);
+    holder.ctx = ctx;
     const done = async (copied: boolean) => {
       sent.lastSentAt = now();
       if (copied && ctx.mode === "send") sent.lastCopiedAt = sent.lastSentAt;
@@ -367,14 +415,6 @@ async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
     }
     // What an earlier build made (habits, tallies) is marked deleted, once; needs no journal key.
     await cleanUpHabits(ctx);
-    // Oliver's to-dos (todos.ts): read, brought in, ticks both ways. Every run, press or not
-    // (a tick is hers to send, not her words); needs no journal key or challenge.
-    if (env.oliverTodos ?? SYNC_OLIVER_TODOS.on) {
-      ctx.todos = await syncOliverTodos(ctx.todoLink(), { retryRefused: env.retryRefused }).catch((e: unknown) => {
-        if (e instanceof Stop) throw e;
-        return null; // a fault here never stops her journal days
-      });
-    }
     // Her challenge is looked up (and renamed) only on a press; a hide needs only days sent before.
     const challengeId = ctx.mode === "send" ? await findChallenge(ctx) : (sent.challenge?.id ?? null);
     if (!challengeId) return done(false);
@@ -426,7 +466,7 @@ class Ctx {
   restoredUnpulled = false;
   /** What this run may do (SendEnv.mode). */
   get mode(): "send" | "hide" {
-    return this.env.mode ?? "send";
+    return this.env.mode === "hide" || this.env.mode === "todos" ? "hide" : "send";
   }
   challengeId = "";
   /** What Oliver's to-dos did this run (null: a fault; undefined: didn't run). */

@@ -41,7 +41,11 @@ export type TickStates = Record<string, TickState>;
 export async function tickFields(item: Item, done: boolean): Promise<Pick<Item, "togetherTick">> {
   if (!item.together) return {};
   const device = (await db.syncMeta.get(DEVICE_ID_META))?.value;
-  const tick: TogetherTick = { done, at: Date.now(), ...(typeof device === "string" ? { device } : {}) };
+  // The row version she was looking at: Together changing after it makes the action out of date
+  // (judged by version, never by comparing her clock with Together's; fix round 5).
+  const tick: TogetherTick = {
+    done, at: Date.now(), ...(typeof device === "string" ? { device } : {}), ...(item.together.v ? { seen: item.together.v } : {}),
+  };
   return { togetherTick: tick };
 }
 
@@ -78,11 +82,14 @@ export function withoutTick(item: Item, at: number): Item | null {
  * device, not synced here yet, always wins over it. A copy that still carries the action is
  * harmless: it is settled again (already so, or older than Together's last change).
  */
-export async function clearItemTick(itemId: string, at: number): Promise<void> {
+export async function clearItemTick(itemId: string, at: number, v?: string): Promise<void> {
   await db.transaction("rw", db.items, async () => {
     keepOwnStamps();
     const item = await db.items.get(itemId);
     const next = item && withoutTick(item, at);
-    if (next) await db.items.put({ ...next, updatedAt: (item.updatedAt ?? 0) + 1 });
+    if (!next) return;
+    // With `v`: the row version our send made, so her next action is judged against it.
+    const together = v && next.together ? { ...next.together, v } : next.together;
+    await db.items.put({ ...next, ...(together ? { together } : {}), updatedAt: (item.updatedAt ?? 0) + 1 });
   });
 }
