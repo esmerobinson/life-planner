@@ -1,0 +1,96 @@
+{
+  "agora#now": {"key":"agora#now","kind":"common","lemma":"agora","gloss":"now"},
+  "a#the": {"key":"a#the","kind":"common","lemma":"a","gloss":"the (f.) · to · her / it"},
+  "as#the": {"key":"as#the","kind":"common","lemma":"as","gloss":"the (f. pl.)"},
+  "as#them": {
+    "key": "as#them",
+    "kind": "common",
+    "lemma": "as (pronoun)",
+    "gloss": "them (the garlands)",
+    "info": "An object pronoun. It comes BEFORE the verb here because 'que' pulls it forward. Even the book's formal 1899 Portuguese does this."
+  },
+  "ao#to-the": {
+    "key": "ao#to-the",
+    "kind": "common",
+    "lemma": "ao = a + o",
+    "gloss": "to the · at the",
+    "info": "'ao centro' = in the middle."
+  },
+  "assim#like-this": {"key":"assim#like-this","kind":"common","lemma":"assim","gloss":"like this · like that · so"},
+  "aqui#here": {"key":"aqui#here","kind":"common","lemma":"aqui","gloss":"here"},
+  "antes#before": {"key":"antes#before","kind":"common","lemma":"antes","gloss":"before"},
+  "anos#years": {"key":"anos#years","kind":"word","lemma":"ano","gloss":"years"},
+  "antiga#old": {
+    "key": "antiga#old",
+    "kind": "word",
+    "lemma": "antigo",
+    "gloss": "old · former",
+    "info": "Before the noun it often means 'former'."
+  },
+  "aspecto#look": {"key":"aspecto#look","kind":"word","lemma":"aspecto","gloss":"look · appearance"},
+  "assobradado#two-storey": {
+    "key": "assobradado#two-storey",
+    "kind": "word",
+    "lemma": "assobradado",
+    "gloss": "two-storey",
+    "info": "From 'sobrado', the two-storey townhouse of colonial Rio."
+  },
+  "alcovas#alcoves": {
+    "key": "alcovas#alcoves",
+    "kind": "word",
+    "lemma": "alcova",
+    "gloss": "alcoves (small windowless bedrooms)",
+    "info": "Typical of old Rio houses."
+  },
+  "augusto#augustus": {
+    "key": "augusto#augustus",
+    "kind": "name",
+    "lemma": "Augusto",
+    "gloss": "Augustus",
+    "info": "The first Roman emperor."
+  },
+  "alcanço#i-fathom": {
+    "key": "alcanço#i-fathom",
+    "kind": "verb",
+    "lemma": "alcançar",
+    "gloss": "I (can't) fathom",
+    "note": "Today: 'não entendo' or 'não faço ideia'.",
+    "verb": {
+      "form": "presente · eu. Literally 'reach'; here 'grasp, understand'.",
+      "use": "Alcançar = to reach, catch up with, achieve. Figuratively 'to grasp' (old). Spelling: ç keeps the soft 's' sound before o.",
+      "ex": [
+        ["Não alcanço a prateleira.","I can't reach the shelf."],
+        ["Ela alcançou o objetivo.","She reached her goal."]
+      ]
+    },
+    "modern": {
+      "line": "Não entendo por que escolheram esses personagens. (or: Não faço ideia…)",
+      "how": "Entender = to understand. Não faço ideia (de) = I have no idea. Sacar is relaxed slang for 'to get it': Sacou? = Got it?",
+      "ex": [
+        ["Não entendo por quê.","I don't understand why."],
+        ["Não faço ideia.","I have no idea."],
+        ["Saquei!","Got it! (slang)"]
+      ],
+      "left": "Alcançar is very much alive, but for 'reach / achieve': alcançar a meta (reach the goal)."
+    }
+  },
+  "anterior#previous": {"key":"anterior#previous","kind":"word","lemma":"anterior","gloss":"previous"},
+  "antigas#ancient": {"key":"antigas#ancient","kind":"word","lemma":"antigo","gloss":"ancient · old"},
+  "americanas#american": {
+    "key": "americanas#american",
+    "kind": "word",
+    "lemma": "americano",
+    "gloss": "American (of the Americas)",
+    "info": "Here: from this side of the Atlantic, i.e. Brazilian, not 'from the USA'."
+  },
+  "análogo#analogous": {"key":"análogo#analogous","kind":"word","lemma":"análogo","gloss":"analogous · similar"},
+  "a-pena-na-mão#phrase": {
+    "key": "a-pena-na-mão#phrase",
+    "kind": "phrase",
+    "lemma": "a pena na mão",
+    "gloss": "the pen in my hand",
+    "info": "'os motivos que me põem a pena na mão' = the reasons that make me take up the pen. Pena = quill pen (also 'pity': que pena!).",
+    "note": "Today: 'o que me levou a escrever'."
+  },
+  "ao-fundo#phrase": {"key":"ao-fundo#phrase","kind":"phrase","lemma":"ao fundo","gloss":"at the back"}
+}

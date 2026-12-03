@@ -1,0 +1,11 @@
+{
+  "que#that": {
+    "key": "que#that",
+    "kind": "common",
+    "lemma": "que",
+    "gloss": "that · which · who",
+    "info": "The all-purpose linking word. Here it joins a clause: 'now that…', 'the house that…'."
+  },
+  "quando#when": {"key":"quando#when","kind":"common","lemma":"quando","gloss":"when"},
+  "quatro#four": {"key":"quatro#four","kind":"common","lemma":"quatro","gloss":"four"}
+}

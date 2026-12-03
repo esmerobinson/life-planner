@@ -1,0 +1,75 @@
+{
+  "me#me": {"key":"me#me","kind":"common","lemma":"me","gloss":"me · to me · myself"},
+  "mais#more": {"key":"mais#more","kind":"common","lemma":"mais","gloss":"more"},
+  "mas#but": {"key":"mas#but","kind":"common","lemma":"mas","gloss":"but"},
+  "mesmo#same": {"key":"mesmo#same","kind":"common","lemma":"mesmo","gloss":"same"},
+  "mesmas#same": {"key":"mesmas#same","kind":"common","lemma":"mesmo (f. pl.)","gloss":"same"},
+  "motivos#reasons": {"key":"motivos#reasons","kind":"word","lemma":"motivo","gloss":"reasons · motives"},
+  "moro#i-live": {
+    "key": "moro#i-live",
+    "kind": "verb",
+    "lemma": "morar",
+    "gloss": "I live (reside)",
+    "verb": {
+      "form": "presente · eu",
+      "use": "Morar = to reside. Always 'morar em': moro em Copacabana.",
+      "ex": [["Onde você mora?","Where do you live?"],["Moro no Rio há dois anos.","I've lived in Rio for two years."]]
+    }
+  },
+  "miúdas#tiny": {
+    "key": "miúdas#tiny",
+    "kind": "word",
+    "lemma": "miúdo",
+    "gloss": "tiny · small",
+    "note": "In Portugal 'miúdo' also means 'kid'; in Brazil it mostly means small."
+  },
+  "medalhões#medallions": {"key":"medalhões#medallions","kind":"word","lemma":"medalhão","gloss":"medallions (round portraits)"},
+  "massinissa#massinissa": {
+    "key": "massinissa#massinissa",
+    "kind": "name",
+    "lemma": "Massinissa",
+    "gloss": "Massinissa",
+    "info": "A king of Numidia in North Africa: an odd one out among the emperors, which is part of the author's joke (Machado de Assis, who wrote the book)."
+  },
+  "mata-cavalos#the-street": {
+    "key": "mata-cavalos#the-street",
+    "kind": "name",
+    "lemma": "Mata-cavalos",
+    "gloss": "the street (see Rua de Mata-cavalos)"
+  },
+  "meter#to-put": {
+    "key": "meter#to-put",
+    "kind": "verb",
+    "lemma": "meter",
+    "gloss": "to put (in)",
+    "note": "In Brazil 'meter' now sounds colloquial or rough ('meter o pé' = to leave). Neutral: 'colocar' or 'pôr'.",
+    "verb": {
+      "form": "infinitivo",
+      "use": "Meter = to put in, stick in. Neutral in the 1800s; today colloquial, in expressions: meter o nariz (stick your nose in), meter o pé (leave, run off).",
+      "ex": [
+        ["Não mete o nariz!","Don't stick your nose in!"],
+        ["Coloquei os livros na estante.","I put the books on the shelf (neutral modern)."]
+      ]
+    },
+    "modern": {
+      "line": "Era moda colocar um toque clássico e figuras antigas nas pinturas.",
+      "how": "Colocar and pôr are the neutral verbs for 'to put'. Era moda + infinitive = it was fashionable to. Um toque = a touch.",
+      "ex": [["Coloca a bolsa aqui.","Put the bag here."],["Era moda usar chapéu.","Wearing hats was the fashion."]],
+      "left": "Meter today lives in informal set phrases: meter o nariz (stick your nose in), meter o pé (to leave, take off), meter a mão (to steal, or to punch). Avoid it as a plain 'put'."
+    }
+  },
+  "mobília#furniture": {
+    "key": "mobília#furniture",
+    "kind": "word",
+    "lemma": "mobília",
+    "gloss": "furniture",
+    "note": "Today 'móveis' is more common."
+  },
+  "mais-ou-menos#phrase": {
+    "key": "mais-ou-menos#phrase",
+    "kind": "phrase",
+    "lemma": "mais ou menos",
+    "gloss": "more or less",
+    "note": "Same today, and also 'so-so': 'Tudo bem?' 'Mais ou menos.'"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "lhes#to-them": {
+    "key": "lhes#to-them",
+    "kind": "common",
+    "lemma": "lhes",
+    "gloss": "to them",
+    "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
+    "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
+  },
+  "levado#driven": {
+    "key": "levado#driven",
+    "kind": "verb",
+    "lemma": "levar",
+    "gloss": "driven · carried",
+    "verb": {
+      "form": "particípio (past participle), agreeing with 'I' (masc.).",
+      "use": "Levar = to take, carry, lead. Levado por = driven by. Levar is also 'to take (time)': levou duas horas.",
+      "ex": [
+        ["Levado pela curiosidade, abri a porta.","Driven by curiosity, I opened the door."],
+        ["Leva um guarda-chuva!","Take an umbrella!"]
+      ]
+    }
+  },
+  "lembrou-me#it-occurred-to": {
+    "key": "lembrou-me#it-occurred-to",
+    "kind": "verb",
+    "lemma": "lembrar",
+    "gloss": "it occurred to me",
+    "note": "Today: 'tive a ideia de…' or 'resolvi…'.",
+    "verb": {
+      "form": "pretérito perfeito · ele + me. Literally 'it reminded me' → 'the idea came to me'.",
+      "use": "Lembrar has three patterns: lembrar algo (remember something), lembrar-se de algo (remember something, reflexive), and old-style 'lembrou-me + infinitive' (it occurred to me to…). Modern Brazilian: 'me lembrei de…' or 'tive a ideia de…'.",
+      "ex": [
+        ["Lembrei do seu aniversário.","I remembered your birthday."],
+        ["Você me lembra minha irmã.","You remind me of my sister."],
+        ["Tive a ideia de viajar.","It occurred to me to travel."]
+      ]
+    },
+    "modern": {
+      "line": "Um dia, há muitos anos, tive a ideia de reproduzir no Engenho Novo a casa em que cresci…",
+      "how": "Ter a ideia de + infinitive = to have the idea of / it occurred to me to. Resolver + infinitive = to decide to. Lembrar now mostly means 'to remember' (lembrar de algo) or 'to remind' (você me lembra alguém).",
+      "ex": [
+        ["Tive a ideia de fazer uma festa.","I had the idea of throwing a party."],
+        ["Resolvi mudar de casa.","I decided to move house."],
+        ["Me lembrei de você.","I thought of you / I remembered you."]
+      ]
+    }
+  },
+  "legume#vegetables": {
+    "key": "legume#vegetables",
+    "kind": "word",
+    "lemma": "legume",
+    "gloss": "vegetables",
+    "info": "Singular used for 'vegetables' in general.",
+    "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
+  },
+  "lavadouro#wash-house": {
+    "key": "lavadouro#wash-house",
+    "kind": "word",
+    "lemma": "lavadouro",
+    "gloss": "wash-house · washing place",
+    "info": "Where clothes were washed by hand.",
+    "note": "Today: 'tanque' or 'área de serviço'."
+  },
+  "louça#china": {"key":"louça#china","kind":"word","lemma":"louça","gloss":"china · crockery"}
+}

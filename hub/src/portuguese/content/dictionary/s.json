@@ -1,0 +1,12 @@
+{
+  "só#alone": {
+    "key": "só#alone",
+    "kind": "word",
+    "lemma": "só",
+    "gloss": "alone · only",
+    "info": "Here 'alone' (= sozinho). Elsewhere it often means 'only'.",
+    "note": "Today: 'Moro sozinho'."
+  },
+  "salas#rooms": {"key":"salas#rooms","kind":"word","lemma":"sala","gloss":"rooms · living rooms"},
+  "sabor#flavour": {"key":"sabor#flavour","kind":"word","lemma":"sabor","gloss":"flavour"}
+}
