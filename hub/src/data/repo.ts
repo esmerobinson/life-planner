@@ -22,6 +22,7 @@ export * from "./routineRepo";
 export * from "./didRepo";
 export * from "./meetingsRepo";
 export * from "./goalsV2Repo";
+export * from "./triggerRepo";
 import { meetingTombstone } from "./meetingsRepo";
 import {
   AREA_IDS, type AreaId, type BookStatus, type CountSource, type FileRow, type Goal, type ISODate, type Item, type Milestone, type MonthGoal,

@@ -415,6 +415,8 @@ export interface FileRow {
  *                                          first one: read, never offered for new weeks)
  * - "weekly-review" `weekly-review:<monday>:<deviceId>_<vid>` one version of a week's review in its
  *                                          own tab (v2; journal/weeklyReview.ts), filed under its Monday
+ * - "trigger"  `trigger:<filed day>:<tid>_<deviceId>_<vid>` one version of one trigger entry
+ *                                          (journal/triggers.ts, data/triggerRepo.ts)
  *
  * An app version that doesn't know a kind refuses the row (validJournal), so sync keeps it in
  * quarantine until an update can read it: never stored, never fatal.
@@ -425,6 +427,8 @@ export const JOURNAL_KINDS = [
   "highlight", "day-log", "week-review", "weekly-review",
   // The Claude inbox's private key (inbox/keys.ts): `inbox-key:<16 hex kid>`.
   "inbox-key",
+  // Triggers (journal/triggers.ts): one version of one entry.
+  "trigger",
 ] as const;
 export type JournalKind = (typeof JOURNAL_KINDS)[number];
 

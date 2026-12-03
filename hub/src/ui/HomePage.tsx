@@ -12,6 +12,7 @@ import { ShellContext } from "./shellContext";
 import { FooterLinks } from "./Sidebar";
 import { usePhone } from "./usePhone";
 import { JournalRows } from "./JournalCard";
+import { LogTriggerLink } from "./journal/TriggersTab";
 import { TodayPanel } from "./TodayPanel";
 import { DailyRoutine } from "./DailyRoutine";
 import { HabitsTab } from "./HabitsTab";
@@ -29,6 +30,8 @@ function TodayLead({ today }: { today: ISODate }) {
     <>
       <AppointmentsSection today={today} />
       <JournalRows today={today} />
+      {/* Triggers' quick log (Esme, 1 Dec 2026): one calm tap, no words of hers on Home (PLACEHOLDER look and place). */}
+      <LogTriggerLink className="home-trigger-log" />
     </>
   );
 }

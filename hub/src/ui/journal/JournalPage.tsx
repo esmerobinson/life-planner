@@ -30,6 +30,7 @@ import { LearnedToday } from "../together/LearnedToday";
 import { PrivateDayTick } from "../together/PrivateDayTick";
 import { DailyLog } from "./RoutineForms";
 import { WeeklyReviewTab } from "./WeeklyReviewTab";
+import { LogTriggerLink, TriggersTab } from "./TriggersTab";
 import { RoutineDayLine } from "../together/RoutineDayLine";
 import { TOGETHER_WORDS } from "../together/wording";
 
@@ -124,6 +125,8 @@ export function JournalPage({ today, controller = syncController }: { today: ISO
             {HARD_MOMENT}
           </button>
         )}
+        {/* Triggers' quick log, one tap from every tab (PLACEHOLDER look and place, for Design). */}
+        {open && <LogTriggerLink />}
       </div>
       {open && hard && <HardMomentView jk={open.jk} onClose={() => setHard(false)} />}
       {loading ? (
@@ -201,6 +204,7 @@ export function JournalPage({ today, controller = syncController }: { today: ISO
           )}
           {tab === "read-back" && <ReadBack jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "notes" && <NotesToMyself jk={open.jk} today={today} deviceId={open.deviceId} />}
+          {tab === "triggers" && <TriggersTab jk={open.jk} today={today} deviceId={open.deviceId} />}
         </section>
       )}
     </div>
