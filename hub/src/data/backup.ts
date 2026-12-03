@@ -1,7 +1,8 @@
 import { isValidISODate } from "../domain/dates";
 import { forgetRemovedPhotos } from "./photoPurge";
 import { db } from "./db";
-import { keepOwnStamps } from "./changeTracking";
+import { keepOwnStamps, ownStamp } from "./changeTracking";
+import { writeHeld } from "./restoreCopies";
 import { retireDeviceId } from "./deviceIds";
 import { mergeBlocked, readSyncGate, REPLACE_OFF_WHILE_SYNCING, replaceBlocked, WAITING_FIRST_SYNC, withSyncLock } from "./syncGate";
 import { JOURNAL_KINDS, type FileRow, type Goal, type ISODate, type Item, type JournalRow, type Meeting } from "../domain/types";
@@ -233,6 +234,13 @@ async function writeBackup(file: BackupFile, mode: "merge" | "replace") {
       await forgetRemovedPhotos();
       await db.items.bulkAdd(file.items);
       await db.goals.bulkAdd(file.goals);
+      // Bug #50: these to-dos and goals wait, unsent, until this device's next full pull has
+      // settled each against the server's copy: an edit made here before then can never win over
+      // newer words it never saw (data/restoreCopies.ts; sync/engine.ts settleRestored).
+      await writeHeld(db, {
+        items: Object.fromEntries(file.items.map((i) => [i.id, ownStamp(i)])),
+        goals: Object.fromEntries(file.goals.map((g) => [g.id, ownStamp(g)])),
+      });
       await db.files.bulkAdd(file.files ?? []);
       await db.journal.bulkAdd(known);
       await db.farm.bulkAdd(farmKnown);

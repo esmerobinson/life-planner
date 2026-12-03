@@ -22,6 +22,7 @@ import { GOAL_AREAS, NAV } from "./areas";
 import { DoneStrip } from "./DoneSection";
 import { areaLabel } from "./GoalProgress";
 import { PageEditor } from "./PageEditor";
+import { RestoreCopiesOf } from "./RestoreCopies";
 import { useSaveError } from "./messages";
 import { usePanel } from "./panelContext";
 import { PanelTop } from "./PanelTop";
@@ -460,6 +461,7 @@ export function GoalPanel({
         <section>
           <h3 className="peek-sec">{GOAL_WORDS.notes}</h3>
           <PageEditor value={notes.value} onChange={notes.set} onBlur={notes.flush} today={today} maxLength={MAX_GOAL_NOTES} />
+          <RestoreCopiesOf table="goals" id={goal.id} today={today} onChanged={onChanged} />
         </section>
 
         <section aria-labelledby="goal-past-heading">

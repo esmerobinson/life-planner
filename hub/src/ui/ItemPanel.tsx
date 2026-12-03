@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AfterField, GoalPicker, goalChoices } from "./goals/GoalPicker";
+import { RestoreCopiesOf } from "./RestoreCopies";
 import { getItem, makeBook, saveItemNotes, setBookStatus, unBook, updateItem } from "../data/repo";
 import { CHANGED_TO_BOOK, leftReadingList, MOVED_TO_READING_LIST, useRowUndo, useSessionsUndo } from "./undoSessions";
 import { BOOK_AREA, BOOK_LIMITS, BOOK_STATUSES, BOOK_STATUS_LABEL, bookLine, isBook, isWebLink } from "../domain/books";
@@ -590,6 +591,7 @@ export function ItemPanel({
       )}
       <PageEditor value={notes.value} onChange={notes.set} onBlur={notes.flush} today={today} />
       <DidPanel item={item} today={today} onChanged={onChanged} />
+      <RestoreCopiesOf table="items" id={item.id} today={today} onChanged={onChanged} />
       </div>
     </div>
   );
