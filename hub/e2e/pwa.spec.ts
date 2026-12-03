@@ -38,7 +38,10 @@ test("installable: manifest, service worker, works offline, data survives", asyn
 
 // Esme's Rio is its own lazily loaded chunk (App.tsx): the service worker must store it with the
 // app shell, so the game opens offline too once the app has been opened online.
-test("offline: the game (its own chunk) opens after the first visit, with none of the app's files failing", async ({ page, context }) => {
+// Esme's Rio was shelved on 3 Dec 2026 (Stickers replaces it), so there is no /farm chunk to test.
+// TODO (Core): point both tests at another lazy chunk (Reel Lab's Library or Creator advice). The
+// Mac self-test still checks the chunk guard (version.chunkError).
+test.skip("offline: the game (its own chunk) opens after the first visit, with none of the app's files failing", async ({ page, context }) => {
   test.setTimeout(90_000);
   await page.goto("/");
   await page.evaluate(async () => {
@@ -79,7 +82,7 @@ test("offline: the game (its own chunk) opens after the first visit, with none o
   await context.setOffline(false);
 });
 
-test.describe("a game chunk that fails to load", () => {
+test.describe.skip("a game chunk that fails to load (Rio shelved: see the TODO above)", () => {
   // No service worker, so the request for the chunk can be made to fail (as offline before it was
   // ever stored, or an old page asking for a file a new deploy replaced).
   test.use({ serviceWorkers: "block" });
