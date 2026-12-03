@@ -11,8 +11,9 @@ import { readSent, saveSent } from "./store";
 import { clock, COUPLE, emptyDb, ME, OTHER_COUPLE, PARTNER, signedIn, type Clock } from "./testKit";
 import type { FakeSupabase } from "./fakeSupabase";
 import {
-  decide, doneStamp, itemIdFor, readTodoRecord, SYNC_OLIVER_TODOS, TICK_EVENTS, todoCounts, TODO_LIMITS, type TodoRecord,
+  decide, itemIdFor, readTodoRecord, SYNC_OLIVER_TODOS, TICK_EVENTS, todoCounts, TODO_LIMITS, type TodoRecord,
 } from "./todos";
+import { readTicks } from "../data/togetherTicks";
 import { TogetherRunner } from "./runner";
 
 const id = (n: number) => `00000000-0000-4000-8000-0000000a${String(n).padStart(4, "0")}`;
@@ -59,13 +60,14 @@ describe("what comes in", () => {
     give(fake, id(7), { type: "ownup", needs_note: true });
     give(fake, id(8), { done_at: "2026-12-01T09:00:00.000Z" });
     give(fake, id(9), { deleted_at: "2026-12-01T09:00:00.000Z" });
-    give(fake, id(10), { created_at: new Date("2026-12-03T09:00:00").toISOString() }); // scheduled for tomorrow
+    give(fake, id(10), { created_at: new Date("2026-12-03T09:00:00").toISOString() }); // a created_at ahead of this device's clock
     fake.giveTodo({ id: id(11), couple_id: OTHER_COUPLE, owner_id: ME, created_by: PARTNER, title: "Another couple's" });
 
     expect(await auto(fake, c)).toMatchObject({ kind: "ok" });
-    const items = await db.items.toArray();
-    expect(items).toHaveLength(1);
-    const it = items[0]!;
+    // No delivery gate (Oliver's agent, answer 5: there is no delivered_at): both come at once.
+    expect(await db.items.count()).toBe(2);
+    expect((await itemOf(id(10)))?.status).toBe("open");
+    const it = (await itemOf(A))!;
     expect(it).toMatchObject({
       id: await itemIdFor(A), kind: "task", title: "Pretend to-do 0001", areaId: "inbox", priority: 2, status: "open",
       due: "2026-12-05", notes: "Pretend details from him", together: { id: A }, createdAt: "2026-12-02",
@@ -76,12 +78,6 @@ describe("what comes in", () => {
     expect(url).toContain(`created_by=neq.${ME}`);
     expect(url).toContain("type=eq.task");
     expect(url).toContain(`couple_id=eq.${COUPLE}`);
-
-    // The scheduled one arrives when Together delivers it.
-    c.set("2026-12-03T10:00:00");
-    await auto(fake, c);
-    expect((await itemOf(id(10)))?.status).toBe("open");
-    expect(await db.items.count()).toBe(2);
     expect(todoWrites(fake)).toEqual([]);
   });
 
@@ -229,9 +225,11 @@ describe("ticks go both ways", () => {
     const tid = await itemIdFor(A);
     c.advance(5 * 60_000);
     await tickItem(tid, today(c));
-    const ticked = (await db.items.get(tid))!;
+    const ticked = (await readTicks())[A]!;
+    expect(ticked.to).toBe(true);
     await auto(fake, c);
-    expect(fake.todos.get(A)!.done_at).toBe(new Date(ticked.updatedAt!).toISOString());
+    expect(fake.todos.get(A)!.done_at).toBe(new Date(ticked.at).toISOString());
+    expect(await readTicks()).toEqual({});
     expect(fake.liveDoneEvents(A)).toEqual([expect.objectContaining({ user_id: ME, kind: "done", at: fake.todos.get(A)!.done_at })]);
     // No echo, no double: what went is agreed.
     clear(fake);
@@ -296,7 +294,7 @@ describe("ticks go both ways", () => {
     expect((await itemOf(A))?.status).toBe("done"); // her tick stays
     expect(fake.todos.get(A)!.done_at).toBeNull();
     expect(fake.liveDoneEvents(A)).toEqual([]); // no event for a tick that didn't go
-    expect(todoCounts(await readTodoRecord(db))).toMatchObject({ refused: 1 });
+    expect(todoCounts(await readTodoRecord(db), await readTicks())).toMatchObject({ refused: 1 });
     clear(fake);
     await auto(fake, c);
     expect(todoWrites(fake)).toEqual([]);
@@ -305,7 +303,7 @@ describe("ticks go both ways", () => {
     fake.todoUpdateRefused = false;
     await press(fake, c);
     expect(fake.todos.get(A)!.done_at).not.toBeNull();
-    expect(todoCounts(await readTodoRecord(db))).toMatchObject({ refused: 0 });
+    expect(todoCounts(await readTodoRecord(db), await readTicks())).toMatchObject({ refused: 0 });
   });
 
   it("a refused tick she takes back: nothing to send, the count clears", async () => {
@@ -319,7 +317,7 @@ describe("ticks go both ways", () => {
     clear(fake);
     await auto(fake, c);
     expect(todoWrites(fake)).toEqual([]);
-    expect(todoCounts(await readTodoRecord(db))).toMatchObject({ refused: 0 });
+    expect(todoCounts(await readTodoRecord(db), await readTicks())).toMatchObject({ refused: 0 });
   });
 
   it("offline as the tick goes: tried again next run, once", async () => {
@@ -487,28 +485,31 @@ describe("decide (pure)", () => {
   const item: Item = {
     id: "i", kind: "task", title: "T", links: [], areaId: "inbox", priority: 2, status: "open", createdAt: "2026-12-01", touchedAt: "2026-12-01", together: { id: "t" },
   };
-  const ctx = { now: Date.parse("2026-12-02T10:00:00Z"), today: "2026-12-02", itemId: "i" };
+  const ctx = { today: "2026-12-02", itemId: "i" };
+  const done: Item = { ...item, status: "done", completedAt: "2026-12-02" };
 
-  it("after a Replace (remoteWins): her differing tick is put back to Together's, never sent", () => {
+  it("a difference with no tick from this device is never sent: left as it is, or (adopting) Together's state wins", () => {
     const rec: TodoRecord = { remote, item: "i", base };
-    const d = decide("t", rec, { ...item, status: "done", completedAt: "2026-12-02" }, { ...ctx, remoteWins: true });
+    expect(decide("t", rec, done, ctx)).toMatchObject({ write: null });
+    expect(decide("t", rec, done, ctx).push).toBeUndefined();
+    const after = decide("t", rec, done, { ...ctx, adoptAll: true });
+    expect(after.push).toBeUndefined();
+    expect(after.write).toMatchObject({ status: "open" });
+    // First contact (no record of it here yet): Together's state wins too.
+    expect(decide("t", { remote }, done, ctx).write).toMatchObject({ status: "open" });
+  });
+
+  it("her tick is sent; the same with a habit, idea or project is not; one older than Together's last change is dropped", () => {
+    const rec: TodoRecord = { remote, item: "i", base };
+    const tick = { to: true, at: Date.parse("2026-12-02T10:00:00Z") };
+    expect(decide("t", rec, done, { ...ctx, tick }).push).toEqual(tick);
+    expect(decide("t", rec, { ...done, kind: "idea" }, { ...ctx, tick }).push).toBeUndefined();
+    expect(decide("t", rec, { ...done, recur: ["mon"] }, { ...ctx, tick }).push).toBeUndefined();
+    expect(decide("t", rec, { ...done, sessions: [{ id: "s" }] }, { ...ctx, tick }).push).toBeUndefined();
+    const later = { ...rec, remote: { ...remote, updatedAt: "2026-12-02T11:00:00Z" } };
+    const d = decide("t", later, done, { ...ctx, tick });
+    expect(d).toMatchObject({ drop: true, write: { status: "open" } });
     expect(d.push).toBeUndefined();
-    expect(d.write).toMatchObject({ status: "open" });
-    expect(d.write?.completedAt).toBeUndefined();
-  });
-
-  it("her tick is sent; the same with a habit, idea or project is not", () => {
-    const rec: TodoRecord = { remote, item: "i", base };
-    expect(decide("t", rec, { ...item, status: "done", completedAt: "2026-12-02" }, ctx).push).toBe(true);
-    expect(decide("t", rec, { ...item, kind: "idea", status: "done", completedAt: "2026-12-02" }, ctx).push).toBeUndefined();
-    expect(decide("t", rec, { ...item, recur: ["mon"], status: "done" }, ctx).push).toBeUndefined();
-    expect(decide("t", rec, { ...item, sessions: [{ id: "s" }], status: "done" }, ctx).push).toBeUndefined();
-  });
-
-  it("doneStamp: the tick's own time on its day, else midday of the done day", () => {
-    const at = new Date("2026-12-02T15:00:00").getTime();
-    expect(doneStamp({ ...item, status: "done", completedAt: "2026-12-02", updatedAt: at })).toBe(new Date(at).toISOString());
-    expect(doneStamp({ ...item, status: "done", completedAt: "2026-11-30", updatedAt: at })).toBe(new Date("2026-11-30T12:00:00").toISOString());
   });
 });
 

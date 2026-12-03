@@ -161,9 +161,10 @@ describe("What I did (did)", () => {
 });
 
 describe("a to-do from Oliver (Item.together, together/todos.ts)", () => {
-  it("is absent, or exactly { id } with a short non-empty id", () => {
+  it("is absent, or { id } with a short non-empty id (a later version's extra keys are kept, not refused)", () => {
     expect(validItem(row({ together: { id: "00000000-0000-4000-8000-0000000a0001" } }))).toBe(true);
-    for (const bad of [null, "x", {}, { id: "" }, { id: 7 }, { id: "x".repeat(65) }, { id: "x", extra: 1 }]) {
+    expect(validItem(row({ together: { id: "x", later: 1 } }))).toBe(true);
+    for (const bad of [null, "x", {}, { id: "" }, { id: 7 }, { id: "x".repeat(65) }]) {
       expect(validItem(row({ together: bad }))).toBe(false);
     }
   });

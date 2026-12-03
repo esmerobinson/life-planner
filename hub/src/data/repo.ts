@@ -8,6 +8,7 @@ import { plannedFromLastMonth } from "../domain/goalCounts";
 import { isHabit, validPerWeek, withDoneDate, withoutDoneDate } from "../domain/habits";
 import { milestoneTask } from "../domain/milestones";
 import { noteSessionTicks } from "./sessionTicks";
+import { noteTogetherTick } from "./togetherTicks";
 import {
   DEFAULT_SESSIONS, MAX_SESSION_DETAILS, MAX_SESSION_TITLE, MAX_SESSIONS, MIN_SESSIONS, doneTodayIndex, isProject, newSessions,
   nextSessionIndex, withSessions,
@@ -219,6 +220,8 @@ export async function tickItem(id: string, today: ISODate): Promise<void> {
       return;
     }
     await db.items.update(id, { status: "done", completedAt: today, touchedAt: today });
+    // One of Oliver's to-dos: her tick goes to Together from this device (together/todos.ts).
+    await noteTogetherTick(item, true);
   });
 }
 
@@ -256,6 +259,7 @@ export async function untickItem(id: string, today: ISODate): Promise<void> {
     const { completedAt, doneDates, ...rest } = item;
     const left = completedAt ? withoutDoneDate(doneDates, completedAt) : doneDates;
     await db.items.put({ ...rest, ...(left ? { doneDates: left } : {}), status: "open", touchedAt: today });
+    if (item.status === "done") await noteTogetherTick(item, false);
   });
 }
 

@@ -262,10 +262,13 @@ function validGoalSource(v: unknown) {
   return isObj(v) && v.kind === "obsidian" && isStr(v.key);
 }
 
-/** Absent, or `{ id }`: a Together to-do's id (at most 64 characters, nothing else in it). */
+/**
+ * Absent, or `{ id }`: a Together to-do's id (at most 64 characters). Other keys are allowed, so a
+ * later version can add one without this version holding its rows in quarantine (review M5).
+ */
 function validTogetherLink(v: unknown) {
   if (v === undefined) return true;
-  return isObj(v) && Object.keys(v).length === 1 && isStr(v.id) && v.id !== "" && v.id.length <= 64;
+  return isObj(v) && isStr(v.id) && v.id !== "" && v.id.length <= 64;
 }
 
 function validSource(v: unknown) {

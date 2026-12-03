@@ -1,0 +1,492 @@
+// Oliver's to-dos, fix round 1 (review oliver-todos-review.md, 3 Dec 2026; contract: Oliver's
+// agent's answers of 2 Dec). Two devices are played on the one test database: each keeps its own
+// device-only rows (syncMeta: the Together sign-in, its record, its pending ticks) and its own
+// copy of the synced to-dos; `syncItems` stands in for the Esmeworld sync (newest stamp wins).
+// Both talk to the same fake Together. Every value is made up.
+
+import { db } from "../data/db";
+import { applyUntracked } from "../data/changeTracking";
+import { retireDeviceId } from "../data/deviceIds";
+import { tickItem, untickItem } from "../data/repo";
+import { readTicks, TOGETHER_TICKS_META } from "../data/togetherTicks";
+import { todayISO } from "../domain/dates";
+import type { Item } from "../domain/types";
+import type { FakeSupabase } from "./fakeSupabase";
+import { sendToTogether, signInToTogether } from "./sender";
+import { clock, COUPLE, emptyDb, EMAIL, fakeTogether, ME, PARTNER, PASSWORD, type Clock } from "./testKit";
+import { itemIdFor, readTodoRecord, SYNC_OLIVER_TODOS, TICK_EVENTS, TODO_LIMITS } from "./todos";
+
+const id = (n: number) => `00000000-0000-4000-8000-0000000b${String(n).padStart(4, "0")}`;
+const X = id(1);
+
+beforeEach(async () => {
+  await emptyDb();
+  SYNC_OLIVER_TODOS.on = true;
+  TICK_EVENTS.on = true;
+  Object.assign(TODO_LIMITS, { page: 500, pages: 40, ticksPerRun: 50 });
+});
+
+const give = (fake: FakeSupabase, tid: string, extra: Record<string, unknown> = {}) =>
+  fake.giveTodo({ id: tid, couple_id: COUPLE, owner_id: ME, created_by: PARTNER, title: `Pretend to-do ${tid.slice(-4)}`, ...extra });
+const run = (fake: FakeSupabase, c: Clock) => sendToTogether({ fetch: fake.fetch, now: c.now, mode: "hide" });
+const press = (fake: FakeSupabase, c: Clock) => sendToTogether({ fetch: fake.fetch, now: c.now, mode: "send", retryRefused: true });
+const itemOf = async (tid: string) => db.items.get(await itemIdFor(tid));
+const today = (c: Clock) => todayISO(new Date(c.now()));
+const signIn = async (fake: FakeSupabase, c: Clock) => {
+  const r = await signInToTogether({ fetch: fake.fetch, now: c.now }, { url: fake.url, anonKey: fake.anonKey, email: EMAIL, password: PASSWORD });
+  if (r.kind !== "ok") throw new Error("sign-in failed");
+};
+const todoPatches = (fake: FakeSupabase) => fake.requests.filter((r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?"));
+const eventWrites = (fake: FakeSupabase) => fake.requests.filter((r) => r.method !== "GET" && r.url.includes("/rest/v1/todo_events"));
+const clear = (fake: FakeSupabase) => void fake.requests.splice(0);
+
+// ---- two devices on one test database ----------------------------------------------------------
+
+interface Device {
+  meta: { key: string; value: unknown }[];
+  items: Item[];
+}
+const blank = (): Device => ({ meta: [], items: [] });
+let current: Device | null = null;
+
+/** Puts `d` on the test database (the other device's rows put away first), as it was left. */
+async function use(d: Device): Promise<void> {
+  if (current) Object.assign(current, { meta: await db.syncMeta.toArray(), items: await db.items.toArray() });
+  await applyUntracked(db, async () => {
+    await db.syncMeta.clear();
+    await db.items.clear();
+    await db.pending.clear();
+    await db.syncMeta.bulkPut(d.meta);
+    await db.items.bulkPut(d.items);
+  });
+  current = d;
+}
+
+/** The Esmeworld sync from one device to the other: the newer stamp of each to-do wins. */
+async function syncItems(from: Device, to: Device): Promise<void> {
+  if (current) Object.assign(current, { meta: await db.syncMeta.toArray(), items: await db.items.toArray() });
+  for (const it of from.items) {
+    const i = to.items.findIndex((x) => x.id === it.id);
+    if (i < 0) to.items.push(structuredClone(it));
+    else if ((to.items[i]!.updatedAt ?? 0) < (it.updatedAt ?? 0)) to.items[i] = structuredClone(it);
+  }
+  if (current === to) {
+    current = null;
+    await use(to);
+  }
+}
+
+afterEach(() => {
+  current = null;
+});
+
+async function twoDevices() {
+  const c = clock("2026-12-02T10:00:00");
+  const fake = fakeTogether(c);
+  const mac = blank(), phone = blank();
+  await use(mac);
+  await signIn(fake, c);
+  return { c, fake, mac, phone };
+}
+
+// ---- C1: first contact never takes a difference for her edit ------------------------------------
+
+describe("C1: a device signing in for the first time adopts Together's state, and sends nothing", () => {
+  it("ticked in Together's app while the Mac didn't run: the phone's first run ticks it here, never unticks it there", async () => {
+    const { c, fake, mac, phone } = await twoDevices();
+    give(fake, X);
+    await run(fake, c); // the Mac brings it in
+    await syncItems(mac, phone);
+    c.advance(8 * 60 * 60_000);
+    fake.tickInTogether(X, ME); // that evening, in Together's own app
+    const doneAt = fake.todos.get(X)!.done_at;
+    c.advance(12 * 60 * 60_000);
+    await use(phone);
+    await signIn(fake, c); // next morning, a first sign-in on the phone
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(eventWrites(fake)).toEqual([]);
+    expect(fake.todos.get(X)!.done_at).toBe(doneAt);
+    expect(fake.liveDoneEvents(X)).toHaveLength(1);
+    expect((await itemOf(X))?.status).toBe("done");
+  });
+
+  it("unticked in Together: a first sign-in with it ticked here adopts open, never re-ticks it", async () => {
+    const { c, fake, mac, phone } = await twoDevices();
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    await run(fake, c);
+    expect((await itemOf(X))?.status).toBe("done");
+    await syncItems(mac, phone);
+    c.advance(60 * 60_000);
+    fake.untickInTogether(X, ME);
+    await use(phone);
+    await signIn(fake, c);
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    expect((await itemOf(X))?.status).toBe("open");
+  });
+
+  it("the record lost on a device (to-dos still here): Together's state is adopted, nothing sent", async () => {
+    const { c, fake } = await twoDevices();
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    await db.syncMeta.delete("togetherTodos");
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect((await itemOf(X))?.status).toBe("done");
+  });
+
+  it("a tick made on a device not signed in to Together is never sent by another device, nor undone there", async () => {
+    const { c, fake, mac, phone } = await twoDevices();
+    give(fake, X);
+    await run(fake, c);
+    await syncItems(mac, phone);
+    await use(phone); // not signed in to Together here
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    expect(await readTicks()).toEqual({}); // not recorded: this device doesn't send
+    await syncItems(phone, mac);
+    await use(mac);
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    expect((await itemOf(X))?.status).toBe("done"); // left as she ticked it
+  });
+});
+
+// ---- I1: no delivery gate ----------------------------------------------------------------------
+
+it("I1: a to-do whose created_at is ahead of this device's clock comes in at once", async () => {
+  const c = clock("2026-12-02T10:00:00");
+  const fake = fakeTogether(c);
+  await signIn(fake, c);
+  give(fake, X, { created_at: new Date("2026-12-04T10:00:00").toISOString() });
+  await run(fake, c);
+  expect((await itemOf(X))?.status).toBe("open");
+});
+
+// ---- I2: untick undoes only the most recent live done event -------------------------------------
+
+describe("I2: an untick soft-deletes only her most recent live done event", () => {
+  it("from Esmeworld", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    c.advance(60_000);
+    // A second live done event of hers (an older app's double tick).
+    const older = fake.liveDoneEvents(X)[0]!;
+    fake.events.set("pretend-older-event", { ...older, id: "pretend-older-event", at: "2026-11-30T09:00:00.000Z" });
+    await run(fake, c);
+    expect((await itemOf(X))?.status).toBe("done");
+    c.advance(60_000);
+    await untickItem(await itemIdFor(X), today(c));
+    await run(fake, c);
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    expect(fake.liveDoneEvents(X).map((e) => e.id)).toEqual(["pretend-older-event"]);
+    expect(fake.events.get(older.id as string)!.deleted_at).not.toBeNull();
+  });
+
+  it("the fake's own Undo does the same (it follows the contract, not the link)", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    give(fake, X);
+    fake.tickInTogether(X, ME);
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    expect(fake.liveDoneEvents(X)).toHaveLength(2);
+    fake.untickInTogether(X, ME);
+    expect(fake.liveDoneEvents(X)).toHaveLength(1);
+  });
+
+  it("the link can't undo every event at once: the fake refuses a PATCH of events by to-do", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    const auth = (await db.syncMeta.get("together"))!.value as { accessToken: string };
+    const res = await fake.fetch(`${fake.url}/rest/v1/todo_events?todo_id=eq.${X}&user_id=eq.${ME}&kind=eq.done&deleted_at=is.null`, {
+      method: "PATCH", headers: { apikey: fake.anonKey, Authorization: `Bearer ${auth.accessToken}` }, body: JSON.stringify({ deleted_at: "2026-12-02T10:00:00Z" }),
+    });
+    expect(res.status).toBe(400);
+  });
+});
+
+// ---- I3: sends are idempotent -----------------------------------------------------------------
+
+describe("I3: a saved tick is checked against Together before it goes", () => {
+  it("offline as it went, then ticked in Together's app: nothing sent, no second event", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    fake.inject({ networkError: true, when: (r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?") });
+    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(eventWrites(fake)).toEqual([]);
+    expect(fake.liveDoneEvents(X)).toHaveLength(1);
+    expect(await readTicks()).toEqual({});
+  });
+
+  it("done_at already set by someone else and a live event: the tick settles without a write", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c)); // after Together's tick, before a run
+    clear(fake);
+    await run(fake, c);
+    await press(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(eventWrites(fake)).toEqual([]);
+    expect(fake.liveDoneEvents(X)).toHaveLength(1);
+  });
+
+  it("a live done event of hers already there (done_at clear): done_at is set, no second event", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    fake.tickInTogether(X, ME);
+    fake.editTodo(X, { done_at: null }); // an older app cleared done_at but left its event live
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toHaveLength(1);
+    expect(eventWrites(fake)).toEqual([]);
+    expect(fake.liveDoneEvents(X)).toHaveLength(1);
+  });
+
+  it("two devices with the same tick waiting: one write, one event", async () => {
+    const { c, fake, mac, phone } = await twoDevices();
+    give(fake, X);
+    await run(fake, c);
+    await syncItems(mac, phone);
+    await use(phone);
+    await signIn(fake, c);
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c)); // on the phone
+    await use(mac);
+    c.advance(1_000);
+    await tickItem(await itemIdFor(X), today(c)); // and on the Mac, before either ran
+    clear(fake);
+    await run(fake, c); // the Mac
+    await use(phone);
+    await run(fake, c); // the phone
+    expect(todoPatches(fake)).toHaveLength(1);
+    expect(fake.liveDoneEvents(X)).toHaveLength(1);
+  });
+});
+
+// ---- I4: pending ticks are per device, timed, and dropped when Together is newer -------------------
+
+describe("I4: only her own ticks on this device go, and never an out-of-date one", () => {
+  it("the review's two-device interleaving: the phone never re-ticks what she unticked on the Mac", async () => {
+    const { c, fake, mac, phone } = await twoDevices();
+    give(fake, X);
+    await run(fake, c);
+    await syncItems(mac, phone);
+    await use(phone);
+    await signIn(fake, c);
+    await run(fake, c); // the phone's record: open
+    await use(mac);
+    c.set("2026-12-02T10:00:00");
+    await tickItem(await itemIdFor(X), today(c));
+    await run(fake, c); // the Mac sends the tick
+    await syncItems(mac, phone); // the phone gets the done to-do, but its Together run waits
+    c.set("2026-12-02T10:05:00");
+    await untickItem(await itemIdFor(X), today(c));
+    await run(fake, c); // the Mac sends the untick
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    await use(phone);
+    clear(fake);
+    await run(fake, c); // the phone runs at last, its copy still done
+    expect(todoPatches(fake)).toEqual([]);
+    expect(eventWrites(fake)).toEqual([]);
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    await syncItems(mac, phone);
+    expect((await itemOf(X))?.status).toBe("open");
+    await use(mac);
+    await run(fake, c);
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    expect(fake.liveDoneEvents(X)).toEqual([]);
+  });
+
+  it("Together changed after her tick (it waited offline): it is dropped and Together's state wins", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    fake.inject({ networkError: true, when: (r) => r.method === "GET" && r.url.includes("/rest/v1/todos?") });
+    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    c.advance(60_000);
+    fake.editTodo(X, { title: "Pretend renamed by him" });
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(await readTicks()).toEqual({});
+    expect(await itemOf(X)).toMatchObject({ status: "open", title: "Pretend renamed by him" });
+  });
+
+  it("ticked, then unticked before it went: nothing is sent at all", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    c.advance(1_000);
+    await untickItem(await itemIdFor(X), today(c));
+    expect((await readTicks())[X]).toMatchObject({ to: false });
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(eventWrites(fake)).toEqual([]);
+  });
+
+  it("the tick's reply lost, then she unticks: the untick goes (her last action), never a re-tick here", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    fake.inject({ lostReply: true, when: (r) => r.method === "PATCH" && r.url.includes("/rest/v1/todos?") });
+    expect(await run(fake, c)).toEqual({ kind: "offline" });
+    expect(fake.todos.get(X)!.done_at).not.toBeNull();
+    c.advance(60_000);
+    await untickItem(await itemIdFor(X), today(c));
+    await run(fake, c);
+    expect(fake.todos.get(X)!.done_at).toBeNull();
+    expect((await itemOf(X))?.status).toBe("open");
+  });
+});
+
+// ---- I5: never dropped for good after a Replace -------------------------------------------------
+
+describe("I5: after a Replace, his to-dos come back and Together's state wins", () => {
+  it("one missing from the backup comes back on the next read; one in it is set to Together's state; ticks waiting are forgotten", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    give(fake, id(2));
+    await run(fake, c);
+    const backup = (await itemOf(id(2)))!; // the backup holds this one, open
+    c.advance(60_000);
+    fake.tickInTogether(id(2), ME);
+    await run(fake, c);
+    c.advance(60_000);
+    await tickItem(await itemIdFor(X), today(c));
+    // A Replace with sync off: to-dos as in the backup (X missing), a new device id.
+    await applyUntracked(db, async () => {
+      await db.items.clear();
+      await db.items.put(backup);
+    });
+    await retireDeviceId(db.syncMeta);
+    clear(fake);
+    await run(fake, c);
+    expect(todoPatches(fake)).toEqual([]);
+    expect(await readTicks()).toEqual({});
+    expect((await itemOf(X))?.status).toBe("open");
+    expect((await itemOf(id(2)))?.status).toBe("done");
+    c.advance(60_000);
+    fake.editTodo(X, { title: "Pretend renamed later" });
+    await run(fake, c);
+    expect((await itemOf(X))?.title).toBe("Pretend renamed later");
+  });
+
+  it("missing here for any reason (not emptied from her Bin): brought back, done or not, never marked gone", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    c.advance(60_000);
+    fake.tickInTogether(X, ME);
+    await run(fake, c);
+    await applyUntracked(db, () => db.items.clear());
+    await run(fake, c);
+    expect(await itemOf(X)).toMatchObject({ status: "done", together: { id: X } });
+    expect((await readTodoRecord(db))?.rows[X]?.gone).toBeUndefined();
+  });
+
+  it("brought back with its own old stamp: a newer copy from the sync server wins over it", async () => {
+    const c = clock("2026-12-02T10:00:00");
+    const fake = fakeTogether(c);
+    await signIn(fake, c);
+    give(fake, X);
+    await run(fake, c);
+    const made = (await itemOf(X))!;
+    expect(made.updatedAt).toBeLessThan(Date.parse("2026-12-02T10:00:00"));
+  });
+});
+
+// ---- minor: switching TICK_EVENTS off stops queued events ----------------------------------------
+
+it("TICK_EVENTS switched off with an event still waiting: it never goes", async () => {
+  const c = clock("2026-12-02T10:00:00");
+  const fake = fakeTogether(c);
+  await signIn(fake, c);
+  give(fake, X);
+  await run(fake, c);
+  c.advance(60_000);
+  await tickItem(await itemIdFor(X), today(c));
+  fake.inject({ networkError: true, when: (r) => r.method === "POST" && r.url.includes("/rest/v1/todo_events") });
+  expect(await run(fake, c)).toEqual({ kind: "offline" });
+  expect(fake.todos.get(X)!.done_at).not.toBeNull();
+  expect((await readTicks())[X]).toMatchObject({ phase: "event" });
+  TICK_EVENTS.on = false;
+  clear(fake);
+  await run(fake, c);
+  expect(eventWrites(fake)).toEqual([]);
+  expect(await readTicks()).toEqual({});
+});
+
+it("ticks are noted only on a device signed in to Together, one per to-do", async () => {
+  const c = clock("2026-12-02T10:00:00");
+  const fake = fakeTogether(c);
+  await signIn(fake, c);
+  give(fake, X);
+  await run(fake, c);
+  await tickItem(await itemIdFor(X), today(c));
+  await untickItem(await itemIdFor(X), today(c));
+  await tickItem(await itemIdFor(X), today(c));
+  expect(Object.keys(await readTicks())).toEqual([X]);
+  expect((await readTicks())[X]!.to).toBe(true);
+  await db.syncMeta.delete("together");
+  await db.syncMeta.delete(TOGETHER_TICKS_META);
+  await untickItem(await itemIdFor(X), today(c));
+  expect(await readTicks()).toEqual({});
+});

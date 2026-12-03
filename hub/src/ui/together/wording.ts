@@ -8,7 +8,7 @@ export const TOGETHER_WORDS = {
   // ---- Oliver's to-dos (together/todos.ts; Esme 2026-12-01; PROVISIONAL wording) ----
   /** In the box once signed in: what comes in, what follows, what goes back. */
   todosHow:
-    "To-dos Oliver gives you in Together come into your Inbox, marked “From Oliver”, with their due dates. His changes follow, and one he deletes goes to your Bin. Ticking one off here marks it done in Together, and one done there is ticked off here. Your area, priority and notes stay here; nothing else of yours goes.",
+    "To-dos Oliver gives you in Together come into your Inbox, marked “From Oliver”, with their due dates. His changes follow, and one he deletes goes to your Bin. One done there is ticked off here. Ticking one off here marks it done in Together only from a device signed in to Together (like this one). Your area, priority and notes stay here; nothing else of yours goes.",
   todosRefused: (n: number) =>
     n === 1
       ? "1 tick on a to-do from Oliver couldn't reach Together. It's ticked here only; Send now tries again."

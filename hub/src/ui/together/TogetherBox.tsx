@@ -97,7 +97,7 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
   const byHand = Object.keys(meta?.sent?.byHand ?? {}).length;
   const progress = meta?.sent?.progress;
   const todos = SYNC_OLIVER_TODOS.on && meta?.todos && meta.todos.userId === auth?.userId ? meta.todos : undefined;
-  const todoLines = todoCounts(todos);
+  const todoLines = todoCounts(todos, todos ? meta?.ticks : undefined);
 
   return (
     <section className="together-placeholder together-box" aria-labelledby="together-heading">

@@ -17,12 +17,14 @@
 // - todos / todo_events: a to-do is never inserted (the link makes no to-dos); only `deleted_at`
 //   may be set, on her own rows. A to-do may be deleted again; an event deleted once stays
 //   deleted ("an undone event stays undone", P0001).
-// - Oliver's to-dos (todos.ts): read by her couple (the filters the link uses, keyset paging on
-//   `updated_at`, `id`). Only the owner may set `done_at` (todos_guard, P0001); the link sends
-//   nothing else (stricter). `todoUpdateRefused` stands in for a missing UPDATE grant (403,
-//   42501). An event is inserted only by her, kind "done", on a to-do of her couple she owns
-//   (with `resolution=ignore-duplicates` a repeat id is a no-op, else 409); her live done events
-//   of one to-do may be marked deleted together (by `todo_id`).
+// - Oliver's to-dos (todos.ts; Oliver's agent's contract, 2 Dec): read by her couple (the filters
+//   the link uses, keyset paging on `updated_at`, `id`; one row by id). Every change bumps
+//   `updated_at`. Only the owner may set `done_at` (todos_guard, P0001) and never on a
+//   `needs_note` to-do from the link (stricter); the link sends nothing else. `todoUpdateRefused`
+//   stands in for a missing UPDATE grant (403, 42501). An event is inserted only by her, kind
+//   "done", on a to-do of her couple she owns (with `resolution=ignore-duplicates` a repeat id is a
+//   no-op, else 409). An untick soft-deletes only her MOST RECENT live done event, by id (as
+//   Together's own Undo does); the link reads her live done events to find it.
 // - Stricter than needed, to catch client bugs: the client never sends `created_at`,
 //   `updated_at` or `by` (the server sets them), and any column the link doesn't use is refused.
 // - challenges may be inserted by her (the daily log's challenges, Oliver's answer 2026-11-16):
@@ -147,11 +149,12 @@ export class FakeSupabase {
     this.events.set(eid, { id: eid, couple_id: t.couple_id, todo_id: id, user_id: by, kind: "done", at, note: null, deleted_at: null, updated_at: at });
   }
 
-  /** Her Undo in Together's app: `done_at` cleared, her done events undone. */
+  /** Her Undo in Together's app: `done_at` cleared, her most recent live done event undone. */
   untickInTogether(id: string, by: string): void {
     const at = new Date(this.now()).toISOString();
     this.editTodo(id, { done_at: null });
-    for (const e of this.events.values()) if (e.todo_id === id && e.user_id === by && e.kind === "done" && !e.deleted_at) e.deleted_at = at;
+    const last = this.liveDoneEvents(id).filter((e) => e.user_id === by).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
+    if (last) Object.assign(last, { deleted_at: at, updated_at: at });
   }
 
   /** A to-do's live done events. */
@@ -243,6 +246,7 @@ export class FakeSupabase {
     if (table === "challenge_days" && r.method === "POST") return this.insertDay(parse(r.body), me, couple, rep);
     if (table === "challenge_days" && r.method === "PATCH") return this.patchDay(u, parse(r.body), couple, rep);
     if (table === "todos" && r.method === "GET") return this.readTodos(u, couple);
+    if (table === "todo_events" && r.method === "GET") return this.readEvents(u, couple);
     if (table === "todos" && r.method === "POST") throw new Refusal(403, "42501", "fake: the link never makes to-dos");
     if (table === "todo_events" && r.method === "POST") return this.insertDoneEvent(parse(r.body), me, couple, r.headers["prefer"] ?? "");
     if (table === "todos" && r.method === "PATCH") {
@@ -250,7 +254,7 @@ export class FakeSupabase {
       if ("done_at" in body) return this.patchTodoDone(u, body, me, couple, rep);
       return this.deleteLegacy(this.todos, u, body, me, couple, rep, false);
     }
-    if (table === "todo_events" && r.method === "PATCH" && eq(u, "todo_id") !== null) return this.undoDoneEvents(u, parse(r.body), me, couple);
+    if (table === "todo_events" && r.method === "PATCH" && eq(u, "id") === null) throw new Refusal(400, "FAKE_FILTER", "fake: an untick undoes one event, by id");
     if (table === "todo_events" && r.method === "PATCH") return this.deleteLegacy(this.events, u, parse(r.body), me, couple, rep, true);
     return json(404, { message: "fake: no such endpoint" });
   }
@@ -347,9 +351,10 @@ export class FakeSupabase {
 
   /** Oliver's to-dos as the link reads them: only the filters, order and paging it uses. */
   private readTodos(u: URL, couple: string | null): Response {
-    const known = ["couple_id", "owner_id", "created_by", "type", "or", "order", "limit", "select"];
+    const known = ["id", "couple_id", "owner_id", "created_by", "type", "or", "order", "limit", "select"];
     for (const k of u.searchParams.keys()) if (!known.includes(k)) throw new Refusal(400, "FAKE_FILTER", `fake: the link never filters to-dos by ${k}`);
-    if (u.searchParams.get("order") !== "updated_at.asc,id.asc") throw new Refusal(400, "FAKE_FILTER", "fake: to-dos are read in updated_at, id order");
+    const one = eq(u, "id") !== null;
+    if (!one && u.searchParams.get("order") !== "updated_at.asc,id.asc") throw new Refusal(400, "FAKE_FILTER", "fake: to-dos are read in updated_at, id order");
     const neq = (col: string) => {
       const v = u.searchParams.get(col);
       return v && v.startsWith("neq.") ? v.slice(4) : null;
@@ -363,7 +368,7 @@ export class FakeSupabase {
     }
     const limit = Number(u.searchParams.get("limit") ?? "1000");
     const rows = [...this.todos.values()]
-      .filter((t) => t.couple_id === couple && matches(t, u, ["couple_id", "owner_id", "type"]))
+      .filter((t) => t.couple_id === couple && matches(t, u, ["id", "couple_id", "owner_id", "type"]))
       .filter((t) => neq("created_by") === null || t.created_by !== neq("created_by"))
       .filter((t) => !after || String(t.updated_at) > after.at || (String(t.updated_at) === after.at && String(t.id) > after.id))
       .sort((a, b) => String(a.updated_at).localeCompare(String(b.updated_at)) || String(a.id).localeCompare(String(b.id)))
@@ -379,8 +384,12 @@ export class FakeSupabase {
     const id = eq(u, "id");
     if (id === null) throw new Refusal(400, "FAKE_FILTER", "fake: the link only ever ticks one to-do, by id");
     const old = this.todos.get(id);
-    if (!old || old.couple_id !== couple || !matches(old, u, ["id", "owner_id"])) return rep ? json(200, []) : new Response(null, { status: 204 });
+    const doneFilter = u.searchParams.get("done_at");
+    if (doneFilter !== null && doneFilter !== "is.null" && doneFilter !== "not.is.null") throw new Refusal(400, "FAKE_FILTER", "fake: done_at=is.null or not.is.null only");
+    const doneOk = !old || doneFilter === null || (doneFilter === "is.null" ? !old.done_at : !!old.done_at);
+    if (!old || old.couple_id !== couple || !matches(old, u, ["id", "owner_id"]) || !doneOk) return rep ? json(200, []) : new Response(null, { status: 204 });
     if (old.owner_id !== me) throw new Refusal(400, "P0001", "fake: only the owner may set done_at / tally");
+    if (old.needs_note && body.done_at) throw new Refusal(400, "P0001", "fake: a to-do that needs a note is never ticked from the link");
     const row = { ...old, done_at: body.done_at, updated_at: new Date(this.now()).toISOString() };
     this.todos.set(id, row);
     return rep ? json(200, [pick(row, u)]) : new Response(null, { status: 204 });
@@ -406,19 +415,17 @@ export class FakeSupabase {
     return new Response(null, { status: 201 });
   }
 
-  /** Her live done events of one to-do, marked deleted together. */
-  private undoDoneEvents(u: URL, body: Row, me: string, couple: string | null): Response {
-    if (Object.keys(body).some((k) => k !== "deleted_at") || !body.deleted_at) throw new Refusal(403, "42501", "fake: an event's deleted_at only");
-    if (eq(u, "user_id") !== me || eq(u, "kind") !== "done" || u.searchParams.get("deleted_at") !== "is.null") {
-      throw new Refusal(400, "FAKE_FILTER", "fake: the link undoes only her live done events");
-    }
-    for (const e of this.events.values()) {
-      if (e.couple_id === couple && e.todo_id === eq(u, "todo_id") && e.user_id === me && e.kind === "done" && !e.deleted_at) {
-        e.deleted_at = body.deleted_at;
-        e.updated_at = new Date(this.now()).toISOString();
-      }
-    }
-    return new Response(null, { status: 204 });
+  /** Her done events of one to-do, as the link reads them (live ones, most recent first). */
+  private readEvents(u: URL, couple: string | null): Response {
+    const known = ["todo_id", "user_id", "kind", "deleted_at", "order", "limit", "select"];
+    for (const k of u.searchParams.keys()) if (!known.includes(k)) throw new Refusal(400, "FAKE_FILTER", `fake: the link never filters events by ${k}`);
+    if (u.searchParams.get("order") !== "at.desc") throw new Refusal(400, "FAKE_FILTER", "fake: events are read most recent first");
+    const limit = Number(u.searchParams.get("limit") ?? "1000");
+    const rows = [...this.events.values()]
+      .filter((e) => e.couple_id === couple && matches(e, u, ["todo_id", "user_id", "kind"]))
+      .sort((a, b) => String(b.at).localeCompare(String(a.at)))
+      .slice(0, limit);
+    return json(200, rows.map((e) => pick(e, u)));
   }
 
   /** An earlier build's to-do or event: only ever marked deleted, by her. */
@@ -427,7 +434,8 @@ export class FakeSupabase {
     const id = eq(u, "id");
     const old = id === null ? undefined : table.get(id);
     const mine = old && old.couple_id === couple && (event ? old.user_id === me : old.owner_id === me);
-    if (!old || !mine) return rep ? json(200, []) : new Response(null, { status: 204 });
+    const filtered = old && u.searchParams.get("deleted_at") === "is.null" && !!old.deleted_at;
+    if (!old || !mine || filtered) return rep ? json(200, []) : new Response(null, { status: 204 });
     if (event && old.deleted_at) throw new Refusal(400, "P0001", "fake: an undone event stays undone");
     const row = { ...old, deleted_at: body.deleted_at, updated_at: new Date(this.now()).toISOString() };
     table.set(id!, row);

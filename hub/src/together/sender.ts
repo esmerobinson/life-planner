@@ -370,8 +370,7 @@ async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
     // Oliver's to-dos (todos.ts): read, brought in, ticks both ways. Every run, press or not
     // (a tick is hers to send, not her words); needs no journal key or challenge.
     if (env.oliverTodos ?? SYNC_OLIVER_TODOS.on) {
-      const remoteWins = await restoreHold(db, sent, now());
-      ctx.todos = await syncOliverTodos(ctx.todoLink(), { retryRefused: env.retryRefused, remoteWins }).catch((e: unknown) => {
+      ctx.todos = await syncOliverTodos(ctx.todoLink(), { retryRefused: env.retryRefused }).catch((e: unknown) => {
         if (e instanceof Stop) throw e;
         return null; // a fault here never stops her journal days
       });

@@ -8,6 +8,7 @@ import { TOGETHER_WORDS as W } from "./together/wording";
 import { makeRunner } from "../together/runner";
 import { FROM_OLIVER, SYNC_OLIVER_TODOS, TOGETHER_TODOS_META } from "../together/todos";
 import { TOGETHER_META } from "../together/store";
+import { TOGETHER_TICKS_META } from "../data/togetherTicks";
 
 // "From Oliver" on his to-dos and the Together box's lines about them (PLACEHOLDER look and
 // wording: magenta, system font; Esme rewords). Made-up values only.
@@ -43,12 +44,16 @@ it("the Together box says what comes in and goes back, and counts ticks that cou
     value: {
       userId: "u1",
       rows: {
-        a: { remote, item: "i", refused: { to: true, code: "42501" } },
-        b: { remote, item: "j", refused: { to: true, code: "42501" } },
+        a: { remote, item: "i" },
+        b: { remote, item: "j" },
         c: { remote: { ...remote, needsNote: true }, item: "k", needsNote: true },
       },
       unreadable: "42501",
     },
+  });
+  await db.syncMeta.put({
+    key: TOGETHER_TICKS_META,
+    value: { a: { to: true, at: 1, refused: "42501" }, b: { to: false, at: 2, refused: "no-row" }, c: { to: true, at: 3 } },
   });
   const runner = makeRunner(async () => new Response("[]"));
   await act(async () => {
