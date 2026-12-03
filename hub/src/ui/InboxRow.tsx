@@ -1,6 +1,6 @@
 import type { ISODate, Item } from "../domain/types";
 import { DeleteButton } from "./DeleteButton";
-import { TaskRow } from "./TaskRow";
+import { TaskRow, useTick } from "./TaskRow";
 
 /**
  * One Inbox item as a strip. It has no type yet (sorting gives it one, in Sort one by
@@ -23,14 +23,20 @@ export function InboxRow({
   onDelete: () => void;
   busy?: boolean;
 }) {
+  // Oliver's to-dos are ticked straight from here (no sorting first; together/todos.ts).
+  const { tick, message } = useTick(today, async () => void (await onFiled()));
   return (
+    <>
     <TaskRow
       item={item}
       today={today}
+      onTick={item.together ? tick : undefined}
       onMoved={onFiled}
       className="inbox-row"
       untyped
       trail={<DeleteButton label={item.title} onDelete={onDelete} disabled={busy} />}
     />
+    {message}
+    </>
   );
 }

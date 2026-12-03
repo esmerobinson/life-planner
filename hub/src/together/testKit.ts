@@ -2,6 +2,7 @@
 import { db } from "../data/db";
 import { FakeSupabase } from "./fakeSupabase";
 import { signInToTogether, sendToTogether } from "./sender";
+import { SYNC_OLIVER_TODOS } from "./todos";
 
 export const ME = "00000000-0000-4000-8000-0000000000e5";
 export const PARTNER = "00000000-0000-4000-8000-0000000000b0";
@@ -18,6 +19,13 @@ export const OTHER_COUPLE = "00000000-0000-4000-8000-00000000c0c1";
 export async function emptyDb(): Promise<void> {
   await Promise.all([db.items.clear(), db.goals.clear(), db.files.clear(), db.journal.clear(), db.syncMeta.clear(), db.pending.clear(), db.quarantine.clear(), db.prefs.clear()]);
 }
+
+// The journal and challenge suites were written when nothing was read back from Together: they
+// count requests exactly. They run without Oliver's to-dos (todos.ts); that part's own suites
+// (oliverTodos*.test.ts) switch it on after this, and check it alongside the journal days.
+beforeEach(() => {
+  SYNC_OLIVER_TODOS.on = false;
+});
 
 const realNow = Date.now.bind(Date);
 let dateSpy: { mockRestore(): void } | null = null;
