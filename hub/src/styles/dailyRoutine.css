@@ -175,3 +175,12 @@
   flex: 1;
   min-width: 0;
 }
+
+/* PLACEHOLDER (undecided, 30 Nov 2026): Home's Habits tab marks a habit linked to a step of
+   Today's routine with "In your routine" (the strips' small line; the marker itself is new). */
+.habit-in-routine {
+  outline: 2px dashed var(--placeholder);
+  outline-offset: 1px;
+  font-family: system-ui, sans-serif;
+  justify-self: start;
+}

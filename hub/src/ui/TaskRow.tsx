@@ -13,6 +13,7 @@ import { isBook } from "../domain/books";
 import { usePanel } from "./panelContext";
 import { ScheduleMenu } from "./ScheduleMenu";
 import { playTickSparkle } from "./tickSparkle";
+import { FROM_OLIVER } from "../together/todos";
 
 /**
  * A strip's tick handler. `saved` (from TaskRow) plays the sparkle on the ticked box: call it as
@@ -57,7 +58,8 @@ const OWN_CLICK = "button, a, input, select, textarea, summary, label";
 
 /**
  * A strip's title: the repeat symbol for a habit, the flag for a milestone, then the
- * title. Inside the app shell it is a button that opens the side panel.
+ * title, and "From Oliver" on a to-do Oliver gave her in Together (together/todos.ts).
+ * Inside the app shell it is a button that opens the side panel.
  */
 export function StripTitle({ item, untyped = false }: { item: Item; untyped?: boolean }) {
   const panel = usePanel();
@@ -75,6 +77,10 @@ export function StripTitle({ item, untyped = false }: { item: Item; untyped?: bo
         </span>
       )}
       {item.title}
+      {item.together && (
+        // PLACEHOLDER (magenta outline, system font): wording and look are the Design session's.
+        <span className="from-together"> {FROM_OLIVER}</span>
+      )}
     </>
   );
   return panel ? (
@@ -136,9 +142,13 @@ export function useTickBox(
   { onTick, onUntick, crossed = false }: { onTick?: TickHandler; onUntick?: (id: string) => void | Promise<unknown>; crossed?: boolean },
 ) {
   const [ticked, setTicked] = useState(false);
-  useEffect(() => {
+  // Unticked (no longer crossed off): the box shows unticked in that same render, never a frame
+  // labelled "Mark done" but still ticked (it was an effect; a test caught that frame under load).
+  const [wasCrossed, setWasCrossed] = useState(crossed);
+  if (wasCrossed !== crossed) {
+    setWasCrossed(crossed);
     if (!crossed) setTicked(false);
-  }, [crossed]);
+  }
   const askDid = useDidPrompt();
   const project = isProject(item);
   const checked = crossed || (ticked && !project);
@@ -233,7 +243,8 @@ export function TaskRow({
   const habit = !untyped && isHabit(item);
   // A project (2C) stays on its list after a tick (it logs a session), so its box shows only `crossed`.
   const project = !untyped && isProject(item);
-  const tick = !untyped && isTask && onTick !== undefined;
+  // One of Oliver's to-dos can be ticked even unsorted in the Inbox (it goes to Together).
+  const tick = (!untyped || !!item.together) && isTask && onTick !== undefined;
   const box = useTickBox(item, today, { onTick, onUntick, crossed });
   return (
     <li

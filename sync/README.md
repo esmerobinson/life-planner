@@ -67,14 +67,18 @@ uses 4) runs `src/due/cron.ts`:
 1. Nothing happens unless the **`DUE_TOKEN`** and **`DUE_BASE_URL`** (https) secrets are both set.
 2. Reads her settings: the synced `prefs` table, row `due` (plain JSON, not encrypted; the app writes it
    from its Reminders page). Off unless `on` is `true`. Fields: `on`, `timeZone`, `plan`, `review`,
-   `countNudge`, `nudge` ("HH:MM"), `leadMinutes` (0-240), `lines` (up to 50, 1-120 chars), and where she
+   `countNudge`, `nudge` ("HH:MM"), `leadMinutes` (0-240, default 30), `alarms` (default `true`) and
+   `alarmMinutes` (0-60, default 5; no page writes these two yet), `lines` (up to 50, 1-120 chars), and where she
    is for sunset: `lat`, `lon` (both or neither; else her time zone's city: New York, Rio, London) and
    `place` (the page's choice). The old `dueFirst`/`dueSecond` are still accepted, no longer read.
    `POST /v1/sync` refuses a malformed `due` row (`400 bad_change`); unknown fields are allowed.
 3. Reads her open items (only the fields the rules need, via `json_extract`) and the day's kept picks on
    Today (`prefs` row `today-fill:<day>`), and works out today's reminders (`src/due/rules.ts`; her day
    runs 3am to 3am in her zone): "Plan your day", "Review your day", timed to-dos (`time` minus her
-   lead, at most 10), **Remind me** (an item's `remindAt`: "HH:MM", or "sunset-N" minutes before sunset,
+   lead, at most 10) and, for each, an **alarm** `alarmMinutes` before (sent with `alarm: true` so the
+   Due iPhone app can ring it like a Clock alarm via AlarmKit, asked of Oliver's agent 25 Nov 2026;
+   until then Due shows it as an ordinary reminder; never sent once its time has passed; at most 10),
+   **Remind me** (an item's `remindAt`: "HH:MM", or "sunset-N" minutes before sunset,
    NOAA formula in `src/due/sun.ts`; on a day it is on Today and not done; at most 10), **one count** at
    `countNudge` (default 14:00) of what is left on Today without a reminder of its own ("N to-dos left
    today, pick one"; nothing when 0; replaced as she ticks things off until it goes off, then left for

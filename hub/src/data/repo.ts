@@ -3,11 +3,13 @@ import { MAX_GOAL_NOTES, MAX_GOAL_TEXT, MAX_MONTH_GOALS, MAX_MONTH_LOG, MAX_MONT
 import { newId } from "../domain/ids";
 import { pictureIds, shownPictureIds } from "../domain/page";
 import { deferBinPhotos, noteRemovedPhotos, purgeAllowed, sweepIn } from "./photoPurge";
+import { COPIES_KEY, picturesOf, splitCopiesFor } from "./restoreCopies";
 import { addDays, isValidISODate, mondayOf, monthOf } from "../domain/dates";
 import { plannedFromLastMonth } from "../domain/goalCounts";
 import { isHabit, validPerWeek, withDoneDate, withoutDoneDate } from "../domain/habits";
 import { milestoneTask } from "../domain/milestones";
 import { noteSessionTicks } from "./sessionTicks";
+import { tickFields } from "./togetherTicks";
 import {
   DEFAULT_SESSIONS, MAX_SESSION_DETAILS, MAX_SESSION_TITLE, MAX_SESSIONS, MIN_SESSIONS, doneTodayIndex, isProject, newSessions,
   nextSessionIndex, withSessions,
@@ -218,7 +220,8 @@ export async function tickItem(id: string, today: ISODate): Promise<void> {
       await db.items.update(id, { doneDates: withDoneDate(item.doneDates, today), touchedAt: today });
       return;
     }
-    await db.items.update(id, { status: "done", completedAt: today, touchedAt: today });
+    // One of Oliver's to-dos: her tick goes with it, for Together (data/togetherTicks.ts).
+    await db.items.update(id, { status: "done", completedAt: today, touchedAt: today, ...(await tickFields(item, true)) });
   });
 }
 
@@ -255,7 +258,8 @@ export async function untickItem(id: string, today: ISODate): Promise<void> {
     // days (a habit ticked that day): unticking takes it off there too, so nothing counts it.
     const { completedAt, doneDates, ...rest } = item;
     const left = completedAt ? withoutDoneDate(doneDates, completedAt) : doneDates;
-    await db.items.put({ ...rest, ...(left ? { doneDates: left } : {}), status: "open", touchedAt: today });
+    const tick = item.status === "done" ? await tickFields(item, false) : {};
+    await db.items.put({ ...rest, ...(left ? { doneDates: left } : {}), ...tick, status: "open", touchedAt: today });
   });
 }
 
@@ -918,12 +922,20 @@ export async function emptyBin(today: ISODate, only?: { items: string[]; goals: 
     if (goalTombs.length) await db.goals.bulkPut(goalTombs);
     const rows = new Set([...bin.map((i) => i.id), ...goals.map((g) => g.id)]);
     const gone = bin.flatMap((i) => i.didPhotosGone ?? []);
+    // Their older copies from a backup go too (bug #50 fix round 1, I2): none of her words stay,
+    // and their pictures go through the same purge as the rows' own.
+    const copies = splitCopiesFor((await db.syncMeta.get(COPIES_KEY))?.value, rows);
+    if (copies.gone.length) {
+      if (copies.keep.length) await db.syncMeta.put({ key: COPIES_KEY, value: copies.keep });
+      else await db.syncMeta.delete(COPIES_KEY);
+    }
+    const shownByCopies = copies.gone.flatMap(picturesOf);
     if (!(await purgeAllowed())) {
       // Sync set up and not caught up yet this session: the photos wait (re-review RM1).
-      await deferBinPhotos(rows, [...[...bin, ...goals].flatMap(shownPictureIds), ...gone]);
+      await deferBinPhotos(rows, [...[...bin, ...goals].flatMap(shownPictureIds), ...shownByCopies, ...gone]);
       return tombs.length + goalTombs.length + meetings.length;
     }
-    await purgePictures([...bin, ...goals].flatMap(shownPictureIds));
+    await purgePictures([...[...bin, ...goals].flatMap(shownPictureIds), ...shownByCopies]);
     // Photos removed earlier from what was just emptied go too, grace period or not (review I1),
     // with the ones its notes list as removed (on any device).
     await sweepIn(Date.now(), rows, gone);

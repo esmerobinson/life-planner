@@ -10,7 +10,7 @@ import type { PrepareResult } from "./appUpdate";
  * When one is waiting it switches (skipWaiting, then a reload) only when ALL of these hold:
  *   - nothing is held (updateHolds.ts): nothing edited on this page since it was shown, no sheet
  *     or dialog open, no panel in Edit mode, no sync or pairing in progress, no camera scanner,
- *     no kept Add draft;
+ *     no kept Add draft that could not be kept on the device;
  *   - the Mac app's own check passes (window.esmeworldPrepareReload): nothing typed for the idle
  *     time, every draft saved and its writes landed (appUpdate.ts);
  *   - the idle time: in the first moment of coming back into view (FRESH_MS), nothing touched

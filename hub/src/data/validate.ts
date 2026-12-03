@@ -72,6 +72,8 @@ export function validItem(r: unknown): r is Item {
         r.doneDates.every((d) => isStr(d) && isValidISODate(d)))) &&
     optStamp(r.updatedAt) &&
     validSource(r.source) &&
+    validTogetherLink(r.together) &&
+    validTogetherTick(r.togetherTick) &&
     // Sessions are checked for their shape only. What makes a project (a to-do that does not
     // repeat) is domain/projects.ts isProject: an older app version may turn a project into an
     // idea and keep its sessions, and that row must still apply here (fix round 1, I-3).
@@ -261,6 +263,25 @@ function validGoalSource(v: unknown) {
   return isObj(v) && v.kind === "obsidian" && isStr(v.key);
 }
 
+/**
+ * Absent, or `{ id }`: a Together to-do's id (at most 64 characters). Other keys are allowed, so a
+ * later version can add one without this version holding its rows in quarantine (review M5).
+ */
+function validTogetherLink(v: unknown) {
+  if (v === undefined) return true;
+  return isObj(v) && isStr(v.id) && v.id !== "" && v.id.length <= 64 && (v.v === undefined || (isStr(v.v) && v.v.length <= 64));
+}
+
+/** Absent, or `{ done, at, device? }` (other keys allowed, for a later version). */
+function validTogetherTick(v: unknown) {
+  if (v === undefined) return true;
+  return (
+    isObj(v) && typeof v.done === "boolean" && typeof v.at === "number" && Number.isSafeInteger(v.at) && v.at > 0 &&
+    (v.device === undefined || (isStr(v.device) && v.device.length <= 64)) &&
+    (v.seen === undefined || (isStr(v.seen) && v.seen.length <= 64))
+  );
+}
+
 function validSource(v: unknown) {
   if (v === undefined) return true;
   return isObj(v) && SOURCE_LIST.includes(v.kind as string) && isStr(v.key);
@@ -331,6 +352,7 @@ export function journalId(kind: JournalRow["kind"], date: string, suffix?: strin
       return suffix === undefined ? kind : `${kind}:${suffix}`;
     case "stars":
     case "keywrap":
+    case "inbox-key":
       return `${kind}:${suffix ?? ""}`;
     case "set":
     case "morning":
@@ -349,6 +371,8 @@ function validJournalId(kind: JournalRow["kind"], date: string, id: string): boo
   if (kind === "cards") return id === "cards" || CARDS_CHUNK.test(id);
   // A passphrase's wrap is named only by its key-wrap key's fingerprint.
   if (kind === "keywrap") return KEYWRAP_ID.test(id);
+  // The Claude inbox's key row (inbox/keys.ts): named only by the key's id.
+  if (kind === "inbox-key") return /^inbox-key:[0-9a-f]{16}$/.test(id);
   // A private tick is one row per part of the day (Together link).
   if (kind === "share") return id === `share:${date}:exercise` || id === `share:${date}:checkin`;
   if (["page", "photo", "draft", "answer", "exercise", "exercise-entry", "note", "note-read", "learned", "day-log", "week-review", "weekly-review"].includes(kind)) {

@@ -8,4 +8,10 @@ export interface Env {
   DUE_TOKEN?: string;
   /** Due's address, e.g. "https://host.example" (a secret, so local dev never reaches the real Due). */
   DUE_BASE_URL?: string;
+  /**
+   * Claude inbox (inbox.ts): hex(SHA-256(inbox token)), set with `wrangler secret put
+   * INBOX_TOKEN_HASH`. The token itself lives only in Claude's config file on Esme's Mac. Unset:
+   * the inbox's Claude side answers 503 inbox_not_configured.
+   */
+  INBOX_TOKEN_HASH?: string;
 }

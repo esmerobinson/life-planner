@@ -11,6 +11,7 @@ import { SEND_ROUTINE_CHALLENGES } from "../../together/routineChallenges";
 import { TOGETHER_WORDS as W } from "./wording";
 import "./together.css";
 import { useUpdateHold } from "../../native/updateHolds";
+import { SYNC_OLIVER_TODOS, todoCounts } from "../../together/todos";
 
 const browserFetch: Fetch = (input, init) => fetch(input, init);
 
@@ -95,6 +96,8 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
   const last = run.last;
   const byHand = Object.keys(meta?.sent?.byHand ?? {}).length;
   const progress = meta?.sent?.progress;
+  const todos = SYNC_OLIVER_TODOS.on && meta?.todos && meta.todos.userId === auth?.userId ? meta.todos : undefined;
+  const todoLines = todoCounts(todos, todos ? meta?.ticks : undefined);
 
   return (
     <section className="together-placeholder together-box" aria-labelledby="together-heading">
@@ -106,6 +109,7 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
           <p className="together-warning">{W.notEncrypted}</p>
           <p className="together-warning">{W.howItSends}</p>
           {SEND_ROUTINE_CHALLENGES.on && <p className="together-warning">{W.routineHowItSends}</p>}
+          {SYNC_OLIVER_TODOS.on && <p className="together-warning">{W.todosHow}</p>}
           <p className="together-warning">{W.privateWarning}</p>
           {SEND_ROUTINE_CHALLENGES.on && <p className="together-warning">{W.routinePrivateCaveat}</p>}
         </>
@@ -190,6 +194,11 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
           {last?.kind === "offline" && <p role="status">{W.offline}</p>}
           {notHidden > 0 && <p role="alert">{W.notHidden(notHidden)}</p>}
           {notCopied > 0 && <p>{W.setAside(notCopied)}</p>}
+          {/* Oliver's to-dos (PLACEHOLDER lines: wording and look are the Design session's). */}
+          {todos && <p role="status" className="together-warning">{W.todosOpen(todoLines.open)}</p>}
+          {todos?.unreadable && <p role="status" className="together-warning">{W.todosUnreadable}</p>}
+          {todoLines.refused > 0 && <p role="alert" className="together-warning">{W.todosRefused(todoLines.refused)}</p>}
+          {todoLines.needsNote > 0 && <p className="together-warning">{W.todosNeedNote(todoLines.needsNote)}</p>}
           <div className="form-actions">
             <button type="button" className="btn-secondary" disabled={run.running || busy} onClick={() => void runner.sendNow()}>
               {run.running ? W.sending : W.sendNow}

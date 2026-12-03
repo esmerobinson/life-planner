@@ -90,14 +90,42 @@ describe("automatic updates wait for", () => {
     expect(currentUpdateHold()).toBeNull();
   });
 
-  it("the full Add form's kept draft, even closed (it lives only in the page)", async () => {
-    renderApp("/", TODAY);
+  it("not the full Add form's kept draft: it is kept on the device, and a reload brings it back", async () => {
+    const { unmount } = renderApp("/", TODAY);
     await userEvent.click(await screen.findByRole("button", { name: "Add" }));
     await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
     await userEvent.type(within(sheet()).getByRole("textbox", { name: "Title" }), "Pretend big plan");
+    await userEvent.type(within(sheet()).getByRole("textbox", { name: "Notes" }), "Pretend first step");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Add" })).toBeNull());
-    expect(currentUpdateHold()).toBe("draft");
+    expect(currentUpdateHold()).toBeNull();
+    // The Mac app updating itself (or the phone's update): the page starts again from nothing.
+    unmount();
+    clearPageEdits();
+    vi.useRealTimers();
+    renderApp("/", TODAY);
+    await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+    expect(within(sheet()).getByRole("textbox", { name: "What's on your mind?" })).toHaveValue("Pretend big plan");
+    await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+    expect(within(sheet()).getByRole("textbox", { name: "Title" })).toHaveValue("Pretend big plan");
+    expect(within(sheet()).getByRole("textbox", { name: "Notes" })).toHaveValue("Pretend first step");
+  });
+
+  it("the full Add form's kept draft when the device can't keep it (storage blocked): held until added or cancelled", async () => {
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("pretend storage blocked");
+    });
+    try {
+      renderApp("/", TODAY);
+      await userEvent.click(await screen.findByRole("button", { name: "Add" }));
+      await userEvent.click(within(sheet()).getByRole("button", { name: "More options" }));
+      await userEvent.type(within(sheet()).getByRole("textbox", { name: "Title" }), "Pretend big plan");
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: "Add" })).toBeNull());
+      expect(currentUpdateHold()).toBe("draft");
+    } finally {
+      setItem.mockRestore();
+    }
   });
 
   it("not a ticked to-do (saved at once)", async () => {

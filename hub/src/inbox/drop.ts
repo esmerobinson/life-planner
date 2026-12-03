@@ -1,0 +1,79 @@
+// What a Claude inbox drop holds once opened, how it is checked, and the Freeform work id it is
+// filed under (docs/superpowers/specs/2026-12-01-claude-inbox-design.md). Pure.
+
+import { addDays, isValidISODate } from "../domain/dates";
+import type { ISODate } from "../domain/types";
+import { cleanTitle, FREEFORM_PREFIX, MAX_FREEFORM_TEXT, MAX_FREEFORM_TITLE } from "../journal/freeform";
+
+/** A drop's date may be at most this many days before today. */
+export const INBOX_DAYS_BACK = 60;
+
+/** One entry Claude sends: Freeform work for `date`. `sentAt`: when Claude sealed it (ms). */
+export interface DropPayload {
+  v: 1;
+  date: ISODate;
+  title: string;
+  text: string;
+  sentAt: number;
+}
+
+/**
+ * Why a drop could not be filed (kept on the server, shown to Esme and in Claude's `status`).
+ * Codes only: never any of the words.
+ */
+export type DropProblem =
+  | "cannot_open"
+  | "bad_shape"
+  | "bad_date"
+  | "future_date"
+  | "too_old"
+  | "no_title"
+  | "title_too_long"
+  | "no_text"
+  | "text_too_long";
+
+export type Checked = { ok: true; entry: DropPayload } | { ok: false; reason: DropProblem };
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** A day either way for clocks and time zones (her phone behind the Mac, the server in UTC). */
+export const INBOX_DATE_LEEWAY = 1;
+
+/** The UTC day of a time (ms). */
+export const utcDay = (ms: number): ISODate => new Date(ms).toISOString().slice(0, 10) as ISODate;
+
+/**
+ * Checks an opened drop: the same limits as Freeform work typed in the app. Its day is checked
+ * against `refDay`, the day it was SENT (on a device: the server's day it took the drop, never the
+ * filing device's own today, which may be days later or in another time zone; review 2), with
+ * `leeway` days either way. So the same drop always gets the same answer, on every device, any day.
+ */
+export function checkDrop(value: unknown, refDay: ISODate, leeway = INBOX_DATE_LEEWAY): Checked {
+  if (!isObj(value) || value.v !== 1 || typeof value.date !== "string" || typeof value.title !== "string" ||
+    typeof value.text !== "string" || typeof value.sentAt !== "number" || !Number.isSafeInteger(value.sentAt) || value.sentAt <= 0) {
+    return { ok: false, reason: "bad_shape" };
+  }
+  const { date, title, text, sentAt } = value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isValidISODate(date)) return { ok: false, reason: "bad_date" };
+  if (date > addDays(refDay, leeway)) return { ok: false, reason: "future_date" };
+  if (date < addDays(refDay, -INBOX_DAYS_BACK - leeway)) return { ok: false, reason: "too_old" };
+  const t = cleanTitle(title);
+  if (t === "") return { ok: false, reason: "no_title" };
+  if (t.length > MAX_FREEFORM_TITLE) return { ok: false, reason: "title_too_long" };
+  if (text.trim() === "") return { ok: false, reason: "no_text" };
+  if (text.length > MAX_FREEFORM_TEXT) return { ok: false, reason: "text_too_long" };
+  return { ok: true, entry: { v: 1, date: date as ISODate, title: t, text, sentAt } };
+}
+
+/** The marker between a Claude entry's time and its drop id (never in an id the app makes). */
+const CLAUDE_MARK = "-c-";
+
+/**
+ * The Freeform work id a drop is filed under: the time Claude sealed it (base 36, so it sorts
+ * with the entries she adds) and the drop's id. The same on every device, so two devices filing
+ * one drop make one entry.
+ */
+export const claudeFreeformId = (dropId: string, sentAt: number): string => `${FREEFORM_PREFIX}${sentAt.toString(36)}${CLAUDE_MARK}${dropId}`;
+
+/** An entry Claude added through the inbox (stays so after she edits it). */
+export const isClaudeFreeformId = (id: string): boolean => /^freeform:[0-9a-z]{1,12}-c-[0-9a-f]{32}$/.test(id);

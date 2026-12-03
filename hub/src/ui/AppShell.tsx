@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { PhoneTopBar, phoneTitle } from "./PhoneTopBar";
@@ -11,6 +11,7 @@ import { AddButton } from "./AddButton";
 import { UndoLine } from "./DeleteButton";
 import { ShellUndoContext, type UndoNote } from "./undoContext";
 import { draftHasContent, QuickAdd, type AddDraft } from "./QuickAdd";
+import { readAddDraft, writeAddDraft } from "./addDraft";
 import { clearQuickDraft, QuickCapture, quickDayAndTime, setQuickDraftFromForm, type QuickDraft } from "./QuickCapture";
 import { DEFAULT_SESSIONS } from "../domain/projects";
 import { CHECK_DATE_EVENT, ShellContext } from "./shellContext";
@@ -26,6 +27,7 @@ import { isSearchShortcut, SearchDialog } from "./SearchDialog";
 import { useHubData } from "./useHubData";
 import { syncController } from "../sync";
 import { togetherRunner } from "../together/runner";
+import { inboxRunner } from "../inbox/runner";
 import { FarmProvider } from "../farm/FarmContext";
 import { Nook } from "../farm/Nook";
 import { ErrorGuard } from "./ErrorGuard";
@@ -50,14 +52,27 @@ export function AppShell() {
   const [addDefaults, setAddDefaults] = useState<AddDefaults | null>(null);
   const [addOpened, setAddOpened] = useState(0);
   const addButton = useRef<HTMLButtonElement>(null);
-  const addDraft = useRef<AddDraft | null>(null);
-  // The full Add form's kept draft lives only in this page: the phone's automatic update waits
-  // until it is added or cancelled (native/pwaUpdate.ts; the quick box's draft is on the device).
-  useEffect(() => addUpdateHold(() => (addDraft.current && draftHasContent(addDraft.current) ? "draft" : null)), []);
+  // The full Add form's kept draft, kept on this device as she types (addDraft.ts), so the Mac
+  // app updating itself or the phone's automatic update loses nothing (housekeeping 1 Dec).
+  const [startDraft] = useState(readAddDraft);
+  const addDraft = useRef<AddDraft | null>(startDraft);
+  const draftOnDevice = useRef(true);
+  const keepAddDraft = useCallback((d: AddDraft | null) => {
+    addDraft.current = d;
+    draftOnDevice.current = writeAddDraft(d && draftHasContent(d) ? d : null);
+  }, []);
+  // Only when it could not be kept on the device (storage blocked) does the phone's automatic
+  // update wait until it is added or cancelled (native/pwaUpdate.ts).
+  useEffect(
+    () => addUpdateHold(() => (addDraft.current && draftHasContent(addDraft.current) && !draftOnDevice.current ? "draft" : null)),
+    [],
+  );
   // A new page drops the old page's unsaved form state (as it always has), so its edits no longer
-  // hold the automatic update (native/updateHolds.ts).
+  // hold the automatic update (native/updateHolds.ts). A layout effect: cleared in the same commit
+  // that shows the new page (the router renders a page change as a transition, and a passive
+  // effect could still be waiting when she leaves and comes back; e2e pwa-auto-update).
   const pathname = useLocation().pathname;
-  useEffect(() => clearPageEdits(), [pathname]);
+  useLayoutEffect(() => clearPageEdits(), [pathname]);
   const [version, setVersion] = useState(0);
   const [persistence, setPersistence] = useState<PersistenceStatus | null>(null);
   const unsorted = items.filter((i) => i.areaId === "inbox" && i.status === "open").length;
@@ -126,6 +141,8 @@ export function AppShell() {
   useEffect(() => syncController.start({ onSynced: () => void changed() }), [changed]);
   // The Together link copies after each finished sync run (only on a device signed in to it).
   useEffect(() => togetherRunner.start(syncController), []);
+  // The Claude inbox: entries Claude dropped are filed after each finished sync run (inbox/runner.ts).
+  useEffect(() => inboxRunner.start(syncController), []);
 
   // The shell's Undo line (fix round 1, I-2): e.g. after a project lost its sessions.
   const [undoNote, setUndoNote] = useState<UndoNote | null>(null);
@@ -329,15 +346,15 @@ export function AppShell() {
                   // A fresh form opened as asked ("+ Add a book") must not wipe a draft kept from
                   // before until something is typed in it (review M-12).
                   if (addOverride && !draftHasContent(d)) return;
-                  addDraft.current = d;
+                  keepAddDraft(d);
                 }}
                 onCancel={() => {
-                  addDraft.current = null;
+                  keepAddDraft(null);
                   if (fromQuick.current) clearQuickDraft();
                   close();
                 }}
                 onAdded={() => {
-                  addDraft.current = null;
+                  keepAddDraft(null);
                   if (fromQuick.current) clearQuickDraft();
                   close(); // saved: the form goes away and focus goes back to "+" (a failed save never reaches here)
                   void changed();

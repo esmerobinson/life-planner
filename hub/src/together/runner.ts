@@ -8,14 +8,22 @@
 import { db as appDb } from "../data/db";
 import { sendToTogether, type SendOutcome } from "./sender";
 import { readSent } from "./store";
+import { todosWanted } from "./todos";
+
+/** While the app is open, Oliver's to-dos are looked at this often: a tick that couldn't go is retried. */
+export const TODO_RETRY_MS = 60_000;
 
 /** Automatic (hiding) runs on opening or coming back into view: at most this often (no storm). */
 export const HELD_RUN_GAP_MS = 60_000;
 
 export interface RunOpts {
   retryRefused?: boolean;
-  /** "send" only from Send now; automatic runs are "hide". */
-  mode: "send" | "hide";
+  /**
+   * "send" only from Send now; automatic runs are "hide"; "todos" runs only Oliver's to-dos
+   * (never a journal request, never her lastSent; fix round 5). A send or hide run does the
+   * to-dos too, after her journal days.
+   */
+  mode: "send" | "hide" | "todos";
 }
 import type { Fetch } from "./client";
 
@@ -40,13 +48,15 @@ export class TogetherRunner {
     /**
      * An automatic (hiding) run is worth starting without a sync: something is in Together that a
      * tick made here could need hidden (a day sent with answers), or a hiding run stopped at its
-     * limit, or a stop with removing is unfinished.
+     * limit, or a stop with removing is unfinished. (Oliver's to-dos have runs of their own.)
      */
     private readonly held: () => Promise<boolean> = async () => {
       const s = await readSent(appDb);
       if (!s) return false;
       return s.backlog === true || s.removing === true || Object.values(s.days ?? {}).some((d) => d.live && Object.values(d.parts).includes("answers"));
     },
+    /** Oliver's to-dos want a run (a tick waiting, or a read due): checked every TODO_RETRY_MS. */
+    private readonly todosDue: () => Promise<boolean> = () => todosWanted(appDb, Date.now()),
   ) {}
 
   /** The last run started because answers were held (bug #68), for the once-a-minute limit. */
@@ -82,7 +92,19 @@ export class TogetherRunner {
     };
     if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisible);
     void this.runIfHeld(); // the app opening
+    // Oliver's to-dos, in runs of their own ("todos": no journal request, her lastSent untouched):
+    // on opening, and every TODO_RETRY_MS while open, when a tick waits or a read is due. A tick
+    // that couldn't go (offline) is so retried in about a minute, with no sync needed.
+    const todos = () => {
+      if (this.inFlight) return;
+      void this.todosDue()
+        .catch(() => false)
+        .then((due) => (due && !this.inFlight ? this.run({ mode: "todos" }) : undefined));
+    };
+    todos();
+    const timer = setInterval(todos, TODO_RETRY_MS);
     return () => {
+      clearInterval(timer);
       off();
       if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisible);
     };
@@ -105,9 +127,11 @@ export class TogetherRunner {
     if (this.inFlight) {
       // A sync (or a tick's sync) finished, or Send now was pressed, during this send: one more
       // run as soon as this one ends, never only after the next sync (bug #43). A press wins.
+      // A press wins; then a hide run (it does the to-dos too); a to-dos run only if nothing else.
+      const modes = [this.next?.opts.mode, opts.mode];
       const want: RunOpts = {
         retryRefused: !!(this.next?.opts.retryRefused || opts.retryRefused),
-        mode: this.next?.opts.mode === "send" || opts.mode === "send" ? "send" : "hide",
+        mode: modes.includes("send") ? "send" : modes.includes("hide") ? "hide" : "todos",
       };
       if (!this.next) {
         let start!: () => void;
@@ -128,14 +152,16 @@ export class TogetherRunner {
 
   private start1(opts: RunOpts): Promise<SendOutcome> {
     const p = (async () => {
-      this.set({ running: true });
+      // A to-dos run of its own shows nothing on the box (its status is the to-dos record's).
+      const quiet = opts.mode === "todos";
+      if (!quiet) this.set({ running: true });
       let out: SendOutcome;
       try {
         out = await this.send(opts);
       } catch {
         out = { kind: "offline" };
       }
-      this.set({ running: false, last: out.kind === "busy" ? this.state.last : out });
+      if (!quiet) this.set({ running: false, last: out.kind === "busy" ? this.state.last : out });
       return out;
     })();
     this.inFlight = p;

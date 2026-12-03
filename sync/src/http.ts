@@ -34,7 +34,16 @@ export type ErrorCode =
   | "bad_board"
   | "pinterest_unavailable"
   | "server_misconfigured"
-  | "internal";
+  | "internal"
+  // Claude inbox (inbox.ts)
+  | "inbox_not_configured"
+  | "bad_drop"
+  | "drop_exists"
+  | "inbox_full"
+  | "unknown_key"
+  | "no_inbox_key"
+  | "bad_key"
+  | "bad_report";
 
 /** Thrown by request parsing/validation; turned into `{ "error": code }` by the router. */
 export class HttpError extends Error {

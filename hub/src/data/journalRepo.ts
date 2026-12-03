@@ -64,7 +64,9 @@ async function seal(jk: JournalKey, kind: JournalKind, date: ISODate, suffix: st
  * Writes rows (and files) in ONE transaction, only while `jk` is still this device's
  * confirmed key. `onlyIfAbsent` rows are skipped when a row with that id already exists.
  */
-async function write(jk: JournalKey, rows: JournalRow[], opts: { files?: FileRow[]; onlyIfAbsent?: boolean } = {}): Promise<boolean> {
+async function write(
+  jk: JournalKey, rows: JournalRow[], opts: { files?: FileRow[]; onlyIfAbsent?: boolean; absent?: string[] } = {},
+): Promise<boolean> {
   return db.transaction("rw", [db.journal, db.files, db.syncMeta], async () => {
     const confirmed = (await db.syncMeta.get(JOURNAL_KEY_META))?.value as { fp?: string } | undefined;
     if (!confirmed || confirmed.fp !== jk.fp) throw new Error(NOT_CONFIRMED);
@@ -76,6 +78,8 @@ async function write(jk: JournalKey, rows: JournalRow[], opts: { files?: FileRow
     if (opts.onlyIfAbsent) {
       for (const r of rows) if (await db.journal.get(r.id)) return false;
     }
+    // Nothing is written when any of these rows is already here (`absent`: the Claude inbox).
+    for (const id of opts.absent ?? []) if (await db.journal.get(id)) return false;
     if (opts.files?.length) await db.files.bulkPut(opts.files);
     await db.journal.bulkPut(rows);
     return true;
@@ -1514,6 +1518,54 @@ export async function deleteFreeform(jk: JournalKey, date: ISODate, deviceId: st
     await write(jk, [row, ...(mark ? [mark] : [])]);
   });
 }
+
+// ---- the Claude inbox (inbox/filer.ts) -----------------------------------------------------
+//
+// An entry Claude dropped is filed as freeform work exactly as one she adds, with two
+// differences: its id comes from the drop (inbox/drop.ts claudeFreeformId) and its response row's
+// last part is the fixed `claude-inbox`, not a device id, so every device files a drop under the
+// SAME row id: two devices filing at once write one row (the same words; last write wins), and a
+// device that already has the row writes nothing at all.
+
+/** The fixed last part of a Claude entry's response row (8+ characters, like a device id). */
+export const INBOX_ROW_SUFFIX = "claude-inbox";
+
+/** The response row a Claude entry `id` on `date` is filed in. */
+export function inboxEntryRowId(jk: JournalKey, date: ISODate, id: string): Promise<string> {
+  return entryRowId(jk, date, freeformRef(id, ""), INBOX_ROW_SUFFIX);
+}
+
+/**
+ * Files one Claude entry: its words (submitted, at `at`) and that day's done mark on this
+ * device's row, in ONE transaction, only while its response row isn't here yet. Resolves once
+ * both are stored on this device (IndexedDB committed); false when the row was already here
+ * (nothing written).
+ */
+export async function fileInboxEntry(
+  jk: JournalKey, date: ISODate, deviceId: string, id: string, title: string, text: string, at: number, todayId?: string,
+): Promise<boolean> {
+  if (!isFreeformId(id) || !freeformReady(title, text)) throw new Error(FREEFORM_NOT_READY);
+  deviceId = await writerId(deviceId);
+  const ref = freeformRef(id, title);
+  const rowId = await inboxEntryRowId(jk, date, id);
+  return oneAtATime(async () => {
+    if (await db.journal.get(rowId)) return false;
+    const mark = await freeformMarked(jk, date, deviceId, id, true, todayId);
+    const response = await seal(jk, "exercise-entry", date, rowId.slice(`${ENTRY_PREFIX}${date}:`.length), responseEntry(ref, text, at, at));
+    return write(jk, [response, ...(mark ? [mark] : [])], { absent: [rowId] });
+  });
+}
+
+/** The Claude inbox's key rows (inbox/keys.ts), and only those. */
+export const inboxKeyRows = {
+  open: (jk: JournalKey, row: JournalRow) => openRow(jk, row, "inbox-key"),
+  seal: (jk: JournalKey, date: ISODate, kid: string, entry: unknown) => seal(jk, "inbox-key", date, kid, entry),
+  /** Writes one key row unless one with its id is here already. */
+  write: async (jk: JournalKey, row: JournalRow) => {
+    if (row.kind !== "inbox-key" || !validJournal(row)) throw new Error("Only an inbox key row is written here.");
+    return write(jk, [row], { onlyIfAbsent: true });
+  },
+} as const;
 
 // ---- notes to myself (journal v3) ----------------------------------------------------------
 //

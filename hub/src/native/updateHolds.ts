@@ -13,7 +13,7 @@ import { useEffect, useRef } from "react";
  *
  * Also held, edited or not: any open sheet or dialog (role="dialog" / aria-modal), and the
  * registered holds (a panel in Edit mode, a sync or pairing in progress, the camera scanner, the
- * full Add form's kept draft). window.esmeworldPrepareReload (typing, saves settling) is asked
+ * full Add form's kept draft only when it could not be kept on the device: ui/addDraft.ts). window.esmeworldPrepareReload (typing, saves settling) is asked
  * on top of all this. The Mac app's path does not ask these (its behaviour is unchanged).
  */
 

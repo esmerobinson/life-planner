@@ -20,6 +20,8 @@ import { db } from "./db";
 
 export const DEVICE_ID_META = "deviceId";
 export const FORMER_DEVICE_IDS_META = "formerDeviceIds";
+/** When the device id was last retired (a Replace), epoch ms: what was decided before it is old. */
+export const DEVICE_RETIRED_AT_META = "deviceRetiredAt";
 
 type MetaTable = typeof db.syncMeta;
 
@@ -35,6 +37,7 @@ export async function retireDeviceId(syncMeta: MetaTable): Promise<void> {
   const former = strings((await syncMeta.get(FORMER_DEVICE_IDS_META))?.value);
   await syncMeta.put({ key: FORMER_DEVICE_IDS_META, value: [...former.filter((x) => x !== current), current] });
   await syncMeta.put({ key: DEVICE_ID_META, value: crypto.randomUUID() });
+  await syncMeta.put({ key: DEVICE_RETIRED_AT_META, value: Date.now() });
 }
 
 /** Every former id of this device (inside the caller's transaction if it includes syncMeta). */

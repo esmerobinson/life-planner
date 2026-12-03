@@ -294,7 +294,9 @@ export function QuickAdd({
 
   return (
     // noValidate: the form's own plain messages, not the browser's bubbles (min/max still set the spinners).
-    <form className="quick-add form-grid" noValidate onSubmit={(e) => void submit(e)}>
+    // With `onDraft` every field is kept as she types (the shell keeps it on the device, addDraft.ts),
+    // so typing here never holds the phone's automatic update (native/updateHolds.ts), as the quick box.
+    <form className="quick-add form-grid" noValidate onSubmit={(e) => void submit(e)} data-reload-safe={onDraft ? "" : undefined}>
       <label className="form-field form-full">
         <span className="form-label">Title</span>
         <input type="text" data-focus-first="" value={title} autoFocus={autoFocus} onChange={(e) => setTitle(e.target.value)} />

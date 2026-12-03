@@ -1,0 +1,21 @@
+/* The Claude inbox (inbox/, ui/journal/FreeformWork.tsx): "Added by Claude" on an entry Claude
+   added, and the line about entries that couldn't be added. NEW and undecided, so placeholders
+   (magenta outline, system font), kept out of journal.css (which brings no type family); wording
+   and placement provisional (freeformWording.ts). */
+.inbox-added-by,
+.inbox-problems {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  outline: 2px solid var(--placeholder);
+  outline-offset: 2px;
+}
+
+/* "From Oliver" on a to-do Oliver gave her in Together (together/todos.ts, ui/TaskRow.tsx
+   StripTitle). NEW and undecided: placeholder (magenta outline, system font); wording and
+   placement provisional (FROM_OLIVER). */
+.from-together {
+  font-family: system-ui, sans-serif;
+  color: magenta;
+  outline: 2px solid var(--placeholder);
+  outline-offset: 2px;
+}

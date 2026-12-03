@@ -1,4 +1,6 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, useSyncExternalStore } from "react";
+import { isClaudeFreeformId } from "../../inbox/drop";
+import { inboxRunner } from "../../inbox/runner";
 import { addFreeform, deleteFreeform, editFreeform, type ExerciseResponse } from "../../data/repo";
 import type { ISODate } from "../../domain/types";
 import type { JournalKey } from "../../journal/crypto";
@@ -190,6 +192,31 @@ export function FreeformAdd({ jk, today, deviceId, todayId }: { jk: JournalKey; 
   );
 }
 
+/**
+ * Entries Claude sent through the inbox that couldn't be added (inbox/filer.ts): they are kept on
+ * the server, never lost; this says so, and why, under the add control. Nothing when there are none.
+ * Placement, wording and look provisional (placeholder).
+ */
+export function InboxProblems({ today }: { today: ISODate }) {
+  const state = useSyncExternalStore(inboxRunner.subscribe, inboxRunner.getState);
+  if (state?.kind !== "ok" || state.invalid.length === 0) return null;
+  const sent = (at: number) => {
+    const d = new Date(at);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` as ISODate;
+    return dayLabel(iso, today);
+  };
+  return (
+    <div className="inbox-problems" role="status">
+      <p>{W.inboxProblems(state.invalid.length)}</p>
+      {state.invalid.map((d) => (
+        <p key={d.id} className="journal-muted">
+          {W.inboxProblem(d.reason, sent(d.sentAt))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 /** Her words read back: every line break kept, `**bold**` shown bold (never the stars). */
 export function FreeformText({ text }: { text: string }) {
   return (
@@ -255,6 +282,8 @@ export function FreeformEntry({
   }
   return (
     <>
+      {/* Claude added it (the inbox): provisional wording and look (placeholder). */}
+      {isClaudeFreeformId(entry.id) && <p className="inbox-added-by">{W.addedByClaude}</p>}
       <FreeformText text={entry.text} />
       {jk && deviceId && (asking ? (
         <div className="btn-group">

@@ -12,6 +12,9 @@ process.env.WRANGLER_SEND_METRICS ??= "false";
 const TEST_PASSPHRASE = "test-passphrase-not-real";
 const TEST_TOKEN = pbkdf2Sync(TEST_PASSPHRASE, "esmeworld-sync-v1", 200_000, 32, "sha256").toString("hex");
 const TEST_TOKEN_HASH = createHash("sha256").update(TEST_TOKEN).digest("hex");
+// The Claude inbox's own (fake) token: random-looking, never derived from a passphrase.
+const TEST_INBOX_TOKEN = "1nb0x".padEnd(64, "7");
+const TEST_INBOX_TOKEN_HASH = createHash("sha256").update(TEST_INBOX_TOKEN).digest("hex");
 
 export default defineConfig({
   test: {
@@ -26,6 +29,8 @@ export default defineConfig({
               bindings: {
                 SYNC_TOKEN_HASH: TEST_TOKEN_HASH,
                 TEST_TOKEN,
+                INBOX_TOKEN_HASH: TEST_INBOX_TOKEN_HASH,
+                TEST_INBOX_TOKEN,
                 TEST_MIGRATIONS: await readD1Migrations(`${here}migrations`),
               },
             },

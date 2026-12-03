@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { RestoreCopiesOf } from "./RestoreCopies";
 import { isActive } from "../domain/goalCounts";
 import { getItem, makeBook, saveItemNotes, setBookStatus, unBook, updateItem } from "../data/repo";
 import { CHANGED_TO_BOOK, leftReadingList, MOVED_TO_READING_LIST, useRowUndo, useSessionsUndo } from "./undoSessions";
@@ -17,6 +18,8 @@ import { FLAG_GLYPH } from "./IconPopover";
 import { useSaveError } from "./messages";
 import { usePanel } from "./panelContext";
 import { PanelTop } from "./PanelTop";
+import { OliverTodoTick } from "./together/OliverTodoTick";
+import "./together/together.css";
 import type { EscapeHandler } from "./SidePanel";
 import { PageEditor } from "./PageEditor";
 import { ProjectSummary, SessionList } from "./ProjectPanel";
@@ -332,6 +335,7 @@ export function ItemPanel({
       {saveError && <p className="form-message">{saveError}</p>}
       {fieldError && <p className="form-message">{fieldError}</p>}
       <RepeatBox item={item} today={today} onChanged={onChanged} />
+      <OliverTodoTick item={item} today={today} onChanged={onChanged} />
       <div className="peek-props">
         {!inbox && (
           <>
@@ -582,6 +586,7 @@ export function ItemPanel({
       )}
       <PageEditor value={notes.value} onChange={notes.set} onBlur={notes.flush} today={today} />
       <DidPanel item={item} today={today} onChanged={onChanged} />
+      <RestoreCopiesOf table="items" id={item.id} today={today} onChanged={onChanged} />
       </div>
     </div>
   );

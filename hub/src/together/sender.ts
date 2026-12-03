@@ -2,8 +2,9 @@
 // check-in days in her existing Together challenge ("BPD research", renamed once to "Mental
 // Health Work"; challenge brief, Esme 2026-11-09): one `challenge_days` row per day, its note
 // holding both parts (journalNotes.ts). Each row counts towards the challenge exactly like a
-// "Log today" she made by hand. Nothing else goes: no to-dos, no habits. One way only: nothing is
-// read back except her couple id and which challenge is hers.
+// "Log today" she made by hand. None of her own to-dos or habits go. The one thing read back:
+// the to-dos Oliver gives her (todos.ts, Esme 2026-12-01), which come into her Inbox, and whose
+// ticks go both ways (only `done_at` is ever written to one of them).
 //
 // Sending is manual (Esme, 2026-11-09): only "Send now" sends (mode "send"). Every day up to and
 // including today with anything new or changed goes at once, with her answers and research
@@ -26,7 +27,7 @@
 //   the box), the rest goes on. A 401: one refresh is tried; if that fails too, or a refresh is
 //   refused, stop, forget the tokens and ask her to sign in again. Nothing else is affected.
 // - What an earlier build made (two habit to-dos and their tallies) is marked deleted once, then
-//   forgotten. To-dos are never written otherwise.
+//   forgotten. To-dos are never made or deleted; only Oliver's to-dos' `done_at` (todos.ts).
 
 import { db as appDb, type HubDB } from "../data/db";
 import { listDayLogs, readSharePrivate } from "../data/repo";
@@ -40,6 +41,7 @@ import type { JournalKey } from "../journal/crypto";
 import { loadJournalKey } from "../journal/keyStore";
 import { coupleOf, normaliseTogetherUrl, refreshSession, rest, signInWithPassword, validTogetherUrl, type CallResult, type Fetch } from "./client";
 import { togetherId } from "./ids";
+import { noteTodoStatus, SYNC_OLIVER_TODOS, syncOliverTodos, type TodoLink, type TodoSummary, type TogetherTodos } from "./todos";
 import { dayNote, exerciseTitlesKeeping, PART_HEADINGS, PART_SUMMARY, PARTS, readJournalDays, type DayNote, type DayNotes, type JournalDays, type Part } from "./journalNotes";
 import {
   readAuth, readSent, saveSent, TOGETHER_META, TOGETHER_SENT_META, withTogetherLock,
@@ -83,11 +85,13 @@ export interface SendEnv {
    * unless ticked private. "hide" (the automatic runs: after a sync, on opening): only words
    * taken out, as soon as possible: a private tick, a day removed, an earlier build's clean-up.
    */
-  mode?: "send" | "hide";
+  mode?: "send" | "hide" | "todos";
   /** The pause between batches of a big press (tests: 0). */
   batchPauseMs?: number;
   /** The daily log's two challenges (routineChallenges.ts); default SEND_ROUTINE_CHALLENGES. */
   routineChallenges?: boolean;
+  /** Oliver's to-dos (todos.ts); default SYNC_OLIVER_TODOS. */
+  oliverTodos?: boolean;
 }
 
 class Stop extends Error {
@@ -337,7 +341,54 @@ export async function sendToTogether(env: SendEnv): Promise<SendOutcome> {
   return out ?? { kind: "busy" };
 }
 
+/**
+ * One run: her journal days first, exactly as before; then, only once they are done, Oliver's
+ * to-dos (todos.ts; fix round 5). The to-dos part never stops, delays or changes the journal
+ * run: everything it meets (offline, sign-in, a fault) is caught and kept as its own status, and
+ * it never touches lastSent. Mode "todos" (the runner's own runs) does only the to-dos part.
+ */
 async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
+  if (env.mode === "todos") return runTodosOnly(db, env);
+  const holder: { ctx?: Ctx } = {};
+  const out = await runJournal(db, env, holder);
+  if (out.kind === "ok" && holder.ctx && !holder.ctx.sent.removing && (env.oliverTodos ?? SYNC_OLIVER_TODOS.on)) await todosPart(holder.ctx);
+  return out;
+}
+
+/** The to-dos part, on a run's own requests; never throws. */
+async function todosPart(ctx: Ctx): Promise<void> {
+  let kind: NonNullable<TogetherTodos["status"]>["kind"] = "ok";
+  try {
+    ctx.todos = await syncOliverTodos(ctx.todoLink(), { retryRefused: ctx.env.retryRefused });
+    if (ctx.todos.unreadable) kind = "error";
+  } catch (e) {
+    kind = e instanceof Stop ? (e.why === "auth" ? "needs-sign-in" : "offline") : "error";
+    ctx.todos = null;
+  }
+  await noteTodoStatus(ctx.db, ctx.auth.userId, kind, ctx.now()).catch(() => undefined);
+}
+
+/** A run of the to-dos part alone: no journal request, and her journal record is never saved. */
+async function runTodosOnly(db: HubDB, env: SendEnv): Promise<SendOutcome> {
+  const now = env.now ?? Date.now;
+  if (!(await readAuth(db))) return { kind: "off" };
+  if (!(env.oliverTodos ?? SYNC_OLIVER_TODOS.on)) return { kind: "ok", sent: 0, refused: 0 };
+  let auth: Required<TogetherAuth>;
+  try {
+    auth = (await freshAuth(db, env.fetch, now()))!;
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    return e.why === "auth" ? { kind: "needs-sign-in" } : { kind: "offline" };
+  }
+  const sent = await readSent(db);
+  if (sent?.removing) return { kind: "ok", sent: 0, refused: 0 }; // copying is paused
+  // A copy of her record only for the context: it is never saved here.
+  const ctx = new Ctx(db, env, auth, structuredClone(sent ?? freshSent(auth.userId, now())), null);
+  await todosPart(ctx);
+  return { kind: "ok", sent: ctx.sentCount, refused: 0 };
+}
+
+async function runJournal(db: HubDB, env: SendEnv, holder: { ctx?: Ctx }): Promise<SendOutcome> {
   const now = env.now ?? Date.now;
   if (!(await readAuth(db))) return { kind: "off" };
   try {
@@ -350,6 +401,7 @@ async function run(db: HubDB, env: SendEnv): Promise<SendOutcome> {
     upgraded(sent, now());
     if (env.retryRefused) sent.refused = {};
     const ctx = new Ctx(db, env, auth, sent, null);
+    holder.ctx = ctx;
     const done = async (copied: boolean) => {
       sent.lastSentAt = now();
       if (copied && ctx.mode === "send") sent.lastCopiedAt = sent.lastSentAt;
@@ -414,9 +466,11 @@ class Ctx {
   restoredUnpulled = false;
   /** What this run may do (SendEnv.mode). */
   get mode(): "send" | "hide" {
-    return this.env.mode ?? "send";
+    return this.env.mode === "hide" || this.env.mode === "todos" ? "hide" : "send";
   }
   challengeId = "";
+  /** What Oliver's to-dos did this run (null: a fault; undefined: didn't run). */
+  todos?: TodoSummary | null;
   private refreshedAfter401 = false;
   constructor(
     readonly db: HubDB,
@@ -440,6 +494,17 @@ class Ctx {
 
   save(): Promise<void> {
     return saveSent(this.db, this.sent);
+  }
+
+  /** What Oliver's to-dos need: her ids, the clock and this run's requests. */
+  todoLink(): TodoLink {
+    return {
+      db: this.db,
+      userId: this.auth.userId,
+      coupleId: this.auth.coupleId,
+      now: () => this.now(),
+      call: (method, path, body, prefer) => this.call(method, path, body, prefer),
+    };
   }
 
   async hash(text: string): Promise<string> {

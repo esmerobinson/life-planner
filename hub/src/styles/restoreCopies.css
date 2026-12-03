@@ -1,0 +1,15 @@
+/* Bug #50: "Older copy from your backup" (ui/RestoreCopies.tsx).
+   EVERYTHING HERE IS A PLACEHOLDER for the Design session (CLAUDE.md art direction): obviously
+   wrong on purpose. Magenta dashed outline (--placeholder), the system font, no motion. Only the
+   line breaks of her words are kept (pre-wrap), so the copy reads as she wrote it. */
+.restore-copy {
+  outline: 2px dashed var(--placeholder);
+  font-family: system-ui, sans-serif;
+  margin: 8px 0;
+  padding: 8px;
+}
+
+.restore-copy-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -102,4 +102,31 @@ describe("habitGroups (Home's Habits tab)", () => {
     const g = habitGroups(items, WED);
     expect([...g.today, ...g.otherDays].map((i) => i.id)).toEqual(["kept"]);
   });
+
+  // Housekeeping 1 Dec: "N times a week, any day" habits keep all seven days in `recur` (for older
+  // versions), so they used to land under Today and "Any day this week" stayed empty.
+  it("N a week: under Any day this week until the week is met, never under Today for its days", () => {
+    const items = [
+      h("daily"),
+      h("twice", { perWeek: 2 }),
+      h("once-ticked-mon", { perWeek: 1, doneDates: ["2026-11-23"] }), // met on Monday
+      h("twice-one-done", { perWeek: 2, doneDates: ["2026-11-23"] }),
+    ];
+    const g = habitGroups(items, WED);
+    expect(g.today.map((i) => i.id)).toEqual(["daily"]);
+    expect(g.flexible.map((i) => i.id)).toEqual(["twice", "twice-one-done"]);
+    // Met on an earlier day: off Today until Monday, so with the other days.
+    expect(g.otherDays.map((i) => i.id)).toEqual(["once-ticked-mon"]);
+  });
+
+  it("N a week ticked today stays under Any day this week, even when that meets the week", () => {
+    const g = habitGroups([h("once", { perWeek: 1, doneDates: [WED] }), h("twice", { perWeek: 2, doneDates: ["2026-11-24", WED] })], WED);
+    expect(g.flexible.map((i) => i.id)).toEqual(["once", "twice"]);
+    expect([...g.today, ...g.otherDays]).toEqual([]);
+  });
+
+  it("last week's ticks don't count: a new week puts it back under Any day this week", () => {
+    const g = habitGroups([h("once", { perWeek: 1, doneDates: ["2026-11-20"] })], WED);
+    expect(g.flexible.map((i) => i.id)).toEqual(["once"]);
+  });
 });

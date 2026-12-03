@@ -23,7 +23,7 @@ import { useDbChanges } from "./useJournalKey";
 import { HighlightsProvider, hlRoot, HlText } from "./Highlights";
 import { moreOffsets } from "../../journal/highlights";
 import { isFreeformId } from "../../journal/freeform";
-import { FreeformAdd, FreeformEntry } from "./FreeformWork";
+import { FreeformAdd, FreeformEntry, InboxProblems } from "./FreeformWork";
 
 export const REPLACE_QUESTION = "Replace your exercise cards?";
 /** Said with the question only when progress would be lost (a done card's id isn't in the new file). */
@@ -367,6 +367,9 @@ export function MentalHealthExercise({ jk, today, deviceId }: { jk: JournalKey; 
       )}
       {/* Her own work for today or an earlier day (provisional placement: above Past exercises). */}
       {cards !== null && <FreeformAdd jk={jk} today={today} deviceId={deviceId} todayId={todayId} />}
+      {/* Entries Claude sent that couldn't be added (the inbox; provisional placement). */}
+      <InboxProblems today={today} />
+
       {/* Today's too (Esme, 2026-11-04: "I submitted … but cant see it in past exercises"). */}
       <PastExercises past={responses} cards={set?.cards ?? []} />
       {plan && books.length > 0 && (
