@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOOD_CARD, GOOD_REELLAB, INVALID_CONTENT, VALID_CONTENT } from "../../shared/contentRows";
+import { GOOD_CARD, GOOD_REELLAB, GOOD_STAR, INVALID_CONTENT, VALID_CONTENT } from "../../shared/contentRows";
 import { CONTENT_TABLE, validContentRow } from "../../src/content";
 import { FAKE_DUE_TOKEN, FAKE_DUE_URL } from "./due/fakeDue";
 import { call, change, DEVICE_A, errorOf, pullAll, storedRows, sync, T0 } from "./helpers";
@@ -26,6 +26,13 @@ describe("content rows (content planning)", () => {
       { table: "content", id: "c-1", updatedAt: T0 - 2, data: GOOD_CARD },
       { table: "content", id: "reellab", updatedAt: T0 - 1, data: GOOD_REELLAB },
     ]);
+  });
+
+  it("a starred reel, then unstarred on another device, reaches every device as the last word (3 Dec 2026)", async () => {
+    await sync(DEVICE_A, 0, [change("star-PRETEND01", T0 - 2, GOOD_STAR, CONTENT_TABLE)]);
+    await sync("device-bbbb", 0, [change("star-PRETEND01", T0 - 1, { ...GOOD_STAR, on: false }, CONTENT_TABLE)]);
+    const { changes } = await pullAll("device-cccc");
+    expect(changes).toEqual([{ table: "content", id: "star-PRETEND01", updatedAt: T0 - 1, data: { ...GOOD_STAR, on: false } }]);
   });
 
   it("a malformed card is refused (400 bad_change) and nothing in the request is applied", async () => {

@@ -1,6 +1,6 @@
 import { useState, type DragEvent, type ReactNode } from "react";
 import { setCardStage, setPostDate } from "../../data/repo";
-import { CONTENT_STAGES, isContentTime, isLate, POST_DAYS, postedDay, type ContentCard, type ContentStage } from "../../domain/content";
+import { CONTENT_STAGES, defaultPostTime, isContentTime, isLate, POST_DAYS, postedDay, type ContentCard, type ContentStage } from "../../domain/content";
 import { addDays, daysBetween, weekdayOf } from "../../domain/dates";
 import { dayLabel } from "../../domain/display";
 import type { ISODate } from "../../domain/types";
@@ -21,9 +21,13 @@ export function nextSlots(today: ISODate, n = 3): ISODate[] {
 }
 
 /** The small line under a card's title: its post day (late in the overdue red), or when it went out. */
-export function CardLine({ card, today, showStage = false }: { card: ContentCard; today: ISODate; showStage?: boolean }) {
+export function CardLine({
+  card, today, showStage = false, hideSeries = false,
+}: { card: ContentCard; today: ISODate; showStage?: boolean; hideSeries?: boolean }) {
   const parts: ReactNode[] = [];
   if (showStage) parts.push(<span key="stage" className="chip content-stage-chip">{W.stages[card.stage]}</span>);
+  // Its series (3 Dec 2026), unless the view is of one series already.
+  if (card.series && !hideSeries) parts.push(<span key="series" className="content-series">{card.series}</span>);
   const went = card.stage === "posted" ? postedDay(card) : undefined;
   if (went) parts.push(<span key="posted">{W.postedLine(went, today)}</span>);
   else if (card.postDate) {
@@ -88,7 +92,8 @@ export function PostOnMenu({ card, today, onChanged }: { card: ContentCard; toda
         <>
           <div className="pop-menu-label">{W.nextSlots}</div>
           {nextSlots(today).map((d) => (
-            <button key={d} type="button" onClick={() => void save(d, card.postTime, close)}>
+            // A posting day keeps the card's time, else the default (12:30 in New York, in her time).
+            <button key={d} type="button" onClick={() => void save(d, card.postTime ?? defaultPostTime(d), close)}>
               {dayLabel(d, today)}
             </button>
           ))}
@@ -123,7 +128,7 @@ export function PostOnMenu({ card, today, onChanged }: { card: ContentCard; toda
  * post line, and the two icons (Post on, Move to…). On the Board it can be dragged to a column.
  */
 export function CardStrip({
-  card, today, onChanged, draggable = false, showStage = false, extra,
+  card, today, onChanged, draggable = false, showStage = false, hideSeries = false, extra,
 }: {
   card: ContentCard;
   today: ISODate;
@@ -131,6 +136,8 @@ export function CardStrip({
   draggable?: boolean;
   /** The Schedule shows each card's stage (the Board's columns already say it). */
   showStage?: boolean;
+  /** The view is of one series: its name isn't repeated on each card. */
+  hideSeries?: boolean;
   extra?: ReactNode;
 }) {
   const panel = usePanel();
@@ -150,7 +157,7 @@ export function CardStrip({
         ) : (
           <div className="strip-title">{card.title}</div>
         )}
-        <CardLine card={card} today={today} showStage={showStage} />
+        <CardLine card={card} today={today} showStage={showStage} hideSeries={hideSeries} />
       </div>
       <div className="strip-actions">
         {extra}

@@ -28,6 +28,8 @@ import { validFarm } from "../farm/state";
 import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
 import { validContent } from "../domain/content";
+import { keepRemindersInStep } from "../data/contentRepo";
+import { todayISO } from "../domain/dates";
 import { retireCandidateForToken, writeAcceptedKeyWrap } from "../journal/keyStore";
 import { SYNC_TABLES, type HubDB, type SyncTable } from "../data/db";
 
@@ -369,6 +371,10 @@ async function run({ db, fetch }: SyncEnv): Promise<SyncOutcome> {
     }
 
     received += await applyReply(db, batch.changes, batch.pendingVersions, reply, emptied);
+    // Cards replaced by another device's copy: an open post reminder here follows its card (a
+    // tracked change, sent on the next round; review content-reel-lab I1).
+    const cardIds = reply.changes.filter((c) => c.table === "content" && c.data.kind === "card").map((c) => c.id);
+    if (cardIds.length) await keepRemindersInStep(db, cardIds, todayISO());
     if (tableProbe !== null) {
       acceptedTables.add(tableProbe);
       await setMeta(db, "acceptedTables", { url: serverUrl, tables: [...acceptedTables] });

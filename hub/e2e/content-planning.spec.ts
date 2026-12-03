@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 /* Content planning (1 Dec 2026; fix round 1) in a real browser at the Mac's 1280 and the phone's 390:
    the Content area's tabs (Board & to-dos: the Board with her content to-dos under it; Reel Lab;
-   Posting schedule); the Board's six columns, moving
+   Posting schedule; Creator advice, 3 Dec); the Board's six columns, moving
    a card by drag (1280) and by Move to… (both), setting a post day; the Posting schedule showing the
-   same card on that day with the Tue/Fri slots marked; a post day switches Remind me to post on by
+   same card on that day with the Tue/Thu slots marked (Esme, 3 Dec); a post day switches Remind me to post on by
    itself (a "Post: …" to-do on Home's Today on the day); a Reel Lab import with Planner posts and
    Make it a card; nothing
    scrolls sideways. The clock is fixed at 10:00 on Tuesday 1 December 2026. All data is fictional.
@@ -66,7 +66,7 @@ for (const width of [1280, 390]) {
     test("the tabs; the Board's six columns; Move to… moves a card; Add idea; nothing scrolls sideways", async ({ page }) => {
       await open(page, width);
       const tabs = page.getByRole("tablist", { name: "Content" });
-      await expect(tabs.getByRole("tab")).toHaveText(["Board & to-dos", "Reel Lab", "Posting schedule"]);
+      await expect(tabs.getByRole("tab")).toHaveText(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice"]);
       await expect(tabs.getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
       for (const s of ["Idea", "Scripted", "Filmed", "Edited", "Scheduled", "Posted"]) await expect(column(page, s)).toBeVisible();
       await expect(column(page, "Filmed").getByText("Pretend lamp build")).toBeVisible();
@@ -98,6 +98,7 @@ for (const width of [1280, 390]) {
       await expect(tue).toHaveClass(/is-slot/);
       await expect(tue).toContainText("Pretend zine flip-through");
       await expect(tue).toContainText("Posting day");
+      await expect(week.locator('li.content-day[data-date="2026-12-03"]')).toHaveClass(/is-slot/);
       await expect(week.locator('li.content-day[data-date="2026-12-04"]')).toContainText("Pretend lamp build");
       await expect(page.getByRole("list", { name: "Not posted yet" })).toContainText("Pretend late reel");
       await expect(page.getByRole("region", { name: "December review" })).toContainText("In the pipe");
@@ -138,7 +139,9 @@ for (const width of [1280, 390]) {
       await page.locator('input[type="file"]').setInputFiles({ name: "esmeworld-export.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
       await expect(page.getByText(/Imported 1 brief and 1 starred reel\. 1 Planner post: 1 new card on the Board\./)).toBeVisible();
       await expect(page.getByRole("list", { name: "Briefs" })).toContainText("Target 8 Dec");
-      await expect(page.getByRole("list", { name: "Starred reels" })).toContainText("Fit 4/5");
+      // No library in this export: its starred reel stands in, text only (a browser is not the Mac).
+      await expect(page.getByRole("list", { name: "Reel library" })).toContainText("Someone builds a pretend lamp.");
+      await expect(page.getByText("Open on your Mac for pictures.")).toBeVisible();
       await noSideways(page);
       await shoot(page, `content-reellab-${width}`);
       await page.getByRole("button", { name: "Make it a card: Pretend lamp build" }).click();

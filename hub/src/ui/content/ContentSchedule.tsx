@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { setPostDate } from "../../data/repo";
 import {
-  CONTENT_STAGES, lateCards, monthReview, postedDay, postedLog, scheduleWeeks, shiftMonth, undatedScheduled, unplannedCards,
+  CONTENT_STAGES, defaultPostTime, lateCards, monthReview, postedDay, postedLog, scheduleWeeks, shiftMonth, undatedScheduled, unplannedCards,
   type ContentCard, type ScheduleWeek,
 } from "../../domain/content";
 import { addDays, mondayOf, monthOf } from "../../domain/dates";
@@ -28,7 +28,7 @@ function PlanCard({ date, cards, today, onChanged }: { date: ISODate; cards: Con
               key={c.id}
               type="button"
               onClick={async () => {
-                const ok = await attempt(() => setPostDate(c.id, date, undefined, today));
+                const ok = await attempt(() => setPostDate(c.id, date, c.postTime ?? defaultPostTime(date), today));
                 close(!ok);
                 if (ok) await onChanged();
               }}

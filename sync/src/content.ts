@@ -8,12 +8,17 @@
 //       notes?, link? (https), postedOn?, postedUrl? (https), goalId? (Goals v2 hook),
 //       reminderId? (unused since fix round 1: the reminder is the to-do "post:<card id>"),
 //       noReminder? (she switched the post reminder off), from? { kind "brief" | "pick" | "planner", ref },
-//       createdAt, deletedAt?, updatedAt? }
+//       series?, format?, sound?, hook?, refs? [reel codes] (3 Dec 2026), createdAt, deletedAt?, updatedAt? }
 //
 //   kind "reellab"  ONE row, id "reellab": the last Reel Lab export she imported (her briefs and
 //                   starred picks), replaced whole on each import. Never in the repo: the data
 //                   arrives at run time from a file the reel-lab workflow writes outside it.
-//     { id: "reellab", kind: "reellab", createdAt, importedAt, exportedAt?, boardUrl?, briefs[], picks[] }
+//     { id: "reellab", kind: "reellab", createdAt, importedAt, exportedAt?, boardUrl?, briefs[], picks[],
+//       series? [names], library? [reels, text only], playbook? {any object} }   (the last three: 3 Dec 2026)
+//
+//   kind "star"     a reel she starred in the Library (3 Dec 2026): id "star-<code>", one per reel;
+//                   unstarring keeps the row with on: false (so it syncs).
+//     { id: "star-<code>", kind: "star", code, on, createdAt, updatedAt? }
 //
 // Writing (POST /v1/sync): a row whose known fields are malformed is refused (400 bad_change).
 // Unknown fields are allowed, so a later app version can add some. A purged card (emptied from the
@@ -41,6 +46,10 @@ export const CONTENT_LIMITS = {
   pickText: 600,
   hook: 300,
   exportedAt: 40,
+  sound: 200,
+  refs: 20,
+  library: 2000,
+  series: 30,
 } as const;
 
 export const CONTENT_STAGES = ["idea", "scripted", "filmed", "edited", "scheduled", "posted"] as const;
@@ -53,6 +62,7 @@ const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 /** What a purged card never holds. */
 export const CARD_TOMBSTONE_EMPTY = [
   "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
+  "series", "format", "sound", "hook", "refs",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -101,9 +111,32 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.goalId, anId) &&
     opt(r.reminderId, anId) &&
     opt(r.noReminder, (v) => typeof v === "boolean") &&
-    opt(r.from, validFrom)
+    opt(r.from, validFrom) &&
+    opt(r.series, text(CONTENT_LIMITS.short)) &&
+    opt(r.format, upTo(CONTENT_LIMITS.short)) &&
+    opt(r.sound, upTo(CONTENT_LIMITS.sound)) &&
+    opt(r.hook, upTo(CONTENT_LIMITS.hook)) &&
+    opt(r.refs, list(CONTENT_LIMITS.refs, text(CONTENT_LIMITS.ref)))
   );
 }
+
+const REEL_CODE = /^[A-Za-z0-9_-]{1,64}$/;
+const isReelCode = (v: unknown): v is string => isStr(v) && REEL_CODE.test(v);
+
+const validLibraryReel = (x: unknown) =>
+  isObj(x) &&
+  text(CONTENT_LIMITS.ref)(x.code) &&
+  opt(x.url, isContentLink) &&
+  opt(x.account, upTo(CONTENT_LIMITS.short)) &&
+  opt(x.premise, upTo(CONTENT_LIMITS.pickText)) &&
+  opt(x.category, upTo(CONTENT_LIMITS.short)) &&
+  opt(x.formats, list(CONTENT_LIMITS.formats, upTo(CONTENT_LIMITS.short))) &&
+  opt(x.fit, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 5) &&
+  opt(x.hook, upTo(CONTENT_LIMITS.hook)) &&
+  opt(x.take, upTo(CONTENT_LIMITS.pickText)) &&
+  opt(x.collection, (v) => v === "making" || v === "guidance") &&
+  opt(x.saved, (v) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0) &&
+  opt(x.date, isContentDate);
 
 const validBrief = (b: unknown) =>
   isObj(b) &&
@@ -140,7 +173,11 @@ function validReelLab(r: Record<string, unknown>): boolean {
     opt(r.exportedAt, upTo(CONTENT_LIMITS.exportedAt)) &&
     opt(r.boardUrl, isContentLink) &&
     list(CONTENT_LIMITS.briefs, validBrief)(r.briefs) &&
-    list(CONTENT_LIMITS.picks, validPick)(r.picks)
+    list(CONTENT_LIMITS.picks, validPick)(r.picks) &&
+    opt(r.series, list(CONTENT_LIMITS.series, text(CONTENT_LIMITS.short))) &&
+    opt(r.library, list(CONTENT_LIMITS.library, validLibraryReel)) &&
+    // The playbook's shape is the exporter's: any object (the row's 1 MB cap bounds it).
+    opt(r.playbook, isObj)
   );
 }
 
@@ -148,7 +185,8 @@ function validReelLab(r: Record<string, unknown>): boolean {
 export function validContentRow(r: unknown, id: string): boolean {
   if (!isObj(r) || r.id !== id || !anId(r.id)) return false;
   if (!isContentDate(r.createdAt) || !opt(r.updatedAt, stamp)) return false;
-  if (r.kind === "card") return r.id !== REELLAB_ID && validCard(r);
+  if (r.kind === "card") return r.id !== REELLAB_ID && !r.id.startsWith("star-") && validCard(r);
+  if (r.kind === "star") return isReelCode(r.code) && r.id === `star-${r.code}` && typeof r.on === "boolean";
   if (r.kind === "reellab") return validReelLab(r);
   return false;
 }

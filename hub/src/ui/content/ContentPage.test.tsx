@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { db } from "../../data/db";
-import type { ContentCard } from "../../domain/content";
+import { defaultPostTime, type ContentCard } from "../../domain/content";
 import { currentUrl, renderApp } from "../../test/renderApp";
 
 // Content planning (Esme, 1 Dec 2026). All data is made up. Tuesday 1 December 2026, the clock at
@@ -25,7 +25,7 @@ describe("the Content area's tabs", () => {
   it("opens on Board & to-dos; Reel Lab and Posting schedule are tabs; the tab goes in the URL and is remembered", async () => {
     renderApp("/area/content", TODAY);
     const tabs = await screen.findByRole("tablist", { name: "Content" });
-    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule"]);
+    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice"]);
     expect(within(tabs).getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
     await user().click(within(tabs).getByRole("tab", { name: "Posting schedule" }));
     expect(currentUrl).toContain("tab=schedule");
@@ -101,10 +101,13 @@ describe("the Board", () => {
     renderApp("/area/content", TODAY);
     await user().click(await screen.findByRole("button", { name: "Post on: Pretend lamp" }));
     const menu = screen.getByRole("group", { name: "When to post Pretend lamp" });
-    // Today is a Tuesday: today, Friday, next Tuesday.
+    // Today is a Tuesday: today, Thursday, next Tuesday (her posting days, Tue + Thu).
     expect(within(menu).getByRole("button", { name: "Tue 1 Dec" })).toBeInTheDocument();
-    await user().click(within(menu).getByRole("button", { name: "Fri 4 Dec" }));
-    await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).postDate).toBe("2026-12-04"));
+    expect(within(menu).queryByRole("button", { name: "Fri 4 Dec" })).toBeNull();
+    await user().click(within(menu).getByRole("button", { name: "Thu 3 Dec" }));
+    await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).postDate).toBe("2026-12-03"));
+    // A card with no time yet gets the default one: 12:30 in New York, in this device's time.
+    expect(((await db.content.get("lamp")) as ContentCard).postTime).toBe(defaultPostTime("2026-12-03"));
   });
 
   it("a card opens in the side panel: a post day switches Remind me on by itself; off sticks; add a to-do; delete it", async () => {
@@ -176,17 +179,17 @@ describe("the card panel's Save (review I3)", () => {
 describe("the Posting schedule", () => {
   it("the same cards by day: posting days marked, an open one offers Plan a card; late ones; the Posted log; the month review", async () => {
     await db.content.bulkPut([
-      card("fri", { stage: "filmed", postDate: "2026-12-04" }),
+      card("thu", { stage: "filmed", postDate: "2026-12-03" }),
       card("late", { stage: "edited", postDate: "2026-11-27" }),
       card("went", { stage: "posted", postDate: "2026-11-24", postedOn: "2026-11-24", postedUrl: "https://example.com/p/went" }),
       card("idea"),
     ]);
     renderApp("/area/content?tab=schedule", TODAY);
     const week = await screen.findByRole("region", { name: "This week" });
-    const fri = within(week).getByText("Fri 4 Dec").closest("li")!;
-    expect(fri).toHaveClass("is-slot");
-    expect(within(fri).getByText("Pretend fri")).toBeInTheDocument();
-    expect(fri).toHaveTextContent("Filmed");
+    const thu = within(week).getByText("Thu 3 Dec").closest("li")!;
+    expect(thu).toHaveClass("is-slot");
+    expect(within(thu).getByText("Pretend thu")).toBeInTheDocument();
+    expect(thu).toHaveTextContent("Filmed");
     const tue = within(week).getByText("Tue 1 Dec").closest("li")!;
     expect(tue).toHaveTextContent("Open slot");
 
@@ -194,13 +197,14 @@ describe("the Posting schedule", () => {
     await user().click(within(tue).getByRole("button", { name: "Plan a card for Tue 1 Dec" }));
     await user().click(within(screen.getByRole("group", { name: "Plan a card for Tue 1 Dec" })).getByRole("button", { name: "Pretend idea · Idea" }));
     await waitFor(async () => expect(((await db.content.get("idea")) as ContentCard).postDate).toBe(TODAY));
+    expect(((await db.content.get("idea")) as ContentCard).postTime).toBe(defaultPostTime(TODAY));
 
     const late = screen.getByRole("list", { name: "Not posted yet" });
     expect(late).toHaveTextContent("Pretend late");
     expect(late).toHaveTextContent("4 days late");
 
     const review = screen.getByRole("region", { name: "December review" });
-    expect(review).toHaveTextContent("0 posted · 0 of 9 posting days used");
+    expect(review).toHaveTextContent("0 posted · 0 of 10 posting days used");
     expect(review).toHaveTextContent("In the pipe: Idea 1 · Scripted 0 · Filmed 1 · Edited 1 · Scheduled 0");
     await user().click(within(review).getByRole("button", { name: "Previous month" }));
     const nov = screen.getByRole("region", { name: "November review" });
@@ -219,7 +223,7 @@ describe("Reel Lab", () => {
     picks: [{ code: "PRETEND01", url: "https://example.com/reel/PRETEND01", account: "@pretend_maker", premise: "Someone builds a lamp.", fit: 4 }],
   };
 
-  it("imports the reel-lab export, shows briefs and starred reels, and Make it a card puts one on the Board (once)", async () => {
+  it("imports the reel-lab export, shows briefs and (with no library in it) its starred reels in the Library, and Make it a card puts one on the Board (once)", async () => {
     renderApp("/area/content?tab=reellab", TODAY);
     expect(await screen.findByText("Nothing imported yet.")).toBeInTheDocument();
     const input = document.querySelector<HTMLInputElement>('input[type="file"]')!;
@@ -229,9 +233,11 @@ describe("Reel Lab", () => {
     expect(screen.getByRole("link", { name: "Open the Reel Lab board" })).toHaveAttribute("href", "https://example.com/pretend-board");
     const briefs = screen.getByRole("list", { name: "Briefs" });
     expect(briefs).toHaveTextContent("scripted · Make · Effort M · Target 8 Dec");
-    const picks = screen.getByRole("list", { name: "Starred reels" });
-    expect(picks).toHaveTextContent("@pretend_maker · Fit 4/5");
-    expect(within(picks).getByRole("link", { name: "Watch" })).toHaveAttribute("href", "https://example.com/reel/PRETEND01");
+    // An export with no library: its starred reels stand in, text only (not on the Mac).
+    const library = await screen.findByRole("list", { name: "Reel library" });
+    expect(library).toHaveTextContent("Someone builds a lamp.");
+    expect(library).toHaveTextContent("@pretend_maker");
+    expect(await screen.findByText("Open on your Mac for pictures.")).toBeInTheDocument();
 
     await user().click(within(briefs).getByRole("button", { name: "Make it a card: Pretend lamp build" }));
     expect(await within(briefs).findByRole("button", { name: "On the Board: Pretend lamp build" })).toBeInTheDocument();

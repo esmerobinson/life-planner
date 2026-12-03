@@ -2,7 +2,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import {
   addCardTodo, cardTodos, deleteCard, getReelLab, reminderOn as isReminderOn, setPostReminder, tickItem, untickItem, updateCard, type CardPatch,
 } from "../../data/repo";
-import { CONTENT_LIMITS, CONTENT_STAGES, isContentLink, isContentTime, type ContentCard, type ContentStage } from "../../domain/content";
+import {
+  CONTENT_LIMITS, CONTENT_STAGES, isContentLink, isContentTime, reelUrl, seriesOptions, type ContentCard, type ContentStage,
+} from "../../domain/content";
 import type { ISODate, Item } from "../../domain/types";
 import { withHttps } from "../../data/meetingsRepo";
 import { BIN_GLYPH } from "../DeleteButton";
@@ -18,6 +20,10 @@ interface Draft {
   notes: string;
   link: string;
   postedUrl: string;
+  series: string;
+  format: string;
+  sound: string;
+  hook: string;
 }
 
 const draftOf = (c: ContentCard): Draft => ({
@@ -28,19 +34,23 @@ const draftOf = (c: ContentCard): Draft => ({
   notes: c.notes ?? "",
   link: c.link ?? "",
   postedUrl: c.postedUrl ?? "",
+  series: c.series ?? "",
+  format: c.format ?? "",
+  sound: c.sound ?? "",
+  hook: c.hook ?? "",
 });
 
-/** The Reel Lab board's address from the last import (never kept in the repo). */
-function useBoardUrl(): string | undefined {
-  const [url, setUrl] = useState<string>();
+/** The Reel Lab board's address and her series names from the last import (never kept in the repo). */
+function useImported(): { boardUrl?: string; series: string[] } {
+  const [got, setGot] = useState<{ boardUrl?: string; series: string[] }>({ series: [] });
   useEffect(() => {
     let live = true;
-    getReelLab().then((r) => live && setUrl(r?.boardUrl), () => {});
+    getReelLab().then((r) => live && setGot({ boardUrl: r?.boardUrl, series: r?.series ?? [] }), () => {});
     return () => {
       live = false;
     };
   }, []);
-  return url;
+  return got;
 }
 
 /** The card's to-dos: tick them off here, or add one (it goes to Content's To-dos too). */
@@ -105,7 +115,7 @@ export function ContentCardPanel({
   card, items, today, phone, onChanged,
 }: { card: ContentCard; items: Item[]; today: ISODate; phone: boolean; onChanged: () => Promise<void> }) {
   const panel = usePanel();
-  const boardUrl = useBoardUrl();
+  const { boardUrl, series: importedSeries } = useImported();
   const [d, setD] = useState<Draft>(() => draftOf(card));
   /** The card as the draft last saw it: a field equal to it is one she hasn't touched (review I3). */
   const [base, setBase] = useState<Draft>(() => draftOf(card));
@@ -145,6 +155,10 @@ export function ContentCardPanel({
       notes: d.notes,
       link: link || undefined,
       postedUrl: postedUrl || undefined,
+      series: d.series,
+      format: d.format,
+      sound: d.sound,
+      hook: d.hook,
     };
     const patch: CardPatch = {};
     for (const k of Object.keys(all) as (keyof CardPatch)[]) {
@@ -282,6 +296,40 @@ export function ContentCardPanel({
               onChange={(e) => set({ postedUrl: e.target.value })}
             />
           </label>
+        )}
+        <label className="form-field">
+          <span className="form-label">{W.series}</span>
+          <input type="text" list={`series-${card.id}`} maxLength={CONTENT_LIMITS.short} value={d.series} onChange={(e) => set({ series: e.target.value })} />
+          <datalist id={`series-${card.id}`}>
+            {seriesOptions([], importedSeries).map((n) => (
+              <option key={n} value={n} />
+            ))}
+          </datalist>
+        </label>
+        <label className="form-field">
+          <span className="form-label">{W.format}</span>
+          <input type="text" maxLength={CONTENT_LIMITS.short} value={d.format} onChange={(e) => set({ format: e.target.value })} />
+        </label>
+        <label className="form-field form-full">
+          <span className="form-label">{W.hook}</span>
+          <input type="text" maxLength={CONTENT_LIMITS.hook} value={d.hook} onChange={(e) => set({ hook: e.target.value })} />
+        </label>
+        <label className="form-field form-full">
+          <span className="form-label">{W.sound}</span>
+          <input type="text" maxLength={CONTENT_LIMITS.sound} value={d.sound} onChange={(e) => set({ sound: e.target.value })} />
+        </label>
+        {card.refs && card.refs.length > 0 && (
+          <div className="form-full content-refs">
+            <span className="form-label">{W.refs}</span>{" "}
+            {card.refs.map((code, i) => (
+              <span key={code}>
+                {i > 0 && " · "}
+                <a className="quiet-link" href={reelUrl(code)} target="_blank" rel="noreferrer">
+                  {code}
+                </a>
+              </span>
+            ))}
+          </div>
         )}
         {message && <p className="form-message form-full">{message}</p>}
         <div className="form-actions form-full">

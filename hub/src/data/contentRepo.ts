@@ -9,17 +9,18 @@
 // here: a new day or time moves it, a new title renames it, Posted ticks it off, no day (or Delete)
 // bins it.
 
-import { db } from "./db";
+import { db, type HubDB } from "./db";
+import { keepOwnStamps } from "./changeTracking";
 import { newId } from "../domain/ids";
 import {
-  cardFromPlannerPost, compact, CONTENT_LIMITS, isLiveCard, REELLAB_ID, stagePatch,
-  type ContentCard, type PlannerPost, type ContentRow, type ContentStage, type ReelLabSnapshot,
+  cardFromPlannerPost, cardFromReel, compact, CONTENT_LIMITS, isLiveCard, isReelCode, REELLAB_ID, stagePatch, starId,
+  type ContentCard, type LibraryReel, type PlannerPost, type ContentRow, type ContentStage, type ReelLabSnapshot, type ReelStar,
 } from "../domain/content";
 import type { ISODate, Item } from "../domain/types";
 
 /** What she fills in when adding a card; the rest (id, status, dates) is the app's. */
 export type CardInput = Pick<ContentCard, "title"> &
-  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId">>;
+  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId" | "series" | "format" | "sound" | "hook" | "refs">>;
 
 /** An edit: a field given as undefined is removed. */
 export type CardPatch = Partial<{ [K in Exclude<keyof CardInput, "id">]: CardInput[K] | undefined }>;
@@ -36,6 +37,16 @@ function tidy<T extends CardPatch>(p: T): T {
     if (!(k in out)) continue;
     const v = typeof out[k] === "string" ? (out[k] as string).trim() : "";
     out[k] = v || undefined;
+  }
+  // Series, format, sound, hook: trimmed and cut; blank removes them.
+  for (const [k, max] of [["series", CONTENT_LIMITS.short], ["format", CONTENT_LIMITS.short], ["sound", CONTENT_LIMITS.sound], ["hook", CONTENT_LIMITS.hook]] as const) {
+    if (!(k in out)) continue;
+    const v = typeof out[k] === "string" ? (out[k] as string).trim().slice(0, max) : "";
+    out[k] = v || undefined;
+  }
+  if ("refs" in out) {
+    const refs = Array.isArray(out.refs) ? [...new Set((out.refs as unknown[]).filter(isReelCode))].slice(0, CONTENT_LIMITS.refs) : [];
+    out.refs = refs.length ? refs : undefined;
   }
   if ("notes" in out) {
     const v = typeof out.notes === "string" ? (out.notes as string).trimEnd().slice(0, CONTENT_LIMITS.notes) : "";
@@ -63,8 +74,11 @@ export async function getCard(id: string): Promise<ContentCard | undefined> {
 }
 
 /** Adds a card (an Idea unless a stage is given). Throws, storing nothing, when it isn't one. */
-export async function createCard(input: CardInput, today: ISODate): Promise<ContentCard> {
+export async function createCard(input: CardInput, today: ISODate, opts: { lowStamp?: boolean } = {}): Promise<ContentCard> {
   return db.transaction("rw", db.content, db.items, async () => {
+    // Made by Plan this or an import (review content-reel-lab I1): the row (and its reminder) keep
+    // a stamp older than any real edit, so a copy another device made or edited first always wins.
+    if (opts.lowStamp) keepOwnStamps();
     const row = compact({
       stage: "idea" as ContentStage,
       ...tidy(input),
@@ -72,6 +86,7 @@ export async function createCard(input: CardInput, today: ISODate): Promise<Cont
       kind: "card" as const,
       status: "on" as const,
       createdAt: today,
+      updatedAt: opts.lowStamp ? 1 : undefined,
     }) as ContentCard;
     if (row.stage === "posted") Object.assign(row, compact(stagePatch(row, "posted", today)));
     await db.content.add(row);
@@ -200,6 +215,41 @@ export async function setPostReminder(id: string, on: boolean, today: ISODate): 
 }
 
 /**
+ * After sync replaced cards with another device's copy (review content-reel-lab I1): an open post
+ * reminder that only Plan this or an import made (still on its low stamp, never written since) follows
+ * the card that won. Its card in the Bin, or with no post day: the reminder goes to the Bin; posted:
+ * ticked off; a new title, day or time: moved. Never makes one. A reminder she or the app wrote for
+ * real is left alone (content-planning I1: it survives a card conflict). A tracked write, so the
+ * change reaches every device. `d` is the device's database.
+ */
+export async function keepRemindersInStep(d: HubDB, cardIds: readonly string[], today: ISODate): Promise<void> {
+  if (!cardIds.length) return;
+  await d.transaction("rw", d.content, d.items, async () => {
+    for (const cid of cardIds) {
+      const rid = reminderIdFor(cid);
+      const todo = await d.items.get(rid);
+      if (todo?.status !== "open") continue;
+      // Still on the stamp an import gives (its createdAt, keepOwnStamps): never written since.
+      const made = Date.parse(todo.createdAt);
+      if (!(typeof todo.updatedAt === "number" && Number.isFinite(made) && todo.updatedAt <= made)) continue;
+      const row = (await d.content.get(cid)) as ContentRow | undefined;
+      const card = row?.kind === "card" ? row : undefined;
+      if (!card || card.status !== "on" || !card.postDate) {
+        await d.items.update(rid, { status: "deleted", deletedAt: today, touchedAt: today });
+      } else if (card.stage === "posted") {
+        await d.items.update(rid, { status: "done", completedAt: today, touchedAt: today });
+      } else {
+        const want = { title: postReminderTitle(card.title), pinnedDate: card.postDate, time: card.postTime };
+        if (todo.title !== want.title || todo.pinnedDate !== want.pinnedDate || todo.time !== want.time) {
+          const { updatedAt: _u, ...rest } = todo;
+          await d.items.put(compact({ ...rest, ...want, touchedAt: today }) as Item);
+        }
+      }
+    }
+  });
+}
+
+/**
  * A "Post: …" to-do just restored from the Bin (repo.ts restoreFromBin): it is its card's reminder
  * again, in step with the card (or back in the Bin, when the card has no day or is binned itself).
  */
@@ -300,18 +350,78 @@ export async function makeCardFrom(input: CardInput & { from: NonNullable<Conten
   });
 }
 
+/** A Plan this card's id: from the reel's code, so two devices planning it make the same card. */
+export const reelCardId = (code: string) => `reel-${code}`;
+
+/**
+ * Plan this (the Library, 3 Dec 2026): a card made from the reel, with the reel as its source,
+ * unless a live card from that reel is on the Board already (then that one). Never two: one
+ * transaction, and its id comes from the reel's code (a new id only when that one is in the Bin).
+ */
+export async function planReel(reel: LibraryReel, today: ISODate): Promise<ContentCard> {
+  return db.transaction("rw", db.content, db.items, async () => {
+    const input = cardFromReel(reel);
+    const there = cardFrom(await listCards(), "pick", reel.code);
+    if (there) return there;
+    const id = reelCardId(reel.code);
+    return createCard({ ...input, id: (await db.content.get(id)) ? newId() : id }, today, { lowStamp: true });
+  });
+}
+
+// ---- Stars (3 Dec 2026): one row per reel, never deleted ----
+
+/** The reels she has starred (codes). */
+export async function listStars(): Promise<Set<string>> {
+  const rows = (await db.content.where("kind").equals("star").toArray()) as ReelStar[];
+  return new Set(rows.filter((r) => r.on).map((r) => r.code));
+}
+
+/** Stars or unstars a reel (its row stays, on: false, so the change syncs). Throws for a code that isn't one. */
+export async function setStar(code: string, on: boolean, today: ISODate): Promise<void> {
+  if (!isReelCode(code)) throw new Error("not a reel code");
+  await db.transaction("rw", db.content, async () => {
+    const r = (await db.content.get(starId(code))) as ContentRow | undefined;
+    if (r?.kind === "star") {
+      if (r.on !== on) await db.content.put({ ...strip(r), on } as ReelStar);
+      return;
+    }
+    await db.content.put({ id: starId(code), kind: "star", code, on, createdAt: today });
+  });
+}
+
+/**
+ * The claude.ai board's stars (the export's): each reel with no star row here gets one, on. A reel
+ * she starred or unstarred here is left as she set it. Returns how many were new.
+ */
+export async function importStars(codes: readonly string[], today: ISODate): Promise<number> {
+  return db.transaction("rw", db.content, async () => {
+    let made = 0;
+    for (const code of new Set(codes)) {
+      if (!isReelCode(code) || (await db.content.get(starId(code)))) continue;
+      // A stamp older than any real star or unstar (review M4): one made on another device wins.
+      keepOwnStamps();
+      await db.content.put({ id: starId(code), kind: "star", code, on: true, createdAt: today, updatedAt: 1 });
+      made++;
+    }
+    return made;
+  });
+}
+
 /**
  * The Reel Lab artifact's Planner posts (Esme, 1 Dec 2026: keep both planners): each becomes a Board
- * card "From Reel Lab planner", its id from the post's, so it is made once (on any device). One way
- * for now: a card already made (edited, or in the Bin) is left as it is. Returns how many were new.
+ * card "From Reel Lab planner", its id from the post's, so it is made once (on any device), with its
+ * series, format, sound, hook, notes and reels (3 Dec), and a dated one the default post time in
+ * `zone` (this device's when not given). One way for now: a card already made (edited, or in the
+ * Bin) is left as it is. Returns how many were new.
  */
-export async function importPlannerPosts(posts: readonly PlannerPost[], today: ISODate): Promise<number> {
+export async function importPlannerPosts(posts: readonly PlannerPost[], today: ISODate, zone?: string): Promise<number> {
+  const here = zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   return db.transaction("rw", db.content, db.items, async () => {
     let made = 0;
     for (const p of posts) {
-      const input = cardFromPlannerPost(p);
+      const input = cardFromPlannerPost(p, here);
       if (await db.content.get(input.id)) continue;
-      await createCard(input, today);
+      await createCard(input, today, { lowStamp: true });
       made++;
     }
     return made;

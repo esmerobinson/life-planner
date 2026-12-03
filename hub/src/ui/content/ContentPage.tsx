@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, type KeyboardEvent } from "react";
+import { lazy, Suspense, useContext, useEffect, useRef, type KeyboardEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { ISODate } from "../../domain/types";
 import { AreaPage } from "../AreaPage";
@@ -9,12 +9,28 @@ import { ContentBoard } from "./ContentBoard";
 import { ContentSchedule } from "./ContentSchedule";
 import { CONTENT_WORDS as W } from "./contentWords";
 import { ReelLabTab } from "./ReelLabTab";
+import { useReelLab } from "./useReelLab";
+
+/** Creator advice loads only when its tab opens. */
+const CreatorAdvice = lazy(() => import("./reelLab/CreatorAdvice").then((m) => ({ default: m.CreatorAdvice })));
+
+/** The playbook from the last Reel Lab import (it syncs with the rest of the import). */
+function AdviceTab() {
+  const { lab, loaded } = useReelLab();
+  if (!loaded) return null;
+  return (
+    <Suspense fallback={null}>
+      <CreatorAdvice playbook={lab?.playbook} boardUrl={lab?.boardUrl} />
+    </Suspense>
+  );
+}
 
 /**
  * The Content area's tabs (Esme, 1 Dec 2026): the Board with her content to-dos under it, Reel Lab,
- * Posting schedule. ("todos", the separate tab of the first build, opens the first tab.)
+ * Posting schedule, and Creator advice (3 Dec 2026: "all content stuff in the content section").
+ * ("todos", the separate tab of the first build, opens the first tab.)
  */
-export const CONTENT_TABS = ["board", "reellab", "schedule"] as const;
+export const CONTENT_TABS = ["board", "reellab", "schedule", "advice"] as const;
 export type ContentTab = (typeof CONTENT_TABS)[number];
 
 /** The URL parameter naming the open tab (`?tab=schedule`), so a link or Back lands on it. */
@@ -48,7 +64,7 @@ const panelId = (t: ContentTab) => `content-panel-${t}`;
 /** The tab that takes the focus once the row is drawn again. */
 let focusNext: ContentTab | null = null;
 
-/** Board & to-dos | Reel Lab | Posting schedule: Home's tab row (the app's pressed pills), arrow keys move along. */
+/** Board & to-dos | Reel Lab | Posting schedule | Creator advice: Home's tab row (the app's pressed pills), arrow keys move along. */
 function ContentTabList({ tab, onChoose }: { tab: ContentTab; onChoose: (t: ContentTab) => void }) {
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -130,6 +146,8 @@ export function ContentPage({ today }: { today: ISODate }) {
           </div>
         ) : tab === "schedule" ? (
           <ContentSchedule cards={cards} today={today} onChanged={changed} />
+        ) : tab === "advice" ? (
+          <AdviceTab />
         ) : (
           <ReelLabTab cards={cards} today={today} onChanged={changed} />
         )}

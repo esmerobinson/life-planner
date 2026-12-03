@@ -25,6 +25,15 @@ export const CONTENT_LIMITS = {
   pickText: 600,
   hook: 300,
   exportedAt: 40,
+  // Reel Lab in the Content area (3 Dec 2026)
+  /** A card's sound (the audio it uses). */
+  sound: 200,
+  /** The reels a card is made from (codes). */
+  refs: 20,
+  /** The library's reels in the synced row: text only (the Mac serves the pictures). */
+  library: 2000,
+  /** Her series names in the import. */
+  series: 30,
 } as const;
 
 /** The Board's columns, in order. */
@@ -33,10 +42,53 @@ export type ContentStage = (typeof CONTENT_STAGES)[number];
 export const REELLAB_ID = "reellab";
 
 /**
- * Her posting days (Esme: posting Tue + Fri). The Schedule highlights these as slots. A constant,
- * not a setting, until she asks to change it.
+ * Her posting days (Esme, 3 Dec 2026: Tuesday and Thursday). The Schedule highlights these as
+ * slots. THE one place they are set: a constant, not a setting, until she asks to change it.
  */
-export const POST_DAYS: readonly Weekday[] = ["tue", "fri"];
+export const POST_DAYS: readonly Weekday[] = ["tue", "thu"];
+
+/**
+ * When a post goes out by default (Esme, 3 Dec 2026: 12–3 pm New York time): 12:30 in New York.
+ * A card keeps its time as her local "HH:MM" (defaultPostTime turns this into that).
+ */
+export const DEFAULT_POST_TIME = { zone: "America/New_York", time: "12:30" } as const;
+
+/** Wall-clock parts of an instant in a time zone. */
+function wallIn(ms: number, zone: string): { date: string; time: string; ms: number } {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+    }).formatToParts(new Date(ms)).map((p) => [p.type, p.value]),
+  );
+  const date = `${parts.year}-${parts.month}-${parts.day}`;
+  const time = `${parts.hour}:${parts.minute}`;
+  return { date, time, ms: Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute)) };
+}
+
+/**
+ * The default post time on `date`, as "HH:MM" in her time zone (`zone`: this device's when not
+ * given): 12:30 in New York that day. None when that falls on another day where she is (a card
+ * never shows a time meant for the day before or after), or the day or zone isn't one.
+ */
+export function defaultPostTime(date: ISODate, zone?: string): string | undefined {
+  if (!isValidISODate(date)) return undefined;
+  try {
+    const local = zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const [y, m, d] = date.split("-").map(Number);
+    const [hh, mm] = DEFAULT_POST_TIME.time.split(":").map(Number);
+    const want = Date.UTC(y, m - 1, d, hh, mm);
+    // New York's offset that day (twice, so a guess across a clock change settles).
+    let at = want;
+    for (let i = 0; i < 2; i++) at += want - wallIn(at, DEFAULT_POST_TIME.zone).ms;
+    const there = wallIn(at, local);
+    return there.date === date ? there.time : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// Her series names are never kept in the app (the repo is public; review content-reel-lab M7): they
+// come from the Reel Lab import (its `series`, from her playbook) and from the cards themselves.
 
 /** One content piece. */
 export interface ContentCard {
@@ -68,6 +120,16 @@ export interface ContentCard {
   noReminder?: boolean;
   /** Made from Reel Lab: a brief ("I-007"), a starred reel (its code), or a post in its Planner (its id). */
   from?: { kind: "brief" | "pick" | "planner"; ref: string };
+  /** The series it is an episode of (one of the import's, or a name of her own). */
+  series?: string;
+  /** Its format (e.g. "Build with me"). */
+  format?: string;
+  /** The sound it uses. */
+  sound?: string;
+  /** Its opening line. */
+  hook?: string;
+  /** The Reel Lab reels it is made from (their codes). */
+  refs?: string[];
   createdAt: ISODate;
   deletedAt?: ISODate;
   /** Sync stamp, as on Item. */
@@ -90,6 +152,43 @@ export interface ReelLabBrief {
   concept?: string;
   inspiredBy?: string[];
 }
+
+/**
+ * One reel of the library, as the synced row carries it: text only (the pictures, transcript and
+ * deep dive stay on the Mac, in reels.json, served by the Mac app).
+ */
+export interface LibraryReel {
+  code: string;
+  /** The reel's address when it isn't the usual Instagram one. */
+  url?: string;
+  account?: string;
+  premise?: string;
+  /** Its category's name. */
+  category?: string;
+  formats?: string[];
+  fit?: number;
+  hook?: string;
+  take?: string;
+  collection?: "making" | "guidance";
+  /** Its place in the saved order (0 first). */
+  saved?: number;
+  date?: ISODate;
+}
+
+/** A reel she starred in the Library: one row per reel (id star-<code>); unstarring keeps it, off. */
+export interface ReelStar {
+  id: string;
+  kind: "star";
+  code: string;
+  on: boolean;
+  createdAt: ISODate;
+  updatedAt?: number;
+}
+
+/** A star's row id: from the reel's code, so a reel has one star row on every device. */
+export const starId = (code: string) => `star-${code}`;
+const REEL_CODE = /^[A-Za-z0-9_-]{1,64}$/;
+export const isReelCode = (v: unknown): v is string => typeof v === "string" && REEL_CODE.test(v);
 
 /** One starred reel ("pick") from the Reel Lab board. */
 export interface ReelLabPick {
@@ -116,10 +215,16 @@ export interface ReelLabSnapshot {
   boardUrl?: string;
   briefs: ReelLabBrief[];
   picks: ReelLabPick[];
+  /** Her series names (the playbook's), for the Board's series choices. */
+  series?: string[];
+  /** The library's reels, text only. */
+  library?: LibraryReel[];
+  /** Creator advice: the playbook as the exporter wrote it (read with care: any shape). */
+  playbook?: Record<string, unknown>;
   updatedAt?: number;
 }
 
-export type ContentRow = ContentCard | ReelLabSnapshot;
+export type ContentRow = ContentCard | ReelLabSnapshot | ReelStar;
 
 const STATUSES = ["on", "deleted", "purged"];
 const FROM = ["brief", "pick", "planner"];
@@ -127,6 +232,7 @@ const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 /** What a purged card never holds (the Worker's CARD_TOMBSTONE_EMPTY). */
 const TOMBSTONE_EMPTY = [
   "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
+  "series", "format", "sound", "hook", "refs",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -158,9 +264,29 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.goalId, anId) &&
     opt(r.reminderId, anId) &&
     opt(r.noReminder, (v) => typeof v === "boolean") &&
-    opt(r.from, (v) => isObj(v) && FROM.includes(v.kind as string) && text(CONTENT_LIMITS.ref)(v.ref))
+    opt(r.from, (v) => isObj(v) && FROM.includes(v.kind as string) && text(CONTENT_LIMITS.ref)(v.ref)) &&
+    opt(r.series, text(CONTENT_LIMITS.short)) &&
+    opt(r.format, upTo(CONTENT_LIMITS.short)) &&
+    opt(r.sound, upTo(CONTENT_LIMITS.sound)) &&
+    opt(r.hook, upTo(CONTENT_LIMITS.hook)) &&
+    opt(r.refs, list(CONTENT_LIMITS.refs, text(CONTENT_LIMITS.ref)))
   );
 }
+
+const validLibraryReel = (x: unknown) =>
+  isObj(x) &&
+  text(CONTENT_LIMITS.ref)(x.code) &&
+  opt(x.url, isContentLink) &&
+  opt(x.account, upTo(CONTENT_LIMITS.short)) &&
+  opt(x.premise, upTo(CONTENT_LIMITS.pickText)) &&
+  opt(x.category, upTo(CONTENT_LIMITS.short)) &&
+  opt(x.formats, list(CONTENT_LIMITS.formats, upTo(CONTENT_LIMITS.short))) &&
+  opt(x.fit, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 5) &&
+  opt(x.hook, upTo(CONTENT_LIMITS.hook)) &&
+  opt(x.take, upTo(CONTENT_LIMITS.pickText)) &&
+  opt(x.collection, (v) => v === "making" || v === "guidance") &&
+  opt(x.saved, (v) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0) &&
+  opt(x.date, isContentDate);
 
 const validBrief = (b: unknown) =>
   isObj(b) &&
@@ -197,7 +323,8 @@ const validPick = (p: unknown) =>
  */
 export function validContent(r: unknown): r is ContentRow {
   if (!isObj(r) || !anId(r.id) || !isContentDate(r.createdAt) || !opt(r.updatedAt, stamp)) return false;
-  if (r.kind === "card") return r.id !== REELLAB_ID && validCard(r);
+  if (r.kind === "card") return r.id !== REELLAB_ID && !String(r.id).startsWith("star-") && validCard(r);
+  if (r.kind === "star") return isReelCode(r.code) && r.id === starId(r.code) && typeof r.on === "boolean";
   if (r.kind === "reellab") {
     return (
       r.id === REELLAB_ID &&
@@ -205,7 +332,10 @@ export function validContent(r: unknown): r is ContentRow {
       opt(r.exportedAt, upTo(CONTENT_LIMITS.exportedAt)) &&
       opt(r.boardUrl, isContentLink) &&
       list(CONTENT_LIMITS.briefs, validBrief)(r.briefs) &&
-      list(CONTENT_LIMITS.picks, validPick)(r.picks)
+      list(CONTENT_LIMITS.picks, validPick)(r.picks) &&
+      opt(r.series, list(CONTENT_LIMITS.series, text(CONTENT_LIMITS.short))) &&
+      opt(r.library, list(CONTENT_LIMITS.library, validLibraryReel)) &&
+      opt(r.playbook, isObj)
     );
   }
   return false;
@@ -242,6 +372,41 @@ export function stagePatch(card: ContentCard, stage: ContentStage, today: ISODat
   // Posted early: it went out today, not on the (later) day it was planned for (review M1).
   if (stage === "posted") return { stage, postedOn: card.postedOn ?? (card.postDate && card.postDate < today ? card.postDate : today) };
   return { stage, postedOn: undefined };
+}
+
+// ---- Series (3 Dec 2026): a series' episodes together ----
+
+/** The Board's "No series" choice (and the group of cards in none). */
+export const NO_SERIES = "";
+
+/** The series she can choose: the import's in its order (her playbook's), then any other name on a card, A–Z. */
+export function seriesOptions(cards: readonly ContentCard[], imported: readonly string[] = []): string[] {
+  const mine = [...new Set(imported.map((n) => n.trim()).filter(Boolean))];
+  const others = new Set<string>();
+  for (const c of cards) if (c.series && !mine.includes(c.series)) others.add(c.series);
+  return [...mine, ...[...others].sort((a, b) => a.localeCompare(b))];
+}
+
+/** The cards in one series (NO_SERIES: in none); null: every card. */
+export function cardsInSeries<T extends ContentCard>(cards: readonly T[], series: string | null): T[] {
+  if (series === null) return [...cards];
+  return cards.filter((c) => (c.series ?? NO_SERIES) === series);
+}
+
+export interface SeriesGroup {
+  /** The series' name, or NO_SERIES. */
+  series: string;
+  /** Its live cards, episodes in order (by post day, then as made). */
+  cards: ContentCard[];
+}
+
+/** Live cards by series: the import's order first, then others A–Z, then the cards in no series. */
+export function seriesGroups(cards: readonly ContentCard[], imported: readonly string[] = []): SeriesGroup[] {
+  const live = sortCards(cards.filter((c) => c.status === "on"));
+  const names = seriesOptions(live, imported).filter((n) => live.some((c) => c.series === n));
+  const groups = names.map((series) => ({ series, cards: live.filter((c) => c.series === series) }));
+  const none = live.filter((c) => !c.series);
+  return none.length ? [...groups, { series: NO_SERIES, cards: none }] : groups;
 }
 
 /** Posted late? A live, unposted card whose post day has passed. */
@@ -395,10 +560,25 @@ export interface PlannerPost {
   date?: ISODate;
   notes?: string;
   hook?: string;
+  series?: string;
+  format?: string;
+  /** The Planner's "audio". */
+  sound?: string;
+  /** The reels it is made from (codes). */
+  refs?: string[];
 }
 
 export type ReelLabImport =
-  | { ok: true; snapshot: ReelLabSnapshot; posts: PlannerPost[]; skipped: number }
+  | {
+      ok: true;
+      snapshot: ReelLabSnapshot;
+      posts: PlannerPost[];
+      /** The reels starred on the claude.ai board (stars.json), to star here once. */
+      stars: string[];
+      skipped: number;
+      /** Library reels left out so the row fits one sync row (0 when none). */
+      libraryCut: number;
+    }
   | { ok: false; reason?: "tooBig" };
 
 /** The most a Planner export brings in at once. */
@@ -472,6 +652,32 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
       hook: str(p.hook, CONTENT_LIMITS.hook),
     }));
   }
+  const library: LibraryReel[] = [];
+  const seenReels = new Set<string>();
+  for (const x of Array.isArray(raw.library) ? raw.library : []) {
+    const code = isObj(x) && isReelCode(x.code) ? x.code : undefined;
+    if (!isObj(x) || !code || seenReels.has(code) || library.length >= CONTENT_LIMITS.library) {
+      skipped++;
+      continue;
+    }
+    seenReels.add(code);
+    library.push(compact({
+      code,
+      url: link(x.url),
+      account: str(x.account, CONTENT_LIMITS.short),
+      premise: str(x.premise, CONTENT_LIMITS.pickText),
+      category: str(x.category, CONTENT_LIMITS.short),
+      formats: strList(x.formats, CONTENT_LIMITS.formats, CONTENT_LIMITS.short),
+      fit: typeof x.fit === "number" && Number.isInteger(x.fit) && x.fit >= 0 && x.fit <= 5 ? x.fit : undefined,
+      hook: str(x.hook, CONTENT_LIMITS.hook),
+      take: str(x.take, CONTENT_LIMITS.pickText),
+      collection: x.collection === "making" || x.collection === "guidance" ? x.collection : undefined,
+      saved: typeof x.saved === "number" && Number.isSafeInteger(x.saved) && x.saved >= 0 ? x.saved : undefined,
+      date: date(x.date),
+    }));
+  }
+  const series = [...new Set(strList(raw.series, 1000, CONTENT_LIMITS.short) ?? [])].slice(0, CONTENT_LIMITS.series);
+  const stars = [...new Set(Array.isArray(raw.stars) ? raw.stars.filter(isReelCode) : [])];
   const posts: PlannerPost[] = [];
   const seenPosts = new Set<string>();
   for (const p of Array.isArray(raw.posts) ? raw.posts : []) {
@@ -487,8 +693,12 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
       title,
       stage: stageOfBrief(typeof p.status === "string" ? p.status : "idea"),
       date: date(p.date),
-      notes: str(p.notes, CONTENT_LIMITS.notes - CONTENT_LIMITS.hook - 10),
+      notes: str(p.notes, CONTENT_LIMITS.notes),
       hook: str(p.hook, CONTENT_LIMITS.hook),
+      series: str(p.series, CONTENT_LIMITS.short),
+      format: str(p.format, CONTENT_LIMITS.short),
+      sound: str(p.audio ?? p.sound, CONTENT_LIMITS.sound),
+      refs: refsOf(p.refs),
     }));
   }
   const snapshot: ReelLabSnapshot = compact({
@@ -500,26 +710,84 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
     boardUrl: link(raw.boardUrl),
     briefs,
     picks,
+    series: series.length ? series : undefined,
+    library: library.length ? library : undefined,
+    playbook: isObj(raw.playbook) ? raw.playbook : undefined,
   });
-  if (new TextEncoder().encode(JSON.stringify(JSON.stringify(snapshot))).length > MAX_REELLAB_BYTES) return { ok: false, reason: "tooBig" };
-  return { ok: true, snapshot, posts, skipped };
+  // Too big for one sync row (the Worker refuses rows over 1 MB): the library is cut from its end
+  // (the oldest saves) until it fits; the briefs, picks, playbook and posts always come in whole.
+  const bytes = (row: ReelLabSnapshot) => new TextEncoder().encode(JSON.stringify(JSON.stringify(row))).length;
+  let libraryCut = 0;
+  if (bytes(snapshot) > MAX_REELLAB_BYTES && snapshot.library) {
+    const all = snapshot.library;
+    let lo = 0;
+    let hi = all.length;
+    // The most reels that fit (binary search on the count).
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (bytes({ ...snapshot, library: all.slice(0, mid) }) <= MAX_REELLAB_BYTES) lo = mid;
+      else hi = mid - 1;
+    }
+    libraryCut = all.length - lo;
+    if (lo) snapshot.library = all.slice(0, lo);
+    else delete snapshot.library;
+  }
+  if (bytes(snapshot) > MAX_REELLAB_BYTES) return { ok: false, reason: "tooBig" };
+  return { ok: true, snapshot, posts, stars, skipped, libraryCut };
 }
 
-/** The card a Planner post becomes: its stage and day, its hook and notes as the card's notes. */
-export function cardFromPlannerPost(p: PlannerPost): CardFromReelLab & { id: string } {
+/** A post's reels: codes only, each once, at most 20 (a list, or text split on commas and spaces). */
+function refsOf(v: unknown): string[] | undefined {
+  const raw = typeof v === "string" ? v.split(/[,\s]+/) : Array.isArray(v) ? v : [];
+  const out = [...new Set(raw.filter(isReelCode))].slice(0, CONTENT_LIMITS.refs);
+  return out.length ? out : undefined;
+}
+
+/**
+ * The card a Planner post becomes: its stage, day, notes, hook, series, format, sound and reels.
+ * Given her time zone (`zone`), a post with a day gets the default post time (defaultPostTime).
+ */
+export function cardFromPlannerPost(p: PlannerPost, zone?: string): CardFromReelLab & { id: string } {
   return compact({
     id: plannerCardId(p.id),
     title: p.title,
     stage: p.stage,
     postDate: p.date,
-    notes: [p.hook && `Hook: ${p.hook}`, p.notes].filter(Boolean).join("\n") || undefined,
+    postTime: p.date && zone ? defaultPostTime(p.date, zone) : undefined,
+    notes: p.notes,
+    hook: p.hook,
+    series: p.series,
+    format: p.format,
+    sound: p.sound,
+    refs: p.refs,
     from: { kind: "planner" as const, ref: p.id },
   });
 }
 
 /** A new card from Reel Lab (Make it a card): what it starts with. */
 export type CardFromReelLab = Pick<ContentCard, "title" | "stage"> & { from: NonNullable<ContentCard["from"]> } &
-  Partial<Pick<ContentCard, "postDate" | "postedUrl" | "notes" | "link">>;
+  Partial<Pick<ContentCard, "postDate" | "postTime" | "postedUrl" | "notes" | "link" | "hook" | "series" | "format" | "sound" | "refs">>;
+
+/** A reel's usual address. */
+export const reelUrl = (code: string) => `https://www.instagram.com/reel/${code}/`;
+
+/**
+ * Plan this (the Library): an Idea made from the reel, with the reel as its source ("pick", so a
+ * reel is planned once), its link, its take as notes, its hook, its first format and the reel as its ref.
+ */
+export function cardFromReel(r: LibraryReel): CardFromReelLab {
+  const words = r.premise ?? r.hook ?? r.code;
+  return compact({
+    title: (r.account ? `${words} (${r.account})` : words).slice(0, CONTENT_LIMITS.title),
+    stage: "idea" as const,
+    from: { kind: "pick" as const, ref: r.code },
+    link: r.url ?? (isReelCode(r.code) ? reelUrl(r.code) : undefined),
+    notes: r.take,
+    hook: r.hook,
+    format: r.formats?.[0],
+    refs: [r.code],
+  });
+}
 
 /**
  * What a new card made from a brief holds. Its stage follows the brief's status; a past target day

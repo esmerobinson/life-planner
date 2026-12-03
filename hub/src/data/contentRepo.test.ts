@@ -1,11 +1,11 @@
 import { db } from "./db";
 import {
   addCardTodo, cardFrom, cardTodos, createCard, deleteCard, deleteItem, emptyBin, getCard, getReelLab, importReelLab, listCardBin, listCards,
-  importPlannerPosts, makeCardFrom, postReminderTitle, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
+  importPlannerPosts, importStars, listStars, makeCardFrom, planReel, postReminderTitle, setStar, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
   updateCard,
 } from "./repo";
 import { exportBackup, NEWER_BACKUP, parseBackup, restoreBackup } from "./backup";
-import type { ContentCard, ReelLabSnapshot } from "../domain/content";
+import { cardFromReel, cardsInSeries, defaultPostTime, seriesGroups, type ContentCard, type ReelLabSnapshot } from "../domain/content";
 import type { Item } from "../domain/types";
 
 // Made-up cards only (the repo is public).
@@ -294,6 +294,79 @@ describe("the Reel Lab Planner's posts (Esme, 1 Dec: keep both planners; one way
     expect((await getCard("rlp-p000pretend1"))!).toMatchObject({ title: "Pretend tarot box, my words", stage: "edited" });
     expect((await getCard("rlp-p000pretend2"))!.status).toBe("deleted");
     expect((await listCards()).map((c) => c.id).sort()).toEqual(["rlp-p000pretend1", "rlp-p000pretend3"]);
+  });
+});
+
+describe("Reel Lab in the Content area (3 Dec 2026): stars, Plan this, series", () => {
+  it("a star is one synced row per reel; unstarring keeps the row, off; starring again turns it back on", async () => {
+    await setStar("PRETEND01", true, today);
+    await setStar("PRETEND02", true, today);
+    expect([...(await listStars())].sort()).toEqual(["PRETEND01", "PRETEND02"]);
+    await setStar("PRETEND01", false, today);
+    expect([...(await listStars())]).toEqual(["PRETEND02"]);
+    expect(await db.content.get("star-PRETEND01")).toMatchObject({ kind: "star", code: "PRETEND01", on: false });
+    expect(await db.pending.get(["content", "star-PRETEND01"])).toBeTruthy();
+    await setStar("PRETEND01", true, today);
+    expect((await listStars()).has("PRETEND01")).toBe(true);
+    // Stars are never cards: the Board and the Bin don't see them.
+    expect(await listCards()).toEqual([]);
+    expect(await listCardBin()).toEqual([]);
+  });
+
+  it("a code that isn't one is refused, storing nothing", async () => {
+    await expect(setStar("a/b", true, today)).rejects.toThrow();
+    expect(await db.content.count()).toBe(0);
+  });
+
+  it("the claude.ai board's stars come in once: a reel she unstarred here stays unstarred", async () => {
+    await setStar("PRETEND01", false, today);
+    expect(await importStars(["PRETEND01", "PRETEND02", "PRETEND02", "bad code!"], today)).toBe(1);
+    expect([...(await listStars())]).toEqual(["PRETEND02"]);
+    expect(await importStars(["PRETEND02"], today)).toBe(0);
+  });
+
+  it("Plan this makes one card with the reel as its source, never two (its id from the reel's code, on any device)", async () => {
+    const reel = { code: "PRETEND01", premise: "Someone builds a lamp.", hook: "look", formats: ["Reveal"] };
+    const a = await planReel(reel, today);
+    const b = await planReel(reel, today);
+    expect(b.id).toBe(a.id);
+    expect(a).toMatchObject({ id: "reel-PRETEND01", stage: "idea", from: { kind: "pick", ref: "PRETEND01" }, refs: ["PRETEND01"], hook: "look", format: "Reveal" });
+    // A card made from the same reel some other way (Make it a card on a starred reel) counts too.
+    await deleteCard(a.id, today);
+    const pick = await makeCardFrom(cardFromReel({ code: "PRETEND02" }), today);
+    expect((await planReel({ code: "PRETEND02" }, today)).id).toBe(pick.id);
+    // Once binned, planning again makes a new card (the binned one keeps its id).
+    const again = await planReel(reel, today);
+    expect(again.id).not.toBe(a.id);
+    expect(again.status).toBe("on");
+  });
+
+  it("the Pretend phone series series: 14 Planner posts become 14 cards in that series, together and in episode order", async () => {
+    const eps = Array.from({ length: 14 }, (_, i) => ({
+      id: `ppep${String(i + 1).padStart(2, "0")}pretend`, title: `Pretend episode ${i + 1}`, stage: "idea" as const, series: "Pretend phone series",
+      format: "Pretend format", sound: "Pretend sound", hook: `Pretend hook ${i + 1}`, notes: "Pretend notes", refs: ["PRETEND01"],
+    }));
+    expect(await importPlannerPosts([...eps].reverse(), today)).toBe(14);
+    const cards = await listCards();
+    const party = cardsInSeries(cards, "Pretend phone series");
+    expect(party).toHaveLength(14);
+    expect(party[0]).toMatchObject({ series: "Pretend phone series", format: "Pretend format", sound: "Pretend sound", notes: "Pretend notes", refs: ["PRETEND01"] });
+    const group = seriesGroups(cards).find((g) => g.series === "Pretend phone series")!;
+    expect(group.cards.map((c) => c.title)).toEqual(eps.map((e) => e.title));
+  });
+
+  it("a dated Planner post gets the default post time (12:30 in New York, in this device's time)", async () => {
+    await importPlannerPosts([{ id: "p000dated", title: "Pretend dated", stage: "idea", date: "2026-12-08" }], today);
+    expect((await getCard("rlp-p000dated"))!.postTime).toBe(defaultPostTime("2026-12-08"));
+  });
+
+  it("a card's series, format, sound and hook can be edited, and blanked (removed)", async () => {
+    const c = await createCard({ title: "Pretend", series: "Pretend box series" }, today);
+    await updateCard(c.id, { series: " Pretend phone series ", format: "Pretend", sound: "Pretend sound", hook: "Pretend hook" }, today);
+    expect(await getCard(c.id)).toMatchObject({ series: "Pretend phone series", format: "Pretend", sound: "Pretend sound", hook: "Pretend hook" });
+    await updateCard(c.id, { series: "  ", format: "", sound: "", hook: "" }, today);
+    const after = (await getCard(c.id))!;
+    for (const k of ["series", "format", "sound", "hook"]) expect(after).not.toHaveProperty(k);
   });
 });
 

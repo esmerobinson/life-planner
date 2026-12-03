@@ -16,7 +16,22 @@ export const GOOD_CARD: Record<string, unknown> = {
   goalId: "g-1",
   reminderId: "t-1",
   from: { kind: "brief", ref: "I-901" },
+  series: "Pretend series",
+  format: "Build with me",
+  sound: "Pretend trending sound",
+  hook: "you won't believe this lamp",
+  refs: ["PRETEND01", "PRETEND02"],
   createdAt: "2026-12-01",
+  updatedAt: 1_790_000_000_000,
+};
+
+/** A starred reel (Reel Lab's Library): one row per reel, unstarring keeps the row with on: false. */
+export const GOOD_STAR: Record<string, unknown> = {
+  id: "star-PRETEND01",
+  kind: "star",
+  code: "PRETEND01",
+  on: true,
+  createdAt: "2026-12-03",
   updatedAt: 1_790_000_000_000,
 };
 
@@ -58,6 +73,24 @@ export const GOOD_REELLAB: Record<string, unknown> = {
     },
     { code: "PRETEND02" },
   ],
+  series: ["Pretend series", "Another pretend series"],
+  library: [
+    {
+      code: "PRETEND01",
+      account: "@pretend_maker",
+      premise: "Someone builds a pretend lamp.",
+      category: "Builds",
+      formats: ["Reveal"],
+      fit: 4,
+      hook: "you won't believe this lamp",
+      take: "Do it with a projector",
+      collection: "making",
+      saved: 0,
+      date: "2026-11-01",
+    },
+    { code: "PRETEND03" },
+  ],
+  playbook: { updated: "pretend", sections: [{ id: "s1", title: "Pretend section", rules: [{ rule: "Pretend rule" }] }] },
   updatedAt: 1_790_000_000_000,
 };
 
@@ -69,6 +102,12 @@ const c = (p: Record<string, unknown>, drop: string[] = []) => {
 const r = (p: Record<string, unknown>) => ({ ...GOOD_REELLAB, ...p });
 const brief = (p: Record<string, unknown>) => r({ briefs: [{ id: "I-1", title: "t", status: "idea", ...p }] });
 const pick = (p: Record<string, unknown>) => r({ picks: [{ code: "X1", ...p }] });
+const lib = (p: Record<string, unknown>) => r({ library: [{ code: "X1", ...p }] });
+const star = (p: Record<string, unknown>, drop: string[] = []) => {
+  const row: Record<string, unknown> = { ...GOOD_STAR, ...p };
+  for (const k of drop) delete row[k];
+  return row;
+};
 
 /** Rows both validators accept. */
 export const VALID_CONTENT: [string, Record<string, unknown>][] = [
@@ -88,6 +127,13 @@ export const VALID_CONTENT: [string, Record<string, unknown>][] = [
   ["an empty Reel Lab snapshot", { id: "reellab", kind: "reellab", createdAt: "2026-12-01", importedAt: "2026-12-01", briefs: [], picks: [] }],
   ["a brief with a status a later Reel Lab adds", brief({ status: "re-cut" })],
   ["a pick with fit 0 and fit 5", r({ picks: [{ code: "A", fit: 0 }, { code: "B", fit: 5 }] })],
+  ["a card in a series with only a series", c({}, ["format", "sound", "hook", "refs"])],
+  ["a card with 20 reels as refs", c({ refs: Array.from({ length: 20 }, (_, i) => `PRETEND${i}`) })],
+  ["a starred reel", GOOD_STAR],
+  ["an unstarred reel (kept, on: false)", star({ on: false })],
+  ["a Reel Lab snapshot without library, playbook or series (an older export)", r({ library: undefined, playbook: undefined, series: undefined })],
+  ["2000 library reels", r({ library: Array.from({ length: 2000 }, (_, i) => ({ code: `L${i}` })) })],
+  ["a library reel from the guidance collection", lib({ collection: "guidance" })],
   ["100 briefs and 200 picks", r({ briefs: Array.from({ length: 100 }, (_, i) => ({ id: `I-${i}`, title: "t", status: "idea" })), picks: Array.from({ length: 200 }, (_, i) => ({ code: `P${i}` })) })],
 ];
 
@@ -137,4 +183,31 @@ export const INVALID_CONTENT: [string, Record<string, unknown>][] = [
   ["a pick with fit 6", pick({ fit: 6 })],
   ["a pick with fit 2.5", pick({ fit: 2.5 })],
   ["a board link that isn't https", r({ boardUrl: "ftp://example.com" })],
+  ["a series over 80 characters", c({ series: "s".repeat(81) })],
+  ["a series that isn't text", c({ series: 3 })],
+  ["a sound over 200 characters", c({ sound: "s".repeat(201) })],
+  ["a hook over 300 characters", c({ hook: "h".repeat(301) })],
+  ["refs that aren't a list", c({ refs: "PRETEND01" })],
+  ["21 refs", c({ refs: Array.from({ length: 21 }, (_, i) => `P${i}`) })],
+  ["a blank ref", c({ refs: [""] })],
+  ["an emptied card that still carries its series", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", series: "Pretend series" }],
+  ["an emptied card that still carries its refs", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", refs: ["PRETEND01"] }],
+  ["a star whose id isn't star-<code>", star({ id: "star-OTHER" })],
+  ["a star with no code", star({}, ["code"])],
+  ["a star whose code has a slash", star({ id: "star-a/b", code: "a/b" })],
+  ["a star whose on isn't true or false", star({ on: "yes" })],
+  ["a star with no on", star({}, ["on"])],
+  ["a card called star-something", c({ id: "star-PRETEND01" })],
+  ["a Reel Lab snapshot with 2001 library reels", r({ library: Array.from({ length: 2001 }, (_, i) => ({ code: `L${i}` })) })],
+  ["a library reel with no code", lib({ code: undefined })],
+  ["a library reel with fit 7", lib({ fit: 7 })],
+  ["a library reel from an unknown collection", lib({ collection: "other" })],
+  ["a library reel whose saved order is negative", lib({ saved: -1 })],
+  ["a library reel whose date isn't one", lib({ date: "yesterday" })],
+  ["a library reel whose premise is over 600 characters", lib({ premise: "p".repeat(601) })],
+  ["a playbook that isn't an object", r({ playbook: "rules" })],
+  ["a playbook that is a list", r({ playbook: [] })],
+  ["a series list that isn't a list", r({ series: "Pretend" })],
+  ["31 series", r({ series: Array.from({ length: 31 }, (_, i) => `S${i}`) })],
+  ["a blank series name", r({ series: [""] })],
 ];

@@ -126,15 +126,22 @@ enum WebCryptoMasterKey {
 
 // MARK: - Serving the bundled web app
 
-/// Maps esmeworld://app/<path> to files under Contents/Resources/web/.
+/// Maps esmeworld://app/<path> to files under Contents/Resources/web/, and
+/// esmeworld://app/reel-lab-files/<path> to Reel Lab's allowlisted files in the folder
+/// ReelLabBridge holds (same origin, so no cross-origin rules come into it; see ReelLabFiles).
 final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
     private let root: URL
     private let rootPath: String
+    /// Reel Lab's folder, as the bridge holds it right now (nil: none, every reel-lab file is 404).
+    private let reelLabRoot: () -> URL?
+    /// Tasks WebKit stopped while their file was being read off the main thread: never answered.
+    private var stopped = Set<ObjectIdentifier>()
 
-    init(root: URL) {
+    init(root: URL, reelLabRoot: @escaping () -> URL? = { nil }) {
         let resolved = root.standardizedFileURL.resolvingSymlinksInPath()
         self.root = resolved
         self.rootPath = resolved.path.hasSuffix("/") ? resolved.path : resolved.path + "/"
+        self.reelLabRoot = reelLabRoot
     }
 
     private static let mimeTypes: [String: String] = [
@@ -145,6 +152,8 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
         "json": "application/json; charset=utf-8",
         "webmanifest": "application/manifest+json; charset=utf-8",
         "png": "image/png",
+        "jpg": "image/jpeg",
+        "jpeg": "image/jpeg",
         "svg": "image/svg+xml",
         "ico": "image/x-icon",
         "woff2": "font/woff2",
@@ -158,6 +167,10 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
         }
         guard url.scheme?.lowercased() == kScheme, url.host?.lowercased() == kHost else {
             respond(task, url: url, status: 404, body: Data("Not found".utf8), mime: Self.mimeTypes["txt"]!)
+            return
+        }
+        if ReelLabFiles.isReelLabPath(url.path) {
+            serveReelLab(task, url: url)
             return
         }
         guard let file = resolve(url) else {
@@ -176,7 +189,43 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
     }
 
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {
-        // Responses are written synchronously in start, so there is nothing to cancel.
+        // Bundled files are answered synchronously in start; a Reel Lab file read off the main
+        // thread may still be in flight: it is never answered once WebKit has stopped its task.
+        stopped.insert(ObjectIdentifier(task))
+    }
+
+    /// A Reel Lab file (reels.json, about 1 MB, or a reel's picture): looked up, checked and read off
+    /// the main thread, answered on it. Anything not on ReelLabFiles' allowlist is 404, as is
+    /// everything before a folder is held. The type comes from the RESOLVED real file (after any
+    /// symlink), and only a JPEG or reels.json's JSON is ever served, within its size cap.
+    private func serveReelLab(_ task: WKURLSchemeTask, url: URL) {
+        guard let root = reelLabRoot() else {
+            respond(task, url: url, status: 404, body: Data("Not found".utf8), mime: Self.mimeTypes["txt"]!)
+            return
+        }
+        let isHead = task.request.httpMethod?.uppercased() == "HEAD"
+        let path = url.path
+        let id = ObjectIdentifier(task)
+        DispatchQueue.global(qos: .userInitiated).async {
+            var data: Data?
+            var mime = ""
+            if let file = ReelLabFiles.resolve(path, root: root), let type = ReelLabFiles.servedType(file) {
+                mime = type
+                data = try? Data(contentsOf: file)
+                // Grown since it was checked: refused too.
+                if let d = data, d.count > ReelLabFiles.maxBytes(file) { data = nil }
+            }
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    if self.stopped.remove(id) != nil { return }
+                    if let data {
+                        self.respond(task, url: url, status: 200, body: isHead ? Data() : data, mime: mime, length: data.count)
+                    } else {
+                        self.respond(task, url: url, status: 404, body: Data("Not found".utf8), mime: Self.mimeTypes["txt"]!)
+                    }
+                }
+            }
+        }
     }
 
     /// The file to serve, or nil for 404. A path with no extension is an app route
@@ -209,11 +258,181 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
             "Content-Type": mime,
             "Content-Length": String(length ?? body.count),
             "Cache-Control": "no-cache",
+            // Never let WebKit guess another type than the one given (review content-reel-lab I3).
+            "X-Content-Type-Options": "nosniff",
         ]
         let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!
         task.didReceive(response)
         if !body.isEmpty { task.didReceive(body) }
         task.didFinish()
+    }
+}
+
+// MARK: - Reel Lab files (1 Dec 2026; the Content area's Reel Lab tab since 3 Dec)
+
+/// Which files of Reel Lab's folder the page may read, through esmeworld://app/reel-lab-files/:
+///   reel-lab-files/reels.json                 → <root>/esmeworld/reels.json (written by the exporter)
+///   reel-lab-files/reels/<code>/<name>.jpg    → <root>/reels/<code>/<name>.jpg, name one of
+///                                               hook f1 f2 f3 strip sheet, code ^[A-Za-z0-9_-]{5,20}$
+/// Everything else is 404: transcript.txt, meta.json, any other file, "." or "..", and any path
+/// (a symlink included) that resolves outside the root.
+enum ReelLabFiles {
+    static let prefix = "/reel-lab-files/"
+    static let imageNames: Set<String> = ["hook", "f1", "f2", "f3", "strip", "sheet"]
+    /// The most a picture and reels.json may weigh (review content-reel-lab I3): bigger is 404.
+    static let maxImageBytes = 2 * 1024 * 1024
+    static let maxJSONBytes = 5 * 1024 * 1024
+
+    /// The cap for a resolved file, by its real extension.
+    static func maxBytes(_ file: URL) -> Int {
+        file.pathExtension.lowercased() == "json" ? maxJSONBytes : maxImageBytes
+    }
+
+    /// The type to serve a RESOLVED file as, from its own real extension (never the requested
+    /// name, which a symlink may dress up): JPEG or JSON only, and within its size cap; else nil (404).
+    static func servedType(_ file: URL) -> String? {
+        let type: String
+        switch file.pathExtension.lowercased() {
+        case "jpg", "jpeg": type = "image/jpeg"
+        case "json": type = "application/json; charset=utf-8"
+        default: return nil
+        }
+        guard let size = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.size] as? NSNumber,
+              size.intValue <= maxBytes(file) else { return nil }
+        return type
+    }
+
+    static func isReelLabPath(_ path: String) -> Bool {
+        path.hasPrefix(prefix) || path == String(prefix.dropLast())
+    }
+
+    static func validCode(_ s: String) -> Bool {
+        (5...20).contains(s.count) && s.unicodeScalars.allSatisfy { c in
+            (c >= "A" && c <= "Z") || (c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c == "_" || c == "-"
+        }
+    }
+
+    /// The file for a (percent-decoded) URL path, or nil for 404.
+    static func resolve(_ path: String, root: URL) -> URL? {
+        guard path.hasPrefix(prefix), !path.contains("\0"), !path.contains("\\") else { return nil }
+        let parts = path.dropFirst(prefix.count).split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+        let candidate: URL
+        let wantJSON: Bool
+        if parts == ["reels.json"] {
+            candidate = root.appendingPathComponent("esmeworld").appendingPathComponent("reels.json")
+            wantJSON = true
+        } else if parts.count == 3, parts[0] == "reels", validCode(parts[1]),
+                  parts[2].hasSuffix(".jpg"), imageNames.contains(String(parts[2].dropLast(4))) {
+            candidate = root.appendingPathComponent("reels").appendingPathComponent(parts[1]).appendingPathComponent(parts[2])
+            wantJSON = false
+        } else {
+            return nil
+        }
+        let resolved = candidate.standardizedFileURL.resolvingSymlinksInPath()
+        // The real file must be what was asked for: a picture asked for is a real .jpg/.jpeg, the
+        // export a real .json (a symlink named hook.jpg to page.html or transcript.txt is 404).
+        let realExt = resolved.pathExtension.lowercased()
+        guard wantJSON ? realExt == "json" : (realExt == "jpg" || realExt == "jpeg") else { return nil }
+        guard FilesBridge.isInside(resolved, root), resolved.path != root.resolvingSymlinksInPath().standardizedFileURL.path else { return nil }
+        var isDir: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: resolved.path, isDirectory: &isDir), !isDir.boolValue else { return nil }
+        return resolved
+    }
+}
+
+/// Reel Lab's folder (messages: window.webkit.messageHandlers.esmeworldReelLab.postMessage → Promise):
+///   { action: "status" }     → { root, found, exportedAt }  (found: <root>/esmeworld/reels.json is
+///                              there; exportedAt: that file's modified time, ISO 8601, or null)
+///   { action: "chooseRoot" } → { root } | { cancelled: true }   (the Mac's folder picker)
+///   { action: "resetRoot" }  → { root }                         (back to the default)
+/// The root is held HERE (UserDefaults `EsmeworldReelLabRoot`), never taken from the page; the
+/// default is ~/Documents/content-research/video-library. macOS asks once before the app reads
+/// Documents. Self-test: no panel and none of her settings; the root lives in memory, none until
+/// `chooseRoot` gives `selfTestRoot` (a folder inside the temporary folder).
+final class ReelLabBridge: NSObject, WKScriptMessageHandlerWithReply {
+    static let name = "esmeworldReelLab"
+    static let defaultRoot = "~/Documents/content-research/video-library"
+    static let rootKey = "EsmeworldReelLabRoot"
+    weak var window: NSWindow?
+    private var selfTestRoot: String?
+
+    /// The folder as she chose it ("~/…" style). Self-test: nil until one is chosen.
+    var rootText: String? {
+        if isSelfTest { return selfTestRoot }
+        return UserDefaults.standard.string(forKey: Self.rootKey) ?? Self.defaultRoot
+    }
+
+    /// The folder as a URL (read by the scheme handler on every request).
+    var rootURL: URL? { rootText.flatMap(FilesBridge.expand) }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping @MainActor (Any?, String?) -> Void)
+    {
+        // Only the app's own page may ask.
+        let origin = message.frameInfo.securityOrigin
+        guard message.frameInfo.isMainFrame, origin.protocol == kScheme, origin.host == kHost,
+              let body = message.body as? [String: Any], let action = body["action"] as? String
+        else {
+            replyHandler(nil, "not allowed")
+            return
+        }
+        switch action {
+        case "status": status(replyHandler)
+        case "chooseRoot": chooseRoot(body, replyHandler)
+        case "resetRoot":
+            if isSelfTest { selfTestRoot = nil } else { UserDefaults.standard.removeObject(forKey: Self.rootKey) }
+            replyHandler(["root": (rootText as Any?) ?? NSNull()], nil)
+        default: replyHandler(nil, "unknown action")
+        }
+    }
+
+    private func status(_ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        let text = rootText
+        let url = rootURL
+        DispatchQueue.global(qos: .userInitiated).async {
+            var found = false
+            var exportedAt: Any = NSNull()
+            if let url {
+                let file = url.appendingPathComponent("esmeworld").appendingPathComponent("reels.json")
+                if let attrs = try? FileManager.default.attributesOfItem(atPath: file.path),
+                   (attrs[.type] as? FileAttributeType) == .typeRegular {
+                    found = true
+                    if let date = attrs[.modificationDate] as? Date { exportedAt = ISO8601DateFormatter().string(from: date) }
+                }
+            }
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated { reply(["root": (text as Any?) ?? NSNull(), "found": found, "exportedAt": exportedAt], nil) }
+            }
+        }
+    }
+
+    private func chooseRoot(_ body: [String: Any], _ reply: @escaping @MainActor (Any?, String?) -> Void) {
+        if isSelfTest {
+            let tmp = FileManager.default.temporaryDirectory
+            guard let p = body["selfTestRoot"] as? String, let url = FilesBridge.expand(p), FilesBridge.isInside(url, tmp), url.path != tmp.path else {
+                reply(["cancelled": true, "selfTest": true], nil)
+                return
+            }
+            selfTestRoot = p
+            reply(["root": p, "selfTest": true], nil)
+            return
+        }
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Use this folder" // placeholder wording (Esme may reword)
+        let done: (NSApplication.ModalResponse) -> Void = { response in
+            guard response == .OK, let url = panel.url else {
+                reply(["cancelled": true], nil)
+                return
+            }
+            let chosen = FilesBridge.tilde(url)
+            UserDefaults.standard.set(chosen, forKey: Self.rootKey)
+            reply(["root": chosen], nil)
+        }
+        if let window { panel.beginSheetModal(for: window, completionHandler: done) } else { done(panel.runModal()) }
     }
 }
 
@@ -1005,6 +1224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
     let reminders = RemindersBridge()
     let deviceOwner = DeviceOwnerBridge()
     let files = FilesBridge()
+    let reelLab = ReelLabBridge()
     /// A reminder clicked before the window existed (the click launched the app): opened first.
     private var launchPath: String?
 
@@ -1314,7 +1534,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         let webRoot = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true)
         let config = WKWebViewConfiguration()
         config.websiteDataStore = dataStore
-        config.setURLSchemeHandler(WebAppSchemeHandler(root: webRoot), forURLScheme: kScheme)
+        let reelLab = self.reelLab
+        config.setURLSchemeHandler(WebAppSchemeHandler(root: webRoot, reelLabRoot: { reelLab.rootURL }), forURLScheme: kScheme)
         // No back/forward cache. WebKit keeps a page loaded away from (a reminder's link, a link
         // opened here, the self-test's pages) in that cache with any IndexedDB write it had going
         // suspended, still holding its lock: every later save to that table then waits for ever,
@@ -1330,6 +1551,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         config.userContentController.addScriptMessageHandler(deviceOwner, contentWorld: .page, name: DeviceOwnerBridge.name)
         // "What I did": attach files (copied into her area folders), choose that folder, show one in Finder.
         config.userContentController.addScriptMessageHandler(files, contentWorld: .page, name: FilesBridge.name)
+        // Reel Lab: its folder (status, choose, reset); its files are served by the scheme handler.
+        config.userContentController.addScriptMessageHandler(reelLab, contentWorld: .page, name: ReelLabBridge.name)
         if isSelfTest || isDebug {
             config.userContentController.add(console, name: ConsoleBridge.name)
             config.userContentController.addUserScript(
@@ -1358,6 +1581,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         window.isReleasedWhenClosed = false
         window.center()
         files.window = window
+        reelLab.window = window
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -1897,6 +2121,100 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             check(nav["path"] as? String == "/journal/morning", "a reminder's link opens its page")
         } catch {
             check(false, "reminders: \(error.localizedDescription)")
+        }
+    }
+
+    /// Reel Lab (ReelLabBridge + ReelLabFiles): a temporary root with a made-up reels.json, a
+    /// picture, a transcript, a symlink pointing out of the root and a file beside the root. Through
+    /// the page: nothing is served before a root is chosen; then reels.json and the .jpg load with
+    /// their types, and transcript.txt, meta.json, "..", a symlink out, an unknown picture name and
+    /// a code that isn't one are all 404. The temporary folder is deleted at the end.
+    private func runReelLabSelfTest(_ check: (Bool, String) -> Void) async {
+        let fm = FileManager.default
+        let base = fm.temporaryDirectory.appendingPathComponent("esmeworld-selftest-reellab-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: base) }
+        do {
+            try await load(kStartURL)
+            let root = base.appendingPathComponent("library", isDirectory: true)
+            let reel = root.appendingPathComponent("reels/FAKEcode01", isDirectory: true)
+            try fm.createDirectory(at: reel, withIntermediateDirectories: true)
+            try fm.createDirectory(at: root.appendingPathComponent("esmeworld"), withIntermediateDirectories: true)
+            try fm.createDirectory(at: root.appendingPathComponent("reels/LINKout001"), withIntermediateDirectories: true)
+            try Data(#"{"version":1,"exportedAt":"2026-12-01T00:00:00Z","reels":[]}"#.utf8).write(to: root.appendingPathComponent("esmeworld/reels.json"))
+            try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: reel.appendingPathComponent("hook.jpg"))
+            try Data("pretend words".utf8).write(to: reel.appendingPathComponent("transcript.txt"))
+            try Data("{}".utf8).write(to: reel.appendingPathComponent("meta.json"))
+            let outside = base.appendingPathComponent("outside.jpg")
+            try Data([0xFF, 0xD8]).write(to: outside)
+            try fm.createSymbolicLink(at: root.appendingPathComponent("reels/LINKout001/hook.jpg"), withDestinationURL: outside)
+            // Review content-reel-lab I3: symlinks INSIDE the root dressed as pictures (to an HTML
+            // page and to a transcript), and a picture over the 2 MB cap.
+            let linkIn = root.appendingPathComponent("reels/LINKin0001", isDirectory: true)
+            try fm.createDirectory(at: linkIn, withIntermediateDirectories: true)
+            try Data("<script>pretend</script>".utf8).write(to: root.appendingPathComponent("page.html"))
+            try fm.createSymbolicLink(at: linkIn.appendingPathComponent("hook.jpg"), withDestinationURL: root.appendingPathComponent("page.html"))
+            try fm.createSymbolicLink(at: linkIn.appendingPathComponent("f1.jpg"), withDestinationURL: reel.appendingPathComponent("transcript.txt"))
+            let big = root.appendingPathComponent("reels/BIGcode001", isDirectory: true)
+            try fm.createDirectory(at: big, withIntermediateDirectories: true)
+            try Data(count: ReelLabFiles.maxImageBytes + 1).write(to: big.appendingPathComponent("hook.jpg"))
+            let missingJS = String(data: try JSONSerialization.data(withJSONObject: [base.appendingPathComponent("missing").path]), encoding: .utf8)!
+            let rootJS = String(data: try JSONSerialization.data(withJSONObject: [root.path]), encoding: .utf8)!
+            let r = try await js("""
+            const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.\(ReelLabBridge.name);
+            if (!h) return JSON.stringify({ bridge: false });
+            const get = async (p) => { const x = await fetch(p, { cache: "no-store" }); return x.status + " " + (x.headers.get("content-type") || "-"); };
+            const before = await get("/reel-lab-files/reels.json");
+            const unchosen = await h.postMessage({ action: "status" });
+            const pick = await h.postMessage({ action: "chooseRoot", selfTestRoot: "/etc" });
+            const chosen = await h.postMessage({ action: "chooseRoot", selfTestRoot: \(rootJS)[0] });
+            const status = await h.postMessage({ action: "status" });
+            return JSON.stringify({ bridge: true, before, unchosen, pick, chosen, status,
+              json: await get("/reel-lab-files/reels.json"),
+              jpg: await get("/reel-lab-files/reels/FAKEcode01/hook.jpg"),
+              transcript: await get("/reel-lab-files/reels/FAKEcode01/transcript.txt"),
+              meta: await get("/reel-lab-files/reels/FAKEcode01/meta.json"),
+              dots: await get("/reel-lab-files/reels/%2E%2E/esmeworld/reels.json"),
+              up: await get("/reel-lab-files/%2E%2E/%2E%2E/outside.jpg"),
+              link: await get("/reel-lab-files/reels/LINKout001/hook.jpg"),
+              name: await get("/reel-lab-files/reels/FAKEcode01/other.jpg"),
+              code: await get("/reel-lab-files/reels/a%2Fb/hook.jpg"),
+              short: await get("/reel-lab-files/reels/abc/hook.jpg"),
+              other: await get("/reel-lab-files/esmeworld/reels.json"),
+              linkHtml: await get("/reel-lab-files/reels/LINKin0001/hook.jpg"),
+              linkTxt: await get("/reel-lab-files/reels/LINKin0001/f1.jpg"),
+              oversize: await get("/reel-lab-files/reels/BIGcode001/hook.jpg"),
+              nosniff: (await fetch("/reel-lab-files/reels.json", { cache: "no-store" })).headers.get("x-content-type-options"),
+              gone: await (async () => {
+                await h.postMessage({ action: "chooseRoot", selfTestRoot: \(missingJS)[0] });
+                const st = await h.postMessage({ action: "status" });
+                return { found: st.found, json: await get("/reel-lab-files/reels.json"), jpg: await get("/reel-lab-files/reels/FAKEcode01/hook.jpg") };
+              })() });
+            """)
+            check(r["bridge"] as? Bool == true, "reel lab bridge exists")
+            let s = { (k: String) in r[k] as? String ?? "nil" }
+            say("reellab.serve before=\(s("before")) json=\(s("json")) jpg=\(s("jpg"))")
+            say("reellab.refused transcript=\(s("transcript")) meta=\(s("meta")) dots=\(s("dots")) up=\(s("up")) link=\(s("link")) name=\(s("name")) code=\(s("code")) short=\(s("short")) other=\(s("other"))")
+            check(s("before").hasPrefix("404"), "reel lab: nothing is served before a folder is chosen (self-test)")
+            check(((r["unchosen"] as? [String: Any])?["found"] as? Bool) == false, "reel lab: status says not found before a folder is chosen")
+            check(((r["pick"] as? [String: Any])?["cancelled"] as? Bool) == true, "reel lab: the self-test can't choose a folder outside the temporary folder")
+            let status = r["status"] as? [String: Any] ?? [:]
+            check(status["found"] as? Bool == true && status["root"] as? String == root.path && status["exportedAt"] is String,
+                  "reel lab: status finds reels.json in the chosen folder")
+            check(s("json").hasPrefix("200 application/json"), "reel lab: reels.json is served as JSON")
+            check(s("jpg").hasPrefix("200 image/jpeg"), "reel lab: a reel's picture is served as image/jpeg")
+            for k in ["transcript", "meta", "dots", "up", "link", "name", "code", "short", "other"] {
+                check(s(k).hasPrefix("404"), "reel lab: \(k) is refused (404)")
+            }
+            say("reellab.typed linkHtml=\(s("linkHtml")) linkTxt=\(s("linkTxt")) oversize=\(s("oversize")) nosniff=\(s("nosniff"))")
+            check(s("linkHtml").hasPrefix("404"), "reel lab: a symlink named hook.jpg to an .html page in the folder is refused (404), never served as HTML")
+            check(s("linkTxt").hasPrefix("404"), "reel lab: a symlink named f1.jpg to a transcript is refused (404)")
+            check(s("oversize").hasPrefix("404"), "reel lab: a picture over 2 MB is refused (404)")
+            check(s("nosniff") == "nosniff", "reel lab: answers say nosniff")
+            let gone = r["gone"] as? [String: Any] ?? [:]
+            check(gone["found"] as? Bool == false && (gone["json"] as? String ?? "").hasPrefix("404") && (gone["jpg"] as? String ?? "").hasPrefix("404"),
+                  "reel lab: a chosen folder that doesn't exist: not found, and nothing is served (404)")
+        } catch {
+            check(false, "reel lab: \(error.localizedDescription)")
         }
     }
 
@@ -2450,6 +2768,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             await runLeftPageSelfTest(check)
             // (i) "What I did" files: copied into a temporary root, never her Desktop.
             await runFilesSelfTest(check)
+            await runReelLabSelfTest(check)
         } catch {
             check(false, "error \(error.localizedDescription)")
         }

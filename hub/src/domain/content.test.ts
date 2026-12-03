@@ -1,6 +1,7 @@
 import { GOOD_CARD, INVALID_CONTENT, VALID_CONTENT } from "../../../sync/shared/contentRows";
 import {
-  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, plannerCardId, lateCards, monthReview, postedLog, readReelLabExport, scheduleWeeks, shiftMonth,
+  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, cardFromReel, cardsInSeries, defaultPostTime, MAX_REELLAB_BYTES, NO_SERIES, plannerCardId,
+  lateCards, monthReview, POST_DAYS, postedLog, readReelLabExport, scheduleWeeks, seriesGroups, seriesOptions, shiftMonth, starId,
   stageOfBrief, stagePatch, undatedScheduled, unplannedCards, validContent, type ContentCard,
 } from "./content";
 
@@ -45,21 +46,26 @@ describe("the Board", () => {
 });
 
 describe("the Posting schedule", () => {
-  it("shows 4 weeks from this Monday: every Tue and Fri from today on, plus any other day with a card", () => {
+  it("her posting days are Tuesday and Thursday (Esme, 3 Dec 2026), in one constant", () => {
+    expect(POST_DAYS).toEqual(["tue", "thu"]);
+  });
+
+  it("shows 4 weeks from this Monday: every Tue and Thu from today on, plus any other day with a card", () => {
     const weeks = scheduleWeeks([card("sun", { postDate: "2026-12-06" }), card("past", { postDate: "2026-11-30" })], today);
     expect(weeks.map((w) => w.monday)).toEqual(["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21"]);
     expect(weeks[0].days.map((d) => [d.date, d.slot, d.cards.map((c) => c.id)])).toEqual([
       ["2026-12-01", true, []],
-      ["2026-12-04", true, []],
+      ["2026-12-03", true, []],
       ["2026-12-06", false, ["sun"]],
     ]);
-    expect(weeks[1].days.map((d) => d.date)).toEqual(["2026-12-08", "2026-12-11"]);
+    expect(weeks[1].days.map((d) => d.date)).toEqual(["2026-12-08", "2026-12-10"]);
   });
 
   it("a posted card shows on the day it went out", () => {
     const weeks = scheduleWeeks([card("p", { stage: "posted", postDate: "2026-12-04", postedOn: "2026-12-05" })], today);
     expect(weeks[0].days.find((d) => d.date === "2026-12-05")?.cards.map((c) => c.id)).toEqual(["p"]);
-    expect(weeks[0].days.find((d) => d.date === "2026-12-04")?.cards).toEqual([]);
+    // Fri 4 Dec is not a posting day and has nothing on it now.
+    expect(weeks[0].days.find((d) => d.date === "2026-12-04")).toBeUndefined();
   });
 
   it("not posted on its day: late; scheduled with no day; cards she can still plan", () => {
@@ -95,8 +101,8 @@ describe("the Posting schedule", () => {
     ];
     const r = monthReview(cards, "2026-12", today);
     expect(r.posted.map((c) => c.id)).toEqual(["tue", "sat"]);
-    // December 2026: Tuesdays 1, 8, 15, 22, 29 and Fridays 4, 11, 18, 25.
-    expect(r.slots).toBe(9);
+    // December 2026: Tuesdays 1, 8, 15, 22, 29 and Thursdays 3, 10, 17, 24, 31.
+    expect(r.slots).toBe(10);
     expect(r.slotsUsed).toBe(1);
     expect(r.planned.map((c) => c.id)).toEqual(["planned"]);
     expect(r.pipeline).toEqual({ idea: 1, scripted: 1, filmed: 1, edited: 0, scheduled: 0 });
@@ -194,7 +200,10 @@ describe("Reel Lab", () => {
   it("reads the Planner's posts when the export has them: tidied, duplicates and unusable ones left out", () => {
     const r = readReelLabExport(file({
       posts: [
-        { id: "p000pretend1", title: " Pretend tarot box ", status: "Filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess", pillar: "Make" },
+        {
+          id: "p000pretend1", title: " Pretend tarot box ", status: "Filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess", pillar: "Make",
+          series: " Pretend series ", format: "Build with me", audio: "Pretend sound", refs: ["PRETEND01", "", "PRETEND01", "PRETEND02"],
+        },
         { id: "p000pretend2", title: "Pretend gravy", status: "Idea", date: "" },
         { id: "p000pretend1", title: "A repeat", status: "Idea" },
         { id: "bad id!", title: "Pretend", status: "Idea" },
@@ -204,7 +213,10 @@ describe("Reel Lab", () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.posts).toEqual([
-      { id: "p000pretend1", title: "Pretend tarot box", stage: "filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess" },
+      {
+        id: "p000pretend1", title: "Pretend tarot box", stage: "filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess",
+        series: "Pretend series", format: "Build with me", sound: "Pretend sound", refs: ["PRETEND01", "PRETEND02"],
+      },
       { id: "p000pretend2", title: "Pretend gravy", stage: "idea" },
     ]);
     expect(r.skipped).toBe(6); // 3 from the briefs and picks above, 3 posts
@@ -215,10 +227,17 @@ describe("Reel Lab", () => {
 
   it("a Planner post becomes a card with an id from the post's (so it is never made twice, on any device)", () => {
     expect(plannerCardId("p000pretend1")).toBe("rlp-p000pretend1");
-    expect(cardFromPlannerPost({ id: "p000pretend1", title: "Pretend tarot box", stage: "filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess" })).toEqual({
+    expect(cardFromPlannerPost({
+      id: "p000pretend1", title: "Pretend tarot box", stage: "filmed", date: "2026-12-04", notes: "Batch with the lamp", hook: "you won't guess",
+      series: "Pretend series", format: "Build with me", sound: "Pretend sound", refs: ["PRETEND01"],
+    })).toEqual({
       id: "rlp-p000pretend1", title: "Pretend tarot box", stage: "filmed", postDate: "2026-12-04",
-      notes: "Hook: you won't guess\nBatch with the lamp", from: { kind: "planner", ref: "p000pretend1" },
+      notes: "Batch with the lamp", hook: "you won't guess", series: "Pretend series", format: "Build with me", sound: "Pretend sound", refs: ["PRETEND01"],
+      from: { kind: "planner", ref: "p000pretend1" },
     });
+    // With the default post time (12:30 in New York, as her local time), when it has a day.
+    expect(cardFromPlannerPost({ id: "p1", title: "Pretend", stage: "idea", date: "2026-12-08" }, "America/New_York")).toMatchObject({ postDate: "2026-12-08", postTime: "12:30" });
+    expect(cardFromPlannerPost({ id: "p1", title: "Pretend", stage: "idea" }, "America/New_York")).not.toHaveProperty("postTime");
   });
 
   it("refuses an export too big to sync as one row (review M2)", () => {
@@ -229,5 +248,127 @@ describe("Reel Lab", () => {
     const picks = Array.from({ length: 200 }, (_, i) => ({ code: `P${i}`, url: `https://example.com/${"u".repeat(1900)}`, premise: "p".repeat(600), take: "t".repeat(600) }));
     const r = readReelLabExport(file({ briefs: big, picks }), today);
     expect(r).toEqual({ ok: false, reason: "tooBig" });
+  });
+});
+
+describe("the default post time: 12:30 in New York (Esme, 3 Dec 2026: posts go out 12–3 pm New York time), as her local time", () => {
+  it("is 12:30 in New York, winter and summer", () => {
+    expect(defaultPostTime("2026-12-08", "America/New_York")).toBe("12:30");
+    expect(defaultPostTime("2027-07-06", "America/New_York")).toBe("12:30");
+  });
+  it("is shown in her own time zone (Rio is 2 hours ahead of New York in December, 1 in July)", () => {
+    expect(defaultPostTime("2026-12-08", "America/Sao_Paulo")).toBe("14:30");
+    expect(defaultPostTime("2027-07-06", "America/Sao_Paulo")).toBe("13:30");
+    expect(defaultPostTime("2026-12-08", "Europe/London")).toBe("17:30");
+  });
+  it("none where 12:30 in New York falls on another day there (so a card never shows a time for the wrong day)", () => {
+    expect(defaultPostTime("2026-12-08", "Pacific/Kiritimati")).toBeUndefined();
+  });
+  it("none for a day that isn't one, or a time zone that isn't one", () => {
+    expect(defaultPostTime("2026-02-30", "America/New_York")).toBeUndefined();
+    expect(defaultPostTime("2026-12-08", "Not/AZone")).toBeUndefined();
+  });
+});
+
+describe("series (3 Dec 2026): a series' episodes show together on the Board", () => {
+  const cards = [
+    card("ep02", { series: "Pretend phone series", createdAt: "2026-12-01" }),
+    card("ep01", { series: "Pretend phone series", createdAt: "2026-12-01" }),
+    card("tarot", { series: "Pretend box series", stage: "filmed" }),
+    card("own", { series: "Pretend own series" }),
+    card("loose"),
+    card("binned", { series: "Pretend phone series", status: "deleted", deletedAt: today }),
+  ];
+
+  it("no series names are kept in the app (the repo is public): they come from the import and the cards", () => {
+    expect(seriesOptions([], [])).toEqual([]);
+  });
+
+  it("the choices: the import's series in its order, then any other name on a card (A–Z), each once", () => {
+    expect(seriesOptions(cards, ["An imported series", "Pretend phone series", " ", "An imported series"])).toEqual([
+      "An imported series", "Pretend phone series", "Pretend box series", "Pretend own series",
+    ]);
+  });
+
+  it("filters the Board to one series, to cards in no series, or not at all", () => {
+    expect(cardsInSeries(cards, "Pretend phone series").map((c) => c.id)).toEqual(["ep02", "ep01", "binned"]); // a filter only: the Board passes live cards
+    expect(cardsInSeries(cards, NO_SERIES).map((c) => c.id)).toEqual(["loose"]);
+    expect(cardsInSeries(cards, null)).toHaveLength(6);
+  });
+
+  it("groups live cards by series: the import's order first, then others A–Z, then no series; episodes in order", () => {
+    expect(seriesGroups(cards, ["Pretend phone series"]).map((g) => [g.series, g.cards.map((c) => c.id)])).toEqual([
+      ["Pretend phone series", ["ep01", "ep02"]],
+      ["Pretend box series", ["tarot"]],
+      ["Pretend own series", ["own"]],
+      [NO_SERIES, ["loose"]],
+    ]);
+  });
+});
+
+describe("Reel Lab, folded into the Content area (3 Dec 2026): library, playbook, series and stars in the export", () => {
+  const base = { format: "esmeworld-reellab", version: 1, exportedAt: "2026-12-03T10:00:00Z", briefs: [], picks: [] };
+
+  it("reads the library (text only: the pictures stay on the Mac), the playbook and the series list", () => {
+    const r = readReelLabExport({
+      ...base,
+      series: ["Pretend series", " ", "Pretend series", 4],
+      playbook: { updated: "pretend", sections: [{ id: "s1", title: "Pretend section" }] },
+      library: [
+        { code: "PRETEND01", account: "@pretend_maker", premise: " Someone builds a lamp. ", category: "Builds", formats: ["Reveal", 3], fit: 4, hook: "look", take: "Projector", collection: "making", saved: 2, date: "2026-11-01", transcript: "never kept" },
+        { code: "PRETEND01", premise: "a repeat" },
+        { code: "bad code!" },
+        { code: "PRETEND02", fit: 9, collection: "other", saved: -3, date: "soon" },
+      ],
+      stars: ["PRETEND01", "bad code!", "PRETEND01", "PRETEND09"],
+    }, today);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.snapshot.library).toEqual([
+      { code: "PRETEND01", account: "@pretend_maker", premise: "Someone builds a lamp.", category: "Builds", formats: ["Reveal"], fit: 4, hook: "look", take: "Projector", collection: "making", saved: 2, date: "2026-11-01" },
+      { code: "PRETEND02" },
+    ]);
+    expect(r.snapshot.series).toEqual(["Pretend series"]);
+    expect(r.snapshot.playbook).toEqual({ updated: "pretend", sections: [{ id: "s1", title: "Pretend section" }] });
+    expect(r.stars).toEqual(["PRETEND01", "PRETEND09"]);
+    expect(r.skipped).toBe(2);
+    expect(validContent(r.snapshot)).toBe(true);
+  });
+
+  it("a playbook that isn't an object is left out; an export without the new parts still imports", () => {
+    const r = readReelLabExport({ ...base, playbook: ["no"] }, today);
+    expect(r.ok && r.snapshot.playbook).toBeUndefined();
+    const older = readReelLabExport(base, today);
+    expect(older.ok && [older.snapshot.library, older.stars]).toEqual([undefined, []]);
+  });
+
+  it("a library too big for one synced row is cut (the rest of the import still comes in) and the cut counted", () => {
+    const library = Array.from({ length: 2000 }, (_, i) => ({ code: `L${i}`, premise: "p".repeat(600), take: "t".repeat(300), hook: "h".repeat(300), account: "a".repeat(80) }));
+    const r = readReelLabExport({ ...base, library }, today);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.snapshot.library!.length).toBeGreaterThan(0);
+    expect(r.snapshot.library!.length).toBeLessThan(2000);
+    expect(r.libraryCut).toBe(2000 - r.snapshot.library!.length);
+    expect(new TextEncoder().encode(JSON.stringify(JSON.stringify(r.snapshot))).length).toBeLessThanOrEqual(MAX_REELLAB_BYTES);
+    expect(validContent(r.snapshot)).toBe(true);
+  });
+
+  it("a star's row id comes from the reel's code (one row per reel, on any device)", () => {
+    expect(starId("PRETEND01")).toBe("star-PRETEND01");
+  });
+
+  it("Plan this: an Idea with the reel as its source, link, hook and ref", () => {
+    expect(cardFromReel({ code: "PRETEND01", account: "@pretend_maker", premise: "Someone builds a lamp.", take: "Projector", hook: "look", formats: ["Reveal", "Build"] })).toEqual({
+      title: "Someone builds a lamp. (@pretend_maker)",
+      stage: "idea",
+      from: { kind: "pick", ref: "PRETEND01" },
+      link: "https://www.instagram.com/reel/PRETEND01/",
+      notes: "Projector",
+      hook: "look",
+      format: "Reveal",
+      refs: ["PRETEND01"],
+    });
+    expect(cardFromReel({ code: "PRETEND02", url: "https://example.com/r/2" })).toMatchObject({ title: "PRETEND02", link: "https://example.com/r/2" });
   });
 });

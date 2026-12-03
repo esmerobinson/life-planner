@@ -1,6 +1,6 @@
 import Dexie from "dexie";
 import { db as macDb, HubDB } from "../data/db";
-import { cardTodos, createCard, getCard, reminderIdFor, setPostDate, setPostReminder } from "../data/repo";
+import { cardTodos, createCard, getCard, importPlannerPosts, importStars, listStars, planReel, reminderIdFor, setPostDate, setPostReminder } from "../data/repo";
 import type { ContentCard } from "../domain/content";
 import type { Item } from "../domain/types";
 import { FakeSyncServer } from "./fakeServer";
@@ -164,6 +164,74 @@ describe("content sync", () => {
       await syncOnce({ db: macDb, fetch: server.fetch });
       expect(posts(await macDb.items.toArray(), c.id)).toHaveLength(1);
       expect(posts(await phone.items.toArray(), c.id)).toHaveLength(1);
+    });
+  });
+
+  describe("Reel Lab rows made on two devices before they sync (review content-reel-lab I1, M4)", () => {
+    const today = "2026-12-01";
+    beforeEach(async () => {
+      await Promise.all([macDb.content.clear(), macDb.items.clear(), macDb.pending.clear(), macDb.quarantine.clear(), macDb.syncMeta.clear()]);
+      await saveSyncSettings(macDb, { serverUrl: SERVER, token: TOKEN });
+    });
+    const tick = () => new Promise((r) => setTimeout(r, 5));
+    const openPosts = (rows: Item[], cardId: string) => rows.filter((i) => i.contentId === cardId && i.title.startsWith("Post:") && i.status === "open");
+
+    it("Plan this on a second device never wipes the first device's edits, and leaves no orphan Post: reminder", async () => {
+      const server = new FakeSyncServer(TOKEN);
+      const other = await device();
+      // The other device planned the reel and edited the card (notes, series, a post day: its reminder), then synced.
+      const edited = card("reel-PRETEND01", { title: "Pretend lamp", from: { kind: "pick", ref: "PRETEND01" }, refs: ["PRETEND01"], notes: "Pretend notes", series: "Pretend series", postDate: "2026-12-08", postTime: "12:30" });
+      await other.content.add(edited);
+      await other.items.add(task("post:reel-PRETEND01", { title: "Post: Pretend lamp", contentId: "reel-PRETEND01", pinnedDate: "2026-12-08", time: "12:30" }));
+      await syncOnce({ db: other, fetch: server.fetch });
+      await tick();
+      // This device, not yet synced, plans the same reel: a plain Idea, made later.
+      const mine = await planReel({ code: "PRETEND01", premise: "Pretend lamp" }, today);
+      expect(mine.id).toBe("reel-PRETEND01");
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: other, fetch: server.fetch });
+      for (const d of [macDb, other]) {
+        expect(await d.content.get("reel-PRETEND01")).toMatchObject({ notes: "Pretend notes", series: "Pretend series", postDate: "2026-12-08" });
+        expect(openPosts(await d.items.toArray(), "reel-PRETEND01").map((i) => i.pinnedDate)).toEqual(["2026-12-08"]);
+      }
+    });
+
+    it("a Planner post imported again on an unsynced device never wipes the card edited elsewhere", async () => {
+      const server = new FakeSyncServer(TOKEN);
+      const other = await device();
+      await other.content.add(card("rlp-p000pretend", { title: "Pretend post, edited", stage: "edited", from: { kind: "planner", ref: "p000pretend" } }));
+      await syncOnce({ db: other, fetch: server.fetch });
+      await tick();
+      expect(await importPlannerPosts([{ id: "p000pretend", title: "Pretend post", stage: "idea", date: "2026-12-08" }], today)).toBe(1);
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: other, fetch: server.fetch });
+      for (const d of [macDb, other]) {
+        expect(await d.content.get("rlp-p000pretend")).toMatchObject({ title: "Pretend post, edited", stage: "edited" });
+        expect(openPosts(await d.items.toArray(), "rlp-p000pretend")).toEqual([]);
+      }
+    });
+
+    it("a star she removed on another device stays removed when an unsynced device imports the board's stars", async () => {
+      const server = new FakeSyncServer(TOKEN);
+      const other = await device();
+      await other.content.add({ id: "star-PRETEND01", kind: "star", code: "PRETEND01", on: false, createdAt: today });
+      await syncOnce({ db: other, fetch: server.fetch });
+      await tick();
+      await importStars(["PRETEND01"], today);
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      await syncOnce({ db: other, fetch: server.fetch });
+      expect((await listStars()).has("PRETEND01")).toBe(false);
+      expect(await other.content.get("star-PRETEND01")).toMatchObject({ on: false });
+    });
+
+    it("a card she edits after Plan this is a real edit: it wins as usual", async () => {
+      const server = new FakeSyncServer(TOKEN);
+      const c = await planReel({ code: "PRETEND02", premise: "Pretend" }, today);
+      expect(c.updatedAt).toBe(1);
+      await setPostDate(c.id, "2026-12-08", undefined, today);
+      expect(((await getCard(c.id)) as ContentCard).updatedAt).toBeGreaterThan(1);
+      await syncOnce({ db: macDb, fetch: server.fetch });
+      expect(server.data("content", c.id)).toMatchObject({ postDate: "2026-12-08" });
     });
   });
 });
