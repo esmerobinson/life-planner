@@ -28,6 +28,19 @@ describe("pt rows", () => {
     expect(isPtRowId("pt:link")).toBe(true);
     expect(isPtRowId("due")).toBe(false);
   });
+  it("accepts a 500-char phrase card and flag ref", () => {
+    const ref = "p".repeat(500);
+    expect(validPtRow({ ...card, id: cardId("phrase", ref), kind: "phrase", ref, quote: ref })).toBe(true);
+    expect(validPtRow({ id: `pt:flag:${ref}`, ref, chapter: 1, para: 0, note: "n", at: 9 })).toBe(true);
+  });
+  it("rejects a card whose id does not match cardId(kind, ref)", () => {
+    expect(validPtRow({ ...card, id: "pt:card:vocab:other" })).toBe(false);
+    expect(validPtRow({ ...card, id: "pt:card:phrase:criado#servant" })).toBe(false);
+  });
+  it("validPrefs accepts a card row and a day row", () => {
+    expect(validPrefs(card)).toBe(true);
+    expect(validPrefs({ id: "pt:day:2026-12-03", date: "2026-12-03", finished: [1], cardsDone: true, tickedByReader: false })).toBe(true);
+  });
   it("cardId is deterministic", () => {
     expect(cardId("vocab", "criado#servant")).toBe("pt:card:vocab:criado#servant");
   });
