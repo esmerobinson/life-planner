@@ -7,11 +7,22 @@ const card = { id: "pt:card:vocab:criado#servant", kind: "vocab", ref: "criado#s
 describe("pt rows", () => {
   it("validates each row shape", () => {
     expect(validPtRow({ id: "pt:progress", lastFinished: 3, updatedAt: 1 })).toBe(true);
-    expect(validPtRow({ id: "pt:day:2026-12-03", date: "2026-12-03", finished: [1, 2], cardsDone: false, tickedByReader: true })).toBe(true);
+    expect(validPtRow({ id: "pt:day:2026-12-03", date: "2026-12-03", finished: [1, 2], cardsDone: false, tickedByReader: true })).toBe(true); // old row, field ignored
+    expect(validPtRow({ id: "pt:day:2026-12-03", date: "2026-12-03", cardsDone: false, tickedByReader: true })).toBe(true);
+    expect(validPtRow({ id: "pt:done:3", n: 3, date: "2026-12-03" })).toBe(true);
+    expect(validPtRow({ id: "pt:done:148", n: 148, date: "2026-12-03", removed: true, updatedAt: 4 })).toBe(true);
     expect(validPtRow({ ...card, quote: "abc", removed: true, srs: { x: 1 } })).toBe(true);
     expect(validPtRow({ id: "pt:link", habitId: null })).toBe(true);
     expect(validPtRow({ id: "pt:link", habitId: "h1", suggested: true })).toBe(true);
     expect(validPtRow({ id: "pt:flag:a", ref: "a", chapter: 1, para: 0, note: "hm", at: 9 })).toBe(true);
+  });
+  it("rejects bad done rows", () => {
+    expect(validPtRow({ id: "pt:done:0", n: 0, date: "2026-12-03" })).toBe(false);
+    expect(validPtRow({ id: "pt:done:149", n: 149, date: "2026-12-03" })).toBe(false);
+    expect(validPtRow({ id: "pt:done:3", n: 4, date: "2026-12-03" })).toBe(false);
+    expect(validPtRow({ id: "pt:done:3.5", n: 3.5, date: "2026-12-03" })).toBe(false);
+    expect(validPtRow({ id: "pt:done:3", n: 3, date: "2026-13-40" })).toBe(false);
+    expect(validPtRow({ id: "pt:done:3", n: 3, date: "2026-12-03", removed: "y" })).toBe(false);
   });
   it("rejects bad rows", () => {
     expect(validPtRow({ id: "pt:day:2026-13-40", date: "2026-13-40", finished: [], cardsDone: false, tickedByReader: false })).toBe(false);

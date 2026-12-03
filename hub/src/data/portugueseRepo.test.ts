@@ -21,12 +21,36 @@ describe("progress and the habit tick", () => {
     await finishChapter(1, TODAY);
     expect((await readPt()).progress?.lastFinished).toBe(1);
     expect((await db.items.get("h-pt"))!.doneDates).toContain(TODAY);
-    expect((await db.prefs.get(`pt:day:${TODAY}`)) as any).toMatchObject({ finished: [1], tickedByReader: true });
+    expect((await db.prefs.get(`pt:day:${TODAY}`)) as any).toMatchObject({ tickedByReader: true });
+    expect(await db.prefs.get("pt:done:1")).toMatchObject({ n: 1, date: TODAY });
+    expect(await db.prefs.get("pt:progress")).toBeUndefined();
   });
   it("never moves lastFinished backwards", async () => {
-    await db.prefs.put({ id: "pt:progress", lastFinished: 3 });
+    await db.prefs.bulkPut([1, 2, 3].map((n) => ({ id: `pt:done:${n}`, n, date: "2026-11-10" })));
     await finishChapter(2, TODAY);
     expect((await readPt()).progress?.lastFinished).toBe(3);
+  });
+  it("two devices: a stale newer-stamped put of chapter 3 cannot lower lastFinished from 4", async () => {
+    await db.prefs.bulkPut([1, 2, 3, 4].map((n) => ({ id: `pt:done:${n}`, n, date: "2026-11-10" })));
+    await db.prefs.put({ id: "pt:done:3", n: 3, date: TODAY, updatedAt: Date.now() + 1000 });
+    expect((await readPt()).progress?.lastFinished).toBe(4);
+  });
+  it("re-finishing a chapter finished on an earlier day keeps its date", async () => {
+    await finishChapter(1, "2026-11-10");
+    await finishChapter(1, TODAY);
+    expect(await db.prefs.get("pt:done:1")).toMatchObject({ date: "2026-11-10" });
+  });
+  it("unfinish on a chapter finished yesterday does nothing", async () => {
+    await finishChapter(1, "2026-11-16");
+    await unfinishChapter(1, TODAY);
+    expect(((await db.prefs.get("pt:done:1")) as any).removed).toBeUndefined();
+    expect((await readPt()).progress?.lastFinished).toBe(1);
+  });
+  it("unfinish leaves earlier chapters alone", async () => {
+    await finishChapter(1, "2026-11-16");
+    await finishChapter(2, TODAY);
+    await unfinishChapter(2, TODAY);
+    expect((await readPt()).progress?.lastFinished).toBe(1);
   });
   it("leaves a hand tick alone", async () => {
     await db.items.update("h-pt", { doneDates: [TODAY] });
@@ -39,6 +63,18 @@ describe("progress and the habit tick", () => {
     await unfinishChapter(1, TODAY);
     expect((await db.items.get("h-pt"))!.doneDates ?? []).not.toContain(TODAY);
     expect((await readPt()).progress?.lastFinished).toBe(0);
+  });
+  it("an archived and a missing habit change nothing and do not throw", async () => {
+    await db.items.update("h-pt", { status: "archived" });
+    await finishChapter(1, TODAY);
+    expect((await db.items.get("h-pt"))!.doneDates).toBeUndefined();
+    await db.items.delete("h-pt");
+    await expect(syncHabitTick(TODAY)).resolves.toBeUndefined();
+  });
+  it("no link: nothing happens", async () => {
+    await setHabitLink(null);
+    await finishChapter(1, TODAY);
+    expect((await db.items.get("h-pt"))!.doneDates).toBeUndefined();
   });
   it("a binned linked habit changes nothing and does not throw", async () => {
     await db.items.update("h-pt", { status: "deleted" });

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { loadChapter } from "./content";
 import { canOpen, dayDone, minutesLeft, nextChapter, readerDoneDays } from "./daily";
-import type { PtDayRow } from "./rows";
+import type { PtDoneRow } from "./rows";
 
-const day = (date: PtDayRow["date"], finished: number[], cardsDone = true): PtDayRow =>
-  ({ id: `pt:day:${date}`, date, finished, cardsDone, tickedByReader: false });
+const done = (n: number, date: PtDoneRow["date"], removed?: boolean): PtDoneRow =>
+  ({ id: `pt:done:${n}`, n, date, ...(removed ? { removed } : {}) });
 
 describe("nextChapter / canOpen", () => {
   it("starts at 1 and caps at 148", () => {
@@ -24,24 +24,23 @@ describe("nextChapter / canOpen", () => {
 
 describe("dayDone", () => {
   it("needs a finished chapter and cards done or none due", () => {
-    expect(dayDone({ finished: [3], cardsDone: false }, 0)).toBe(true);
-    expect(dayDone({ finished: [3], cardsDone: false }, 4)).toBe(false);
-    expect(dayDone({ finished: [3], cardsDone: true }, 4)).toBe(true);
-    expect(dayDone({ finished: [], cardsDone: true }, 0)).toBe(false);
-    expect(dayDone(undefined, 0)).toBe(false);
+    expect(dayDone(1, false, 0)).toBe(true);
+    expect(dayDone(1, false, 4)).toBe(false);
+    expect(dayDone(1, true, 4)).toBe(true);
+    expect(dayDone(0, true, 0)).toBe(false);
   });
 });
 
 describe("readerDoneDays", () => {
   it("counts three chapters in one day as one day", () => {
-    expect(readerDoneDays([day("2026-12-03", [1, 2, 3])]).size).toBe(1);
+    expect(readerDoneDays([done(1, "2026-12-03"), done(2, "2026-12-03"), done(3, "2026-12-03")]).size).toBe(1);
   });
   it("keeps a 00:05 row dated 2026-12-04 separate from 2026-12-03", () => {
-    const s = readerDoneDays([day("2026-12-03", [1]), day("2026-12-04", [2])]);
+    const s = readerDoneDays([done(1, "2026-12-03"), done(2, "2026-12-04")]);
     expect([...s].sort()).toEqual(["2026-12-03", "2026-12-04"]);
   });
-  it("skips days with no finished chapter", () => {
-    expect(readerDoneDays([day("2026-12-03", []), day("2026-12-04", [1], false)]).size).toBe(1);
+  it("skips removed chapters", () => {
+    expect(readerDoneDays([done(1, "2026-12-03", true), done(2, "2026-12-04")]).size).toBe(1);
   });
 });
 
