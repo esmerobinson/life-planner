@@ -5,7 +5,7 @@
 //                                  Oliver's filtered endpoint (17 Nov): our type only, due from
 //                                  `from` on, completed and deleted ones included (we rely on
 //                                  completedAt/deletedAt; reconcile.ts copes if they are left out)
-//   POST   /due/api/reminders      {id, title, dueAt, notes, type: "esmeworld"}; 400 "reminder
+//   POST   /due/api/reminders      {id, title, dueAt, notes, type: "esmeworld", alarm?: true}; 400 "reminder
 //                                  already exists" when the id is taken (then DELETE, POST again)
 //   DELETE /due/reminder/<id>      cancels ({cancelled:false, reason:"unknown-id"} is fine too)
 //
@@ -45,6 +45,12 @@ export interface NewReminder {
   dueAt: string;
   notes: string;
   type: typeof REMINDER_TYPE;
+  /**
+   * Ring it as an alarm (an appointment's alarm, rules.ts kind "alarm"). Asked of Oliver's agent
+   * 25 Nov 2026: the Due iPhone app schedules an AlarmKit alarm for these. Until it does, Due
+   * shows it as an ordinary reminder.
+   */
+  alarm?: true;
 }
 
 /** Why a run stopped early: a fixed code (safe to log). */

@@ -118,7 +118,7 @@ describe("Reminders in Due", () => {
     fireEvent.change(s.getByLabelText(DUE_WORDS.lead), { target: { value: "999" } });
     fireEvent.change(s.getByLabelText(DUE_WORDS.plan), { target: { value: "08:00" } });
     await vi.waitFor(async () => expect((await stored())?.plan).toBe("08:00"));
-    expect((await stored())?.leadMinutes).toBe(15);
+    expect((await stored())?.leadMinutes).toBe(30);
   });
 
   it("she adds and removes her own motivation lines", async () => {

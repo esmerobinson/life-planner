@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_DUE_PREFS, type DuePrefs } from "../../../src/due/prefs";
 import {
-  COUNT_MAX_CANCELS, countTitle, GENERIC_LINE, MAX_OWN, MAX_TIMED, parseRemindAt, wantedReminders, type DueItem,
+  COUNT_MAX_CANCELS, countTitle, GENERIC_LINE, MAX_ALARMS, MAX_OWN, MAX_TIMED, parseRemindAt, wantedReminders, type DueItem,
 } from "../../../src/due/rules";
 import { CITIES, sunsetUtc } from "../../../src/due/sun";
 
 // Monday 16 November 2026, New York (UTC-5).
 const at = (local: string) => Date.parse(`${local}-05:00`);
 const MORNING = at("2026-11-16T08:00:00");
-const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, ...p });
+// The rules below were written for a 15-minute lead; the default is 30 now (25 Nov 2026).
+// Alarms on here, so the alarm rules are exercised (they ship off: see prefs.ts).
+const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, leadMinutes: 15, alarms: true, ...p });
 const todo = (id: string, p: Partial<DueItem> = {}): DueItem => ({
   id, title: `Pretend ${id}`, kind: "task", status: "open", areaId: "admin", priority: 2, ...p,
 });
@@ -251,6 +253,59 @@ describe("Due reminder rules", () => {
     expect(t.sendAt).toBe(MORNING + 60_000);
     // Once the meeting itself is within the minute, nothing.
     expect(run([todo("now", { due: "2026-11-16", time: "08:00" })], MORNING).some((r) => r.kind === "timed")).toBe(false);
+  });
+
+  describe("alarms for appointments and meetings (25 Nov 2026)", () => {
+    const pick = (l: ReturnType<typeof run>, kind: string) => l.filter((r) => r.kind === kind).map((r) => [r.key, r.at, r.title]);
+
+    it("by default: the Due reminder half an hour before; alarms are off until Due honours them", () => {
+      const item = todo("dentist", { pinnedDate: "2026-11-16", time: "15:00" });
+      const list = wantedReminders({ items: [item], prefs: { ...DEFAULT_DUE_PREFS, on: true }, now: MORNING });
+      expect(pick(list, "timed")).toEqual([["esmeworld-20261116-t-dentist", at("2026-11-16T14:30:00"), "Pretend dentist"]]);
+      expect(list.some((r) => r.kind === "alarm")).toBe(false);
+      // Switched on: an alarm 5 minutes before.
+      const on = wantedReminders({ items: [item], prefs: { ...DEFAULT_DUE_PREFS, on: true, alarms: true }, now: MORNING });
+      expect(pick(on, "alarm")).toEqual([["esmeworld-20261116-a-dentist", at("2026-11-16T14:55:00"), "Pretend dentist"]]);
+    });
+
+    it("alarmMinutes moves it; alarms off makes none", () => {
+      const item = todo("call", { due: "2026-11-16", time: "09:30" });
+      expect(pick(run([item], MORNING, { alarmMinutes: 10 }), "alarm")).toEqual([["esmeworld-20261116-a-call", at("2026-11-16T09:20:00"), "Pretend call"]]);
+      expect(run([item], MORNING, { alarms: false }).some((r) => r.kind === "alarm")).toBe(false);
+    });
+
+    it("no alarm for a to-do without a time, done, a habit, or on another day", () => {
+      const list = run([
+        todo("untimed", { due: "2026-11-16" }),
+        todo("done", { due: "2026-11-16", time: "15:00", status: "done", completedAt: "2026-11-16" }),
+        todo("habit", { recur: ["mon"], time: "15:00" }),
+        todo("later", { due: "2026-11-18", time: "15:00" }),
+      ]);
+      expect(list.some((r) => r.kind === "alarm")).toBe(false);
+    });
+
+    it("added late: the Due reminder comes a minute from now and the alarm at its own time; once its time has passed, no alarm", () => {
+      const soon = run([todo("soon", { due: "2026-11-16", time: "08:10" })], MORNING);
+      expect(soon.find((r) => r.kind === "timed")!.sendAt).toBe(MORNING + 60_000);
+      expect(pick(soon, "alarm")).toEqual([["esmeworld-20261116-a-soon", at("2026-11-16T08:05:00"), "Pretend soon"]]);
+      const tooLate = run([todo("now", { due: "2026-11-16", time: "08:04" })], MORNING);
+      expect(tooLate.some((r) => r.kind === "alarm")).toBe(false);
+    });
+
+    it("a 1am meeting tomorrow rings tonight, under the meeting's own date", () => {
+      expect(pick(run([todo("late", { due: "2026-11-17", time: "01:00" })]), "alarm")).toEqual([["esmeworld-20261117-a-late", at("2026-11-17T00:55:00"), "Pretend late"]]);
+    });
+
+    it("capped, soonest first", () => {
+      const many = Array.from({ length: MAX_ALARMS + 3 }, (_, i) => todo(`m${String(i).padStart(2, "0")}`, { due: "2026-11-16", time: `${10 + i}:00`.padStart(5, "0") }));
+      const alarms = run(many).filter((r) => r.kind === "alarm");
+      expect(alarms).toHaveLength(MAX_ALARMS);
+      expect(alarms[0]!.key).toBe("esmeworld-20261116-a-m00");
+    });
+
+    it("an alarm is never in the count, and its item isn't counted", () => {
+      expect(run([todo("dentist", { pinnedDate: "2026-11-16", time: "15:00" })], COUNT_WINDOW).some((r) => r.kind === "count")).toBe(false);
+    });
   });
 
   it("an old pin is ignored for the time's day, as Today ignores it (review M4)", () => {

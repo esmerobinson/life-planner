@@ -55,6 +55,8 @@ export interface Create {
   at: number;
   /** Its older versions, cancelled once it is in. */
   replaces: string[];
+  /** Sent as an alarm (rules.ts kind "alarm"). */
+  alarm?: true;
 }
 
 export interface Plan {
@@ -142,7 +144,7 @@ export function planCalls(
     if (mine.filter((id) => cancelledByUs.has(id)).length >= (w.maxCancels ?? MAX_CANCELS_PER_KEY)) continue;
     let g = 1;
     while (here.has(generation(base, g))) g++;
-    create.push({ id: generation(base, g), key: w.key, title: w.title, at, replaces: active.map((r) => r.id) });
+    create.push({ id: generation(base, g), key: w.key, title: w.title, at, replaces: active.map((r) => r.id), ...(w.kind === "alarm" ? { alarm: true as const } : {}) });
   }
   return { cancel, create, replaced };
 }
@@ -160,6 +162,7 @@ const body = (c: Create, timeZone: string): NewReminder => ({
   dueAt: formatDueAt(c.at, timeZone),
   notes: NOTES,
   type: REMINDER_TYPE,
+  ...(c.alarm ? { alarm: true as const } : {}),
 });
 
 export interface ReconcileOptions {

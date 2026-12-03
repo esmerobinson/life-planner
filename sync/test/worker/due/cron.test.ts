@@ -60,7 +60,7 @@ describe("Due reminders: the cron run", () => {
 
   it("reads her to-dos and settings from D1 and fills Due", async () => {
     await put([
-      { table: "prefs", data: prefsRow({ plan: "09:00", review: "21:00", leadMinutes: 15 }) },
+      { table: "prefs", data: prefsRow({ plan: "09:00", review: "21:00", leadMinutes: 15, alarms: true }) },
       { table: "items", data: todo("late", { due: "2026-11-10", priority: 1 }) },
       { table: "items", data: todo("habit", { recur: ["mon"], doneDates: ["2026-11-14"] }) },
       { table: "items", data: todo("meeting", { pinnedDate: "2026-11-16", time: "15:00", notes: "secret page words" }) },
@@ -70,12 +70,19 @@ describe("Due reminders: the cron run", () => {
     await runAt(MORNING);
     // No reminder of their own for the overdue to-do or the habit (20 Nov): they wait for the count.
     expect(activeKeys()).toEqual([
+      "esmeworld-20261116-a-meeting",
       "esmeworld-20261116-plan",
       "esmeworld-20261116-review",
       "esmeworld-20261116-t-meeting",
     ]);
     const meeting = [...due.reminders.values()].find((r) => keyOf(r.id) === "esmeworld-20261116-t-meeting");
     expect(meeting).toMatchObject({ title: "Pretend meeting", dueAt: "2026-11-16T14:45:00" });
+    // The meeting's alarm: 5 minutes before, sent with alarm: true (the Due app rings it); the
+    // ordinary reminders carry no alarm field at all.
+    const posts = due.calls.filter((c) => c.method === "POST").map((c) => c.body!);
+    const alarm = posts.find((b) => keyOf(String(b.id)) === "esmeworld-20261116-a-meeting");
+    expect(alarm).toMatchObject({ title: "Pretend meeting", dueAt: "2026-11-16T14:55:00", alarm: true });
+    expect(posts.filter((b) => "alarm" in b)).toHaveLength(1);
     // Nothing from a page or notes ever goes to Due.
     expect(JSON.stringify(due.calls)).not.toContain("secret page words");
   });
@@ -290,7 +297,7 @@ describe("Due reminders: fix round 1", () => {
 describe("Due reminders: sync", () => {
   it("the Worker refuses a malformed Due settings row", async () => {
     for (const bad of [
-      { on: "yes" }, { timeZone: "Mars/Base" }, { plan: "9am" }, { leadMinutes: -5 }, { lines: ["ok", ""] }, { lines: Array(51).fill("x") },
+      { on: "yes" }, { timeZone: "Mars/Base" }, { plan: "9am" }, { leadMinutes: -5 }, { alarms: "yes" }, { alarmMinutes: 90 }, { lines: ["ok", ""] }, { lines: Array(51).fill("x") },
       { countNudge: "2pm" }, { dueFirst: "11" }, { lat: 91 }, { lon: -181 }, { lat: "40.7" }, { place: "x".repeat(33) }, { place: 3 },
     ]) {
       const result = await sync(DEVICE_A, 0, [change("due", 5, prefsRow(bad), "prefs")]);

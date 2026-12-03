@@ -12,7 +12,7 @@ import { FAKE_DUE_TOKEN, FAKE_DUE_URL, FakeDue } from "./fakeDue";
 // Monday 16 November 2026, New York (UTC-5).
 const at = (local: string) => Date.parse(`${local}-05:00`);
 const MORNING = at("2026-11-16T08:00:00");
-const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, ...p });
+const prefs = (p: Partial<DuePrefs> = {}): DuePrefs => ({ ...DEFAULT_DUE_PREFS, on: true, leadMinutes: 15, ...p });
 const meeting = (id: string, p: Partial<DueMeeting> = {}): DueMeeting => ({
   id, title: `Pretend ${id}`, date: "2026-11-16", start: "11:00", how: "in-person", status: "on", ...p,
 });
