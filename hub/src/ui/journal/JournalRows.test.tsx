@@ -278,7 +278,7 @@ describe("Journal tabs", () => {
     const nav = await tabs();
     const links = within(nav).getAllByRole("link");
     expect(links.map((l) => l.getAttribute("href"))).toEqual([
-      "/journal/exercise", "/journal/weekly-review", "/journal/therapy", "/journal/morning", "/journal/check-in", "/journal/read-back", "/journal/notes",
+      "/journal/exercise", "/journal/weekly-review", "/journal/therapy", "/journal/morning", "/journal/check-in", "/journal/read-back", "/journal/notes", "/journal/triggers",
     ]);
     // The weekly review (v2: its own tab) and therapy homework have no tick or streak of their own: a done one ticks the exercise.
     for (const l of links.splice(1, 2)) expect(l.querySelector(".tick-auto, .tick-auto-space, .streak")).toBeNull();

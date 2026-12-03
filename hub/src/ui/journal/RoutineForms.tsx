@@ -244,7 +244,7 @@ export function FormBox<F extends object>({
   );
 }
 
-function OtherVersions<F>({
+export function OtherVersions<F>({
   versions, mine, View, onUse, onRemove,
 }: {
   versions: FormVersion<F>[];

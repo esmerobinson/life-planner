@@ -115,6 +115,18 @@ export const formRows = {
   },
 } as const;
 
+/** Triggers' own rows (triggerRepo.ts), and only those, through the same confirmed-key gate. */
+export const triggerRows = {
+  open: (jk: JournalKey, row: JournalRow) => openRow(jk, row, "trigger"),
+  seal: (jk: JournalKey, date: ISODate, suffix: string, entry: unknown) => seal(jk, "trigger", date, suffix, entry),
+  write: async (jk: JournalKey, rows: JournalRow[]) => {
+    if (rows.some((r) => r.kind !== "trigger" || !r.id.startsWith("trigger:") || !validJournal(r))) {
+      throw new Error("Only trigger rows are written here.");
+    }
+    return write(jk, rows);
+  },
+} as const;
+
 const rowsOn = (date: ISODate) => db.journal.where("date").equals(date).toArray();
 
 /**

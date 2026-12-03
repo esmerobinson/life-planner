@@ -18,11 +18,13 @@ import { useRoutineHabitIds } from "./useRoutineHabits";
  * are two boxes (the heading and .today-body), so Home can line the list up with its goals.
  */
 export function TodayPanel({
-  today, headingLevel = 1, lead, top, bodyProps,
+  today, headingLevel = 1, lead, tail, top, bodyProps,
 }: {
   today: ISODate;
   headingLevel?: 1 | 2;
   lead?: ReactNode;
+  /** After the to-dos, before "Done today" (Home: Triggers' "Log a trigger" link, placement provisional). */
+  tail?: ReactNode;
   /** Shown where the heading was (Home: its tabs); the heading then stays for screen readers only. */
   top?: ReactNode;
   /** Home's tab panel attributes for the list under the heading. */
@@ -132,6 +134,7 @@ export function TodayPanel({
         {rhythm.length > 0 && (
           <ul aria-label="Rhythm" className="strip-list">{rhythm.map(row)}</ul>
         )}
+        {tail}
         {doneToday.length > 0 && <DoneSection title="Done today" items={doneToday} today={today} onUndo={untick} />}
         {/* Only things due in the next few days that didn't fit: anything due today or overdue is
             always on the list above (Esme, 2026-11-06). "Coming up (N)": Esme's pick A,

@@ -47,7 +47,7 @@ for (const width of [1280, 390]) {
     test("the tabs never scroll sideways; stacked as full-width rows on the phone", async ({ page }) => {
       await unlocked(page);
       const nav = tabsNav(page);
-      await expect(nav.getByRole("link")).toHaveCount(7); // with the Weekly review (v2) and Therapy homework tabs
+      await expect(nav.getByRole("link")).toHaveCount(8); // with the Weekly review (v2), Therapy homework and Triggers tabs
       const m = await nav.evaluate((el) => ({ s: el.scrollWidth, c: el.clientWidth, stacked: el.classList.contains("is-stacked") }));
       expect(m.s).toBeLessThanOrEqual(m.c);
       if (width === 390) {

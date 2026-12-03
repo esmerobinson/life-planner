@@ -7,6 +7,7 @@ import { isHighlightEntry } from "./highlights";
 import { isDayLogEntry, isWeekReviewEntry } from "./routine";
 import { isWeeklyReviewEntry } from "./weeklyReview";
 import { isTherapyEntry } from "./therapy";
+import { isTriggerEntry } from "./triggers";
 import { MAX_CARD_DAY, MAX_CARD_ID, MAX_PARTS, PART_KINDS, readStoredSet, type PartKind, type PartValue } from "./exercise";
 
 /** One finished morning page ("I'm done"). Hidden for MORNING_LOCK_DAYS from its date. */
@@ -338,6 +339,8 @@ export const ENTRY_CHECK = {
   "inbox-key": (v: unknown): v is InboxKeyEntry => isInboxKeyEntry(v),
   // One version of a therapy session's homework (journal/therapy.ts).
   therapy: isTherapyEntry,
+  // One version of one trigger entry (journal/triggers.ts).
+  trigger: isTriggerEntry,
 } as const;
 
 /** Words in a text (for "N of 1,000 words"). */

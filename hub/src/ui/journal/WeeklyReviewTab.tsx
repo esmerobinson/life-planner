@@ -12,6 +12,7 @@ import {
   type WeeklyReviewFields,
 } from "../../journal/weeklyReview";
 import { CompletedThisWeek } from "../whatIDid/CompletedThisWeek";
+import { TriggersThisWeek } from "./TriggersTab";
 import { LOADING_LINE } from "./bits";
 import { answer, FormBox, FormReadOnly, NoteBox, OptionButtons, useForm, WeekReviewBoxes, WeekReviewView, type FormSpec } from "./RoutineForms";
 import { ROUTINE_WORDS as RW, WEEKLY_WORDS as W } from "./routineWording";
@@ -28,6 +29,8 @@ import "./routine.css";
 
 /** The week the box is for (its Monday), for "Completed this week". */
 const ReviewWeekCtx = createContext<ISODate | null>(null);
+/** The journal key, for the read-only "Triggers this week" line. */
+const KeyCtx = createContext<JournalKey | null>(null);
 
 const WEEKLY_SPEC: FormSpec<WeeklyReviewFields> = {
   rules: WEEKLY_REVIEW_RULES,
@@ -84,10 +87,12 @@ function ReviewBox({ jk, deviceId, week, today }: { jk: JournalKey; deviceId: st
   // "Completed this week" is for the week shown; its days are named from today.
   return (
     <ReviewWeekCtx.Provider value={week}>
+      <KeyCtx.Provider value={jk}>
       <TodayCtx.Provider value={today}>
         {/* Every new version is filed under the week's Monday (journal/weeklyReview.ts). */}
         {day && <FormBox jk={jk} deviceId={deviceId} day={day} newDate={week} spec={WEEKLY_SPEC} />}
       </TodayCtx.Provider>
+      </KeyCtx.Provider>
     </ReviewWeekCtx.Provider>
   );
 }
@@ -118,6 +123,7 @@ function PastReviews({ jk, shown }: { jk: JournalKey; shown: ISODate }) {
 function WeeklyReviewBoxes({ value, set, flush }: { value: WeeklyReviewFields; set: (f: WeeklyReviewFields, now?: boolean) => void; flush: () => void }) {
   const week = useContext(ReviewWeekCtx);
   const today = useContext(TodayCtx);
+  const jk = useContext(KeyCtx);
   const text = (k: keyof typeof WEEKLY_TEXTS, label: string, rows?: number) => (
     <NoteBox label={label} value={value[k]} max={WEEKLY_TEXTS[k]} rows={rows} onChange={(t) => set({ ...value, [k]: t })} onBlur={flush} />
   );
@@ -129,6 +135,8 @@ function WeeklyReviewBoxes({ value, set, flush }: { value: WeeklyReviewFields; s
       {open(value.selfHarm === "yes", "selfHarmWhat") && text("selfHarmWhat", W.selfHarmWhat)}
       <OptionButtons label={W.urges} options={YES_NO} names={W.yesNo} value={value.urges} onPick={(c) => set({ ...value, urges: c }, true)} />
       {text("urgesNote", W.urgesNote)}
+      {/* Read-only, never part of the answers (so never in Together through the review); placement provisional. */}
+      {week && jk && <TriggersThisWeek jk={jk} week={week} />}
       <OptionButtons label={W.fight} options={YES_NO} names={W.yesNo} value={value.fight} onPick={(c) => set({ ...value, fight: c }, true)} />
       {open(value.fight === "yes", "fightAbout", "fightTrigger", "fightResolved") && (
         <>

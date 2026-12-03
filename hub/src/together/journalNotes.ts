@@ -46,6 +46,16 @@
 //   only (private, or something of it wouldn't open): only counts, never her words. A deleted item
 //   or session is gone from its days; an item's key goes in `freeform.keys`, so the sender takes
 //   the day's words out on the next automatic run, as it does for deleted freeform work.
+// - Triggers (journal/triggers.ts; Esme, 1 Dec 2026: it goes to Together "through the usual path"):
+//   one "### Triggers" block in the exercise part, after the cards (and before "Weekly review
+//   done"), with "Triggers" in the summary, on each entry's day (the 3am day of its moment): each
+//   entry with its time, the trigger, intensity, whether it became a fight and, only if it did,
+//   what happened, the chain analysis and the body; skills and what she'd do differently. The
+//   therapy homework rule: an entry's words go only when NONE of the days that carry them (its day
+//   and every day she wrote in it) is ticked private; otherwise only how many. Titles only (private,
+//   partly unreadable, held after a Replace): only how many, never her words. Each entry's key
+//   (its words and whether it is private) goes in `freeform.keys`, so an edit, a delete or a private
+//   tick takes the day's words out on the next automatic run. A deleted entry is gone from its day.
 // - Check-in: a day she finished ("Checked in for today"): each question she answered.
 // - Skipped: any question whose answer is "n/a" (any case or punctuation, Esme 2026-11-09), and
 //   n/a lines or cells within an answer. A part with nothing left is left out; a day with nothing
@@ -71,10 +81,13 @@ import { PROMPTS } from "../journal/prompts";
 import { checkedIn } from "../journal/rows";
 import { cardTitle } from "../ui/journal/ResponseView";
 import { ROUTINE_WORDS, WEEKDAY_NAMES } from "../ui/journal/routineWording";
-import { THERAPY_TOGETHER as TT } from "../ui/journal/therapyWording";
+import { THERAPY_TOGETHER as TH } from "../ui/journal/therapyWording";
 import { byDay, carriedIds, itemFilled, itemTitle, nextSession, shortDay, type SessionLike, type TherapyItem } from "../journal/therapy";
 import { listTherapySessions } from "../data/repo";
 import { weekReviewFields } from "../journal/routine";
+import { listTriggers, triggerShows, type TriggerView } from "../data/triggerRepo";
+import { CHAIN_STEPS, timeOf, triggerTitle, wasFight } from "../journal/triggers";
+import { TRIGGER_TOGETHER as TT, TRIGGER_WORDS } from "../ui/journal/triggerWording";
 
 /** The two parts of a day's note (named like the private ticks). */
 export type Part = "exercise" | "checkin";
@@ -110,7 +123,7 @@ export interface DayNote {
    * made from, so an automatic run (which only takes words out) can leave out each entry whose
    * title Together never had (its title is her own words): exerciseTitlesKeeping.
    */
-  freeform?: { keys: string[]; cards: { title: string; qas: QA[]; key?: string }[]; review: boolean; therapy?: string };
+  freeform?: { keys: string[]; cards: { title: string; qas: QA[]; key?: string }[]; review: boolean; therapy?: string; triggers?: string };
 }
 
 /**
@@ -119,8 +132,10 @@ export interface DayNote {
  */
 export function exerciseTitlesKeeping(ff: NonNullable<DayNote["freeform"]>, keep: (key: string) => boolean): { titles: string; summary: string } {
   const cards = ff.cards.filter((c) => c.key === undefined || keep(c.key));
-  // Therapy homework's titles-only block holds no words of hers (only counts): always kept.
-  return { titles: exerciseSection(cards, [], false, ff.review, ff.therapy ?? ""), summary: exerciseSummary(cards.length, ff.review, !!ff.therapy) };
+  // Therapy homework's and the triggers' titles-only blocks hold no words of hers (only counts): always kept.
+  const extra = [ff.therapy ?? "", ff.triggers ?? ""].filter((x) => x !== "");
+  const summary = [...(ff.therapy ? [TH.summary] : []), ...(ff.triggers ? [TT.summary] : [])];
+  return { titles: exerciseSection(cards, [], false, ff.review, extra), summary: exerciseSummary(cards.length, ff.review, summary) };
 }
 
 /**
@@ -190,10 +205,8 @@ export const REVIEW_DONE = "Weekly review done";
  * The exercise part's words in the summary line: how many cards she did ("1 exercise", "6
  * exercises"), and "Weekly review done" on a day with one.
  */
-export const exerciseSummary = (cards: number, review = false, therapy = false): string =>
-  [cards <= 0 ? "" : cards === 1 ? "1 exercise" : `${cards} exercises`, therapy ? TT.summary : "", review ? REVIEW_DONE : ""]
-    .filter((x) => x !== "")
-    .join(SEP);
+export const exerciseSummary = (cards: number, review = false, extra: string[] = []): string =>
+  [cards <= 0 ? "" : cards === 1 ? "1 exercise" : `${cards} exercises`, ...extra, review ? REVIEW_DONE : ""].filter((x) => x !== "").join(SEP);
 
 // ---- what an earlier build sent: ONLY to recognise it in Together and replace it -----------------
 
@@ -237,10 +250,12 @@ function cardBlocks(cards: { title: string; qas: QA[] }[], research: string[], a
  * day, still shows its title (and, titles-only, its questions). A done weekly review adds only
  * "Weekly review done" after the cards (v2: nothing of it, with or without answers).
  */
-export function exerciseSection(cards: { title: string; qas: QA[] }[], research: string[], answers: boolean, review = false, therapy = ""): string {
-  if (cards.length === 0 && !review && !therapy) return "";
+export function exerciseSection(cards: { title: string; qas: QA[] }[], research: string[], answers: boolean, review = false, extra: string[] = []): string {
+  const more = extra.filter((x) => x !== "");
+  if (cards.length === 0 && !review && more.length === 0) return "";
   const blocks = cardBlocks(cards, research, answers);
-  if (therapy) blocks.push(therapy);
+  // Other blocks of the day (Triggers), after the cards.
+  blocks.push(...more);
   if (review) blocks.push(REVIEW_DONE);
   return blocks.join("\n\n");
 }
@@ -430,7 +445,7 @@ export interface TherapyDay {
   partial: boolean;
 }
 
-const itemName = (i: TherapyItem) => itemTitle(i) || TT.fallbackTitle;
+const itemName = (i: TherapyItem) => itemTitle(i) || TH.fallbackTitle;
 const lines = (...xs: (string | false | undefined)[]) => xs.filter((x): x is string => typeof x === "string" && x !== "").join("\n");
 
 /**
@@ -485,8 +500,8 @@ export function therapyDays(
         hiddenDone: kept.filter((i) => i.done !== null).length,
         full: shown.map((i) => {
           const moved = carried.get(i.id);
-          const status = i.done ? TT.doneOn(shortDay(i.done)) : moved ? TT.carriedTo(shortDay(moved)) : TT.notDoneYet;
-          return lines(`**${itemName(i)}**`, said(i.details) && clean(i.details), [TT.by(shortDay(byDay(i, s.date, next))), status].join(SEP), said(i.note) && TT.note(clean(i.note)));
+          const status = i.done ? TH.doneOn(shortDay(i.done)) : moved ? TH.carriedTo(shortDay(moved)) : TH.notDoneYet;
+          return lines(`**${itemName(i)}**`, said(i.details) && clean(i.details), [TH.by(shortDay(byDay(i, s.date, next))), status].join(SEP), said(i.note) && TH.note(clean(i.note)));
         }),
       };
       for (const i of items) day.keys.push(key("therapy", i));
@@ -496,7 +511,7 @@ export function therapyDays(
       const day = at(i.done);
       day.partial ||= bad;
       if (hidden(i)) day.doneHidden++;
-      else day.done.push(lines(`**${itemName(i)}**`, [TT.done, TT.fromSession(shortDay(s.date))].join(SEP), said(i.note) && TT.note(clean(i.note))));
+      else day.done.push(lines(`**${itemName(i)}**`, [TH.done, TH.fromSession(shortDay(s.date))].join(SEP), said(i.note) && TH.note(clean(i.note))));
       day.keys.push(key("therapy-done", i));
     }
   }
@@ -505,17 +520,98 @@ export function therapyDays(
     const se = a.session;
     const doneCount = a.done.length + a.doneHidden;
     const sessionPart = se
-      ? [TT.session(se.day), ...se.full, ...(se.hidden > 0 ? [TT.keptPrivate(se.hidden, se.hiddenDone)] : [])]
+      ? [TH.session(se.day), ...se.full, ...(se.hidden > 0 ? [TH.keptPrivate(se.hidden, se.hiddenDone)] : [])]
       : [];
-    const donePart = [...a.done, ...(a.doneHidden > 0 ? [a.done.length > 0 ? TT.moreDoneKeptPrivate(a.doneHidden) : TT.doneCount(a.doneHidden)] : [])];
+    const donePart = [...a.done, ...(a.doneHidden > 0 ? [a.done.length > 0 ? TH.moreDoneKeptPrivate(a.doneHidden) : TH.doneCount(a.doneHidden)] : [])];
     const parts = [...sessionPart, ...donePart];
     if (parts.length === 0) continue;
     // The session line sits right under the heading; every other part after a blank line.
-    const full = `${TT.heading}\n${parts.join("\n\n")}`;
-    const counts = [se && TT.sessionCount(se.day, se.items, se.done), doneCount > 0 && TT.doneCount(doneCount)];
-    out.set(date, { full, titles: lines(TT.heading, ...counts), keys: a.keys, partial: a.partial });
+    const full = `${TH.heading}\n${parts.join("\n\n")}`;
+    const counts = [se && TH.sessionCount(se.day, se.items, se.done), doneCount > 0 && TH.doneCount(doneCount)];
+    out.set(date, { full, titles: lines(TH.heading, ...counts), keys: a.keys, partial: a.partial });
   }
   return { days: out, unknown };
+}
+
+// ---- triggers (journal/triggers.ts) ------------------------------------------------------------
+
+/** One day's triggers block: with her words, titles only (how many), and its entries' keys. */
+export interface TriggerDay {
+  full: string;
+  titles: string;
+  /** One per entry on the day: its id, day, words and whether it is private (in memory only). */
+  keys: string[];
+  /** Something of an entry on the day wouldn't open here. */
+  partial: boolean;
+}
+
+/** One entry's words as Together shows them (only what shows in the app; n/a left out). */
+export function triggerText(v: Pick<TriggerView, "fields">): string {
+  const f = v.fields;
+  const lines: string[] = [TT.title(timeOf(f.when), oneLine(triggerTitle(f)) || TT.untitled)];
+  const facts = [f.intensity !== null ? TT.intensity(f.intensity) : "", f.fight ? TT.fight[f.fight] : ""].filter((x) => x !== "");
+  if (facts.length) lines.push(facts.join(SEP));
+  if (wasFight(f)) {
+    if (said(f.happened)) lines.push(TT.happened(clean(f.happened)));
+    const chain = CHAIN_STEPS.filter((s) => said(f.chain[s])).map((s) => `${BULLET}${TT.chain[s]}: ${oneLine(f.chain[s])}`);
+    if (chain.length) lines.push(TT.chainHeading, ...chain);
+    const body = [
+      ...f.body.map((b) => (TRIGGER_WORDS.body as Record<string, string>)[b] ?? b),
+      ...(said(f.bodyNote) ? [oneLine(f.bodyNote)] : []),
+    ];
+    if (body.length) lines.push(TT.body(body.join(", ")));
+  }
+  if (said(f.skills)) lines.push(TT.skills(clean(f.skills)));
+  if (said(f.differently)) lines.push(TT.differently(clean(f.differently)));
+  return lines.join("\n");
+}
+
+/**
+ * Every day's triggers block, before `today`. Pure. An entry's words go only when NONE of the
+ * days that carry them (its day, and every day she wrote in it) is in `priv` (that day's Mental
+ * health exercise ticked private): otherwise it is only counted. Each entry's key holds its words
+ * and whether it is private, so an edit, a delete or a private tick on any of those days changes
+ * the day's keys, and the next automatic run takes its words out. Something of an entry that
+ * won't open here holds its day (and the day it was filed under) to titles only.
+ */
+export function triggerDays(entries: readonly TriggerView[], today: ISODate, priv: ReadonlySet<ISODate> = new Set()): Map<ISODate, TriggerDay> {
+  type Acc = { shown: { when: number; text: string }[]; hidden: number; keys: string[]; partial: boolean };
+  const acc = new Map<ISODate, Acc>();
+  const at = (d: ISODate): Acc => acc.get(d) ?? (acc.set(d, { shown: [], hidden: 0, keys: [], partial: false }), acc.get(d)!);
+  const partialDays = new Set<ISODate>();
+  for (const v of entries) {
+    if (v.unreadable > 0) {
+      if (v.filed < today) partialDays.add(v.filed);
+      if (triggerShows(v) && v.day < today) partialDays.add(v.day);
+    }
+    if (!triggerShows(v) || !(v.day < today)) continue;
+    const day = at(v.day);
+    const hidden = [v.day, ...v.fields.days].some((d) => priv.has(d));
+    const text = triggerText(v);
+    if (hidden) day.hidden++;
+    else day.shown.push({ when: v.fields.when, text });
+    day.keys.push([v.tid, v.day, text, hidden ? "private" : "shared"].join("\n"));
+  }
+  const out = new Map<ISODate, TriggerDay>();
+  for (const [date, a] of acc) {
+    const shown = [...a.shown].sort((x, y) => x.when - y.when).map((x) => x.text);
+    const parts = [...shown, ...(a.hidden > 0 ? [shown.length > 0 ? TT.moreKept(a.hidden) : TT.count(a.hidden)] : [])];
+    out.set(date, {
+      full: `${TT.heading}\n${parts.join("\n\n")}`,
+      titles: `${TT.heading}\n${TT.count(shown.length + a.hidden)}`,
+      keys: [...a.keys].sort(),
+      partial: partialDays.has(date),
+    });
+  }
+  return out;
+}
+
+/** The days that carry triggers' words, ticked private (each day's exercise tick), before `today`. */
+async function triggerPrivate(jk: JournalKey, entries: readonly TriggerView[], today: ISODate): Promise<Set<ISODate>> {
+  const priv = new Set<ISODate>();
+  const carriers = new Set(entries.filter(triggerShows).flatMap((v) => [v.day, ...v.fields.days]));
+  for (const d of carriers) if (d < today && (await readSharePrivate(jk, d)).exercise) priv.add(d);
+  return priv;
 }
 
 const PROMPT_TEXT = new Map(PROMPTS.map((p) => [p.id, p.text]));
@@ -579,9 +675,14 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     bad.add(d);
     unknown.add(d);
   }
-  if (ids.size === 0 && reviews.size === 0 && therapy.size === 0) return { notes, unknown, partial };
+  // Triggers: each entry on its day (a private tick on any day that carries its words: only how many).
+  const triggerList = await listTriggers(jk);
+  const triggers = triggerDays(triggerList, today, await triggerPrivate(jk, triggerList, today));
+  // An entry with a row that won't open here: the day it was filed under goes titles only too.
+  for (const v of triggerList) if (v.unreadable > 0 && v.filed < today) partial.add(v.filed);
+  if (ids.size === 0 && reviews.size === 0 && therapy.size === 0 && triggers.size === 0) return { notes, unknown, partial };
   const twins = await noteTwins(jk);
-  const dates = new Set<ISODate>([...ids.keys(), ...reviews.keys(), ...therapy.keys()]);
+  const dates = new Set<ISODate>([...ids.keys(), ...reviews.keys(), ...therapy.keys(), ...triggers.keys()]);
   for (const date of [...dates].sort()) {
     const cardIds = ids.get(date) ?? [];
     if (bad.has(date)) continue;
@@ -589,6 +690,8 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     if (review?.partial) partial.add(date);
     const homework = therapy.get(date) ?? null;
     if (homework?.partial) partial.add(date);
+    const trig = triggers.get(date) ?? null;
+    if (trig?.partial) partial.add(date);
     const learned = await readLearned(jk, date);
     const hl = await dayHighlights(jk, date, twins);
     if (learned.unreadable > 0 || hl.partial) partial.add(date);
@@ -613,14 +716,21 @@ async function exerciseDays(jk: JournalKey, today: ISODate): Promise<DayNotes | 
     const research = researchBullets(learned.text, hl.list);
     const old = earlier.get(date);
     const keyed = done.map(({ ff, ...d }) => (ff !== undefined ? { ...d, key: `${ff}\n${d.title}` } : d));
-    const keys = [...keyed.flatMap((d) => ("key" in d && d.key ? [d.key] : [])), ...(homework?.keys ?? [])];
+    const keys = [...keyed.flatMap((d) => ("key" in d && d.key ? [d.key] : [])), ...(homework?.keys ?? []), ...(trig?.keys ?? [])];
+    // After the cards: the therapy homework block, then the triggers block.
+    const extraTitles = [...(homework ? [homework.titles] : []), ...(trig ? [trig.titles] : [])];
+    const extraFull = [...(homework ? [homework.full] : []), ...(trig ? [trig.full] : [])];
+    const summaryExtra = [...(homework ? [TH.summary] : []), ...(trig ? [TT.summary] : [])];
     notes.set(date, {
-      ...(keys.length > 0 ? { freeform: { keys, cards: keyed, review: !!review, ...(homework ? { therapy: homework.titles } : {}) } } : {}),
-      titles: exerciseSection(done, [], false, !!review, homework?.titles ?? ""),
-      full: exerciseSection(done, research, true, !!review, homework?.full ?? ""),
-      summary: exerciseSummary(done.length, !!review, !!homework),
-      // An earlier build never sent therapy homework, so a day with some is never such a note.
-      ...(old && !homework
+      ...(keys.length > 0
+        ? { freeform: { keys, cards: keyed, review: !!review, ...(homework ? { therapy: homework.titles } : {}), ...(trig ? { triggers: trig.titles } : {}) } }
+        : {}),
+      titles: exerciseSection(done, [], false, !!review, extraTitles),
+      full: exerciseSection(done, research, true, !!review, extraFull),
+      summary: exerciseSummary(done.length, !!review, summaryExtra),
+      // An earlier build never sent therapy homework or triggers: replacing its note with this one would ADD
+      // their words on an automatic run (which only ever takes words out), so a day with either is never such a note.
+      ...(old && !homework && !trig
         ? {
             earlier: [
               { summary: earlierSummary(done.length), text: earlierSection(done, research, true, old.qas, old.words), answers: true },

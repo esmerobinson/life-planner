@@ -12,6 +12,7 @@ import { ShellContext } from "./shellContext";
 import { FooterLinks } from "./Sidebar";
 import { usePhone } from "./usePhone";
 import { JournalRows } from "./JournalCard";
+import { LogTriggerLink } from "./journal/TriggersTab";
 import { TodayPanel } from "./TodayPanel";
 import { DailyRoutine } from "./DailyRoutine";
 import { HabitsTab } from "./HabitsTab";
@@ -24,6 +25,13 @@ import { AppointmentsSection } from "./AppointmentsSection";
  * What Today's list starts with on Home: her Appointments/meetings (Meetings Phase 1; placement
  * provisional, for Esme and Design), then the three Journal rows.
  */
+/**
+ * Triggers' quick log on Home (Esme, 1 Dec 2026): one calm tap, none of her words. After the to-dos
+ * and before "Done today", so the green rows keep their gap to the to-dos (PROVISIONAL placement and
+ * PLACEHOLDER look, for Design).
+ */
+const todayTail = <LogTriggerLink className="home-trigger-log" />;
+
 function TodayLead({ today }: { today: ISODate }) {
   return (
     <>
@@ -78,7 +86,7 @@ function PhoneHome({ today, tab, tabs }: { today: ISODate; tab: HomeTab; tabs: R
       </nav>
       {tab === "today" ? (
         <>
-          <TodayPanel today={today} headingLevel={2} lead={<TodayLead today={today} />} top={tabs} bodyProps={panelProps("today")} />
+          <TodayPanel today={today} headingLevel={2} lead={<TodayLead today={today} />} tail={todayTail} top={tabs} bodyProps={panelProps("today")} />
           {/* The phone has no goals column: the routine follows Today, where the goals column
               lands on a narrow window (placement for the Design session to confirm). */}
           <DailyRoutine today={today} headingLevel={2} />
@@ -139,7 +147,7 @@ function DesktopToday({ today, tabs }: { today: ISODate; tabs: ReactNode }) {
     <div className="home-page">
       {/* Esme, 2026-11-04: Home is the Today page; its list starts with the Journal rows. */}
       <div className="home-centre">
-        <TodayPanel today={today} lead={<TodayLead today={today} />} top={tabs} bodyProps={panelProps("today")} />
+        <TodayPanel today={today} lead={<TodayLead today={today} />} tail={todayTail} top={tabs} bodyProps={panelProps("today")} />
       </div>
       <aside className="home-goals" aria-label="Goals this month">
         <h2>Goals this month</h2>

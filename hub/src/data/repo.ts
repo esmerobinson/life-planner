@@ -23,6 +23,7 @@ export * from "./didRepo";
 export * from "./meetingsRepo";
 export * from "./suggestionsRepo";
 export * from "./goalsV2Repo";
+export * from "./triggerRepo";
 import { meetingTombstone } from "./meetingsRepo";
 export * from "./contentRepo";
 import { cardTombstone, relinkReminder } from "./contentRepo";
