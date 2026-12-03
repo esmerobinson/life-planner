@@ -4,10 +4,9 @@
 import { db } from "../data/db";
 import type { ISODate } from "../domain/types";
 import { getDeviceId } from "../sync/engine";
-import { RIO_PLACE_KEYS } from "../rio/places";
 import { STICKER_BY_KEY } from "./catalogue";
 import {
-  arrivedRow, hiddenRow, outfitRow, placedRow, seenRow, spotRow, startRow, todayRow, validFarm, visitedRow, type CharacterId, type FarmRow,
+  arrivedRow, hiddenRow, outfitRow, placedRow, seenRow, spotRow, startRow, todayRow, validFarm, type CharacterId, type FarmRow,
 } from "./state";
 
 export const listFarmRows = (): Promise<FarmRow[]> => db.farm.toArray();
@@ -58,13 +57,6 @@ export async function recordTodayDone(today: ISODate): Promise<void> {
   await db.farm.put(todayRow(today));
 }
 
-const RIO_PLACES: ReadonlySet<string> = new Set(RIO_PLACE_KEYS);
-
-/** She opened an area of Esme's Rio (once: the map's NEW badge goes for good). */
-export async function markVisited(area: string, today: ISODate): Promise<void> {
-  if (!RIO_PLACES.has(area) || (await db.farm.get(`visited:${area}`))) return;
-  await db.farm.put(visitedRow(area, today));
-}
 
 /** She hid a placed sticker from its scene (true), or showed it again (false). Nothing is deleted. */
 export async function setHidden(sticker: string, hidden: boolean, today: ISODate): Promise<void> {

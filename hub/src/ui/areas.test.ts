@@ -14,7 +14,7 @@ describe("areas", () => {
       ["Mind", "/area/mind"], ["Writing", "/area/writing"], ["Art", "/area/art"],
       ["Content", "/area/content"], ["Body", "/area/body"],
       ["Tech projects", "/area/tech"], ["Production", "/area/production"],
-      ["Journal", "/journal"], ["Dream board", "/dreams"], ["Esme's Rio", "/farm"],
+      ["Journal", "/journal"], ["Dream board", "/dreams"], ["Stickers", "/stickers"],
     ]);
   });
 
@@ -55,9 +55,10 @@ describe("areas", () => {
     expect(NAV.filter((n) => n.icon === r.icon)).toHaveLength(1);
   });
 
-  it("Esme's Rio (was Esme's Farm, renamed 2026-11-16) is the pixel barn on the Room Sketch yellow tile (Esme, 2026-11-04)", () => {
-    const farm = NAV.find((n) => n.id === "farm")!;
-    expect(farm.icon).toContain("esmes-farm-icon-pixel");
-    expect(farm.tile).toBe("#e2cd5b");
+  it("Stickers (Esme's Rio shelved 2026-12-03) keeps the Room Sketch yellow tile, with a sticker icon in the area icons' style", () => {
+    const st = NAV.find((n) => n.id === "stickers")!;
+    expect(st.path).toBe("/stickers");
+    expect(st.tile).toBe("#e2cd5b");
+    expect(NAV.some((n) => n.id === "farm" || n.path === "/farm")).toBe(false);
   });
 });

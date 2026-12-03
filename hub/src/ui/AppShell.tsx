@@ -30,7 +30,6 @@ import { syncController } from "../sync";
 import { togetherRunner } from "../together/runner";
 import { inboxRunner } from "../inbox/runner";
 import { FarmProvider } from "../farm/FarmContext";
-import { Nook } from "../farm/Nook";
 import { ErrorGuard } from "./ErrorGuard";
 import { useReminderScheduler } from "../reminders/scheduler";
 import { calendarRunner } from "../data/calendarSync";
@@ -88,8 +87,6 @@ export function AppShell() {
   const navigate = useNavigate();
   // Home with the quick add open (her home-screen "Add" bookmark, /add).
   const atAdd = location.pathname === "/add";
-  // Esme's Rio is a full-window game (Esme, 2026-11-17): none of the app's own chrome round it.
-  const game = location.pathname === "/farm" || location.pathname === "/farm/";
   // The Mac app's reminders follow every change (does nothing elsewhere).
   useReminderScheduler();
   useNativeNavigate();
@@ -298,16 +295,15 @@ export function AppShell() {
       <WhatIDidContext.Provider value={askDid}>
       <PanelProvider>
       <FarmProvider items={items} goals={goals} today={today}>
-      {/* /farm is the game: a fixed screen beside the sidebar (rio/GameScreen.tsx, game-screen.css). */}
-      <div className={`app-shell${phone ? " is-phone" : ""}${game ? " is-game" : ""}`}>
-        {!phone && !game && <Sidebar />}
+      <div className={`app-shell${phone ? " is-phone" : ""}`}>
+        {!phone && <Sidebar />}
         <main className={phone && phoneTitle(location.pathname) ? "app-content has-bar-title" : "app-content"}>
-          {phone && !game && <PhoneTopBar inboxLabel={inboxLabel} onSearch={openSearch} />}
+          {phone && <PhoneTopBar inboxLabel={inboxLabel} onSearch={openSearch} />}
           <UpdatePrompt />
           <DbClosedNotice db={db} />
           {/* Always shown (in the phone top bar on phone): on a fresh install it is the only way to reach Import.
               It floats right, so the page's h1 is the first thing on the page (1C: Add left this row). */}
-          {!phone && !game && (
+          {!phone && (
             <div className="shell-actions">
               <Link to="/inbox" className="btn-secondary shell-inbox">{inboxLabel}</Link>
             </div>
@@ -339,7 +335,7 @@ export function AppShell() {
               <UndoLine message={undoNote.message} onUndo={() => void undoNow()} takeFocus />
             </div>
           )}
-          {!game && <AddButton open={adding} onToggle={toggleAdd} phone={phone} buttonRef={addButton}>
+          {<AddButton open={adding} onToggle={toggleAdd} phone={phone} buttonRef={addButton}>
             {(close) =>
               addMode === "quick" ? (
                 <QuickCapture key={addOpened} today={today} autoFocus onAdded={() => void changed()} onMore={moreOptions} />
@@ -377,9 +373,6 @@ export function AppShell() {
               )
             }
           </AddButton>}
-          {/* On the phone the nook stands bottom left on every page. Not on the desktop game screen (Esme,
-              2026-11-17: "Bottom left UI box seems to be redundant"): its moments pop up there instead (rio/GameMoments.tsx). */}
-          {phone && <ErrorGuard name="nook"><Nook phone /></ErrorGuard>}
         </main>
       </div>
       </FarmProvider>

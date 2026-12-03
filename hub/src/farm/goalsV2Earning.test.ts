@@ -2,7 +2,6 @@
 // real-shaped (made-up) data set, before the change and after setup tidies the old goals.
 import { describe, expect, it } from "vitest";
 import { counters, goalEarningsOf, type EarningInput, type JournalFacts } from "./earning";
-import { rioCounts } from "../rio/progress";
 import type { Goal, Item } from "../domain/types";
 
 const START = "2026-10-01";
@@ -54,8 +53,8 @@ describe("farm and Rio counters after goals v2", () => {
     const now = counters({ start: START, today: TODAY, items, goals: after, binnedGoals: binned, goalsStart: "2026-11", todayDone: [], journal });
     expect(now.get("monthly-goals")!).toBeGreaterThanOrEqual(base.get("monthly-goals")!);
     expect(now.get("whole-goals")!).toBeGreaterThanOrEqual(base.get("whole-goals")!);
-    expect(rioCounts(now).monthlyGoals).toBeGreaterThanOrEqual(rioCounts(base).monthlyGoals);
-    expect(rioCounts(now).wholeGoals).toBeGreaterThanOrEqual(rioCounts(base).wholeGoals);
+    expect((now.get("monthly-goals") ?? 0)).toBeGreaterThanOrEqual((base.get("monthly-goals") ?? 0));
+    expect((now.get("whole-goals") ?? 0)).toBeGreaterThanOrEqual((base.get("whole-goals") ?? 0));
   });
 
   it("new goals add hits the new way from the start month; a Done goal counts once as a whole goal", () => {
@@ -80,7 +79,7 @@ describe("farm and Rio counters after goals v2", () => {
     const was = counters({ start: START, today: TODAY, items, goals: before, goalsStart: "2026-11", todayDone: [], journal });
     const now = counters({ start: START, today: TODAY, items: moved, goals: [...before, fresh], goalsStart: "2026-11", todayDone: [], journal });
     expect(now.get("monthly-goals")!).toBeGreaterThanOrEqual(was.get("monthly-goals")!);
-    expect(rioCounts(now).monthlyGoals).toBeGreaterThanOrEqual(rioCounts(was).monthlyGoals);
+    expect((now.get("monthly-goals") ?? 0)).toBeGreaterThanOrEqual((was.get("monthly-goals") ?? 0));
     // The note on the item is what keeps it: without it the count would drop.
     const bare = items.map((i) => (i.id === "h" ? { ...i, goalId: undefined } : i));
     expect(counters({ start: START, today: TODAY, items: bare, goals: before, goalsStart: "2026-11", todayDone: [], journal }).get("monthly-goals")!)

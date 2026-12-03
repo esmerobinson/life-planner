@@ -71,7 +71,7 @@ describe("phone layout (below 700px)", () => {
     const apps = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link");
     expect(apps.map((a) => a.textContent)).toEqual([
       "Goals", "Repeating", "Admin", "Mind", "Writing", "Art", "Content", "Body",
-      "Tech projects", "Production", "Journal", "Dream board", "Esme's Rio",
+      "Tech projects", "Production", "Journal", "Dream board", "Stickers",
     ]);
     expect(apps[5]).toHaveAttribute("href", "/area/art");
     expect(apps[1]).toHaveAttribute("href", "/repeating");
