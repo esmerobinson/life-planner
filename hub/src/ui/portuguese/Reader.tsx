@@ -60,6 +60,8 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
   const [lastInView, setLastInView] = useState(false);
   const visible = useRef(new Set<number>());
   const refs = useRef<(HTMLDivElement | null)[]>([]);
+  // true until the restore scroll has landed: early observer reports (paragraph 0) must not overwrite the saved spot
+  const settling = useRef(savedPos(chapter) > 0);
   const noObserver = typeof IntersectionObserver === "undefined";
 
   const built = useMemo(() => paras.map((p) => pieces(p.tokens)), [paras]);
@@ -68,6 +70,9 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
   useEffect(() => {
     const start = savedPos(chapter);
     if (start > 0) refs.current[start]?.scrollIntoView?.();
+    // if the saved paragraph never reports, stop waiting
+    const t = setTimeout(() => (settling.current = false), 1500);
+    return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapter.n]);
 
@@ -79,6 +84,10 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
         const i = Number((e.target as HTMLElement).dataset.para);
         if (e.isIntersecting) visible.current.add(i);
         else visible.current.delete(i);
+      }
+      if (settling.current) {
+        if (!visible.current.has(savedPos(chapter))) return;
+        settling.current = false;
       }
       if (visible.current.size > 0) setCurrent(Math.min(...visible.current));
       setLastInView(visible.current.has(paras.length - 1));
@@ -96,7 +105,8 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
   }, [chapter.n, current]);
 
   const page = paras[current]?.page ?? chapter.pages[0];
-  const pct = `${Math.round(((current + 1) / paras.length) * 100)}%`;
+  const pctNum = paras.length ? Math.round(((current + 1) / paras.length) * 100) : 0;
+  const pct = `${pctNum}%`;
   const showFinish = finished || noObserver || lastInView;
 
   return (
@@ -109,7 +119,7 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
         <span>
           <b className="pt-page">Page {page}</b> of {BOOK.pages} · this chapter: pages {chapter.pages[0]}–{chapter.pages[1]}
         </span>
-        <span className="pt-bar">
+        <span className="pt-bar" role="progressbar" aria-label="Chapter progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pctNum}>
           <span className="pt-bar-fill" style={{ width: pct }} />
         </span>
         <span>
@@ -128,6 +138,7 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
                   key={k}
                   type="button"
                   className={`${cls}${selected === pc.key ? " sel" : ""}`}
+                  aria-pressed={selected === pc.key}
                   onClick={() =>
                     onPick({ key: pc.key!, phrase: pc.phrase, text: pc.text, para: i, ...(pc.why ? { why: pc.why } : {}) })
                   }
