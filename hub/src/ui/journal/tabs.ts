@@ -46,7 +46,7 @@ export type ReadBackPart = Exclude<JournalTabId, "read-back" | "weekly-review" |
  */
 export const READ_BACK_PARTS = [
   ...(JOURNAL_TABS.filter((t) => t.id !== "read-back" && t.id !== "weekly-review" && t.id !== "triggers") as { id: ReadBackPart; title: string }[]),
-  // Highlights (2026-11-06): a fifth part after the tabs' four; its place is provisional (Design).
+  // Highlights (2026-11-06): a fifth part after the tabs' four; its tile's place is Esme's pick 3·4 A (2026-11-17).
   { id: "highlights", title: "Highlights" },
 ] as { id: ReadBackPart; title: string }[];
 

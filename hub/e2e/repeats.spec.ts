@@ -108,13 +108,17 @@ for (const width of [1280, 390]) {
       await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Mind", "Art", "Body", "Inbox"]);
       await expect(page.getByText("Pretend one-off")).toHaveCount(0);
       const stretch = page.getByRole("listitem").filter({ hasText: "Pretend stretch" });
-      await expect(stretch).toContainText("Mondays, Wednesdays and Fridays");
+      // Day buttons on every row (Esme's pick 1·2 A, 2026-11-17): its three days pressed.
+      await expect(stretch.getByRole("group", { name: "Repeats on: Pretend stretch" }).getByRole("button", { pressed: true })).toHaveCount(3);
       await shoot(page, `repeating-${width}`, true);
       await noSideways(page);
 
+      // Stop repeating and Delete are in each row's … menu.
+      await page.getByRole("button", { name: "More: Pretend stretch" }).click();
       await page.getByRole("button", { name: "Stop repeating: Pretend stretch" }).click();
       await expect(page.locator(".strip-title", { hasText: "Pretend stretch" })).toHaveCount(0);
       await expect(page.getByText("Stopped repeating: Pretend stretch")).toBeVisible();
+      await page.getByRole("button", { name: "More: Water the pretend herbs" }).click();
       await page.getByRole("button", { name: "Delete: Water the pretend herbs" }).click();
       await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Mind", "Art"]);
       await shoot(page, `repeating-after-${width}`, true);

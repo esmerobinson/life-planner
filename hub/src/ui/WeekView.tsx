@@ -6,6 +6,7 @@ import type { AreaId, ISODate, Item, Weekday } from "../domain/types";
 import { itemRows, weekDays, weekOf, type WeekDay, type WeekRow } from "../domain/week";
 import { meetingRows } from "../domain/meetings";
 import { shownInRoutine } from "../domain/dailyRoutine";
+import { isRepeating } from "../domain/habits";
 import { INBOX_TILE, NAV } from "./areas";
 import { HOME_WORDS } from "./HomeTabs";
 import { useSaveError } from "./messages";
@@ -52,8 +53,12 @@ function weekTitle(monday: ISODate, today: ISODate): string {
  * time. What's still open from an earlier day sits in "From before" on today; days past show
  * what was done. Ticking works as everywhere (the sparkle, What did you do?); tapping a title
  * opens the side panel. Previous / Next week move a week at a time.
+ *
+ * `only="repeats"` is the Repeating page's "This week" switch (the same pick, 1·3 A, before it
+ * was extended): the same week with only the repeating to-dos, no meetings. There every repeat
+ * shows on its days, routine ones too, as the page's By area list has them (builder's call).
  */
-export function WeekView({ today }: { today: ISODate }) {
+export function WeekView({ today, only }: { today: ISODate; only?: "repeats" }) {
   const { items, meetings, refresh, loaded, error } = useHubData(today);
   const shell = useContext(ShellContext);
   const { attempt, saveError } = useSaveError();
@@ -64,10 +69,11 @@ export function WeekView({ today }: { today: ISODate }) {
   const steps = useRoutineSteps();
   const days = useMemo(() => {
     const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title));
+    if (only === "repeats") return weekDays(itemRows(sorted.filter(isRepeating), monday, today), monday, today);
     const inRoutine = (h: Item, date: ISODate) => steps === null || shownInRoutine(h, steps, date, items);
     // Other sources add their rows here, beside the items': her meetings (Meetings Phase 1), timed rows.
     return weekDays([...itemRows(sorted, monday, today, inRoutine), ...meetingRows(meetings, monday, today)], monday, today);
-  }, [items, meetings, monday, today, steps]);
+  }, [items, meetings, monday, today, steps, only]);
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
   async function changed() {
