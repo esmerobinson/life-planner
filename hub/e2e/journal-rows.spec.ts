@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { FAKE_CARD_FILE } from "../src/test/exerciseCards";
 import { pageDate } from "./helpers";
 
@@ -70,6 +70,33 @@ async function pretendHistory(page: Page) {
 const journal = (page: Page) => page.getByRole("list", { name: "Journal" });
 const row = (page: Page, title: string) => journal(page).locator("li.journal-row").filter({ hasText: title });
 
+/**
+ * Taps `target` (found by name) like a person, after it has stopped moving, checking first that
+ * it is what sits under the tap (a force click skips those checks). For controls Playwright counts
+ * as disabled (aria-disabled), which a person can still tap.
+ */
+async function tapSettled(page: Page, target: Locator) {
+  await target.scrollIntoViewIfNeeded();
+  let box = await target.boundingBox();
+  let still = 0; // reads in a row that found it where it was
+  await expect
+    .poll(async () => {
+      const now = await target.boundingBox();
+      const same = !!box && !!now && box.x === now.x && box.y === now.y && box.width === now.width && box.height === now.height;
+      still = same ? still + 1 : 0;
+      box = now;
+      return still >= 2;
+    })
+    .toBe(true);
+  const { x, y, width, height } = box!;
+  const hit = await target.evaluate((el, [px, py]) => {
+    const at = document.elementFromPoint(px!, py!);
+    return !!at && (at === el || el.contains(at));
+  }, [x + width / 2, y + height / 2]);
+  expect(hit, "the tap would land on something else").toBe(true);
+  await page.mouse.click(x + width / 2, y + height / 2);
+}
+
 async function noSidewaysScroll(page: Page) {
   const m = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, w: window.innerWidth }));
   expect(m.s).toBeLessThanOrEqual(m.w);
@@ -113,7 +140,11 @@ async function homeRows(page: Page, prefix: string) {
     const { db } = await at("/src/data/db.ts");
     return db.journal.count();
   });
-  await checkin.getByRole("checkbox").click({ force: true }); // aria-disabled: a person can still tap it
+  // aria-disabled: a person can still tap it. A forced click taps wherever the box WAS, so tap it
+  // by name only once it has stopped moving and is the thing at that spot: on the phone, Home's
+  // app grid (thirteen apps since Repeating, 17 Nov picks) and the rows above settle as Home
+  // loads, and a tap at an old spot landed on the grid's Esme's Rio app (fix round 1).
+  await tapSettled(page, checkin.getByRole("checkbox", { name: /Daily check-in/ }));
   await expect(page).toHaveURL(/\/journal\/check-in$/);
   const after = await page.evaluate(async () => {
     const at = (path: string): Promise<any> => import(/* @vite-ignore */ path);

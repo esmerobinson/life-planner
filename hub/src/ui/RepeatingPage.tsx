@@ -1,5 +1,6 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { updateItem } from "../data/repo";
+import { useUpdateHold } from "../native/updateHolds";
 import { HABIT_WORDS, isFlexible, isRepeating, scheduleOf } from "../domain/habits";
 import type { AreaId, ISODate, Item, Weekday } from "../domain/types";
 import { AREA_CHOICES, GOAL_AREAS_MIND_FIRST } from "./areas";
@@ -33,6 +34,9 @@ export function repeatGroups(items: Item[]): { areaId: AreaId; label: string; it
     }))
     .filter((g) => g.items.length > 0);
 }
+
+/** The same days (order as stored, Monday first). */
+const sameDays = (a: Weekday[] | undefined, b: Weekday[] | undefined) => (a ?? []).join() === (b ?? []).join();
 
 /** `days` with `day` switched (Monday-first order), or null when that would leave no day on. */
 export function toggledDays(days: Weekday[] | undefined, day: Weekday): Weekday[] | null {
@@ -115,28 +119,45 @@ function RepeatRow({
   onSaved: () => Promise<void>;
 }) {
   const { attempt, saveError } = useSaveError();
-  // The days as last tapped, shown at once and kept until the saved row comes back, so quick
-  // taps each build on the one before (never on a row read before the last save landed).
+  // The days as last tapped, shown at once and kept until the re-read row comes back from the
+  // save, so quick taps each build on the one before and a slower re-read (another view's
+  // refresh, the shell's start-up work) can never flip a tapped day back (fix round 1).
   const [pending, setPending] = useState<Weekday[] | null>(null);
   const latest = useRef<Weekday[] | null>(null);
+  // The row's days when the first tap of a run was made: any re-read that differs from them is
+  // the save (or newer) coming back.
+  const before = useRef<Weekday[] | undefined>(undefined);
+  const [saving, setSaving] = useState(false);
   const [lastDay, setLastDay] = useState(false);
   const days = pending ?? item.recur ?? [];
   const flexible = isFlexible(item);
+  // While a tap is being written, the phone's automatic update waits (native/updateHolds.ts).
+  useUpdateHold(saving, "saving");
+
+  useEffect(() => {
+    if (pending === null || saving) return; // nothing shown ahead, or still saving
+    if (sameDays(item.recur, pending) || !sameDays(item.recur, before.current)) setPending(null);
+  }, [item.recur, pending, saving]);
 
   async function toggle(day: Weekday) {
-    const next = toggledDays(latest.current ?? item.recur, day);
+    const next = toggledDays(latest.current ?? pending ?? item.recur, day);
     if (!next) {
       setLastDay(true);
       return;
     }
     setLastDay(false);
+    if (latest.current === null && pending === null) before.current = item.recur;
     latest.current = next;
     setPending(next);
+    setSaving(true);
     const ok = await attempt(() => updateItem(item.id, { recur: next }, today));
     if (latest.current !== next) return; // a later tap is on its way; it settles the row
     if (ok) await onSaved();
+    if (latest.current !== next) return;
     latest.current = null;
-    setPending(null);
+    setSaving(false);
+    // A failed save shows the stored days again (with the message); a good one waits for its row (the effect above).
+    if (!ok) setPending(null);
   }
 
   return (
@@ -147,7 +168,7 @@ function RepeatRow({
           <div className="strip-meta">{scheduleOf(item)}</div>
         ) : (
           <>
-            <div className="day-buttons" role="group" aria-label={`Repeats on: ${item.title}`}>
+            <div className="day-buttons" role="group" aria-label={`Repeats on: ${item.title}`} aria-busy={saving}>
               {WEEK.map((d) => (
                 <button
                   key={d}

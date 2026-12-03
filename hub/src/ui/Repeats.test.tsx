@@ -228,6 +228,22 @@ describe("changing the days on the Repeating page (Esme's pick 1·2 A, 2026-11-1
     );
   });
 
+  it("a tapped day stays pressed through the save and after it (busy while writing), and the stored row has it (fix round 1)", async () => {
+    const h = await mk("Pretend walk", "body", ["mon", "wed", "fri"]);
+    await tickItem(h.id, TODAY);
+    renderApp("/repeating", TODAY);
+    const group = await screen.findByRole("group", { name: "Repeats on: Pretend walk" });
+    await userEvent.click(within(group).getByRole("button", { name: "Tuesday" }));
+    expect(within(group).getByRole("button", { name: "Tuesday" })).toHaveAttribute("aria-pressed", "true");
+    await vi.waitFor(() => expect(screen.getByRole("group", { name: "Repeats on: Pretend walk" })).toHaveAttribute("aria-busy", "false"));
+    expect(await db.items.get(h.id)).toMatchObject({ recur: ["mon", "tue", "wed", "fri"], doneDates: [TODAY] });
+    // Every later read keeps it on.
+    for (let i = 0; i < 5; i++) {
+      await new Promise((r) => setTimeout(r, 20));
+      expect(within(screen.getByRole("group", { name: "Repeats on: Pretend walk" })).getByRole("button", { name: "Tuesday" })).toHaveAttribute("aria-pressed", "true");
+    }
+  });
+
   it("the last day on can't be switched off: it stays, and the row says why", async () => {
     const h = await mk("Pretend stretch", "body", ["sat"]);
     renderApp("/repeating", TODAY);

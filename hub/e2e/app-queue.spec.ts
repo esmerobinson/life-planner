@@ -140,8 +140,22 @@ for (const width of [1280, 390]) {
       await shoot(page, `2-repeating-days-${width}`, true);
       await noSideways(page);
 
-      // Tuesday on: saved at once (still on after a reload).
+      // Tuesday on: saved at once (still on after a reload). The row shows the tap straight away,
+      // so wait for the write itself (the group stops being busy, the stored row has Tuesday)
+      // before reloading: a reload mid-write would throw the tap away (fix round 1).
       await walk.getByRole("button", { name: "Tuesday" }).click();
+      await expect(walk.getByRole("button", { name: "Tuesday" })).toHaveAttribute("aria-pressed", "true");
+      await expect(walk).toHaveAttribute("aria-busy", "false");
+      await expect
+        .poll(() =>
+          page.evaluate(async () => {
+            const at = (path: string): Promise<any> => import(/* @vite-ignore */ path); // the app's own module (dev server)
+            const { db } = await at("/src/data/db.ts");
+            const rows: { title: string; recur?: string[] }[] = await db.items.toArray();
+            return rows.find((r) => r.title === "Pretend evening walk")?.recur ?? [];
+          }),
+        )
+        .toEqual(["mon", "tue", "wed", "fri"]);
       await expect(walk.getByRole("button", { name: "Tuesday" })).toHaveAttribute("aria-pressed", "true");
       await page.reload();
       await expect(page.getByRole("group", { name: "Repeats on: Pretend evening walk" }).getByRole("button", { name: "Tuesday" })).toHaveAttribute("aria-pressed", "true");
