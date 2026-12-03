@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { db } from "../data/db";
@@ -75,6 +75,9 @@ describe("quick add on the phone", () => {
     expect(title).toHaveFocus();
     await userEvent.click(within(sheet()).getByRole("button", { name: "Add item" }));
     await vi.waitFor(async () => expect(await db.items.count()).toBe(1));
+    // The row is stored a moment before the form hears it was added (it clears the drafts, then
+    // closes): wait for the close, not a clock (load flake, housekeeping 1 Dec).
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Add" })).toBeNull());
     expect(localStorage.getItem(QUICK_DRAFT_KEY)).toBeNull();
     // The next + is the quick box again, empty.
     await userEvent.click(screen.getByRole("button", { name: "Add" }));

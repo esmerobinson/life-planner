@@ -136,9 +136,13 @@ export function useTickBox(
   { onTick, onUntick, crossed = false }: { onTick?: TickHandler; onUntick?: (id: string) => void | Promise<unknown>; crossed?: boolean },
 ) {
   const [ticked, setTicked] = useState(false);
-  useEffect(() => {
+  // Unticked (no longer crossed off): the box shows unticked in that same render, never a frame
+  // labelled "Mark done" but still ticked (it was an effect; a test caught that frame under load).
+  const [wasCrossed, setWasCrossed] = useState(crossed);
+  if (wasCrossed !== crossed) {
+    setWasCrossed(crossed);
     if (!crossed) setTicked(false);
-  }, [crossed]);
+  }
   const askDid = useDidPrompt();
   const project = isProject(item);
   const checked = crossed || (ticked && !project);
