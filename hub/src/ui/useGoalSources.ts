@@ -1,11 +1,12 @@
 import Dexie from "dexie";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { db } from "../data/db";
-import { listCheckinDays, listJournalledDays, listMorningDone, readExerciseProgress } from "../data/repo";
+import { homeworkDoneItems, listCheckinDays, listJournalledDays, listMorningDone, readExerciseProgress } from "../data/repo";
 import type { GoalSources } from "../domain/goalCounts";
 import type { ISODate, Item } from "../domain/types";
 import { loadJournalKey } from "../journal/keyStore";
 import { journalRowDays } from "../journal/rows";
+import { HOMEWORK_PREFIX } from "../journal/therapy";
 
 /** A changed-part key (`idb://<db>/<table>/<index>`) in the journal or the key's table. */
 export const touchesJournal = (part: string): boolean => /^idb:\/\/[^/]+\/(journal|syncMeta)(\/|$)/.test(part);
@@ -43,9 +44,15 @@ export function useGoalSources(items: readonly Item[]): GoalSourcesView {
       if (jk) {
         // With the confirmed key: exactly the days the Journal rows tick (fix round 1, I1),
         // through the journal repo's key-gated reads, held in memory only.
-        const [morning, checkins, progress] = await Promise.all([listMorningDone(jk), listCheckinDays(jk), readExerciseProgress(jk)]);
+        const [morning, checkins, progress, homework] = await Promise.all([
+          listMorningDone(jk), listCheckinDays(jk), readExerciseProgress(jk), homeworkDoneItems(jk).catch(() => []),
+        ]);
         days = journalRowDays(morning, checkins);
-        exercise = progress.marks.filter((m) => m.done || m.logged).map((m) => ({ date: m.date, card: m.id }));
+        // A therapy homework item ticked done counts like an exercise card done that day (Esme, 1 Dec 2026).
+        exercise = [
+          ...progress.marks.filter((m) => m.done || m.logged).map((m) => ({ date: m.date, card: m.id })),
+          ...homework.map((h) => ({ date: h.date, card: `${HOMEWORK_PREFIX}${h.id}` })),
+        ];
       }
     } catch {
       days = null;

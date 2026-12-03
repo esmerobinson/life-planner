@@ -1,0 +1,13 @@
+/* PLACEHOLDER look for Therapy homework (nothing here is designed): magenta, the system font, no
+   easing, like the daily log's and weekly review's (routine.css). The Design session decides the
+   real look and placement; nothing here may be taken as a choice. */
+.therapy-item {
+  border: 0;
+  border-top: 1px dashed magenta;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+}
+.therapy-session h4 {
+  color: magenta;
+  font-family: system-ui, sans-serif;
+}

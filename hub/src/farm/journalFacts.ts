@@ -7,11 +7,12 @@
 // never re-opens the journal; only a new or changed row is opened.
 
 import { db } from "../data/db";
-import { deletedFreeform, readExerciseCards, reviewDoneDays } from "../data/repo";
+import { deletedFreeform, homeworkDoneItems, readExerciseCards, reviewDoneDays } from "../data/repo";
 import type { ISODate, JournalRow } from "../domain/types";
 import { journalAad, openJson, type JournalKey } from "../journal/crypto";
 import { countWords, ENTRY_CHECK, MORNING_WORDS } from "../journal/entries";
 import { legacyCardId, type CardSet } from "../journal/exercise";
+import { HOMEWORK_PREFIX } from "../journal/therapy";
 import { workbookProgress, type JournalFacts } from "./earning";
 
 /** How many rows this module has decrypted (tests check that nothing is re-opened). */
@@ -122,11 +123,17 @@ export async function readJournalFacts(jk: JournalKey): Promise<JournalFacts> {
     cardsMemo = { sig, set: cards.state === "ok" ? cards.set : null };
   }
   const books = cardsMemo.set ? workbookProgress(cardsMemo.set.cards, cardsMemo.set.tracks, marks) : null;
+  // Therapy homework ticked done counts like a card done that day (Esme, 1 Dec 2026): one each, on
+  // the day she ticked it (never in a workbook: only the card file's ids are). Only ids and days.
+  const homework = await homeworkDoneItems(jk).catch(() => []);
   return {
     morning,
     shortPages,
     checkins,
-    exercise: marks.filter((m) => m.done || m.logged).map((m) => ({ date: m.date, card: m.id })),
+    exercise: [
+      ...marks.filter((m) => m.done || m.logged).map((m) => ({ date: m.date, card: m.id })),
+      ...homework.map((h) => ({ date: h.date, card: `${HOMEWORK_PREFIX}${h.id}` })),
+    ],
     // Only the days (a review row that won't open here is simply not counted).
     reviews: await reviewDoneDays(jk).catch(() => new Set<ISODate>()),
     chapters: books?.chapters ?? [],

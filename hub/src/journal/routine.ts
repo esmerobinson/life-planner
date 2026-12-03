@@ -191,7 +191,7 @@ export const seenToken = (v: { id: string; at: number }): string => `${v.id}@${v
  * answers. Nothing is ever dropped here: a version is gone only when one she wrote names it.
  */
 /** Whether tokens (`<id>@<at>`, or a bare id for every stamp) name a version as it is now. */
-function names(tokens: string[]): (v: { id: string; at: number }) => boolean {
+export function names(tokens: string[]): (v: { id: string; at: number }) => boolean {
   const bare = new Set<string>();
   const sawAt = new Map<string, number>();
   for (const t of tokens) {

@@ -354,7 +354,7 @@ function validJournalId(kind: JournalRow["kind"], date: string, id: string): boo
   if (kind === "inbox-key") return /^inbox-key:[0-9a-f]{16}$/.test(id);
   // A private tick is one row per part of the day (Together link).
   if (kind === "share") return id === `share:${date}:exercise` || id === `share:${date}:checkin`;
-  if (["page", "photo", "draft", "answer", "exercise", "exercise-entry", "note", "note-read", "learned", "day-log", "week-review", "weekly-review"].includes(kind)) {
+  if (["page", "photo", "draft", "answer", "exercise", "exercise-entry", "note", "note-read", "learned", "day-log", "week-review", "weekly-review", "therapy"].includes(kind)) {
     const prefix = `${kind}:${date}:`;
     if (!id.startsWith(prefix)) return false;
     const rest = id.slice(prefix.length);
