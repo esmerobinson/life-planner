@@ -2,8 +2,8 @@
    here is copied from Esme's chosen mockup options: round 1 "A · Strips" and round 2
    "1B" (two icons), "2D" (due line), "3A" (goal cards), "4A" (month count and done
    fold-out), plus the round-2 "1A" menu look for the two popovers. Colours are tokens
-   or palette values only (sage #a09f88, Happy Home red #bf6564; the popover shadow is
-   forest green #3a412f at 25%, as in the mockup). Type stays system-ui and nothing
+   or palette values only (sage, now slate #5a6389 since Ipanema 2026-11-17; Happy Home red
+   #bf6564; the popover shadow is the text colour, navy #2d3f83, at 25%). Type stays system-ui and nothing
    animates (the placeholders VISUAL-LANGUAGE.md asks for).
 
    Composition calls the mockups do not show, made by the implementer (Esme may veto):
@@ -13,7 +13,7 @@
      4px below the 30px icon inside a 10px-padded strip);
    - the goal-card title link covers the whole card (one link per card). */
 :root {
-  --sage: #a09f88; /* palette value; tick-box border in the strips mockup */
+  --sage: #5a6389; /* muted: slate (Ipanema, 2026-11-17; was sage #a09f88); tick-box border, sub-lines */
   --late: #bf6564; /* Happy Home red; overdue due line (2D) */
 }
 
@@ -138,7 +138,7 @@ button.icon svg {
   background: var(--panel);
   border-radius: 12px;
   padding: 6px;
-  box-shadow: 0 4px 14px rgba(58, 65, 47, 0.25);
+  box-shadow: 0 4px 14px rgba(45, 63, 131, 0.25);
   min-width: 190px;
 }
 
@@ -475,4 +475,44 @@ h2.journal-row-heading {
   margin: -30px 0 0 -30px;
   image-rendering: pixelated;
   background: url("../assets/farm/fx-sparkle.png") 0 0 / 180px 60px no-repeat;
+}
+
+/* ---- The Repeating page (app design queue, 2026-11-17; Esme: "A is best option here").
+   Values copied from that mockup (app-queue.html):
+   1·2 A: seven day buttons always on each row, 28px circles, 12px 600 letters, --track when off
+   and the app's green (--bar-fill #98c293) when on, 4px apart, 6px under the title; Stop repeating
+   and Delete in a "…" menu (the Move-to menu's look, .pop-menu above).
+   1·3 A: "By area" / "This week" pressed pills (6px apart, 14px text). The week itself is Home's
+   This week view with only the repeats (homeTabs.css .week-*, copied from the same mockup). ---- */
+.day-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.day-buttons button.day-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}
+
+.day-buttons button.day-button[aria-pressed="true"] {
+  background: var(--bar-fill);
+}
+
+.repeat-views {
+  gap: 6px;
+}
+
+.repeat-views button {
+  font-size: 14px;
 }
