@@ -81,7 +81,7 @@ export const DEFAULT_DUE_PREFS: DuePrefs = {
   review: "21:00",
   countNudge: "14:00",
   nudge: "13:00",
-  leadMinutes: 15,
+  leadMinutes: 30,
   lines: [],
 };
 
