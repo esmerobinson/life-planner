@@ -36,6 +36,8 @@ export interface SyncState {
   syncOn: boolean;
   /** This device has pulled everything the server had at least once. */
   firstPullDone: boolean;
+  /** The stored settings have been read at least once (until then the rest are defaults). */
+  loaded: boolean;
 }
 
 export interface Timers {
@@ -74,6 +76,7 @@ export class SyncController {
     syncOn: false, firstPullDone: false,
   };
   private running = false;
+  private loaded = false;
   private error: string | null = null;
   private state: SyncState;
   private readonly listeners = new Set<() => void>();
@@ -190,8 +193,10 @@ export class SyncController {
         do {
           this.rerun = false;
           out = await this.once();
-          // A token saved during the run: run again with it (bounded, never a loop).
-        } while (++rounds < 5 && ((this.rerun && out.kind === "ok") || out.kind === "superseded"));
+          // A token saved during the run: run again with it (bounded, never a loop). That includes
+          // a run that found no token yet: a sync asked for meanwhile (a sign-in that has just
+          // saved its token) must really try it, not take this run's answer (fix round 3).
+        } while (++rounds < 5 && ((this.rerun && (out.kind === "ok" || out.kind === "not-configured")) || out.kind === "superseded"));
         return out;
       } finally {
         this.inFlight = null;
@@ -278,6 +283,7 @@ export class SyncController {
 
   private setStored(s: Stored) {
     this.stored = s;
+    this.loaded = true;
     this.emit();
   }
 
@@ -301,6 +307,7 @@ export class SyncController {
       serverUrl: s.serverUrl,
       syncOn: s.syncOn,
       firstPullDone: s.firstPullDone,
+      loaded: this.loaded,
     };
   }
 

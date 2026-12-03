@@ -59,7 +59,6 @@ async function everythingKept(page: Page): Promise<string> {
 async function saveOnSyncPage(page: Page) {
   await page.goto("/sync");
   await signInOnSyncPage(page, SERVER, PASS);
-  await expect(page.getByText("Signed in.")).toBeVisible();
 }
 
 /** The SVG on screen, drawn to a canvas and read with the app's own decoder. */

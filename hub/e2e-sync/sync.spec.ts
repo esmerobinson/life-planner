@@ -56,9 +56,12 @@ const summary = async (page: Page) =>
 
 async function setUpSync(page: Page) {
   await page.goto("/sync");
-  await signInOnSyncPage(page, SYNC_URL, E2E_PASSPHRASE);
+  await signInOnSyncPage(page, SYNC_URL, E2E_PASSPHRASE); // waits for the Sign in form to go
   await expect(page.getByText(/^Last synced /)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByLabel("Password", { exact: true })).toHaveCount(0); // signed in: the form is gone
+  // Signed in: the signed-in view replaced the Sign in form (its own Password fields, for Sign
+  // out and Advanced, are expected; the old check for "no Password field" was the spec's bug).
+  await expect(page.getByRole("form", { name: "Sign in", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("form", { name: "Sign out" })).toBeVisible();
 }
 
 /** Presses Sync now and waits until this device has nothing left to send. */

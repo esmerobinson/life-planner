@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openFold } from "./helpers";
 
 /* Changing the sync passphrase keeps the journal (bugs #3, #4; journal-rekey brief), in a real
    browser at 1280 and 390: a device whose journal was set up before the update saves the new
@@ -73,12 +72,15 @@ async function noSidewaysScroll(page: Page) {
 async function walkThrough(page: Page, prefix: string) {
   await preUpdateDevice(page);
   await page.goto("/sync");
-  // Change password (simple sign-in) wraps the old Sync page Save: logic unchanged. Fix round 1:
-  // the current password too, and the form goes only once the server took the new one.
-  const change = (await openFold(page, "Change password")).getByRole("form", { name: "Change password" });
-  await change.getByLabel("Current password").fill(OLD);
-  await change.getByLabel("New password").fill(NEW);
-  await change.getByRole("button", { name: "Change password" }).click();
+  // The server already has the new password (the README's order), so the page's own sync is
+  // refused and the Sync page offers "Sign in again" (simple sign-in): the old Save with the new
+  // password, logic unchanged. (Change password needs a working token, so it isn't this path:
+  // which one showed used to depend on whether that first sync had run yet, fix round 3.)
+  const again = page.getByRole("form", { name: "Sign in again" });
+  await expect(again).toBeVisible({ timeout: 30_000 });
+  await again.getByLabel("Username").fill("pretend.person@example.test");
+  await again.getByLabel("Password", { exact: true }).fill(NEW);
+  await again.getByRole("button", { name: "Sign in" }).click();
   const prompt = page.getByRole("region", { name: "Type your old password once" });
   await expect(prompt).toBeVisible({ timeout: 20_000 });
   await noSidewaysScroll(page);
