@@ -81,6 +81,8 @@ describe("<Reader>", () => {
   it("marks the selected entry", () => {
     setup({ selected: "fi-la#i-had-it" });
     expect(screen.getByRole("button", { name: "fi-la" })).toHaveClass("sel");
+    expect(screen.getByRole("button", { name: "fi-la" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByRole("button", { name: "Agora" })[0]).toHaveAttribute("aria-pressed", "false");
   });
 
   it("toggles the English for a paragraph", () => {
@@ -98,6 +100,10 @@ describe("<Reader>", () => {
     expect(screen.getByText(/of 308 · this chapter: pages 5–7/)).toBeInTheDocument();
     expect(screen.getByText("Page 5")).toBeInTheDocument();
     expect(screen.getByText(/Paragraph 1 of 5 · about 2 min left/)).toBeInTheDocument();
+    const bar = screen.getByRole("progressbar");
+    expect(bar).toHaveAttribute("aria-valuemin", "0");
+    expect(bar).toHaveAttribute("aria-valuemax", "100");
+    expect(bar).toHaveAttribute("aria-valuenow", "20");
   });
 
   it("follows the topmost paragraph in view", () => {
@@ -132,6 +138,23 @@ describe("<Reader>", () => {
     unmount();
     setup();
     expect(screen.getByText(/Paragraph 4 of 5/)).toBeInTheDocument();
+  });
+
+  it("never overwrites the saved position with 0 while restoring", () => {
+    localStorage.setItem("esmeworld.pt.pos.2", "3");
+    const setItem = vi.spyOn(Storage.prototype, "setItem");
+    const { container } = setup();
+    view(container, [0]);
+    expect(screen.getByText(/Paragraph 4 of 5/)).toBeInTheDocument();
+    view(container, [3]);
+    expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
+    expect(setItem.mock.calls.filter(([k]) => k === "esmeworld.pt.pos.2").every(([, v]) => v === "3")).toBe(true);
+    setItem.mockRestore();
+  });
+
+  it("shows 0% for a chapter with no paragraphs", () => {
+    setup({ chapter: { ...chapter, paragraphs: [] } });
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
   });
 
   it("shows the finish button when there is no IntersectionObserver", () => {
