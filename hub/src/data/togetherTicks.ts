@@ -14,6 +14,7 @@
 import { db } from "./db";
 import type { Item, TogetherTick } from "../domain/types";
 import { DEVICE_ID_META } from "./deviceIds";
+import { keepOwnStamps } from "./changeTracking";
 
 export const TOGETHER_TICKS_META = "togetherTicks";
 
@@ -71,11 +72,17 @@ export function withoutTick(item: Item, at: number): Item | null {
   return rest;
 }
 
-/** Clears the action made at `at` from a to-do (a newer one she made meanwhile is kept). */
+/**
+ * Clears the action made at `at` from a to-do (a newer one she made meanwhile is kept). Written
+ * with the row's own stamp + 1, never "now" (re-review RI2): an edit she made meanwhile on another
+ * device, not synced here yet, always wins over it. A copy that still carries the action is
+ * harmless: it is settled again (already so, or older than Together's last change).
+ */
 export async function clearItemTick(itemId: string, at: number): Promise<void> {
   await db.transaction("rw", db.items, async () => {
+    keepOwnStamps();
     const item = await db.items.get(itemId);
     const next = item && withoutTick(item, at);
-    if (next) await db.items.put(next);
+    if (next) await db.items.put({ ...next, updatedAt: (item.updatedAt ?? 0) + 1 });
   });
 }

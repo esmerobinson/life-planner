@@ -48,7 +48,7 @@
 import type { HubDB } from "../data/db";
 import { mergeBlocked, readSyncGate, withSyncLock } from "../data/syncGate";
 import { keepOwnStamps } from "../data/changeTracking";
-import { formerDeviceIds } from "../data/deviceIds";
+import { DEVICE_RETIRED_AT_META, formerDeviceIds } from "../data/deviceIds";
 import { clearItemTick, clearTicks, readTicks, saveTickState, withoutTick, type TickStates } from "../data/togetherTicks";
 import { todayISO } from "../domain/dates";
 import type { ISODate, Item } from "../domain/types";
@@ -142,6 +142,8 @@ export interface TogetherTodos {
   formerSeen?: number;
   /** A Replace happened: the next full pass adopts Together's state everywhere. */
   adoptAll?: true;
+  /** When (this device's clock): actions made before it came from the old copy and are dropped. */
+  replacedAt?: number;
 }
 
 /** What the run needs from the sender (its Ctx): one request; auth and offline throw. */
@@ -301,7 +303,7 @@ export function decide(
   id: string,
   rec: TodoRecord,
   item: Item | undefined,
-  ctx: { now: number; today: ISODate; itemId: string; tick?: PendingTick; retryRefused?: boolean; adoptAll?: boolean },
+  ctx: { now: number; today: ISODate; itemId: string; tick?: PendingTick; retryRefused?: boolean; adoptAll?: boolean; replacedAt?: number },
 ): Decision {
   const R = rec.remote;
   const hasTick = !!ctx.tick;
@@ -391,11 +393,18 @@ export function decide(
 
   // Ticks.
   const remote = R.doneAt !== null;
+  // (A `tick` cleared below is settled or dropped: the to-do then follows Together, never stays apart.)
   let tick = ctx.tick;
   let out: Pick<Decision, "push" | "drop"> = {};
   let adoptDone = adopt;
-  if (tick && ctx.adoptAll) {
-    // After a Replace: an action carried in an old copy is never sent.
+  if (tick && (it.status === "done") !== tick.to) {
+    // The to-do no longer says what the action says (an older app version changed only the
+    // status, re-review RI1): never sent; Together's state wins.
+    out = { drop: true };
+    tick = undefined;
+    adoptDone = true;
+  } else if (tick && ctx.adoptAll && tick.at < (ctx.replacedAt ?? Infinity)) {
+    // After a Replace: an action made before it (carried in the old copy) is never sent.
     out = { drop: true };
     tick = undefined;
     adoptDone = true;
@@ -408,7 +417,13 @@ export function decide(
   if (tick) {
     if (tick.phase === "event") {
       // Its done_at went; the event settles only while the row is as that write left it.
-      out = TICK_EVENTS.on && R.updatedAt === tick.ours ? { push: tick } : { drop: true };
+      if (TICK_EVENTS.on && R.updatedAt === tick.ours) out = { push: tick };
+      else {
+        // Together changed since its done_at went (or events are off): settled, Together's state wins (RM1).
+        out = { drop: true };
+        tick = undefined;
+        adoptDone = true;
+      }
     } else if (remote === tick.to) {
       // Already so in Together. If that is her own tick landing (its reply lost), its event may still be owed.
       out = TICK_EVENTS.on && tick.to && Date.parse(R.doneAt!) === tick.at ? { push: tick } : { drop: true };
@@ -417,7 +432,8 @@ export function decide(
     } else if (!tick.refused || ctx.retryRefused) {
       out = { push: tick };
     }
-  } else {
+  }
+  if (!tick) {
     const local = it.status === "done";
     // Copied here when Together's done state changed since this device last looked, or when
     // adopting. A difference with no tick from this device (made on another device) is left.
@@ -451,6 +467,8 @@ export async function syncOliverTodos(link: TodoLink, opts: TodoOpts = {}): Prom
   const former = (await formerDeviceIds(db.syncMeta)).length;
   if (rec.formerSeen !== undefined && former > rec.formerSeen) {
     rec.adoptAll = true;
+    const at = (await db.syncMeta.get(DEVICE_RETIRED_AT_META))?.value;
+    rec.replacedAt = typeof at === "number" ? at : link.now();
     await clearTicks();
   }
   rec.formerSeen = former;
@@ -473,20 +491,23 @@ export async function syncOliverTodos(link: TodoLink, opts: TodoOpts = {}): Prom
         const item = await db.items.get(itemId);
         const tick = pendingOf(item, states[id]);
         const now = link.now();
-        const d = decide(id, row, item, { now, today: todayISO(new Date(now)), itemId, tick, retryRefused: opts.retryRefused, adoptAll: rec.adoptAll });
-        if (!d.create) {
-          // Settled or out of date: her action comes off the to-do (with any change Together made).
-          let w = d.write;
-          if (tick && d.drop) w = withoutTick(w ?? item!, tick.at) ?? w;
-          if (w) await db.items.put(w); // over what was read just now
+        const d = decide(id, row, item, {
+          now, today: todayISO(new Date(now)), itemId, tick, retryRefused: opts.retryRefused, adoptAll: rec.adoptAll, replacedAt: rec.replacedAt,
+        });
+        if (!d.create && d.write) {
+          // A change Together made (her action, if settled, comes off with it).
+          const w = tick && d.drop ? (withoutTick(d.write, tick.at) ?? d.write) : d.write;
+          await db.items.put(w); // over what was read just now
         }
         return { d, tick };
       });
+      if (tick && d.drop && !d.write) await clearItemTick(itemId, tick.at); // its own stamp + 1 (RI2)
       if (d.write && d.create) {
-        // New here: its own old stamp, so a copy the server already has (edited on another device) wins.
+        // New here (or back after a Replace).
+        // Stamp 1 (re-review RM6): any copy the server has, however old, wins over it.
         await db.transaction("rw", db.items, async () => {
           keepOwnStamps();
-          if (!(await db.items.get(itemId))) await db.items.put(d.write!);
+          if (!(await db.items.get(itemId))) await db.items.put({ ...d.write!, updatedAt: 1 });
         });
       }
       if (d.write) d.create ? sum.brought++ : sum.changedHere++;
@@ -573,12 +594,28 @@ async function sendTick(link: TodoLink, rec: TogetherTodos, id: string, itemId: 
     return "skipped";
   }
   if (tick.to && now.needs_note === true) return "skipped";
+  // The to-do must still say what the action says, as read just now (re-review RI1).
+  const item = await link.db.items.get(itemId);
+  if (!item || !plainTodo(item) || item.togetherTick?.at !== tick.at || (item.status === "done") !== tick.to) {
+    await saveTickState(id, tick.at, null);
+    if (item && item.togetherTick?.at === tick.at) await clearItemTick(itemId, tick.at);
+    return "skipped";
+  }
 
   const stamp = tick.to ? new Date(tick.at).toISOString() : null;
   const filter = `id=eq.${enc(id)}&owner_id=eq.${enc(link.userId)}&deleted_at=is.null&done_at=${tick.to ? "is.null" : "not.is.null"}`;
   const r = await link.call("PATCH", `todos?${filter}&select=id,done_at,updated_at`, { done_at: stamp }, "return=representation");
   const back = r.kind === "ok" && Array.isArray(r.body) && r.body.length === 1 ? (r.body[0] as Record<string, unknown>) : null;
   if (!back) {
+    if (r.kind === "ok") {
+      // No row matched: if another device's send (or Together) got there first, it is settled (RM4).
+      const again = await link.call("GET", `todos?id=eq.${enc(id)}&couple_id=eq.${enc(link.coupleId)}&owner_id=eq.${enc(link.userId)}&select=done_at`, undefined, "");
+      const row = again.kind === "ok" && Array.isArray(again.body) ? (again.body[0] as Record<string, unknown> | undefined) : undefined;
+      if (row && (typeof row.done_at === "string") === tick.to) {
+        await settled(link, id, itemId, tick.at);
+        return "skipped";
+      }
+    }
     await saveTickState(id, tick.at, { at: tick.at, refused: r.kind === "refused" ? r.code || String(r.status) : "no-row" });
     return "refused";
   }
