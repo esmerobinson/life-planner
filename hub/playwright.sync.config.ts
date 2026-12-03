@@ -19,6 +19,11 @@ export default defineConfig({
     channel: "chrome",
     // Page requests must reach the network directly (routes are used to watch them).
     serviceWorkers: "block",
+    // Fresh contexts skip the Sign in screen (simple sign-in); the Sync page signs in.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: "http://127.0.0.1:4173", localStorage: [{ name: "esmeworld.signInSkipped", value: "1" }] }],
+    },
   },
   webServer: [
     {

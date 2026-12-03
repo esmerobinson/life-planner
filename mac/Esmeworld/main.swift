@@ -2237,16 +2237,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         check(leftover == 0, "self-test reminders cleaned up at the start")
 
         do {
-            // (a) + (b): home page title and sidebar links.
+            // (a) + (b): home page title and sidebar links. Simple sign-in (1 Dec 2026): the fresh
+            // store (launch 1) opens on the Sign in screen; the self-test checks that and takes its
+            // "Use without signing in", which the store keeps, so launch 2 goes straight in. The
+            // self-test never signs in.
             try await load(kStartURL)
             let home = try await js("""
-            \(Self.waitJS("document.querySelectorAll('.sidebar a').length > 0"))
-            return JSON.stringify({ title: document.title, links: document.querySelectorAll('.sidebar a').length });
+            const signIn = () => document.querySelector('form[aria-label="Sign in"]');
+            \(Self.waitJS("document.querySelectorAll('.sidebar a').length > 0 || signIn()"))
+            const gate = !!signIn();
+            if (gate) {
+              const skip = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Use without signing in');
+              if (skip) skip.click();
+              \(Self.waitJS("document.querySelectorAll('.sidebar a').length > 0"))
+            }
+            return JSON.stringify({ gate, title: document.title, links: document.querySelectorAll('.sidebar a').length });
             """)
             let title = home["title"] as? String ?? ""
             let links = home["links"] as? Int ?? -1
+            let gate = home["gate"] as? Bool ?? false
             say("title=\(title)")
+            say("signInScreen=\(gate)")
             say("sidebarLinks=\(links)")
+            check(gate == isSelfTestReset, "Sign in screen on a fresh store only (launch 1), then remembered")
             check(title == "Esmeworld", "title")
             check(links >= 13, "sidebar links")
 

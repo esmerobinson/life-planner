@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openFold } from "./helpers";
 import { execFile } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
@@ -77,8 +78,11 @@ test.afterAll(async () => {
   await new Promise((r) => server?.close(r));
 });
 
-test.beforeEach(() => {
+test.beforeEach(async ({ context }) => {
   deployed = "old";
+  // This spec serves its own origin, so the config's "Use without signing in" doesn't reach it
+  // (simple sign-in): choose it here, before any page loads.
+  await context.addInitScript(() => localStorage.setItem("esmeworld.signInSkipped", "1"));
 });
 
 const build = (page: Page) => page.locator("html");
@@ -297,6 +301,7 @@ test("a goal in Edit mode, nothing changed yet: no reload; Cancel lets it update
 test("the Sync page's address, typed in: no reload, the text survives", async ({ page }) => {
   test.setTimeout(90_000);
   await openOldBuild(page, "/sync");
+  await openFold(page, "Advanced"); // simple sign-in: the address is folded away
   const field = page.getByLabel("Sync address");
   await field.fill("https://pretend.example");
   await field.blur();

@@ -2,6 +2,7 @@ import { expect, test, type Browser, type BrowserContext, type Page } from "@pla
 import encodeQR from "qr";
 import { FakeSyncServer } from "../src/sync/fakeServer";
 import { deriveToken } from "../src/sync/token";
+import { openFold, signInOnSyncPage } from "./helpers";
 
 /* Pair a device without the passphrase (2026-11-17), in real browsers. Two browser contexts are
    two devices with their own IndexedDB, syncing through ONE in-memory stand-in for the sync
@@ -40,10 +41,23 @@ async function device(browser: Browser, server: FakeSyncServer, phone = false) {
   return { context, page: await context.newPage() };
 }
 
-/** Sync page Save with the passphrase typed (how the first device is set up). */
+/**
+ * The password typed on the Sync page (how the first device is set up): Sign in on a device that
+ * isn't signed in; on one that is (a password change), Advanced's Save, which is the old Save
+ * (simple sign-in, 1 Dec 2026).
+ */
 async function setUpByTyping(page: Page, passphrase = PASS) {
   await page.goto("/sync");
-  const field = page.getByLabel("Sync address");
+  const signedIn = await page.evaluate(async () => {
+    const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);
+    const { db } = await at("/src/data/db.ts");
+    const meta = (await at("/src/sync/engine.ts")).getMeta;
+    return Boolean(await meta(db, "token")) || (await meta(db, "needsPassphrase")) === true;
+  });
+  const form = page.getByRole("form", { name: signedIn ? "Advanced" : "Sign in", exact: true });
+  await form.waitFor({ state: "attached" });
+  await openFold(page, "Advanced");
+  const field = form.getByLabel("Sync address");
   // A device that already syncs puts its stored address in the field once its settings load.
   // Typing before then can be overwritten mid-fill (Playwright selects all, the page sets the
   // value, the typed text lands after it: the address came out doubled and the sync never ran,
@@ -56,11 +70,12 @@ async function setUpByTyping(page: Page, passphrase = PASS) {
   if (stored) await expect(field).toHaveValue(stored, { timeout: 30_000 });
   await field.fill(ADDRESS);
   await expect(field).toHaveValue(ADDRESS);
-  await page.getByLabel("Passphrase", { exact: true }).fill(passphrase);
+  if (!signedIn) await form.getByLabel("Username").fill("pretend.person@example.test");
+  await form.getByLabel("Password", { exact: true }).fill(passphrase);
   // Wait for the sync this Save starts (a "Last synced" line from before may already be there,
   // and under load the first one can take a while: review RM7).
   const synced = page.waitForResponse((r) => r.url().endsWith("/v1/sync") && r.request().method() === "POST", { timeout: 90_000 });
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await form.getByRole("button", { name: signedIn ? "Save" : "Sign in", exact: true }).click();
   await synced;
   await expect(page.getByText(/^Last synced /)).toBeVisible({ timeout: 90_000 });
   // Save's journal step (three key derivations) finishes on this page before anything navigates.
@@ -158,7 +173,7 @@ async function everythingKept(page: Page): Promise<string> {
 async function showCodeWithoutTyping(page: Page): Promise<string> {
   await page.goto("/");
   await page.goto("/sync");
-  await page.getByRole("button", { name: "Pair another device" }).click();
+  await (await openFold(page, "Pair a device")).getByRole("button", { name: "Pair another device" }).click();
   await expect(page.getByRole("img", { name: "Pairing code" })).toBeVisible();
   return decodeShownCode(page);
 }
@@ -237,9 +252,10 @@ test("a fresh Sync page visit shows a code with no passphrase; the phone scans i
   const b = await device(browser, server, true);
   await cameraFilming(b.page, text);
   await b.page.goto("/sync");
+  await openFold(b.page, "Other ways to sign in");
   await b.page.getByRole("button", { name: "Scan pairing code" }).click();
   await useAddress(b.page);
-  await expect(b.page.getByText("Saved.")).toBeVisible({ timeout: 20_000 });
+  await expect(b.page.getByText("Signed in.")).toBeVisible({ timeout: 20_000 });
   await expect(b.page.getByLabel("Sync address")).toHaveValue(ADDRESS);
   await expect(b.page.getByText(/^Last synced /)).toBeVisible({ timeout: 30_000 });
   await seesNote(b.page, STEADY_A);
@@ -259,8 +275,10 @@ test("a fresh Sync page visit shows a code with no passphrase; the phone scans i
 
   // Stop syncing on the phone removes the sync token, as on a device set up by typing.
   await b.page.getByRole("button", { name: "Hide" }).click();
-  await b.page.getByRole("button", { name: "Stop syncing on this device" }).click();
-  await expect(b.page.getByText("Sync is off on this device.")).toBeVisible();
+  // Sign out with the password seals the journal here (simple sign-in, fix round 2).
+  await b.page.getByRole("form", { name: "Sign out" }).getByLabel("Password", { exact: true }).fill(PASS);
+  await b.page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(b.page.getByText("Signed out. Sync is off and your journal is locked on this device.")).toBeVisible();
   const token = await b.page.evaluate(async () => {
     const at = (p: string): Promise<any> => import(/* @vite-ignore */ p);
     const { db } = await at("/src/data/db.ts");
@@ -283,7 +301,9 @@ test("v1 codes still work both ways: a new phone reads an older Mac's code; a ne
   // An older Mac's code is the passphrase itself; a new phone pastes it.
   const b = await device(browser, server, true);
   await b.page.goto("/sync");
+  await openFold(b.page, "Advanced");
   await b.page.getByLabel("Sync address").fill(ADDRESS);
+  await openFold(b.page, "Other ways to sign in");
   await b.page.getByLabel("Paste pairing code").fill(`esmeworld-pair:v1:${PASS}`);
   await b.page.getByRole("button", { name: "Use pairing code" }).click();
   await expect(b.page.getByText(/^Last synced /)).toBeVisible({ timeout: 30_000 });
@@ -291,7 +311,8 @@ test("v1 codes still work both ways: a new phone reads an older Mac's code; a ne
 
   // An older phone reads only v1: the new Mac still makes one from the typed passphrase.
   await a.page.goto("/sync");
-  await a.page.getByLabel("Passphrase for the pairing code").fill(PASS);
+  await openFold(a.page, "Pair a device");
+  await a.page.getByLabel("Password for the pairing code").fill(PASS);
   await a.page.getByRole("button", { name: "Show pairing code" }).click();
   await expect(a.page.getByRole("img", { name: "Pairing code" })).toBeVisible();
   expect(await decodeShownCode(a.page)).toBe(`esmeworld-pair:v1:${PASS}`);
@@ -306,13 +327,13 @@ test("a device whose passphrase was refused offers no code at all", async ({ bro
   await setUpByTyping(a.page);
   (server as unknown as { token: string }).token = await deriveToken(NEW_PASS); // the passphrase changed elsewhere
   await a.page.getByRole("button", { name: "Sync now" }).click();
-  await expect(a.page.getByText("The passphrase was not accepted. Enter it again to keep syncing.")).toBeVisible({ timeout: 30_000 });
+  await expect(a.page.getByText("Your password was not accepted. Sign in again to keep syncing.")).toBeVisible({ timeout: 30_000 });
   await expect(a.page.getByRole("button", { name: "Pair another device" })).toHaveCount(0);
-  await expect(a.page.getByLabel("Passphrase for the pairing code")).toHaveCount(0);
+  await expect(a.page.getByLabel("Password for the pairing code")).toHaveCount(0);
   await a.page.goto("/");
   await a.page.goto("/sync");
   await expect(a.page.getByRole("heading", { name: "Pair a device" })).toBeVisible();
-  await expect(a.page.getByText("The passphrase was not accepted. Enter it again to keep syncing.")).toBeVisible();
+  await expect(a.page.getByText("Your password was not accepted. Sign in again to keep syncing.")).toBeVisible();
   await expect(a.page.getByRole("button", { name: "Pair another device" })).toHaveCount(0);
   await a.context.close();
 });
@@ -341,6 +362,7 @@ test("a journal set up before the re-key update: the code sets up sync only and 
   // The phone syncs from it; its journal asks for the passphrase (nothing to open it with).
   const b = await device(browser, server, true);
   await b.page.goto("/sync");
+  await openFold(b.page, "Other ways to sign in");
   await b.page.getByLabel("Paste pairing code").fill(syncOnly);
   await b.page.getByRole("button", { name: "Use pairing code" }).click();
   await useAddress(b.page);
@@ -350,7 +372,8 @@ test("a journal set up before the re-key update: the code sets up sync only and 
 
   // On the Mac she types the passphrase once for a code: from then on its codes carry the journal.
   await a.page.getByRole("button", { name: "Hide" }).click();
-  await a.page.getByLabel("Passphrase for the pairing code").fill(PASS);
+  await openFold(a.page, "Pair a device");
+  await a.page.getByLabel("Password for the pairing code").fill(PASS);
   await a.page.getByRole("button", { name: "Show pairing code" }).click();
   await expect(a.page.getByRole("img", { name: "Pairing code" })).toBeVisible();
   expect(await decodeShownCode(a.page)).toBe(`esmeworld-pair:v1:${PASS}`);
@@ -369,7 +392,8 @@ test("a journal set up before the re-key update: the code sets up sync only and 
   expect(full).toMatch(/^esmeworld-pair:v2:[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{43}\./);
   await expect(a.page.getByText("This code sets up sync only.", { exact: false })).toHaveCount(0);
 
-  // The phone's Unlock journal takes the full code.
+  // The phone's Unlock journal takes the full code (under "Other ways to unlock").
+  await openFold(b.page, "Other ways to unlock");
   await b.page.getByLabel("Paste pairing code").fill(full);
   await b.page.getByRole("button", { name: "Use pairing code" }).click();
   await expect(b.page.getByRole("heading", { name: "Unlock journal" })).toHaveCount(0, { timeout: 30_000 });
@@ -388,11 +412,12 @@ test("after a passphrase change, the Mac's code carries the new one; the paired 
   await syncNow(a.page);
   (server as unknown as { token: string }).token = await deriveToken(NEW_PASS);
   await setUpByTyping(a.page, NEW_PASS);
-  await expect(a.page.getByRole("region", { name: "Type your old passphrase once" })).toHaveCount(0);
+  await expect(a.page.getByRole("region", { name: "Type your old password once" })).toHaveCount(0);
 
   const text = await showCodeWithoutTyping(a.page);
   const b = await device(browser, server, true);
   await b.page.goto("/sync");
+  await openFold(b.page, "Other ways to sign in");
   await b.page.getByLabel("Paste pairing code").fill(text);
   await b.page.getByRole("button", { name: "Use pairing code" }).click();
   await useAddress(b.page);
@@ -403,7 +428,7 @@ test("after a passphrase change, the Mac's code carries the new one; the paired 
   (server as unknown as { token: string }).token = await deriveToken(NEWER);
   await setUpByTyping(b.page, NEWER);
   await syncNow(b.page);
-  await expect(b.page.getByRole("region", { name: "Type your old passphrase once" })).toHaveCount(0);
+  await expect(b.page.getByRole("region", { name: "Type your old password once" })).toHaveCount(0);
   await seesNote(b.page, STEADY_A);
 
   // A third device that types only the newest passphrase opens the journal (through the phone's wrap).
@@ -433,9 +458,7 @@ test("a device that already syncs refuses a code for another address or another 
     return route.fulfill({ status: res.status, headers: { ...CORS, "content-type": "application/json" }, body: await res.text() });
   });
   await s.page.goto("/sync");
-  await s.page.getByLabel("Sync address").fill("https://elsewhere.example.test");
-  await s.page.getByLabel("Passphrase", { exact: true }).fill("fake-stranger-e2e-passphrase");
-  await s.page.getByRole("button", { name: "Save", exact: true }).click();
+  await signInOnSyncPage(s.page, "https://elsewhere.example.test", "fake-stranger-e2e-passphrase", "pretend.stranger@example.test");
   await expect(s.page.getByText(/^Last synced /)).toBeVisible({ timeout: 30_000 });
   await expect
     .poll(() => s.page.evaluate(async () => {
@@ -457,6 +480,7 @@ test("a device that already syncs refuses a code for another address or another 
   // Her Mac, given the stranger's code: refused in plain words; nothing changed, nothing sent there.
   const before = await state(a.page);
   const strangerAsked = strangerServer.syncRequests.length;
+  await openFold(a.page, "Pair a device");
   await a.page.getByLabel("Paste pairing code").fill(strangerCode);
   await a.page.getByRole("button", { name: "Use pairing code" }).click();
   await expect(a.page.getByText("That pairing code is for another sync address (https://elsewhere.example.test), so nothing was changed.")).toBeVisible();
@@ -467,6 +491,7 @@ test("a device that already syncs refuses a code for another address or another 
 
   // The stranger's device, given her code (her address, her journal): refused as well.
   const sBefore = await state(s.page);
+  await openFold(s.page, "Pair a device");
   await s.page.getByLabel("Paste pairing code").fill(mine);
   await s.page.getByRole("button", { name: "Use pairing code" }).click();
   await expect(s.page.getByText("That pairing code is for another sync address (https://sync.example.test), so nothing was changed.")).toBeVisible();
@@ -475,7 +500,7 @@ test("a device that already syncs refuses a code for another address or another 
   // Her own code on her own Mac: accepted, nothing new; her journal is still open and readable.
   await a.page.getByLabel("Paste pairing code").fill(mine);
   await a.page.getByRole("button", { name: "Use pairing code" }).click();
-  await expect(a.page.getByText("Saved.")).toBeVisible({ timeout: 20_000 });
+  await expect(a.page.getByText("Signed in.")).toBeVisible({ timeout: 20_000 });
   expect(JSON.parse(await state(a.page)).fp).toBe(JSON.parse(before).fp);
   await seesNote(a.page, STEADY_A);
   await a.context.close();

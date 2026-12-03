@@ -129,7 +129,10 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
       {again && <p role="alert">{W.signInAgain}</p>}
 
       {!signedIn ? (
-        <form aria-label="Sign in to Together" onSubmit={(e) => void signIn(e)}>
+        <form name="together" method="post" aria-label="Sign in to Together" onSubmit={(e) => void signIn(e)}>
+          {/* Its own autofill section and names (simple sign-in, fix round 1, review I4): a password
+              manager keeps the Together login apart from Esmeworld's, never filling or updating
+              one with the other. */}
           <label className="form-field">
             <span className="form-label">{W.address}</span>
             <input type="url" autoComplete="off" value={url} onChange={(e) => setUrl(e.target.value)} />
@@ -140,11 +143,17 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
           </label>
           <label className="form-field">
             <span className="form-label">{W.email}</span>
-            <input type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input type="email" name="together-email" autoComplete="section-together username" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
           <label className="form-field">
             <span className="form-label">{W.password}</span>
-            <input type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input
+              type="password"
+              name="together-password"
+              autoComplete="section-together current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </label>
           <p>{W.onlyThisDevice}</p>
           <div className="form-actions">

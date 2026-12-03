@@ -11,6 +11,8 @@ import { syncController } from "../../sync";
 import type { SyncController } from "../../sync/controller";
 import { getDeviceId } from "../../sync/engine";
 import { ScanPairingCode } from "../Pairing";
+import { HiddenUsername } from "../HiddenUsername";
+import { getAccountName } from "../../sync/account";
 import { Streak } from "../Streak";
 import { LOADING_LINE } from "./bits";
 import { DailyCheckIn } from "./DailyCheckIn";
@@ -35,32 +37,34 @@ import { RoutineDayLine } from "../together/RoutineDayLine";
 import { TOGETHER_WORDS } from "../together/wording";
 
 /** While a typed passphrase waits for sync to accept it (review C1's suggested words). */
-export const CHECKING_LINE = "Checking your passphrase with sync…";
+export const CHECKING_LINE = "Checking your password with sync…";
 /** The key check or the device id failed, or didn't answer in time (2026-11-02). */
 export const CANT_OPEN_JOURNAL = "Can't open your journal on this device right now.";
 /**
  * The stored journal key can't be read any more (in the Mac app: it was stored by a build
  * that used the macOS keychain, 2026-11-02). Shown above the passphrase field. Nothing is deleted.
  */
-export const UNLOCK_AGAIN_LINE = "Unlock your journal once more with your passphrase.";
+export const UNLOCK_AGAIN_LINE = "Unlock your journal once more with your password.";
 /**
  * Placeholder wording (Esme may reword; journal-rekey report): accurate for both passphrases
  * after a sync passphrase change (the old one always opens the journal; the new one once a
  * device where the journal is open has taken it).
  */
 export const UNLOCK_LINE =
-  "Your journal is private to you. Type your sync passphrase, or scan a pairing code, to open it on this device. If you changed the passphrase, your old one still works, and the new one works once you've typed it on a device where the journal is open.";
+  "Your journal is private to you. Type your password to open it on this device. If you changed your password, your old one still works, and the new one works once you've typed it on a device where the journal is open.";
 /** Placeholder wording (Esme may reword): a passphrase that opens neither the journal nor a wrap. */
 export const WRONG_PASSPHRASE_LINE =
-  "That passphrase doesn't open your journal. If you've just changed it, type the new one first on a device where the journal is open, or use your old one. Try again.";
+  "That password doesn't open your journal. If you've just changed it, type the new one first on a device where the journal is open, or use your old one. Try again.";
 /** Placeholder wording (Esme may reword), 2026-11-17: a v2 pairing code made without the journal. */
-export const CODE_WITHOUT_JOURNAL = "That pairing code doesn't include your journal. Type your passphrase instead.";
+export const CODE_WITHOUT_JOURNAL = "That pairing code doesn't include your journal. Type your password instead.";
 /**
  * Placeholder wording (Esme may reword), review C1: a code for another sync setup or another
  * journal key than this device's. Nothing was changed.
  */
 export const CODE_REFUSED_LINE =
-  "This device can't open your journal with that pairing code, so nothing was changed. Type your passphrase instead.";
+  "This device can't open your journal with that pairing code, so nothing was changed. Type your password instead.";
+/** Placeholder wording (Esme may reword), simple sign-in: the pairing code, folded away. */
+export const OTHER_WAYS_TO_UNLOCK = "Other ways to unlock";
 /** WebCrypto threw while reading or storing the journal key (Mac app). Nothing is deleted. */
 export const KEYCHAIN_LINE =
   "This Mac's keychain didn't let Esmeworld open your journal key. Quit and reopen Esmeworld, enter your Mac login password and choose Always Allow.";
@@ -240,13 +244,13 @@ const PROBLEMS: Record<Exclude<UnlockResult, "ok" | "checking"> | "failed" | "ke
   "code-refused": CODE_REFUSED_LINE,
   "no-sync": (
     <>
-      Set up sync on this device first, then unlock the journal here. <Link to="/sync">Sync</Link>
+      Sign in on this device first, then unlock the journal here. <Link to="/sync">Sync</Link>
     </>
   ),
   "sync-unconfirmed": (
     <>
-      That doesn't match the passphrase saved on the Sync page, and sync hasn't accepted that one yet. If it has a typo,
-      enter it again there. <Link to="/sync">Sync</Link>
+      That doesn't match the password this device signed in with, and sync hasn't accepted that one yet. If it has a
+      typo, sign in again on the Sync page. <Link to="/sync">Sync</Link>
     </>
   ),
   failed: "That didn't work. Try again.",
@@ -259,6 +263,18 @@ const PROBLEMS: Record<Exclude<UnlockResult, "ok" | "checking"> | "failed" | "ke
  */
 function UnlockJournal({ again = false }: { again?: boolean }) {
   const [passphrase, setPassphrase] = useState("");
+  // The Sign in form's username, so a password manager fills the password here too.
+  const [account, setAccount] = useState("");
+  useEffect(() => {
+    let live = true;
+    void getAccountName(db).then(
+      (n) => live && setAccount(n),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<keyof typeof PROBLEMS | null>(null);
 
@@ -315,11 +331,14 @@ function UnlockJournal({ again = false }: { again?: boolean }) {
           ? UNLOCK_AGAIN_LINE
           : UNLOCK_LINE}
       </p>
-      <form onSubmit={(e) => void submit(e)}>
+      {/* A real form posting nowhere (submit is prevented; post, so never in an address). */}
+      <form method="post" aria-label="Unlock journal" onSubmit={(e) => void submit(e)}>
+        <HiddenUsername name={account} />
         <label className="form-field">
-          <span className="form-label">Sync passphrase</span>
+          <span className="form-label">Password</span>
           <input
             type="password"
+            name="password"
             autoComplete="current-password"
             value={passphrase}
             onChange={(e) => setPassphrase(e.target.value)}
@@ -331,8 +350,11 @@ function UnlockJournal({ again = false }: { again?: boolean }) {
           </button>
         </div>
       </form>
-      <ScanPairingCode busy={busy} onCode={(code) => unlock(code.v === 1 ? code.passphrase : code)} />
       {problem && <p role="alert">{PROBLEMS[problem]}</p>}
+      <details className="signin-fold">
+        <summary>{OTHER_WAYS_TO_UNLOCK}</summary>
+        <ScanPairingCode busy={busy} onCode={(code) => unlock(code.v === 1 ? code.passphrase : code)} />
+      </details>
     </section>
   );
 }
