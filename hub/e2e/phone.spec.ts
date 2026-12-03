@@ -120,7 +120,7 @@ const ROUTES = [
   ["bin", "/bin"],
   ["backup", "/backup"],
   ["sync", "/sync"],
-  ["farm", "/farm"],
+  ["stickers", "/stickers"],
   ["reminders", "/reminders"],
 ] as const;
 
@@ -150,7 +150,7 @@ for (const width of [360, 390, 430]) {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
         // Esme's Rio is a full-window game with no phone header (Esme, 2026-11-17).
-        await expect(page.locator(name === "farm" ? ".game-screen" : ".phone-top")).toBeVisible();
+        await expect(page.locator(".phone-top")).toBeVisible();
         await page.waitForLoadState("networkidle");
         const m = await sideways(page);
         expect(m.scrollWidth).toBeLessThanOrEqual(m.innerWidth);

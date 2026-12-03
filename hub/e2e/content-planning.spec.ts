@@ -103,7 +103,7 @@ for (const width of [1280, 390]) {
       await expect(page.getByRole("list", { name: "Not posted yet" })).toContainText("Pretend late reel");
       await expect(page.getByRole("region", { name: "December review" })).toContainText("In the pipe");
       await page.getByText("Posted (1)").click();
-      await expect(page.getByRole("list", { name: "Posted" })).toContainText("Pretend posted reel");
+      await expect(page.getByRole("list", { name: "Posted", exact: true })).toContainText("Pretend posted reel");
       await noSideways(page);
       await shoot(page, `content-schedule-${width}`);
     });

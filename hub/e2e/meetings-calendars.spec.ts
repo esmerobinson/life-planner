@@ -96,7 +96,7 @@ for (const width of [1280, 390]) {
       await expect(s.getByText("Invites waiting (1)")).toHaveCount(0);
       await s.getByRole("button", { name: "Undo" }).click();
       await s.getByRole("button", { name: "Accept: Pretend sync" }).click();
-      await expect(s.getByRole("button", { name: "Pretend sync" })).toBeVisible();
+      await expect(s.getByRole("button", { name: "Pretend sync", exact: true })).toBeVisible();
       await expect(s.getByText("Invites waiting (1)")).toHaveCount(0);
       await noSideways(page);
     });
@@ -107,7 +107,7 @@ for (const width of [1280, 390]) {
       const panel = page.getByRole("complementary", { name: "Pretend sync" });
       await expect(panel.getByLabel("Starts")).toHaveValue("11:00");
       await panel.getByRole("button", { name: "Accept" }).click();
-      await expect(section(page).getByRole("button", { name: "Pretend sync" })).toBeVisible();
+      await expect(section(page).getByRole("button", { name: "Pretend sync", exact: true })).toBeVisible();
     });
 
     test("the easy add: one line with a day and a time is added; without a time the full form opens", async ({ page }) => {
