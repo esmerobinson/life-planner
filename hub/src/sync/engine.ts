@@ -21,7 +21,7 @@ import { carrySessionTicks, forgetAcceptedTicks, restampTicks } from "../data/se
 import { shownPictureIds } from "../domain/page";
 import { mergeDidPhotos } from "../domain/whatIDid";
 import { noteGoneFromSync } from "../data/photoPurge";
-import type { DidPhotos, FileRow, Item } from "../domain/types";
+import type { DidPhotos, FileRow, Goal, Item } from "../domain/types";
 import { withSyncLock } from "../data/syncGate";
 import { validFile, validGoal, validItem, validJournal } from "../data/validate";
 import { validFarm } from "../farm/state";
@@ -29,6 +29,8 @@ import { validPrefs } from "../reminders/duePrefs";
 import { validMeeting } from "../domain/meetings";
 import { retireCandidateForToken, writeAcceptedKeyWrap } from "../journal/keyStore";
 import { SYNC_TABLES, type HubDB, type SyncTable } from "../data/db";
+import { HELD_TABLES, keepRestoreCopy, readHeld, sameRow, writeHeld, type Held, type HeldTable } from "../data/restoreCopies";
+import { ticksKey } from "../data/sessionTicks";
 
 /** The deployed sync server. The Sync page offers it when no address is saved (still editable). */
 export const DEFAULT_SYNC_URL = "https://esmeworld-sync.esme-brain.workers.dev";
@@ -420,7 +422,10 @@ async function buildBatch(
   heldTables: ReadonlySet<string> = new Set(),
   only?: SyncTable,
 ) {
-  return db.transaction("rw", [...syncTables(db), db.pending], async () => {
+  return db.transaction("rw", [...syncTables(db), db.pending, db.syncMeta], async () => {
+    // To-dos and goals a Replace restored wait until this device's next full pull has settled
+    // them (bug #50, data/restoreCopies.ts): never sent over a newer copy they haven't seen.
+    const restored = await readHeld(db);
     const changes: WireChange[] = [];
     /** The pending entry's updatedAt when the request was built, per key. */
     const pendingVersions = new Map<string, number>();
@@ -431,6 +436,7 @@ async function buildBatch(
     for (const p of pending) {
       const key = keyOf(p.table, p.id);
       if (attempted.has(key) || p.stuck || heldTables.has(p.table)) continue;
+      if (restored && isHeldTable(p.table) && restored[p.table][p.id] !== undefined) continue;
       if (only && changes.length >= 1) break;
       const row = (await db.table(p.table).get(p.id)) as { updatedAt?: number } | undefined;
       if (!row) {
@@ -475,6 +481,7 @@ async function applyReply(
     let written = 0;
     /** Applied to-dos whose notes list removed photos (checked once the page is in, RM2). */
     const gone: Item[] = [];
+    const hold: Hold = { held: await readHeld(db), dirty: false };
     for (const c of reply.changes) {
       // A table only a later app version knows: never fatal, so this device keeps syncing.
       // The row waits in quarantine; after the update, retryQuarantine applies it.
@@ -483,7 +490,7 @@ async function applyReply(
         continue;
       }
       const before = c.table === "files" && c.data.status === "purged" ? ((await db.files.get(c.id)) as FileRow | undefined) : undefined;
-      if (await applyRow(db, c, reply.cursor, gone)) {
+      if (await applyRow(db, c, reply.cursor, gone, hold)) {
         written++;
         if (before && before.status !== "purged" && before.encrypted !== true && before.data && !emptied.has(c.id)) {
           emptied.set(c.id, { local: before, stamp: c.updatedAt });
@@ -494,6 +501,19 @@ async function applyReply(
     // grace period (re-review RM2: a device that hadn't seen the removal may have put one back).
     // Only when there are any: awaiting a helper that does no IndexedDB work would commit early.
     if (gone.length) await noteGoneFromSync(db, gone);
+    // The whole pull is in: every held row the server has came on one of its pages and is settled.
+    // The rest (the server never had them) are sent from now on. One the server has but this
+    // version can't read yet stays held (unsent) until an update reads it (retryQuarantine).
+    if (!reply.hasMore && hold.held) {
+      // Only a copy that came in this pull counts (fix round 1, I4): a stale quarantine row from
+      // before never keeps a row held.
+      const waiting = hold.held.quarantined ?? {};
+      for (const t of HELD_TABLES) {
+        for (const id of Object.keys(hold.held[t])) if (!waiting[t]?.[id]) delete hold.held[t][id];
+      }
+      hold.dirty = true;
+    }
+    if (hold.dirty) await writeHeld(db, hold.held);
     // Only on the last page (a page in between may hold the picture's page still in the Bin,
     // its "emptied" row on a later page), and only when needed: awaiting an async helper that
     // does no IndexedDB work would let this Dexie transaction commit early (PrematureCommitError).
@@ -527,8 +547,63 @@ async function applyReply(
  * - An old copy never replaces a newer synced local row.
  * - A row this app version cannot read goes to quarantine instead of being dropped.
  */
-async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[]): Promise<boolean> {
+async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[], hold?: Hold): Promise<boolean> {
+  // Bug #50: the server's copy of a to-do or goal a Replace restored (stamp `restored`) is here
+  // (data/restoreCopies.ts). Inline, not a helper: one more awaited async layer loses Dexie's
+  // transaction zone here (PrematureCommitError).
+  // - A copy this version can't read waits in quarantine (below) and the row stays held.
+  // - Newer than the restored stamp while she edited the row here since the Replace: the server's
+  //   row is kept exactly as it is, and hers is kept on this device as an "Older copy from your
+  //   backup" (unless it is the same). Nothing is merged and nothing of hers is sent.
+  // - Otherwise (the server's is the backup's or older, or she hasn't touched the row): the usual
+  //   rules below, so her edit over an unchanged row is sent and an untouched row takes the newer copy.
+  const restored = hold?.held && isHeldTable(c.table) ? hold.held[c.table][c.id] : undefined;
+  if (restored !== undefined && VALID_ROW[c.table]({ ...c.data, id: c.id, updatedAt: c.updatedAt })) {
+    const table = c.table as HeldTable;
+    delete hold!.held![table][c.id];
+    if (hold!.held!.quarantined?.[table]) delete hold!.held!.quarantined[table]![c.id];
+    hold!.dirty = true;
+    const mine = (await db.table(table).get(c.id)) as Item | Goal | undefined;
+    if (mine && c.updatedAt > restored && mine.updatedAt !== restored) {
+      const theirs = { ...c.data, id: c.id, updatedAt: c.updatedAt } as unknown as Item | Goal;
+      if (!sameRow(mine, theirs)) await keepRestoreCopy(db, { table, id: c.id, row: mine, from: "backup" });
+      if (table === "items") {
+        await db.syncMeta.delete(ticksKey(c.id)); // her session ticks are in the copy
+        if ((theirs as Item).didPhotosGone?.length) gone.push(theirs as Item);
+      }
+      const q = await db.quarantine.get([c.table, c.id]);
+      if (q && q.updatedAt <= c.updatedAt) await db.quarantine.delete([c.table, c.id]);
+      await db.pending.delete([c.table, c.id]);
+      await db.table(table).put(theirs);
+      return true;
+    }
+  }
   const waiting = await db.pending.get([c.table, c.id]);
+  // A held row's unreadable copy goes to quarantine whatever waits here. If she edited the row
+  // since the Replace, it stays held, unsent, marked "waiting for an app update" (shown to her);
+  // the update settles it as above, so a newer server copy wins and hers becomes a copy. There is
+  // no way to send it meanwhile (fix round 2, C1/I1). A row she never edited is released: the
+  // server's copy wins by the usual rules (rm1).
+  if (restored !== undefined && !VALID_ROW[c.table]({ ...c.data, id: c.id, updatedAt: c.updatedAt })) {
+    const t = c.table as HeldTable;
+    const mine = (await db.table(t).get(c.id)) as { updatedAt?: number } | undefined;
+    if (mine && mine.updatedAt !== restored) {
+      const flags = (hold!.held!.quarantined ??= {});
+      (flags[t] ??= {})[c.id] = true;
+    } else {
+      delete hold!.held![t][c.id];
+      if (hold!.held!.quarantined?.[t]) delete hold!.held!.quarantined[t]![c.id];
+    }
+    hold!.dirty = true;
+    const q = await db.quarantine.get([c.table, c.id]);
+    if (!q || q.updatedAt <= c.updatedAt) {
+      await db.quarantine.put({
+        table: c.table, id: c.id, updatedAt: c.updatedAt, data: c.data,
+        reason: "This version of the app cannot read it yet.", cursor,
+      });
+    }
+    return false;
+  }
   if (waiting && waiting.updatedAt >= c.updatedAt) return false;
   const local = (await db.table(c.table).get(c.id)) as { updatedAt?: number } | undefined;
   if (!waiting && typeof local?.updatedAt === "number" && local.updatedAt > c.updatedAt) return false; // stale repeat
@@ -580,6 +655,13 @@ async function applyRow(db: HubDB, c: WireChange, cursor: number, gone: Item[]):
   return true;
 }
 
+/** The rows a Replace restored, still waiting for their first full pull (bug #50); `dirty` once changed. */
+interface Hold {
+  held: Held | null;
+  dirty: boolean;
+}
+const isHeldTable = (t: string): t is HeldTable => t === "items" || t === "goals";
+
 /**
  * A picture another device emptied (its page was emptied from that device's Bin) is put back
  * here when a page on THIS device still shows it once the whole reply is applied: e.g. the
@@ -628,16 +710,21 @@ async function retryQuarantine(db: HubDB): Promise<number> {
   if ((await db.quarantine.count()) === 0) return 0;
   return applyUntracked(db, async () => {
     let written = 0;
+    const hold: Hold = { held: await readHeld(db), dirty: false };
     for (const q of await db.quarantine.toArray()) {
       if (!isSyncTable(q.table)) continue; // kept for a later version that knows the table
+      // A held row settles only against a copy from a pull after the Replace (fix round 1, I4):
+      // an older quarantine row waits, untouched, until the hold ends.
+      if (hold.held && isHeldTable(q.table) && hold.held[q.table][q.id] !== undefined && !hold.held.quarantined?.[q.table]?.[q.id]) continue;
       const row = { ...q.data, id: q.id, updatedAt: q.updatedAt };
       if (!VALID_ROW[q.table](row)) continue; // still unreadable
       await db.quarantine.delete([q.table, q.id]);
-      if (await applyRow(db, { table: q.table, id: q.id, updatedAt: q.updatedAt, data: q.data }, q.cursor, [])) {
+      if (await applyRow(db, { table: q.table, id: q.id, updatedAt: q.updatedAt, data: q.data }, q.cursor, [], hold)) {
         written++;
         if (q.fromBackup) await db.pending.put({ table: q.table, id: q.id, updatedAt: q.updatedAt });
       }
     }
+    if (hold.dirty) await writeHeld(db, hold.held);
     return written;
   });
 }
