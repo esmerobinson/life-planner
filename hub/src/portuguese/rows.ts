@@ -1,0 +1,73 @@
+/**
+ * The Portuguese reader's synced rows. They live in the `prefs` table under a `pt:` id prefix
+ * (no Dexie version bump); `validPrefs` routes them here, on sync and on local writes.
+ */
+import { isValidISODate } from "../domain/dates";
+import type { ISODate } from "../domain/types";
+
+export const PT_PREFIX = "pt:";
+
+export const PT_CARD_KINDS = ["vocab", "phrase", "grammar", "conjugation"] as const;
+export type PtCardKind = (typeof PT_CARD_KINDS)[number];
+
+const MAX_QUOTE = 500;
+const MAX_NOTE = 1000;
+const MAX_REF = 256;
+const MAX_FINISHED = 1000;
+
+export interface PtProgressRow { id: "pt:progress"; lastFinished: number; updatedAt?: number }
+export interface PtDayRow { id: `pt:day:${ISODate}`; date: ISODate; finished: number[]; cardsDone: boolean; tickedByReader: boolean; updatedAt?: number }
+export interface PtCardRow {
+  id: `pt:card:${string}`;
+  kind: PtCardKind;
+  /** Entry key, grammar id, or phrase anchor text. */
+  ref: string;
+  chapter: number;
+  para: number;
+  quote?: string;
+  savedAt: number;
+  removed?: boolean;
+  /** Opaque in phase 1. */
+  srs?: unknown;
+  updatedAt?: number;
+}
+export interface PtLinkRow { id: "pt:link"; habitId: string | null; suggested?: boolean; updatedAt?: number }
+export interface PtFlagRow { id: `pt:flag:${string}`; ref: string; chapter: number; para: number; note: string; at: number; updatedAt?: number }
+export type PtRow = PtProgressRow | PtDayRow | PtCardRow | PtLinkRow | PtFlagRow;
+
+/** Deterministic, so saving the same card twice is one row. */
+export const cardId = (kind: PtCardKind, ref: string): `pt:card:${string}` => `${PT_PREFIX}card:${kind}:${ref}`;
+
+export const isPtRowId = (id: unknown): boolean => typeof id === "string" && id.startsWith(PT_PREFIX);
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const nat = (v: unknown): v is number => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
+const optStamp = (v: unknown) => v === undefined || nat(v);
+const str = (v: unknown, max: number): v is string => typeof v === "string" && v.length <= max;
+const ref = (v: unknown): v is string => typeof v === "string" && v !== "" && v.length <= MAX_REF;
+
+/** One `pt:` row is valid. */
+export function validPtRow(r: unknown): r is PtRow {
+  if (!isObj(r) || typeof r.id !== "string" || !optStamp(r.updatedAt)) return false;
+  const id = r.id;
+  if (id === "pt:progress") return nat(r.lastFinished);
+  if (id === "pt:link") {
+    return (r.habitId === null || (typeof r.habitId === "string" && r.habitId !== "" && r.habitId.length <= 128)) &&
+      (r.suggested === undefined || typeof r.suggested === "boolean");
+  }
+  if (id.startsWith("pt:day:")) {
+    return typeof r.date === "string" && isValidISODate(r.date) && id === `pt:day:${r.date}` &&
+      Array.isArray(r.finished) && r.finished.length <= MAX_FINISHED && r.finished.every(nat) &&
+      typeof r.cardsDone === "boolean" && typeof r.tickedByReader === "boolean";
+  }
+  if (id.startsWith("pt:card:")) {
+    return (PT_CARD_KINDS as readonly unknown[]).includes(r.kind) && ref(r.ref) && id === cardId(r.kind as PtCardKind, r.ref) &&
+      nat(r.chapter) && nat(r.para) && nat(r.savedAt) &&
+      (r.quote === undefined || str(r.quote, MAX_QUOTE)) &&
+      (r.removed === undefined || typeof r.removed === "boolean");
+  }
+  if (id.startsWith("pt:flag:")) {
+    return ref(r.ref) && nat(r.chapter) && nat(r.para) && str(r.note, MAX_NOTE) && nat(r.at);
+  }
+  return false;
+}
