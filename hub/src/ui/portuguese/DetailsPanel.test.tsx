@@ -135,7 +135,7 @@ describe("<DetailsPanel> word", () => {
 
   it("an entry that fails to load shows the calm message", async () => {
     setup(pick({ key: "nope#nothing", text: "nope", why: undefined }));
-    expect(await screen.findByText("We couldn't load this word. It's been noted.")).toBeTruthy();
+    expect(await screen.findByText("We couldn't load this word.")).toBeTruthy();
   });
 });
 

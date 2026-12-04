@@ -252,6 +252,19 @@ describe("<PortuguesePage> laptop width (details beside the reader, or in the sh
     expect(screen.queryByRole("button", { name: "Grammar in this chapter" })).toBeNull();
   });
 
+  it("a word picked while the panel is inline does not pop the sheet open when the page later narrows", async () => {
+    mockResizeObserver();
+    await db.prefs.put(done(1));
+    renderAt();
+    await screen.findAllByRole("button", { name: "porém" });
+    report(900);
+    fireEvent.click(screen.getAllByRole("button", { name: "porém" })[0]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    report(600);
+    expect(await screen.findByRole("button", { name: "Grammar in this chapter" })).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("without ResizeObserver (jsdom) it stays side by side", async () => {
     await db.prefs.put(done(1));
     renderAt();

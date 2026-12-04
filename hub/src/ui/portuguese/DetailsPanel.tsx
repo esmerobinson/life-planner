@@ -77,7 +77,7 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
   if (loaded.state === "failed")
     return (
       <>
-        <div>We couldn't load this word. It's been noted.</div>
+        <div>We couldn't load this word.</div>
         {back}
       </>
     );

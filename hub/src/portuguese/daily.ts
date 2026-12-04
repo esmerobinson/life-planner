@@ -25,7 +25,7 @@ export function dayDone(finishedToday: number, cardsDone: boolean, dueCount: num
 }
 
 /**
- * Calendar days (by each row's own date) she finished a chapter and her cards.
+ * Calendar days (by each row's own date) she finished a chapter (reading only; her cards are not counted here).
  * A row carries no due count, so this is the reading half only (dayDone with none due); callers apply cards. A set, so many chapters in a day count once.
  */
 export function readerDoneDays(done: PtDoneRow[]): Set<ISODate> {
