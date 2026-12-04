@@ -1,0 +1,87 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/* The Portuguese reader (/portuguese) end to end, at computer and phone width: open the fixture
+   chapter 2, tap a word, save it, collapse the folder, reload, finish the chapter and see the
+   linked habit ticked on Home. Public-domain fixture text and a fictional habit only. Set
+   SHOTS_DIR to save screenshots. */
+
+async function shoot(page: Page, name: string) {
+  const dir = process.env.SHOTS_DIR;
+  if (dir) await page.screenshot({ path: `${dir}/${name}.png` });
+}
+
+async function noSideways(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+}
+
+/** A "Portuguese" habit (5 a week, which the page links to by its name) and chapter 1 finished. */
+async function seed(page: Page) {
+  await page.goto("/");
+  await expect(page.getByText("Nothing planned for today.").first()).toBeVisible();
+  await page.evaluate(async () => {
+    const at = (path: string): Promise<any> => import(/* @vite-ignore */ path);
+    const repo = await at("/src/data/repo.ts");
+    const { db } = await at("/src/data/db.ts");
+    await repo.createItem(
+      { kind: "task", title: "Portuguese", areaId: "mind", priority: 2, recur: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], perWeek: 5 },
+      "2026-11-01",
+    );
+    await db.prefs.put({ id: "pt:done:1", n: 1, date: "2026-12-02" });
+  });
+}
+
+for (const width of [1280, 390]) {
+  test.describe(`portuguese reader at ${width}px`, () => {
+    test.use({ viewport: { width, height: width === 390 ? 844 : 900 } });
+
+    test("tap, save, collapse, reload, finish, and the habit is ticked on Home", async ({ page }) => {
+      await seed(page);
+      await page.goto("/portuguese");
+      await expect(page.getByText("Chapter 2 of")).toBeVisible();
+
+      // tap a word: the panel (or sheet) explains it
+      await page.getByRole("button", { name: "põem", exact: true }).first().click();
+      await expect(page.getByText("Why this form here").first()).toBeVisible();
+      await noSideways(page);
+      await shoot(page, `portuguese-word-${width}`);
+
+      // save "vexa": the Vocab count shows 1
+      if (width === 390) await page.getByRole("button", { name: "Close" }).first().click().catch(() => {});
+      await page.getByRole("button", { name: "vexa", exact: true }).first().click();
+      await page.getByRole("button", { name: "Save to Vocab" }).click();
+      await expect(page.getByRole("button", { name: "Saved ✓" })).toBeVisible();
+      const vocab = page.getByRole("navigation", { name: "Portuguese folder" }).getByRole("link", { name: /Vocab/ });
+      await expect(vocab).toContainText("1");
+
+      // collapse the folder (computer width; the phone folder is a row of tabs)
+      if (width === 1280) {
+        await page.getByRole("button", { name: "Collapse the Portuguese folder" }).click();
+        await expect(page.getByRole("button", { name: "Expand the Portuguese folder" })).toBeVisible();
+      }
+
+      // reload: still saved, still collapsed, reading position restored
+      const pos = await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.2"));
+      await page.reload();
+      await expect(page.getByText("Chapter 2 of")).toBeVisible();
+      if (width === 1280) {
+        await expect(page.getByRole("button", { name: "Expand the Portuguese folder" })).toBeVisible();
+        await expect(page.getByRole("link", { name: /^Vocab, 1/ })).toBeVisible();
+      } else {
+        await expect(page.getByRole("navigation", { name: "Portuguese folder" }).getByRole("link", { name: /Vocab/ })).toContainText("1");
+      }
+      expect(await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.2"))).toBe(pos);
+      await shoot(page, `portuguese-reloaded-${width}`);
+
+      // scroll to the end and finish
+      const finish = page.getByRole("button", { name: "Finished chapter" });
+      await page.locator(".pt-para").last().scrollIntoViewIfNeeded();
+      await finish.scrollIntoViewIfNeeded();
+      await finish.click();
+      await expect(page.getByRole("button", { name: "Finished ✓" })).toBeVisible();
+
+      // Home: the habit is ticked
+      await page.goto("/");
+      await expect(page.getByRole("checkbox", { name: "Done: Portuguese" }).first()).toBeChecked();
+    });
+  });
+}
