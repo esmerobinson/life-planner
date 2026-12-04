@@ -20,7 +20,7 @@ export interface GrammarCardProps {
   point: GrammarPoint;
   here: Here;
   saved: boolean;
-  onSave: () => void;
+  onSave: () => void | Promise<unknown>;
 }
 
 export function GrammarCard({ point, here, saved, onSave }: GrammarCardProps) {
@@ -41,7 +41,7 @@ export function GrammarCard({ point, here, saved, onSave }: GrammarCardProps) {
           <div>{point.build.intro}</div>
           <div className="pt-table">
             {point.build.rows.map(([a, b], i) => (
-              <div key={i} style={{ display: "contents" }}>
+              <div key={i} className="pt-row">
                 <div className="pt-cell pt-cell-b">{a}</div>
                 <div className="pt-cell">{b}</div>
               </div>

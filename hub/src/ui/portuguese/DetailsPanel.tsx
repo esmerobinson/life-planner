@@ -9,6 +9,7 @@ import {
 } from "../../portuguese/content";
 import { cardId, type PtCardKind, type PtCardRow } from "../../portuguese/rows";
 import { flagEntry, saveCard, unsaveCard } from "../../data/portugueseRepo";
+import { DATA_ERROR, useSaveError } from "../messages";
 import { GrammarCard } from "./GrammarCard";
 import type { Pick } from "./Reader";
 
@@ -44,6 +45,7 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
   const [loaded, setLoaded] = useState<Loaded>({ state: "loading" });
   const [flagging, setFlagging] = useState(false);
   const [note, setNote] = useState("");
+  const { attempt, saveError } = useSaveError();
 
   useEffect(() => {
     let live = true;
@@ -79,7 +81,13 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
         {back}
       </>
     );
-  if (loaded.state === "loading") return <div className="pt-muted">Loading…</div>;
+  if (loaded.state === "loading")
+    return (
+      <>
+        <div className="pt-muted">Loading…</div>
+        {back}
+      </>
+    );
 
   const { entry, occ } = loaded;
   const why = pick.why ? chapter.why[pick.why] : undefined;
@@ -89,7 +97,7 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
   const here = occ.filter(([c]) => c <= unlockedUpTo);
   const later = occ.length - here.length;
   const toggle = (kind: PtCardKind, on: boolean) =>
-    on ? unsaveCard(kind, pick.key) : saveCard(kind, pick.key, chapter.n, pick.para, pick.text);
+    attempt(() => (on ? unsaveCard(kind, pick.key) : saveCard(kind, pick.key, chapter.n, pick.para, pick.text)));
 
   const kindLabel = { verb: "VERB", word: "WORD", common: "COMMON WORD", name: "NAME", phrase: "TURN OF PHRASE" }[entry.kind];
 
@@ -126,7 +134,7 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
         <div className="pt-box pt-box-b pt-col">
           <div>
             <b>This line in Brazilian Portuguese today</b>
-            <div style={{ fontStyle: "italic" }}>{entry.modern.line}</div>
+            <div className="pt-italic">{entry.modern.line}</div>
           </div>
           <div>
             <b>How it works</b>
@@ -146,14 +154,17 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
           )}
         </div>
       )}
-      <div className="pt-appears">
-        <b>Appears in</b> · {here.map(([c, p]) => `ch ${c} ¶${p + 1}`).join(" · ")}
-        {later > 0 && (
-          <div className="pt-muted">
-            …and {later} more {later === 1 ? "time" : "times"} later in the book
-          </div>
-        )}
-      </div>
+      {occ.length > 0 && (
+        <div className="pt-appears">
+          <b>Appears in</b>
+          {here.length > 0 && <> · {here.map(([c, p]) => `ch ${c} ¶${p + 1}`).join(" · ")}</>}
+          {later > 0 && (
+            <div className="pt-muted">
+              …and {later} more {later === 1 ? "time" : "times"} later in the book
+            </div>
+          )}
+        </div>
+      )}
       <div className="pt-actions">
         <button className="pt-pill pt-pill-save" onClick={() => toggle(saveKind, saved)}>
           {saved ? "Saved ✓" : saveKind === "phrase" ? "Save to Turns of phrase" : "Save to Vocab"}
@@ -167,16 +178,19 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
           This looks wrong
         </button>
       </div>
+      {saveError && <p className="form-message">{saveError}</p>}
       {flagging && (
         <div className="pt-col">
-          <textarea className="pt-note" aria-label="What looks wrong?" value={note} onChange={(e) => setNote(e.target.value)} />
+          <textarea aria-label="What looks wrong?" value={note} onChange={(e) => setNote(e.target.value)} />
           <div className="pt-actions">
             <button
               className="pt-pill pt-pill-save"
               onClick={async () => {
-                await flagEntry(pick.key, chapter.n, pick.para, note.trim());
-                setFlagging(false);
-                setNote("");
+                const ok = await attempt(() => flagEntry(pick.key, chapter.n, pick.para, note.trim()));
+                if (ok) {
+                  setFlagging(false);
+                  setNote("");
+                }
               }}
             >
               Save note
@@ -194,11 +208,16 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
 
 function Grammar({ chapter, cards }: { chapter: Chapter; cards: PtCardRow[] }) {
   const [points, setPoints] = useState<Record<string, GrammarPoint> | null>(null);
+  const [failed, setFailed] = useState(false);
+  const { attempt, saveError } = useSaveError();
   useEffect(() => {
     let live = true;
     loadGrammar()
       .then((g) => live && setPoints(g))
-      .catch((e) => console.warn("[portuguese] could not load grammar", e));
+      .catch((e) => {
+        console.warn("[portuguese] could not load grammar", e);
+        if (live) setFailed(true);
+      });
     return () => {
       live = false;
     };
@@ -206,6 +225,8 @@ function Grammar({ chapter, cards }: { chapter: Chapter; cards: PtCardRow[] }) {
   return (
     <>
       <div className="pt-d-head">Grammar in this chapter</div>
+      {failed && <p className="form-message">{DATA_ERROR}</p>}
+      {saveError && <p className="form-message">{saveError}</p>}
       {points &&
         chapter.grammar.map((g) => {
           const point = points[g.id];
@@ -217,7 +238,7 @@ function Grammar({ chapter, cards }: { chapter: Chapter; cards: PtCardRow[] }) {
               point={point}
               here={g.here}
               saved={saved}
-              onSave={() => (saved ? unsaveCard("grammar", g.id) : saveCard("grammar", g.id, chapter.n, 0, undefined))}
+              onSave={() => attempt(() => (saved ? unsaveCard("grammar", g.id) : saveCard("grammar", g.id, chapter.n, 0, undefined)))}
             />
           );
         })}
