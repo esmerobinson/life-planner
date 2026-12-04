@@ -83,6 +83,13 @@ async function translate(chapter: Chapter, p: Picked): Promise<TranslateResult |
 export function SelectionTranslate({ root, chapter, onShow }: SelectionTranslateProps) {
   const [state, setState] = useState<{ pick: Picked; top: number; left: number } | null>(null);
   const pressing = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   useEffect(() => {
     const read = () => {
       const sel = document.getSelection();
@@ -97,7 +104,9 @@ export function SelectionTranslate({ root, chapter, onShow }: SelectionTranslate
       // (A test browser without layout has no boxes: the pill still shows.)
       const rects = typeof range.getClientRects === "function" ? range.getClientRects() : [];
       const box = rects.length ? rects[rects.length - 1]! : typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect() : { bottom: 0, left: 0 };
-      setState({ pick, top: box.bottom + 6, left: Math.max(8, Math.min(box.left, window.innerWidth - 140)) });
+      const top = box.bottom + 6;
+      const left = Math.max(8, Math.min(box.left, window.innerWidth - 140));
+      setState((s) => (s && s.top === top && s.left === left && s.pick.para === pick.para && s.pick.start === pick.start && s.pick.end === pick.end ? s : { pick, top, left }));
     };
     document.addEventListener("selectionchange", read);
     window.addEventListener("scroll", read, true);
@@ -129,7 +138,7 @@ export function SelectionTranslate({ root, chapter, onShow }: SelectionTranslate
         setState(null);
         document.getSelection()?.removeAllRanges();
         const r = await translate(chapter, pick);
-        if (r) onShow(r);
+        if (r && mounted.current) onShow(r);
       }}
     >
       Translate
