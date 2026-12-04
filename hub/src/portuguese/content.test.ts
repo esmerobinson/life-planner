@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import aliases from "./content/aliases.json";
-import { BOOK, loadChapter, loadEntry, loadGrammar, occurrencesOf } from "./content";
+import { BOOK, cachedLoad, loadChapter, loadEntry, loadGrammar, occurrencesOf } from "./content";
 
 describe("portuguese content loader", () => {
   it("loads the annotated chapter", async () => {
@@ -62,5 +62,18 @@ describe("portuguese content loader", () => {
     expect(occ).toEqual([[2, 1]]);
     expect(await occurrencesOf("nope#x")).toEqual([]);
     expect(BOOK).toEqual({ chapters: 148, pages: 308, annotated: [2] });
+  });
+});
+
+describe("cachedLoad", () => {
+  it("drops a rejected load so the next attempt retries, and keeps a good one", async () => {
+    const cache = new Map<string, Promise<string>>();
+    let calls = 0;
+    const load = () => (++calls === 1 ? Promise.reject(new Error("offline")) : Promise.resolve("ok"));
+    await expect(cachedLoad(cache, "k", load)).rejects.toThrow("offline");
+    await Promise.resolve();
+    expect(await cachedLoad(cache, "k", load)).toBe("ok");
+    expect(await cachedLoad(cache, "k", load)).toBe("ok");
+    expect(calls).toBe(2);
   });
 });

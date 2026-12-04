@@ -45,11 +45,16 @@ for (const width of [1280, 390]) {
       await noSideways(page);
       await shoot(page, `portuguese-word-${width}`);
 
+      // the details open in a sheet at both widths here (the folder is open at computer width): close it
+      await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+
       // save "vexa": the Vocab count shows 1
-      if (width === 390) await page.getByRole("button", { name: "Close" }).first().click().catch(() => {});
       await page.getByRole("button", { name: "vexa", exact: true }).first().click();
       await page.getByRole("button", { name: "Save to Vocab" }).click();
       await expect(page.getByRole("button", { name: "Saved ✓" })).toBeVisible();
+      await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
       const vocab = page.getByRole("navigation", { name: "Portuguese folder" }).getByRole("link", { name: /Vocab/ });
       await expect(vocab).toContainText("1");
 

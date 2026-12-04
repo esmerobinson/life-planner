@@ -98,6 +98,11 @@ export function PortuguesePage() {
     setSheet(false);
   }, [n]);
 
+  // the sheet is only ever open while it is in use: switching between inline and sheet starts it closed
+  useEffect(() => {
+    setSheet(false);
+  }, [inSheet]);
+
   const cards = pt?.cards ?? [];
   const finished = n !== null && !!pt?.done.some((d) => d.n === n && !d.removed);
   const notYet = n !== null && !loading && !chapter && !BOOK.annotated.includes(n);
@@ -144,7 +149,7 @@ export function PortuguesePage() {
             onPick={(p) => {
               setTranslation(null);
               setPick(p);
-              setSheet(true);
+              setSheet(inSheet);
             }}
             onFinished={() => void attempt(() => finishChapter(chapter.n))}
             finished={finished}
@@ -156,7 +161,7 @@ export function PortuguesePage() {
             onShow={(r) => {
               setPick(null);
               setTranslation(r);
-              setSheet(true);
+              setSheet(inSheet);
             }}
           />
           {saveError && <p className="form-message">{saveError}</p>}

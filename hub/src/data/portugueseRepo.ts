@@ -125,6 +125,7 @@ export async function syncHabitTick(today: ISODate): Promise<void> {
     const finishedToday = (await db.prefs.where("id").startsWith("pt:done:").toArray() as PtDoneRow[])
       .filter((r) => !r.removed && r.date === today).length;
     const day = (await db.prefs.get(dayId(today))) as PtDayRow | undefined;
+    // PHASE 2: pass the real cardsDone and dueCount
     const done = dayDone(finishedToday, true, 0); // phase 1 has no cards due
     const ticked = !!habit.doneDates?.includes(today);
     if (done && !ticked) {

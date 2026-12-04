@@ -69,14 +69,20 @@ const dictionaryFiles = import.meta.glob<Record<string, Entry>>("./content/dicti
 const chapterCache = new Map<number, Promise<Chapter | null>>();
 const dictionaryCache = new Map<string, Promise<Record<string, Entry> | null>>();
 
-export function loadChapter(n: number): Promise<Chapter | null> {
-  let hit = chapterCache.get(n);
+/** Cache a load by key; a rejected load is dropped so the next attempt retries. */
+export function cachedLoad<K, V>(cache: Map<K, Promise<V>>, key: K, load: () => Promise<V>): Promise<V> {
+  let hit = cache.get(key);
   if (!hit) {
-    const load = chapterFiles[`./content/chapters/${String(n).padStart(3, "0")}.json`];
-    hit = load ? load() : Promise.resolve(null);
-    chapterCache.set(n, hit);
+    hit = load();
+    cache.set(key, hit);
+    hit.catch(() => cache.delete(key));
   }
   return hit;
+}
+
+export function loadChapter(n: number): Promise<Chapter | null> {
+  const load = chapterFiles[`./content/chapters/${String(n).padStart(3, "0")}.json`];
+  return cachedLoad(chapterCache, n, () => (load ? load() : Promise.resolve(null)));
 }
 
 /** Dictionary chunk of a key: its first letter, lower-cased, accents stripped; anything else is common. */
@@ -86,13 +92,8 @@ export function dictionaryChunk(key: string): string {
 }
 
 function loadDictionary(chunk: string): Promise<Record<string, Entry> | null> {
-  let hit = dictionaryCache.get(chunk);
-  if (!hit) {
-    const load = dictionaryFiles[`./content/dictionary/${chunk}.json`];
-    hit = load ? load() : Promise.resolve(null);
-    dictionaryCache.set(chunk, hit);
-  }
-  return hit;
+  const load = dictionaryFiles[`./content/dictionary/${chunk}.json`];
+  return cachedLoad(dictionaryCache, chunk, () => (load ? load() : Promise.resolve(null)));
 }
 
 const aliases = aliasesJson as Record<string, string>;
