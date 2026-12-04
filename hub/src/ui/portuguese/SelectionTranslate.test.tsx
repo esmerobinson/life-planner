@@ -155,6 +155,35 @@ describe("<TranslationCard>", () => {
     expect(screen.getByRole("button", { name: "Save to Turns of phrase" })).toBeTruthy();
   });
 
+  it("a quote over 500 characters still shows, but cannot be saved", () => {
+    render(<TranslationCard result={{ ...result, quote: "x".repeat(501) }} chapter={2} cards={[]} onClear={() => {}} />);
+    expect((screen.getByRole("button", { name: "Save to Turns of phrase" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByText("Too long to save. Select a shorter phrase to keep it.").className).toContain("pt-muted");
+  });
+
+  it("a phrase shows its gloss first, then the other selected words", async () => {
+    render(
+      <TranslationCard result={{ ...result, phraseKey: "de-espaço-a-espaço#phrase", words: [{ text: "grandes", gloss: "large" }] }} chapter={2} cards={[]} onClear={() => {}} />,
+    );
+    const g = (await loadEntry("de-espaço-a-espaço#phrase"))!.gloss;
+    expect(await screen.findByText(g)).toBeTruthy();
+    expect(screen.getByText("grandes").tagName).toBe("B");
+  });
+
+  it("no words with entries: English only, no empty list", () => {
+    const { container } = render(<TranslationCard result={{ ...result, words: [] }} chapter={2} cards={[]} onClear={() => {}} />);
+    expect(container.querySelector("ul")).toBeNull();
+    expect(screen.getByText("Whole sentence.")).toBeTruthy();
+  });
+
+  it("clicking Saved unsaves, like the details panel; it never saves again", async () => {
+    const row = { id: cardId("phrase", "grandes pássaros"), kind: "phrase", ref: "grandes pássaros", chapter: 2, para: 1, savedAt: 1 } as PtCardRow;
+    render(<TranslationCard result={result} chapter={2} cards={[row]} onClear={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Saved ✓" }));
+    await waitFor(() => expect(repo.unsaveCard).toHaveBeenCalledWith("phrase", "grandes pássaros"));
+    expect(repo.saveCard).not.toHaveBeenCalled();
+  });
+
   it("a failed save shows the calm message and the label stays", async () => {
     vi.mocked(repo.saveCard).mockRejectedValueOnce(new Error("x"));
     render(<TranslationCard result={result} chapter={2} cards={[]} onClear={() => {}} />);

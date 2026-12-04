@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { loadEntry } from "../../portuguese/content";
-import { cardId, type PtCardRow } from "../../portuguese/rows";
-import { saveCard } from "../../data/portugueseRepo";
+import { cardId, MAX_QUOTE, type PtCardRow } from "../../portuguese/rows";
+import { saveCard, unsaveCard } from "../../data/portugueseRepo";
 import { useSaveError } from "../messages";
 import type { TranslateResult } from "./SelectionTranslate";
 
@@ -30,15 +30,15 @@ export function TranslationCard({ result, chapter, cards, onClear }: Translation
   }, [result.phraseKey]);
 
   const id = cardId("phrase", result.quote);
+  const tooLong = result.quote.length > MAX_QUOTE;
   const saved = cards.some((c) => c.id === id && !c.removed);
 
   return (
     <aside className="pt-details" aria-label="Translation">
       <div className="pt-label">TRANSLATION</div>
       <div className="pt-d-word">{result.quote}</div>
-      {result.phraseKey ? (
-        phraseGloss && <div className="pt-d-gloss">{phraseGloss}</div>
-      ) : (
+      {result.phraseKey && phraseGloss && <div className="pt-d-gloss">{phraseGloss}</div>}
+      {result.words.length > 0 && (
         <ul className="pt-bullets">
           {result.words.map((w, i) => (
             <li key={i}>
@@ -52,11 +52,17 @@ export function TranslationCard({ result, chapter, cards, onClear }: Translation
       <div className="pt-actions">
         <button
           className="pt-pill pt-pill-save"
-          onClick={() => attempt(() => saveCard("phrase", result.quote, chapter, result.para, result.quote))}
+          disabled={tooLong}
+          onClick={() =>
+            attempt(() =>
+              saved ? unsaveCard("phrase", result.quote) : saveCard("phrase", result.quote, chapter, result.para, result.quote),
+            )
+          }
         >
           {saved ? "Saved ✓" : "Save to Turns of phrase"}
         </button>
       </div>
+      {tooLong && <div className="pt-muted">Too long to save. Select a shorter phrase to keep it.</div>}
       {saveError && <p className="form-message">{saveError}</p>}
       <button className="pt-link pt-muted" onClick={onClear}>
         ← Grammar in this chapter
