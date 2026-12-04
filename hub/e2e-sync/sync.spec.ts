@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { decodeQR } from "qr/decode.js";
+import { openFold, signInOnSyncPage } from "../e2e/helpers";
 // The same throwaway values as e2e-sync/server.mjs (obviously fake, local server only).
 const E2E_PASSPHRASE = "e2e-fake-passphrase-not-real-0000";
 const E2E_SYNC_PORT = Number(process.env.E2E_SYNC_PORT ?? 8790);
@@ -55,11 +56,12 @@ const summary = async (page: Page) =>
 
 async function setUpSync(page: Page) {
   await page.goto("/sync");
-  await page.getByLabel("Sync address").fill(SYNC_URL);
-  await page.getByLabel("Passphrase", { exact: true }).fill(E2E_PASSPHRASE);
-  await page.getByRole("button", { name: "Save" }).click();
+  await signInOnSyncPage(page, SYNC_URL, E2E_PASSPHRASE); // waits for the Sign in form to go
   await expect(page.getByText(/^Last synced /)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByLabel("Passphrase", { exact: true })).toHaveValue("");
+  // Signed in: the signed-in view replaced the Sign in form (its own Password fields, for Sign
+  // out and Advanced, are expected; the old check for "no Password field" was the spec's bug).
+  await expect(page.getByRole("form", { name: "Sign in", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("form", { name: "Sign out" })).toBeVisible();
 }
 
 /** Presses Sync now and waits until this device has nothing left to send. */
@@ -330,7 +332,7 @@ async function openNotes(page: Page) {
   const notes = page.getByRole("region", { name: "Notes to myself" });
   await expect(unlock.or(notes.getByRole("button", { name: "+ My own thought" }))).toBeVisible({ timeout: 30_000 });
   if (await unlock.isVisible()) {
-    await page.getByLabel("Sync passphrase").fill(E2E_PASSPHRASE);
+    await page.getByLabel("Password", { exact: true }).fill(E2E_PASSPHRASE);
     await page.getByRole("button", { name: "Unlock" }).click();
   }
   return notes;
@@ -358,6 +360,7 @@ test("pairing with no passphrase: a code from a fresh Sync page sets up another 
 
   await a.goto("/");
   await a.goto("/sync");
+  await openFold(a, "Pair a device");
   await a.getByRole("button", { name: "Pair another device" }).click();
   await expect(a.getByRole("img", { name: "Pairing code" })).toBeVisible();
   const code = await shownCode(a);
@@ -368,7 +371,9 @@ test("pairing with no passphrase: a code from a fresh Sync page sets up another 
   await b.goto("/sync");
   // A production build takes a plain-http address from a code only when she typed it herself
   // (review M3), and a new device asks before using an address other than the usual one (C1).
+  await openFold(b, "Advanced");
   await b.getByLabel("Sync address").fill(SYNC_URL);
+  await openFold(b, "Other ways to sign in");
   await b.getByLabel("Paste pairing code").fill(code);
   await b.getByRole("button", { name: "Use pairing code" }).click();
   const ask = b.getByRole("group", { name: "Sync address in the code" });

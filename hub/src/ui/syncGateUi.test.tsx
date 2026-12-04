@@ -1,7 +1,9 @@
+import { MemoryRouter } from "react-router-dom";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { db } from "../data/db";
 import { REPLACE_OFF_WHILE_SYNCING, WAITING_FIRST_SYNC } from "../data/syncGate";
+import { REPLACE_HOW } from "./BackupPage";
 import { syncController } from "../sync";
 import { BackupPage } from "./BackupPage";
 import { ImportPanel } from "./ImportPanel";
@@ -28,18 +30,21 @@ async function syncOn(firstPullDone: boolean) {
 describe("Backup page while sync is on", () => {
   it("before the first sync finishes: Merge is off and says why; Replace is off and says why", async () => {
     await syncOn(false);
-    render(<BackupPage today="2026-10-28" />);
+    render(<MemoryRouter><BackupPage today="2026-10-28" /></MemoryRouter>);
     expect((await screen.findAllByText(WAITING_FIRST_SYNC)).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "Merge" })).toBeDisabled();
-    expect(screen.getByText(REPLACE_OFF_WHILE_SYNCING)).toBeInTheDocument();
+    expect(screen.getByText(REPLACE_OFF_WHILE_SYNCING, { exact: false })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Replace everything" })).toBeDisabled();
+    // Where to turn it back on, with a link (simple sign-in, fix round 3).
+    expect(screen.getByText(REPLACE_HOW, { exact: false })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sync" })).toHaveAttribute("href", "/sync");
   });
 
   it("after the first sync: Merge works, Replace stays off", async () => {
     const user = userEvent.setup();
     await syncOn(true);
-    render(<BackupPage today="2026-10-28" />);
-    expect(await screen.findByText(REPLACE_OFF_WHILE_SYNCING)).toBeInTheDocument();
+    render(<MemoryRouter><BackupPage today="2026-10-28" /></MemoryRouter>);
+    expect(await screen.findByText(REPLACE_OFF_WHILE_SYNCING, { exact: false })).toBeInTheDocument();
     expect(screen.queryByText(WAITING_FIRST_SYNC)).toBeNull();
     const file = new File([JSON.stringify({ app: "life-hub", schema: 1, exportedOn: "2026-10-28", items: [
       { id: "n", kind: "task", title: "From file", links: [], areaId: "art", priority: 2, status: "open", createdAt: "2026-10-01", touchedAt: "2026-10-01" },
@@ -50,10 +55,10 @@ describe("Backup page while sync is on", () => {
   });
 
   it("with sync off, nothing is disabled", async () => {
-    render(<BackupPage today="2026-10-28" />);
+    render(<MemoryRouter><BackupPage today="2026-10-28" /></MemoryRouter>);
     await act(() => syncController.reload());
     expect(screen.getByRole("radio", { name: "Replace everything" })).toBeEnabled();
-    expect(screen.queryByText(REPLACE_OFF_WHILE_SYNCING)).toBeNull();
+    expect(screen.queryByText(REPLACE_OFF_WHILE_SYNCING, { exact: false })).toBeNull();
   });
 });
 

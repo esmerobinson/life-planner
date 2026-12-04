@@ -51,10 +51,11 @@ test("an existing v1 database upgrades with every row kept, stamped and pending"
   expect(stored.pending).toHaveLength(2);
 });
 
-test("the Sync page is reachable from the sidebar and keeps the passphrase out of view", async ({ page }) => {
+test("the Sync page is reachable from the sidebar and keeps the password out of view", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Sync" }).click();
-  await expect(page.getByRole("heading", { name: "Sync" })).toBeVisible();
-  await expect(page.getByLabel("Passphrase")).toHaveAttribute("type", "password");
-  await expect(page.getByText("Sync is off on this device.")).toBeVisible();
+  // Not signed in on this device (simple sign-in): the page is the Sign in form.
+  await expect(page.getByRole("heading", { name: "Sign in", level: 1 })).toBeVisible();
+  await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "password");
+  await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("autocomplete", "current-password");
 });
