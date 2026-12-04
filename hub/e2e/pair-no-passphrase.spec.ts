@@ -54,8 +54,10 @@ async function setUpByTyping(page: Page, passphrase = PASS) {
     const meta = (await at("/src/sync/engine.ts")).getMeta;
     return Boolean(await meta(db, "token")) || (await meta(db, "needsPassphrase")) === true;
   });
+  // Advanced is a fold: open it first (a closed fold's form isn't reachable, nor found by role).
+  if (signedIn) await openFold(page, "Advanced");
   const form = page.getByRole("form", { name: signedIn ? "Advanced" : "Sign in", exact: true });
-  await form.waitFor({ state: "attached" });
+  await expect(form).toBeVisible({ timeout: 30_000 });
   await openFold(page, "Advanced");
   const field = form.getByLabel("Sync address");
   // A device that already syncs puts its stored address in the field once its settings load.
@@ -332,7 +334,7 @@ test("a device whose passphrase was refused offers no code at all", async ({ bro
   await expect(a.page.getByLabel("Password for the pairing code")).toHaveCount(0);
   await a.page.goto("/");
   await a.page.goto("/sync");
-  await expect(a.page.getByRole("heading", { name: "Pair a device" })).toBeVisible();
+  await expect(a.page.getByText("Pair a device", { exact: true })).toBeVisible(); // a fold now, not a heading
   await expect(a.page.getByText("Your password was not accepted. Sign in again to keep syncing.")).toBeVisible();
   await expect(a.page.getByRole("button", { name: "Pair another device" })).toHaveCount(0);
   await a.context.close();

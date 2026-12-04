@@ -235,6 +235,8 @@ test.describe("phone layout at 390px", () => {
       // Goals v2: the Goals page has no form of its own; its fields are in the New goal sheet.
       if (path === "/goals") await page.getByRole("button", { name: "+ New goal" }).click();
       const fields = page.locator(".app-content").locator("input:not([type=checkbox]):not([type=file]), textarea, select");
+      // The page reads this device's settings first (Sync's Sign in or signed-in view): wait for it.
+      await expect(fields.first()).toBeAttached();
       expect(await fields.count()).toBeGreaterThan(0);
       const sizes = await fields.evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));
       for (const s of sizes) expect(s, path).toBeGreaterThanOrEqual(16);

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useContext, useEffect, useRef, useState } from "react";
 import { exportBackup, FOREIGN_JOURNAL_BACKUP, INVALID_BACKUP, NEWER_BACKUP, RESTORE_FAILED, restoreBackup } from "../data/backup";
 import { backupParts, NotJsonError, readBackupJson } from "../data/backupParts";
@@ -8,6 +9,9 @@ import { RestoreCopiesList } from "./RestoreCopies";
 import { ShellContext } from "./shellContext";
 import { syncController, useSyncState } from "../sync";
 import { mergeBlocked, REPLACE_OFF_WHILE_SYNCING, replaceBlocked, WAITING_FIRST_SYNC } from "../data/syncGate";
+
+/** Simple sign-in, fix round 3 (placeholder wording): where Replace is turned back on. */
+export const REPLACE_HOW = "To use Replace, sign out on the Sync page first (Sign out without locking my journal is enough).";
 
 /**
  * Cleanup delay before the temporary download link is released (a technical wait,
@@ -184,7 +188,12 @@ export function BackupPage({ today }: { today: ISODate }) {
           Replace everything
         </label>
       </fieldset>
-      {replaceOff && <p>{REPLACE_OFF_WHILE_SYNCING}</p>}
+      {replaceOff && (
+        <p>
+          {REPLACE_OFF_WHILE_SYNCING} {REPLACE_HOW}{" "}
+          <Link to="/sync">Sync</Link>
+        </p>
+      )}
 
       {!replacing && (
         <div className="form-actions">

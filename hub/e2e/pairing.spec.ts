@@ -59,7 +59,6 @@ async function everythingKept(page: Page): Promise<string> {
 async function saveOnSyncPage(page: Page) {
   await page.goto("/sync");
   await signInOnSyncPage(page, SERVER, PASS);
-  await expect(page.getByText("Signed in.")).toBeVisible();
 }
 
 /** The SVG on screen, drawn to a canvas and read with the app's own decoder. */
@@ -188,7 +187,8 @@ test.describe("phone at 390px", () => {
     expect(await page.evaluate(() => (window as unknown as { cameraAsks: unknown[] }).cameraAsks)).toEqual([
       { video: { facingMode: "environment" }, audio: false },
     ]);
-    expect(await page.evaluate(() => (window as unknown as { cameraStopped: boolean[] }).cameraStopped.length)).toBeGreaterThan(0);
+    // The camera is released just after "Signed in." shows (simple sign-in); it must stop, never stay on.
+    await expect.poll(() => page.evaluate(() => (window as unknown as { cameraStopped: boolean[] }).cameraStopped.length), { timeout: 5000 }).toBeGreaterThan(0);
     await expect(page.getByLabel("Camera")).toHaveCount(0);
     await expect.poll(() => asked.includes("/v1/sync")).toBe(true);
     expect(await everythingKept(page)).not.toContain(PASS);

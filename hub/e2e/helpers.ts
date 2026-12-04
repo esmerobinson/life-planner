@@ -48,7 +48,9 @@ export async function openFold(page: Page, summary: string): Promise<Locator> {
 
 /**
  * Sync page, not signed in: types the sync address (under Advanced), a fictional username and
- * the password, then Sign in. Waits for nothing: callers wait for what they need.
+ * the password, then Sign in, and waits until the server has accepted it: the Sign in form is
+ * then replaced by the signed-in view ("Signed in."). The signed-in view has Password fields of
+ * its own (Sign out, Advanced), so wait for the Sign in FORM to go, never for "a Password field".
  */
 export async function signInOnSyncPage(page: Page, address: string, password: string, username = "pretend.person@example.test") {
   const form = page.getByRole("form", { name: "Sign in", exact: true });
@@ -59,4 +61,15 @@ export async function signInOnSyncPage(page: Page, address: string, password: st
   await form.getByLabel("Username").fill(username);
   await form.getByLabel("Password", { exact: true }).fill(password);
   await form.getByRole("button", { name: "Sign in" }).click();
+  await expect(form).toHaveCount(0, { timeout: 90_000 });
+  await expect(page.getByText("Signed in.", { exact: true })).toBeVisible();
+}
+
+/**
+ * "Sign out without locking my journal" (stops sync only; no password), waiting until it's done.
+ * What a spec needs before Replace (Replace is off while sync is on).
+ */
+export async function signOutWithoutLocking(page: Page) {
+  await page.getByRole("button", { name: "Sign out without locking my journal" }).click();
+  await expect(page.getByRole("form", { name: "Sign in", exact: true })).toBeVisible({ timeout: 30_000 });
 }

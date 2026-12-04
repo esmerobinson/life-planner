@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { FakeSyncServer } from "../src/sync/fakeServer";
+import { signInOnSyncPage, signOutWithoutLocking } from "./helpers";
 
 /* Bug #50 in a real browser (NOT RUN by the builder: no browser where it was written).
    A to-do syncs; a backup is made; "the phone" (straight to the fake server) changes its notes;
@@ -30,12 +31,10 @@ async function fakeServer(page: Page) {
   return box;
 }
 
+/** Sign in on the Sync page (simple sign-in): address under Advanced, username, password. */
 async function saveOnSyncPage(page: Page) {
   await page.goto("/sync");
-  await page.getByLabel("Sync address").fill(SERVER);
-  await page.getByLabel("Passphrase", { exact: true }).fill(PASS);
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Saved.")).toBeVisible();
+  await signInOnSyncPage(page, SERVER, PASS);
 }
 
 test("#50: an edit after Replace keeps the newer synced notes; hers show as an older copy she can use", async ({ page }, testInfo) => {
@@ -68,9 +67,9 @@ test("#50: an edit after Replace keeps the newer synced notes; hers show as an o
 
   // Stop syncing, Replace with the older backup, edit the same notes.
   await page.goto("/sync");
-  await page.getByRole("button", { name: "Stop syncing on this device" }).click();
-  // Stop has saved before leaving the page (a navigation straight after the click can abort it).
-  await expect(page.getByRole("button", { name: "Stop syncing on this device" })).toHaveCount(0);
+  // Stop syncing is "Sign out without locking my journal" (simple sign-in). It has saved before
+  // leaving the page (a navigation straight after the click can abort it).
+  await signOutWithoutLocking(page);
   await page.goto("/backup");
   await page.getByLabel("Backup file").setInputFiles(file);
   await page.getByLabel("Replace everything").check();

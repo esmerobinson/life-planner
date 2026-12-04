@@ -26,3 +26,11 @@ details.signin-fold > summary {
   cursor: pointer;
   outline: 1px dashed var(--placeholder);
 }
+
+/* Technical, not a look: on the Sign in screen (outside the app shell, so phone.css's
+   `.is-phone input` rule doesn't reach it) fields are at least 16px, or iOS zooms in on focus. */
+.signin-screen input,
+.signin-screen textarea,
+.signin-screen select {
+  font-size: max(16px, 1em);
+}

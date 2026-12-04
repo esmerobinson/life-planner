@@ -696,3 +696,38 @@ describe("fix round 2c (FI1): a failed sign-in on a signed-out device never open
     expect(await db.syncMeta.get("journalSignedOutSeal")).toBeUndefined();
   }, 30_000);
 });
+
+describe("fix round 3 (real-browser runs)", () => {
+  it("a sign-in whose first sync was a run that never tried its password (it started before) still signs in", async () => {
+    const user = userEvent.setup();
+    const server = new FakeSyncServer(token);
+    const controller = new SyncController({ db, fetch: server.fetch });
+    const real = controller.syncNow.bind(controller);
+    let first = true;
+    // The run the sign-in joins answered before its token existed: no sync with it happened.
+    controller.syncNow = async () => {
+      if (first) {
+        first = false;
+        return;
+      }
+      return real();
+    };
+    render(<SyncPage controller={controller} />);
+    const form = await signIn(user);
+    expect(await screen.findByText(signedInAs(USERNAME), {}, { timeout: 8000 })).toBeInTheDocument();
+    // The signed-in view replaces the Sign in form (what e2e:sync checks after "Last synced").
+    expect(form).not.toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Sign in" })).toBeNull();
+    expect(screen.getByText(/^Last synced /)).toBeInTheDocument();
+    expect(await getMeta(db, "token")).toBe(token);
+  });
+
+  it("the Sync page shows its fields at once when the app already has the settings (no empty page first)", async () => {
+    const controller = new SyncController({ db, fetch: new FakeSyncServer(token).fetch });
+    await controller.reload();
+    expect(controller.getState().loaded).toBe(true);
+    render(<SyncPage controller={controller} />);
+    expect(screen.getByRole("form", { name: "Sign in" })).toBeInTheDocument();
+    expect(document.querySelectorAll("input").length).toBeGreaterThan(0);
+  });
+});

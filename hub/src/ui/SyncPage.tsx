@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { syncController, useSyncState } from "../sync";
 import type { SyncController } from "../sync/controller";
-import { DEFAULT_SYNC_URL, getMeta, saveSyncSettings, stopSyncing } from "../sync/engine";
+import { DEFAULT_SYNC_URL, getMeta, RATE_LIMITED_MESSAGE, saveSyncSettings, stopSyncing } from "../sync/engine";
 import { deriveToken } from "../sync/token";
 import { cleanAccountName, getAccountName, MAX_ACCOUNT_NAME, setAccountName } from "../sync/account";
 import {
@@ -514,7 +514,7 @@ export function SyncPage({
     try {
       const token = await save();
       if (!token) return false;
-      if (await accepted(token)) {
+      const finishAccepted = async () => {
         const deferred = deferredJournal.current;
         deferredJournal.current = null;
         if (deferred) {
@@ -530,8 +530,16 @@ export function SyncPage({
         setNote(acceptedNote.current);
         gate?.onSignedIn();
         return true;
-      }
+      };
+      if (await accepted(token)) return finishAccepted();
       const refused = controller.getState().status === "needs-passphrase";
+      // A run that never tried this token (it started before it was saved) is no answer: one
+      // more sync, unless the server refused it or asked to wait (fix round 3).
+      if (!refused && controller.getState().message !== RATE_LIMITED_MESSAGE) {
+        await controller.syncNow().catch(() => undefined);
+        if (await accepted(token)) return finishAccepted();
+      }
+      const refusedNow = controller.getState().status === "needs-passphrase";
       try {
         await stopSyncing(controller.db);
         await controller.db.transaction("rw", controller.db.syncMeta, () => retireCandidateForToken(controller.db, token));
@@ -542,7 +550,7 @@ export function SyncPage({
       await controller.reload();
       setSavedSecret(null);
       setNote("");
-      setProblem(refused ? WRONG_PASSWORD : CANT_CHECK);
+      setProblem(refusedNow ? WRONG_PASSWORD : CANT_CHECK);
       return false;
     } finally {
       deferredJournal.current = null; // never kept past this sign-in
@@ -942,7 +950,8 @@ export function SyncPage({
     </div>
   );
 
-  if (!loaded && !gate) {
+  // The app's controller usually has the settings already (it runs from start-up): no wait then.
+  if (!loaded && !state.loaded && !gate) {
     return (
       <section className="sync-page">
         <h1>Sync</h1>
