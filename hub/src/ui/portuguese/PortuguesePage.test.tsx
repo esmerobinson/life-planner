@@ -195,3 +195,67 @@ describe("<PortuguesePage> phone", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
+
+describe("<PortuguesePage> laptop width (details beside the reader, or in the sheet)", () => {
+  type Obs = { cb: (e: { contentRect: { width: number } }[]) => void; el: Element | null };
+  let observers: Obs[];
+  function mockResizeObserver() {
+    observers = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        o: Obs = { cb: () => {}, el: null };
+        constructor(cb: Obs["cb"]) {
+          this.o.cb = cb;
+          observers.push(this.o);
+        }
+        observe(el: Element) {
+          this.o.el = el;
+        }
+        disconnect() {}
+        unobserve() {}
+      },
+    );
+  }
+  const report = (width: number) =>
+    act(() => {
+      for (const o of observers) if (o.el?.classList.contains("pt-body")) o.cb([{ contentRect: { width } }]);
+    });
+
+  it("too narrow for reader + panel: picking a word opens the sheet, and Grammar in this chapter is reachable", async () => {
+    mockResizeObserver();
+    await db.prefs.put(done(1));
+    renderAt();
+    await screen.findAllByRole("button", { name: "porém" });
+    report(700);
+    expect(await screen.findByRole("button", { name: "Grammar in this chapter" })).toBeTruthy();
+    expect(screen.queryByRole("complementary", { name: "Details" })).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "porém" })[0]);
+    const sheet = await screen.findByRole("dialog");
+    expect(within(sheet).getByRole("complementary", { name: "Details" })).toBeTruthy();
+    act(() => fireEvent.click(within(sheet).getByRole("button", { name: "Done" })));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Grammar in this chapter" }));
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+  });
+
+  it("wide enough: the panel renders inline, no sheet, no Grammar button", async () => {
+    mockResizeObserver();
+    await db.prefs.put(done(1));
+    renderAt();
+    await screen.findAllByRole("button", { name: "porém" });
+    report(900);
+    expect(await screen.findByRole("complementary", { name: "Details" })).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("button", { name: "porém" })[0]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("complementary", { name: "Details" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Grammar in this chapter" })).toBeNull();
+  });
+
+  it("without ResizeObserver (jsdom) it stays side by side", async () => {
+    await db.prefs.put(done(1));
+    renderAt();
+    await screen.findAllByRole("button", { name: "porém" });
+    expect(await screen.findByRole("complementary", { name: "Details" })).toBeTruthy();
+  });
+});
