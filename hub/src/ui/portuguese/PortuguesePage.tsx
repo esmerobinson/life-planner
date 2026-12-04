@@ -37,6 +37,31 @@ function useKinds(chapter: Chapter | null): Record<string, EntryKind> {
 }
 
 /**
+ * The least width .pt-body needs to keep the reader and the panel side by side, read from
+ * portuguese.css: .pt-reading flex-basis 440 + .pt-body gap 20 + .pt-details flex-basis 300.
+ * Narrower and the panel would wrap below the whole chapter, so it opens in the sheet instead.
+ */
+export const BODY_MIN_SIDE_BY_SIDE = 440 + 20 + 300;
+
+/** True when the observed element is narrower than `min`. False where ResizeObserver is missing (jsdom). */
+function useNarrow(el: HTMLElement | null, min: number): boolean {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (!el || typeof ResizeObserver === "undefined") {
+      setNarrow(false);
+      return;
+    }
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[entries.length - 1]?.contentRect.width ?? el.clientWidth;
+      setNarrow(w < min);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el, min]);
+  return narrow;
+}
+
+/**
  * The Portuguese page (spec section 4, layout B of Sample.dc.html): the folder column, then the
  * streak strip, the steps row, the reader and the details panel. On the phone the folder is a
  * row of tabs and the details open in a sheet.
@@ -44,6 +69,10 @@ function useKinds(chapter: Chapter | null): Record<string, EntryKind> {
 export function PortuguesePage() {
   const today = useShellToday();
   const phone = usePhone();
+  const [bodyEl, setBodyEl] = useState<HTMLDivElement | null>(null);
+  const narrow = useNarrow(bodyEl, BODY_MIN_SIDE_BY_SIDE);
+  /** The details live in the sheet on the phone, and wherever they can't sit beside the reader. */
+  const inSheet = phone || narrow;
   const { pt, chapter, loading, error, n, goTo, habits } = usePortuguese();
   const [params] = useSearchParams();
   const tab = tabOf(params.get("tab"));
@@ -106,7 +135,7 @@ export function PortuguesePage() {
     );
   } else if (chapter) {
     body = (
-      <div className="pt-body">
+      <div className="pt-body" ref={setBodyEl}>
         <div className="pt-reading" ref={readerRoot}>
           <Reader
             key={chapter.n}
@@ -136,7 +165,7 @@ export function PortuguesePage() {
               Go on to chapter {chapter.n + 1} →
             </button>
           )}
-          {phone && (
+          {inSheet && (
             <button type="button" className="pt-link pt-muted" onClick={() => {
                 backToGrammar();
                 setSheet(true);
@@ -145,7 +174,7 @@ export function PortuguesePage() {
             </button>
           )}
         </div>
-        {!phone && panel}
+        {!inSheet && panel}
       </div>
     );
   } else {
@@ -175,7 +204,7 @@ export function PortuguesePage() {
         {tab === "read" && !error && steps}
         {body}
       </div>
-      {phone && sheet && panel && (
+      {inSheet && sheet && panel && (
         <JournalSheet title={translation ? "Translation" : pick ? pick.text : "Grammar in this chapter"} onClose={closeSheet} className="pt-sheet">
           {panel}
         </JournalSheet>
