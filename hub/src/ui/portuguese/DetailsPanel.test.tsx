@@ -97,6 +97,31 @@ describe("<DetailsPanel> word", () => {
     await waitFor(() => expect(repo.flagEntry).toHaveBeenCalledWith("põem#put", 2, 0, "wrong gloss"));
   });
 
+  it("a failed save shows the calm message and the label stays", async () => {
+    vi.mocked(repo.saveCard).mockRejectedValueOnce(new Error("dexie"));
+    setup(pick({ key: "agora#now", text: "Agora", why: undefined }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save to Vocab" }));
+    expect(await screen.findByText("That did not save. Try again.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Save to Vocab" })).toBeTruthy();
+  });
+
+  it("a failed flag keeps the box open and the note intact", async () => {
+    vi.mocked(repo.flagEntry).mockRejectedValueOnce(new Error("dexie"));
+    setup(pick());
+    fireEvent.click(await screen.findByRole("button", { name: "This looks wrong" }));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "wrong gloss" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save note" }));
+    expect(await screen.findByText("That did not save. Try again.")).toBeTruthy();
+    expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe("wrong gloss");
+  });
+
+  it("no Appears in line when there are no occurrences at all", async () => {
+    occ.map["põem#put"] = [];
+    setup(pick());
+    await screen.findByText("How it's used");
+    expect(screen.queryByText("Appears in")).toBeNull();
+  });
+
   it("an entry that fails to load shows the calm message", async () => {
     setup(pick({ key: "nope#nothing", text: "nope", why: undefined }));
     expect(await screen.findByText("We couldn't load this word. It's been noted.")).toBeTruthy();
