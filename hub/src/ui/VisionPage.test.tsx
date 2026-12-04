@@ -85,7 +85,7 @@ describe("VisionPage", () => {
     const { fetchFn } = server(ok(3));
     show(fetchFn);
     await waitFor(() => expect(pinLinks()).toHaveLength(2));
-    expect(screen.getByText(/passphrase was not accepted/)).toBeInTheDocument();
+    expect(screen.getByText(/password was not accepted/)).toBeInTheDocument();
     expect(screen.queryByText(/Set up Sync/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Refresh" })).toBeNull();
     expect(fetchFn).not.toHaveBeenCalled();
@@ -96,7 +96,7 @@ describe("VisionPage", () => {
     await cache(DEFAULT_BOARD, NOW - STALE_MS, 3);
     const { fetchFn } = server(() => ({ status: 401 }));
     show(fetchFn);
-    expect(await screen.findByText(/passphrase was not accepted/)).toBeInTheDocument();
+    expect(await screen.findByText(/password was not accepted/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Refresh" })).toBeNull();
     expect(fetchFn).toHaveBeenCalledTimes(1);
     expect(pinLinks()).toHaveLength(3);
@@ -161,7 +161,7 @@ describe("VisionPage", () => {
   it.each([
     [502, /Pinterest did not answer just now/],
     [429, /asked to wait a little/],
-    [401, /passphrase was not accepted/],
+    [401, /password was not accepted/],
     [500, /did not work this time/],
   ])("keeps the stored board and says so calmly on %d", async (status, text) => {
     await configure();

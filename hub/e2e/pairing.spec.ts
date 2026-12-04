@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import encodeQR from "qr";
+import { openFold, signInOnSyncPage } from "./helpers";
 
 /* Pair a device by QR code, in a real browser. The sync server is a fake answered by
    page.route (https://sync.example.test never resolves); the passphrase is fictional. The
@@ -57,10 +58,8 @@ async function everythingKept(page: Page): Promise<string> {
 
 async function saveOnSyncPage(page: Page) {
   await page.goto("/sync");
-  await page.getByLabel("Sync address").fill(SERVER);
-  await page.getByLabel("Passphrase", { exact: true }).fill(PASS);
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Saved.")).toBeVisible();
+  await signInOnSyncPage(page, SERVER, PASS);
+  await expect(page.getByText("Signed in.")).toBeVisible();
 }
 
 /** The SVG on screen, drawn to a canvas and read with the app's own decoder. */
@@ -94,7 +93,7 @@ test("Sync page: after Save, Pair another device shows the pairing code; Hide an
       return keys.confirmJournalKey(db);
     }), { timeout: 20_000 })
     .toBe("confirmed");
-  await page.getByRole("button", { name: "Pair another device" }).click();
+  await (await openFold(page, "Pair a device")).getByRole("button", { name: "Pair another device" }).click();
   const qr = page.getByRole("img", { name: "Pairing code" });
   await expect(qr).toBeVisible();
   const box = await qr.boundingBox();
@@ -113,7 +112,7 @@ test("Sync page: after Save, Pair another device shows the pairing code; Hide an
 
   // Hidden means gone from the screen; showing it again is another deliberate tap.
   const showAgain = async () => {
-    await page.getByRole("button", { name: "Pair another device" }).click();
+    await (await openFold(page, "Pair a device")).getByRole("button", { name: "Pair another device" }).click();
     await expect(qr).toBeVisible();
   };
   await page.getByRole("button", { name: "Hide" }).click();
@@ -126,7 +125,7 @@ test("Sync page: after Save, Pair another device shows the pairing code; Hide an
   // Leaving the page: gone. Coming back, it is offered again at a tap, with nothing typed.
   await page.getByRole("link", { name: "Backup" }).first().click();
   await page.getByRole("link", { name: "Sync", exact: true }).first().click();
-  await expect(page.getByRole("heading", { name: "Pair a device" })).toBeVisible();
+  await expect(page.getByText("Pair a device", { exact: true })).toBeVisible();
   await expect(qr).toHaveCount(0);
   await showAgain();
   expect(await decodeShownCode(page)).toBe(text);
@@ -180,10 +179,12 @@ test.describe("phone at 390px", () => {
     }, modules);
     const asked = await fakeServer(page);
     await page.goto("/sync");
+    await openFold(page, "Advanced");
     await expect(page.getByLabel("Sync address")).not.toHaveValue("");
     await page.getByLabel("Sync address").fill(SERVER);
+    await openFold(page, "Other ways to sign in");
     await page.getByRole("button", { name: "Scan pairing code" }).click();
-    await expect(page.getByText("Saved.")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("Signed in.")).toBeVisible({ timeout: 15_000 });
     expect(await page.evaluate(() => (window as unknown as { cameraAsks: unknown[] }).cameraAsks)).toEqual([
       { video: { facingMode: "environment" }, audio: false },
     ]);
@@ -192,7 +193,7 @@ test.describe("phone at 390px", () => {
     await expect.poll(() => asked.includes("/v1/sync")).toBe(true);
     expect(await everythingKept(page)).not.toContain(PASS);
     // The phone can now show the code on to another device; it fits the phone.
-    await page.getByRole("button", { name: "Pair another device" }).click();
+    await (await openFold(page, "Pair a device")).getByRole("button", { name: "Pair another device" }).click();
     await expect(page.getByRole("img", { name: "Pairing code" })).toBeVisible();
     const m = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
     expect(m.scrollWidth).toBeLessThanOrEqual(m.innerWidth);
@@ -206,7 +207,7 @@ for (const width of [360, 430]) {
     test("the Sync page with the pairing code open does not scroll sideways", async ({ page }) => {
       await fakeServer(page);
       await saveOnSyncPage(page);
-      await page.getByRole("button", { name: "Pair another device" }).click();
+      await (await openFold(page, "Pair a device")).getByRole("button", { name: "Pair another device" }).click();
       await expect(page.getByRole("img", { name: "Pairing code" })).toBeVisible();
       const m = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
       expect(m.scrollWidth).toBeLessThanOrEqual(m.innerWidth);

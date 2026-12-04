@@ -37,7 +37,7 @@ function ProblemLine({ problem, showingBoard }: { problem: Problem; showingBoard
     case "needs-passphrase":
       return (
         <p className="vision-note">
-          The sync passphrase was not accepted. Enter it again to refresh the board. <Link to="/sync">Sync</Link>
+          Your password was not accepted. Sign in again to refresh the board. <Link to="/sync">Sync</Link>
         </p>
       );
     case "rate-limited":

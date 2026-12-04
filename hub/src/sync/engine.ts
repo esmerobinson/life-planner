@@ -53,7 +53,7 @@ export const MAX_ROW_BYTES = 1_000_000;
 /** Safety stop for one run's request loop: 200 rounds is 100,000 rows, far more than a run needs. */
 export const MAX_ROUNDS = 200;
 
-export const NEEDS_PASSPHRASE_MESSAGE = "The passphrase was not accepted. Enter it again to keep syncing.";
+export const NEEDS_PASSPHRASE_MESSAGE = "Your password was not accepted. Sign in again to keep syncing.";
 export const OFFLINE_MESSAGE = "Could not reach the sync server. Your changes are kept on this device and will sync later.";
 export const RATE_LIMITED_MESSAGE = "The sync server asked to wait a little. Sync will try again by itself.";
 export const TOO_LARGE_MESSAGE = "A change was too large to sync. It is kept on this device.";
@@ -110,7 +110,9 @@ export type MetaKey =
   /** `acceptedSeq` when the current token was saved (a Save's journal key needs a later acceptance). */
   | "tokenSeq"
   /** This device's ids before each Replace: its journal rows with them are read, never written (data/deviceIds.ts). */
-  | "formerDeviceIds";
+  | "formerDeviceIds"
+  /** The account name typed on the Sign in form (sync/account.ts; this device only). */
+  | "accountName";
 
 /**
  * Tables added after the sync server first shipped: a server not yet updated refuses their rows
