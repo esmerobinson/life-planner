@@ -1,0 +1,185 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { finishChapter } from "../../data/portugueseRepo";
+import { BOOK, loadEntry, type Chapter, type EntryKind } from "../../portuguese/content";
+import { nextChapter } from "../../portuguese/daily";
+import { JournalSheet } from "../journal/JournalSheet";
+import { DATA_ERROR, useSaveError } from "../messages";
+import { useShellToday } from "../shellContext";
+import { usePhone } from "../usePhone";
+import { DetailsPanel } from "./DetailsPanel";
+import { FolderColumn, readCollapsed, TAB_KIND, TAB_LABEL, tabOf, writeCollapsed } from "./FolderColumn";
+import { Reader, type Pick } from "./Reader";
+import { SavedList } from "./SavedList";
+import { SelectionTranslate, type TranslateResult } from "./SelectionTranslate";
+import { TopStrip } from "./TopStrip";
+import { TranslationCard } from "./TranslationCard";
+import { usePortuguese } from "./usePortuguese";
+
+/** Entry key -> kind for a chapter's words, so common words get no underline. */
+function useKinds(chapter: Chapter | null): Record<string, EntryKind> {
+  const [kinds, setKinds] = useState<Record<string, EntryKind>>({});
+  useEffect(() => {
+    if (!chapter) return;
+    let live = true;
+    const keys = [...new Set(chapter.paragraphs.flatMap((p) => p.tokens.map((t) => t[1]).filter((k): k is string => !!k)))];
+    void Promise.all(keys.map(async (k) => [k, (await loadEntry(k).catch(() => null))?.kind] as const)).then((pairs) => {
+      if (!live) return;
+      const out: Record<string, EntryKind> = {};
+      for (const [k, kind] of pairs) if (kind) out[k] = kind;
+      setKinds(out);
+    });
+    return () => {
+      live = false;
+    };
+  }, [chapter]);
+  return kinds;
+}
+
+/**
+ * The Portuguese page (spec section 4, layout B of Sample.dc.html): the folder column, then the
+ * streak strip, the steps row, the reader and the details panel. On the phone the folder is a
+ * row of tabs and the details open in a sheet.
+ */
+export function PortuguesePage() {
+  const today = useShellToday();
+  const phone = usePhone();
+  const { pt, chapter, loading, error, n, goTo, habits } = usePortuguese();
+  const [params] = useSearchParams();
+  const tab = tabOf(params.get("tab"));
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+  const [pick, setPick] = useState<Pick | null>(null);
+  const [translation, setTranslation] = useState<TranslateResult | null>(null);
+  const [sheet, setSheet] = useState(false);
+  const readerRoot = useRef<HTMLDivElement>(null);
+  const kinds = useKinds(chapter);
+  const { attempt, saveError } = useSaveError();
+
+  const toggle = useCallback(() => {
+    setCollapsed((c) => {
+      writeCollapsed(!c);
+      return !c;
+    });
+  }, []);
+
+  // a new chapter starts with nothing picked
+  useEffect(() => {
+    setPick(null);
+    setTranslation(null);
+    setSheet(false);
+  }, [n]);
+
+  const cards = pt?.cards ?? [];
+  const finished = n !== null && !!pt?.done.some((d) => d.n === n && !d.removed);
+  const notYet = n !== null && !loading && !chapter && !BOOK.annotated.includes(n);
+
+  /** Back to "Grammar in this chapter" (the sheet, on the phone, stays open). */
+  function backToGrammar() {
+    setPick(null);
+    setTranslation(null);
+  }
+  function closeSheet() {
+    backToGrammar();
+    setSheet(false);
+  }
+
+  const panel = chapter && (
+    translation ? (
+      <TranslationCard result={translation} chapter={chapter.n} cards={cards} onClear={backToGrammar} />
+    ) : (
+      <DetailsPanel pick={pick} chapter={chapter} unlockedUpTo={nextChapter(pt?.progress)} cards={cards} onClear={backToGrammar} />
+    )
+  );
+
+  let body;
+  if (error) {
+    body = <p className="form-message">{DATA_ERROR}</p>;
+  } else if (tab !== "read") {
+    body = <SavedList key={tab} kind={TAB_KIND[tab]} label={TAB_LABEL[tab]} cards={cards} />;
+  } else if (notYet) {
+    body = (
+      <div className="pt-reader">
+        <p>
+          Chapter {n} is on its way. It'll be ready soon.
+        </p>
+      </div>
+    );
+  } else if (chapter) {
+    body = (
+      <div className="pt-body">
+        <div className="pt-reading" ref={readerRoot}>
+          <Reader
+            key={chapter.n}
+            chapter={chapter}
+            selected={translation ? null : (pick?.key ?? null)}
+            onPick={(p) => {
+              setTranslation(null);
+              setPick(p);
+              setSheet(true);
+            }}
+            onFinished={() => void attempt(() => finishChapter(chapter.n))}
+            finished={finished}
+            kinds={kinds}
+          />
+          <SelectionTranslate
+            root={readerRoot}
+            chapter={chapter}
+            onShow={(r) => {
+              setPick(null);
+              setTranslation(r);
+              setSheet(true);
+            }}
+          />
+          {saveError && <p className="form-message">{saveError}</p>}
+          {finished && chapter.n < BOOK.chapters && (
+            <button type="button" onClick={() => goTo(chapter.n + 1)}>
+              Go on to chapter {chapter.n + 1} →
+            </button>
+          )}
+          {phone && (
+            <button type="button" className="pt-link pt-muted" onClick={() => {
+                backToGrammar();
+                setSheet(true);
+              }}>
+              Grammar in this chapter
+            </button>
+          )}
+        </div>
+        {!phone && panel}
+      </div>
+    );
+  } else {
+    body = null; // loading
+  }
+
+  const steps = n !== null && (
+    <div className="pt-steps">
+      <span className="pt-step pt-step-now">① Read today's chapter</span>
+      <span aria-hidden="true">→</span>
+      <span className="pt-step">② No cards due yet</span>
+      <span className="pt-steps-n">
+        Chapter {n} of {BOOK.chapters}
+      </span>
+    </div>
+  );
+
+  const folder = <FolderColumn tab={tab} n={n} cards={cards} collapsed={collapsed} onToggle={toggle} phone={phone} />;
+
+  return (
+    <div className={phone ? "pt-page is-phone-pt" : "pt-page"}>
+      {(phone || collapsed) && <h1 className="visually-hidden">Portuguese</h1>}
+      {!phone && folder}
+      <div className="pt-main">
+        {pt && <TopStrip link={pt.link} habits={habits} today={today} />}
+        {phone && folder}
+        {tab === "read" && !error && steps}
+        {body}
+      </div>
+      {phone && sheet && panel && (
+        <JournalSheet title={translation ? "Translation" : pick ? pick.text : "Grammar in this chapter"} onClose={closeSheet} className="pt-sheet">
+          {panel}
+        </JournalSheet>
+      )}
+    </div>
+  );
+}

@@ -32,6 +32,11 @@ import "./rio/game-screen.css";
  * then the page's error guard (ui/AppShell.tsx) shows its problem note.
  */
 const FarmPage = lazy(() => import("./farm/FarmPage").then((m) => ({ default: m.FarmPage })));
+/**
+ * Portuguese (/portuguese) is its own lazily loaded chunk too; each annotated chapter is a further
+ * chunk of its own, loaded on demand (portuguese/content.ts), so the main chunk never carries the book.
+ */
+const PortuguesePage = lazy(() => import("./ui/portuguese/PortuguesePage").then((m) => ({ default: m.PortuguesePage })));
 /** Development builds only (its route is too). */
 const PopInDemo = import.meta.env.DEV ? lazy(() => import("./farm/FarmPage").then((m) => ({ default: m.PopInDemo }))) : () => null;
 
@@ -116,7 +121,7 @@ export function AppRoutes() {
               <Route key={n.id} path={n.path} element={<DreamsRoute />} />
             ) : n.id === "journal" ? (
               <Route key={n.id} path={n.path} element={<JournalRoute />} />
-            ) : n.id === "goals" || n.id === "farm" || n.id === "repeating" || n.path.startsWith("/area/") ? null : (
+            ) : n.id === "goals" || n.id === "farm" || n.id === "repeating" || n.id === "portuguese" || n.path.startsWith("/area/") ? null : (
               <Route key={n.id} path={n.path} element={<h1>{n.label}</h1>} />
             ),
           )}
@@ -140,6 +145,7 @@ export function AppRoutes() {
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/repeating" element={<RepeatingRoute />} />
           <Route path="/what-i-did" element={<WhatIDidPage />} />
+          <Route path="/portuguese" element={<Suspense fallback={null}><PortuguesePage /></Suspense>} />
         </Route>
       </Routes>
   );

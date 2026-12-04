@@ -123,7 +123,7 @@ describe("shell", () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole("link", { name: "Backup" })).toHaveAttribute("href", "/backup");
-    expect(within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link")).toHaveLength(14);
+    expect(within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link")).toHaveLength(15);
   });
 });
 

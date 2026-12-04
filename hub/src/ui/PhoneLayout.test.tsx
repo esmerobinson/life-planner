@@ -70,10 +70,10 @@ describe("phone layout (below 700px)", () => {
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
     const apps = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link");
     expect(apps.map((a) => a.textContent)).toEqual([
-      "Goals", "Repeating", "Admin", "Mind", "Writing", "Art", "Content", "Body",
+      "Goals", "Repeating", "Admin", "Mind", "Portuguese", "Writing", "Art", "Content", "Body",
       "Tech projects", "Production", "Journal", "Dream board", "Esme's Rio",
     ]);
-    expect(apps[5]).toHaveAttribute("href", "/area/art");
+    expect(apps[6]).toHaveAttribute("href", "/area/art");
     expect(apps[1]).toHaveAttribute("href", "/repeating");
     expect(screen.getByRole("heading", { level: 2, name: "Today" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Inbox (1)" })).toHaveAttribute("href", "/inbox");

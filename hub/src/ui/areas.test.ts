@@ -8,10 +8,10 @@ describe("areas", () => {
     ]);
   });
 
-  it("NAV has fourteen entries in order with exact labels and paths", () => {
+  it("NAV has fifteen entries in order with exact labels and paths", () => {
     expect(NAV.map((n) => [n.label, n.path])).toEqual([
       ["Home", "/"], ["Goals", "/goals"], ["Repeating", "/repeating"], ["Admin", "/area/admin"],
-      ["Mind", "/area/mind"], ["Writing", "/area/writing"], ["Art", "/area/art"],
+      ["Mind", "/area/mind"], ["Portuguese", "/portuguese"], ["Writing", "/area/writing"], ["Art", "/area/art"],
       ["Content", "/area/content"], ["Body", "/area/body"],
       ["Tech projects", "/area/tech"], ["Production", "/area/production"],
       ["Journal", "/journal"], ["Dream board", "/dreams"], ["Esme's Rio", "/farm"],
@@ -53,6 +53,17 @@ describe("areas", () => {
     expect(svg).toContain("stroke='#3a412f' stroke-width='2.4'");
     expect(svg).toContain("fill='#e9e3d6'");
     expect(NAV.filter((n) => n.icon === r.icon)).toHaveLength(1);
+  });
+
+  it("Portuguese sits right after Mind in group 2 on ipê pink, with a magenta placeholder icon (not an area id)", () => {
+    const ids = NAV.map((n) => n.id);
+    expect(ids.indexOf("portuguese")).toBe(ids.indexOf("mind") + 1);
+    const p = NAV.find((n) => n.id === "portuguese")!;
+    expect(p).toMatchObject({ label: "Portuguese", path: "/portuguese", tile: "#d9a6d9", group: 2 });
+    expect((AREA_IDS as readonly string[]).includes("portuguese")).toBe(false);
+    const svg = decodeURIComponent(p.icon);
+    expect(svg).toContain("viewBox='0 0 32 32'");
+    expect(svg).toContain("#ff00ff");
   });
 
   it("Esme's Rio (was Esme's Farm, renamed 2026-11-16) is the pixel barn on the Room Sketch yellow tile (Esme, 2026-11-04)", () => {
