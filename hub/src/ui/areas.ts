@@ -14,6 +14,7 @@ import production from "../assets/icons/production.svg";
 import admin from "../assets/icons/admin.svg";
 import stickersIcon from "../assets/icons/stickers.svg";
 import inbox from "../assets/icons/inbox.svg";
+import portuguese from "../assets/icons/portuguese.svg";
 
 export type NavEntry = {
   id: string;
@@ -29,6 +30,10 @@ export const NAV: NavEntry[] = [
   { id: "goals", label: "Goals", path: "/goals", icon: goals, tile: "#98c293", group: 1 },
   { id: "admin", label: "Admin", path: "/area/admin", icon: admin, tile: "#90825b", group: 1 },
   { id: "mind", label: "Mind", path: "/area/mind", icon: mind, tile: "#a3d5c2", group: 2 },
+  // Portuguese (Dom Casmurro, a chapter a day; spec 2026-12-03): its own page, not an area id.
+  // Ipê pink #d9a6d9 was chosen by Claude at Esme's request; the icon is a magenta placeholder
+  // until she approves the ipê flower drawing.
+  { id: "portuguese", label: "Portuguese", path: "/portuguese", icon: portuguese, tile: "#d9a6d9", group: 2 },
   { id: "writing", label: "Writing", path: "/area/writing", icon: writing, tile: "#e6aeaf", group: 2 },
   { id: "art", label: "Art", path: "/area/art", icon: art, tile: "#a6ced6", group: 2 },
   { id: "content", label: "Content", path: "/area/content", icon: content, tile: "#b693ec", group: 2 },

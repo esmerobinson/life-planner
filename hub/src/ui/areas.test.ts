@@ -8,10 +8,10 @@ describe("areas", () => {
     ]);
   });
 
-  it("NAV has thirteen entries in order with exact labels and paths", () => {
+  it("NAV has fourteen entries in order with exact labels and paths", () => {
     expect(NAV.map((n) => [n.label, n.path])).toEqual([
       ["Home", "/"], ["Goals", "/goals"], ["Admin", "/area/admin"],
-      ["Mind", "/area/mind"], ["Writing", "/area/writing"], ["Art", "/area/art"],
+      ["Mind", "/area/mind"], ["Portuguese", "/portuguese"], ["Writing", "/area/writing"], ["Art", "/area/art"],
       ["Content", "/area/content"], ["Body", "/area/body"],
       ["Tech projects", "/area/tech"], ["Production", "/area/production"],
       ["Journal", "/journal"], ["Vision board", "/vision"], ["Stickers", "/stickers"],

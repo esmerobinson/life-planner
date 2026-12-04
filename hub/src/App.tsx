@@ -17,6 +17,11 @@ import { VisionPage } from "./ui/VisionPage";
 import { JournalPage } from "./ui/journal/JournalPage";
 import { WhatIDidPage } from "./ui/whatIDid/WhatIDidPage";
 import { StickersPage } from "./farm/StickersPage";
+/**
+ * Portuguese (/portuguese) is its own lazily loaded chunk too; each annotated chapter is a further
+ * chunk of its own, loaded on demand (portuguese/content.ts), so the main chunk never carries the book.
+ */
+const PortuguesePage = lazy(() => import("./ui/portuguese/PortuguesePage").then((m) => ({ default: m.PortuguesePage })));
 
 /**
  * There is no Today page (Esme, 2026-11-04: "today page is a little redundant with the
@@ -93,7 +98,7 @@ export function AppRoutes() {
               <Route key={n.id} path={n.path} element={<VisionPage />} />
             ) : n.id === "journal" ? (
               <Route key={n.id} path={n.path} element={<JournalRoute />} />
-            ) : n.id === "goals" || n.id === "stickers" || n.path.startsWith("/area/") ? null : (
+            ) : n.id === "goals" || n.id === "stickers" || n.id === "portuguese" || n.path.startsWith("/area/") ? null : (
               <Route key={n.id} path={n.path} element={<h1>{n.label}</h1>} />
             ),
           )}
@@ -115,6 +120,7 @@ export function AppRoutes() {
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/repeating" element={<RepeatingRoute />} />
           <Route path="/what-i-did" element={<WhatIDidPage />} />
+          <Route path="/portuguese" element={<Suspense fallback={null}><PortuguesePage /></Suspense>} />
         </Route>
       </Routes>
   );

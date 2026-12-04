@@ -11,11 +11,11 @@ function renderAt(path: string) {
 }
 
 describe("Sidebar", () => {
-  it("lists the thirteen entries in order (no Today: Home is the Today page)", () => {
+  it("lists the fourteen entries in order (no Today: Home is the Today page)", () => {
     renderAt("/");
     const labels = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link").map((a) => a.textContent?.trim());
     expect(labels).toEqual([
-      "Home", "Goals", "Admin", "Mind", "Writing", "Art", "Content", "Body",
+      "Home", "Goals", "Admin", "Mind", "Portuguese", "Writing", "Art", "Content", "Body",
       "Tech projects", "Production", "Journal", "Vision board", "Stickers",
     ]);
   });
@@ -37,7 +37,7 @@ describe("Sidebar", () => {
     const groups = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("group");
     expect(groups).toHaveLength(3);
     expect(within(groups[0]).getAllByRole("link")).toHaveLength(3);
-    expect(within(groups[1]).getAllByRole("link")).toHaveLength(7);
+    expect(within(groups[1]).getAllByRole("link")).toHaveLength(8);
     expect(within(groups[2]).getAllByRole("link")).toHaveLength(3);
     expect(screen.getByRole("group", { name: "Overview" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Areas" })).toBeInTheDocument();
