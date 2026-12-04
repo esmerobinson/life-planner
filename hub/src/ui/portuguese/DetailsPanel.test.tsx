@@ -8,10 +8,10 @@ vi.mock("../../data/portugueseRepo", () => ({
   unsaveCard: vi.fn(async () => {}),
   flagEntry: vi.fn(async () => {}),
 }));
-const occ = vi.hoisted(() => ({ map: {} as Record<string, [number, number][]> }));
+const occ = vi.hoisted(() => ({ map: {} as Record<string, [number, number][]>, grammarFails: false }));
 vi.mock("../../portuguese/content", async (orig) => {
   const real = await orig<typeof import("../../portuguese/content")>();
-  return { ...real, occurrencesOf: async (k: string) => occ.map[k] ?? (await real.occurrencesOf(k)) };
+  return { ...real, loadGrammar: async () => (occ.grammarFails ? Promise.reject(new Error("boom")) : real.loadGrammar()), occurrencesOf: async (k: string) => occ.map[k] ?? (await real.occurrencesOf(k)) };
 });
 
 import * as repo from "../../data/portugueseRepo";
@@ -22,6 +22,7 @@ let chapter: Chapter;
 beforeEach(async () => {
   vi.clearAllMocks();
   occ.map = {};
+  occ.grammarFails = false;
   chapter = (await loadChapter(2))!;
 });
 
@@ -115,6 +116,16 @@ describe("<DetailsPanel> word", () => {
     expect((screen.getByRole("textbox") as HTMLTextAreaElement).value).toBe("wrong gloss");
   });
 
+  it("a failed save message does not follow her to another word", async () => {
+    vi.mocked(repo.saveCard).mockRejectedValueOnce(new Error("dexie"));
+    const { rerender } = setup(pick({ key: "agora#now", text: "Agora", why: undefined }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save to Vocab" }));
+    expect(await screen.findByText("That did not save. Try again.")).toBeTruthy();
+    rerender(<DetailsPanel pick={pick()} chapter={chapter} unlockedUpTo={2} cards={[]} onClear={() => {}} />);
+    await screen.findByText("How it's used");
+    expect(screen.queryByText("That did not save. Try again.")).toBeNull();
+  });
+
   it("no Appears in line when there are no occurrences at all", async () => {
     occ.map["põem#put"] = [];
     setup(pick());
@@ -134,6 +145,13 @@ describe("<DetailsPanel> grammar cards", () => {
     expect(screen.getByText("Grammar in this chapter")).toBeTruthy();
     expect(await screen.findAllByText("IN ONE LINE")).toHaveLength(chapter.grammar.length);
     expect(document.querySelector(".pt-gcard li b")).toBeTruthy();
+  });
+
+  it("a grammar load failure shows the calm message", async () => {
+    occ.grammarFails = true;
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    setup(null);
+    expect(await screen.findByText("Your data could not be read. Reload to try again.")).toBeTruthy();
   });
 
   it("Learn more reveals the full card and Save to Grammar saves", async () => {

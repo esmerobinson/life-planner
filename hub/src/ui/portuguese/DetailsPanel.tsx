@@ -249,7 +249,7 @@ function Grammar({ chapter, cards }: { chapter: Chapter; cards: PtCardRow[] }) {
 export function DetailsPanel(props: DetailsPanelProps) {
   return (
     <aside className="pt-details" aria-label="Details">
-      {props.pick ? <Word {...props} pick={props.pick} /> : <Grammar chapter={props.chapter} cards={props.cards} />}
+      {props.pick ? <Word key={props.pick.key} {...props} pick={props.pick} /> : <Grammar chapter={props.chapter} cards={props.cards} />}
     </aside>
   );
 }
