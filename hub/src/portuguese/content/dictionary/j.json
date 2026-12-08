@@ -108,5 +108,12 @@
     "lemma": "justo",
     "gloss": "right · fair · just",
     "info": "Era justo = it was right, only fair. Also 'tight' (of clothes): a calça está justa."
+  },
+  "juventude#youth": {
+    "key": "juventude#youth",
+    "kind": "word",
+    "lemma": "juventude",
+    "gloss": "youth",
+    "info": "Youth (the time of life, or young people)."
   }
 }

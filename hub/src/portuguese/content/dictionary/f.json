@@ -41,6 +41,13 @@
     "lemma": "família",
     "gloss": "family"
   },
+  "fatídico#fateful": {
+    "key": "fatídico#fateful",
+    "kind": "word",
+    "lemma": "fatídico",
+    "gloss": "fateful · ill-fated",
+    "info": "Bringing or foretelling disaster: aquele dia fatídico (that fateful day)."
+  },
   "fausto#faust": {
     "key": "fausto#faust",
     "kind": "name",
@@ -54,6 +61,13 @@
     "lemma": "fazenda",
     "gloss": "estate · farm · plantation",
     "info": "A large country estate, worked in 1850s Brazil by enslaved people. Fazenda also means fabric (cloth) and the Treasury (Ministério da Fazenda)."
+  },
+  "fazendola#small-estate": {
+    "key": "fazendola#small-estate",
+    "kind": "word",
+    "lemma": "fazendola",
+    "gloss": "small estate · little farm",
+    "info": "Fazenda (estate, farm) + -ola (small)."
   },
   "fazer-que#phrase": {
     "key": "fazer-que#phrase",
@@ -179,12 +193,26 @@
     "gloss": "overseer (of an estate)",
     "info": "The man who ran the work on an estate and controlled the enslaved workers."
   },
+  "felicidade#happiness": {
+    "key": "felicidade#happiness",
+    "kind": "word",
+    "lemma": "felicidade",
+    "gloss": "happiness",
+    "info": "Happiness. Felicidades! = best wishes!"
+  },
   "fenômeno#phenomenon": {
     "key": "fenômeno#phenomenon",
     "kind": "word",
     "lemma": "fenômeno",
     "gloss": "phenomenon",
     "info": "Brazil writes fenômeno (circumflex); Portugal writes fenómeno."
+  },
+  "fernandes#fernandes": {
+    "key": "fernandes#fernandes",
+    "kind": "name",
+    "lemma": "Fernandes",
+    "gloss": "Fernandes (a family name)",
+    "info": "D. Glória's family name, from her mother's side."
   },
   "festa#holiday": {
     "key": "festa#holiday",
@@ -298,6 +326,14 @@
       ]
     }
   },
+  "folho#frill": {
+    "key": "folho#frill",
+    "kind": "word",
+    "lemma": "folho",
+    "gloss": "frill · ruffle",
+    "info": "A gathered strip of cloth sewn on as trimming. Pronounced fôlho; plural fólhos.",
+    "note": "Today Brazilians say 'babado': saia de babados."
+  },
   "força#strength": {
     "key": "força#strength",
     "kind": "word",
@@ -334,6 +370,13 @@
     "lemma": "fortuna",
     "gloss": "fortune · luck · wealth",
     "info": "Fortuna = chance, luck (a fortuna = Fortune, fate), or a great deal of money: ele fez fortuna (he made a fortune)."
+  },
+  "fotografia#photograph": {
+    "key": "fotografia#photograph",
+    "kind": "word",
+    "lemma": "fotografia",
+    "gloss": "photograph · photography",
+    "info": "A photograph; in speech usually 'foto'."
   },
   "frase#sentence": {
     "key": "frase#sentence",
@@ -377,5 +420,12 @@
     "lemma": "função",
     "gloss": "function · duty · job",
     "info": "A role or job: as funções de um juiz (a judge's duties). Also: função = a function (in maths, on a phone)."
+  },
+  "fundo#bottom": {
+    "key": "fundo#bottom",
+    "kind": "word",
+    "lemma": "fundo",
+    "gloss": "bottom · back · depth",
+    "info": "The bottom (no fundo = at the bottom; deep down), or the back of something (ao fundo = at the back). As an adjective: deep."
   }
 }

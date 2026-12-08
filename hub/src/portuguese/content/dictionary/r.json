@@ -5,6 +5,20 @@
     "lemma": "rancor",
     "gloss": "grudge · resentment"
   },
+  "rapar#shave": {
+    "key": "rapar#shave",
+    "kind": "verb",
+    "lemma": "rapar",
+    "gloss": "to shave close · to scrape",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rapar = to shave close or scrape off: cabeça rapada (shaved head). Everyday for the face: barbear, fazer a barba.",
+      "ex": [
+        ["Ele rapou a cabeça.","He shaved his head."],
+        ["Vou fazer a barba.","I'm going to shave (everyday)."]
+      ]
+    }
+  },
   "rapaz#young-man": {
     "key": "rapaz#young-man",
     "kind": "word",
@@ -29,6 +43,13 @@
     "kind": "word",
     "lemma": "raro",
     "gloss": "rare · few"
+  },
+  "raso#flat": {
+    "key": "raso#flat",
+    "kind": "word",
+    "lemma": "raso",
+    "gloss": "flat · shallow · low",
+    "info": "Flat, low: sapato raso (flat shoe). Also shallow: água rasa."
   },
   "razão#reason": {
     "key": "razão#reason",
@@ -131,6 +152,13 @@
         ["Ele se recusou a pagar.","He refused to pay."]
       ]
     }
+  },
+  "redondo#round": {
+    "key": "redondo#round",
+    "kind": "word",
+    "lemma": "redondo",
+    "gloss": "round",
+    "info": "Round. Em números redondos = in round figures."
   },
   "referir#recount": {
     "key": "referir#recount",
@@ -318,6 +346,13 @@
     "lemma": "resto",
     "gloss": "rest · remainder",
     "info": "What is left: o resto = the rest. Os restos = leftovers."
+  },
+  "retrato#portrait": {
+    "key": "retrato#portrait",
+    "kind": "word",
+    "lemma": "retrato",
+    "gloss": "portrait · picture",
+    "info": "A portrait or photograph of a person. Retrato falado = a police sketch."
   },
   "rígido#stiff": {
     "key": "rígido#stiff",

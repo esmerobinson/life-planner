@@ -6,6 +6,20 @@
     "gloss": "quiet · peaceful",
     "note": "Still used: 'uma cidade pacata'."
   },
+  "padecer#suffer": {
+    "key": "padecer#suffer",
+    "kind": "verb",
+    "lemma": "padecer",
+    "gloss": "to suffer (from)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (padeço).",
+      "use": "Padecer (de) = to suffer, endure: padecer de uma doença. Formal; in speech: sofrer.",
+      "ex": [
+        ["Ele padecia de asma.","He suffered from asthma."],
+        ["Ela sofre de enxaqueca.","She suffers from migraines (everyday)."]
+      ]
+    }
+  },
   "padre-feijó#phrase": {
     "key": "padre-feijó#phrase",
     "kind": "phrase",
@@ -41,6 +55,13 @@
     "gloss": "father",
     "info": "Os pais = parents (father and mother)."
   },
+  "painel#panel": {
+    "key": "painel#panel",
+    "kind": "word",
+    "lemma": "painel",
+    "gloss": "panel · picture",
+    "info": "A panel, a painting on a board; also a car's dashboard, a panel discussion."
+  },
   "palavra#word": {
     "key": "palavra#word",
     "kind": "word",
@@ -53,6 +74,13 @@
     "lemma": "pálido",
     "gloss": "pale",
     "info": "Pale. Ficar pálido = to go pale."
+  },
+  "pandora#pandora": {
+    "key": "pandora#pandora",
+    "kind": "name",
+    "lemma": "Pandora",
+    "gloss": "Pandora (Greek myth)",
+    "info": "In Greek myth, Pandora opened a jar (later told as a box) that let out all the evils of the world; only hope stayed inside."
   },
   "papel#paper": {
     "key": "papel#paper",
@@ -229,6 +257,13 @@
     "gloss": "step · pace · walk",
     "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
   },
+  "paulista#from-sao-paulo": {
+    "key": "paulista#from-sao-paulo",
+    "kind": "word",
+    "lemma": "paulista",
+    "gloss": "from São Paulo (state)",
+    "info": "From the state of São Paulo. Someone from the city is paulistano."
+  },
   "pé#foot": {
     "key": "pé#foot",
     "kind": "word",
@@ -250,6 +285,13 @@
         ["Ela pediu para sair.","She asked to leave."]
       ]
     }
+  },
+  "pedro-de-albuquerque-santiago#phrase": {
+    "key": "pedro-de-albuquerque-santiago#phrase",
+    "kind": "phrase",
+    "lemma": "Pedro de Albuquerque Santiago",
+    "gloss": "Pedro de Albuquerque Santiago (the narrator's father)",
+    "info": "The narrator's father, who died when the narrator was a small child."
   },
   "pegar-de-namoro#phrase": {
     "key": "pegar-de-namoro#phrase",
@@ -273,6 +315,20 @@
       ]
     }
   },
+  "pegar#stick": {
+    "key": "pegar#stick",
+    "kind": "verb",
+    "lemma": "pegar (pegado a)",
+    "gloss": "to stick · (pegado a) right next to",
+    "verb": {
+      "form": "Regular -ar verb; participles pegado and, in speech, pego.",
+      "use": "Pegar can mean to stick, to catch on: a cola não pegou (the glue didn't stick). Pegado a = stuck to, right next to: a casa pegada à nossa (the house right next to ours).",
+      "ex": [
+        ["A casa dele é pegada à minha.","His house is right next to mine."],
+        ["Esse apelido pegou.","That nickname stuck."]
+      ]
+    }
+  },
   "pegar#take-up": {
     "key": "pegar#take-up",
     "kind": "verb",
@@ -287,6 +343,13 @@
         ["Peguei um resfriado.","I caught a cold."]
       ]
     }
+  },
+  "peito#chest": {
+    "key": "peito#chest",
+    "kind": "word",
+    "lemma": "peito",
+    "gloss": "chest · breast",
+    "info": "The chest or breast. Ao peito = at the breast. De peito aberto = openly, wholeheartedly."
   },
   "pela#for-the": {
     "key": "pela#for-the",
@@ -343,6 +406,13 @@
         ["Pensei em viajar.","I thought about travelling."]
       ]
     }
+  },
+  "pente#comb": {
+    "key": "pente#comb",
+    "kind": "word",
+    "lemma": "pente",
+    "gloss": "comb",
+    "info": "A comb. The verb is pentear (to comb); penteado = hairstyle."
   },
   "pequeno#kid": {
     "key": "pequeno#kid",
@@ -755,6 +825,20 @@
     "gloss": "building",
     "note": "Today 'prédio' almost always means a block of flats."
   },
+  "preferir#prefer": {
+    "key": "preferir#prefer",
+    "kind": "verb",
+    "lemma": "preferir",
+    "gloss": "to prefer",
+    "verb": {
+      "form": "Irregular in the eu form: prefiro (presente), prefira (subjunctive).",
+      "use": "Preferir + infinitive or noun = to prefer: prefiro ficar. Preferir X a Y = to prefer X to Y; in speech Brazilians also say 'preferir X do que Y', which grammars frown on.",
+      "ex": [
+        ["Prefiro ficar em casa.","I'd rather stay at home."],
+        ["Prefiro chá a café.","I prefer tea to coffee."]
+      ]
+    }
+  },
   "preguiçoso#lazy": {
     "key": "preguiçoso#lazy",
     "kind": "word",
@@ -768,11 +852,32 @@
     "lemma": "preliminar",
     "gloss": "preliminary · groundwork"
   },
+  "premiado#prize-winner": {
+    "key": "premiado#prize-winner",
+    "kind": "word",
+    "lemma": "premiado",
+    "gloss": "prize-winner · prize-winning",
+    "info": "Someone who has won a prize; as an adjective, prize-winning: um filme premiado."
+  },
   "premissa#premise": {
     "key": "premissa#premise",
     "kind": "word",
     "lemma": "premissa",
     "gloss": "premise"
+  },
+  "preservar#preserve": {
+    "key": "preservar#preserve",
+    "kind": "verb",
+    "lemma": "preservar",
+    "gloss": "to preserve · to protect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Preservar = to keep safe, protect from harm or change: preservar a natureza. Preservar de = to protect from.",
+      "ex": [
+        ["Precisamos preservar a floresta.","We need to preserve the forest."],
+        ["O frio preserva os alimentos.","Cold preserves food."]
+      ]
+    }
   },
   "presidir#preside": {
     "key": "presidir#preside",
@@ -906,6 +1011,13 @@
     "gloss": "(my) own",
     "info": "'é própria' = it is my own (I own it, not rented).",
     "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  },
+  "provavelmente#probably": {
+    "key": "provavelmente#probably",
+    "kind": "word",
+    "lemma": "provavelmente",
+    "gloss": "probably",
+    "info": "From provável (probable) + -mente (= -ly)."
   },
   "público#public": {
     "key": "público#public",

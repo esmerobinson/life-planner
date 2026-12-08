@@ -102,3 +102,11 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `preto#black-man` † | *Preto* is the official IBGE colour/race category; both *preto* and *negro* are used by Black Brazilians. | IBGE census categories (branca, preta, parda, amarela, indígena); not re-checked. |
 | `vigário#parish-priest` † | *Conto do vigário* = a confidence trick. | Aulete Digital, *conto* / *vigário* (locução); not found in the fetched *vigário* text. |
 | `medo#fear` † | *Ter medo a* (old) vs *ter medo de* (today). | Aulete Digital, *medo* (fetched; shows only *medo de* in modern examples); the *medo a* claim from the text itself. |
+| `ao-ganho#phrase` | *Escravos de ganho*: enslaved people made by their owners to work in the streets and bring home a fixed sum each day (colonial Brazil and the Empire). | Wikipedia (pt), "Escravos de ganho" (intro). |
+| `boceta#box` | *Boceta*: small box; *boceta de Pandora*; [Calão, Tabuísmo] female genitals. | Priberam Dicionário, *boceta*. |
+| `contar#be-aged` | *Contar*, sense "ter (quantidade de)": *contar trinta anos de serviço*. | Aulete Digital, *contar* (sense 3). |
+| `bandó#bandeau` | *Bandó*: each of the two parts of hair, parted to the nape and rounded over the sides of the forehead, in a women's hairstyle; from French *bandeau*. | Aulete Digital, *bandó*. |
+| `folho#frill` | *Folho* [ô]: "babado que se coloca em saias…"; plural [ó]. | Aulete Digital, *folho*. |
+| `alguma-vez#phrase` † | *Alguma vez* = sometimes (old) vs ever (today). | Not checked in a dictionary; usage note from the text and current usage. |
+| `a-gente#phrase` † | *A gente* + 3rd person singular = everyday Brazilian 'we'. | Castilho 2010; Bagno 2012 (pronome *a gente*), as for `fomos-ir-ser`. |
+| `guapo#dashing`, `moléstia#illness`, `de-sociedade#phrase` † | *Guapo* rare in Brazil; *moléstia* formal / Northeastern exclamation; *fazer um bolão* for a shared lottery ticket. | Not checked; current usage. |

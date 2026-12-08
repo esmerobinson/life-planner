@@ -118,6 +118,20 @@
     "gloss": "hand",
     "info": "Plural mãos. Many phrases: à mão (by hand, handy), de mãos dadas (hand in hand), mão de obra (labour)."
   },
+  "maria-da-glória-fernandes-santiago#phrase": {
+    "key": "maria-da-glória-fernandes-santiago#phrase",
+    "kind": "phrase",
+    "lemma": "Maria da Glória Fernandes Santiago",
+    "gloss": "Maria da Glória Fernandes Santiago (D. Glória's full name)",
+    "info": "The narrator's mother. Brazilian names often combine the mother's family name (Fernandes) and the father's or husband's (Santiago)."
+  },
+  "marido#husband": {
+    "key": "marido#husband",
+    "kind": "word",
+    "lemma": "marido",
+    "gloss": "husband",
+    "info": "Marido = husband; esposa or mulher = wife."
+  },
   "mas#but": {
     "key": "mas#but",
     "kind": "common",
@@ -296,6 +310,13 @@
     "gloss": "me (after a preposition)",
     "info": "The form of 'me' after a preposition: para mim, de mim, a mim, por mim. With com it joins up: comigo."
   },
+  "mineiro#from-minas": {
+    "key": "mineiro#from-minas",
+    "kind": "word",
+    "lemma": "mineiro",
+    "gloss": "from Minas Gerais · miner",
+    "info": "Mineiro / mineira = from the state of Minas Gerais. Also a miner. Mineiros are famous for cheese bread, coffee and saying 'uai'."
+  },
   "ministro#minister": {
     "key": "ministro#minister",
     "kind": "word",
@@ -345,6 +366,14 @@
     "gloss": "youth",
     "note": "Old-fashioned today; Brazilians say 'juventude'. It comes from moço / moça (young man, young woman)."
   },
+  "moço#young": {
+    "key": "moço#young",
+    "kind": "word",
+    "lemma": "moço",
+    "gloss": "young",
+    "info": "As an adjective: young. Ela ainda é moça = she's still young. As a noun, moço / moça = young man / young woman.",
+    "note": "Today people mostly say 'jovem' or 'nova': ela ainda é nova."
+  },
   "moda#fashion": {
     "key": "moda#fashion",
     "kind": "word",
@@ -371,6 +400,14 @@
     "lemma": "modo",
     "gloss": "way · manner",
     "info": "Deste modo = in this way. Um modo de falar = a way of speaking, a figure of speech."
+  },
+  "moléstia#illness": {
+    "key": "moléstia#illness",
+    "kind": "word",
+    "lemma": "moléstia",
+    "gloss": "illness · disease",
+    "info": "An illness.",
+    "note": "Formal or medical today; everyday: 'doença'. In the Northeast, 'moléstia!' is also an exclamation of annoyance."
   },
   "molesto#irksome": {
     "key": "molesto#irksome",
@@ -440,6 +477,13 @@
         ["Tô morrendo de fome!","I'm starving!"]
       ]
     }
+  },
+  "morte#death": {
+    "key": "morte#death",
+    "kind": "word",
+    "lemma": "morte",
+    "gloss": "death",
+    "info": "Death. Uma chatice de morte = deadly boring."
   },
   "mostrar#show": {
     "key": "mostrar#show",

@@ -177,6 +177,14 @@
     "gloss": "now and then",
     "info": "Today also 'de vez em quando'."
   },
+  "de-sociedade#phrase": {
+    "key": "de-sociedade#phrase",
+    "kind": "phrase",
+    "lemma": "de sociedade",
+    "gloss": "in partnership · jointly",
+    "info": "Bought or owned together, shared: um bilhete comprado de sociedade = a ticket bought in partnership, so the prize is shared.",
+    "note": "Today people say 'fazer um bolão' (to club together on a lottery ticket)."
+  },
   "de-vista-e-de-chapéu#phrase": {
     "key": "de-vista-e-de-chapéu#phrase",
     "kind": "phrase",
@@ -243,6 +251,13 @@
         ["Decorei a letra da música.","I learnt the song's lyrics by heart."]
       ]
     }
+  },
+  "dedo#finger": {
+    "key": "dedo#finger",
+    "kind": "word",
+    "lemma": "dedo",
+    "gloss": "finger · toe",
+    "info": "A finger; dedo do pé = toe. Dedo-duro = a snitch (slang)."
   },
   "deduzir#deduce": {
     "key": "deduzir#deduce",
@@ -416,6 +431,13 @@
     "gloss": "rest · break",
     "info": "Rest, a pause. The verb is descansar (to rest). Descanso de tela = screensaver."
   },
+  "descendente#descendant": {
+    "key": "descendente#descendant",
+    "kind": "word",
+    "lemma": "descendente",
+    "gloss": "descendant · descended",
+    "info": "Descendente de = descended from: descendente de italianos (of Italian descent)."
+  },
   "descompor#lose-composure": {
     "key": "descompor#lose-composure",
     "kind": "verb",
@@ -485,6 +507,13 @@
     "gloss": "desperately",
     "info": "From desesperado (desperate) + -mente (= -ly)."
   },
+  "desgosto#sorrow": {
+    "key": "desgosto#sorrow",
+    "kind": "word",
+    "lemma": "desgosto",
+    "gloss": "sorrow · grief · disappointment",
+    "info": "Sadness, grief, a heartbreak: dar desgosto aos pais (to break your parents' hearts). Not 'disgust' (= nojo)."
+  },
   "desmiolado#scatterbrain": {
     "key": "desmiolado#scatterbrain",
     "kind": "word",
@@ -534,6 +563,14 @@
         ["Um quarto despido de móveis.","A room stripped of furniture."]
       ]
     }
+  },
+  "desta-para-a-outra#phrase": {
+    "key": "desta-para-a-outra#phrase",
+    "kind": "phrase",
+    "lemma": "desta para a outra (vida)",
+    "gloss": "from this life to the next",
+    "info": "Ir-se desta para a outra vida = to die, to pass from this life to the next.",
+    "note": "Today the joking phrase is 'partir desta para melhor' (to go on to a better place)."
   },
   "desta-vez#phrase": {
     "key": "desta-vez#phrase",
@@ -757,6 +794,20 @@
     "lemma": "do = de + o",
     "gloss": "of the (m.)"
   },
+  "dobrar#fold": {
+    "key": "dobrar#fold",
+    "kind": "verb",
+    "lemma": "dobrar",
+    "gloss": "to fold · to double · to turn (a corner)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dobrar = to fold (dobrar a roupa), to double (o preço dobrou), to turn a corner (dobre à direita).",
+      "ex": [
+        ["Dobra a toalha, por favor.","Fold the towel, please."],
+        ["O aluguel dobrou.","The rent doubled."]
+      ]
+    }
+  },
   "doce#sweet": {
     "key": "doce#sweet",
     "kind": "word",
@@ -888,5 +939,12 @@
         ["Esse sapato durou anos.","These shoes lasted for years."]
       ]
     }
+  },
+  "dúzia#dozen": {
+    "key": "dúzia#dozen",
+    "kind": "word",
+    "lemma": "dúzia",
+    "gloss": "dozen",
+    "info": "Uma dúzia de ovos = a dozen eggs. Meia dúzia = half a dozen, a handful."
   }
 }

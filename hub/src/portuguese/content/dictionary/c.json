@@ -1,4 +1,11 @@
 {
+  "cabeleira#head-of-hair": {
+    "key": "cabeleira#head-of-hair",
+    "kind": "word",
+    "lemma": "cabeleira",
+    "gloss": "head of hair · (cabeleira postiça) wig",
+    "info": "A full, thick or long head of hair. Cabeleira postiça = a wig."
+  },
   "cabelo#hair": {
     "key": "cabelo#hair",
     "kind": "word",
@@ -90,6 +97,13 @@
     "kind": "word",
     "lemma": "cama",
     "gloss": "bed"
+  },
+  "camafeu#cameo": {
+    "key": "camafeu#cameo",
+    "kind": "word",
+    "lemma": "camafeu",
+    "gloss": "cameo",
+    "info": "A brooch with a small figure carved in relief."
   },
   "camarote#box": {
     "key": "camarote#box",
@@ -204,6 +218,21 @@
     "gloss": "tailcoat",
     "info": "A formal coat with tails, worn on grand occasions."
   },
+  "casar#marry": {
+    "key": "casar#marry",
+    "kind": "verb",
+    "lemma": "casar",
+    "gloss": "to marry · to get married",
+    "verb": {
+      "form": "Regular -ar verb; participle casado.",
+      "use": "Casar (com) or casar-se (com) = to marry, get married: casou com a vizinha. Casado = married. Recém-casados = newlyweds. Casar bem = to marry happily, or well.",
+      "ex": [
+        ["Eles se casaram em maio.","They got married in May."],
+        ["Ela é casada com um francês.","She's married to a Frenchman."],
+        ["Casou com a namorada de infância.","He married his childhood sweetheart."]
+      ]
+    }
+  },
   "caseiro#homely": {
     "key": "caseiro#homely",
     "kind": "word",
@@ -233,6 +262,13 @@
     "kind": "word",
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
+  },
+  "cavalheiro#gentleman": {
+    "key": "cavalheiro#gentleman",
+    "kind": "word",
+    "lemma": "cavalheiro",
+    "gloss": "gentleman",
+    "info": "A gentleman, a well-mannered man: ele é um cavalheiro. Not to be confused with cavaleiro (a rider, a knight)."
   },
   "cavalo#horse": {
     "key": "cavalo#horse",
@@ -511,6 +547,13 @@
     "lemma": "com",
     "gloss": "with"
   },
+  "começar-por#begin-by": {
+    "key": "começar-por#begin-by",
+    "kind": "common",
+    "lemma": "começar por",
+    "gloss": "to begin by (doing)",
+    "info": "The 'por' of começar por + infinitive = to begin by doing: comecei por não ser nascido = I began by not being born."
+  },
   "começar#begin": {
     "key": "começar#begin",
     "kind": "verb",
@@ -582,11 +625,39 @@
     "gloss": "since · as · because",
     "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
   },
+  "comparar#compare": {
+    "key": "comparar#compare",
+    "kind": "verb",
+    "lemma": "comparar",
+    "gloss": "to compare",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Comparar X a / com Y = to compare X to / with Y. Não se compara = there's no comparison.",
+      "ex": [
+        ["Não dá pra comparar.","There's no comparing them."],
+        ["Comparou o Rio a Lisboa.","He compared Rio to Lisbon."]
+      ]
+    }
+  },
   "completo#complete": {
     "key": "completo#complete",
     "kind": "word",
     "lemma": "completo",
     "gloss": "complete · full"
+  },
+  "comprar#buy": {
+    "key": "comprar#buy",
+    "kind": "verb",
+    "lemma": "comprar",
+    "gloss": "to buy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Comprar = to buy: comprar pão. Comprar briga = to pick a fight (slang).",
+      "ex": [
+        ["Comprei pão na padaria.","I bought bread at the bakery."],
+        ["Onde você comprou isso?","Where did you buy that?"]
+      ]
+    }
   },
   "compreender#understand": {
     "key": "compreender#understand",
@@ -614,6 +685,20 @@
     "kind": "word",
     "lemma": "concentração",
     "gloss": "concentration · deep thought"
+  },
+  "concluir#conclude": {
+    "key": "concluir#conclude",
+    "kind": "verb",
+    "lemma": "concluir",
+    "gloss": "to conclude · to finish",
+    "verb": {
+      "form": "Irregular in spelling: concluo, conclui, concluímos, concluem.",
+      "use": "Concluir = to finish (concluir o curso) or to draw a conclusion: concluo que… = I conclude that…",
+      "ex": [
+        ["Ela concluiu o mestrado.","She finished her master's."],
+        ["Concluí que ele mentiu.","I concluded he had lied."]
+      ]
+    }
   },
   "conclusão#conclusion": {
     "key": "conclusão#conclusion",
@@ -663,6 +748,13 @@
         ["Prazer em conhecer!","Nice to meet you!"]
       ]
     }
+  },
+  "conjugal#married": {
+    "key": "conjugal#married",
+    "kind": "word",
+    "lemma": "conjugal",
+    "gloss": "married · conjugal",
+    "info": "To do with marriage: a vida conjugal = married life."
   },
   "conosco#with-us": {
     "key": "conosco#with-us",
@@ -789,6 +881,21 @@
       ]
     }
   },
+  "contar#be-aged": {
+    "key": "contar#be-aged",
+    "kind": "verb",
+    "lemma": "contar (contar … anos)",
+    "gloss": "to be (so many years old) · to have (so many)",
+    "note": "Today: 'tinha trinta e um anos'. Age uses ter.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Contar + a number = to have that many: contava trinta anos = she was thirty (lit. counted thirty years). Formal or literary today; everyday Brazilian says ter: ela tinha trinta anos. Contar com = to have, to count on: a escola conta com três professores.",
+      "ex": [
+        ["Ela tinha trinta anos.","She was thirty (everyday)."],
+        ["O time conta com dois goleiros.","The team has two goalkeepers."]
+      ]
+    }
+  },
   "contar#tell": {
     "key": "contar#tell",
     "kind": "verb",
@@ -851,6 +958,13 @@
         ["Não copia a minha prova!","Don't copy my test!"]
       ]
     }
+  },
+  "cordovão#cordovan": {
+    "key": "cordovão#cordovan",
+    "kind": "word",
+    "lemma": "cordovão",
+    "gloss": "cordovan (fine goat leather)",
+    "info": "Fine leather, originally from Córdoba in Spain."
   },
   "corpo#body": {
     "key": "corpo#body",
@@ -939,6 +1053,13 @@
     "info": "A noun here: a household servant. The word is also the past participle of criar (to raise), so literally 'someone raised in the house'.",
     "note": "A household 'criado' is a 19th-century word; today 'empregado' or 'funcionário'."
   },
+  "criança#child": {
+    "key": "criança#child",
+    "kind": "word",
+    "lemma": "criança",
+    "gloss": "child",
+    "info": "A child (boy or girl): criança is always feminine: a criança, even for a boy."
+  },
   "criançola#big-kid": {
     "key": "criançola#big-kid",
     "kind": "word",
@@ -984,6 +1105,13 @@
         ["Eles criam galinhas.","They keep chickens."]
       ]
     }
+  },
+  "criatura#soul": {
+    "key": "criatura#soul",
+    "kind": "word",
+    "lemma": "criatura",
+    "gloss": "creature · soul · person",
+    "info": "A living being, or a person: boa criatura = a good soul. In speech 'criatura!' can be an exasperated 'you!': criatura, fica quieta!"
   },
   "crime#crime": {
     "key": "crime#crime",

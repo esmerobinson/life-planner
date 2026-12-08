@@ -48,12 +48,26 @@
     "lemma": "sala",
     "gloss": "room · living room"
   },
+  "saldo#remains": {
+    "key": "saldo#remains",
+    "kind": "word",
+    "lemma": "saldo",
+    "gloss": "remains · balance · what is left",
+    "info": "The balance of an account (o saldo da conta), what is left over. 'Os saldos da juventude' = what was left of her youth. Saldo positivo = a good outcome."
+  },
   "salvo#except": {
     "key": "salvo#except",
     "kind": "word",
     "lemma": "salvo",
     "gloss": "except · safe",
     "info": "Salvo = except (formal): salvo engano = unless I'm mistaken. Also 'safe': são e salvo = safe and sound."
+  },
+  "sapato#shoe": {
+    "key": "sapato#shoe",
+    "kind": "word",
+    "lemma": "sapato",
+    "gloss": "shoe",
+    "info": "A shoe. Sapato raso = a flat shoe."
   },
   "satisfazer#satisfy": {
     "key": "satisfazer#satisfy",
@@ -146,6 +160,13 @@
     "info": "A small, flat riding saddle.",
     "note": "Today 'selim' is a bicycle or motorbike seat; a horse's saddle is 'sela'."
   },
+  "sem-que#phrase": {
+    "key": "sem-que#phrase",
+    "kind": "phrase",
+    "lemma": "sem que",
+    "gloss": "without (+ subjunctive)",
+    "info": "Sem que + subjunctive = without something happening: saiu sem que ninguém visse (he left without anyone seeing). Always the subjunctive."
+  },
   "sem#without": {
     "key": "sem#without",
     "kind": "common",
@@ -236,6 +257,20 @@
       ]
     }
   },
+  "sepultar#bury": {
+    "key": "sepultar#bury",
+    "kind": "verb",
+    "lemma": "sepultar",
+    "gloss": "to bury",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sepultar = to bury (a formal word). Everyday: enterrar. Sepultura = grave.",
+      "ex": [
+        ["Ele foi sepultado no Rio.","He was buried in Rio."],
+        ["Enterraram o cachorro no quintal.","They buried the dog in the back yard (everyday)."]
+      ]
+    }
+  },
   "ser#be": {
     "key": "ser#be",
     "kind": "verb",
@@ -265,6 +300,13 @@
     "lemma": "sereno",
     "gloss": "serene · calm",
     "info": "Calm, peaceful. As a noun, o sereno = the night dew: ficar no sereno = to stay out in the night air."
+  },
+  "serviço#chore": {
+    "key": "serviço#chore",
+    "kind": "word",
+    "lemma": "serviço",
+    "gloss": "work · chore · service",
+    "info": "Os serviços da casa = the housework, household chores. Serviço also means a job (estou no serviço = I'm at work) and service."
   },
   "servir#serve": {
     "key": "servir#serve",
@@ -344,6 +386,13 @@
     "gloss": "only · just",
     "info": "Só = only, just: só não lhe dou moça = the only thing I won't give you is a girl. Before a verb or noun it means 'only'; after 'estar' or 'viver' it means 'alone'."
   },
+  "sobre#on": {
+    "key": "sobre#on",
+    "kind": "common",
+    "lemma": "sobre",
+    "gloss": "on · over · about",
+    "info": "On, over: sobre a mesa. Also 'about': um livro sobre o Rio."
+  },
   "sobremesa#dessert": {
     "key": "sobremesa#dessert",
     "kind": "word",
@@ -356,6 +405,13 @@
     "lemma": "sombra",
     "gloss": "shade · shadow · ghost",
     "info": "Sombra = shadow, shade (from the sun), and in poetry a ghost, a shade of the dead."
+  },
+  "sonho#dream": {
+    "key": "sonho#dream",
+    "kind": "word",
+    "lemma": "sonho",
+    "gloss": "dream",
+    "info": "A dream. Also a doughnut filled with cream, sold in Brazilian bakeries."
   },
   "sorrir#smile": {
     "key": "sorrir#smile",
@@ -370,6 +426,13 @@
         ["Sorria, você está sendo filmado.","Smile, you're on camera."]
       ]
     }
+  },
+  "sorte-grande#phrase": {
+    "key": "sorte-grande#phrase",
+    "kind": "phrase",
+    "lemma": "a sorte grande",
+    "gloss": "the jackpot · the first prize",
+    "info": "The top prize in a lottery. Tirar a sorte grande = to win the jackpot, also figuratively: to be very lucky."
   },
   "sozinho#alone": {
     "key": "sozinho#alone",
@@ -434,6 +497,13 @@
         ["Vamos supor que ele venha.","Let's suppose he comes."]
       ]
     }
+  },
+  "surdo#silent": {
+    "key": "surdo#silent",
+    "kind": "word",
+    "lemma": "surdo",
+    "gloss": "silent · muffled · deaf",
+    "info": "Deaf; of sounds, muffled, silent: sapatos surdos = shoes that make no noise."
   },
   "surto#leap": {
     "key": "surto#leap",
