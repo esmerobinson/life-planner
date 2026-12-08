@@ -83,7 +83,10 @@
   "lets-subjunctive": {
     "id": "lets-subjunctive",
     "title": "'Let's…' (digamos, comecemos)",
-    "short": [["1899 book:"," 'let's say' = digamos."],["Brazil today:"," vamos + verb = vamos dizer."]],
+    "short": [
+      ["1899 book:"," 'let's say' = digamos."],
+      ["Brazil today:"," vamos + verb = vamos dizer."]
+    ],
     "what": [
       ["A 'let's' form:"," the nós (we) form of the present subjunctive, used on its own."],
       ["Same form after que:"," é bom que digamos = it's good that we say."]
@@ -98,17 +101,18 @@
     },
     "today": [
       ["Everyday:"," vamos + infinitive. Vamos comer!"],
-      [
-        "Still alive in set phrases:",
-        " Digamos que… (let's say that…), Façamos o seguinte (let's do the following)."
-      ]
+      ["Still alive in set phrases:"," Digamos que… (let's say that…), Façamos o seguinte (let's do the following)."]
     ],
     "ex": [
       ["Vamos começar?","Shall we start?"],
       ["Digamos que eu chegue às oito.","Let's say I get there at eight."],
       ["Comecemos pelo início.","Let's begin at the beginning (formal)."]
     ],
-    "watch": [["dizemos"," = we say (plain present)."],["digamos"," = let's say."],["vamos on its own"," = let's go."]]
+    "watch": [
+      ["dizemos"," = we say (plain present)."],
+      ["digamos"," = let's say."],
+      ["vamos on its own"," = let's go."]
+    ]
   },
   "fomos-ir-ser": {
     "id": "fomos-ir-ser",
@@ -117,7 +121,10 @@
       ["Same spelling:"," ir (go) and ser (be) share the simple past: fui, foi, fomos, foram."],
       ["How to tell:"," look at what comes next."]
     ],
-    "what": [["Shared tense:"," the pretérito perfeito."],["Also shared:"," the future subjunctive: for, formos, forem."]],
+    "what": [
+      ["Shared tense:"," the pretérito perfeito."],
+      ["Also shared:"," the future subjunctive: for, formos, forem."]
+    ],
     "build": {
       "intro": "The shared forms:",
       "rows": [
@@ -128,7 +135,10 @@
         ["future subjunctive","for, formos, forem"]
       ]
     },
-    "today": [["Same forms today.",""],["Speech:"," 'a gente foi' often replaces 'nós fomos'."]],
+    "today": [
+      ["Same forms today.",""],
+      ["Speech:"," 'a gente foi' often replaces 'nós fomos'."]
+    ],
     "ex": [
       ["Fui ao mercado.","I went to the market (ir)."],
       ["Foi incrível!","It was amazing! (ser)"],
@@ -160,7 +170,9 @@
         ["double vowels lose the accent (2009)","crêem → creem, vôo → voo"]
       ]
     },
-    "today": [["Read the old spelling,"," but learn and write the new one."]],
+    "today": [
+      ["Read the old spelling,"," but learn and write the new one."]
+    ],
     "ex": [
       ["O teto da sala.","The living room ceiling."],
       ["Tive uma ideia.","I had an idea."],

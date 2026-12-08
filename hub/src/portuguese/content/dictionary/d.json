@@ -1,5 +1,58 @@
 {
-  "de#of": {"key":"de#of","kind":"common","lemma":"de","gloss":"of · from"},
+  "da#of-the": {
+    "key": "da#of-the",
+    "kind": "common",
+    "lemma": "da = de + a",
+    "gloss": "of the (f.)"
+  },
+  "daquela#of-that": {
+    "key": "daquela#of-that",
+    "kind": "common",
+    "lemma": "daquela = de + aquela",
+    "gloss": "of that (one)",
+    "info": "'daquela outra' = of that other one (the old house)."
+  },
+  "dar#give": {
+    "key": "dar#give",
+    "kind": "verb",
+    "lemma": "dar",
+    "gloss": "to give",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar is irregular: dou, dá, damos, dão; past dei, deu; subjunctive dê. Spoken Brazilian uses the gerúndio all the time: estou dando.",
+      "ex": [
+        ["Ele saiu, dando tchau.","He left, waving goodbye."],
+        ["Estou te dando uma dica.","I'm giving you a tip."]
+      ]
+    }
+  },
+  "das#of-the": {
+    "key": "das#of-the",
+    "kind": "common",
+    "lemma": "das = de + as",
+    "gloss": "of the (f. pl.)"
+  },
+  "de-espaço-a-espaço#phrase": {
+    "key": "de-espaço-a-espaço#phrase",
+    "kind": "phrase",
+    "lemma": "de espaço a espaço",
+    "gloss": "at intervals · here and there",
+    "note": "Today: 'de vez em quando' (for time) or 'aqui e ali'."
+  },
+  "de-frente#phrase": {
+    "key": "de-frente#phrase",
+    "kind": "phrase",
+    "lemma": "de frente",
+    "gloss": "at the front · facing the street"
+  },
+  "de-propósito#phrase": {
+    "key": "de-propósito#phrase",
+    "kind": "phrase",
+    "lemma": "de propósito",
+    "gloss": "specially · deliberately",
+    "info": "Here: he had the house built specially, as a deliberate plan to copy the house he grew up in (a purpose-built house). The everyday meaning is 'on purpose': Fiz de propósito = I did it on purpose; Não foi de propósito = It wasn't on purpose.",
+    "note": "Both meanings are alive today. For this sense Brazilians might also say 'especialmente' or 'sob medida' (made to measure)."
+  },
   "de#by": {
     "key": "de#by",
     "kind": "common",
@@ -11,89 +64,17 @@
       "line": "…levado por um desejo tão particular…",
       "how": "In the passive, 'by' is por: foi escrito por ele (it was written by him). Por + o/a contracts: pelo, pela: levado pela curiosidade.",
       "ex": [
-        [
-          "Dom Casmurro foi escrito por Machado de Assis.",
-          "Dom Casmurro was written by Machado de Assis (the author)."
-        ],
+        ["Dom Casmurro foi escrito por Machado de Assis.","Dom Casmurro was written by Machado de Assis (the author)."],
         ["Movido pela raiva.","Driven by anger."]
       ],
       "left": "De for 'by' survives with feelings and states: cercado de amigos (surrounded by friends), cheio de medo (full of fear)."
     }
   },
-  "das#of-the": {"key":"das#of-the","kind":"common","lemma":"das = de + as","gloss":"of the (f. pl.)"},
-  "do#of-the": {"key":"do#of-the","kind":"common","lemma":"do = de + o","gloss":"of the (m.)"},
-  "da#of-the": {"key":"da#of-the","kind":"common","lemma":"da = de + a","gloss":"of the (f.)"},
-  "disso#of-that": {
-    "key": "disso#of-that",
+  "de#of": {
+    "key": "de#of",
     "kind": "common",
-    "lemma": "disso = de + isso",
-    "gloss": "of that",
-    "info": "'antes disso' = before that."
-  },
-  "daquela#of-that": {
-    "key": "daquela#of-that",
-    "kind": "common",
-    "lemma": "daquela = de + aquela",
-    "gloss": "of that (one)",
-    "info": "'daquela outra' = of that other one (the old house)."
-  },
-  "destas#of-these": {
-    "key": "destas#of-these",
-    "kind": "common",
-    "lemma": "destas = de + estas",
-    "gloss": "of these",
-    "info": "'na principal destas' = in the main one of these (rooms)."
-  },
-  "digamos#let-s-say": {
-    "key": "digamos#let-s-say",
-    "kind": "verb",
-    "lemma": "dizer",
-    "gloss": "let's say · let me say",
-    "note": "'Digamos que…' is still common ('let's say that…'). For 'let's…' in general, Brazilians now say 'vamos + infinitive': vamos começar.",
-    "verb": {
-      "form": "presente do subjuntivo · nós. 'Let's…' uses the subjunctive: digamos, comecemos (see the last paragraph).",
-      "use": "Dizer is irregular: digo, diz, dizemos, dizem; past: disse; subjunctive: diga, digamos. 'Digamos que' (let's say that) is everyday today; for other 'let's…' Brazilians use 'vamos + infinitive'.",
-      "ex": [
-        ["Digamos que ele tem razão.","Let's say he's right."],
-        ["Vamos dizer a verdade.","Let's tell the truth (modern 'let's')."],
-        ["Diga-me uma coisa.","Tell me something (formal / old)."]
-      ]
-    }
-  },
-  "desejo#wish": {"key":"desejo#wish","kind":"word","lemma":"desejo","gloss":"wish · desire"},
-  "dia#day": {"key":"dia#day","kind":"word","lemma":"dia","gloss":"day"},
-  "dando-lhe#giving-it": {
-    "key": "dando-lhe#giving-it",
-    "kind": "verb",
-    "lemma": "dar + lhe",
-    "gloss": "giving it",
-    "verb": {
-      "form": "gerúndio + lhe (to it). The -ndo form = '-ing'.",
-      "use": "Dar is irregular: dou, dá, damos, dão; past dei, deu; subjunctive dê. Spoken Brazilian uses the gerúndio all the time: estou dando.",
-      "ex": [["Ele saiu, dando tchau.","He left, waving goodbye."],["Estou te dando uma dica.","I'm giving you a tip."]]
-    }
-  },
-  "desapareceu#disappeared": {
-    "key": "desapareceu#disappeared",
-    "kind": "verb",
-    "lemma": "desaparecer",
-    "gloss": "disappeared · is gone",
-    "verb": {
-      "form": "pretérito perfeito · ela",
-      "use": "Regular -er verb with -ecer: desaparece, desaparecemos. Same pattern as conhecer, parecer.",
-      "ex": [["O gato desapareceu.","The cat disappeared."]]
-    }
-  },
-  "decorada#decorated": {
-    "key": "decorada#decorated",
-    "kind": "verb",
-    "lemma": "decorar",
-    "gloss": "decorated",
-    "verb": {
-      "form": "particípio (f.), agreeing with 'ela' (the house).",
-      "use": "Participles agree like adjectives: decorado, decorada, decorados, decoradas.",
-      "ex": [["A sala está decorada.","The room is decorated."]]
-    }
+    "lemma": "de",
+    "gloss": "of · from"
   },
   "decênio#decade": {
     "key": "decênio#decade",
@@ -111,20 +92,80 @@
       "left": "Decênio survives only in legal and statistical writing."
     }
   },
-  "de-propósito#phrase": {
-    "key": "de-propósito#phrase",
-    "kind": "phrase",
-    "lemma": "de propósito",
-    "gloss": "specially · deliberately",
-    "info": "Here: he had the house built specially, as a deliberate plan to copy the house he grew up in (a purpose-built house). The everyday meaning is 'on purpose': Fiz de propósito = I did it on purpose; Não foi de propósito = It wasn't on purpose.",
-    "note": "Both meanings are alive today. For this sense Brazilians might also say 'especialmente' or 'sob medida' (made to measure)."
+  "decorar#decorate": {
+    "key": "decorar#decorate",
+    "kind": "verb",
+    "lemma": "decorar",
+    "gloss": "to decorate",
+    "verb": {
+      "form": "Regular -ar verb; participle decorado / decorada.",
+      "use": "Participles agree like adjectives: decorado, decorada, decorados, decoradas. In Brazil decorar also means 'to learn by heart'.",
+      "ex": [
+        ["A sala está decorada.","The room is decorated."],
+        ["Decorei a letra da música.","I learnt the song's lyrics by heart."]
+      ]
+    }
   },
-  "de-frente#phrase": {"key":"de-frente#phrase","kind":"phrase","lemma":"de frente","gloss":"at the front · facing the street"},
-  "de-espaço-a-espaço#phrase": {
-    "key": "de-espaço-a-espaço#phrase",
-    "kind": "phrase",
-    "lemma": "de espaço a espaço",
-    "gloss": "at intervals · here and there",
-    "note": "Today: 'de vez em quando' (for time) or 'aqui e ali'."
+  "desaparecer#disappear": {
+    "key": "desaparecer#disappear",
+    "kind": "verb",
+    "lemma": "desaparecer",
+    "gloss": "to disappear",
+    "verb": {
+      "form": "Regular -er verb (the -ecer pattern).",
+      "use": "Regular -er verb with -ecer: desaparece, desaparecemos. Same pattern as conhecer, parecer.",
+      "ex": [
+        ["O gato desapareceu.","The cat disappeared."],
+        ["Minhas chaves desapareceram de novo!","My keys have disappeared again!"]
+      ]
+    }
+  },
+  "desejo#wish": {
+    "key": "desejo#wish",
+    "kind": "word",
+    "lemma": "desejo",
+    "gloss": "wish · desire"
+  },
+  "destas#of-these": {
+    "key": "destas#of-these",
+    "kind": "common",
+    "lemma": "destas = de + estas",
+    "gloss": "of these",
+    "info": "'na principal destas' = in the main one of these (rooms)."
+  },
+  "dia#day": {
+    "key": "dia#day",
+    "kind": "word",
+    "lemma": "dia",
+    "gloss": "day"
+  },
+  "disso#of-that": {
+    "key": "disso#of-that",
+    "kind": "common",
+    "lemma": "disso = de + isso",
+    "gloss": "of that",
+    "info": "'antes disso' = before that."
+  },
+  "dizer#say": {
+    "key": "dizer#say",
+    "kind": "verb",
+    "lemma": "dizer",
+    "gloss": "to say",
+    "note": "'Digamos que…' is still common ('let's say that…'). For 'let's…' in general, Brazilians now say 'vamos + infinitive': vamos começar.",
+    "verb": {
+      "form": "Irregular -er verb: digo, diz, dizemos, dizem; past disse; subjunctive diga, digamos.",
+      "use": "Dizer is irregular: digo, diz, dizemos, dizem; past: disse; subjunctive: diga, digamos. 'Digamos que' (let's say that) is everyday today; for other 'let's…' Brazilians use 'vamos + infinitive'.",
+      "ex": [
+        ["Digamos que ele tem razão.","Let's say he's right."],
+        ["Vamos dizer a verdade.","Let's tell the truth (modern 'let's')."],
+        ["Diga-me uma coisa.","Tell me something (formal / old)."]
+      ]
+    }
+  },
+  "do#of-the": {
+    "key": "do#of-the",
+    "kind": "common",
+    "lemma": "do = de + o",
+    "gloss": "of the (m.)"
   }
 }

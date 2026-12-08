@@ -1,16 +1,34 @@
 {
-  "um#a": {"key":"um#a","kind":"common","lemma":"um","gloss":"a · one (m.)"},
-  "uma#a": {"key":"uma#a","kind":"common","lemma":"uma","gloss":"a · one (f.)"},
-  "umas#some": {"key":"umas#some","kind":"common","lemma":"um (f. pl.)","gloss":"some"},
-  "uso#i-use": {
-    "key": "uso#i-use",
+  "um#a": {
+    "key": "um#a",
+    "kind": "common",
+    "lemma": "um",
+    "gloss": "a · one (m.)"
+  },
+  "uma#a": {
+    "key": "uma#a",
+    "kind": "common",
+    "lemma": "uma",
+    "gloss": "a · one (f.)"
+  },
+  "umas#some": {
+    "key": "umas#some",
+    "kind": "common",
+    "lemma": "um (f. pl.)",
+    "gloss": "some"
+  },
+  "usar#use": {
+    "key": "usar#use",
     "kind": "verb",
     "lemma": "usar",
-    "gloss": "I use",
+    "gloss": "to use · to wear",
     "verb": {
-      "form": "presente · eu",
+      "form": "Regular -ar verb.",
       "use": "Usar = to use, to wear: uso óculos (I wear glasses).",
-      "ex": [["Uso óculos.","I wear glasses."],["Você usa o metrô?","Do you take the metro?"]]
+      "ex": [
+        ["Uso óculos.","I wear glasses."],
+        ["Você usa o metrô?","Do you take the metro?"]
+      ]
     }
   }
 }

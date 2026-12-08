@@ -1,0 +1,453 @@
+{
+  "pronoun-which": {
+    "id": "pronoun-which",
+    "title": "Which pronoun? o / a vs lhe",
+    "short": [
+      [
+        "o / a",
+        " = him, her, it: the thing the verb acts on directly."
+      ],
+      [
+        "lhe",
+        " = TO him, TO her, TO it: the person something is given or said to."
+      ],
+      [
+        "-lo, -la, -no, -na",
+        " are just o / a with a different spelling after some verb endings."
+      ]
+    ],
+    "what": [
+      [
+        "Direct object:",
+        " the verb acts straight on it. I saw HER, I built IT → o / a / os / as."
+      ],
+      [
+        "Indirect object:",
+        " something goes TO it. I gave a book TO HER → lhe / lhes."
+      ],
+      [
+        "me, te, nos",
+        " do both jobs: me = me or to me."
+      ]
+    ],
+    "build": {
+      "intro": "The full set:",
+      "rows": [
+        [
+          "me",
+          "me · to me"
+        ],
+        [
+          "te",
+          "you · to you"
+        ],
+        [
+          "o / a",
+          "him, it / her, it (direct)"
+        ],
+        [
+          "os / as",
+          "them (direct)"
+        ],
+        [
+          "lhe",
+          "to him, her, it, you (indirect)"
+        ],
+        [
+          "lhes",
+          "to them (indirect)"
+        ],
+        [
+          "nos",
+          "us · to us"
+        ],
+        [
+          "-lo / -la",
+          "o / a after -r, -s, -z (the letter drops): fazer + o → fazê-lo, fiz + a → fi-la"
+        ],
+        [
+          "-no / -na",
+          "o / a after a nasal ending: põem + o → põem-no"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Him / her / it:",
+        " ele / ela, or nothing at all. Vi ela. Comprei."
+      ],
+      [
+        "To him / to her:",
+        " pra ele / pra ela. Dei pra ela."
+      ],
+      [
+        "lhe for 'you':",
+        " in some regions. Eu lhe ajudo = I'll help you."
+      ],
+      [
+        "Writing:",
+        " o / a / lhe are all still used."
+      ]
+    ],
+    "ex": [
+      [
+        "Eu a vi ontem. / Vi ela ontem.",
+        "I saw her yesterday (written / spoken). Direct."
+      ],
+      [
+        "Eu lhe dei o livro. / Dei o livro pra ela.",
+        "I gave her the book (written / spoken). Indirect."
+      ],
+      [
+        "Vou comprá-lo.",
+        "I'm going to buy it (comprar + o)."
+      ],
+      [
+        "Eles me ligaram.",
+        "They called me."
+      ]
+    ],
+    "watch": [
+      [
+        "Ask 'to whom?'",
+        " If that question fits, use lhe. If not, use o / a."
+      ],
+      [
+        "Quick test:",
+        " could you say 'a ele' (to him)? → lhe. Just 'ele'? → o."
+      ],
+      [
+        "nos has two meanings:",
+        " 'us', or em + os = 'in the'."
+      ]
+    ]
+  },
+  "pronoun-place": {
+    "id": "pronoun-place",
+    "title": "Where the pronoun goes",
+    "short": [
+      [
+        "Before the verb:",
+        " Ele me ligou. Normal Brazilian."
+      ],
+      [
+        "After, with a hyphen:",
+        " Ligou-me. Portugal, formal, and the 1899 book."
+      ]
+    ],
+    "what": [
+      [
+        "This card is only about position.",
+        " For which pronoun to use, see 'Which pronoun?'."
+      ],
+      [
+        "Brazil:",
+        " before the verb, in speech and most writing."
+      ],
+      [
+        "Portugal and the 1899 book:",
+        " after the verb, joined by a hyphen."
+      ]
+    ],
+    "build": {
+      "intro": "The three positions:",
+      "rows": [
+        [
+          "before the verb",
+          "Ela me ama. Eu lhe disse. (Brazil)"
+        ],
+        [
+          "after, with a hyphen",
+          "Ama-me. Disse-lhe. (Portugal, 1899)"
+        ],
+        [
+          "inside a future verb",
+          "Dir-lhe-ei = I will tell him (very formal, rare)"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Speech:",
+        " always before the verb, even at the start of a sentence. Me empresta? (Lend me?)"
+      ],
+      [
+        "Writing:",
+        " after an infinitive is still normal. Vou fazê-lo."
+      ]
+    ],
+    "ex": [
+      [
+        "Me liga depois!",
+        "Call me later! (Brazil)"
+      ],
+      [
+        "Liga-me depois!",
+        "Call me later! (Portugal)"
+      ],
+      [
+        "Não me diga!",
+        "You don't say!"
+      ]
+    ],
+    "watch": [
+      [
+        "Some words pull the pronoun in front, always:",
+        " não, nunca, nem, ninguém."
+      ],
+      [
+        "Also:",
+        " que and other 'which / who' words; quando, se, porque."
+      ],
+      [
+        "Usually:",
+        " adverbs like já, ainda, bem, sempre."
+      ],
+      [
+        "So:",
+        " 'Não me diga', never 'Não diga-me'."
+      ]
+    ]
+  },
+  "lets-subjunctive": {
+    "id": "lets-subjunctive",
+    "title": "'Let's…' (digamos, comecemos)",
+    "short": [
+      [
+        "1899 book:",
+        " 'let's say' = digamos."
+      ],
+      [
+        "Brazil today:",
+        " vamos + verb = vamos dizer."
+      ]
+    ],
+    "what": [
+      [
+        "A 'let's' form:",
+        " the nós (we) form of the present subjunctive, used on its own."
+      ],
+      [
+        "Same form after que:",
+        " é bom que digamos = it's good that we say."
+      ]
+    ],
+    "build": {
+      "intro": "Take the eu form of the present, drop the -o, add the ending:",
+      "rows": [
+        [
+          "-ar verbs → -emos",
+          "falo → falemos, começo → comecemos"
+        ],
+        [
+          "-er / -ir verbs → -amos",
+          "digo → digamos, faço → façamos"
+        ],
+        [
+          "today",
+          "vamos + infinitive: vamos falar"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Everyday:",
+        " vamos + infinitive. Vamos comer!"
+      ],
+      [
+        "Still alive in set phrases:",
+        " Digamos que… (let's say that…), Façamos o seguinte (let's do the following)."
+      ]
+    ],
+    "ex": [
+      [
+        "Vamos começar?",
+        "Shall we start?"
+      ],
+      [
+        "Digamos que eu chegue às oito.",
+        "Let's say I get there at eight."
+      ],
+      [
+        "Comecemos pelo início.",
+        "Let's begin at the beginning (formal)."
+      ]
+    ],
+    "watch": [
+      [
+        "dizemos",
+        " = we say (plain present)."
+      ],
+      [
+        "digamos",
+        " = let's say."
+      ],
+      [
+        "vamos on its own",
+        " = let's go."
+      ]
+    ]
+  },
+  "fomos-ir-ser": {
+    "id": "fomos-ir-ser",
+    "title": "fomos: 'we went' or 'we were'?",
+    "short": [
+      [
+        "Same spelling:",
+        " ir (go) and ser (be) share the simple past: fui, foi, fomos, foram."
+      ],
+      [
+        "How to tell:",
+        " look at what comes next."
+      ]
+    ],
+    "what": [
+      [
+        "Shared tense:",
+        " the pretérito perfeito."
+      ],
+      [
+        "Also shared:",
+        " the future subjunctive: for, formos, forem."
+      ]
+    ],
+    "build": {
+      "intro": "The shared forms:",
+      "rows": [
+        [
+          "eu",
+          "fui"
+        ],
+        [
+          "você / ele / ela",
+          "foi"
+        ],
+        [
+          "nós",
+          "fomos"
+        ],
+        [
+          "vocês / eles / elas",
+          "foram"
+        ],
+        [
+          "future subjunctive",
+          "for, formos, forem"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Same forms today.",
+        ""
+      ],
+      [
+        "Speech:",
+        " 'a gente foi' often replaces 'nós fomos'."
+      ]
+    ],
+    "ex": [
+      [
+        "Fui ao mercado.",
+        "I went to the market (ir)."
+      ],
+      [
+        "Foi incrível!",
+        "It was amazing! (ser)"
+      ],
+      [
+        "Fomos colegas de escola.",
+        "We were schoolmates (ser)."
+      ]
+    ],
+    "watch": [
+      [
+        "A place or direction next",
+        " (a, ao, para, em) → ir."
+      ],
+      [
+        "A description next",
+        " (adjective, noun, time) → ser."
+      ]
+    ]
+  },
+  "spelling-1899": {
+    "id": "spelling-1899",
+    "title": "Spelling that has changed since 1899",
+    "short": [
+      [
+        "Some words look slightly off:",
+        " tecto → teto, idéia → ideia, agüenta → aguenta."
+      ],
+      [
+        "Nothing else changed:",
+        " same pronunciation, same meaning."
+      ]
+    ],
+    "what": [
+      [
+        "1943 (Brazil):",
+        " letters you don't pronounce were removed."
+      ],
+      [
+        "2009 (spelling agreement):",
+        " the umlaut (ü) and some accents were removed."
+      ],
+      [
+        "Why you see both:",
+        " older editions keep the 1899 spelling."
+      ]
+    ],
+    "build": {
+      "intro": "The main changes in this book:",
+      "rows": [
+        [
+          "silent letters dropped (1943)",
+          "tecto → teto, facto → fato"
+        ],
+        [
+          "umlaut dropped (2009)",
+          "freqüência → frequência, agüenta → aguenta"
+        ],
+        [
+          "accent on éi / ói dropped (2009)",
+          "idéia → ideia, européia → europeia"
+        ],
+        [
+          "double vowels lose the accent (2009)",
+          "crêem → creem, vôo → voo"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Read the old spelling,",
+        " but learn and write the new one."
+      ]
+    ],
+    "ex": [
+      [
+        "O teto da sala.",
+        "The living room ceiling."
+      ],
+      [
+        "Tive uma ideia.",
+        "I had an idea."
+      ],
+      [
+        "Com frequência.",
+        "Often."
+      ]
+    ],
+    "watch": [
+      [
+        "Some accents stayed because they change the meaning:",
+        " pôr (to put) vs por (by, for)."
+      ],
+      [
+        "Also:",
+        " pôde (could, past) vs pode (can)."
+      ]
+    ]
+  }
+}

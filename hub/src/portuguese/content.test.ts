@@ -38,9 +38,10 @@ describe("portuguese content loader", () => {
     for (const g of ch.grammar) expect(grammar[g.id], `grammar ${g.id}`).toBeDefined();
   });
 
-  it("loads a verb entry with its form description", async () => {
+  it("loads a verb entry with its form description (phase 1 key, through aliases)", async () => {
     const e = await loadEntry("põem#put");
-    expect(e?.verb?.form).toContain("eles/elas");
+    expect(e?.key).toBe("pôr#put");
+    expect(e?.verb?.form).toContain("põem");
   });
 
   it("resolves aliases first", async () => {
@@ -48,7 +49,7 @@ describe("portuguese content loader", () => {
     const via = await loadEntry("old#x");
     expect(via).not.toBeNull();
     expect(via).toEqual(await loadEntry("pôr#put"));
-    expect(via!.key).toBe("põem#put");
+    expect(via!.key).toBe("pôr#put");
   });
 
   it("finds a word in the dictionary chunk of its first letter, accents stripped", async () => {
@@ -61,7 +62,7 @@ describe("portuguese content loader", () => {
     const occ = await occurrencesOf("criado#servant");
     expect(occ).toEqual([[2, 1]]);
     expect(await occurrencesOf("nope#x")).toEqual([]);
-    expect(BOOK).toEqual({ chapters: 148, pages: 308, annotated: [2] });
+    expect(BOOK).toEqual({ chapters: 148, pages: 310, annotated: [2] });
   });
 });
 

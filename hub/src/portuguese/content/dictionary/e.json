@@ -1,67 +1,9 @@
 {
-  "e#and": {"key":"e#and","kind":"common","lemma":"e","gloss":"and"},
-  "em#in": {"key":"em#in","kind":"common","lemma":"em","gloss":"in · on · at"},
-  "ela#she": {
-    "key": "ela#she",
+  "e#and": {
+    "key": "e#and",
     "kind": "common",
-    "lemma": "ela",
-    "gloss": "she · it (f.)",
-    "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
-  },
-  "é#is": {
-    "key": "é#is",
-    "kind": "verb",
-    "lemma": "ser",
-    "gloss": "is",
-    "verb": {
-      "form": "presente · ele/ela (3rd person singular)",
-      "use": "Ser is for what something IS (identity, ownership, what it's made of, permanent traits). Estar is for states that can change. A casa é própria (it's mine, a fact) vs a casa está suja (it's dirty right now).",
-      "ex": [
-        ["A casa é minha.","The house is mine."],
-        ["Ela é carioca.","She's from Rio."],
-        ["Isso é difícil.","That's hard."]
-      ]
-    }
-  },
-  "era#was": {
-    "key": "era#was",
-    "kind": "verb",
-    "lemma": "ser",
-    "gloss": "was",
-    "verb": {
-      "form": "imperfeito · ele/ela. The imperfect describes how things were, a background state.",
-      "use": "The imperfect (era, estava, tinha, vinha) paints how things were, or what used to happen. The pretérito perfeito (foi, esteve, teve) tells you what happened, once, done.",
-      "ex": [
-        ["Quando eu era criança, morava no Rio.","When I was a child, I lived in Rio."],
-        ["Era tarde.","It was late."],
-        ["Foi um dia ótimo.","It was a great day (one event, over: perfeito)."]
-      ]
-    }
-  },
-  "expliquei#i-explained": {
-    "key": "expliquei#i-explained",
-    "kind": "verb",
-    "lemma": "explicar",
-    "gloss": "I explained",
-    "verb": {
-      "form": "pretérito perfeito · eu. Spelling: c → qu before e (expliquei), to keep the hard 'k' sound.",
-      "use": "Explicar is regular, but c becomes qu before e so the sound stays 'k': expliquei, explique.",
-      "ex": [
-        ["Já te expliquei isso.","I've already explained that to you."],
-        ["Me explica de novo?","Can you explain it to me again? (spoken)"]
-      ]
-    }
-  },
-  "escrever#to-write": {
-    "key": "escrever#to-write",
-    "kind": "verb",
-    "lemma": "escrever",
-    "gloss": "to write",
-    "verb": {
-      "form": "infinitivo",
-      "use": "Regular -er verb. Past participle is irregular: escrito.",
-      "ex": [["Gosto de escrever.","I like writing."],["Ela escreveu uma carta.","She wrote a letter."]]
-    }
+    "lemma": "e",
+    "gloss": "and"
   },
   "economia#layout": {
     "key": "economia#layout",
@@ -80,34 +22,18 @@
       "left": "Economia now means economy or savings: fazer economia = to save money."
     }
   },
-  "entenderam#understood": {
-    "key": "entenderam#understood",
-    "kind": "verb",
-    "lemma": "entender",
-    "gloss": "(they) understood",
-    "verb": {
-      "form": "pretérito perfeito · eles",
-      "use": "Regular -er. Entender = to understand; 'dar a entender' = to imply.",
-      "ex": [["Vocês entenderam?","Did you (all) understand?"],["Não entendi nada.","I didn't understand a thing."]]
-    }
+  "ela#she": {
+    "key": "ela#she",
+    "kind": "common",
+    "lemma": "ela",
+    "gloss": "she · it (f.)",
+    "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
   },
-  "estações#seasons": {
-    "key": "estações#seasons",
-    "kind": "word",
-    "lemma": "estação",
-    "gloss": "seasons",
-    "info": "Also 'stations' (de trem, de rádio)."
-  },
-  "estava#was": {
-    "key": "estava#was",
-    "kind": "verb",
-    "lemma": "estar",
-    "gloss": "was",
-    "verb": {
-      "form": "imperfeito · ela. Estar for a state at that time: it was (already) decorated.",
-      "use": "Estar for states and locations: está cansada, está em casa. Imperfeito estava = was (at that time).",
-      "ex": [["Eu estava em casa.","I was at home."],["Estava chovendo.","It was raining."]]
-    }
+  "em#in": {
+    "key": "em#in",
+    "kind": "common",
+    "lemma": "em",
+    "gloss": "in · on · at"
   },
   "enfim#in-short": {
     "key": "enfim#in-short",
@@ -116,12 +42,80 @@
     "gloss": "in short · anyway",
     "note": "Very common today too, especially 'mas enfim…'."
   },
-  "exterior#outer": {"key":"exterior#outer","kind":"word","lemma":"exterior","gloss":"outer"},
   "engenho-novo#phrase": {
     "key": "engenho-novo#phrase",
     "kind": "phrase",
     "lemma": "Engenho Novo",
     "gloss": "Engenho Novo (a neighbourhood)",
     "info": "A neighbourhood in Rio's North Zone. 'Engenho' = sugar mill: the area grew up around one."
+  },
+  "entender#understand": {
+    "key": "entender#understand",
+    "kind": "verb",
+    "lemma": "entender",
+    "gloss": "to understand",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Regular -er. Entender = to understand; 'dar a entender' = to imply.",
+      "ex": [
+        ["Vocês entenderam?","Did you (all) understand?"],
+        ["Não entendi nada.","I didn't understand a thing."]
+      ]
+    }
+  },
+  "escrever#write": {
+    "key": "escrever#write",
+    "kind": "verb",
+    "lemma": "escrever",
+    "gloss": "to write",
+    "verb": {
+      "form": "Regular -er verb; irregular participle escrito.",
+      "use": "Regular -er verb. Past participle is irregular: escrito.",
+      "ex": [
+        ["Gosto de escrever.","I like writing."],
+        ["Ela escreveu uma carta.","She wrote a letter."]
+      ]
+    }
+  },
+  "estação#season": {
+    "key": "estação#season",
+    "kind": "word",
+    "lemma": "estação",
+    "gloss": "season",
+    "info": "Also 'stations' (de trem, de rádio)."
+  },
+  "estar#be": {
+    "key": "estar#be",
+    "kind": "verb",
+    "lemma": "estar",
+    "gloss": "to be (a state, a place)",
+    "verb": {
+      "form": "Irregular: estou, está, estamos, estão; imperfect estava; past esteve.",
+      "use": "Estar for states and locations: está cansada, está em casa. Imperfeito estava = was (at that time).",
+      "ex": [
+        ["Eu estava em casa.","I was at home."],
+        ["Estava chovendo.","It was raining."]
+      ]
+    }
+  },
+  "explicar#explain": {
+    "key": "explicar#explain",
+    "kind": "verb",
+    "lemma": "explicar",
+    "gloss": "to explain",
+    "verb": {
+      "form": "Regular -ar verb. c → qu before e (expliquei, explique), to keep the hard 'k' sound.",
+      "use": "Explicar is regular, but c becomes qu before e so the sound stays 'k': expliquei, explique.",
+      "ex": [
+        ["Já te expliquei isso.","I've already explained that to you."],
+        ["Me explica de novo?","Can you explain it to me again? (spoken)"]
+      ]
+    }
+  },
+  "exterior#outer": {
+    "key": "exterior#outer",
+    "kind": "word",
+    "lemma": "exterior",
+    "gloss": "outer"
   }
 }

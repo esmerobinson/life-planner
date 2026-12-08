@@ -1,4 +1,14 @@
 {
-  "já#already": {"key":"já#already","kind":"common","lemma":"já","gloss":"already"},
-  "janelas#windows": {"key":"janelas#windows","kind":"word","lemma":"janela","gloss":"windows"}
+  "já#already": {
+    "key": "já#already",
+    "kind": "common",
+    "lemma": "já",
+    "gloss": "already"
+  },
+  "janela#window": {
+    "key": "janela#window",
+    "kind": "word",
+    "lemma": "janela",
+    "gloss": "window"
+  }
 }

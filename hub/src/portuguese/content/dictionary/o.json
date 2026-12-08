@@ -1,7 +1,29 @@
 {
-  "o#the": {"key":"o#the","kind":"common","lemma":"o","gloss":"the (m.) · it / him"},
-  "os#the": {"key":"os#the","kind":"common","lemma":"os","gloss":"the (m. pl.)"},
-  "outra#other": {"key":"outra#other","kind":"common","lemma":"outro / outra","gloss":"other · another"},
+  "o-mais#phrase": {
+    "key": "o-mais#phrase",
+    "kind": "phrase",
+    "lemma": "o mais",
+    "gloss": "the rest",
+    "note": "Today: 'o resto'."
+  },
+  "o#the": {
+    "key": "o#the",
+    "kind": "common",
+    "lemma": "o",
+    "gloss": "the (m.) · it / him"
+  },
+  "os#the": {
+    "key": "os#the",
+    "kind": "common",
+    "lemma": "os",
+    "gloss": "the (m. pl.)"
+  },
+  "outro#other": {
+    "key": "outro#other",
+    "kind": "common",
+    "lemma": "outro",
+    "gloss": "other · another"
+  },
   "outrora#formerly": {
     "key": "outrora#formerly",
     "kind": "word",
@@ -17,6 +39,5 @@
       ],
       "left": "Outrora appears in poetry and formal writing."
     }
-  },
-  "o-mais#phrase": {"key":"o-mais#phrase","kind":"phrase","lemma":"o mais","gloss":"the rest","note":"Today: 'o resto'."}
+  }
 }

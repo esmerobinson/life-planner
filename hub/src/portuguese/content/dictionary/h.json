@@ -1,11 +1,16 @@
 {
-  "há#there-is": {"key":"há#there-is","kind":"common","lemma":"haver","gloss":"there is / there are"},
-  "há#ago": {
-    "key": "há#ago",
+  "haver#ago": {
+    "key": "haver#ago",
     "kind": "common",
     "lemma": "há + time",
     "gloss": "ago",
     "info": "'há bastantes anos' = many years ago. Same today: 'há dois anos' = two years ago.",
     "note": "In speech Brazilians often use 'faz': faz muitos anos."
+  },
+  "haver#there-is": {
+    "key": "haver#there-is",
+    "kind": "common",
+    "lemma": "haver",
+    "gloss": "there is · there are"
   }
 }
