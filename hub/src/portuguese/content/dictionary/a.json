@@ -63,6 +63,13 @@
     "info": "In the book, 'olhando para a gente' = looking at people, at us (whoever looks at the portrait).",
     "note": "Today 'a gente' is the everyday Brazilian 'we', with a 3rd person verb: a gente vai = we're going."
   },
+  "à-medida-que#phrase": {
+    "key": "à-medida-que#phrase",
+    "kind": "phrase",
+    "lemma": "à medida que",
+    "gloss": "as (gradually) · in proportion as",
+    "info": "As, while (two things changing together): à medida que o tempo passa = as time goes by. Don't confuse with 'na medida em que' (insofar as)."
+  },
   "a-modo-que#phrase": {
     "key": "a-modo-que#phrase",
     "kind": "phrase",
@@ -730,6 +737,20 @@
     "gloss": "ahead · forward · further on",
     "info": "Correr adiante = to run on ahead. Mais adiante = further on, later. Ir adiante = to go ahead."
   },
+  "adiar#put-off": {
+    "key": "adiar#put-off",
+    "kind": "verb",
+    "lemma": "adiar",
+    "gloss": "to put off · to postpone",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Adiar = to postpone, put off: adiar a reunião (postpone the meeting). Não adie! = don't put it off!",
+      "ex": [
+        ["Adiaram a viagem para março.","They put off the trip until March."],
+        ["Vivo adiando a academia.","I keep putting off the gym."]
+      ]
+    }
+  },
   "adivinhar#guess": {
     "key": "adivinhar#guess",
     "kind": "verb",
@@ -1002,6 +1023,13 @@
       ]
     }
   },
+  "agitação#agitation": {
+    "key": "agitação#agitation",
+    "kind": "word",
+    "lemma": "agitação",
+    "gloss": "agitation · fuss · restlessness",
+    "info": "Restlessness, excitement, fuss. Plural agitações. A cidade tem muita agitação = the city is very lively."
+  },
   "agora-mesmo#phrase": {
     "key": "agora-mesmo#phrase",
     "kind": "phrase",
@@ -1211,6 +1239,13 @@
     "gloss": "besides · as well as",
     "info": "Além de = besides, apart from: além de bonito, é barato (as well as being nice, it's cheap). Além disso = besides, what's more."
   },
+  "além-disso#phrase": {
+    "key": "além-disso#phrase",
+    "kind": "phrase",
+    "lemma": "além disso",
+    "gloss": "besides · moreover · what's more",
+    "info": "Besides, in addition. Everyday in speech and writing."
+  },
   "alguém#someone": {
     "key": "alguém#someone",
     "kind": "common",
@@ -1397,6 +1432,20 @@
     "lemma": "amigo (adj.)",
     "gloss": "friendly",
     "info": "As an adjective: friendly, from a friend. Colaboração amiga = friendly cooperation."
+  },
+  "amontoar#pile-up": {
+    "key": "amontoar#pile-up",
+    "kind": "verb",
+    "lemma": "amontoar",
+    "gloss": "(amontoar-se) to pile up · to heap up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amontoar = to heap up (from monte, a heap); amontoar-se = to pile up, accumulate: as contas se amontoam.",
+      "ex": [
+        ["A louça se amontoava na pia.","The dishes were piling up in the sink."],
+        ["Ele amontoou os livros no canto.","He piled the books in the corner."]
+      ]
+    }
   },
   "amor#love": {
     "key": "amor#love",
@@ -2201,6 +2250,20 @@
       "left": "Atender a (to heed) lives in formal and official writing: atender aos requisitos (to meet the requirements), atender a um pedido (to grant a request)."
     }
   },
+  "atenuar#lessen": {
+    "key": "atenuar#lessen",
+    "kind": "verb",
+    "lemma": "atenuar",
+    "gloss": "to lessen · to soften · to ease",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atenuar = to make weaker or less: atenuar a dor (ease the pain). Circunstância atenuante = mitigating circumstance (law).",
+      "ex": [
+        ["O remédio atenuou a dor.","The medicine eased the pain."],
+        ["Ele tentou atenuar o problema.","He tried to play down the problem."]
+      ]
+    }
+  },
   "atingir#reach": {
     "key": "atingir#reach",
     "kind": "verb",
@@ -2249,6 +2312,13 @@
     "lemma": "atrás",
     "gloss": "behind",
     "info": "Atrás de = behind: atrás da porta (behind the door)."
+  },
+  "atrasados#arrears": {
+    "key": "atrasados#arrears",
+    "kind": "word",
+    "lemma": "atrasados",
+    "gloss": "arrears · back payments",
+    "info": "Os atrasados = what you owe from before, unpaid debts. From atrasado (late, behind)."
   },
   "atrever#dare": {
     "key": "atrever#dare",
@@ -2351,6 +2421,13 @@
     "lemma": "auxílio",
     "gloss": "help · aid",
     "info": "Help, assistance (a bit formal). In Brazil today also a state benefit: auxílio-doença (sick pay). Everyday word: ajuda."
+  },
+  "ave-maria#hail-mary": {
+    "key": "ave-maria#hail-mary",
+    "kind": "word",
+    "lemma": "ave-maria",
+    "gloss": "Hail Mary",
+    "info": "The prayer to the Virgin Mary, from its first words, Ave Maria (Hail Mary). Plural ave-marias. In speech 'Ave Maria!' (or 'Ave!') is also an exclamation of surprise, common in Minas Gerais and the Northeast."
   },
   "aventura#adventure": {
     "key": "aventura#adventure",

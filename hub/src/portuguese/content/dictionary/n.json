@@ -153,6 +153,13 @@
     "gloss": "nature",
     "info": "Nature, the natural world, or someone's character: é da natureza dele (it's in his nature)."
   },
+  "naufrágio#shipwreck": {
+    "key": "naufrágio#shipwreck",
+    "kind": "word",
+    "lemma": "naufrágio",
+    "gloss": "shipwreck · ruin",
+    "info": "A shipwreck; figuratively, a total failure or ruin."
+  },
   "necessário#necessary": {
     "key": "necessário#necessary",
     "kind": "word",

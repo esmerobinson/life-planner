@@ -288,6 +288,21 @@
       ]
     }
   },
+  "embruscar#cloud-over": {
+    "key": "embruscar#cloud-over",
+    "kind": "verb",
+    "lemma": "embruscar",
+    "gloss": "(embruscar-se) to cloud over · to darken",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (embrusquei).",
+      "use": "Embruscar-se = to grow dark, cloud over (of the sky). Rare and literary; speech: fechar, nublar: o tempo fechou (the weather turned), o céu está nublado.",
+      "ex": [
+        ["O céu fechou de repente.","The sky suddenly clouded over. (speech)"],
+        ["Está nublado hoje.","It's cloudy today."]
+      ]
+    },
+    "note": "Rare. Today: 'o céu fechou', 'ficou nublado'."
+  },
   "emendar#correct": {
     "key": "emendar#correct",
     "kind": "verb",
@@ -307,6 +322,20 @@
     "kind": "word",
     "lemma": "emoção",
     "gloss": "emotion · feeling"
+  },
+  "empenhar#pledge": {
+    "key": "empenhar#pledge",
+    "kind": "verb",
+    "lemma": "empenhar",
+    "gloss": "to pledge · to pawn · to put in debt",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Empenhar = to pawn, give as a pledge, put in debt: empenhar as joias. Empenhar a palavra = to give your word. Empenhar-se = to make an effort, commit yourself: ela se empenhou muito.",
+      "ex": [
+        ["Ela se empenhou no projeto.","She threw herself into the project."],
+        ["Empenhou o relógio para pagar a dívida.","He pawned his watch to pay the debt."]
+      ]
+    }
   },
   "empenho#influence": {
     "key": "empenho#influence",
@@ -458,6 +487,21 @@
         ["Ele se encostou no carro.","He leaned against the car."]
       ]
     }
+  },
+  "enfadar#bore": {
+    "key": "enfadar#bore",
+    "kind": "verb",
+    "lemma": "enfadar",
+    "gloss": "to bore · to weary · to annoy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enfadar = to bore, tire, irritate. Literary; speech: chatear, entediar, encher (o saco) (vulgar).",
+      "ex": [
+        ["Esse discurso me enfadou.","That speech bored me."],
+        ["Essa conversa me chateia.","This conversation is getting on my nerves. (speech)"]
+      ]
+    },
+    "note": "Literary. Today: 'chatear', 'entediar'."
   },
   "enfeixar#gather": {
     "key": "enfeixar#gather",
@@ -978,6 +1022,13 @@
     "gloss": "Scripture · the Bible · deed",
     "info": "A Escritura / as Escrituras = the Bible. Lower case escritura = a property deed today."
   },
+  "escrituração#books": {
+    "key": "escrituração#books",
+    "kind": "word",
+    "lemma": "escrituração",
+    "gloss": "books · bookkeeping · accounts",
+    "info": "The keeping of accounts, the account books. Fechar a escrituração = to close the books."
+  },
   "escurecer#darken": {
     "key": "escurecer#darken",
     "kind": "verb",
@@ -1193,6 +1244,13 @@
     "lemma": "esquecido",
     "gloss": "forgotten · forgetful",
     "info": "The past participle of esquecer used as an adjective: forgotten, or forgetful (sou muito esquecida = I'm very forgetful). De esquecidas = from forgetting (about it)."
+  },
+  "esquecimento#lapse": {
+    "key": "esquecimento#lapse",
+    "kind": "word",
+    "lemma": "esquecimento",
+    "gloss": "lapse · forgetting · oblivion",
+    "info": "A lapse of memory, a forgetting; also oblivion: cair no esquecimento = to be forgotten."
   },
   "esquerda#left": {
     "key": "esquerda#left",
@@ -1599,6 +1657,13 @@
         ["Ele exigiu uma explicação.","He demanded an explanation."]
       ]
     }
+  },
+  "existência#existence": {
+    "key": "existência#existence",
+    "kind": "word",
+    "lemma": "existência",
+    "gloss": "existence · life",
+    "info": "Existence, a person's life."
   },
   "êxito#success": {
     "key": "êxito#success",

@@ -319,6 +319,13 @@
     "lemma": "medalhão",
     "gloss": "medallion (a round portrait)"
   },
+  "mediante#in-return-for": {
+    "key": "mediante#in-return-for",
+    "kind": "common",
+    "lemma": "mediante",
+    "gloss": "in return for · by means of · upon",
+    "info": "By means of, in exchange for: mediante pagamento = upon payment, mediante agendamento = by appointment. Formal; common on notices."
+  },
   "médico#doctor": {
     "key": "médico#doctor",
     "kind": "word",
@@ -528,6 +535,20 @@
     "lemma": "Miguel",
     "gloss": "Michael (the archangel)",
     "info": "The archangel Michael; also a common Brazilian name."
+  },
+  "mil#thousand": {
+    "key": "mil#thousand",
+    "kind": "common",
+    "lemma": "mil",
+    "gloss": "a thousand · one thousand",
+    "info": "A thousand. No 'um' before it, and it never changes: mil reais, dois mil reais. Mil vezes = a thousand times."
+  },
+  "milhar#thousand": {
+    "key": "milhar#thousand",
+    "kind": "word",
+    "lemma": "milhar",
+    "gloss": "a thousand (as a group) · thousands",
+    "info": "A group of a thousand; it is masculine: os milhares de pessoas = the thousands of people."
   },
   "mim#me": {
     "key": "mim#me",

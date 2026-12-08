@@ -261,6 +261,13 @@
     "lemma": "de frente",
     "gloss": "at the front · facing the street"
   },
+  "de-joelhos#phrase": {
+    "key": "de-joelhos#phrase",
+    "kind": "phrase",
+    "lemma": "de joelhos",
+    "gloss": "on (one's) knees",
+    "info": "Kneeling, on your knees: rezar de joelhos. Pagar promessa de joelhos = to keep a vow by climbing church steps on your knees, a practice still seen in Brazil."
+  },
   "de-longe#phrase": {
     "key": "de-longe#phrase",
     "kind": "phrase",
@@ -289,6 +296,13 @@
     "lemma": "de memória",
     "gloss": "in memory · from memory",
     "info": "De memória = in my memory. Today it usually means 'by heart': saber de memória."
+  },
+  "de-mim-para-mim#phrase": {
+    "key": "de-mim-para-mim#phrase",
+    "kind": "phrase",
+    "lemma": "de mim para mim",
+    "gloss": "to myself",
+    "info": "Dizer de mim para mim = to say to myself, inwardly. Speech: falei comigo mesmo, pensei."
   },
   "de-perto#phrase": {
     "key": "de-perto#phrase",
@@ -368,6 +382,13 @@
     "lemma": "de um lado para outro",
     "gloss": "up and down · back and forth",
     "info": "From one side to the other: andar de um lado para outro = to pace up and down. Today often 'de um lado pro outro'."
+  },
+  "de-vez#phrase": {
+    "key": "de-vez#phrase",
+    "kind": "phrase",
+    "lemma": "de vez",
+    "gloss": "once and for all · for good",
+    "info": "Definitively, for good: mudou-se de vez = she moved for good. De vez em quando = now and then."
   },
   "de-vista-e-de-chapéu#phrase": {
     "key": "de-vista-e-de-chapéu#phrase",
@@ -498,6 +519,13 @@
     "lemma": "defesa",
     "gloss": "defence · speech for the defence",
     "info": "Defence, in war, sport or court. In court, a defesa = the defence lawyer's case or speech."
+  },
+  "deficit#deficit": {
+    "key": "deficit#deficit",
+    "kind": "word",
+    "lemma": "deficit",
+    "gloss": "deficit · shortfall",
+    "info": "A shortfall, money missing in the accounts. From Latin; written déficit in Brazil today."
   },
   "definição#definition": {
     "key": "definição#definition",
@@ -1394,6 +1422,13 @@
     "lemma": "digno",
     "gloss": "worthy · decent · dignified"
   },
+  "dinheiro#money": {
+    "key": "dinheiro#money",
+    "kind": "word",
+    "lemma": "dinheiro",
+    "gloss": "money",
+    "info": "Money. Em dinheiro = in cash. Slang: grana."
+  },
   "direita#right": {
     "key": "direita#right",
     "kind": "word",
@@ -1568,6 +1603,13 @@
       ]
     }
   },
+  "dívida#debt": {
+    "key": "dívida#debt",
+    "kind": "word",
+    "lemma": "dívida",
+    "gloss": "debt",
+    "info": "A debt: pagar uma dívida. Estar em dívida com alguém = to be in someone's debt. From dever (to owe)."
+  },
   "dividir#share": {
     "key": "dividir#share",
     "kind": "verb",
@@ -1581,6 +1623,13 @@
         ["Divido apartamento com duas amigas.","I share a flat with two friends."]
       ]
     }
+  },
+  "divino#divine": {
+    "key": "divino#divine",
+    "kind": "word",
+    "lemma": "divino",
+    "gloss": "divine",
+    "info": "Of God, holy. In speech also 'divine, gorgeous': o bolo está divino!"
   },
   "divisão#division": {
     "key": "divisão#division",
@@ -1834,12 +1883,26 @@
       ]
     }
   },
+  "duro#hard": {
+    "key": "duro#hard",
+    "kind": "word",
+    "lemma": "duro",
+    "gloss": "hard · tough",
+    "info": "Hard (not soft), harsh, difficult. In Brazilian slang 'estar duro' = to be broke."
+  },
   "duvidoso#doubtful": {
     "key": "duvidoso#doubtful",
     "kind": "word",
     "lemma": "duvidoso",
     "gloss": "doubtful · questionable",
     "info": "From dúvida (doubt). Uncertain, or not quite proper: um gesto duvidoso = a questionable gesture."
+  },
+  "duzentos#two-hundred": {
+    "key": "duzentos#two-hundred",
+    "kind": "common",
+    "lemma": "duzentos",
+    "gloss": "two hundred",
+    "info": "Two hundred. It agrees with the noun: duzentos padre-nossos, duzentas ave-marias."
   },
   "dúzia#dozen": {
     "key": "dúzia#dozen",

@@ -519,6 +519,20 @@
       ]
     }
   },
+  "fixar#settle": {
+    "key": "fixar#settle",
+    "kind": "verb",
+    "lemma": "fixar",
+    "gloss": "to settle · to fix · to stick",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fixar = to fix, fasten (fixar um quadro na parede), to set (fixar uma data). Fixar-se = to settle, stay put: a ideia não se fixava. Fixo = fixed.",
+      "ex": [
+        ["Fixe o aviso na porta.","Put the notice up on the door."],
+        ["Vamos fixar uma data.","Let's set a date."]
+      ]
+    }
+  },
   "flor#flower": {
     "key": "flor#flower",
     "kind": "word",

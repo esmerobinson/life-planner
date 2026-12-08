@@ -52,6 +52,13 @@
     "gloss": "imagination · fancy",
     "info": "São imaginações = they're just fancies, things you've imagined."
   },
+  "imenso#immense": {
+    "key": "imenso#immense",
+    "kind": "word",
+    "lemma": "imenso",
+    "gloss": "immense · huge",
+    "info": "Enormous. Imensamente = immensely."
+  },
   "imitar#imitate": {
     "key": "imitar#imitate",
     "kind": "verb",

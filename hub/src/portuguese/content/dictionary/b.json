@@ -217,6 +217,13 @@
     "lemma": "bem",
     "gloss": "well"
   },
+  "benefício#favour": {
+    "key": "benefício#favour",
+    "kind": "word",
+    "lemma": "benefício",
+    "gloss": "favour · benefit · boon",
+    "info": "A favour done, a benefit. Today also a welfare payment (benefício do INSS)."
+  },
   "benévolo#kindly": {
     "key": "benévolo#kindly",
     "kind": "word",
@@ -244,6 +251,13 @@
     "lemma": "Bento",
     "gloss": "Bento (the narrator's name)",
     "info": "The narrator's real first name. Bentinho = little Bento, what the family calls him. Bento also means 'blessed' (água benta = holy water)."
+  },
+  "berço#cradle": {
+    "key": "berço#cradle",
+    "kind": "word",
+    "lemma": "berço",
+    "gloss": "cradle · cot",
+    "info": "A baby's cradle or cot. Do berço = from birth. Ter berço = to have good breeding."
   },
   "besta#mule": {
     "key": "besta#mule",

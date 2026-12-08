@@ -155,6 +155,13 @@
     "gloss": "little hop · little jump",
     "info": "Salto + -inho: a small jump. Aos saltinhos = in little hops, bit by bit."
   },
+  "salvação#salvation": {
+    "key": "salvação#salvation",
+    "kind": "word",
+    "lemma": "salvação",
+    "gloss": "salvation · rescue",
+    "info": "Being saved; in religion, the soul's salvation. Você é a minha salvação! = you're a lifesaver!"
+  },
   "salvar#save": {
     "key": "salvar#save",
     "kind": "verb",
@@ -182,6 +189,13 @@
     "lemma": "sanguessuga",
     "gloss": "leech",
     "info": "Sangue (blood) + sugar (to suck). Leeches were a common treatment in the 1800s. Today also a person who lives off others."
+  },
+  "santa-teresa#phrase": {
+    "key": "santa-teresa#phrase",
+    "kind": "phrase",
+    "lemma": "Santa Teresa",
+    "gloss": "Santa Teresa (a hill district of Rio)",
+    "info": "A hillside neighbourhood of Rio de Janeiro, then cooler and greener, a place for outings; today known for its old houses and its tram (bondinho)."
   },
   "santiago#santiago": {
     "key": "santiago#santiago",
@@ -287,6 +301,13 @@
     "lemma": "saúde",
     "gloss": "health",
     "info": "Saúde! = Bless you! (after a sneeze) and Cheers!"
+  },
+  "se-é-que#phrase": {
+    "key": "se-é-que#phrase",
+    "kind": "phrase",
+    "lemma": "se é que",
+    "gloss": "if indeed · if in fact",
+    "info": "If (as may not be the case): se é que ele vem = if he's coming at all. Still everyday."
   },
   "se#if": {
     "key": "se#if",
@@ -898,6 +919,13 @@
         ["As crianças soltavam pipa na praia.","The kids were flying kites on the beach."]
       ]
     }
+  },
+  "soma#sum": {
+    "key": "soma#sum",
+    "kind": "word",
+    "lemma": "soma",
+    "gloss": "sum · total",
+    "info": "A sum, a total; also an amount of money: uma soma enorme. From somar (to add up)."
   },
   "sombra#shade": {
     "key": "sombra#shade",

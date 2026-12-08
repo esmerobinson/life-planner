@@ -26,6 +26,20 @@
     "lemma": "lacuna",
     "gloss": "gap · something missing"
   },
+  "ladeira-da-glória#phrase": {
+    "key": "ladeira-da-glória#phrase",
+    "kind": "phrase",
+    "lemma": "ladeira da Glória",
+    "gloss": "the Ladeira da Glória (a steep street in Rio)",
+    "info": "The steep way up the Outeiro da Glória hill in Rio, to the church of Nossa Senhora da Glória do Outeiro. Ladeira = a steep street."
+  },
+  "ladeira#steep-street": {
+    "key": "ladeira#steep-street",
+    "kind": "word",
+    "lemma": "ladeira",
+    "gloss": "steep street · slope · hill",
+    "info": "A steep slope or a street climbing a hill, a feature of Rio, Salvador and Ouro Preto. Ladeira abaixo = downhill."
+  },
   "lado#side": {
     "key": "lado#side",
     "kind": "word",
@@ -424,6 +438,13 @@
     "lemma": "logo",
     "gloss": "at once · soon · right away",
     "info": "Straight away; soon (até logo = see you soon). Logo, logo = any minute now. Also 'therefore': penso, logo existo."
+  },
+  "longe#far": {
+    "key": "longe#far",
+    "kind": "word",
+    "lemma": "longe",
+    "gloss": "far · far away",
+    "info": "Far: fica longe? = is it far? Longe de = far from. Ao longe = in the distance."
   },
   "longo#long": {
     "key": "longo#long",

@@ -552,6 +552,20 @@
     "lemma": "célebre",
     "gloss": "famous · memorable"
   },
+  "cem#hundred": {
+    "key": "cem#hundred",
+    "kind": "common",
+    "lemma": "cem",
+    "gloss": "a hundred · one hundred",
+    "info": "A hundred, before a noun: cem missas. Cento is used in 101–199: cento e um. Cem por cento = 100%."
+  },
+  "centena#hundred": {
+    "key": "centena#hundred",
+    "kind": "word",
+    "lemma": "centena",
+    "gloss": "a hundred · hundreds",
+    "info": "A group of a hundred: centenas de pessoas = hundreds of people. Also dezena (ten) and milhar (thousand)."
+  },
   "central#central-railway": {
     "key": "central#central-railway",
     "kind": "name",
@@ -831,6 +845,20 @@
     "gloss": "crying · weeping",
     "info": "Crying, tears. Cousa de choro = something to cry about. Also choro (chorinho), the instrumental music born in Rio in the late 1800s."
   },
+  "chover#rain": {
+    "key": "chover#rain",
+    "kind": "verb",
+    "lemma": "chover",
+    "gloss": "to rain",
+    "verb": {
+      "form": "Regular -er verb; used only in the 3rd person: chove, choveu, chovesse.",
+      "use": "Chover = to rain. It has no subject: está chovendo (it's raining). Chover a cântaros = to pour. Chover no molhado = to state the obvious, waste effort.",
+      "ex": [
+        ["Vai chover hoje?","Is it going to rain today?"],
+        ["Choveu a noite toda.","It rained all night."]
+      ]
+    }
+  },
   "chupado#hollow-cheeked": {
     "key": "chupado#hollow-cheeked",
     "kind": "word",
@@ -990,6 +1018,20 @@
       "ex": [
         ["Cochilei no sofá.","I dozed off on the sofa."],
         ["Vou tirar um cochilo.","I'm going to take a nap."]
+      ]
+    }
+  },
+  "cogitar#ponder": {
+    "key": "cogitar#ponder",
+    "kind": "verb",
+    "lemma": "cogitar",
+    "gloss": "to ponder · to think over · to consider",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cogitar (em / de / sobre) = to think hard about, consider. Today cogitar (without em) = to consider as a possibility: cogitam uma mudança. Nem pensar! = not a chance!",
+      "ex": [
+        ["Estão cogitando mudar de cidade.","They're thinking of moving to another city."],
+        ["Nunca cogitei isso.","I never considered that."]
       ]
     }
   },
@@ -1599,6 +1641,13 @@
         ["Consultei o dicionário.","I looked it up in the dictionary."]
       ]
     }
+  },
+  "conta#count": {
+    "key": "conta#count",
+    "kind": "word",
+    "lemma": "conta",
+    "gloss": "count · reckoning · bill",
+    "info": "A count, a sum: perder a conta / perder-se nas contas = to lose count. Also the bill (a conta, por favor) and an account (conta bancária). Fazer de conta = to pretend."
   },
   "contar#be-aged": {
     "key": "contar#be-aged",

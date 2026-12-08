@@ -260,6 +260,13 @@
     "info": "Opens a sentence: 'well, now…'. Alone, 'Ora!' brushes something aside: 'Oh, come on!'. 'Ora esta!' = Well, really!",
     "note": "Today in speech: 'bom', 'então'. 'Ora!' survives in 'ora, ora' (well, well)."
   },
+  "oração#prayer": {
+    "key": "oração#prayer",
+    "kind": "word",
+    "lemma": "oração",
+    "gloss": "prayer",
+    "info": "A prayer. In grammar, oração = a clause. Plural orações."
+  },
   "oráculo#oracle": {
     "key": "oráculo#oracle",
     "kind": "word",
