@@ -48,6 +48,13 @@
     "gloss": "Father Luís Gonçalves dos Santos",
     "info": "A Rio priest and historian (1767–1844), author of memoirs of Rio de Janeiro in the time of the Portuguese court (1825)."
   },
+  "padre-nosso#our-father": {
+    "key": "padre-nosso#our-father",
+    "kind": "word",
+    "lemma": "padre-nosso",
+    "gloss": "Our Father · the Lord's Prayer",
+    "info": "The Lord's Prayer, from its first words in Latin, Pater noster. Plural padre-nossos. Today Brazilians usually say 'pai-nosso'. Saber algo como o padre-nosso = to know something by heart."
+  },
   "padre#priest": {
     "key": "padre#priest",
     "kind": "word",
@@ -61,6 +68,13 @@
     "lemma": "Pádua",
     "gloss": "Pádua (the neighbour)",
     "info": "The surname of the family next door, Capitu's father."
+  },
+  "paga#payment": {
+    "key": "paga#payment",
+    "kind": "word",
+    "lemma": "paga",
+    "gloss": "payment · pay",
+    "info": "Payment, what is due. Old; speech: o pagamento. Em paga de = in return for."
   },
   "pagão#pagan": {
     "key": "pagão#pagan",
@@ -469,6 +483,13 @@
     "lemma": "pássaro",
     "gloss": "bird"
   },
+  "passeio#outing": {
+    "key": "passeio#outing",
+    "kind": "word",
+    "lemma": "passeio",
+    "gloss": "outing · trip · walk",
+    "info": "An outing, a trip, a stroll: dar um passeio = to go for a walk or a drive. In Portugal also the pavement."
+  },
   "passo#step": {
     "key": "passo#step",
     "kind": "word",
@@ -637,6 +658,21 @@
       ]
     }
   },
+  "peitar#bribe": {
+    "key": "peitar#bribe",
+    "kind": "verb",
+    "lemma": "peitar",
+    "gloss": "to bribe · to buy off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Peitar (old) = to bribe, buy someone's favour with gifts. In Brazilian slang today peitar means something quite different: to stand up to, face down: peitar o chefe.",
+      "ex": [
+        ["Ela peitou o chefe na reunião.","She stood up to the boss in the meeting. (today's slang)"],
+        ["Tentaram subornar o fiscal.","They tried to bribe the inspector. (today: subornar)"]
+      ]
+    },
+    "note": "Today 'to bribe' = 'subornar'; 'peitar' is slang for 'to stand up to'."
+  },
   "peito#chest": {
     "key": "peito#chest",
     "kind": "word",
@@ -749,6 +785,13 @@
     "lemma": "pente",
     "gloss": "comb",
     "info": "A comb. The verb is pentear (to comb); penteado = hairstyle."
+  },
+  "pequenino#tiny": {
+    "key": "pequenino#tiny",
+    "kind": "word",
+    "lemma": "pequenino",
+    "gloss": "tiny · very little · (as a noun) little one",
+    "info": "Pequeno + -ino: very small, fondly. Desde pequenino = since I was very little. Speech today: pequenininho, desde pequeno."
   },
   "pequeno#kid": {
     "key": "pequeno#kid",
@@ -1230,6 +1273,13 @@
     "gloss": "for example",
     "info": "For example; written p. ex."
   },
+  "por-força#phrase": {
+    "key": "por-força#phrase",
+    "kind": "phrase",
+    "lemma": "por força",
+    "gloss": "necessarily · inevitably · by force",
+    "info": "Of necessity, inevitably: devia feri-los por força = it was bound to hurt them. Also 'by force'. Speech: com certeza, na marra (by force)."
+  },
   "por-gosto#phrase": {
     "key": "por-gosto#phrase",
     "kind": "phrase",
@@ -1512,6 +1562,13 @@
     "lemma": "prego",
     "gloss": "nail",
     "info": "A metal nail. Pregar = to nail (and also to preach)."
+  },
+  "preguiça#laziness": {
+    "key": "preguiça#laziness",
+    "kind": "word",
+    "lemma": "preguiça",
+    "gloss": "laziness · idleness",
+    "info": "Laziness: que preguiça! = I can't be bothered! Bater uma preguiça = to feel lazy. Also the sloth, the animal."
   },
   "preguiçoso#lazy": {
     "key": "preguiçoso#lazy",

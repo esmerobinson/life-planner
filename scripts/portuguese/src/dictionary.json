@@ -20710,5 +20710,506 @@
     "lemma": "plano",
     "gloss": "plan · scheme",
     "info": "A plan: fazer planos. Plano de saúde = health plan (private health insurance in Brazil). As an adjective: flat."
+  },
+  "embruscar#cloud-over": {
+    "kind": "verb",
+    "lemma": "embruscar",
+    "gloss": "(embruscar-se) to cloud over · to darken",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (embrusquei).",
+      "use": "Embruscar-se = to grow dark, cloud over (of the sky). Rare and literary; speech: fechar, nublar: o tempo fechou (the weather turned), o céu está nublado.",
+      "ex": [
+        [
+          "O céu fechou de repente.",
+          "The sky suddenly clouded over. (speech)"
+        ],
+        [
+          "Está nublado hoje.",
+          "It's cloudy today."
+        ]
+      ]
+    },
+    "note": "Rare. Today: 'o céu fechou', 'ficou nublado'."
+  },
+  "refúgio#refuge": {
+    "kind": "word",
+    "lemma": "refúgio",
+    "gloss": "refuge · shelter",
+    "info": "A safe place, a shelter; someone you turn to for comfort. Refugiado = a refugee."
+  },
+  "de-mim-para-mim#phrase": {
+    "kind": "phrase",
+    "lemma": "de mim para mim",
+    "gloss": "to myself",
+    "info": "Dizer de mim para mim = to say to myself, inwardly. Speech: falei comigo mesmo, pensei."
+  },
+  "rezar#pray": {
+    "kind": "verb",
+    "lemma": "rezar",
+    "gloss": "to pray · to say (prayers)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rezar = to pray, to say set prayers: rezar o terço (say the rosary), rezar um pai-nosso. Orar is more formal. Rezar para que… = to pray that… (+ subjunctive).",
+      "ex": [
+        [
+          "Minha avó reza todo dia.",
+          "My grandmother prays every day."
+        ],
+        [
+          "Vou rezar pra dar tudo certo.",
+          "I'll pray it all works out."
+        ]
+      ]
+    }
+  },
+  "mil#thousand": {
+    "kind": "common",
+    "lemma": "mil",
+    "gloss": "a thousand · one thousand",
+    "info": "A thousand. No 'um' before it, and it never changes: mil reais, dois mil reais. Mil vezes = a thousand times."
+  },
+  "padre-nosso#our-father": {
+    "kind": "word",
+    "lemma": "padre-nosso",
+    "gloss": "Our Father · the Lord's Prayer",
+    "info": "The Lord's Prayer, from its first words in Latin, Pater noster. Plural padre-nossos. Today Brazilians usually say 'pai-nosso'. Saber algo como o padre-nosso = to know something by heart."
+  },
+  "ave-maria#hail-mary": {
+    "kind": "word",
+    "lemma": "ave-maria",
+    "gloss": "Hail Mary",
+    "info": "The prayer to the Virgin Mary, from its first words, Ave Maria (Hail Mary). Plural ave-marias. In speech 'Ave Maria!' (or 'Ave!') is also an exclamation of surprise, common in Minas Gerais and the Northeast."
+  },
+  "soma#sum": {
+    "kind": "word",
+    "lemma": "soma",
+    "gloss": "sum · total",
+    "info": "A sum, a total; also an amount of money: uma soma enorme. From somar (to add up)."
+  },
+  "duzentos#two-hundred": {
+    "kind": "common",
+    "lemma": "duzentos",
+    "gloss": "two hundred",
+    "info": "Two hundred. It agrees with the noun: duzentos padre-nossos, duzentas ave-marias."
+  },
+  "chover#rain": {
+    "kind": "verb",
+    "lemma": "chover",
+    "gloss": "to rain",
+    "verb": {
+      "form": "Regular -er verb; used only in the 3rd person: chove, choveu, chovesse.",
+      "use": "Chover = to rain. It has no subject: está chovendo (it's raining). Chover a cântaros = to pour. Chover no molhado = to state the obvious, waste effort.",
+      "ex": [
+        [
+          "Vai chover hoje?",
+          "Is it going to rain today?"
+        ],
+        [
+          "Choveu a noite toda.",
+          "It rained all night."
+        ]
+      ]
+    }
+  },
+  "passeio#outing": {
+    "kind": "word",
+    "lemma": "passeio",
+    "gloss": "outing · trip · walk",
+    "info": "An outing, a trip, a stroll: dar um passeio = to go for a walk or a drive. In Portugal also the pavement."
+  },
+  "santa-teresa#phrase": {
+    "kind": "phrase",
+    "lemma": "Santa Teresa",
+    "gloss": "Santa Teresa (a hill district of Rio)",
+    "info": "A hillside neighbourhood of Rio de Janeiro, then cooler and greener, a place for outings; today known for its old houses and its tram (bondinho)."
+  },
+  "oração#prayer": {
+    "kind": "word",
+    "lemma": "oração",
+    "gloss": "prayer",
+    "info": "A prayer. In grammar, oração = a clause. Plural orações."
+  },
+  "pequenino#tiny": {
+    "kind": "word",
+    "lemma": "pequenino",
+    "gloss": "tiny · very little · (as a noun) little one",
+    "info": "Pequeno + -ino: very small, fondly. Desde pequenino = since I was very little. Speech today: pequenininho, desde pequeno."
+  },
+  "mediante#in-return-for": {
+    "kind": "common",
+    "lemma": "mediante",
+    "gloss": "in return for · by means of · upon",
+    "info": "By means of, in exchange for: mediante pagamento = upon payment, mediante agendamento = by appointment. Formal; common on notices."
+  },
+  "adiar#put-off": {
+    "kind": "verb",
+    "lemma": "adiar",
+    "gloss": "to put off · to postpone",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Adiar = to postpone, put off: adiar a reunião (postpone the meeting). Não adie! = don't put it off!",
+      "ex": [
+        [
+          "Adiaram a viagem para março.",
+          "They put off the trip until March."
+        ],
+        [
+          "Vivo adiando a academia.",
+          "I keep putting off the gym."
+        ]
+      ]
+    }
+  },
+  "à-medida-que#phrase": {
+    "kind": "phrase",
+    "lemma": "à medida que",
+    "gloss": "as (gradually) · in proportion as",
+    "info": "As, while (two things changing together): à medida que o tempo passa = as time goes by. Don't confuse with 'na medida em que' (insofar as)."
+  },
+  "amontoar#pile-up": {
+    "kind": "verb",
+    "lemma": "amontoar",
+    "gloss": "(amontoar-se) to pile up · to heap up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amontoar = to heap up (from monte, a heap); amontoar-se = to pile up, accumulate: as contas se amontoam.",
+      "ex": [
+        [
+          "A louça se amontoava na pia.",
+          "The dishes were piling up in the sink."
+        ],
+        [
+          "Ele amontoou os livros no canto.",
+          "He piled the books in the corner."
+        ]
+      ]
+    }
+  },
+  "centena#hundred": {
+    "kind": "word",
+    "lemma": "centena",
+    "gloss": "a hundred · hundreds",
+    "info": "A group of a hundred: centenas de pessoas = hundreds of people. Also dezena (ten) and milhar (thousand)."
+  },
+  "milhar#thousand": {
+    "kind": "word",
+    "lemma": "milhar",
+    "gloss": "a thousand (as a group) · thousands",
+    "info": "A group of a thousand; it is masculine: os milhares de pessoas = the thousands of people."
+  },
+  "peitar#bribe": {
+    "kind": "verb",
+    "lemma": "peitar",
+    "gloss": "to bribe · to buy off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Peitar (old) = to bribe, buy someone's favour with gifts. In Brazilian slang today peitar means something quite different: to stand up to, face down: peitar o chefe.",
+      "ex": [
+        [
+          "Ela peitou o chefe na reunião.",
+          "She stood up to the boss in the meeting. (today's slang)"
+        ],
+        [
+          "Tentaram subornar o fiscal.",
+          "They tried to bribe the inspector. (today: subornar)"
+        ]
+      ]
+    },
+    "note": "Today 'to bribe' = 'subornar'; 'peitar' is slang for 'to stand up to'."
+  },
+  "divino#divine": {
+    "kind": "word",
+    "lemma": "divino",
+    "gloss": "divine",
+    "info": "Of God, holy. In speech also 'divine, gorgeous': o bolo está divino!"
+  },
+  "quantia#amount": {
+    "kind": "word",
+    "lemma": "quantia",
+    "gloss": "amount · quantity · sum (of money)",
+    "info": "An amount, usually of money: uma quantia razoável. Here, the number of prayers."
+  },
+  "além-disso#phrase": {
+    "kind": "phrase",
+    "lemma": "além disso",
+    "gloss": "besides · moreover · what's more",
+    "info": "Besides, in addition. Everyday in speech and writing."
+  },
+  "dívida#debt": {
+    "kind": "word",
+    "lemma": "dívida",
+    "gloss": "debt",
+    "info": "A debt: pagar uma dívida. Estar em dívida com alguém = to be in someone's debt. From dever (to owe)."
+  },
+  "preguiça#laziness": {
+    "kind": "word",
+    "lemma": "preguiça",
+    "gloss": "laziness · idleness",
+    "info": "Laziness: que preguiça! = I can't be bothered! Bater uma preguiça = to feel lazy. Also the sloth, the animal."
+  },
+  "berço#cradle": {
+    "kind": "word",
+    "lemma": "berço",
+    "gloss": "cradle · cot",
+    "info": "A baby's cradle or cot. Do berço = from birth. Ter berço = to have good breeding."
+  },
+  "atenuar#lessen": {
+    "kind": "verb",
+    "lemma": "atenuar",
+    "gloss": "to lessen · to soften · to ease",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atenuar = to make weaker or less: atenuar a dor (ease the pain). Circunstância atenuante = mitigating circumstance (law).",
+      "ex": [
+        [
+          "O remédio atenuou a dor.",
+          "The medicine eased the pain."
+        ],
+        [
+          "Ele tentou atenuar o problema.",
+          "He tried to play down the problem."
+        ]
+      ]
+    }
+  },
+  "paga#payment": {
+    "kind": "word",
+    "lemma": "paga",
+    "gloss": "payment · pay",
+    "info": "Payment, what is due. Old; speech: o pagamento. Em paga de = in return for."
+  },
+  "conta#count": {
+    "kind": "word",
+    "lemma": "conta",
+    "gloss": "count · reckoning · bill",
+    "info": "A count, a sum: perder a conta / perder-se nas contas = to lose count. Also the bill (a conta, por favor) and an account (conta bancária). Fazer de conta = to pretend."
+  },
+  "benefício#favour": {
+    "kind": "word",
+    "lemma": "benefício",
+    "gloss": "favour · benefit · boon",
+    "info": "A favour done, a benefit. Today also a welfare payment (benefício do INSS)."
+  },
+  "imenso#immense": {
+    "kind": "word",
+    "lemma": "imenso",
+    "gloss": "immense · huge",
+    "info": "Enormous. Imensamente = immensely."
+  },
+  "salvação#salvation": {
+    "kind": "word",
+    "lemma": "salvação",
+    "gloss": "salvation · rescue",
+    "info": "Being saved; in religion, the soul's salvation. Você é a minha salvação! = you're a lifesaver!"
+  },
+  "naufrágio#shipwreck": {
+    "kind": "word",
+    "lemma": "naufrágio",
+    "gloss": "shipwreck · ruin",
+    "info": "A shipwreck; figuratively, a total failure or ruin."
+  },
+  "existência#existence": {
+    "kind": "word",
+    "lemma": "existência",
+    "gloss": "existence · life",
+    "info": "Existence, a person's life."
+  },
+  "atrasados#arrears": {
+    "kind": "word",
+    "lemma": "atrasados",
+    "gloss": "arrears · back payments",
+    "info": "Os atrasados = what you owe from before, unpaid debts. From atrasado (late, behind)."
+  },
+  "esquecimento#lapse": {
+    "kind": "word",
+    "lemma": "esquecimento",
+    "gloss": "lapse · forgetting · oblivion",
+    "info": "A lapse of memory, a forgetting; also oblivion: cair no esquecimento = to be forgotten."
+  },
+  "dinheiro#money": {
+    "kind": "word",
+    "lemma": "dinheiro",
+    "gloss": "money",
+    "info": "Money. Em dinheiro = in cash. Slang: grana."
+  },
+  "agitação#agitation": {
+    "kind": "word",
+    "lemma": "agitação",
+    "gloss": "agitation · fuss · restlessness",
+    "info": "Restlessness, excitement, fuss. Plural agitações. A cidade tem muita agitação = the city is very lively."
+  },
+  "te#you": {
+    "kind": "common",
+    "lemma": "te",
+    "gloss": "you · to you (tu)",
+    "info": "The object pronoun of tu: te vejo = I see you; te dou = I give you. In Brazilian speech te is used with você too: te amo, te ligo amanhã."
+  },
+  "enfadar#bore": {
+    "kind": "verb",
+    "lemma": "enfadar",
+    "gloss": "to bore · to weary · to annoy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enfadar = to bore, tire, irritate. Literary; speech: chatear, entediar, encher (o saco) (vulgar).",
+      "ex": [
+        [
+          "Esse discurso me enfadou.",
+          "That speech bored me."
+        ],
+        [
+          "Essa conversa me chateia.",
+          "This conversation is getting on my nerves. (speech)"
+        ]
+      ]
+    },
+    "note": "Literary. Today: 'chatear', 'entediar'."
+  },
+  "se-é-que#phrase": {
+    "kind": "phrase",
+    "lemma": "se é que",
+    "gloss": "if indeed · if in fact",
+    "info": "If (as may not be the case): se é que ele vem = if he's coming at all. Still everyday."
+  },
+  "cogitar#ponder": {
+    "kind": "verb",
+    "lemma": "cogitar",
+    "gloss": "to ponder · to think over · to consider",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cogitar (em / de / sobre) = to think hard about, consider. Today cogitar (without em) = to consider as a possibility: cogitam uma mudança. Nem pensar! = not a chance!",
+      "ex": [
+        [
+          "Estão cogitando mudar de cidade.",
+          "They're thinking of moving to another city."
+        ],
+        [
+          "Nunca cogitei isso.",
+          "I never considered that."
+        ]
+      ]
+    }
+  },
+  "resgatar#pay-off": {
+    "kind": "verb",
+    "lemma": "resgatar",
+    "gloss": "to pay off · to redeem · to rescue",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Resgatar = to rescue (resgatar as vítimas), to redeem or pay off (a debt, a pawned thing), to cash in (points, a voucher). O resgate = rescue; ransom.",
+      "ex": [
+        [
+          "Os bombeiros resgataram o gato.",
+          "The firefighters rescued the cat."
+        ],
+        [
+          "Resgatei meus pontos.",
+          "I cashed in my points."
+        ]
+      ]
+    }
+  },
+  "escrituração#books": {
+    "kind": "word",
+    "lemma": "escrituração",
+    "gloss": "books · bookkeeping · accounts",
+    "info": "The keeping of accounts, the account books. Fechar a escrituração = to close the books."
+  },
+  "deficit#deficit": {
+    "kind": "word",
+    "lemma": "deficit",
+    "gloss": "deficit · shortfall",
+    "info": "A shortfall, money missing in the accounts. From Latin; written déficit in Brazil today."
+  },
+  "cem#hundred": {
+    "kind": "common",
+    "lemma": "cem",
+    "gloss": "a hundred · one hundred",
+    "info": "A hundred, before a noun: cem missas. Cento is used in 101–199: cento e um. Cem por cento = 100%."
+  },
+  "de-joelhos#phrase": {
+    "kind": "phrase",
+    "lemma": "de joelhos",
+    "gloss": "on (one's) knees",
+    "info": "Kneeling, on your knees: rezar de joelhos. Pagar promessa de joelhos = to keep a vow by climbing church steps on your knees, a practice still seen in Brazil."
+  },
+  "ladeira-da-glória#phrase": {
+    "kind": "phrase",
+    "lemma": "ladeira da Glória",
+    "gloss": "the Ladeira da Glória (a steep street in Rio)",
+    "info": "The steep way up the Outeiro da Glória hill in Rio, to the church of Nossa Senhora da Glória do Outeiro. Ladeira = a steep street."
+  },
+  "terra-santa#phrase": {
+    "kind": "phrase",
+    "lemma": "Terra Santa",
+    "gloss": "the Holy Land",
+    "info": "Palestine, the land of the Bible, a place of pilgrimage."
+  },
+  "fixar#settle": {
+    "kind": "verb",
+    "lemma": "fixar",
+    "gloss": "to settle · to fix · to stick",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fixar = to fix, fasten (fixar um quadro na parede), to set (fixar uma data). Fixar-se = to settle, stay put: a ideia não se fixava. Fixo = fixed.",
+      "ex": [
+        [
+          "Fixe o aviso na porta.",
+          "Put the notice up on the door."
+        ],
+        [
+          "Vamos fixar uma data.",
+          "Let's set a date."
+        ]
+      ]
+    }
+  },
+  "de-vez#phrase": {
+    "kind": "phrase",
+    "lemma": "de vez",
+    "gloss": "once and for all · for good",
+    "info": "Definitively, for good: mudou-se de vez = she moved for good. De vez em quando = now and then."
+  },
+  "duro#hard": {
+    "kind": "word",
+    "lemma": "duro",
+    "gloss": "hard · tough",
+    "info": "Hard (not soft), harsh, difficult. In Brazilian slang 'estar duro' = to be broke."
+  },
+  "ladeira#steep-street": {
+    "kind": "word",
+    "lemma": "ladeira",
+    "gloss": "steep street · slope · hill",
+    "info": "A steep slope or a street climbing a hill, a feature of Rio, Salvador and Ouro Preto. Ladeira abaixo = downhill."
+  },
+  "por-força#phrase": {
+    "kind": "phrase",
+    "lemma": "por força",
+    "gloss": "necessarily · inevitably · by force",
+    "info": "Of necessity, inevitably: devia feri-los por força = it was bound to hurt them. Also 'by force'. Speech: com certeza, na marra (by force)."
+  },
+  "longe#far": {
+    "kind": "word",
+    "lemma": "longe",
+    "gloss": "far · far away",
+    "info": "Far: fica longe? = is it far? Longe de = far from. Ao longe = in the distance."
+  },
+  "empenhar#pledge": {
+    "kind": "verb",
+    "lemma": "empenhar",
+    "gloss": "to pledge · to pawn · to put in debt",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Empenhar = to pawn, give as a pledge, put in debt: empenhar as joias. Empenhar a palavra = to give your word. Empenhar-se = to make an effort, commit yourself: ela se empenhou muito.",
+      "ex": [
+        [
+          "Ela se empenhou no projeto.",
+          "She threw herself into the project."
+        ],
+        [
+          "Empenhou o relógio para pagar a dívida.",
+          "He pawned his watch to pay the debt."
+        ]
+      ]
+    }
   }
 }

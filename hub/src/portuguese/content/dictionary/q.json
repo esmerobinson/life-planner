@@ -12,6 +12,13 @@
     "lemma": "quando",
     "gloss": "when"
   },
+  "quantia#amount": {
+    "key": "quantia#amount",
+    "kind": "word",
+    "lemma": "quantia",
+    "gloss": "amount · quantity · sum (of money)",
+    "info": "An amount, usually of money: uma quantia razoável. Here, the number of prayers."
+  },
   "quanto-a#phrase": {
     "key": "quanto-a#phrase",
     "kind": "phrase",

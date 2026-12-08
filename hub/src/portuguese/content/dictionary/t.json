@@ -133,6 +133,13 @@
     "gloss": "tortoiseshell · turtle",
     "info": "The animal (turtle, tortoise) or the hard shell used for combs and frames: pente de tartaruga = tortoiseshell comb."
   },
+  "te#you": {
+    "key": "te#you",
+    "kind": "common",
+    "lemma": "te",
+    "gloss": "you · to you (tu)",
+    "info": "The object pronoun of tu: te vejo = I see you; te dou = I give you. In Brazilian speech te is used with você too: te amo, te ligo amanhã."
+  },
   "teatro#theatre": {
     "key": "teatro#theatre",
     "kind": "word",
@@ -301,6 +308,13 @@
     "lemma": "ternura",
     "gloss": "tenderness",
     "info": "From terno (tender). Com ternura = tenderly."
+  },
+  "terra-santa#phrase": {
+    "key": "terra-santa#phrase",
+    "kind": "phrase",
+    "lemma": "Terra Santa",
+    "gloss": "the Holy Land",
+    "info": "Palestine, the land of the Bible, a place of pilgrimage."
   },
   "terra#ground": {
     "key": "terra#ground",

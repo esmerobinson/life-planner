@@ -352,6 +352,13 @@
       ]
     }
   },
+  "refúgio#refuge": {
+    "key": "refúgio#refuge",
+    "kind": "word",
+    "lemma": "refúgio",
+    "gloss": "refuge · shelter",
+    "info": "A safe place, a shelter; someone you turn to for comfort. Refugiado = a refugee."
+  },
   "reger#govern": {
     "key": "reger#govern",
     "kind": "verb",
@@ -601,6 +608,20 @@
       ]
     }
   },
+  "resgatar#pay-off": {
+    "key": "resgatar#pay-off",
+    "kind": "verb",
+    "lemma": "resgatar",
+    "gloss": "to pay off · to redeem · to rescue",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Resgatar = to rescue (resgatar as vítimas), to redeem or pay off (a debt, a pawned thing), to cash in (points, a voucher). O resgate = rescue; ransom.",
+      "ex": [
+        ["Os bombeiros resgataram o gato.","The firefighters rescued the cat."],
+        ["Resgatei meus pontos.","I cashed in my points."]
+      ]
+    }
+  },
   "resistência#resistance": {
     "key": "resistência#resistance",
     "kind": "word",
@@ -761,6 +782,20 @@
     "lemma": "revelação",
     "gloss": "revelation",
     "info": "Plural revelações. Also a newcomer who impresses: a revelação do ano."
+  },
+  "rezar#pray": {
+    "key": "rezar#pray",
+    "kind": "verb",
+    "lemma": "rezar",
+    "gloss": "to pray · to say (prayers)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rezar = to pray, to say set prayers: rezar o terço (say the rosary), rezar um pai-nosso. Orar is more formal. Rezar para que… = to pray that… (+ subjunctive).",
+      "ex": [
+        ["Minha avó reza todo dia.","My grandmother prays every day."],
+        ["Vou rezar pra dar tudo certo.","I'll pray it all works out."]
+      ]
+    }
   },
   "rico#rich": {
     "key": "rico#rich",
