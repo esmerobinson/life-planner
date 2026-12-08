@@ -7460,7 +7460,7 @@
     "kind": "phrase",
     "lemma": "a tal ponto (que)",
     "gloss": "so much (that) · to such a point (that)",
-    "info": "A tal ponto que = so much that. Here the 'que' is left out, as 1899 writing sometimes did."
+    "info": "A tal ponto que = so much that, to such a point that. 1899 writing sometimes left the 'que' out."
   },
   "todo-o-mundo#phrase": {
     "kind": "phrase",
@@ -13580,6 +13580,787 @@
         [
           "O filme se passa em Salvador.",
           "The film is set in Salvador."
+        ]
+      ]
+    }
+  },
+  "tão-depressa#phrase": {
+    "kind": "phrase",
+    "lemma": "tão depressa",
+    "gloss": "as soon as · no sooner (had…)",
+    "info": "Tão depressa + a past verb, then the main clause = as soon as: tão depressa vi…, deixei… = as soon as I saw…, I left. On its own, tão depressa = so fast: não corra tão depressa (don't run so fast).",
+    "note": "As a link word this is literary. Today: 'assim que' or 'logo que'.",
+    "modern": {
+      "line": "Assim que vi o agregado sumir no corredor, saí do esconderijo…",
+      "how": "Assim que / logo que + verb = as soon as. With a past verb it is a plain fact (assim que cheguei = as soon as I arrived); for the future it takes the future subjunctive (assim que você chegar = as soon as you arrive).",
+      "ex": [
+        [
+          "Assim que cheguei, ele saiu.",
+          "As soon as I arrived, he left."
+        ],
+        [
+          "Me liga assim que puder.",
+          "Call me as soon as you can."
+        ],
+        [
+          "Logo que acordei, vi a mensagem.",
+          "As soon as I woke up, I saw the message."
+        ]
+      ],
+      "left": "Tão depressa keeps its plain meaning, 'so fast', in everyday speech: por que você fala tão depressa? (why do you talk so fast?). As 'as soon as' it is found only in older literary prose."
+    }
+  },
+  "esconderijo#hiding-place": {
+    "kind": "word",
+    "lemma": "esconderijo",
+    "gloss": "hiding place",
+    "info": "From esconder (to hide). Brincar de esconde-esconde = to play hide-and-seek."
+  },
+  "correr#run": {
+    "kind": "verb",
+    "lemma": "correr",
+    "gloss": "to run · to rush",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Correr = to run, to hurry somewhere: corri para casa (I ran home). Correr atrás de = to chase, to go after something you want: correr atrás do sonho.",
+      "ex": [
+        [
+          "Corri para pegar o ônibus.",
+          "I ran to catch the bus."
+        ],
+        [
+          "Não corra, tem tempo.",
+          "Don't rush, there's time."
+        ],
+        [
+          "Ele corre atrás dos sonhos dele.",
+          "He goes after his dreams."
+        ]
+      ]
+    }
+  },
+  "causa#cause": {
+    "kind": "word",
+    "lemma": "causa",
+    "gloss": "cause · reason",
+    "info": "A causa de = the cause of. Por causa de = because of: por causa da chuva (because of the rain), a very common phrase."
+  },
+  "verter#shed": {
+    "kind": "verb",
+    "lemma": "verter",
+    "gloss": "to shed (tears) · to pour",
+    "note": "Literary. Today: 'chorar' (to cry) or 'derramar lágrimas'.",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Verter = to pour out, to shed: verter lágrimas (to shed tears), verter sangue (to shed blood). Literary; in speech you just 'chorar'. Verter also means to translate (verter para o inglês) in formal writing.",
+      "ex": [
+        [
+          "Ela verteu lágrimas de alegria.",
+          "She shed tears of joy. (literary)"
+        ],
+        [
+          "Ela chorou muito.",
+          "She cried a lot. (everyday)"
+        ]
+      ]
+    }
+  },
+  "projeto#plan": {
+    "kind": "word",
+    "lemma": "projeto",
+    "gloss": "plan · project",
+    "info": "Plural projetos. A plan or scheme for the future: os projetos dela = her plans. Today it also means a project at work or school."
+  },
+  "eclesiástico#church": {
+    "kind": "word",
+    "lemma": "eclesiástico",
+    "gloss": "ecclesiastical · to do with the Church",
+    "info": "Of the Church and its clergy. 'Projetos eclesiásticos' = plans for (her son to enter) the Church."
+  },
+  "ocasião#occasion": {
+    "kind": "word",
+    "lemma": "ocasião",
+    "gloss": "occasion · how (something) came about · opportunity",
+    "info": "The moment or circumstance in which something happens; also an opportunity: aproveitar a ocasião = to seize the moment. Plural ocasiões."
+  },
+  "dezesseis#sixteen": {
+    "kind": "common",
+    "lemma": "dezesseis",
+    "gloss": "sixteen",
+    "info": "Dez + e + seis. In Portugal it is written dezasseis."
+  },
+  "conceber#conceive": {
+    "kind": "verb",
+    "lemma": "conceber",
+    "gloss": "to conceive (a child) · to imagine",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Conceber = to conceive a child, and to conceive an idea, to imagine: não consigo conceber isso = I can't imagine that. Formal; in speech: engravidar (get pregnant), imaginar.",
+      "ex": [
+        [
+          "Ela concebeu o primeiro filho aos trinta.",
+          "She conceived her first child at thirty."
+        ],
+        [
+          "Não concebo uma vida sem música.",
+          "I can't imagine a life without music."
+        ]
+      ]
+    }
+  },
+  "morto#dead": {
+    "kind": "word",
+    "lemma": "morto",
+    "gloss": "dead",
+    "info": "The past participle of morrer (to die), used as an adjective: nascer morto = to be stillborn. Morto de fome / de cansaço = starving / dead tired."
+  },
+  "filho#son": {
+    "kind": "word",
+    "lemma": "filho",
+    "gloss": "son · child",
+    "info": "Filho = son; filha = daughter; os filhos = children (sons and daughters together): quantos filhos você tem? = how many children do you have?"
+  },
+  "pegar#appeal-to": {
+    "kind": "verb",
+    "lemma": "pegar (pegar-se com)",
+    "gloss": "(pegar-se com) to appeal to · to turn to (God, a saint)",
+    "note": "Old. Today: 'apegar-se a Deus', 'pedir a Deus' or 'fazer uma promessa'.",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (peguei).",
+      "use": "Pegar-se com Deus / com um santo = to turn to God or a saint for protection, to plead for help. Old; today Brazilians say apegar-se a Deus (to cling to God), pedir a Deus, or fazer uma promessa a um santo.",
+      "ex": [
+        [
+          "Pegou-se com Santo Antônio para achar marido.",
+          "She turned to St Anthony to find a husband. (old)"
+        ],
+        [
+          "Ela se apegou a Deus na doença.",
+          "She clung to God during the illness. (today)"
+        ]
+      ]
+    },
+    "modern": {
+      "line": "…minha mãe se apegou a Deus pra que o segundo filho sobrevivesse, e fez uma promessa…",
+      "how": "Apegar-se a = to cling to, to hold on to (a person, a faith, an object). Pedir a Deus que + subjunctive = to ask God that… Fazer uma promessa (a um santo) = to make a vow, promise something in return for a favour.",
+      "ex": [
+        [
+          "Me apeguei à minha fé.",
+          "I held on to my faith."
+        ],
+        [
+          "Peço a Deus que dê tudo certo.",
+          "I pray to God it all works out."
+        ],
+        [
+          "Fiz uma promessa a Nossa Senhora.",
+          "I made a vow to Our Lady."
+        ]
+      ],
+      "left": "Pegar-se com is gone from speech. Pegar-se a (to stick to, to cling) survives in writing, and apegar-se (to get attached) is everyday: não se apegue! = don't get attached!"
+    }
+  },
+  "vingar#survive": {
+    "kind": "verb",
+    "lemma": "vingar",
+    "gloss": "to survive · to thrive · (also) to avenge",
+    "info": "Of a baby, a plant or a plan: to live, take hold, succeed. The everyday meaning today is 'to avenge': vingar-se de alguém = to get revenge on someone.",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (vinguei).",
+      "use": "Vingar (no object) = to survive, to thrive, to work out: a planta não vingou (the plant didn't take), o projeto não vingou (the plan came to nothing). Vingar (with an object) / vingar-se = to avenge, take revenge: ele se vingou.",
+      "ex": [
+        [
+          "As mudas não vingaram.",
+          "The seedlings didn't take."
+        ],
+        [
+          "A ideia não vingou.",
+          "The idea never caught on."
+        ],
+        [
+          "Ele jurou se vingar.",
+          "He swore to take revenge."
+        ]
+      ]
+    }
+  },
+  "prometer#promise": {
+    "kind": "verb",
+    "lemma": "prometer",
+    "gloss": "to promise · to vow",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Prometer = to promise: prometer algo a alguém; prometer + infinitive (prometo voltar = I promise to come back); prometer que… Prometo! = I promise!",
+      "ex": [
+        [
+          "Prometo que não conto pra ninguém.",
+          "I promise I won't tell anyone."
+        ],
+        [
+          "Ele prometeu voltar cedo.",
+          "He promised to come back early."
+        ]
+      ]
+    }
+  },
+  "varão#male": {
+    "kind": "word",
+    "lemma": "varão",
+    "gloss": "male · boy (child) · man",
+    "info": "A male, a man; 'se fosse varão' = if it were a boy. Formal and old; it survives in 'filho varão' (male child, son) in older or legal writing.",
+    "note": "Today: 'se fosse menino'."
+  },
+  "esperar#hope": {
+    "kind": "verb",
+    "lemma": "esperar",
+    "gloss": "to hope (for) · to expect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Esperar = to hope, to expect: espero que sim (I hope so), espero que você venha (I hope you come: subjunctive after esperar que). Esperar um bebê = to be expecting a baby. The same verb also means 'to wait'.",
+      "ex": [
+        [
+          "Espero que dê certo.",
+          "I hope it works out."
+        ],
+        [
+          "Ela está esperando um menino.",
+          "She's expecting a boy."
+        ]
+      ]
+    }
+  },
+  "menina#girl": {
+    "kind": "word",
+    "lemma": "menina",
+    "gloss": "girl",
+    "info": "Menina = girl; menino = boy; os meninos = the children, or the boys. Brazilians also say 'menina!' to a friend, as 'girl!'."
+  },
+  "dar-à-luz#phrase": {
+    "kind": "phrase",
+    "lemma": "dar à luz",
+    "gloss": "to give birth (to)",
+    "info": "Literally 'to give to the light'. Ela deu à luz uma menina = she gave birth to a girl. Still the normal phrase today; in speech also 'ter um bebê'."
+  },
+  "contar#intend": {
+    "kind": "verb",
+    "lemma": "contar (+ infinitive)",
+    "gloss": "to intend (to) · to expect (to)",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Contar + infinitive = to plan, to expect to do something: conto terminar amanhã = I expect to finish tomorrow. Contar com = to count on: conto com você. In speech: pretender, pensar em.",
+      "ex": [
+        [
+          "Conto chegar às oito.",
+          "I expect to arrive at eight."
+        ],
+        [
+          "Pode contar comigo.",
+          "You can count on me."
+        ],
+        [
+          "Penso em viajar em julho.",
+          "I'm planning to travel in July. (everyday)"
+        ]
+      ]
+    }
+  },
+  "sentir#feel": {
+    "kind": "verb",
+    "lemma": "sentir",
+    "gloss": "to feel",
+    "verb": {
+      "form": "Irregular in the eu form: sinto, sente, sentimos, sentem; past senti, sentiu.",
+      "use": "Sentir = to feel (an emotion, a pain): sinto medo, sinto falta de você (I miss you). Sentir-se = to feel (a certain way): me sinto bem. Sinto muito = I'm so sorry.",
+      "ex": [
+        [
+          "Sinto muito.",
+          "I'm so sorry."
+        ],
+        [
+          "Sinto falta de casa.",
+          "I miss home."
+        ],
+        [
+          "Ela se sentiu sozinha.",
+          "She felt lonely."
+        ]
+      ]
+    }
+  },
+  "terror#terror": {
+    "kind": "word",
+    "lemma": "terror",
+    "gloss": "terror · dread",
+    "info": "Great fear. Filme de terror = horror film."
+  },
+  "devoto#devout": {
+    "kind": "word",
+    "lemma": "devoto",
+    "gloss": "devout · pious",
+    "info": "Devoted to religion. As a noun, a devoto de um santo is someone with a special devotion to that saint: devoto de São Jorge."
+  },
+  "temente#fearing": {
+    "kind": "word",
+    "lemma": "temente",
+    "gloss": "fearing",
+    "info": "From temer (to fear). Almost only in 'temente a Deus' = God-fearing, still used of a pious person."
+  },
+  "testemunha#witness": {
+    "kind": "word",
+    "lemma": "testemunha",
+    "gloss": "witness",
+    "info": "A person who sees something or confirms it. Always feminine (a testemunha), even for a man."
+  },
+  "parente#relative": {
+    "kind": "word",
+    "lemma": "parente",
+    "gloss": "relative · relation",
+    "info": "A member of your family: tios, primos… False friend: 'parents' = os pais."
+  },
+  "familiar#household": {
+    "kind": "word",
+    "lemma": "familiar",
+    "gloss": "member of the household · family member · (adj.) familiar",
+    "info": "As a noun: a member of the family or of the household. Os familiares = the family. As an adjective: of the family, or familiar (um rosto familiar = a familiar face)."
+  },
+  "unicamente#only": {
+    "kind": "word",
+    "lemma": "unicamente",
+    "gloss": "only · solely",
+    "info": "From único (only, sole) + -mente (= -ly). At the start of a sentence it adds a limit: 'only, she did one thing…'. In speech: só, apenas."
+  },
+  "nos#us": {
+    "kind": "common",
+    "lemma": "nos",
+    "gloss": "us · to us · ourselves · each other",
+    "info": "The object pronoun of nós: ele nos viu = he saw us. With a verb that takes se it means 'ourselves' or 'each other': nos separamos = we parted. In speech Brazilians often say 'a gente': ele viu a gente."
+  },
+  "primeiras-letras#phrase": {
+    "kind": "phrase",
+    "lemma": "primeiras letras",
+    "gloss": "first lessons · basic reading and writing",
+    "info": "Learning to read, write and count: the first stage of schooling. Escola de primeiras letras = an elementary school (19th century)."
+  },
+  "latim#latin": {
+    "kind": "word",
+    "lemma": "latim",
+    "gloss": "Latin",
+    "info": "The language of ancient Rome and, in 1899, of the Catholic mass."
+  },
+  "doutrina#catechism": {
+    "kind": "word",
+    "lemma": "doutrina",
+    "gloss": "catechism · (Christian) doctrine",
+    "info": "The teachings of a religion or school of thought. For children, doutrina = catechism lessons (today: catequese)."
+  },
+  "padre-cabral#phrase": {
+    "kind": "phrase",
+    "lemma": "Padre Cabral",
+    "gloss": "Father Cabral",
+    "info": "A priest, an old friend of Uncle Cosme's, who comes to play games at the house. Padre before a name = Father."
+  },
+  "prazo#term": {
+    "kind": "word",
+    "lemma": "prazo",
+    "gloss": "term · time allowed · deadline",
+    "info": "The time given to do or pay something: um prazo de um mês = a month's time. Today very often 'deadline': o prazo acaba amanhã. A prazo = on credit, in instalments."
+  },
+  "fácil#easy": {
+    "kind": "word",
+    "lemma": "fácil",
+    "gloss": "easy",
+    "info": "Plural fáceis. Fácil de + infinitive = easy to: fácil de entender = easy to understand."
+  },
+  "subscrever#sign": {
+    "kind": "verb",
+    "lemma": "subscrever",
+    "gloss": "to sign (a document) · to put your name to",
+    "note": "Formal today. In speech: 'assinar'.",
+    "verb": {
+      "form": "Regular -er verb; past participle subscrito.",
+      "use": "Subscrever = to sign at the bottom of a document, to commit to it, to agree with it formally. Everyday Brazilian: assinar (assinar um contrato). Note: to subscribe to a magazine or a service is also 'assinar' (fazer uma assinatura).",
+      "ex": [
+        [
+          "Subscrevo integralmente o texto.",
+          "I fully endorse the text. (formal)"
+        ],
+        [
+          "Assina aqui, por favor.",
+          "Sign here, please. (everyday)"
+        ]
+      ]
+    }
+  },
+  "infinito#endless": {
+    "kind": "word",
+    "lemma": "infinito",
+    "gloss": "endless · infinite",
+    "info": "Without end. As a noun: o infinito = infinity, the infinite."
+  },
+  "esperar#wait": {
+    "kind": "verb",
+    "lemma": "esperar",
+    "gloss": "to wait (for) · to await",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Esperar = to wait (for): espera aí! (wait there! hang on!). Esperar alguém / esperar por alguém = to wait for someone. Esperar que + subjunctive = to wait for something to happen. The same verb also means 'to hope'.",
+      "ex": [
+        [
+          "Espera um pouquinho!",
+          "Wait a moment!"
+        ],
+        [
+          "Te espero na porta.",
+          "I'll wait for you at the door."
+        ],
+        [
+          "Esperei que a chuva passasse.",
+          "I waited for the rain to stop."
+        ]
+      ]
+    }
+  },
+  "entretanto#meanwhile": {
+    "kind": "common",
+    "lemma": "entretanto",
+    "gloss": "meanwhile · in the meantime",
+    "info": "As an adverb of time, entretanto = meanwhile, in that interval. The same word also means 'however'.",
+    "note": "In Brazil today entretanto is almost always 'however'. For 'meanwhile': 'enquanto isso' or 'nesse meio-tempo'."
+  },
+  "afeiçoar#grow-fond": {
+    "kind": "verb",
+    "lemma": "afeiçoar (afeiçoar-se a)",
+    "gloss": "(afeiçoar-se a) to grow fond of · to get attached to",
+    "note": "Literary. Today: 'se apegar a' or 'gostar cada vez mais de'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Afeiçoar-se a = to become attached to, grow fond of; from afeição (affection). Literary; everyday Brazilian says se apegar a (ela se apegou ao cachorro) or pegar carinho por.",
+      "ex": [
+        [
+          "Afeiçoou-se ao menino.",
+          "He grew fond of the boy. (literary)"
+        ],
+        [
+          "Me apeguei muito a essa cidade.",
+          "I got really attached to this city. (everyday)"
+        ]
+      ]
+    }
+  },
+  "brinco#plaything": {
+    "kind": "word",
+    "lemma": "brinco",
+    "gloss": "game · plaything",
+    "info": "Old sense: play, a game (from brincar). Today brinco almost always means 'earring'; 'a casa ficou um brinco' = the house was spotless.",
+    "note": "Today: 'brincadeiras de criança'."
+  },
+  "imagem#image": {
+    "kind": "word",
+    "lemma": "imagem",
+    "gloss": "image · picture · (religious) statue",
+    "info": "Plural imagens. In a Catholic home, uma imagem de santo is a picture or small statue of a saint."
+  },
+  "santo#saint": {
+    "kind": "word",
+    "lemma": "santo",
+    "gloss": "saint · holy",
+    "info": "Santo = saint, holy; santa for a woman. Before a man's name starting with a consonant it becomes São (São José); before a vowel it stays Santo (Santo Antônio)."
+  },
+  "conversação#conversation": {
+    "kind": "word",
+    "lemma": "conversação",
+    "gloss": "conversation · talk",
+    "info": "Plural conversações. A talk between people.",
+    "note": "Today in speech: 'conversa' (as conversas de casa). 'Conversação' is used for language classes: aula de conversação."
+  },
+  "convergir#converge": {
+    "kind": "verb",
+    "lemma": "convergir",
+    "gloss": "to converge · to lead (to one point)",
+    "verb": {
+      "form": "Irregular in the eu form: convirjo, converge, convergimos, convergem.",
+      "use": "Convergir para = to come together at one point, to all lead to the same place: as ruas convergem para a praça. Formal; in speech: levar a, dar em (tudo levava ao altar).",
+      "ex": [
+        [
+          "Todas as estradas convergem para a capital.",
+          "All the roads converge on the capital."
+        ],
+        [
+          "Tudo levava ao mesmo lugar.",
+          "Everything led to the same place. (everyday)"
+        ]
+      ]
+    }
+  },
+  "altar#altar": {
+    "kind": "word",
+    "lemma": "altar",
+    "gloss": "altar",
+    "info": "The table in a church where the mass is said. Plural altares."
+  },
+  "reparar#notice": {
+    "kind": "verb",
+    "lemma": "reparar (reparar em)",
+    "gloss": "(reparar em) to watch · to notice · to pay attention to",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reparar em = to notice, look closely at: reparou no meu cabelo? (did you notice my hair?). Não repare (na bagunça) = excuse the mess, a polite thing hosts say. Reparar (with an object) also means to repair, make good.",
+      "ex": [
+        [
+          "Você reparou que ela mudou?",
+          "Did you notice she's changed?"
+        ],
+        [
+          "Não repare a bagunça!",
+          "Excuse the mess!"
+        ]
+      ]
+    }
+  },
+  "às-escondidas#phrase": {
+    "kind": "phrase",
+    "lemma": "às escondidas",
+    "gloss": "secretly · on the sly",
+    "info": "Without being seen: fumava às escondidas = he smoked in secret. Still common; also 'escondido' in speech (fez escondido)."
+  },
+  "brincadeira#game": {
+    "kind": "word",
+    "lemma": "brincadeira",
+    "gloss": "game · play · joke",
+    "info": "A game children play, or a joke: é brincadeira! = just kidding! Não é brincadeira = it's no joke, it's serious."
+  },
+  "arranjar#set-up": {
+    "kind": "verb",
+    "lemma": "arranjar",
+    "gloss": "to set up · to arrange · (today) to get, find",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arranjar = to arrange, set up, put in order. In Brazil it very often means to get, find, come up with: arranjar um emprego (find a job), arranjar tempo (make time), arranjar confusão (get into trouble).",
+      "ex": [
+        [
+          "Arranjei um emprego novo.",
+          "I found a new job."
+        ],
+        [
+          "Vou arranjar um tempinho pra você.",
+          "I'll make a little time for you."
+        ]
+      ]
+    }
+  },
+  "servir-de#act-as": {
+    "kind": "common",
+    "lemma": "servir de + noun",
+    "gloss": "(to serve) as · (to act) as",
+    "info": "The 'de' of servir de: to act as, to be used as. Ela servia de sacristão = she acted as sacristan. Isso serve de lição = let that be a lesson."
+  },
+  "sacristão#sacristan": {
+    "kind": "word",
+    "lemma": "sacristão",
+    "gloss": "sacristan · altar server",
+    "info": "The man who looks after the sacristy (the room for the priest's robes and vessels) and helps the priest at mass."
+  },
+  "alterar#change": {
+    "kind": "verb",
+    "lemma": "alterar",
+    "gloss": "to change · to alter",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Alterar = to change, modify: alterar a senha (change the password). Alterar-se = to get upset, lose your calm. In speech also mudar.",
+      "ex": [
+        [
+          "Preciso alterar minha senha.",
+          "I need to change my password."
+        ],
+        [
+          "Não se altere!",
+          "Don't get worked up!"
+        ]
+      ]
+    }
+  },
+  "ritual#ritual": {
+    "kind": "word",
+    "lemma": "ritual",
+    "gloss": "ritual · rite",
+    "info": "The fixed order of a ceremony. Plural rituais."
+  },
+  "no-sentido-de#phrase": {
+    "kind": "phrase",
+    "lemma": "no sentido de",
+    "gloss": "so as to · with a view to · in the sense of",
+    "info": "Literally 'in the direction of'. No sentido de + infinitive = aimed at, so as to: mudamos as regras no sentido de facilitar = we changed the rules to make things easier. Formal; in speech: pra."
+  },
+  "hóstia#host": {
+    "kind": "word",
+    "lemma": "hóstia",
+    "gloss": "host (communion wafer)",
+    "info": "The thin round wafer given at communion in the Catholic mass."
+  },
+  "nós#we": {
+    "kind": "common",
+    "lemma": "nós",
+    "gloss": "we · us (after a preposition)",
+    "info": "Nós = we; after a preposition it means 'us': entre nós = between us, para nós = for us. In speech 'a gente' often replaces it (a gente vai = we're going)."
+  },
+  "comum#common": {
+    "kind": "word",
+    "lemma": "comum",
+    "gloss": "common · usual · ordinary",
+    "info": "Plural comuns. Em comum = in common. Sabão comum = ordinary soap."
+  },
+  "ouvir-a#hear-from": {
+    "kind": "common",
+    "lemma": "ouvir a + person",
+    "gloss": "(to hear) from · (hear) someone say",
+    "info": "The 'a' of 'ouvir a alguém' = to hear (something said) by someone: ouvir à vizinha = to hear the neighbour (say). Here a + a (the) joins into à, before 'minha vizinha'.",
+    "note": "Today: 'ouvir a minha vizinha perguntar' or 'ouvir da minha vizinha'."
+  },
+  "hoje#today": {
+    "kind": "common",
+    "lemma": "hoje",
+    "gloss": "today",
+    "info": "Hoje em dia = nowadays. Hoje à noite = tonight."
+  },
+  "afirmativamente#yes": {
+    "kind": "word",
+    "lemma": "afirmativamente",
+    "gloss": "yes · in the affirmative",
+    "info": "From afirmativo + -mente. Responder afirmativamente = to say yes (formal)."
+  },
+  "engrolar#mumble": {
+    "kind": "verb",
+    "lemma": "engrolar",
+    "gloss": "to gabble · to mumble · to do badly and in a hurry",
+    "note": "Rare today. In speech: 'enrolar' (to mumble, also to stall) or 'falar embolado'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Engrolar = to say or do something badly and in a rush; also to half-cook food. Rare in speech; everyday Brazilian has enrolar (to mumble, to stall) and falar embolado (to slur your words).",
+      "ex": [
+        [
+          "Engrolou umas desculpas.",
+          "He mumbled some excuses. (literary)"
+        ],
+        [
+          "Ele fala tão embolado que ninguém entende.",
+          "He slurs his words so much nobody understands. (everyday)"
+        ]
+      ]
+    }
+  },
+  "precipitar#rush": {
+    "kind": "verb",
+    "lemma": "precipitar",
+    "gloss": "to rush · to hurry",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Precipitar = to hurry something on, make it happen too soon. Precipitar-se = to act hastily: não se precipite! (don't jump the gun!). Common in that sense: foi precipitado = it was rash.",
+      "ex": [
+        [
+          "Não vamos precipitar as coisas.",
+          "Let's not rush things."
+        ],
+        [
+          "Acho que você se precipitou.",
+          "I think you were too hasty."
+        ]
+      ]
+    }
+  },
+  "dominus-non-sum-dignus#phrase": {
+    "kind": "phrase",
+    "lemma": "Dominus, non sum dignus",
+    "gloss": "Lord, I am not worthy (Latin)",
+    "info": "Latin words said three times by priest and people before communion, from Matthew 8:8. The Latin mass says 'Domine' (O Lord); the book prints 'Dominus'. In Portuguese today: Senhor, eu não sou digno."
+  },
+  "gulodice#greed": {
+    "kind": "word",
+    "lemma": "gulodice",
+    "gloss": "greed (for sweets) · sweet tooth · (also) a treat",
+    "info": "From guloso (greedy for food, especially sweets). Also the sweet itself: gulodices = treats."
+  },
+  "vinho#wine": {
+    "kind": "word",
+    "lemma": "vinho",
+    "gloss": "wine",
+    "info": "Vinho tinto = red wine; vinho branco = white wine."
+  },
+  "água#water": {
+    "kind": "word",
+    "lemma": "água",
+    "gloss": "water",
+    "info": "Feminine: a água. Água com gás / sem gás = sparkling / still water."
+  },
+  "sacrifício#sacrifice": {
+    "kind": "word",
+    "lemma": "sacrifício",
+    "gloss": "sacrifice",
+    "info": "In Catholic language, the mass is 'the sacrifice'. Everyday: something given up: fazer um sacrifício."
+  },
+  "ultimamente#lately": {
+    "kind": "word",
+    "lemma": "ultimamente",
+    "gloss": "lately · recently",
+    "info": "From último (last) + -mente. Very common: ultimamente ando cansado = I've been tired lately."
+  },
+  "negócio#matter": {
+    "kind": "word",
+    "lemma": "negócio",
+    "gloss": "matter · affair · business",
+    "info": "A business, a deal, or simply a matter, a thing. In Brazilian speech negócio is an all-purpose 'thing': que negócio é esse? = what's this thing?"
+  },
+  "findo#closed": {
+    "kind": "word",
+    "lemma": "findo",
+    "gloss": "finished · closed · over",
+    "info": "An old participle of findar (to end): negócio findo = a closed matter. Still used in formal phrases: findo o prazo = once the deadline is over.",
+    "note": "Today: 'assunto encerrado' or 'página virada'."
+  },
+  "vocação#vocation": {
+    "kind": "word",
+    "lemma": "vocação",
+    "gloss": "vocation · calling",
+    "info": "A calling, especially to be a priest or nun; also a talent: ter vocação para música."
+  },
+  "são-josé#phrase": {
+    "kind": "phrase",
+    "lemma": "S. José",
+    "gloss": "St Joseph's (the seminary)",
+    "info": "S. is short for São (Saint). 'O (seminário) de S. José' = the Seminário de São José, Rio de Janeiro's seminary for training priests."
+  },
+  "ficar-a#keep-doing": {
+    "kind": "common",
+    "lemma": "ficar a + infinitive",
+    "gloss": "(to stay, keep) doing",
+    "info": "The 'a' of ficar a + infinitive: ficava a olhar = she would stay there looking, keep looking. Portugal still says it this way.",
+    "note": "Brazil today uses the gerúndio: 'ficava olhando'."
+  },
+  "perdido#lost": {
+    "kind": "word",
+    "lemma": "perdido",
+    "gloss": "lost",
+    "info": "The past participle of perder (to lose) used as an adjective. Alma perdida = lost soul. Estou perdido = I'm lost."
+  },
+  "a-pretexto-de#phrase": {
+    "kind": "phrase",
+    "lemma": "a pretexto de",
+    "gloss": "on the pretext of · under the excuse of",
+    "info": "A pretexto de nada = for no reason at all, on no pretext. Today also 'com o pretexto de' or 'sob o pretexto de'."
+  },
+  "apertar#squeeze": {
+    "kind": "verb",
+    "lemma": "apertar",
+    "gloss": "to squeeze · to press · to tighten",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apertar = to squeeze, press, tighten: apertar a mão (shake hands), apertar o botão (press the button), apertar o cinto (tighten your belt). O sapato está apertando = the shoe pinches.",
+      "ex": [
+        [
+          "Aperta o botão do elevador.",
+          "Press the lift button."
+        ],
+        [
+          "Ele me apertou a mão.",
+          "He shook my hand."
         ]
       ]
     }

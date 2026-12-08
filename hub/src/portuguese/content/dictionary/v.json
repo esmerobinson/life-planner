@@ -73,6 +73,14 @@
     "lemma": "varanda",
     "gloss": "veranda · balcony"
   },
+  "varão#male": {
+    "key": "varão#male",
+    "kind": "word",
+    "lemma": "varão",
+    "gloss": "male · boy (child) · man",
+    "info": "A male, a man; 'se fosse varão' = if it were a boy. Formal and old; it survives in 'filho varão' (male child, son) in older or legal writing.",
+    "note": "Today: 'se fosse menino'."
+  },
   "variar#vary": {
     "key": "variar#vary",
     "kind": "verb",
@@ -185,6 +193,21 @@
     "gloss": "line of poetry · (os versos) poems",
     "info": "Versos = verses, poetry. Also 'o verso' = the back of a page."
   },
+  "verter#shed": {
+    "key": "verter#shed",
+    "kind": "verb",
+    "lemma": "verter",
+    "gloss": "to shed (tears) · to pour",
+    "note": "Literary. Today: 'chorar' (to cry) or 'derramar lágrimas'.",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Verter = to pour out, to shed: verter lágrimas (to shed tears), verter sangue (to shed blood). Literary; in speech you just 'chorar'. Verter also means to translate (verter para o inglês) in formal writing.",
+      "ex": [
+        ["Ela verteu lágrimas de alegria.","She shed tears of joy. (literary)"],
+        ["Ela chorou muito.","She cried a lot. (everyday)"]
+      ]
+    }
+  },
   "veste#garment": {
     "key": "veste#garment",
     "kind": "word",
@@ -275,6 +298,29 @@
     "gloss": "parish priest · vicar",
     "info": "The priest in charge of a parish. 'Conto do vigário' = a con trick, a scam (lit. the vicar's tale), very common in Brazil."
   },
+  "vingar#survive": {
+    "key": "vingar#survive",
+    "kind": "verb",
+    "lemma": "vingar",
+    "gloss": "to survive · to thrive · (also) to avenge",
+    "info": "Of a baby, a plant or a plan: to live, take hold, succeed. The everyday meaning today is 'to avenge': vingar-se de alguém = to get revenge on someone.",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (vinguei).",
+      "use": "Vingar (no object) = to survive, to thrive, to work out: a planta não vingou (the plant didn't take), o projeto não vingou (the plan came to nothing). Vingar (with an object) / vingar-se = to avenge, take revenge: ele se vingou.",
+      "ex": [
+        ["As mudas não vingaram.","The seedlings didn't take."],
+        ["A ideia não vingou.","The idea never caught on."],
+        ["Ele jurou se vingar.","He swore to take revenge."]
+      ]
+    }
+  },
+  "vinho#wine": {
+    "key": "vinho#wine",
+    "kind": "word",
+    "lemma": "vinho",
+    "gloss": "wine",
+    "info": "Vinho tinto = red wine; vinho branco = white wine."
+  },
   "vinte#twenty": {
     "key": "vinte#twenty",
     "kind": "common",
@@ -342,6 +388,13 @@
     "kind": "word",
     "lemma": "vizinho",
     "gloss": "neighbour"
+  },
+  "vocação#vocation": {
+    "key": "vocação#vocation",
+    "kind": "word",
+    "lemma": "vocação",
+    "gloss": "vocation · calling",
+    "info": "A calling, especially to be a priest or nun; also a talent: ter vocação para música."
   },
   "você#you": {
     "key": "você#you",

@@ -261,5 +261,12 @@
     "lemma": "guilhotina",
     "gloss": "guillotine",
     "info": "The guillotine of the French Revolution."
+  },
+  "gulodice#greed": {
+    "key": "gulodice#greed",
+    "kind": "word",
+    "lemma": "gulodice",
+    "gloss": "greed (for sweets) · sweet tooth · (also) a treat",
+    "info": "From guloso (greedy for food, especially sweets). Also the sweet itself: gulodices = treats."
   }
 }

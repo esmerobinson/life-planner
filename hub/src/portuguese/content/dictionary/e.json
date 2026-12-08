@@ -12,6 +12,13 @@
     "lemma": "e",
     "gloss": "and"
   },
+  "eclesiástico#church": {
+    "key": "eclesiástico#church",
+    "kind": "word",
+    "lemma": "eclesiástico",
+    "gloss": "ecclesiastical · to do with the Church",
+    "info": "Of the Church and its clergy. 'Projetos eclesiásticos' = plans for (her son to enter) the Church."
+  },
   "economia#layout": {
     "key": "economia#layout",
     "kind": "word",
@@ -350,6 +357,21 @@
       ]
     }
   },
+  "engrolar#mumble": {
+    "key": "engrolar#mumble",
+    "kind": "verb",
+    "lemma": "engrolar",
+    "gloss": "to gabble · to mumble · to do badly and in a hurry",
+    "note": "Rare today. In speech: 'enrolar' (to mumble, also to stall) or 'falar embolado'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Engrolar = to say or do something badly and in a rush; also to half-cook food. Rare in speech; everyday Brazilian has enrolar (to mumble, to stall) and falar embolado (to slur your words).",
+      "ex": [
+        ["Engrolou umas desculpas.","He mumbled some excuses. (literary)"],
+        ["Ele fala tão embolado que ninguém entende.","He slurs his words so much nobody understands. (everyday)"]
+      ]
+    }
+  },
   "enorme#enormous": {
     "key": "enorme#enormous",
     "kind": "word",
@@ -480,6 +502,14 @@
     "info": "Entretanto = however, nevertheless. In Portugal it also means 'meanwhile'.",
     "note": "Today in speech: 'mas' or 'só que'."
   },
+  "entretanto#meanwhile": {
+    "key": "entretanto#meanwhile",
+    "kind": "common",
+    "lemma": "entretanto",
+    "gloss": "meanwhile · in the meantime",
+    "info": "As an adverb of time, entretanto = meanwhile, in that interval. The same word also means 'however'.",
+    "note": "In Brazil today entretanto is almost always 'however'. For 'meanwhile': 'enquanto isso' or 'nesse meio-tempo'."
+  },
   "enviuvar#be-widowed": {
     "key": "enviuvar#be-widowed",
     "kind": "verb",
@@ -571,6 +601,13 @@
         ["Onde você escondeu o presente?","Where did you hide the present?"]
       ]
     }
+  },
+  "esconderijo#hiding-place": {
+    "key": "esconderijo#hiding-place",
+    "kind": "word",
+    "lemma": "esconderijo",
+    "gloss": "hiding place",
+    "info": "From esconder (to hide). Brincar de esconde-esconde = to play hide-and-seek."
   },
   "escovar#brush": {
     "key": "escovar#brush",
@@ -697,6 +734,35 @@
     "lemma": "esperança",
     "gloss": "hope",
     "info": "Hope. A esperança é a última que morre = hope is the last thing to die (a common saying)."
+  },
+  "esperar#hope": {
+    "key": "esperar#hope",
+    "kind": "verb",
+    "lemma": "esperar",
+    "gloss": "to hope (for) · to expect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Esperar = to hope, to expect: espero que sim (I hope so), espero que você venha (I hope you come: subjunctive after esperar que). Esperar um bebê = to be expecting a baby. The same verb also means 'to wait'.",
+      "ex": [
+        ["Espero que dê certo.","I hope it works out."],
+        ["Ela está esperando um menino.","She's expecting a boy."]
+      ]
+    }
+  },
+  "esperar#wait": {
+    "key": "esperar#wait",
+    "kind": "verb",
+    "lemma": "esperar",
+    "gloss": "to wait (for) · to await",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Esperar = to wait (for): espera aí! (wait there! hang on!). Esperar alguém / esperar por alguém = to wait for someone. Esperar que + subjunctive = to wait for something to happen. The same verb also means 'to hope'.",
+      "ex": [
+        ["Espera um pouquinho!","Wait a moment!"],
+        ["Te espero na porta.","I'll wait for you at the door."],
+        ["Esperei que a chuva passasse.","I waited for the rain to stop."]
+      ]
+    }
   },
   "espinho#thorn": {
     "key": "espinho#thorn",

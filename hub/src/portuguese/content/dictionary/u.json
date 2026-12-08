@@ -1,4 +1,11 @@
 {
+  "ultimamente#lately": {
+    "key": "ultimamente#lately",
+    "kind": "word",
+    "lemma": "ultimamente",
+    "gloss": "lately · recently",
+    "info": "From último (last) + -mente. Very common: ultimamente ando cansado = I've been tired lately."
+  },
   "último#last": {
     "key": "último#last",
     "kind": "word",
@@ -59,6 +66,13 @@
     "kind": "common",
     "lemma": "um (f. pl.)",
     "gloss": "some"
+  },
+  "unicamente#only": {
+    "key": "unicamente#only",
+    "kind": "word",
+    "lemma": "unicamente",
+    "gloss": "only · solely",
+    "info": "From único (only, sole) + -mente (= -ly). At the start of a sentence it adds a limit: 'only, she did one thing…'. In speech: só, apenas."
   },
   "uns#some": {
     "key": "uns#some",

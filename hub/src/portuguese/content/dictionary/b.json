@@ -288,6 +288,13 @@
     "gloss": "brief · short",
     "info": "Short. Em breve = soon (em breve nos cinemas = coming soon)."
   },
+  "brincadeira#game": {
+    "key": "brincadeira#game",
+    "kind": "word",
+    "lemma": "brincadeira",
+    "gloss": "game · play · joke",
+    "info": "A game children play, or a joke: é brincadeira! = just kidding! Não é brincadeira = it's no joke, it's serious."
+  },
   "brincar#play": {
     "key": "brincar#play",
     "kind": "verb",
@@ -301,6 +308,14 @@
         ["Tô brincando!","Just kidding!"]
       ]
     }
+  },
+  "brinco#plaything": {
+    "key": "brinco#plaything",
+    "kind": "word",
+    "lemma": "brinco",
+    "gloss": "game · plaything",
+    "info": "Old sense: play, a game (from brincar). Today brinco almost always means 'earring'; 'a casa ficou um brinco' = the house was spotless.",
+    "note": "Today: 'brincadeiras de criança'."
   },
   "buscar#fetch": {
     "key": "buscar#fetch",

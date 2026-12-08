@@ -348,6 +348,13 @@
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
   },
+  "causa#cause": {
+    "key": "causa#cause",
+    "kind": "word",
+    "lemma": "causa",
+    "gloss": "cause · reason",
+    "info": "A causa de = the cause of. Por causa de = because of: por causa da chuva (because of the rain), a very common phrase."
+  },
   "cavalheiro#gentleman": {
     "key": "cavalheiro#gentleman",
     "kind": "word",
@@ -898,12 +905,33 @@
     "gloss": "supporting singer · minor role",
     "info": "In opera: a singer of small supporting parts (from Italian comprimario). As an adjective: secondary (partes comprimárias)."
   },
+  "comum#common": {
+    "key": "comum#common",
+    "kind": "word",
+    "lemma": "comum",
+    "gloss": "common · usual · ordinary",
+    "info": "Plural comuns. Em comum = in common. Sabão comum = ordinary soap."
+  },
   "comunicativo#infectious": {
     "key": "comunicativo#infectious",
     "kind": "word",
     "lemma": "comunicativo",
     "gloss": "infectious · communicative",
     "info": "Um riso comunicativo = a laugh that spreads to others. Of a person: chatty, outgoing."
+  },
+  "conceber#conceive": {
+    "key": "conceber#conceive",
+    "kind": "verb",
+    "lemma": "conceber",
+    "gloss": "to conceive (a child) · to imagine",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Conceber = to conceive a child, and to conceive an idea, to imagine: não consigo conceber isso = I can't imagine that. Formal; in speech: engravidar (get pregnant), imaginar.",
+      "ex": [
+        ["Ela concebeu o primeiro filho aos trinta.","She conceived her first child at thirty."],
+        ["Não concebo uma vida sem música.","I can't imagine a life without music."]
+      ]
+    }
   },
   "concentração#concentration": {
     "key": "concentração#concentration",
@@ -1149,6 +1177,21 @@
       ]
     }
   },
+  "contar#intend": {
+    "key": "contar#intend",
+    "kind": "verb",
+    "lemma": "contar (+ infinitive)",
+    "gloss": "to intend (to) · to expect (to)",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Contar + infinitive = to plan, to expect to do something: conto terminar amanhã = I expect to finish tomorrow. Contar com = to count on: conto com você. In speech: pretender, pensar em.",
+      "ex": [
+        ["Conto chegar às oito.","I expect to arrive at eight."],
+        ["Pode contar comigo.","You can count on me."],
+        ["Penso em viajar em julho.","I'm planning to travel in July. (everyday)"]
+      ]
+    }
+  },
   "contar#tell": {
     "key": "contar#tell",
     "kind": "verb",
@@ -1233,6 +1276,28 @@
     "gloss": "however · and yet",
     "note": "Formal. In speech: 'mas', 'só que'."
   },
+  "convergir#converge": {
+    "key": "convergir#converge",
+    "kind": "verb",
+    "lemma": "convergir",
+    "gloss": "to converge · to lead (to one point)",
+    "verb": {
+      "form": "Irregular in the eu form: convirjo, converge, convergimos, convergem.",
+      "use": "Convergir para = to come together at one point, to all lead to the same place: as ruas convergem para a praça. Formal; in speech: levar a, dar em (tudo levava ao altar).",
+      "ex": [
+        ["Todas as estradas convergem para a capital.","All the roads converge on the capital."],
+        ["Tudo levava ao mesmo lugar.","Everything led to the same place. (everyday)"]
+      ]
+    }
+  },
+  "conversação#conversation": {
+    "key": "conversação#conversation",
+    "kind": "word",
+    "lemma": "conversação",
+    "gloss": "conversation · talk",
+    "info": "Plural conversações. A talk between people.",
+    "note": "Today in speech: 'conversa' (as conversas de casa). 'Conversação' is used for language classes: aula de conversação."
+  },
   "cópia#copying": {
     "key": "cópia#copying",
     "kind": "word",
@@ -1287,6 +1352,21 @@
     "kind": "word",
     "lemma": "corredor",
     "gloss": "corridor · hallway · (also) runner"
+  },
+  "correr#run": {
+    "key": "correr#run",
+    "kind": "verb",
+    "lemma": "correr",
+    "gloss": "to run · to rush",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Correr = to run, to hurry somewhere: corri para casa (I ran home). Correr atrás de = to chase, to go after something you want: correr atrás do sonho.",
+      "ex": [
+        ["Corri para pegar o ônibus.","I ran to catch the bus."],
+        ["Não corra, tem tempo.","Don't rush, there's time."],
+        ["Ele corre atrás dos sonhos dele.","He goes after his dreams."]
+      ]
+    }
   },
   "correr#turn-out": {
     "key": "correr#turn-out",

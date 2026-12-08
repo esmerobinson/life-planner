@@ -93,6 +93,13 @@
     "gloss": "story · history",
     "info": "História = story and history. Histórias velhas = old stories, old tales."
   },
+  "hoje#today": {
+    "key": "hoje#today",
+    "kind": "common",
+    "lemma": "hoje",
+    "gloss": "today",
+    "info": "Hoje em dia = nowadays. Hoje à noite = tonight."
+  },
   "homem#man": {
     "key": "homem#man",
     "kind": "word",
@@ -140,5 +147,12 @@
         ["Gosto de cuidar da horta.","I like looking after the vegetable garden (today)."]
       ]
     }
+  },
+  "hóstia#host": {
+    "key": "hóstia#host",
+    "kind": "word",
+    "lemma": "hóstia",
+    "gloss": "host (communion wafer)",
+    "info": "The thin round wafer given at communion in the Catholic mass."
   }
 }

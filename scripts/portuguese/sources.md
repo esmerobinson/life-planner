@@ -129,3 +129,11 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `preto#black-man` note † | *Negro* = pretos + pardos. | IBGE usage; Estatuto da Igualdade Racial (Lei 12.288/2010), art. 1: not re-fetched †. |
 | `guapo#dashing` note † | *Guapo* = brave in Rio Grande do Sul speech. | Not checked; reviewer's note. |
 | `cálice#glass` note † | *Cálice* by Chico Buarque and Gilberto Gil: written 1973, censored, released 1978. | Not checked; general knowledge. |
+| `vingar#survive` | *Vingar* (intransitive) = "prosperar, medrar, crescer, desenvolver-se"; "chegar à maturidade"; everyday sense "exercer vingança". | Priberam Dicionário, *vingar* (senses 1, 10, 12). |
+| `pegar#appeal-to` | *Pegar-se* = "solicitar a protecção de"; *pegar-se a* = "valer-se de… apelar ou recorrer para". | Priberam Dicionário, *pegar* (sense 23; locução *pegar-se a*). |
+| `brinco#plaything` | *Brinco* = "acção de brincar"; pl. *brincos* = "brincadeiras"; also earring; *a casa ficou um brinco*. | Priberam Dicionário, *brinco* (senses 1, 2, 4, 7). |
+| `engrolar#mumble` | *Engrolar* = "dizer ou fazer mal e à pressa"; "deixar meio cru". | Priberam Dicionário, *engrolar*. |
+| `entretanto#meanwhile` | *Entretanto* adv. = "nesse intervalo de tempo"; conj. = contudo, porém. That Brazil now uses it almost only as "however" †: current usage, not checked in a dictionary. | Priberam Dicionário, *entretanto*. |
+| `são-josé#phrase` † | The Seminário de São José is Rio de Janeiro's archdiocesan seminary (founded 1739, Rio Comprido). | Search results only (revistaft.com.br article on the seminary's history; Wikipedia, "Rio Comprido"); not opened. |
+| `dominus-non-sum-dignus#phrase` † | "Domine, non sum dignus…" is said three times before communion in the Latin mass; from Matthew 8:8. | General knowledge; not re-checked. |
+| `ficar-a#keep-doing` † | *Ficar a* + infinitive is the European pattern; Brazil uses *ficar* + gerúndio. | As for the `gerund-helpers` card (Cunha & Cintra; Bagno 2012); not re-checked. |

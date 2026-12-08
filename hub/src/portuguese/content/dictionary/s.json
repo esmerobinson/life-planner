@@ -34,6 +34,20 @@
       ]
     }
   },
+  "sacrifício#sacrifice": {
+    "key": "sacrifício#sacrifice",
+    "kind": "word",
+    "lemma": "sacrifício",
+    "gloss": "sacrifice",
+    "info": "In Catholic language, the mass is 'the sacrifice'. Everyday: something given up: fazer um sacrifício."
+  },
+  "sacristão#sacristan": {
+    "key": "sacristão#sacristan",
+    "kind": "word",
+    "lemma": "sacristão",
+    "gloss": "sacristan · altar server",
+    "info": "The man who looks after the sacristy (the room for the priest's robes and vessels) and helps the priest at mass."
+  },
   "sair#leave": {
     "key": "sair#leave",
     "kind": "verb",
@@ -82,6 +96,20 @@
     "lemma": "Santiago",
     "gloss": "Santiago",
     "info": "The narrator's surname: Bento Santiago."
+  },
+  "santo#saint": {
+    "key": "santo#saint",
+    "kind": "word",
+    "lemma": "santo",
+    "gloss": "saint · holy",
+    "info": "Santo = saint, holy; santa for a woman. Before a man's name starting with a consonant it becomes São (São José); before a vowel it stays Santo (Santo Antônio)."
+  },
+  "são-josé#phrase": {
+    "key": "são-josé#phrase",
+    "kind": "phrase",
+    "lemma": "S. José",
+    "gloss": "St Joseph's (the seminary)",
+    "info": "S. is short for São (Saint). 'O (seminário) de S. José' = the Seminário de São José, Rio de Janeiro's seminary for training priests."
   },
   "sapato#shoe": {
     "key": "sapato#shoe",
@@ -299,6 +327,21 @@
     "gloss": "sense · meaning",
     "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
   },
+  "sentir#feel": {
+    "key": "sentir#feel",
+    "kind": "verb",
+    "lemma": "sentir",
+    "gloss": "to feel",
+    "verb": {
+      "form": "Irregular in the eu form: sinto, sente, sentimos, sentem; past senti, sentiu.",
+      "use": "Sentir = to feel (an emotion, a pain): sinto medo, sinto falta de você (I miss you). Sentir-se = to feel (a certain way): me sinto bem. Sinto muito = I'm so sorry.",
+      "ex": [
+        ["Sinto muito.","I'm so sorry."],
+        ["Sinto falta de casa.","I miss home."],
+        ["Ela se sentiu sozinha.","She felt lonely."]
+      ]
+    }
+  },
   "separar#separate": {
     "key": "separar#separate",
     "kind": "verb",
@@ -363,6 +406,13 @@
     "lemma": "serviço",
     "gloss": "work · chore · service",
     "info": "Os serviços da casa = the housework, household chores. Serviço also means a job (estou no serviço = I'm at work) and service."
+  },
+  "servir-de#act-as": {
+    "key": "servir-de#act-as",
+    "kind": "common",
+    "lemma": "servir de + noun",
+    "gloss": "(to serve) as · (to act) as",
+    "info": "The 'de' of servir de: to act as, to be used as. Ela servia de sacristão = she acted as sacristan. Isso serve de lição = let that be a lesson."
   },
   "servir#serve": {
     "key": "servir#serve",
@@ -552,6 +602,21 @@
     "lemma": "sublime",
     "gloss": "sublime · lofty",
     "info": "Noble, exalted, of the highest beauty."
+  },
+  "subscrever#sign": {
+    "key": "subscrever#sign",
+    "kind": "verb",
+    "lemma": "subscrever",
+    "gloss": "to sign (a document) · to put your name to",
+    "note": "Formal today. In speech: 'assinar'.",
+    "verb": {
+      "form": "Regular -er verb; past participle subscrito.",
+      "use": "Subscrever = to sign at the bottom of a document, to commit to it, to agree with it formally. Everyday Brazilian: assinar (assinar um contrato). Note: to subscribe to a magazine or a service is also 'assinar' (fazer uma assinatura).",
+      "ex": [
+        ["Subscrevo integralmente o texto.","I fully endorse the text. (formal)"],
+        ["Assina aqui, por favor.","Sign here, please. (everyday)"]
+      ]
+    }
   },
   "suceder#happen": {
     "key": "suceder#happen",

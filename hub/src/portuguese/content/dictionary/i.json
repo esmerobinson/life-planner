@@ -38,6 +38,13 @@
     "lemma": "ilusão",
     "gloss": "illusion"
   },
+  "imagem#image": {
+    "key": "imagem#image",
+    "kind": "word",
+    "lemma": "imagem",
+    "gloss": "image · picture · (religious) statue",
+    "info": "Plural imagens. In a Catholic home, uma imagem de santo is a picture or small statue of a saint."
+  },
   "imaginação#fancy": {
     "key": "imaginação#fancy",
     "kind": "word",
@@ -184,6 +191,13 @@
     "lemma": "inferno",
     "gloss": "hell",
     "info": "Hell. Vai pro inferno! = go to hell! Que inferno! = what a nightmare!"
+  },
+  "infinito#endless": {
+    "key": "infinito#endless",
+    "kind": "word",
+    "lemma": "infinito",
+    "gloss": "endless · infinite",
+    "info": "Without end. As a noun: o infinito = infinity, the infinite."
   },
   "inglês#english": {
     "key": "inglês#english",

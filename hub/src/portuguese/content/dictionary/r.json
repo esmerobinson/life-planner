@@ -313,6 +313,20 @@
     "gloss": "Renania (a district of Petrópolis)",
     "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
   },
+  "reparar#notice": {
+    "key": "reparar#notice",
+    "kind": "verb",
+    "lemma": "reparar (reparar em)",
+    "gloss": "(reparar em) to watch · to notice · to pay attention to",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reparar em = to notice, look closely at: reparou no meu cabelo? (did you notice my hair?). Não repare (na bagunça) = excuse the mess, a polite thing hosts say. Reparar (with an object) also means to repair, make good.",
+      "ex": [
+        ["Você reparou que ela mudou?","Did you notice she's changed?"],
+        ["Não repare a bagunça!","Excuse the mess!"]
+      ]
+    }
+  },
   "repetição#repetition": {
     "key": "repetição#repetition",
     "kind": "word",
@@ -515,6 +529,13 @@
     "lemma": "riso",
     "gloss": "laugh · laughter",
     "info": "From rir. Today also 'risada': dar risada = to laugh."
+  },
+  "ritual#ritual": {
+    "key": "ritual#ritual",
+    "kind": "word",
+    "lemma": "ritual",
+    "gloss": "ritual · rite",
+    "info": "The fixed order of a ceremony. Plural rituais."
   },
   "rival#rival": {
     "key": "rival#rival",
