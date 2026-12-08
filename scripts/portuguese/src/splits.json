@@ -5,6 +5,10 @@
     "a#the",
     "a#to"
   ],
+  "abrir": [
+    "abrir#carve",
+    "abrir#open"
+  ],
   "acabar": [
     "acabar#end-up",
     "acabar#finish",
@@ -72,6 +76,15 @@
     "criar#grow-up",
     "criar#raise"
   ],
+  "curar": [
+    "curar#cure",
+    "curar#tend"
+  ],
+  "dar": [
+    "dar#come-across",
+    "dar#give",
+    "dar#lead-to"
+  ],
   "de": [
     "de#by",
     "de#of"
@@ -134,6 +147,14 @@
   "fim": [
     "fim#aim",
     "fim#end"
+  ],
+  "fino": [
+    "fino#fine",
+    "fino#thin"
+  ],
+  "gesto": [
+    "gesto#face",
+    "gesto#gesture"
   ],
   "gosto": [
     "gosto#pleasure",
@@ -249,6 +270,7 @@
     "próprio#self"
   ],
   "que": [
+    "que#for",
     "que#than",
     "que#that",
     "que#what"
@@ -278,6 +300,10 @@
     "tartaruga#tortoise",
     "tartaruga#tortoiseshell"
   ],
+  "ter": [
+    "ter#have",
+    "ter#hold-back"
+  ],
   "tomar": [
     "tomar#hold",
     "tomar#take-on"
@@ -293,5 +319,9 @@
   "vir": [
     "vir#come",
     "vir#come-to"
+  ],
+  "voltar": [
+    "voltar#come-back",
+    "voltar#turn"
   ]
 }

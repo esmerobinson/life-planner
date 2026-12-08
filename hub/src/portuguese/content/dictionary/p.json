@@ -131,6 +131,13 @@
     "gloss": "so that · for (someone) to",
     "info": "Para que + subjunctive = so that: falei devagar para que ele entendesse."
   },
+  "para-trás#phrase": {
+    "key": "para-trás#phrase",
+    "kind": "phrase",
+    "lemma": "para trás",
+    "gloss": "back · behind",
+    "info": "Olhar para trás = to look back, look round. Ficar para trás = to be left behind. In speech: pra trás."
+  },
   "para#to": {
     "key": "para#to",
     "kind": "common",
@@ -511,6 +518,13 @@
     "gloss": "for the · by the · through the · out of",
     "info": "Por + a joined. Pela veneração = out of veneration. Pela janela = through the window."
   },
+  "pelas#through-the": {
+    "key": "pelas#through-the",
+    "kind": "common",
+    "lemma": "pelas",
+    "gloss": "through the · down the · by the (f. pl.)",
+    "info": "Por + as joined: pelas costas = down (her) back; also 'behind someone's back'. Also pelo, pela, pelos."
+  },
   "pelo#for-the": {
     "key": "pelo#for-the",
     "kind": "common",
@@ -531,6 +545,13 @@
     "lemma": "pena",
     "gloss": "pen · quill · feather",
     "info": "A quill pen, from 'pena' = feather. Pena also means pity (que pena! = what a pity) and penalty."
+  },
+  "pendente#hanging": {
+    "key": "pendente#hanging",
+    "kind": "word",
+    "lemma": "pendente",
+    "gloss": "hanging · (also) pending",
+    "info": "Hanging from something; also unfinished, pending: uma questão pendente."
   },
   "pendurar#hang": {
     "key": "pendurar#hang",
@@ -770,6 +791,13 @@
     "lemma": "pescoço",
     "gloss": "neck"
   },
+  "peso#weight": {
+    "key": "peso#weight",
+    "kind": "word",
+    "lemma": "peso",
+    "gloss": "weight",
+    "info": "Ao peso de = under the weight of. Peso na consciência = a guilty conscience."
+  },
   "pessoa#person": {
     "key": "pessoa#person",
     "kind": "word",
@@ -1006,6 +1034,13 @@
     "info": "Por mais que + subjunctive = however much, no matter how: por mais que eu tente (however hard I try). With an adjective in the middle: por mais modesto que seja (however modest he may be). Always followed by the subjunctive.",
     "note": "Still everyday Brazilian: por mais que eu queira…"
   },
+  "por-meio-de#phrase": {
+    "key": "por-meio-de#phrase",
+    "kind": "phrase",
+    "lemma": "por meio de",
+    "gloss": "by means of · through",
+    "info": "Meio = means, way. Por meio de = by means of: paguei por meio de transferência (I paid by bank transfer)."
+  },
   "por#for": {
     "key": "por#for",
     "kind": "common",
@@ -1040,6 +1075,13 @@
     "kind": "common",
     "lemma": "porque",
     "gloss": "because"
+  },
+  "porta-dos-fundos#phrase": {
+    "key": "porta-dos-fundos#phrase",
+    "kind": "phrase",
+    "lemma": "porta dos fundos",
+    "gloss": "back door",
+    "info": "Os fundos = the back part of a house or plot. Porta dos fundos = the back door; sair pelos fundos = to leave by the back way."
   },
   "porta#door": {
     "key": "porta#door",
@@ -1183,6 +1225,13 @@
       ]
     }
   },
+  "prego#nail": {
+    "key": "prego#nail",
+    "kind": "word",
+    "lemma": "prego",
+    "gloss": "nail",
+    "info": "A metal nail. Pregar = to nail (and also to preach)."
+  },
   "preguiçoso#lazy": {
     "key": "preguiçoso#lazy",
     "kind": "word",
@@ -1257,6 +1306,13 @@
     "lemma": "presilha",
     "gloss": "trouser strap · loop · clip",
     "info": "A strap or loop that holds something taut. Here, straps under the shoe that kept trousers stretched tight, a fashion of the early 1800s. Today a presilha is a hair clip or a belt loop."
+  },
+  "preso#stuck": {
+    "key": "preso#stuck",
+    "kind": "word",
+    "lemma": "preso",
+    "gloss": "stuck · fastened · (also) arrested",
+    "info": "Held fast: preso ao chão = stuck to the ground. Also arrested, in prison: ele foi preso. Ficar preso no trânsito = to get stuck in traffic."
   },
   "prestar#pay": {
     "key": "prestar#pay",
@@ -1475,6 +1531,13 @@
     "gloss": "public",
     "info": "Public: escola pública (state school). As a noun: o público = the audience."
   },
+  "pulso#pulse": {
+    "key": "pulso#pulse",
+    "kind": "word",
+    "lemma": "pulso",
+    "gloss": "pulse · wrist",
+    "info": "The pulse, and the wrist where you feel it. Tomar o pulso = to take someone's pulse."
+  },
   "pungir#pierce": {
     "key": "pungir#pierce",
     "kind": "verb",
@@ -1496,5 +1559,19 @@
     "lemma": "puro",
     "gloss": "pure · sheer",
     "info": "Pure, plain: a verdade pura = the plain truth; suco puro = juice with nothing added."
+  },
+  "puxar#pull": {
+    "key": "puxar#pull",
+    "kind": "verb",
+    "lemma": "puxar",
+    "gloss": "to pull",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Puxar = to pull. Puxar a alguém = to take after someone: ela puxou à mãe. Puxar conversa = to strike up a conversation.",
+      "ex": [
+        ["Puxa a cadeira.","Pull up a chair."],
+        ["Ele puxou ao pai.","He takes after his father."]
+      ]
+    }
   }
 }

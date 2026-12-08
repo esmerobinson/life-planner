@@ -1,4 +1,11 @@
 {
+  "há-pouco#phrase": {
+    "key": "há-pouco#phrase",
+    "kind": "phrase",
+    "lemma": "há pouco",
+    "gloss": "a moment ago · just now",
+    "info": "Há + time = ago: há pouco = a short time ago. Ela saiu há pouco = she left a moment ago. Also 'agorinha' in speech."
+  },
   "hábito#appearance": {
     "key": "hábito#appearance",
     "kind": "word",
@@ -11,6 +18,13 @@
     "kind": "word",
     "lemma": "hábito",
     "gloss": "habit · way of life"
+  },
+  "habitual#usual": {
+    "key": "habitual#usual",
+    "kind": "word",
+    "lemma": "habitual",
+    "gloss": "usual · habitual",
+    "info": "Plural habituais. In speech: de sempre, de costume."
   },
   "haver-de#will": {
     "key": "haver-de#will",

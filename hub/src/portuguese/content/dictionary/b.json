@@ -34,6 +34,20 @@
     "gloss": "bass (voice) · low · short",
     "info": "In music: the lowest male voice, or a bass guitar. Everyday: low, short (ele é baixo = he's short), quiet (fala baixo = speak quietly)."
   },
+  "balbuciar#stammer": {
+    "key": "balbuciar#stammer",
+    "kind": "verb",
+    "lemma": "balbuciar",
+    "gloss": "to stammer · to mumble",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Balbuciar = to speak haltingly, stammer; also a baby's first babbling. In speech: gaguejar (to stutter).",
+      "ex": [
+        ["Ela balbuciou uma desculpa.","She stammered an excuse."],
+        ["O bebê já balbucia.","The baby is already babbling."]
+      ]
+    }
+  },
   "bálsamo#balm": {
     "key": "bálsamo#balm",
     "kind": "word",
@@ -106,6 +120,20 @@
     "gloss": "battle · struggle",
     "info": "A battle; also a daily struggle: a batalha do dia a dia."
   },
+  "bater#knock": {
+    "key": "bater#knock",
+    "kind": "verb",
+    "lemma": "bater",
+    "gloss": "to knock · to beat · to hit",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Bater = to hit, beat; bater (na porta) = to knock. Many uses: bater papo (to chat), bater o carro (to crash the car), bater foto (to take a photo).",
+      "ex": [
+        ["Alguém bateu na porta.","Someone knocked at the door."],
+        ["Vamos bater um papo?","Shall we have a chat?"]
+      ]
+    }
+  },
   "beber#drink": {
     "key": "beber#drink",
     "kind": "verb",
@@ -153,6 +181,13 @@
     "kind": "common",
     "lemma": "bem",
     "gloss": "well"
+  },
+  "bengalão#big-cane": {
+    "key": "bengalão#big-cane",
+    "kind": "word",
+    "lemma": "bengalão",
+    "gloss": "big walking stick",
+    "info": "Bengala (walking stick) + -ão (big). A doctor's cane was part of his dignified look in the 1800s."
   },
   "bentinho#bentinho": {
     "key": "bentinho#bentinho",
@@ -255,6 +290,13 @@
     "gloss": "goodness · kindness",
     "info": "From bom (good). Tenha a bondade = please, be so kind (formal)."
   },
+  "boneca#doll": {
+    "key": "boneca#doll",
+    "kind": "word",
+    "lemma": "boneca",
+    "gloss": "doll",
+    "info": "A doll; boneco = a male doll, puppet or figure. Brincar de boneca = to play with dolls."
+  },
   "bonito#lovely": {
     "key": "bonito#lovely",
     "kind": "word",
@@ -276,6 +318,13 @@
     "gloss": "medicine chest · chemist's shop",
     "info": "A box of medicines; also an old word for a pharmacy.",
     "note": "Today: 'farmácia', 'kit de remédios'."
+  },
+  "braço#arm": {
+    "key": "braço#arm",
+    "kind": "word",
+    "lemma": "braço",
+    "gloss": "arm",
+    "info": "Debaixo do braço = under your arm. De braços cruzados = with arms folded, doing nothing."
   },
   "bradar#cry-out": {
     "key": "bradar#cry-out",

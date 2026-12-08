@@ -88,6 +88,13 @@
       "left": "Quatuor survives only as a learned musical term."
     }
   },
+  "que#for": {
+    "key": "que#for",
+    "kind": "common",
+    "lemma": "que",
+    "gloss": "for · because",
+    "info": "At the start of a sentence or clause, que can mean 'for, because': Que as pernas também são pessoas = for legs are people too. In speech this is 'porque' or 'é que'."
+  },
   "que#than": {
     "key": "que#than",
     "kind": "common",
@@ -144,6 +151,13 @@
         ["Para de reclamar!","Stop complaining! (everyday)"]
       ]
     }
+  },
+  "queixo#chin": {
+    "key": "queixo#chin",
+    "kind": "word",
+    "lemma": "queixo",
+    "gloss": "chin",
+    "info": "Ficar de queixo caído = to be open-mouthed with amazement (literally 'with your chin dropped')."
   },
   "quem#who": {
     "key": "quem#who",

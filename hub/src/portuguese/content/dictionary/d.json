@@ -122,6 +122,27 @@
     "info": "Não deu por mim = he didn't notice me.",
     "note": "Today: 'não me notou' or 'não me viu'. 'Dar por falta de' (to notice something is missing) is still used."
   },
+  "dar-um-passo#phrase": {
+    "key": "dar-um-passo#phrase",
+    "kind": "phrase",
+    "lemma": "dar um passo",
+    "gloss": "to take a step",
+    "info": "Dar (to give) + um passo: Portuguese 'gives' a step where English 'takes' one. Also figuratively: um grande passo = a big step."
+  },
+  "dar#come-across": {
+    "key": "dar#come-across",
+    "kind": "verb",
+    "lemma": "dar (dar com)",
+    "gloss": "(dar com) to come across · to find · to see",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar com = to come across, catch sight of, find: dei com ele na rua = I bumped into him in the street. In speech: dar de cara com (to run into someone).",
+      "ex": [
+        ["Dei com a porta fechada.","I found the door shut."],
+        ["Dei de cara com meu ex.","I ran into my ex. (everyday)"]
+      ]
+    }
+  },
   "dar#give": {
     "key": "dar#give",
     "kind": "verb",
@@ -133,6 +154,20 @@
       "ex": [
         ["Ele saiu, dando tchau.","He left, waving goodbye."],
         ["Estou te dando uma dica.","I'm giving you a tip."]
+      ]
+    }
+  },
+  "dar#lead-to": {
+    "key": "dar#lead-to",
+    "kind": "verb",
+    "lemma": "dar (dar para)",
+    "gloss": "(dar para) to lead to · to open onto · to look out on",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar para = to open onto, lead to, face: a janela dá para o mar (the window looks out on the sea). The same words also mean 'to be possible' in speech: dá pra ir? (can we go?).",
+      "ex": [
+        ["O quarto dá para a rua.","The bedroom looks onto the street."],
+        ["Essa porta dá para o quintal.","This door leads to the yard."]
       ]
     }
   },
@@ -213,6 +248,13 @@
     "gloss": "in memory · from memory",
     "info": "De memória = in my memory. Today it usually means 'by heart': saber de memória."
   },
+  "de-perto#phrase": {
+    "key": "de-perto#phrase",
+    "kind": "phrase",
+    "lemma": "de perto",
+    "gloss": "close up · from close by",
+    "info": "Ver de perto = to see close up. Acompanhar de perto = to follow closely."
+  },
   "de-propósito#phrase": {
     "key": "de-propósito#phrase",
     "kind": "phrase",
@@ -227,6 +269,13 @@
     "lemma": "de quando em quando",
     "gloss": "now and then",
     "info": "Today also 'de vez em quando'."
+  },
+  "de-repente#phrase": {
+    "key": "de-repente#phrase",
+    "kind": "phrase",
+    "lemma": "de repente",
+    "gloss": "suddenly · all of a sudden",
+    "info": "Very common. In Brazilian speech de repente also means 'maybe': de repente a gente vai = maybe we'll go."
   },
   "de-sempre#phrase": {
     "key": "de-sempre#phrase",
@@ -286,6 +335,13 @@
     "kind": "common",
     "lemma": "de",
     "gloss": "of · from"
+  },
+  "debaixo-de#phrase": {
+    "key": "debaixo-de#phrase",
+    "kind": "phrase",
+    "lemma": "debaixo de",
+    "gloss": "under · underneath",
+    "info": "Debaixo do braço = under your arm. Debaixo da cama = under the bed. Embaixo de is also very common in Brazil."
   },
   "debate#debate": {
     "key": "debate#debate",
@@ -373,6 +429,13 @@
     "gloss": "definition",
     "info": "Also screen or image quality: alta definição (high definition)."
   },
+  "degrau#step": {
+    "key": "degrau#step",
+    "kind": "word",
+    "lemma": "degrau",
+    "gloss": "step (of a staircase)",
+    "info": "One step of a stair. Plural degraus."
+  },
   "deitar#put-down": {
     "key": "deitar#put-down",
     "kind": "verb",
@@ -449,6 +512,13 @@
     "gloss": "of her · from her · hers",
     "info": "Despedir-se dela = to say goodbye to her. O livro dela = her book."
   },
+  "delas#of-them": {
+    "key": "delas#of-them",
+    "kind": "common",
+    "lemma": "delas",
+    "gloss": "of them · their · theirs (f. pl.)",
+    "info": "De + elas joined. After a noun it means 'their' (for feminine people or things): costume delas = their habit. Also dele, dela, deles."
+  },
   "dele#of-him": {
     "key": "dele#of-him",
     "kind": "common",
@@ -489,6 +559,13 @@
     "kind": "word",
     "lemma": "dente",
     "gloss": "tooth"
+  },
+  "dentro#inside": {
+    "key": "dentro#inside",
+    "kind": "common",
+    "lemma": "dentro",
+    "gloss": "inside · in",
+    "info": "Dentro de = inside, within: dentro de casa (indoors), dentro de uma hora (within an hour). De dentro = from inside."
   },
   "denúncia#report": {
     "key": "denúncia#report",
@@ -593,6 +670,13 @@
         ["Não se desaprende a andar de bicicleta.","You don't forget how to ride a bike."]
       ]
     }
+  },
+  "desbotado#faded": {
+    "key": "desbotado#faded",
+    "kind": "word",
+    "lemma": "desbotado",
+    "gloss": "faded (of colour)",
+    "info": "Lost its colour from washing or sun: uma calça jeans desbotada."
   },
   "descanso#rest": {
     "key": "descanso#rest",
@@ -1278,12 +1362,19 @@
     "lemma": "dos = de + os",
     "gloss": "of the (m. pl.) · from the"
   },
+  "doutor-joão-da-costa#phrase": {
+    "key": "doutor-joão-da-costa#phrase",
+    "kind": "phrase",
+    "lemma": "Doutor João da Costa",
+    "gloss": "Doctor João da Costa",
+    "info": "The family's physician, whose big cane the boy imitates."
+  },
   "doutor#doctor": {
     "key": "doutor#doctor",
     "kind": "word",
     "lemma": "doutor",
     "gloss": "Doctor (title) · sir",
-    "info": "In Brazil 'doutor' is a polite title for anyone with a degree, especially lawyers and doctors. Tio Cosme is a lawyer.",
+    "info": "In Brazil 'doutor' is a polite title for anyone with a degree, especially lawyers and physicians. In the book it is used for Tio Cosme, a lawyer, and for the family's doctor.",
     "note": "Still used, especially to lawyers and doctors, and sometimes ironically."
   },
   "doutrina#catechism": {
@@ -1312,6 +1403,13 @@
     "kind": "common",
     "lemma": "durante",
     "gloss": "during · for"
+  },
+  "duraque#duraque": {
+    "key": "duraque#duraque",
+    "kind": "word",
+    "lemma": "duraque",
+    "gloss": "duraque (a strong twill cloth for shoes)",
+    "info": "A heavy twill fabric used mainly for women's shoes in the 1800s. Sapatos de duraque = cloth shoes."
   },
   "durar#last": {
     "key": "durar#last",

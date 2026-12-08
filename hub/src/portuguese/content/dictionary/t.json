@@ -91,6 +91,13 @@
     "lemma": "tão",
     "gloss": "so"
   },
+  "taramela#latch": {
+    "key": "taramela#latch",
+    "kind": "word",
+    "lemma": "taramela",
+    "gloss": "wooden latch",
+    "info": "A small piece of wood that turns on a nail to keep a door or gate shut."
+  },
   "tarde#afternoon": {
     "key": "tarde#afternoon",
     "kind": "word",
@@ -138,6 +145,20 @@
     "lemma": "temente",
     "gloss": "fearing",
     "info": "From temer (to fear). Almost only in 'temente a Deus' = God-fearing, still used of a pious person."
+  },
+  "temer#fear": {
+    "key": "temer#fear",
+    "kind": "verb",
+    "lemma": "temer",
+    "gloss": "to fear · to be afraid (of)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Temer = to fear; temer que + subjunctive = to be afraid that. Formal; in speech: ter medo (de), ter medo que.",
+      "ex": [
+        ["Temo que seja tarde.","I fear it's too late. (formal)"],
+        ["Tenho medo de altura.","I'm afraid of heights. (everyday)"]
+      ]
+    }
   },
   "tempo#time": {
     "key": "tempo#time",
@@ -187,6 +208,28 @@
         ["Se tiver tempo, eu vou.","If I have time, I'll go (tiver: future subjunctive)."]
       ]
     }
+  },
+  "ter#hold-back": {
+    "key": "ter#hold-back",
+    "kind": "verb",
+    "lemma": "ter (ter-se)",
+    "gloss": "(ter-se) to hold back · to restrain yourself",
+    "note": "Literary. Today: 'não me aguentei' or 'não me segurei'.",
+    "verb": {
+      "form": "Irregular: tenho, tem, temos, têm; past tive, teve; pude ter.",
+      "use": "Ter-se = to hold yourself back, to keep still: não me pude ter = I couldn't hold back. Literary; in speech: não me aguentei, não me segurei, não resisti.",
+      "ex": [
+        ["Não me pude ter e ri.","I couldn't hold back and laughed. (literary)"],
+        ["Não me aguentei e ri.","I couldn't help laughing. (everyday)"]
+      ]
+    }
+  },
+  "terapêutica#treatment": {
+    "key": "terapêutica#treatment",
+    "kind": "word",
+    "lemma": "terapêutica",
+    "gloss": "treatment · therapy",
+    "info": "Medical treatment. Today more often 'tratamento' or 'terapia'."
   },
   "terceto#trio": {
     "key": "terceto#trio",
@@ -452,6 +495,13 @@
         ["Tramaram um golpe.","They plotted a coup."]
       ]
     }
+  },
+  "trança#plait": {
+    "key": "trança#plait",
+    "kind": "word",
+    "lemma": "trança",
+    "gloss": "plait · braid",
+    "info": "A plait of hair. Fazer trança = to plait your hair."
   },
   "transcrever#transcribe": {
     "key": "transcrever#transcribe",

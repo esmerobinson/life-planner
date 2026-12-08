@@ -115,6 +115,13 @@
     "gloss": "the Empire (of Brazil) · empire",
     "info": "Brazil was an empire from 1822 to 1889, ruled by Pedro I and Pedro II."
   },
+  "impressão#impression": {
+    "key": "impressão#impression",
+    "kind": "word",
+    "lemma": "impressão",
+    "gloss": "impression · effect",
+    "info": "The effect something makes on someone. Tenho a impressão de que… = I have a feeling that… Also printing."
+  },
   "imprimir#print": {
     "key": "imprimir#print",
     "kind": "verb",
@@ -192,6 +199,13 @@
     "gloss": "childhood",
     "info": "Amigo de infância = childhood friend."
   },
+  "inferior#inferior": {
+    "key": "inferior#inferior",
+    "kind": "word",
+    "lemma": "inferior",
+    "gloss": "inferior · lower",
+    "info": "Inferior a = inferior to. Also 'lower': o andar inferior = the floor below."
+  },
   "inferno#hell": {
     "key": "inferno#hell",
     "kind": "word",
@@ -232,6 +246,20 @@
     "kind": "word",
     "lemma": "inquieto",
     "gloss": "restless · uneasy"
+  },
+  "insistir#insist": {
+    "key": "insistir#insist",
+    "kind": "verb",
+    "lemma": "insistir",
+    "gloss": "to insist",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Insistir = to insist; insistir em + noun or infinitive = to keep on (doing): insiste em chegar tarde. Não insista! = don't push it!",
+      "ex": [
+        ["Ele insistiu em pagar.","He insisted on paying."],
+        ["Se insistir, eu vou.","If you insist, I'll go."]
+      ]
+    }
   },
   "instantâneo#instant": {
     "key": "instantâneo#instant",

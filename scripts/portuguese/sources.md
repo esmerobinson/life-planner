@@ -146,3 +146,7 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `crente#believing` † | *Crente* = who believes; Priberam's religious sense has no Brazil label. The Brazilian everyday use for an evangelical Protestant is current usage, not checked in a dictionary. | Priberam Dicionário, *crente* (senses 1–4). |
 | `corcovado#corcovado` † | The Christ the Redeemer statue was inaugurated in 1931. | General knowledge; not re-checked. |
 | `desandar#walk-back`, `palpitar#throb`, `a-fim-de#phrase`, `dançar#dance` † | Modern Brazilian senses (*a maionese desandou*; *palpitar* = give an opinion; *estar a fim de*; *dançar* = lose out). | Not checked; current usage. |
+| `duraque#duraque` | *Duraque* = "espécie de sarja forte que se empregava sobretudo em calçado de senhora". | Priberam Dicionário, *duraque*. |
+| `taramela#latch` | *Taramela* = "peça de madeira que gira em torno de um prego para fechar portas". | Priberam Dicionário, *taramela* (senses 1–2). |
+| `curar#tend` | *Curar* = "ter atenção ou cuidados com" (= cuidar, tratar). | Priberam Dicionário, *curar* (sense 4). |
+| `gesto#face`, `rumor#noise` † | Old senses *gesto* = face, expression; *rumor* = low noise. | Not checked in a dictionary; meaning from context and older usage. |

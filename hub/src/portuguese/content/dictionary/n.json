@@ -59,6 +59,13 @@
     "gloss": "there is no doubt",
     "info": "There's no doubt (that). In speech also: sem dúvida, com certeza."
   },
+  "não-sei-como#phrase": {
+    "key": "não-sei-como#phrase",
+    "kind": "phrase",
+    "lemma": "não sei como",
+    "gloss": "somehow · I don't know how",
+    "info": "Not knowing how to describe something: tinha a vista não sei como = my eyes were, I don't know, strange."
+  },
   "não-sei-que#phrase": {
     "key": "não-sei-que#phrase",
     "kind": "phrase",
@@ -85,6 +92,13 @@
     "lemma": "naquele / naquela = em + aquele / aquela",
     "gloss": "in that · at that",
     "info": "Naquele passo = at that pace. Naquela maneira = in that way."
+  },
+  "nariz#nose": {
+    "key": "nariz#nose",
+    "kind": "word",
+    "lemma": "nariz",
+    "gloss": "nose",
+    "info": "Plural narizes. Torcer o nariz = to turn up your nose."
   },
   "narração#narrative": {
     "key": "narração#narrative",
@@ -247,6 +261,13 @@
     "gloss": "in that · at that",
     "info": "Em + isso: in that, at that point. Nisso mesmo = in that very thing. Nisso, ela chegou = just then, she arrived."
   },
+  "nisto#at-this": {
+    "key": "nisto#at-this",
+    "kind": "common",
+    "lemma": "nisto",
+    "gloss": "at this · just then",
+    "info": "Em + isto joined. At the start of a sentence: at that moment, just then. Today usually 'nisso'."
+  },
   "no-dia-seguinte#phrase": {
     "key": "no-dia-seguinte#phrase",
     "kind": "phrase",
@@ -319,6 +340,13 @@
         ["Nota-se que ela está feliz.","You can tell she's happy."]
       ]
     }
+  },
+  "notícia#news": {
+    "key": "notícia#news",
+    "kind": "word",
+    "lemma": "notícia",
+    "gloss": "(a piece of) news",
+    "info": "Uma notícia = a piece of news; as notícias = the news. Ter notícias de alguém = to hear from someone."
   },
   "novamente#again": {
     "key": "novamente#again",

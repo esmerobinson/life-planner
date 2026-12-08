@@ -369,6 +369,13 @@
     "gloss": "end",
     "info": "O fim do livro = the end of the book. Fim de semana = weekend. Por fim = finally."
   },
+  "finalmente#finally": {
+    "key": "finalmente#finally",
+    "kind": "word",
+    "lemma": "finalmente",
+    "gloss": "finally · at last",
+    "info": "Finalmente! = at last!"
+  },
   "findo#closed": {
     "key": "findo#closed",
     "kind": "word",
@@ -376,6 +383,20 @@
     "gloss": "finished · closed · over",
     "info": "An old participle of findar (to end): negócio findo = a closed matter. Still used in formal phrases: findo o prazo = once the deadline is over.",
     "note": "Today: 'assunto encerrado' or 'página virada'."
+  },
+  "fino#fine": {
+    "key": "fino#fine",
+    "kind": "word",
+    "lemma": "fino",
+    "gloss": "fine · refined · posh",
+    "info": "Of good quality, elegant: sabões finos = fine soaps; um restaurante fino = a posh restaurant."
+  },
+  "fino#thin": {
+    "key": "fino#thin",
+    "kind": "word",
+    "lemma": "fino",
+    "gloss": "thin · slender",
+    "info": "Thin, narrow: boca fina = a thin mouth, thin lips. Uma voz fina = a high voice."
   },
   "físico#physical": {
     "key": "físico#physical",
@@ -457,6 +478,13 @@
     "gloss": "the courts · the bar",
     "info": "The law courts, where justice is done. No foro = at the bar, practising law. Foro íntimo = your own conscience."
   },
+  "forte#strong": {
+    "key": "forte#strong",
+    "kind": "word",
+    "lemma": "forte",
+    "gloss": "strong · sturdy",
+    "info": "Strong in body or character. In Brazilian speech forte can also mean stout, solidly built."
+  },
   "fortuna#fortune": {
     "key": "fortuna#fortune",
     "kind": "word",
@@ -512,6 +540,13 @@
     "lemma": "frio",
     "gloss": "cold",
     "info": "Estou com frio = I'm cold."
+  },
+  "fronteiro#facing": {
+    "key": "fronteiro#facing",
+    "kind": "word",
+    "lemma": "fronteiro",
+    "gloss": "facing · opposite",
+    "info": "Standing opposite: o muro fronteiro = the wall opposite. Old; today: em frente, do outro lado."
   },
   "fugir#escape": {
     "key": "fugir#escape",
