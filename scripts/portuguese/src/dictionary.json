@@ -6375,5 +6375,491 @@
     "lemma": "veneração",
     "gloss": "veneration · deep respect",
     "info": "Deep respect, almost religious. Cheio de veneração = full of reverence."
+  },
+  "neste#in-this": {
+    "kind": "common",
+    "lemma": "neste = em + este",
+    "gloss": "in this · on this",
+    "info": "Neste mundo = in this world. Also nesta, nestes, nestas."
+  },
+  "nele#on-him": {
+    "kind": "common",
+    "lemma": "nele = em + ele",
+    "gloss": "in him · on him · in it",
+    "info": "Parecia nele = it looked, on him, like… Also nela (em + ela)."
+  },
+  "cinquenta#fifty": {
+    "kind": "common",
+    "lemma": "cinquenta",
+    "gloss": "fifty",
+    "info": "Written cinqüenta in the book (1899 spelling).",
+    "note": "Spelled 'cinquenta' since 2009 (no ¨)."
+  },
+  "cinco#five": {
+    "kind": "common",
+    "lemma": "cinco",
+    "gloss": "five"
+  },
+  "superlativo#superlative": {
+    "kind": "word",
+    "lemma": "superlativo",
+    "gloss": "superlative",
+    "info": "A word for the highest degree: gravíssimo (extremely serious), amaríssimo (most bitter)."
+  },
+  "feição#air": {
+    "kind": "word",
+    "lemma": "feição",
+    "gloss": "air · look · feature",
+    "info": "Dar feição monumental = to give a monumental air. As feições = facial features."
+  },
+  "monumental#monumental": {
+    "kind": "word",
+    "lemma": "monumental",
+    "gloss": "monumental · grand"
+  },
+  "frase#sentence": {
+    "kind": "word",
+    "lemma": "frase",
+    "gloss": "sentence · phrase"
+  },
+  "interior#inside": {
+    "kind": "word",
+    "lemma": "interior",
+    "gloss": "inside · the back (of a house) · the interior",
+    "info": "O interior da casa = the inner part of the house, away from the street. O interior also means the countryside, inland Brazil."
+  },
+  "calça#trousers": {
+    "kind": "word",
+    "lemma": "calça",
+    "gloss": "trousers",
+    "info": "The book says 'as calças' (plural); Brazilians today say 'a calça' (singular): uma calça jeans."
+  },
+  "branco#white": {
+    "kind": "word",
+    "lemma": "branco",
+    "gloss": "white"
+  },
+  "presilha#trouser-strap": {
+    "kind": "word",
+    "lemma": "presilha",
+    "gloss": "trouser strap · loop · clip",
+    "info": "A strap or loop that holds something taut. Here, straps under the shoe that kept trousers stretched tight, a fashion of the early 1800s. Today a presilha is a hair clip or a belt loop."
+  },
+  "rodaque#frock-coat": {
+    "kind": "word",
+    "lemma": "rodaque",
+    "gloss": "frock coat (a man's long coat)",
+    "info": "A kind of man's coat of the time, long and fitted.",
+    "note": "Gone from use, like the coat itself."
+  },
+  "último#last": {
+    "kind": "word",
+    "lemma": "último",
+    "gloss": "last · latest",
+    "info": "Dos últimos que… = one of the last who… A última vez = the last time."
+  },
+  "mundo#world": {
+    "kind": "word",
+    "lemma": "mundo",
+    "gloss": "world",
+    "info": "Todo o mundo = the whole world. 'Todo mundo' (no 'o') = everybody."
+  },
+  "gravata#tie": {
+    "kind": "word",
+    "lemma": "gravata",
+    "gloss": "tie (necktie)"
+  },
+  "cetim#satin": {
+    "kind": "word",
+    "lemma": "cetim",
+    "gloss": "satin"
+  },
+  "preto#black": {
+    "kind": "word",
+    "lemma": "preto",
+    "gloss": "black"
+  },
+  "arco#hoop": {
+    "kind": "word",
+    "lemma": "arco",
+    "gloss": "hoop · arch · bow"
+  },
+  "aço#steel": {
+    "kind": "word",
+    "lemma": "aço",
+    "gloss": "steel"
+  },
+  "pescoço#neck": {
+    "kind": "word",
+    "lemma": "pescoço",
+    "gloss": "neck"
+  },
+  "moda#fashion": {
+    "kind": "word",
+    "lemma": "moda",
+    "gloss": "fashion",
+    "info": "Era moda = it was the fashion. Estar na moda = to be in fashion."
+  },
+  "chita#chintz": {
+    "kind": "word",
+    "lemma": "chita",
+    "gloss": "chintz (cheap printed cotton)",
+    "info": "A cheap, brightly printed cotton cloth. Still used in Brazil for festa junina decorations."
+  },
+  "veste#garment": {
+    "kind": "word",
+    "lemma": "veste",
+    "gloss": "garment · clothing",
+    "info": "Formal or literary. Everyday: roupa."
+  },
+  "caseiro#homely": {
+    "kind": "word",
+    "lemma": "caseiro",
+    "gloss": "for the house · home-made · homely",
+    "info": "Veste caseira = clothes for wearing at home. Comida caseira = home cooking. Uma pessoa caseira = a homebody."
+  },
+  "leve#light": {
+    "kind": "word",
+    "lemma": "leve",
+    "gloss": "light (not heavy)"
+  },
+  "casaca#tailcoat": {
+    "kind": "word",
+    "lemma": "casaca",
+    "gloss": "tailcoat",
+    "info": "A formal coat with tails, worn on grand occasions."
+  },
+  "cerimônia#ceremony": {
+    "kind": "word",
+    "lemma": "cerimônia",
+    "gloss": "ceremony · formality",
+    "info": "De cerimônia = formal. 'Sem cerimônia' = without fuss, make yourself at home."
+  },
+  "magro#thin": {
+    "kind": "word",
+    "lemma": "magro",
+    "gloss": "thin · slim"
+  },
+  "chupado#hollow-cheeked": {
+    "kind": "word",
+    "lemma": "chupado",
+    "gloss": "hollow-cheeked · gaunt",
+    "info": "From chupar (to suck): 'sucked in', thin in the face.",
+    "note": "Today: 'abatido', 'de cara chupada'."
+  },
+  "princípio#beginning": {
+    "kind": "word",
+    "lemma": "princípio",
+    "gloss": "beginning · principle",
+    "info": "Um princípio de calva = the start of a bald patch. No princípio = in the beginning. Also 'principle': um homem de princípios."
+  },
+  "calva#bald-patch": {
+    "kind": "word",
+    "lemma": "calva",
+    "gloss": "bald patch · baldness",
+    "info": "Calvo = bald.",
+    "note": "In speech: 'careca' (bald, a bald head)."
+  },
+  "passo#step": {
+    "kind": "word",
+    "lemma": "passo",
+    "gloss": "step · pace · walk",
+    "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
+  },
+  "vagaroso#slow": {
+    "kind": "word",
+    "lemma": "vagaroso",
+    "gloss": "slow · unhurried",
+    "note": "Today in speech: 'devagar' (slowly) or 'lento'."
+  },
+  "vagar#slowness": {
+    "kind": "word",
+    "lemma": "vagar",
+    "gloss": "slowness · leisure",
+    "info": "A noun here: unhurried slowness. Com vagar = slowly, at leisure.",
+    "note": "Literary. Today: 'lentidão', or 'com calma'."
+  },
+  "preguiçoso#lazy": {
+    "kind": "word",
+    "lemma": "preguiçoso",
+    "gloss": "lazy · a lazy person",
+    "info": "From preguiça (laziness; also the sloth, the animal)."
+  },
+  "silogismo#syllogism": {
+    "kind": "word",
+    "lemma": "silogismo",
+    "gloss": "syllogism",
+    "info": "A piece of logic in three steps: a premise, another premise, a conclusion. The joke: even José Dias's walk is a step-by-step argument."
+  },
+  "completo#complete": {
+    "kind": "word",
+    "lemma": "completo",
+    "gloss": "complete · full"
+  },
+  "premissa#premise": {
+    "kind": "word",
+    "lemma": "premissa",
+    "gloss": "premise"
+  },
+  "consequência#consequence": {
+    "kind": "word",
+    "lemma": "consequência",
+    "gloss": "consequence",
+    "info": "Written conseqüência in the book (1899 spelling).",
+    "note": "Spelled 'consequência' since 2009 (no ¨)."
+  },
+  "conclusão#conclusion": {
+    "kind": "word",
+    "lemma": "conclusão",
+    "gloss": "conclusion"
+  },
+  "não-as-havendo#phrase": {
+    "kind": "phrase",
+    "lemma": "não as havendo",
+    "gloss": "when there are none",
+    "info": "Havendo = gerúndio of haver (there being); as = them (the ideas). 'There being none of them': when he had no ideas.",
+    "note": "Today: 'quando não tinha ideias'."
+  },
+  "gravata-de-mola#phrase": {
+    "kind": "phrase",
+    "lemma": "gravata de mola",
+    "gloss": "clip-on tie (with a spring)",
+    "info": "Mola = spring. A ready-made tie held by a spring clip."
+  },
+  "rio-de-janeiro#phrase": {
+    "kind": "phrase",
+    "lemma": "Rio de Janeiro",
+    "gloss": "Rio de Janeiro",
+    "info": "'January River': the Portuguese reached the bay in January 1502. Capital of Brazil until 1960."
+  },
+  "por-dentro#phrase": {
+    "kind": "phrase",
+    "lemma": "por dentro",
+    "gloss": "inside · on the inside",
+    "info": "Por dentro = on the inside. Estar por dentro = to be in the know (slang)."
+  },
+  "do-costume#phrase": {
+    "kind": "phrase",
+    "lemma": "do costume",
+    "gloss": "usual · his usual",
+    "info": "O passo do costume = his usual walk. Costume = habit, custom. Como de costume = as usual (still common)."
+  },
+  "servir#serve": {
+    "kind": "verb",
+    "lemma": "servir",
+    "gloss": "to serve · to be used (for)",
+    "verb": {
+      "form": "Irregular in the eu form: sirvo, serve, servimos, servem.",
+      "use": "Servir = to serve (food, a person, a cause). Servir para / a + infinitive = to be useful for: isso serve para quê? (what's this for?). Não serve = it's no good, it doesn't fit.",
+      "ex": [
+        [
+          "Isso serve pra quê?",
+          "What's this for?"
+        ],
+        [
+          "Essa calça não me serve mais.",
+          "These trousers don't fit me any more."
+        ],
+        [
+          "Pode servir o jantar.",
+          "You can serve dinner."
+        ]
+      ]
+    }
+  },
+  "prolongar#prolong": {
+    "kind": "verb",
+    "lemma": "prolongar",
+    "gloss": "to prolong · to make longer",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (prolonguei).",
+      "use": "Prolongar = to make longer, extend. Prolongado = long, extended.",
+      "ex": [
+        [
+          "Não quero prolongar a conversa.",
+          "I don't want to drag out the conversation."
+        ],
+        [
+          "O prazo foi prolongado.",
+          "The deadline was extended."
+        ]
+      ]
+    }
+  },
+  "coser#press-against": {
+    "kind": "verb",
+    "lemma": "coser (coser-se com / a)",
+    "gloss": "to press yourself (against) · to sew",
+    "note": "Today: 'me encostei na parede', 'me colei na parede'. For sewing Brazilians say 'costurar'.",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Coser = to sew (by hand). Coser-se à parede = to press yourself flat against the wall, as if sewn to it. In speech, sewing is 'costurar'.",
+      "ex": [
+        [
+          "Cosi-me à parede.",
+          "I pressed myself against the wall (1899)."
+        ],
+        [
+          "Me encostei na parede.",
+          "I leaned against the wall (today)."
+        ]
+      ]
+    }
+  },
+  "passar#go-by": {
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to go by · to pass",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar = to go past, go by: vi-o passar = I saw him go by. Passar por = to go through, pass by: passo na sua casa (I'll stop by your place).",
+      "ex": [
+        [
+          "Vi o ônibus passar.",
+          "I saw the bus go by."
+        ],
+        [
+          "Passo aí mais tarde.",
+          "I'll drop by later."
+        ]
+      ]
+    }
+  },
+  "engomar#starch": {
+    "kind": "verb",
+    "lemma": "engomar",
+    "gloss": "to starch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Engomar = to starch (and iron) clothes. Engomado = starched, stiff. Today in Brazil people mostly just 'passar' (iron) clothes.",
+      "ex": [
+        [
+          "Ela engomava as camisas.",
+          "She used to starch the shirts."
+        ],
+        [
+          "Preciso passar essa camisa.",
+          "I need to iron this shirt."
+        ]
+      ]
+    }
+  },
+  "trazer#wear": {
+    "kind": "verb",
+    "lemma": "trazer",
+    "gloss": "to wear · to bring · to carry",
+    "verb": {
+      "form": "Irregular: trago, traz, trazemos, trazem; past trouxe; future trarei.",
+      "use": "Trazer = to bring: traz um vinho! (bring some wine!). In 1899 it also meant to wear, have on: trazia as calças curtas = he wore his trousers short. Today for clothes: usar, vestir.",
+      "ex": [
+        [
+          "Traz uma sobremesa!",
+          "Bring a dessert!"
+        ],
+        [
+          "Ela trazia um vestido azul.",
+          "She was wearing a blue dress (literary)."
+        ],
+        [
+          "Ele usa calça curta.",
+          "He wears his trousers short (today)."
+        ]
+      ]
+    }
+  },
+  "esticar#stretch": {
+    "kind": "verb",
+    "lemma": "esticar",
+    "gloss": "to stretch · to pull tight",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (estiquei).",
+      "use": "Esticar = to stretch, pull taut. Esticado = taut, stretched. Esticar as pernas = to stretch your legs. Slang: 'esticar' = to go on somewhere after a party.",
+      "ex": [
+        [
+          "Estica o lençol.",
+          "Pull the sheet tight."
+        ],
+        [
+          "Vamos esticar num bar?",
+          "Shall we carry on at a bar? (slang)"
+        ]
+      ]
+    }
+  },
+  "imobilizar#hold-stiff": {
+    "kind": "verb",
+    "lemma": "imobilizar",
+    "gloss": "to hold still · to immobilize",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Imobilizar = to make something unable to move: imobilizar o braço (put the arm in a sling / splint).",
+      "ex": [
+        [
+          "O médico imobilizou o braço dele.",
+          "The doctor immobilized his arm."
+        ],
+        [
+          "A gravata imobilizava o pescoço.",
+          "The tie held his neck stiff."
+        ]
+      ]
+    }
+  },
+  "arrastar#drag": {
+    "kind": "verb",
+    "lemma": "arrastar",
+    "gloss": "to drag",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arrastar = to drag, pull along the ground. Arrastado = dragging, slow (of a walk or voice). Arrastar a cadeira = to drag the chair.",
+      "ex": [
+        [
+          "Não arrasta a cadeira!",
+          "Don't drag the chair!"
+        ],
+        [
+          "Ele fala arrastado.",
+          "He drawls (speaks in a drawn-out way)."
+        ]
+      ]
+    }
+  },
+  "calcular#calculate": {
+    "kind": "verb",
+    "lemma": "calcular",
+    "gloss": "to calculate · to work out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Calcular = to calculate, to work out. Calculado = calculated, deliberate, planned. Calcula! (slang) = just imagine!",
+      "ex": [
+        [
+          "Calculei o preço.",
+          "I worked out the price."
+        ],
+        [
+          "Um gesto calculado.",
+          "A calculated gesture."
+        ]
+      ]
+    }
+  },
+  "deduzir#deduce": {
+    "kind": "verb",
+    "lemma": "deduzir",
+    "gloss": "to deduce · to work out",
+    "verb": {
+      "form": "Irregular in the 3rd person: deduzo, deduz, deduzimos, deduzem.",
+      "use": "Deduzir = to deduce, infer, and (money) to deduct. Deduzido = deduced, worked out step by step.",
+      "ex": [
+        [
+          "Deduzi que ele não vinha.",
+          "I worked out that he wasn't coming."
+        ],
+        [
+          "Pode deduzir do imposto.",
+          "You can deduct it from your tax."
+        ]
+      ]
+    }
   }
 }

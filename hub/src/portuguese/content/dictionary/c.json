@@ -27,12 +27,41 @@
     "gloss": "quiet · silent",
     "info": "From calar, to fall silent. Ficar calado = to keep quiet. Cala a boca! = shut up!"
   },
+  "calça#trousers": {
+    "key": "calça#trousers",
+    "kind": "word",
+    "lemma": "calça",
+    "gloss": "trousers",
+    "info": "The book says 'as calças' (plural); Brazilians today say 'a calça' (singular): uma calça jeans."
+  },
+  "calcular#calculate": {
+    "key": "calcular#calculate",
+    "kind": "verb",
+    "lemma": "calcular",
+    "gloss": "to calculate · to work out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Calcular = to calculate, to work out. Calculado = calculated, deliberate, planned. Calcula! (slang) = just imagine!",
+      "ex": [
+        ["Calculei o preço.","I worked out the price."],
+        ["Um gesto calculado.","A calculated gesture."]
+      ]
+    }
+  },
   "cálculo#scheme": {
     "key": "cálculo#scheme",
     "kind": "word",
     "lemma": "cálculo",
     "gloss": "calculation · scheme · ulterior motive",
     "info": "Cálculo = a calculation, and a scheming motive: he does things por cálculo (out of calculation). Also maths: calculus, and a (kidney) stone."
+  },
+  "calva#bald-patch": {
+    "key": "calva#bald-patch",
+    "kind": "word",
+    "lemma": "calva",
+    "gloss": "bald patch · baldness",
+    "info": "Calvo = bald.",
+    "note": "In speech: 'careca' (bald, a bald head)."
   },
   "cama#bed": {
     "key": "cama#bed",
@@ -118,6 +147,20 @@
     "lemma": "casa",
     "gloss": "house · home"
   },
+  "casaca#tailcoat": {
+    "key": "casaca#tailcoat",
+    "kind": "word",
+    "lemma": "casaca",
+    "gloss": "tailcoat",
+    "info": "A formal coat with tails, worn on grand occasions."
+  },
+  "caseiro#homely": {
+    "key": "caseiro#homely",
+    "kind": "word",
+    "lemma": "caseiro",
+    "gloss": "for the house · home-made · homely",
+    "info": "Veste caseira = clothes for wearing at home. Comida caseira = home cooking. Uma pessoa caseira = a homebody."
+  },
   "casmurro#withdrawn": {
     "key": "casmurro#withdrawn",
     "kind": "word",
@@ -180,6 +223,13 @@
     "lemma": "centro",
     "gloss": "centre · middle"
   },
+  "cerimônia#ceremony": {
+    "key": "cerimônia#ceremony",
+    "kind": "word",
+    "lemma": "cerimônia",
+    "gloss": "ceremony · formality",
+    "info": "De cerimônia = formal. 'Sem cerimônia' = without fuss, make yourself at home."
+  },
   "certidão#certificate": {
     "key": "certidão#certificate",
     "kind": "word",
@@ -193,6 +243,12 @@
     "lemma": "César",
     "gloss": "Julius Caesar",
     "info": "Roman general and dictator."
+  },
+  "cetim#satin": {
+    "key": "cetim#satin",
+    "kind": "word",
+    "lemma": "cetim",
+    "gloss": "satin"
   },
   "chá#tea": {
     "key": "chá#tea",
@@ -224,6 +280,13 @@
       ]
     }
   },
+  "chita#chintz": {
+    "key": "chita#chintz",
+    "kind": "word",
+    "lemma": "chita",
+    "gloss": "chintz (cheap printed cotton)",
+    "info": "A cheap, brightly printed cotton cloth. Still used in Brazil for festa junina decorations."
+  },
   "chorar#cry": {
     "key": "chorar#cry",
     "kind": "verb",
@@ -238,12 +301,34 @@
       ]
     }
   },
+  "chupado#hollow-cheeked": {
+    "key": "chupado#hollow-cheeked",
+    "kind": "word",
+    "lemma": "chupado",
+    "gloss": "hollow-cheeked · gaunt",
+    "info": "From chupar (to suck): 'sucked in', thin in the face.",
+    "note": "Today: 'abatido', 'de cara chupada'."
+  },
   "cidade#city": {
     "key": "cidade#city",
     "kind": "word",
     "lemma": "cidade",
     "gloss": "city · town · (here) the centre of Rio",
     "info": "In the book 'a cidade' often means the centre of Rio, as opposed to the suburbs."
+  },
+  "cinco#five": {
+    "key": "cinco#five",
+    "kind": "common",
+    "lemma": "cinco",
+    "gloss": "five"
+  },
+  "cinquenta#fifty": {
+    "key": "cinquenta#fifty",
+    "kind": "common",
+    "lemma": "cinquenta",
+    "gloss": "fifty",
+    "info": "Written cinqüenta in the book (1899 spelling).",
+    "note": "Spelled 'cinquenta' since 2009 (no ¨)."
   },
   "citar#quote": {
     "key": "citar#quote",
@@ -364,6 +449,12 @@
     "gloss": "since · as · because",
     "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
   },
+  "completo#complete": {
+    "key": "completo#complete",
+    "kind": "word",
+    "lemma": "completo",
+    "gloss": "complete · full"
+  },
   "compreender#understand": {
     "key": "compreender#understand",
     "kind": "verb",
@@ -383,6 +474,12 @@
     "kind": "word",
     "lemma": "concentração",
     "gloss": "concentration · deep thought"
+  },
+  "conclusão#conclusion": {
+    "key": "conclusão#conclusion",
+    "kind": "word",
+    "lemma": "conclusão",
+    "gloss": "conclusion"
   },
   "conhecer#know": {
     "key": "conhecer#know",
@@ -419,6 +516,14 @@
     "kind": "word",
     "lemma": "conselho",
     "gloss": "advice · council"
+  },
+  "consequência#consequence": {
+    "key": "consequência#consequence",
+    "kind": "word",
+    "lemma": "consequência",
+    "gloss": "consequence",
+    "info": "Written conseqüência in the book (1899 spelling).",
+    "note": "Spelled 'consequência' since 2009 (no ¨)."
   },
   "conservar#keep": {
     "key": "conservar#keep",
@@ -548,6 +653,21 @@
       "ex": [
         ["Como correu a prova?","How did the exam go?"],
         ["Ele corre todo dia.","He runs every day."]
+      ]
+    }
+  },
+  "coser#press-against": {
+    "key": "coser#press-against",
+    "kind": "verb",
+    "lemma": "coser (coser-se com / a)",
+    "gloss": "to press yourself (against) · to sew",
+    "note": "Today: 'me encostei na parede', 'me colei na parede'. For sewing Brazilians say 'costurar'.",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Coser = to sew (by hand). Coser-se à parede = to press yourself flat against the wall, as if sewn to it. In speech, sewing is 'costurar'.",
+      "ex": [
+        ["Cosi-me à parede.","I pressed myself against the wall (1899)."],
+        ["Me encostei na parede.","I leaned against the wall (today)."]
       ]
     }
   },

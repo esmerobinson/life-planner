@@ -137,6 +137,20 @@
       ]
     }
   },
+  "passar#go-by": {
+    "key": "passar#go-by",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to go by · to pass",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar = to go past, go by: vi-o passar = I saw him go by. Passar por = to go through, pass by: passo na sua casa (I'll stop by your place).",
+      "ex": [
+        ["Vi o ônibus passar.","I saw the bus go by."],
+        ["Passo aí mais tarde.","I'll drop by later."]
+      ]
+    }
+  },
   "passar#move-on": {
     "key": "passar#move-on",
     "kind": "verb",
@@ -171,6 +185,13 @@
     "kind": "word",
     "lemma": "pássaro",
     "gloss": "bird"
+  },
+  "passo#step": {
+    "key": "passo#step",
+    "kind": "word",
+    "lemma": "passo",
+    "gloss": "step · pace · walk",
+    "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
   },
   "pegar-de-namoro#phrase": {
     "key": "pegar-de-namoro#phrase",
@@ -321,6 +342,12 @@
     "lemma": "personagem",
     "gloss": "character · figure"
   },
+  "pescoço#neck": {
+    "key": "pescoço#neck",
+    "kind": "word",
+    "lemma": "pescoço",
+    "gloss": "neck"
+  },
   "pessoa#person": {
     "key": "pessoa#person",
     "kind": "word",
@@ -449,6 +476,13 @@
     "lemma": "por baixo",
     "gloss": "underneath"
   },
+  "por-dentro#phrase": {
+    "key": "por-dentro#phrase",
+    "kind": "phrase",
+    "lemma": "por dentro",
+    "gloss": "inside · on the inside",
+    "info": "Por dentro = on the inside. Estar por dentro = to be in the know (slang)."
+  },
   "por-graça#phrase": {
     "key": "por-graça#phrase",
     "kind": "phrase",
@@ -511,11 +545,24 @@
     "gloss": "building",
     "note": "Today 'prédio' almost always means a block of flats."
   },
+  "preguiçoso#lazy": {
+    "key": "preguiçoso#lazy",
+    "kind": "word",
+    "lemma": "preguiçoso",
+    "gloss": "lazy · a lazy person",
+    "info": "From preguiça (laziness; also the sloth, the animal)."
+  },
   "preliminar#preliminary": {
     "key": "preliminar#preliminary",
     "kind": "word",
     "lemma": "preliminar",
     "gloss": "preliminary · groundwork"
+  },
+  "premissa#premise": {
+    "key": "premissa#premise",
+    "kind": "word",
+    "lemma": "premissa",
+    "gloss": "premise"
   },
   "presidir#preside": {
     "key": "presidir#preside",
@@ -531,6 +578,19 @@
       ]
     }
   },
+  "presilha#trouser-strap": {
+    "key": "presilha#trouser-strap",
+    "kind": "word",
+    "lemma": "presilha",
+    "gloss": "trouser strap · loop · clip",
+    "info": "A strap or loop that holds something taut. Here, straps under the shoe that kept trousers stretched tight, a fashion of the early 1800s. Today a presilha is a hair clip or a belt loop."
+  },
+  "preto#black": {
+    "key": "preto#black",
+    "kind": "word",
+    "lemma": "preto",
+    "gloss": "black"
+  },
   "prima#cousin": {
     "key": "prima#cousin",
     "kind": "word",
@@ -544,6 +604,13 @@
     "lemma": "principal",
     "gloss": "main"
   },
+  "princípio#beginning": {
+    "key": "princípio#beginning",
+    "kind": "word",
+    "lemma": "princípio",
+    "gloss": "beginning · principle",
+    "info": "Um princípio de calva = the start of a bald patch. No princípio = in the beginning. Also 'principle': um homem de princípios."
+  },
   "proferir#utter": {
     "key": "proferir#utter",
     "kind": "verb",
@@ -555,6 +622,20 @@
       "ex": [
         ["Ouvi alguém falar meu nome.","I heard someone say my name (everyday)."],
         ["O juiz proferiu a sentença.","The judge passed sentence."]
+      ]
+    }
+  },
+  "prolongar#prolong": {
+    "key": "prolongar#prolong",
+    "kind": "verb",
+    "lemma": "prolongar",
+    "gloss": "to prolong · to make longer",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (prolonguei).",
+      "use": "Prolongar = to make longer, extend. Prolongado = long, extended.",
+      "ex": [
+        ["Não quero prolongar a conversa.","I don't want to drag out the conversation."],
+        ["O prazo foi prolongado.","The deadline was extended."]
       ]
     }
   },

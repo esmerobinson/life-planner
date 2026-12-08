@@ -136,6 +136,12 @@
       ]
     }
   },
+  "aço#steel": {
+    "key": "aço#steel",
+    "kind": "word",
+    "lemma": "aço",
+    "gloss": "steel"
+  },
   "acordar#wake": {
     "key": "acordar#wake",
     "kind": "verb",
@@ -552,11 +558,31 @@
     "lemma": "aqui",
     "gloss": "here"
   },
+  "arco#hoop": {
+    "key": "arco#hoop",
+    "kind": "word",
+    "lemma": "arco",
+    "gloss": "hoop · arch · bow"
+  },
   "árido#arid": {
     "key": "árido#arid",
     "kind": "word",
     "lemma": "árido",
     "gloss": "arid · dry and dull"
+  },
+  "arrastar#drag": {
+    "key": "arrastar#drag",
+    "kind": "verb",
+    "lemma": "arrastar",
+    "gloss": "to drag",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arrastar = to drag, pull along the ground. Arrastado = dragging, slow (of a walk or voice). Arrastar a cadeira = to drag the chair.",
+      "ex": [
+        ["Não arrasta a cadeira!","Don't drag the chair!"],
+        ["Ele fala arrastado.","He drawls (speaks in a drawn-out way)."]
+      ]
+    }
   },
   "as#the": {
     "key": "as#the",

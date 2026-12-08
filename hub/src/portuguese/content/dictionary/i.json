@@ -38,6 +38,20 @@
     "gloss": "imagination · fancy",
     "info": "São imaginações = they're just fancies, things you've imagined."
   },
+  "imobilizar#hold-stiff": {
+    "key": "imobilizar#hold-stiff",
+    "kind": "verb",
+    "lemma": "imobilizar",
+    "gloss": "to hold still · to immobilize",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Imobilizar = to make something unable to move: imobilizar o braço (put the arm in a sling / splint).",
+      "ex": [
+        ["O médico imobilizou o braço dele.","The doctor immobilized his arm."],
+        ["A gravata imobilizava o pescoço.","The tie held his neck stiff."]
+      ]
+    }
+  },
   "império#empire": {
     "key": "império#empire",
     "kind": "word",
@@ -104,6 +118,13 @@
     "kind": "word",
     "lemma": "interior",
     "gloss": "inner · indoor"
+  },
+  "interior#inside": {
+    "key": "interior#inside",
+    "kind": "word",
+    "lemma": "interior",
+    "gloss": "inside · the back (of a house) · the interior",
+    "info": "O interior da casa = the inner part of the house, away from the street. O interior also means the countryside, inland Brazil."
   },
   "interno#inside": {
     "key": "interno#inside",

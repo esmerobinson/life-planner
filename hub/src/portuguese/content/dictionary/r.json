@@ -180,6 +180,21 @@
       ]
     }
   },
+  "rio-de-janeiro#phrase": {
+    "key": "rio-de-janeiro#phrase",
+    "kind": "phrase",
+    "lemma": "Rio de Janeiro",
+    "gloss": "Rio de Janeiro",
+    "info": "'January River': the Portuguese reached the bay in January 1502. Capital of Brazil until 1960."
+  },
+  "rodaque#frock-coat": {
+    "key": "rodaque#frock-coat",
+    "kind": "word",
+    "lemma": "rodaque",
+    "gloss": "frock coat (a man's long coat)",
+    "info": "A kind of man's coat of the time, long and fitted.",
+    "note": "Gone from use, like the coat itself."
+  },
   "rosto#face": {
     "key": "rosto#face",
     "kind": "word",

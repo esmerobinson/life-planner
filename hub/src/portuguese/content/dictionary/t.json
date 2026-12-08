@@ -194,6 +194,21 @@
       ]
     }
   },
+  "trazer#wear": {
+    "key": "trazer#wear",
+    "kind": "verb",
+    "lemma": "trazer",
+    "gloss": "to wear · to bring · to carry",
+    "verb": {
+      "form": "Irregular: trago, traz, trazemos, trazem; past trouxe; future trarei.",
+      "use": "Trazer = to bring: traz um vinho! (bring some wine!). In 1899 it also meant to wear, have on: trazia as calças curtas = he wore his trousers short. Today for clothes: usar, vestir.",
+      "ex": [
+        ["Traz uma sobremesa!","Bring a dessert!"],
+        ["Ela trazia um vestido azul.","She was wearing a blue dress (literary)."],
+        ["Ele usa calça curta.","He wears his trousers short (today)."]
+      ]
+    }
+  },
   "trem#train": {
     "key": "trem#train",
     "kind": "word",

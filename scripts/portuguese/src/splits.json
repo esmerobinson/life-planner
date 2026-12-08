@@ -68,6 +68,10 @@
     "hábito#appearance",
     "hábito#habit"
   ],
+  "interior": [
+    "interior#inner",
+    "interior#inside"
+  ],
   "ir": [
     "ir#go",
     "ir#was-going-to"
@@ -96,6 +100,7 @@
   ],
   "passar": [
     "passar#go-beyond",
+    "passar#go-by",
     "passar#move-on",
     "passar#spend"
   ],

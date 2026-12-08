@@ -109,6 +109,19 @@
     "lemma": "grande",
     "gloss": "large · big"
   },
+  "gravata-de-mola#phrase": {
+    "key": "gravata-de-mola#phrase",
+    "kind": "phrase",
+    "lemma": "gravata de mola",
+    "gloss": "clip-on tie (with a spring)",
+    "info": "Mola = spring. A ready-made tie held by a spring clip."
+  },
+  "gravata#tie": {
+    "key": "gravata#tie",
+    "kind": "word",
+    "lemma": "gravata",
+    "gloss": "tie (necktie)"
+  },
   "grinalda#garland": {
     "key": "grinalda#garland",
     "kind": "word",

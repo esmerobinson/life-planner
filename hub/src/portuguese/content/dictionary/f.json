@@ -124,6 +124,13 @@
       ]
     }
   },
+  "feição#air": {
+    "key": "feição#air",
+    "kind": "word",
+    "lemma": "feição",
+    "gloss": "air · look · feature",
+    "info": "Dar feição monumental = to give a monumental air. As feições = facial features."
+  },
   "feio#ugly": {
     "key": "feio#ugly",
     "kind": "word",
@@ -212,6 +219,12 @@
     "lemma": "força",
     "gloss": "strength · force",
     "info": "As forças = your strength, energy. 'Força!' = Come on, you can do it!"
+  },
+  "frase#sentence": {
+    "key": "frase#sentence",
+    "kind": "word",
+    "lemma": "frase",
+    "gloss": "sentence · phrase"
   },
   "frequência#frequency": {
     "key": "frequência#frequency",
