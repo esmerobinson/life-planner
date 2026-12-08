@@ -103,6 +103,14 @@ split a sentence. "para" numbers are the paragraph position in the EPUB-derived 
 | XII | - | variant (both 1899 transcriptions agree) | `não estabelecemos logo` | `não restabelecemos logo` | https://pt.wikisource.org/wiki/Dom_Casmurro/XII ; https://www.gutenberg.org/ebooks/55752 |
 | XII | - | variant (both 1899 transcriptions agree) | `a comoção que me davam` | `a emoção que me davam` | https://pt.wikisource.org/wiki/Dom_Casmurro/XII ; https://www.gutenberg.org/ebooks/55752 |
 | IX | - | variant (both 1899 transcriptions agree) | `e do dó fez-se ré` | `e o dó fez-se ré` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
+| VII | 1 | case | `Minha Mãe` | `Minha mãe` | https://pt.wikisource.org/wiki/Dom_Casmurro/VII ; https://www.gutenberg.org/ebooks/55752 |
+| VII | 2 | typo | `touca branca de folhas` | `touca branca de folhos` | https://pt.wikisource.org/wiki/Dom_Casmurro/VII ; https://www.gutenberg.org/ebooks/55752 |
+| VIII | 1 | case | `é só um Capítulo` | `é só um capítulo` | https://pt.wikisource.org/wiki/Dom_Casmurro/VIII ; https://www.gutenberg.org/ebooks/55752 |
+| IX | 3 | typo | `As vezes` | `Às vezes` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
+| IX | 8 | punct | `E depois, de beber` | `E, depois de beber` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
+| IX | 9 | punct | `os outros, e acaso … com o céu,--compôs` | `os outros,--e acaso … com o céu--compôs` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
+| IX | 10 | punct | `escutai-a emendai-a` | `escutai-a, emendai-a` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
+| IX | 17 | punct | `evitado com efeito, há` | `evitado. Com efeito, há` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
 
 Notes on specific rows:
 - XIV: the two names carved on the wall (BENTO / CAPITOLINA) were missing from the EPUB. Restored as one paragraph, `BENTO CAPITOLINA`, so chapter XIV now has one more paragraph than before.
