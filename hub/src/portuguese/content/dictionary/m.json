@@ -61,6 +61,13 @@
     "gloss": "hardly · barely",
     "info": "Mal + verb or number = hardly, barely: mal tem quinze anos = he's barely fifteen. Mal cheguei, ele saiu = I'd hardly arrived when he left."
   },
+  "maneira#manner": {
+    "key": "maneira#manner",
+    "kind": "word",
+    "lemma": "maneira",
+    "gloss": "manner · way",
+    "info": "De maneira que = so that. Maneiro (slang, Rio) = cool."
+  },
   "mano#brother": {
     "key": "mano#brother",
     "kind": "word",
@@ -68,6 +75,13 @@
     "gloss": "brother · sister",
     "info": "A fond family word between grown-up brothers and sisters: mano Cosme, mana Glória.",
     "note": "Today in São Paulo slang 'mano' = bro, dude: E aí, mano?"
+  },
+  "manual#manual": {
+    "key": "manual#manual",
+    "kind": "word",
+    "lemma": "manual",
+    "gloss": "manual · handbook",
+    "info": "Here a handbook of homeopathy, the guide that homeopaths travelled with."
   },
   "mas#but": {
     "key": "mas#but",
@@ -107,6 +121,12 @@
     "lemma": "medalhão",
     "gloss": "medallion (a round portrait)"
   },
+  "médico#doctor": {
+    "key": "médico#doctor",
+    "kind": "word",
+    "lemma": "médico",
+    "gloss": "doctor (medical)"
+  },
   "melhor#better": {
     "key": "melhor#better",
     "kind": "word",
@@ -125,6 +145,20 @@
     "kind": "common",
     "lemma": "menos",
     "gloss": "less · fewer"
+  },
+  "mentir#lie": {
+    "key": "mentir#lie",
+    "kind": "verb",
+    "lemma": "mentir",
+    "gloss": "to lie (tell a lie)",
+    "verb": {
+      "form": "Irregular in the eu form: minto, mente, mentimos, mentem.",
+      "use": "Mentir = to tell a lie. Mentira = a lie; Mentira! = No way! (surprise).",
+      "ex": [
+        ["Não minta pra mim.","Don't lie to me."],
+        ["Ele mentiu sobre a idade.","He lied about his age."]
+      ]
+    }
   },
   "mês#month": {
     "key": "mês#month",
@@ -307,11 +341,31 @@
       ]
     }
   },
+  "morrer#die": {
+    "key": "morrer#die",
+    "kind": "verb",
+    "lemma": "morrer",
+    "gloss": "to die",
+    "verb": {
+      "form": "Regular -er verb; participles morrido and morto.",
+      "use": "Morrer = to die. Morrer de = to die of (and, in speech, 'to be dying of'): morrer de fome, de rir, de saudade.",
+      "ex": [
+        ["Meu avô morreu ano passado.","My grandfather died last year."],
+        ["Tô morrendo de fome!","I'm starving!"]
+      ]
+    }
+  },
   "motivo#reason": {
     "key": "motivo#reason",
     "kind": "word",
     "lemma": "motivo",
     "gloss": "reason · motive"
+  },
+  "movimento#movement": {
+    "key": "movimento#movement",
+    "kind": "word",
+    "lemma": "movimento",
+    "gloss": "movement"
   },
   "muita-vez#phrase": {
     "key": "muita-vez#phrase",
@@ -319,6 +373,13 @@
     "lemma": "muita vez",
     "gloss": "often",
     "note": "Today: 'muitas vezes'."
+  },
+  "muito-e-muito#phrase": {
+    "key": "muito-e-muito#phrase",
+    "kind": "phrase",
+    "lemma": "muito e muito",
+    "gloss": "a great deal · a lot",
+    "info": "The repetition stresses it: estudar muito e muito = study and study."
   },
   "muito#many": {
     "key": "muito#many",

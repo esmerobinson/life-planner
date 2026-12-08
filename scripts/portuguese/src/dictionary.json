@@ -3679,7 +3679,7 @@
     "kind": "word",
     "lemma": "vez",
     "gloss": "time (occasion)",
-    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes."
+    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes. 'Muita vez' (1899) = often; today 'muitas vezes'."
   },
   "leitura#reading": {
     "kind": "word",
@@ -6861,5 +6861,1733 @@
         ]
       ]
     }
+  },
+  "naquele#in-that": {
+    "kind": "common",
+    "lemma": "naquele / naquela = em + aquele / aquela",
+    "gloss": "in that · at that",
+    "info": "Naquele passo = at that pace. Naquela maneira = in that way."
+  },
+  "nesta#in-this": {
+    "kind": "common",
+    "lemma": "nesta = em + esta",
+    "gloss": "in this (f.)"
+  },
+  "ali#there": {
+    "kind": "common",
+    "lemma": "ali",
+    "gloss": "there",
+    "info": "Ali = there (a place you can point to). Aí = there near you; lá = over there, far."
+  },
+  "acabar-de#have-just": {
+    "kind": "common",
+    "lemma": "acabar de",
+    "gloss": "to have just (done)",
+    "info": "Acabar de + infinitive = to have just done: acabei de chegar = I've just arrived. Acabava de nascer = had just been born."
+  },
+  "nenhum#no": {
+    "kind": "common",
+    "lemma": "nenhum / nenhuma",
+    "gloss": "no · not any · none",
+    "info": "Não… nenhum = not any: não quis nenhuma remuneração = he didn't want any payment."
+  },
+  "quem#who": {
+    "kind": "common",
+    "lemma": "quem",
+    "gloss": "who · whoever"
+  },
+  "aonde#where-to": {
+    "kind": "common",
+    "lemma": "aonde",
+    "gloss": "where (to)",
+    "info": "Aonde = to where, with verbs of movement: vá aonde quiser = go wherever you like. In speech Brazilians often use 'onde' for both."
+  },
+  "conosco#with-us": {
+    "kind": "common",
+    "lemma": "conosco",
+    "gloss": "with us",
+    "info": "Com + nós joined. In speech also 'com a gente'."
+  },
+  "dali#from-there": {
+    "kind": "common",
+    "lemma": "dali = de + ali",
+    "gloss": "from there · from then",
+    "info": "Dali a duas semanas = two weeks later (from then)."
+  },
+  "dele#of-him": {
+    "kind": "common",
+    "lemma": "dele = de + ele",
+    "gloss": "of him · his",
+    "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
+  },
+  "dela#from-her": {
+    "kind": "common",
+    "lemma": "dela = de + ela",
+    "gloss": "of her · from her · hers",
+    "info": "Despedir-se dela = to say goodbye to her. O livro dela = her book."
+  },
+  "certo#certain": {
+    "kind": "common",
+    "lemma": "certo",
+    "gloss": "a certain · some · right",
+    "info": "Before a noun: a certain, some (certa autoridade = a certain authority). After a noun or alone: right, correct (está certo = that's right)."
+  },
+  "antes#rather": {
+    "kind": "common",
+    "lemma": "antes (antes… que)",
+    "gloss": "rather (than)",
+    "info": "Antes… que… = rather… than…: vinham antes do cálculo que da índole = they came from calculation rather than from his nature."
+  },
+  "abaixo#below": {
+    "kind": "common",
+    "lemma": "abaixo",
+    "gloss": "below · under · down",
+    "info": "Abaixo de = below, under. Abaixo! = down with…!"
+  },
+  "acima#above": {
+    "kind": "common",
+    "lemma": "acima",
+    "gloss": "above · over · up",
+    "info": "Acima de = above. Acima de tudo = above all."
+  },
+  "rígido#stiff": {
+    "kind": "word",
+    "lemma": "rígido",
+    "gloss": "stiff · rigid · strict"
+  },
+  "acionado#gesture": {
+    "kind": "word",
+    "lemma": "acionado",
+    "gloss": "gesture · gesticulation",
+    "info": "An old noun: the gestures and movements of someone speaking or acting. Today 'acionado' is only the participle of acionar (to set off, to call in): acionar a polícia.",
+    "note": "Gone in this sense. Today: 'gestos', 'gesticulação'."
+  },
+  "rápido#quick": {
+    "kind": "word",
+    "lemma": "rápido",
+    "gloss": "quick · fast"
+  },
+  "lépido#nimble": {
+    "kind": "word",
+    "lemma": "lépido",
+    "gloss": "nimble · brisk",
+    "note": "Literary. Today: 'ágil', 'esperto'."
+  },
+  "movimento#movement": {
+    "kind": "word",
+    "lemma": "movimento",
+    "gloss": "movement"
+  },
+  "natural#natural": {
+    "kind": "word",
+    "lemma": "natural",
+    "gloss": "natural"
+  },
+  "maneira#manner": {
+    "kind": "word",
+    "lemma": "maneira",
+    "gloss": "manner · way",
+    "info": "De maneira que = so that. Maneiro (slang, Rio) = cool."
+  },
+  "outrossim#likewise": {
+    "kind": "word",
+    "lemma": "outrossim",
+    "gloss": "likewise · also · moreover",
+    "note": "Very formal today, mostly in legal writing. Everyday: 'também', 'além disso'."
+  },
+  "largo#broadly": {
+    "kind": "word",
+    "lemma": "largo",
+    "gloss": "broad · broadly · wide",
+    "info": "Rir largo = to laugh broadly, heartily. Careful: largo means wide, not 'large' (large = grande)."
+  },
+  "preciso#necessary": {
+    "kind": "word",
+    "lemma": "preciso",
+    "gloss": "necessary · precise",
+    "info": "Se era preciso = if necessary, if need be. É preciso + infinitive = it's necessary to. Also from precisar: preciso de ajuda = I need help."
+  },
+  "riso#laugh": {
+    "kind": "word",
+    "lemma": "riso",
+    "gloss": "laugh · laughter",
+    "info": "From rir. Today also 'risada': dar risada = to laugh."
+  },
+  "vontade#will": {
+    "kind": "word",
+    "lemma": "vontade",
+    "gloss": "will · wish · desire",
+    "info": "Sem vontade = without (real) wish, half-hearted. Ter vontade de = to feel like: tenho vontade de chorar. Fique à vontade = make yourself at home."
+  },
+  "comunicativo#infectious": {
+    "kind": "word",
+    "lemma": "comunicativo",
+    "gloss": "infectious · communicative",
+    "info": "Um riso comunicativo = a laugh that spreads to others. Of a person: chatty, outgoing."
+  },
+  "bochecha#cheek": {
+    "kind": "word",
+    "lemma": "bochecha",
+    "gloss": "cheek (of the face)"
+  },
+  "dente#tooth": {
+    "kind": "word",
+    "lemma": "dente",
+    "gloss": "tooth"
+  },
+  "cara#face": {
+    "kind": "word",
+    "lemma": "cara",
+    "gloss": "face",
+    "info": "A cara = the face. In Brazilian slang 'o cara' = the guy, and 'cara!' = man!, dude!"
+  },
+  "lance#moment": {
+    "kind": "word",
+    "lemma": "lance",
+    "gloss": "moment · turn of events · move",
+    "info": "Nos lances graves = at serious moments. Today in slang 'lance' = a thing, a situation: qual é o lance? = what's the deal?"
+  },
+  "grave#serious": {
+    "kind": "word",
+    "lemma": "grave",
+    "gloss": "serious · grave",
+    "info": "Gravíssimo = extremely serious: the -íssimo superlative."
+  },
+  "agregado#dependant": {
+    "kind": "word",
+    "lemma": "agregado",
+    "gloss": "agregado (a family dependant)",
+    "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
+    "note": "Today 'agregado' is a family member by marriage or a hanger-on: 'o namorado dela é o agregado da casa'."
+  },
+  "fazenda#estate": {
+    "kind": "word",
+    "lemma": "fazenda",
+    "gloss": "estate · farm · plantation",
+    "info": "A large country estate, worked in 1850s Brazil by enslaved people. Fazenda also means fabric (cloth) and the Treasury (Ministério da Fazenda)."
+  },
+  "médico#doctor": {
+    "kind": "word",
+    "lemma": "médico",
+    "gloss": "doctor (medical)"
+  },
+  "homeopata#homeopathic": {
+    "kind": "word",
+    "lemma": "homeopata",
+    "gloss": "homeopath · homeopathic",
+    "info": "Someone who practises homeopathy, a medical system invented in Germany around 1800, new and fashionable in 1850s Brazil."
+  },
+  "manual#manual": {
+    "kind": "word",
+    "lemma": "manual",
+    "gloss": "manual · handbook",
+    "info": "Here a handbook of homeopathy, the guide that homeopaths travelled with."
+  },
+  "botica#medicine-chest": {
+    "kind": "word",
+    "lemma": "botica",
+    "gloss": "medicine chest · chemist's shop",
+    "info": "A box of medicines; also an old word for a pharmacy.",
+    "note": "Today: 'farmácia', 'kit de remédios'."
+  },
+  "andaço#outbreak": {
+    "kind": "word",
+    "lemma": "andaço",
+    "gloss": "outbreak (of illness)",
+    "info": "A short, mild epidemic that goes around.",
+    "note": "Popular and rare today; Brazilians say 'surto' (outbreak) or 'tá dando uma virose por aí' (there's a bug going around)."
+  },
+  "febre#fever": {
+    "kind": "word",
+    "lemma": "febre",
+    "gloss": "fever"
+  },
+  "feitor#overseer": {
+    "kind": "word",
+    "lemma": "feitor",
+    "gloss": "overseer (of an estate)",
+    "info": "The man who ran the work on an estate and controlled the enslaved workers."
+  },
+  "escravo#enslaved-person": {
+    "kind": "word",
+    "lemma": "escravo / escrava",
+    "gloss": "enslaved person · slave",
+    "info": "Brazil was the last country in the Americas to abolish slavery, on 13 May 1888 (the Lei Áurea). In 1857 the narrator's family owned enslaved people.",
+    "note": "Historians and the press today often say 'escravizado / escravizada' (enslaved), to stress that it was done to people."
+  },
+  "ordenado#wage": {
+    "kind": "word",
+    "lemma": "ordenado",
+    "gloss": "wage · salary",
+    "note": "Today: 'salário'."
+  },
+  "justo#right": {
+    "kind": "word",
+    "lemma": "justo",
+    "gloss": "right · fair · just",
+    "info": "Era justo = it was right, only fair. Also 'tight' (of clothes): a calça está justa."
+  },
+  "saúde#health": {
+    "kind": "word",
+    "lemma": "saúde",
+    "gloss": "health",
+    "info": "Saúde! = Bless you! (after a sneeze) and Cheers!"
+  },
+  "pobre#poor": {
+    "kind": "word",
+    "lemma": "pobre",
+    "gloss": "poor · a poor person",
+    "info": "O pobre = the poor man. Before a noun: pobre homem = poor (unfortunate) man."
+  },
+  "parte#place": {
+    "kind": "word",
+    "lemma": "parte",
+    "gloss": "place · part",
+    "info": "Outras partes = other places. Em toda parte = everywhere."
+  },
+  "comida#food": {
+    "kind": "word",
+    "lemma": "comida",
+    "gloss": "food · meals",
+    "info": "Casa e comida = board and lodging."
+  },
+  "estipêndio#pay": {
+    "kind": "word",
+    "lemma": "estipêndio",
+    "gloss": "pay · stipend",
+    "note": "Very formal. Today: 'salário', 'pagamento'."
+  },
+  "salvo#except": {
+    "kind": "word",
+    "lemma": "salvo",
+    "gloss": "except · safe",
+    "info": "Salvo = except (formal): salvo engano = unless I'm mistaken. Also 'safe': são e salvo = safe and sound."
+  },
+  "festa#holiday": {
+    "kind": "word",
+    "lemma": "festa",
+    "gloss": "holiday · party · celebration",
+    "info": "Por festas = at the holidays (Christmas and New Year), when gifts were given. Boas festas! = Happy holidays! Today a festa is mostly a party."
+  },
+  "deputado#deputy": {
+    "kind": "word",
+    "lemma": "deputado",
+    "gloss": "deputy (member of parliament)"
+  },
+  "quarto#room": {
+    "kind": "word",
+    "lemma": "quarto",
+    "gloss": "room · bedroom",
+    "info": "Quarto = bedroom. Also 'quarter' (um quarto = a quarter)."
+  },
+  "chácara#grounds": {
+    "kind": "word",
+    "lemma": "chácara",
+    "gloss": "grounds · garden · small country property",
+    "info": "In 1850s Rio, a house with a large garden and outbuildings. Ao fundo da chácara = at the back of the grounds."
+  },
+  "escravatura#slaves": {
+    "kind": "word",
+    "lemma": "escravatura",
+    "gloss": "the enslaved people (of a household) · slavery",
+    "info": "Here 'a nossa escravatura' = the people the family held in slavery on the estate. Escravatura also means the system of slavery: a abolição da escravatura."
+  },
+  "propaganda#promotion": {
+    "kind": "word",
+    "lemma": "propaganda",
+    "gloss": "promotion · spreading (of an idea)",
+    "info": "In 1899 propaganda = spreading a cause. Today in Brazil propaganda is everyday for 'an advert': vi uma propaganda na TV."
+  },
+  "novo#new": {
+    "kind": "word",
+    "lemma": "novo",
+    "gloss": "new · young"
+  },
+  "escola#school": {
+    "kind": "word",
+    "lemma": "escola",
+    "gloss": "school · school of thought",
+    "info": "A nova escola = the new school of medicine, homeopathy."
+  },
+  "consciência#conscience": {
+    "kind": "word",
+    "lemma": "consciência",
+    "gloss": "conscience · awareness"
+  },
+  "doente#patient": {
+    "kind": "word",
+    "lemma": "doente",
+    "gloss": "sick person · patient · ill",
+    "info": "Doente = ill, and as a noun a sick person, a patient."
+  },
+  "acertado#right": {
+    "kind": "word",
+    "lemma": "acertado",
+    "gloss": "right · wise · correct",
+    "info": "O mais acertado = the most correct thing (to say). From acertar, to get right."
+  },
+  "remédio#medicine": {
+    "kind": "word",
+    "lemma": "remédio",
+    "gloss": "medicine · remedy",
+    "info": "Remédio = medicine, pills. Não tem remédio = there's nothing to be done."
+  },
+  "charlatão#charlatan": {
+    "kind": "word",
+    "lemma": "charlatão",
+    "gloss": "charlatan · quack"
+  },
+  "procedimento#conduct": {
+    "kind": "word",
+    "lemma": "procedimento",
+    "gloss": "conduct · behaviour · procedure",
+    "info": "Today mostly 'procedure' (um procedimento médico)."
+  },
+  "digno#worthy": {
+    "kind": "word",
+    "lemma": "digno",
+    "gloss": "worthy · decent · dignified"
+  },
+  "homeopatia#homeopathy": {
+    "kind": "word",
+    "lemma": "homeopatia",
+    "gloss": "homeopathy"
+  },
+  "dom#gift": {
+    "kind": "word",
+    "lemma": "dom",
+    "gloss": "gift · talent",
+    "info": "Ter o dom de = to have a gift for. Different from Dom, the title."
+  },
+  "dor#grief": {
+    "kind": "word",
+    "lemma": "dor",
+    "gloss": "grief · pain",
+    "info": "Dor = pain (dor de cabeça = headache) and grief, sorrow."
+  },
+  "enorme#enormous": {
+    "kind": "word",
+    "lemma": "enorme",
+    "gloss": "enormous · huge"
+  },
+  "grato#grateful": {
+    "kind": "word",
+    "lemma": "grato",
+    "gloss": "grateful",
+    "info": "Formal; in speech 'agradecido'. Ficar grato a alguém = to be grateful to someone."
+  },
+  "sétimo#seventh": {
+    "kind": "word",
+    "lemma": "sétimo",
+    "gloss": "seventh",
+    "info": "Ao sétimo dia = on the seventh day: the missa de sétimo dia, a mass seven days after a death, still a custom in Brazil."
+  },
+  "legado#legacy": {
+    "kind": "word",
+    "lemma": "legado",
+    "gloss": "legacy · bequest"
+  },
+  "testamento#will": {
+    "kind": "word",
+    "lemma": "testamento",
+    "gloss": "will (testament)"
+  },
+  "apólice#bond": {
+    "kind": "word",
+    "lemma": "apólice",
+    "gloss": "bond · (insurance) policy",
+    "info": "Here a government bond (apólice da dívida pública) that paid interest: a common bequest. Today mostly an insurance policy: apólice de seguro."
+  },
+  "louvor#praise": {
+    "kind": "word",
+    "lemma": "louvor",
+    "gloss": "praise"
+  },
+  "autoridade#authority": {
+    "kind": "word",
+    "lemma": "autoridade",
+    "gloss": "authority"
+  },
+  "audiência#hearing": {
+    "kind": "word",
+    "lemma": "audiência",
+    "gloss": "hearing · audience",
+    "info": "Certa audiência = people listened to him. Today also a court hearing, and TV ratings."
+  },
+  "ótimo#excellent": {
+    "kind": "word",
+    "lemma": "ótimo",
+    "gloss": "excellent · great",
+    "info": "The irregular superlative of bom (good). Ótimo! = Great! Everyday Brazilian."
+  },
+  "subalterno#servile": {
+    "kind": "word",
+    "lemma": "subalterno",
+    "gloss": "servile · subordinate · inferior"
+  },
+  "cortesia#courtesy": {
+    "kind": "word",
+    "lemma": "cortesia",
+    "gloss": "courtesy · polite act",
+    "info": "De cortesia = free, on the house."
+  },
+  "índole#nature": {
+    "kind": "word",
+    "lemma": "índole",
+    "gloss": "nature · character",
+    "info": "Your natural character: uma pessoa de boa índole = a good-natured person."
+  },
+  "roupa#clothes": {
+    "kind": "word",
+    "lemma": "roupa",
+    "gloss": "clothes · clothing",
+    "info": "A roupa (singular) = clothes. Roupa suja = dirty laundry."
+  },
+  "depressa#quickly": {
+    "kind": "word",
+    "lemma": "depressa",
+    "gloss": "quickly · fast",
+    "info": "Depressa! = Hurry up! Today also 'rápido'."
+  },
+  "vestido#clothes": {
+    "kind": "word",
+    "lemma": "vestido",
+    "gloss": "clothes · suit (of clothes)",
+    "info": "In 1899 'vestido' could mean any garment or a man's suit.",
+    "note": "Today 'vestido' means a woman's dress. For clothes in general: 'roupa'."
+  },
+  "liso#smooth": {
+    "kind": "word",
+    "lemma": "liso",
+    "gloss": "smooth · plain · straight (hair)",
+    "info": "Cabelo liso = straight hair. In slang 'estar liso' = to be broke."
+  },
+  "elegância#elegance": {
+    "kind": "word",
+    "lemma": "elegância",
+    "gloss": "elegance"
+  },
+  "serão#evening": {
+    "kind": "word",
+    "lemma": "serão",
+    "gloss": "evening gathering · the evening hours",
+    "info": "The time after dinner when the family sat together talking, reading, playing cards.",
+    "note": "Old in this sense. Today 'fazer serão' = to work late."
+  },
+  "sobremesa#dessert": {
+    "kind": "word",
+    "lemma": "sobremesa",
+    "gloss": "dessert"
+  },
+  "fenômeno#phenomenon": {
+    "kind": "word",
+    "lemma": "fenômeno",
+    "gloss": "phenomenon",
+    "info": "Brazil writes fenômeno (circumflex); Portugal writes fenómeno."
+  },
+  "efeito#effect": {
+    "kind": "word",
+    "lemma": "efeito",
+    "gloss": "effect"
+  },
+  "calor#heat": {
+    "kind": "word",
+    "lemma": "calor",
+    "gloss": "heat",
+    "info": "Que calor! = It's so hot! Estou com calor = I'm hot."
+  },
+  "frio#cold": {
+    "kind": "word",
+    "lemma": "frio",
+    "gloss": "cold",
+    "info": "Estou com frio = I'm cold."
+  },
+  "polo#pole": {
+    "kind": "word",
+    "lemma": "polo",
+    "gloss": "pole (North / South)",
+    "info": "Written pólo in the book.",
+    "note": "Spelled 'polo' since 2009 (the accent was dropped)."
+  },
+  "cheio#full": {
+    "kind": "word",
+    "lemma": "cheio",
+    "gloss": "full",
+    "info": "Cheio de = full of. In slang 'estar cheio' = to be fed up: tô cheio disso!"
+  },
+  "religioso#religious": {
+    "kind": "word",
+    "lemma": "religioso",
+    "gloss": "religious"
+  },
+  "devido#proper": {
+    "kind": "word",
+    "lemma": "devido",
+    "gloss": "proper · due",
+    "info": "No devido lugar = in its proper place. Devido a = due to, because of."
+  },
+  "lugar#place": {
+    "kind": "word",
+    "lemma": "lugar",
+    "gloss": "place · seat"
+  },
+  "cobre#coin": {
+    "kind": "word",
+    "lemma": "cobre",
+    "gloss": "copper · (os cobres) coppers, small change",
+    "info": "Os cobres = copper coins, a little money.",
+    "note": "Today: 'uns trocados' (some change) or 'uma grana' (slang, money)."
+  },
+  "advogado#lawyer": {
+    "kind": "word",
+    "lemma": "advogado",
+    "gloss": "lawyer"
+  },
+  "cópia#copying": {
+    "kind": "word",
+    "lemma": "cópia",
+    "gloss": "copying · copy",
+    "info": "A cópia de papéis = the copying of documents, by hand, before typewriters."
+  },
+  "autos#court-records": {
+    "kind": "word",
+    "lemma": "autos",
+    "gloss": "court records · case files",
+    "info": "Os autos = the papers of a court case. Also autos = cars (short for automóveis), a later meaning."
+  },
+  "itaguaí#itaguai": {
+    "kind": "name",
+    "lemma": "Itaguaí",
+    "gloss": "Itaguaí",
+    "info": "A town in Rio de Janeiro state, west of the city, then an area of large estates."
+  },
+  "europa#europe": {
+    "kind": "name",
+    "lemma": "Europa",
+    "gloss": "Europe"
+  },
+  "lisboa#lisbon": {
+    "kind": "name",
+    "lemma": "Lisboa",
+    "gloss": "Lisbon"
+  },
+  "robespierre#robespierre": {
+    "kind": "name",
+    "lemma": "Robespierre",
+    "gloss": "Robespierre",
+    "info": "Maximilien Robespierre, a leader of the French Revolution: a favourite topic for after-dinner talk."
+  },
+  "nem-sempre#phrase": {
+    "kind": "phrase",
+    "lemma": "nem sempre",
+    "gloss": "not always"
+  },
+  "a-tal-ponto#phrase": {
+    "kind": "phrase",
+    "lemma": "a tal ponto (que)",
+    "gloss": "so much (that) · to such a point (that)",
+    "info": "A tal ponto que = so much that. Here the 'que' is left out, as 1899 writing sometimes did."
+  },
+  "todo-o-mundo#phrase": {
+    "kind": "phrase",
+    "lemma": "todo o mundo",
+    "gloss": "the whole world · everybody",
+    "info": "Here: the whole world. Brazilians say 'todo mundo' (without o) for 'everybody'."
+  },
+  "casa-de-sapé#phrase": {
+    "kind": "phrase",
+    "lemma": "casa de sapé",
+    "gloss": "thatched hut",
+    "info": "Sapé is a tall grass used for thatching: the home of the poor in the countryside."
+  },
+  "deixar-se-estar#phrase": {
+    "kind": "phrase",
+    "lemma": "deixar-se estar",
+    "gloss": "to stay put · to remain",
+    "info": "Deixou-se estar calado = he stayed silent, let himself stay quiet.",
+    "note": "Today: 'ficou calado'."
+  },
+  "muito-e-muito#phrase": {
+    "kind": "phrase",
+    "lemma": "muito e muito",
+    "gloss": "a great deal · a lot",
+    "info": "The repetition stresses it: estudar muito e muito = study and study."
+  },
+  "abaixo-de-deus#phrase": {
+    "kind": "phrase",
+    "lemma": "abaixo de Deus",
+    "gloss": "under God · after God",
+    "info": "Second only to God. 'Abaixo de Deus, a nossa família era tudo' = after God, our family was everything."
+  },
+  "já-não#phrase": {
+    "kind": "phrase",
+    "lemma": "já não",
+    "gloss": "no longer · not any more",
+    "info": "Já não podia = he could no longer. Today also 'não… mais': não podia mais."
+  },
+  "dar-por-falta#phrase": {
+    "kind": "phrase",
+    "lemma": "dar por falta de",
+    "gloss": "to miss · to notice something is missing",
+    "info": "Dava-se por falta dele = people missed him (noticed he wasn't there). Still used: dei por falta da carteira = I noticed my wallet was gone."
+  },
+  "por-cima-de#phrase": {
+    "kind": "phrase",
+    "lemma": "por cima de",
+    "gloss": "above · over",
+    "info": "Por cima da cama = above the bed. Today also 'em cima de' (on top of)."
+  },
+  "com-o-tempo#phrase": {
+    "kind": "phrase",
+    "lemma": "com o tempo",
+    "gloss": "in time · over time"
+  },
+  "ao-menos#phrase": {
+    "kind": "phrase",
+    "lemma": "ao menos",
+    "gloss": "at least",
+    "info": "Today 'pelo menos' is more common."
+  },
+  "ao-cabo#phrase": {
+    "kind": "phrase",
+    "lemma": "ao cabo",
+    "gloss": "in the end · all in all",
+    "info": "Cabo = end. Ao cabo de = at the end of.",
+    "note": "Today: 'no fim das contas'. 'Levar a cabo' (carry out) is still used."
+  },
+  "ao-contrário-de#phrase": {
+    "kind": "phrase",
+    "lemma": "ao contrário de",
+    "gloss": "unlike · contrary to",
+    "info": "Ao contrário das pessoas = unlike the people. Ao contrário = the other way round, on the contrary."
+  },
+  "posto-que#phrase": {
+    "kind": "phrase",
+    "lemma": "posto que",
+    "gloss": "though · although",
+    "info": "In 1899 and in good writing, posto que = although.",
+    "note": "Today: 'embora' or 'apesar de'. Careful: many Brazilians now use 'posto que' for 'because', which grammars count as a mistake."
+  },
+  "de-atropelo#phrase": {
+    "kind": "phrase",
+    "lemma": "de atropelo",
+    "gloss": "in a hurried jumble · haphazardly",
+    "info": "Atropelo = a rush, a jostle. Read 'de atropelo' = read in a hurry, without order.",
+    "note": "Today: 'às pressas', 'de qualquer jeito'."
+  },
+  "o-bastante#phrase": {
+    "kind": "phrase",
+    "lemma": "o bastante",
+    "gloss": "enough",
+    "info": "O bastante para = enough to. Today also 'o suficiente'."
+  },
+  "a-não-ser#phrase": {
+    "kind": "phrase",
+    "lemma": "a não ser (a não sermos nós)",
+    "gloss": "if it weren't for · except",
+    "info": "A não ser + personal infinitive = if it were not for: a não sermos nós = if it weren't for us. A não ser que = unless."
+  },
+  "de-cabeça#phrase": {
+    "kind": "phrase",
+    "lemma": "de cabeça",
+    "gloss": "with a nod · in your head",
+    "info": "Agradecer de cabeça = to nod your thanks. Today 'de cabeça' mostly means 'in your head, from memory': fazer conta de cabeça."
+  },
+  "de-quando-em-quando#phrase": {
+    "kind": "phrase",
+    "lemma": "de quando em quando",
+    "gloss": "now and then",
+    "info": "Today also 'de vez em quando'."
+  },
+  "descompor#lose-composure": {
+    "kind": "verb",
+    "lemma": "descompor (descompor-se)",
+    "gloss": "to lose your composure · to let yourself go",
+    "verb": {
+      "form": "Irregular, like pôr: descomponho, descompõe; imperfect descompunha; past descompus.",
+      "use": "Descompor-se = to lose your composure, go to pieces. Descompor alguém = to tell someone off. Literary; today 'perder a compostura', 'se soltar'.",
+      "ex": [
+        [
+          "Ele nunca se descompõe.",
+          "He never loses his composure."
+        ],
+        [
+          "Ela se soltou na festa.",
+          "She let her hair down at the party (everyday)."
+        ]
+      ]
+    }
+  },
+  "rir#laugh": {
+    "kind": "verb",
+    "lemma": "rir",
+    "gloss": "to laugh",
+    "verb": {
+      "form": "Irregular: rio, ri, rimos, riem; imperfect ria; past ri, riu.",
+      "use": "Rir = to laugh. Rir de = to laugh at. Morrer de rir = to die laughing. In speech also 'dar risada'.",
+      "ex": [
+        [
+          "Rimos muito.",
+          "We laughed a lot."
+        ],
+        [
+          "Não ri de mim!",
+          "Don't laugh at me!"
+        ],
+        [
+          "Morri de rir.",
+          "I died laughing."
+        ]
+      ]
+    }
+  },
+  "acabar#have-just": {
+    "kind": "verb",
+    "lemma": "acabar (acabar de)",
+    "gloss": "to have just (done)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar de + infinitive = to have just done: acabei de comer (I've just eaten). Imperfeito: acabava de = had just: eu acabava de nascer = I had just been born.",
+      "ex": [
+        [
+          "Acabei de chegar.",
+          "I've just arrived."
+        ],
+        [
+          "Ela acabava de sair quando eu liguei.",
+          "She had just gone out when I called."
+        ]
+      ]
+    }
+  },
+  "nascer#be-born": {
+    "kind": "verb",
+    "lemma": "nascer",
+    "gloss": "to be born · to rise (the sun)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (nasço).",
+      "use": "Nascer = to be born (active in Portuguese: nasci em 1990 = I was born in 1990). Also the sun rising: o sol nasce.",
+      "ex": [
+        [
+          "Nasci no Rio.",
+          "I was born in Rio."
+        ],
+        [
+          "O sol nasce às seis.",
+          "The sun rises at six."
+        ]
+      ]
+    }
+  },
+  "vender#pass-off": {
+    "kind": "verb",
+    "lemma": "vender (vender-se por)",
+    "gloss": "to pass yourself off (as) · to sell",
+    "note": "'Vender-se por' is old. Today: 'se passar por' (to pass yourself off as).",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Vender = to sell. Vender-se por = to pass yourself off as: vendendo-se por médico = making himself out to be a doctor.",
+      "ex": [
+        [
+          "Vendo meu carro.",
+          "I'm selling my car."
+        ],
+        [
+          "Ele se passava por médico.",
+          "He passed himself off as a doctor (today)."
+        ]
+      ]
+    }
+  },
+  "curar#cure": {
+    "kind": "verb",
+    "lemma": "curar",
+    "gloss": "to cure · to heal",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Curar = to cure, heal. Curar-se = to get better. Cura = cure.",
+      "ex": [
+        [
+          "O remédio curou a febre.",
+          "The medicine cured the fever."
+        ],
+        [
+          "Ela já se curou.",
+          "She's better now."
+        ]
+      ]
+    }
+  },
+  "receber#receive": {
+    "kind": "verb",
+    "lemma": "receber",
+    "gloss": "to receive · to get · to accept",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Receber = to receive, get (a letter, a salary), welcome (guests). Não quis receber = refused to accept (payment).",
+      "ex": [
+        [
+          "Recebi sua mensagem.",
+          "I got your message."
+        ],
+        [
+          "Ela recebe bem as visitas.",
+          "She's a good host."
+        ]
+      ]
+    }
+  },
+  "propor#propose": {
+    "kind": "verb",
+    "lemma": "propor",
+    "gloss": "to propose · to suggest",
+    "verb": {
+      "form": "Irregular, like pôr: proponho, propõe; past propus, propôs.",
+      "use": "Propor = to propose, suggest. Propor a alguém + infinitive = to suggest that someone do something.",
+      "ex": [
+        [
+          "Proponho um brinde!",
+          "I propose a toast!"
+        ],
+        [
+          "Ele me propôs sociedade.",
+          "He offered me a partnership."
+        ]
+      ]
+    }
+  },
+  "ficar#stay": {
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to stay · to remain",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei, fique).",
+      "use": "Ficar = to stay, remain: fique! = stay! Ficar + gerúndio = to stay on doing, keep doing: fique morando conosco = stay on and live with us.",
+      "ex": [
+        [
+          "Fica mais um pouco!",
+          "Stay a bit longer!"
+        ],
+        [
+          "Fiquei em casa ontem.",
+          "I stayed at home yesterday."
+        ],
+        [
+          "Ele ficou esperando.",
+          "He stayed waiting."
+        ]
+      ]
+    }
+  },
+  "recusar#refuse": {
+    "kind": "verb",
+    "lemma": "recusar",
+    "gloss": "to refuse · to turn down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recusar = to refuse, turn down (an offer, an invitation). Recusar-se a + infinitive = to refuse to.",
+      "ex": [
+        [
+          "Ela recusou o convite.",
+          "She turned down the invitation."
+        ],
+        [
+          "Ele se recusou a pagar.",
+          "He refused to pay."
+        ]
+      ]
+    }
+  },
+  "impedir#prevent": {
+    "kind": "verb",
+    "lemma": "impedir",
+    "gloss": "to prevent · to stop",
+    "verb": {
+      "form": "Irregular in the eu form: impeço, impede; subjunctive impeça.",
+      "use": "Impedir alguém de + infinitive (or impedir que + subjunctive) = to stop someone doing. Quem lhe impede que vá? = who's stopping you from going?",
+      "ex": [
+        [
+          "A chuva me impediu de sair.",
+          "The rain stopped me from going out."
+        ],
+        [
+          "Nada impede que você vá.",
+          "Nothing's stopping you from going."
+        ]
+      ]
+    }
+  },
+  "aceitar#accept": {
+    "kind": "verb",
+    "lemma": "aceitar",
+    "gloss": "to accept",
+    "verb": {
+      "form": "Regular -ar verb; participles aceitado and aceito (aceito is the usual one in Brazil).",
+      "use": "Aceitar = to accept, take. Aceita um café? = Would you like a coffee? Se fazer aceito = to make yourself accepted.",
+      "ex": [
+        [
+          "Aceita um café?",
+          "Would you like a coffee?"
+        ],
+        [
+          "Aceitamos cartão.",
+          "We take cards."
+        ]
+      ]
+    }
+  },
+  "eleger#elect": {
+    "kind": "verb",
+    "lemma": "eleger",
+    "gloss": "to elect",
+    "verb": {
+      "form": "Regular -er verb; g → j before a / o (elejo); participles elegido and eleito (eleito with ser).",
+      "use": "Eleger = to elect. Ser eleito = to be elected: foi eleito deputado. Eleição = election.",
+      "ex": [
+        [
+          "Ela foi eleita prefeita.",
+          "She was elected mayor."
+        ],
+        [
+          "O povo elege o presidente.",
+          "The people elect the president."
+        ]
+      ]
+    }
+  },
+  "reinar#rage": {
+    "kind": "verb",
+    "lemma": "reinar",
+    "gloss": "to rage · to prevail · to reign",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reinar = to reign (a king), and of a state of things, to prevail, be everywhere: reinava o silêncio (silence reigned). Reinando febres = fevers raging.",
+      "ex": [
+        [
+          "Reinava um silêncio total.",
+          "Total silence reigned."
+        ],
+        [
+          "O rei reinou trinta anos.",
+          "The king reigned for thirty years."
+        ]
+      ]
+    }
+  },
+  "suspirar#sigh": {
+    "kind": "verb",
+    "lemma": "suspirar",
+    "gloss": "to sigh",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Suspirar = to sigh. Suspirar por alguém = to pine for someone. Suspiro = a sigh, and a meringue.",
+      "ex": [
+        [
+          "Ela suspirou fundo.",
+          "She sighed deeply."
+        ],
+        [
+          "Ele suspira por ela.",
+          "He pines for her."
+        ]
+      ]
+    }
+  },
+  "confessar#confess": {
+    "kind": "verb",
+    "lemma": "confessar",
+    "gloss": "to confess · to admit",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Confessar = to confess, admit. Confesso que… = I admit that…",
+      "ex": [
+        [
+          "Confesso que não li.",
+          "I admit I didn't read it."
+        ],
+        [
+          "Ele confessou tudo.",
+          "He confessed everything."
+        ]
+      ]
+    }
+  },
+  "tomar#take-on": {
+    "kind": "verb",
+    "lemma": "tomar",
+    "gloss": "to take (on) · to adopt",
+    "verb": {
+      "form": "Regular -ar verb; mais-que-perfeito tomara.",
+      "use": "Tomar = to take: tomar um título (take a title), tomar uma decisão (make a decision), tomar posse (take office). Tomara (had taken) is also the root of the wish word 'tomara que'.",
+      "ex": [
+        [
+          "Ela tomou uma decisão.",
+          "She made a decision."
+        ],
+        [
+          "Tomou o título de doutor.",
+          "He took the title of doctor."
+        ]
+      ]
+    }
+  },
+  "ajudar#help": {
+    "kind": "verb",
+    "lemma": "ajudar",
+    "gloss": "to help",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ajudar = to help. Ajudar alguém a + infinitive. Me ajuda? = Can you help me?",
+      "ex": [
+        [
+          "Me ajuda com isso?",
+          "Can you help me with this?"
+        ],
+        [
+          "Ele ajudou a divulgar a ideia.",
+          "He helped spread the idea."
+        ]
+      ]
+    }
+  },
+  "permitir#allow": {
+    "kind": "verb",
+    "lemma": "permitir",
+    "gloss": "to allow · to let",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Permitir = to allow. Permitir a alguém + infinitive: não lhe permitia aceitar = didn't allow him to accept. Everyday: deixar.",
+      "ex": [
+        [
+          "Não é permitido fumar.",
+          "Smoking is not allowed."
+        ],
+        [
+          "Meus pais não me deixam sair.",
+          "My parents don't let me go out (everyday)."
+        ]
+      ]
+    }
+  },
+  "indicar#prescribe": {
+    "kind": "verb",
+    "lemma": "indicar",
+    "gloss": "to prescribe · to recommend · to point out",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (indiquei).",
+      "use": "Indicar = to point out, recommend: me indica um restaurante? (can you recommend a restaurant?). Of a medicine: to prescribe, to be indicated for. Remédios indicados nos livros = remedies the books prescribe.",
+      "ex": [
+        [
+          "Me indica um bom médico?",
+          "Can you recommend a good doctor?"
+        ],
+        [
+          "O remédio é indicado para febre.",
+          "The medicine is for fever."
+        ]
+      ]
+    }
+  },
+  "negar#deny": {
+    "kind": "verb",
+    "lemma": "negar",
+    "gloss": "to deny · to refuse",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (neguei, negue).",
+      "use": "Negar = to deny, to say no, to refuse. Não negue = don't deny it.",
+      "ex": [
+        [
+          "Ele negou tudo.",
+          "He denied everything."
+        ],
+        [
+          "Não posso negar.",
+          "I can't deny it."
+        ]
+      ]
+    }
+  },
+  "mentir#lie": {
+    "kind": "verb",
+    "lemma": "mentir",
+    "gloss": "to lie (tell a lie)",
+    "verb": {
+      "form": "Irregular in the eu form: minto, mente, mentimos, mentem.",
+      "use": "Mentir = to tell a lie. Mentira = a lie; Mentira! = No way! (surprise).",
+      "ex": [
+        [
+          "Não minta pra mim.",
+          "Don't lie to me."
+        ],
+        [
+          "Ele mentiu sobre a idade.",
+          "He lied about his age."
+        ]
+      ]
+    }
+  },
+  "restabelecer#restore": {
+    "kind": "verb",
+    "lemma": "restabelecer",
+    "gloss": "to restore · to set right",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (restabeleço).",
+      "use": "Restabelecer = to restore, re-establish (order, the truth, power). Restabelecer-se = to recover (from illness).",
+      "ex": [
+        [
+          "A energia foi restabelecida.",
+          "The power was restored."
+        ],
+        [
+          "Ele já se restabeleceu.",
+          "He's recovered now."
+        ]
+      ]
+    }
+  },
+  "despedir#dismiss": {
+    "kind": "verb",
+    "lemma": "despedir",
+    "gloss": "to dismiss · to fire",
+    "verb": {
+      "form": "Irregular in the eu form: despeço, despede.",
+      "use": "Despedir alguém = to dismiss, fire someone. Ser despedido = to be fired. Today Brazilians also say 'demitir' or 'mandar embora'.",
+      "ex": [
+        [
+          "Ele foi despedido.",
+          "He was fired."
+        ],
+        [
+          "A empresa mandou vinte pessoas embora.",
+          "The company let twenty people go."
+        ]
+      ]
+    }
+  },
+  "despedir#say-goodbye": {
+    "kind": "verb",
+    "lemma": "despedir (despedir-se)",
+    "gloss": "to say goodbye · to take your leave",
+    "verb": {
+      "form": "Irregular in the eu form: despeço, despede.",
+      "use": "Despedir-se de alguém = to say goodbye to someone. Despedida = farewell; despedida de solteiro = stag party.",
+      "ex": [
+        [
+          "Ela saiu sem se despedir.",
+          "She left without saying goodbye."
+        ],
+        [
+          "Vim me despedir.",
+          "I've come to say goodbye."
+        ]
+      ]
+    }
+  },
+  "pedir#ask": {
+    "kind": "verb",
+    "lemma": "pedir",
+    "gloss": "to ask (for) · to order",
+    "verb": {
+      "form": "Irregular in the eu form: peço, pede, pedimos, pedem.",
+      "use": "Pedir = to ask for (something), to request, to order (food). Perguntar = to ask (a question). Pedir para + infinitive = to ask to.",
+      "ex": [
+        [
+          "Pedi uma pizza.",
+          "I ordered a pizza."
+        ],
+        [
+          "Ele pediu ajuda.",
+          "He asked for help."
+        ],
+        [
+          "Ela pediu para sair.",
+          "She asked to leave."
+        ]
+      ]
+    }
+  },
+  "dispensar#do-without": {
+    "kind": "verb",
+    "lemma": "dispensar",
+    "gloss": "to do without · to spare",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispensar = to do without, spare: não podia dispensá-lo = couldn't do without him. Dispenso! = No, thanks! (I can do without it).",
+      "ex": [
+        [
+          "Não posso dispensar sua ajuda.",
+          "I can't do without your help."
+        ],
+        [
+          "Dispensa apresentações.",
+          "He needs no introduction."
+        ]
+      ]
+    }
+  },
+  "morrer#die": {
+    "kind": "verb",
+    "lemma": "morrer",
+    "gloss": "to die",
+    "verb": {
+      "form": "Regular -er verb; participles morrido and morto.",
+      "use": "Morrer = to die. Morrer de = to die of (and, in speech, 'to be dying of'): morrer de fome, de rir, de saudade.",
+      "ex": [
+        [
+          "Meu avô morreu ano passado.",
+          "My grandfather died last year."
+        ],
+        [
+          "Tô morrendo de fome!",
+          "I'm starving!"
+        ]
+      ]
+    }
+  },
+  "pungir#pierce": {
+    "kind": "verb",
+    "lemma": "pungir",
+    "gloss": "to pierce · to sting",
+    "note": "Literary. Today: 'a dor que ele sentiu', 'doeu muito nele'.",
+    "verb": {
+      "form": "Rare -ir verb, used mostly in the 3rd person: punge, pungiu.",
+      "use": "Pungir = to prick, to pierce (with pain or grief). Literary. Pungente = poignant, piercing.",
+      "ex": [
+        [
+          "A dor o pungiu.",
+          "The grief pierced him (literary)."
+        ],
+        [
+          "Uma cena pungente.",
+          "A poignant scene."
+        ]
+      ]
+    }
+  },
+  "lembrar#remember": {
+    "kind": "verb",
+    "lemma": "lembrar (não me lembra)",
+    "gloss": "to remember",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Today: lembrar (de) or lembrar-se de = to remember: lembro / me lembro disso. In 1899 the thing remembered could be the subject, with me: não me lembra = it doesn't come back to me, I don't remember.",
+      "ex": [
+        [
+          "Não lembro.",
+          "I don't remember."
+        ],
+        [
+          "Você se lembra de mim?",
+          "Do you remember me?"
+        ]
+      ]
+    },
+    "modern": {
+      "line": "…foi enorme, me disseram; eu não me lembro.",
+      "how": "Lembrar (de) = to remember; me lembro (de) is a little more careful. Não lembro = I don't remember. Lembrar alguém de algo = to remind someone of something.",
+      "ex": [
+        [
+          "Não me lembro.",
+          "I don't remember."
+        ],
+        [
+          "Lembra daquele dia?",
+          "Remember that day?"
+        ],
+        [
+          "Me lembra de ligar pra ela.",
+          "Remind me to call her."
+        ]
+      ],
+      "left": "'Não me lembra' survives in Portugal and in very formal writing. In Brazil it sounds 1800s."
+    }
+  },
+  "consentir#allow": {
+    "kind": "verb",
+    "lemma": "consentir",
+    "gloss": "to allow · to consent",
+    "verb": {
+      "form": "Irregular in the eu form: consinto, consente.",
+      "use": "Consentir = to consent, allow. Consentir que + subjunctive: não consentiu que ele deixasse = she wouldn't let him leave.",
+      "ex": [
+        [
+          "O pai consentiu o casamento.",
+          "The father consented to the marriage."
+        ],
+        [
+          "Não vou deixar você ir.",
+          "I won't let you go (everyday)."
+        ]
+      ]
+    }
+  },
+  "obedecer#obey": {
+    "kind": "verb",
+    "lemma": "obedecer",
+    "gloss": "to obey",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (obedeço).",
+      "use": "Obedecer (a) = to obey. Obedeço = I obey, at your service.",
+      "ex": [
+        [
+          "Obedeça às regras.",
+          "Follow the rules."
+        ],
+        [
+          "O cachorro obedece.",
+          "The dog does what it's told."
+        ]
+      ]
+    }
+  },
+  "copiar#copy": {
+    "kind": "verb",
+    "lemma": "copiar",
+    "gloss": "to copy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Copiar = to copy (by hand, or on a computer). Copia e cola = copy and paste.",
+      "ex": [
+        [
+          "Copiei as palavras.",
+          "I copied out the words."
+        ],
+        [
+          "Não copia a minha prova!",
+          "Don't copy my test!"
+        ]
+      ]
+    }
+  },
+  "encaixilhar#frame": {
+    "kind": "verb",
+    "lemma": "encaixilhar",
+    "gloss": "to frame (a picture)",
+    "note": "Rare. Today: 'emoldurar', 'enquadrar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encaixilhar = to put in a frame (caixilho). Rare today: Brazilians say 'emoldurar' or 'mandar enquadrar'.",
+      "ex": [
+        [
+          "Encaixilhou o retrato.",
+          "He framed the portrait (1899 style)."
+        ],
+        [
+          "Mandei emoldurar a foto.",
+          "I had the photo framed (today)."
+        ]
+      ]
+    }
+  },
+  "pendurar#hang": {
+    "kind": "verb",
+    "lemma": "pendurar",
+    "gloss": "to hang (up)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pendurar = to hang something up. Slang: pendurar a conta = to run up a tab.",
+      "ex": [
+        [
+          "Pendura o casaco aí.",
+          "Hang your coat there."
+        ],
+        [
+          "Pendurei o quadro na sala.",
+          "I hung the picture in the living room."
+        ]
+      ]
+    }
+  },
+  "adquirir#acquire": {
+    "kind": "verb",
+    "lemma": "adquirir",
+    "gloss": "to acquire · to gain",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Adquirir = to acquire, get (formal): adquirir experiência, adquirir um imóvel (buy a property).",
+      "ex": [
+        [
+          "Adquiri experiência.",
+          "I gained experience."
+        ],
+        [
+          "Ele adquiriu um apartamento.",
+          "He bought an apartment."
+        ]
+      ]
+    }
+  },
+  "abusar#take-advantage": {
+    "kind": "verb",
+    "lemma": "abusar",
+    "gloss": "to take advantage · to abuse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abusar (de) = to overdo, take advantage of: não abuse! = don't push your luck! Abusar da bondade = to take advantage of someone's kindness.",
+      "ex": [
+        [
+          "Não abusa!",
+          "Don't push it!"
+        ],
+        [
+          "Ele abusa da paciência dela.",
+          "He tries her patience."
+        ]
+      ]
+    }
+  },
+  "opinar#give-opinion": {
+    "kind": "verb",
+    "lemma": "opinar",
+    "gloss": "to give an opinion",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Opinar = to give your opinion, have your say. Opinião = opinion.",
+      "ex": [
+        [
+          "Todo mundo quer opinar.",
+          "Everyone wants to have their say."
+        ],
+        [
+          "Posso opinar?",
+          "Can I say what I think?"
+        ]
+      ]
+    }
+  },
+  "supor#suppose": {
+    "kind": "verb",
+    "lemma": "supor",
+    "gloss": "to suppose · to assume",
+    "verb": {
+      "form": "Irregular, like pôr: suponho, supõe; subjunctive suponha; past supus, supôs.",
+      "use": "Supor = to suppose, assume. Suponho que sim = I suppose so. Não lhe suponhas alma subalterna = don't imagine he had a servile soul.",
+      "ex": [
+        [
+          "Suponho que sim.",
+          "I suppose so."
+        ],
+        [
+          "Vamos supor que ele venha.",
+          "Let's suppose he comes."
+        ]
+      ]
+    }
+  },
+  "durar#last": {
+    "kind": "verb",
+    "lemma": "durar",
+    "gloss": "to last",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Durar = to last. A roupa durava-lhe muito = his clothes lasted him a long time. Quanto tempo dura? = How long does it last?",
+      "ex": [
+        [
+          "O filme dura duas horas.",
+          "The film lasts two hours."
+        ],
+        [
+          "Esse sapato durou anos.",
+          "These shoes lasted for years."
+        ]
+      ]
+    }
+  },
+  "enxovalhar#soil": {
+    "kind": "verb",
+    "lemma": "enxovalhar",
+    "gloss": "to soil · to stain · to sully",
+    "note": "Literary. Today: 'sujar', 'estragar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enxovalhar = to make dirty, crumple; figuratively, to disgrace. Literary; today 'sujar', 'amassar'.",
+      "ex": [
+        [
+          "Enxovalhou a roupa nova.",
+          "He soiled his new clothes (literary)."
+        ],
+        [
+          "Sujei a camisa.",
+          "I got my shirt dirty (everyday)."
+        ]
+      ]
+    }
+  },
+  "escovar#brush": {
+    "kind": "verb",
+    "lemma": "escovar",
+    "gloss": "to brush",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escovar = to brush: escovar os dentes (brush your teeth), escovar o cabelo. Escova = brush; 'fazer escova' = to have a blow-dry.",
+      "ex": [
+        [
+          "Escova os dentes!",
+          "Brush your teeth!"
+        ],
+        [
+          "Ele escovava o casaco velho.",
+          "He used to brush his old coat."
+        ]
+      ]
+    }
+  },
+  "cerzir#darn": {
+    "kind": "verb",
+    "lemma": "cerzir",
+    "gloss": "to darn (mend)",
+    "verb": {
+      "form": "Irregular in the eu form: cirzo, cirze.",
+      "use": "Cerzir = to darn, mend with stitches that hardly show. Rare today; in speech 'remendar', 'costurar'.",
+      "ex": [
+        [
+          "Ela cerzia as meias.",
+          "She used to darn the socks."
+        ],
+        [
+          "Remendei a calça.",
+          "I patched up the trousers (everyday)."
+        ]
+      ]
+    }
+  },
+  "abotoar#button": {
+    "kind": "verb",
+    "lemma": "abotoar",
+    "gloss": "to button (up)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abotoar = to do up buttons. Botão = button. Abotoado = buttoned up.",
+      "ex": [
+        [
+          "Abotoa o casaco, está frio.",
+          "Button up your coat, it's cold."
+        ],
+        [
+          "Ele andava sempre abotoado.",
+          "He always went about buttoned up."
+        ]
+      ]
+    }
+  },
+  "divertir#amuse": {
+    "kind": "verb",
+    "lemma": "divertir",
+    "gloss": "to amuse · to entertain",
+    "verb": {
+      "form": "Irregular in the eu form: divirto, diverte, divertimos, divertem.",
+      "use": "Divertir alguém = to amuse, entertain someone. Divertido = fun, funny.",
+      "ex": [
+        [
+          "Ele divertia as visitas.",
+          "He entertained the guests."
+        ],
+        [
+          "O filme é muito divertido.",
+          "The film is really fun."
+        ]
+      ]
+    }
+  },
+  "perguntar#ask": {
+    "kind": "verb",
+    "lemma": "perguntar",
+    "gloss": "to ask (a question)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perguntar = to ask a question: perguntar a alguém. Pedir = to ask for something. Posso perguntar uma coisa? = Can I ask you something?",
+      "ex": [
+        [
+          "Posso te perguntar uma coisa?",
+          "Can I ask you something?"
+        ],
+        [
+          "Ele perguntou o seu nome.",
+          "He asked your name."
+        ]
+      ]
+    }
+  },
+  "repetir#repeat": {
+    "kind": "verb",
+    "lemma": "repetir",
+    "gloss": "to repeat",
+    "verb": {
+      "form": "Irregular in the eu form: repito, repete.",
+      "use": "Repetir = to repeat, say again. Repete, por favor = say that again, please. Also to have seconds (of food): vou repetir!",
+      "ex": [
+        [
+          "Pode repetir?",
+          "Could you say that again?"
+        ],
+        [
+          "Vou repetir o feijão.",
+          "I'm going back for more beans."
+        ]
+      ]
+    }
+  },
+  "sorrir#smile": {
+    "kind": "verb",
+    "lemma": "sorrir",
+    "gloss": "to smile",
+    "verb": {
+      "form": "Irregular, like rir: sorrio, sorri, sorrimos, sorriem; past sorri, sorriu.",
+      "use": "Sorrir = to smile. Sorriso = a smile.",
+      "ex": [
+        [
+          "Ela sorriu pra mim.",
+          "She smiled at me."
+        ],
+        [
+          "Sorria, você está sendo filmado.",
+          "Smile, you're on camera."
+        ]
+      ]
+    }
+  },
+  "aprovar#approve": {
+    "kind": "verb",
+    "lemma": "aprovar",
+    "gloss": "to approve · to pass (an exam)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Aprovar = to approve of. Ser aprovado = to pass (an exam): fui aprovada!",
+      "ex": [
+        [
+          "Ela sorriu, aprovando.",
+          "She smiled her approval."
+        ],
+        [
+          "Fui aprovada no exame!",
+          "I passed the exam!"
+        ]
+      ]
+    }
+  },
+  "confiar#entrust": {
+    "kind": "verb",
+    "lemma": "confiar",
+    "gloss": "to entrust · to trust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Confiar algo a alguém = to entrust someone with something. Confiar em alguém = to trust someone. Confia em mim! = Trust me!",
+      "ex": [
+        [
+          "Confio em você.",
+          "I trust you."
+        ],
+        [
+          "Ele me confiou a chave.",
+          "He entrusted me with the key."
+        ]
+      ]
+    }
+  },
+  "remuneração#payment": {
+    "kind": "word",
+    "lemma": "remuneração",
+    "gloss": "payment · pay",
+    "info": "Formal: payment for work. Everyday: pagamento, salário."
   }
 }

@@ -86,6 +86,12 @@
       ]
     }
   },
+  "testamento#will": {
+    "key": "testamento#will",
+    "kind": "word",
+    "lemma": "testamento",
+    "gloss": "will (testament)"
+  },
   "teto#ceiling": {
     "key": "teto#ceiling",
     "kind": "word",
@@ -127,6 +133,13 @@
     "lemma": "título",
     "gloss": "title"
   },
+  "todo-o-mundo#phrase": {
+    "key": "todo-o-mundo#phrase",
+    "kind": "phrase",
+    "lemma": "todo o mundo",
+    "gloss": "the whole world · everybody",
+    "info": "Here: the whole world. Brazilians say 'todo mundo' (without o) for 'everybody'."
+  },
   "todo#all": {
     "key": "todo#all",
     "kind": "common",
@@ -145,6 +158,20 @@
       "ex": [
         ["Vou tomar um café.","I'm going to have a coffee."],
         ["Toma cuidado!","Be careful!"]
+      ]
+    }
+  },
+  "tomar#take-on": {
+    "key": "tomar#take-on",
+    "kind": "verb",
+    "lemma": "tomar",
+    "gloss": "to take (on) · to adopt",
+    "verb": {
+      "form": "Regular -ar verb; mais-que-perfeito tomara.",
+      "use": "Tomar = to take: tomar um título (take a title), tomar uma decisão (make a decision), tomar posse (take office). Tomara (had taken) is also the root of the wish word 'tomara que'.",
+      "ex": [
+        ["Ela tomou uma decisão.","She made a decision."],
+        ["Tomou o título de doutor.","He took the title of doctor."]
       ]
     }
   },

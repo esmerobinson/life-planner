@@ -7,7 +7,8 @@
   ],
   "acabar": [
     "acabar#end-up",
-    "acabar#finish"
+    "acabar#finish",
+    "acabar#have-just"
   ],
   "achar": [
     "achar#find",
@@ -20,6 +21,10 @@
   "andar": [
     "andar#get-going",
     "andar#go-about"
+  ],
+  "antes": [
+    "antes#before",
+    "antes#rather"
   ],
   "antigo": [
     "antigo#ancient",
@@ -41,6 +46,22 @@
     "de#by",
     "de#of"
   ],
+  "despedir": [
+    "despedir#dismiss",
+    "despedir#say-goodbye"
+  ],
+  "dispensar": [
+    "dispensar#do-without",
+    "dispensar#excuse"
+  ],
+  "divertir": [
+    "divertir#amuse",
+    "divertir#have-fun"
+  ],
+  "dom": [
+    "dom#dom",
+    "dom#gift"
+  ],
   "entrar": [
     "entrar#enter",
     "entrar#start"
@@ -49,6 +70,10 @@
     "fazer#have-done",
     "fazer#make",
     "fazer#turn"
+  ],
+  "ficar": [
+    "ficar#become",
+    "ficar#stay"
   ],
   "fim": [
     "fim#aim",
@@ -75,6 +100,10 @@
   "ir": [
     "ir#go",
     "ir#was-going-to"
+  ],
+  "lembrar": [
+    "lembrar#occur-to",
+    "lembrar#remember"
   ],
   "mal": [
     "mal#badly",
@@ -129,5 +158,9 @@
   "só": [
     "só#alone",
     "só#only"
+  ],
+  "tomar": [
+    "tomar#hold",
+    "tomar#take-on"
   ]
 }

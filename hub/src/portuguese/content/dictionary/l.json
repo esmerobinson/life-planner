@@ -19,6 +19,20 @@
     "gloss": "tear (from crying)",
     "info": "Cousa de lágrimas = something to cry about."
   },
+  "lance#moment": {
+    "key": "lance#moment",
+    "kind": "word",
+    "lemma": "lance",
+    "gloss": "moment · turn of events · move",
+    "info": "Nos lances graves = at serious moments. Today in slang 'lance' = a thing, a situation: qual é o lance? = what's the deal?"
+  },
+  "largo#broadly": {
+    "key": "largo#broadly",
+    "kind": "word",
+    "lemma": "largo",
+    "gloss": "broad · broadly · wide",
+    "info": "Rir largo = to laugh broadly, heartily. Careful: largo means wide, not 'large' (large = grande)."
+  },
   "lavadouro#wash-house": {
     "key": "lavadouro#wash-house",
     "kind": "word",
@@ -26,6 +40,12 @@
     "gloss": "wash-house · washing place",
     "info": "Where clothes were washed by hand.",
     "note": "Today: 'tanque' or 'área de serviço'."
+  },
+  "legado#legacy": {
+    "key": "legado#legacy",
+    "kind": "word",
+    "lemma": "legado",
+    "gloss": "legacy · bequest"
   },
   "legume#vegetables": {
     "key": "legume#vegetables",
@@ -66,6 +86,37 @@
       ],
       "left": "In Portugal people still say 'lembrou-me de…' (it reminded me of / I remembered)."
     }
+  },
+  "lembrar#remember": {
+    "key": "lembrar#remember",
+    "kind": "verb",
+    "lemma": "lembrar (não me lembra)",
+    "gloss": "to remember",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Today: lembrar (de) or lembrar-se de = to remember: lembro / me lembro disso. In 1899 the thing remembered could be the subject, with me: não me lembra = it doesn't come back to me, I don't remember.",
+      "ex": [
+        ["Não lembro.","I don't remember."],
+        ["Você se lembra de mim?","Do you remember me?"]
+      ]
+    },
+    "modern": {
+      "line": "…foi enorme, me disseram; eu não me lembro.",
+      "how": "Lembrar (de) = to remember; me lembro (de) is a little more careful. Não lembro = I don't remember. Lembrar alguém de algo = to remind someone of something.",
+      "ex": [
+        ["Não me lembro.","I don't remember."],
+        ["Lembra daquele dia?","Remember that day?"],
+        ["Me lembra de ligar pra ela.","Remind me to call her."]
+      ],
+      "left": "'Não me lembra' survives in Portugal and in very formal writing. In Brazil it sounds 1800s."
+    }
+  },
+  "lépido#nimble": {
+    "key": "lépido#nimble",
+    "kind": "word",
+    "lemma": "lépido",
+    "gloss": "nimble · brisk",
+    "note": "Literary. Today: 'ágil', 'esperto'."
   },
   "ler#read": {
     "key": "ler#read",
@@ -144,6 +195,19 @@
     "lemma": "língua",
     "gloss": "language · tongue"
   },
+  "lisboa#lisbon": {
+    "key": "lisboa#lisbon",
+    "kind": "name",
+    "lemma": "Lisboa",
+    "gloss": "Lisbon"
+  },
+  "liso#smooth": {
+    "key": "liso#smooth",
+    "kind": "word",
+    "lemma": "liso",
+    "gloss": "smooth · plain · straight (hair)",
+    "info": "Cabelo liso = straight hair. In slang 'estar liso' = to be broke."
+  },
   "livro#book": {
     "key": "livro#book",
     "kind": "word",
@@ -162,11 +226,23 @@
     "lemma": "louça",
     "gloss": "china · crockery"
   },
+  "louvor#praise": {
+    "key": "louvor#praise",
+    "kind": "word",
+    "lemma": "louvor",
+    "gloss": "praise"
+  },
   "lua#moon": {
     "key": "lua#moon",
     "kind": "word",
     "lemma": "lua",
     "gloss": "moon"
+  },
+  "lugar#place": {
+    "key": "lugar#place",
+    "kind": "word",
+    "lemma": "lugar",
+    "gloss": "place · seat"
   },
   "lutar#fight": {
     "key": "lutar#fight",

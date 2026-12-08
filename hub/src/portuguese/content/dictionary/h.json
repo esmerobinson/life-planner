@@ -85,6 +85,19 @@
     "lemma": "homem",
     "gloss": "man"
   },
+  "homeopata#homeopathic": {
+    "key": "homeopata#homeopathic",
+    "kind": "word",
+    "lemma": "homeopata",
+    "gloss": "homeopath · homeopathic",
+    "info": "Someone who practises homeopathy, a medical system invented in Germany around 1800, new and fashionable in 1850s Brazil."
+  },
+  "homeopatia#homeopathy": {
+    "key": "homeopatia#homeopathy",
+    "kind": "word",
+    "lemma": "homeopatia",
+    "gloss": "homeopathy"
+  },
   "hortar#tend-vegetables": {
     "key": "hortar#tend-vegetables",
     "kind": "verb",

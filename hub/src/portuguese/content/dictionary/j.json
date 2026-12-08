@@ -6,6 +6,13 @@
     "gloss": "by now · at this point",
     "note": "Today: 'a essa altura'. In Portugal 'já agora' means 'while we're at it'."
   },
+  "já-não#phrase": {
+    "key": "já-não#phrase",
+    "kind": "phrase",
+    "lemma": "já não",
+    "gloss": "no longer · not any more",
+    "info": "Já não podia = he could no longer. Today also 'não… mais': não podia mais."
+  },
   "já#already": {
     "key": "já#already",
     "kind": "common",
@@ -73,5 +80,12 @@
     "lemma": "Justina",
     "gloss": "Justina (Cousin Justina)",
     "info": "A widowed cousin who lives with the family."
+  },
+  "justo#right": {
+    "key": "justo#right",
+    "kind": "word",
+    "lemma": "justo",
+    "gloss": "right · fair · just",
+    "info": "Era justo = it was right, only fair. Also 'tight' (of clothes): a calça está justa."
   }
 }

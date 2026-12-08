@@ -26,6 +26,13 @@
     "lemma": "não",
     "gloss": "not · no"
   },
+  "naquele#in-that": {
+    "key": "naquele#in-that",
+    "kind": "common",
+    "lemma": "naquele / naquela = em + aquele / aquela",
+    "gloss": "in that · at that",
+    "info": "Naquele passo = at that pace. Naquela maneira = in that way."
+  },
   "narração#narrative": {
     "key": "narração#narrative",
     "kind": "word",
@@ -37,6 +44,26 @@
     "kind": "common",
     "lemma": "nas = em + as",
     "gloss": "in the · on the (f. pl.)"
+  },
+  "nascer#be-born": {
+    "key": "nascer#be-born",
+    "kind": "verb",
+    "lemma": "nascer",
+    "gloss": "to be born · to rise (the sun)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (nasço).",
+      "use": "Nascer = to be born (active in Portuguese: nasci em 1990 = I was born in 1990). Also the sun rising: o sol nasce.",
+      "ex": [
+        ["Nasci no Rio.","I was born in Rio."],
+        ["O sol nasce às seis.","The sun rises at six."]
+      ]
+    }
+  },
+  "natural#natural": {
+    "key": "natural#natural",
+    "kind": "word",
+    "lemma": "natural",
+    "gloss": "natural"
   },
   "naturalmente#no-doubt": {
     "key": "naturalmente#no-doubt",
@@ -58,6 +85,20 @@
     "lemma": "necessidade",
     "gloss": "need · necessity"
   },
+  "negar#deny": {
+    "key": "negar#deny",
+    "kind": "verb",
+    "lemma": "negar",
+    "gloss": "to deny · to refuse",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (neguei, negue).",
+      "use": "Negar = to deny, to say no, to refuse. Não negue = don't deny it.",
+      "ex": [
+        ["Ele negou tudo.","He denied everything."],
+        ["Não posso negar.","I can't deny it."]
+      ]
+    }
+  },
   "nela#in-her": {
     "key": "nela#in-her",
     "kind": "common",
@@ -78,6 +119,12 @@
     "gloss": "still · that doesn't mean · not for that reason",
     "info": "Nem por isso me zanguei = that didn't make me angry, though. Still common today."
   },
+  "nem-sempre#phrase": {
+    "key": "nem-sempre#phrase",
+    "kind": "phrase",
+    "lemma": "nem sempre",
+    "gloss": "not always"
+  },
   "nem-tanto#phrase": {
     "key": "nem-tanto#phrase",
     "kind": "phrase",
@@ -92,12 +139,25 @@
     "gloss": "nor · not even",
     "info": "Nem… nem… = neither… nor… Nem por isso = not for that reason. Nem tanto = not even that much."
   },
+  "nenhum#no": {
+    "key": "nenhum#no",
+    "kind": "common",
+    "lemma": "nenhum / nenhuma",
+    "gloss": "no · not any · none",
+    "info": "Não… nenhum = not any: não quis nenhuma remuneração = he didn't want any payment."
+  },
   "nero#nero": {
     "key": "nero#nero",
     "kind": "name",
     "lemma": "Nero",
     "gloss": "Nero",
     "info": "Roman emperor."
+  },
+  "nesta#in-this": {
+    "key": "nesta#in-this",
+    "kind": "common",
+    "lemma": "nesta = em + esta",
+    "gloss": "in this (f.)"
   },
   "neste#in-this": {
     "key": "neste#in-this",
@@ -157,6 +217,12 @@
     "lemma": "novembro",
     "gloss": "November",
     "info": "Months are written with a small letter in Portuguese."
+  },
+  "novo#new": {
+    "key": "novo#new",
+    "kind": "word",
+    "lemma": "novo",
+    "gloss": "new · young"
   },
   "num#in-a": {
     "key": "num#in-a",

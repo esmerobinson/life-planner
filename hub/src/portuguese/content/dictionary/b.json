@@ -82,6 +82,12 @@
     "lemma": "bispo",
     "gloss": "bishop"
   },
+  "bochecha#cheek": {
+    "key": "bochecha#cheek",
+    "kind": "word",
+    "lemma": "bochecha",
+    "gloss": "cheek (of the face)"
+  },
   "bolso#pocket": {
     "key": "bolso#pocket",
     "kind": "word",
@@ -94,6 +100,14 @@
     "lemma": "bonito",
     "gloss": "lovely · beautiful · fine",
     "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
+  },
+  "botica#medicine-chest": {
+    "key": "botica#medicine-chest",
+    "kind": "word",
+    "lemma": "botica",
+    "gloss": "medicine chest · chemist's shop",
+    "info": "A box of medicines; also an old word for a pharmacy.",
+    "note": "Today: 'farmácia', 'kit de remédios'."
   },
   "branco#white": {
     "key": "branco#white",

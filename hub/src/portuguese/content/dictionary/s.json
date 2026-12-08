@@ -48,6 +48,13 @@
     "lemma": "sala",
     "gloss": "room · living room"
   },
+  "salvo#except": {
+    "key": "salvo#except",
+    "kind": "word",
+    "lemma": "salvo",
+    "gloss": "except · safe",
+    "info": "Salvo = except (formal): salvo engano = unless I'm mistaken. Also 'safe': são e salvo = safe and sound."
+  },
   "satisfazer#satisfy": {
     "key": "satisfazer#satisfy",
     "kind": "verb",
@@ -61,6 +68,13 @@
         ["Ele satisfez os desejos da mãe.","He fulfilled his mother's wishes."]
       ]
     }
+  },
+  "saúde#health": {
+    "key": "saúde#health",
+    "kind": "word",
+    "lemma": "saúde",
+    "gloss": "health",
+    "info": "Saúde! = Bless you! (after a sneeze) and Cheers!"
   },
   "se#if": {
     "key": "se#if",
@@ -208,6 +222,14 @@
       ]
     }
   },
+  "serão#evening": {
+    "key": "serão#evening",
+    "kind": "word",
+    "lemma": "serão",
+    "gloss": "evening gathering · the evening hours",
+    "info": "The time after dinner when the family sat together talking, reading, playing cards.",
+    "note": "Old in this sense. Today 'fazer serão' = to work late."
+  },
   "servir#serve": {
     "key": "servir#serve",
     "kind": "verb",
@@ -222,6 +244,13 @@
         ["Pode servir o jantar.","You can serve dinner."]
       ]
     }
+  },
+  "sétimo#seventh": {
+    "key": "sétimo#seventh",
+    "kind": "word",
+    "lemma": "sétimo",
+    "gloss": "seventh",
+    "info": "Ao sétimo dia = on the seventh day: the missa de sétimo dia, a mass seven days after a death, still a custom in Brazil."
   },
   "seu#his": {
     "key": "seu#his",
@@ -272,12 +301,38 @@
     "gloss": "only · just",
     "info": "Só = only, just: só não lhe dou moça = the only thing I won't give you is a girl. Before a verb or noun it means 'only'; after 'estar' or 'viver' it means 'alone'."
   },
+  "sobremesa#dessert": {
+    "key": "sobremesa#dessert",
+    "kind": "word",
+    "lemma": "sobremesa",
+    "gloss": "dessert"
+  },
   "sombra#shade": {
     "key": "sombra#shade",
     "kind": "word",
     "lemma": "sombra",
     "gloss": "shade · shadow · ghost",
     "info": "Sombra = shadow, shade (from the sun), and in poetry a ghost, a shade of the dead."
+  },
+  "sorrir#smile": {
+    "key": "sorrir#smile",
+    "kind": "verb",
+    "lemma": "sorrir",
+    "gloss": "to smile",
+    "verb": {
+      "form": "Irregular, like rir: sorrio, sorri, sorrimos, sorriem; past sorri, sorriu.",
+      "use": "Sorrir = to smile. Sorriso = a smile.",
+      "ex": [
+        ["Ela sorriu pra mim.","She smiled at me."],
+        ["Sorria, você está sendo filmado.","Smile, you're on camera."]
+      ]
+    }
+  },
+  "subalterno#servile": {
+    "key": "subalterno#servile",
+    "kind": "word",
+    "lemma": "subalterno",
+    "gloss": "servile · subordinate · inferior"
   },
   "suceder#happen": {
     "key": "suceder#happen",
@@ -300,5 +355,33 @@
     "lemma": "superlativo",
     "gloss": "superlative",
     "info": "A word for the highest degree: gravíssimo (extremely serious), amaríssimo (most bitter)."
+  },
+  "supor#suppose": {
+    "key": "supor#suppose",
+    "kind": "verb",
+    "lemma": "supor",
+    "gloss": "to suppose · to assume",
+    "verb": {
+      "form": "Irregular, like pôr: suponho, supõe; subjunctive suponha; past supus, supôs.",
+      "use": "Supor = to suppose, assume. Suponho que sim = I suppose so. Não lhe suponhas alma subalterna = don't imagine he had a servile soul.",
+      "ex": [
+        ["Suponho que sim.","I suppose so."],
+        ["Vamos supor que ele venha.","Let's suppose he comes."]
+      ]
+    }
+  },
+  "suspirar#sigh": {
+    "key": "suspirar#sigh",
+    "kind": "verb",
+    "lemma": "suspirar",
+    "gloss": "to sigh",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Suspirar = to sigh. Suspirar por alguém = to pine for someone. Suspiro = a sigh, and a meringue.",
+      "ex": [
+        ["Ela suspirou fundo.","She sighed deeply."],
+        ["Ele suspira por ela.","He pines for her."]
+      ]
+    }
   }
 }
