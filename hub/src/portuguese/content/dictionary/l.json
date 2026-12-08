@@ -1,4 +1,10 @@
 {
+  "lacuna#gap": {
+    "key": "lacuna#gap",
+    "kind": "word",
+    "lemma": "lacuna",
+    "gloss": "gap · something missing"
+  },
   "lavadouro#wash-house": {
     "key": "lavadouro#wash-house",
     "kind": "word",
@@ -41,6 +47,20 @@
       "left": "In Portugal people still say 'lembrou-me de…' (it reminded me of / I remembered)."
     }
   },
+  "ler#read": {
+    "key": "ler#read",
+    "kind": "verb",
+    "lemma": "ler",
+    "gloss": "to read",
+    "verb": {
+      "form": "Irregular: leio, lê, lemos, leem; past li, leu; participle lido.",
+      "use": "Ler = to read. Lido (read) can be an adjective for a person: um homem lido = a well-read man.",
+      "ex": [
+        ["Leio antes de dormir.","I read before going to sleep."],
+        ["Você já leu esse livro?","Have you read this book?"]
+      ]
+    }
+  },
   "levar#carry": {
     "key": "levar#carry",
     "kind": "verb",
@@ -55,6 +75,13 @@
       ]
     }
   },
+  "lhe#to-him": {
+    "key": "lhe#to-him",
+    "kind": "common",
+    "lemma": "lhe",
+    "gloss": "to him · to her · to it · to you",
+    "info": "An indirect object pronoun: TO or FOR someone. Dou-lhe = I give (to) you. In the book lhe often means 'you' when someone speaks politely to another person."
+  },
   "lhes#to-them": {
     "key": "lhes#to-them",
     "kind": "common",
@@ -63,11 +90,30 @@
     "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
     "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
   },
+  "ligeiro#light": {
+    "key": "ligeiro#light",
+    "kind": "word",
+    "lemma": "ligeiro",
+    "gloss": "light · swift",
+    "note": "In Brazil today 'ligeiro' mostly means quick (e.g. 'um lanche ligeiro', a quick snack)."
+  },
+  "língua#language": {
+    "key": "língua#language",
+    "kind": "word",
+    "lemma": "língua",
+    "gloss": "language · tongue"
+  },
   "livro#book": {
     "key": "livro#book",
     "kind": "word",
     "lemma": "livro",
     "gloss": "book"
+  },
+  "longo#long": {
+    "key": "longo#long",
+    "kind": "word",
+    "lemma": "longo",
+    "gloss": "long"
   },
   "louça#china": {
     "key": "louça#china",

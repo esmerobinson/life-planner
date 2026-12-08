@@ -16,11 +16,38 @@
       "left": "Vá lá is still used for 'fine, go on then': 'Vá lá, eu te ajudo' (okay, fine, I'll help you), with a slightly old or European feel."
     }
   },
+  "vá#so-be-it": {
+    "key": "vá#so-be-it",
+    "kind": "word",
+    "lemma": "vá",
+    "gloss": "fine · so be it",
+    "info": "A form of ir (go), used alone to let something pass: 'that would be fine, never mind'. The same idea as 'vá lá'."
+  },
   "varanda#veranda": {
     "key": "varanda#veranda",
     "kind": "word",
     "lemma": "varanda",
     "gloss": "veranda · balcony"
+  },
+  "variar#vary": {
+    "key": "variar#vary",
+    "kind": "verb",
+    "lemma": "variar",
+    "gloss": "to vary · to have a change",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Variar = to vary, to change. 'Pra variar' = for a change (often ironic: 'late again, for a change').",
+      "ex": [
+        ["Quis variar um pouco.","I wanted a bit of a change."],
+        ["Pra variar, ele chegou atrasado.","He arrived late, as usual (lit. for a change)."]
+      ]
+    }
+  },
+  "velhice#old-age": {
+    "key": "velhice#old-age",
+    "kind": "word",
+    "lemma": "velhice",
+    "gloss": "old age"
   },
   "velho#old": {
     "key": "velho#old",
@@ -60,6 +87,12 @@
     "lemma": "vida",
     "gloss": "life"
   },
+  "vinte#twenty": {
+    "key": "vinte#twenty",
+    "kind": "common",
+    "lemma": "vinte",
+    "gloss": "twenty"
+  },
   "vir#come": {
     "key": "vir#come",
     "kind": "verb",
@@ -87,5 +120,12 @@
         ["Ela vive viajando.","She's always travelling (lit. lives travelling)."]
       ]
     }
+  },
+  "vos#you-all": {
+    "key": "vos#you-all",
+    "kind": "common",
+    "lemma": "vos",
+    "gloss": "you · to you (plural, vós)",
+    "info": "The object form of vós, the old plural 'you': agradeço-vos = I thank you (all). Brazil has dropped vós; today: 'agradeço a vocês'."
   }
 }

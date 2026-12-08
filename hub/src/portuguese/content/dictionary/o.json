@@ -1,4 +1,11 @@
 {
+  "o-mais-do-tempo#phrase": {
+    "key": "o-mais-do-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "o mais do tempo",
+    "gloss": "most of the time",
+    "note": "Today: 'a maior parte do tempo' or 'quase sempre'."
+  },
   "o-mais#phrase": {
     "key": "o-mais#phrase",
     "kind": "phrase",
@@ -6,17 +13,66 @@
     "gloss": "the rest",
     "note": "Today: 'o resto'."
   },
+  "o#that-which": {
+    "key": "o#that-which",
+    "kind": "common",
+    "lemma": "o (o que, o de)",
+    "gloss": "what · that which · the one",
+    "info": "Before 'que' or 'de', o / a mean 'the one': o que foi = what was; não o do trem = not the one on the train."
+  },
   "o#the": {
     "key": "o#the",
     "kind": "common",
     "lemma": "o",
     "gloss": "the (m.) · it / him"
   },
+  "obra#work": {
+    "key": "obra#work",
+    "kind": "word",
+    "lemma": "obra",
+    "gloss": "work (of writing, art) · building works",
+    "info": "Uma obra = a work, a book. Today 'obra' is also building or repair work: a rua está em obras."
+  },
+  "obrigar#oblige": {
+    "key": "obrigar#oblige",
+    "kind": "verb",
+    "lemma": "obrigar",
+    "gloss": "to oblige · to force",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (obriguei).",
+      "use": "Obrigar alguém a + infinitive = to make someone do. Obrigado / obrigada (thank you) is its participle: 'obliged'.",
+      "ex": [
+        ["Ninguém te obriga a ir.","Nobody's making you go."],
+        ["A chuva nos obrigou a ficar.","The rain forced us to stay."]
+      ]
+    }
+  },
+  "ora#well": {
+    "key": "ora#well",
+    "kind": "common",
+    "lemma": "ora",
+    "gloss": "well · now then",
+    "info": "Opens a sentence: 'well, now…'. Alone, 'Ora!' brushes something aside: 'Oh, come on!'. 'Ora esta!' = Well, really!",
+    "note": "Today in speech: 'bom', 'então'. 'Ora!' survives in 'ora, ora' (well, well)."
+  },
   "os#the": {
     "key": "os#the",
     "kind": "common",
     "lemma": "os",
     "gloss": "the (m. pl.)"
+  },
+  "ou#or": {
+    "key": "ou#or",
+    "kind": "common",
+    "lemma": "ou",
+    "gloss": "or"
+  },
+  "outra-vez#phrase": {
+    "key": "outra-vez#phrase",
+    "kind": "phrase",
+    "lemma": "outra vez",
+    "gloss": "again",
+    "info": "Outra vez = again (lit. 'another time'). Same as 'de novo'."
   },
   "outro#other": {
     "key": "outro#other",

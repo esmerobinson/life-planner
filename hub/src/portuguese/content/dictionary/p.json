@@ -6,6 +6,20 @@
     "gloss": "quiet · peaceful",
     "note": "Still used: 'uma cidade pacata'."
   },
+  "padre-luís-gonçalves-dos-santos#phrase": {
+    "key": "padre-luís-gonçalves-dos-santos#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Luís Gonçalves dos Santos",
+    "gloss": "Father Luís Gonçalves dos Santos",
+    "info": "A Rio priest and historian (1767–1844), author of memoirs of Rio de Janeiro in the time of the Portuguese court (1825)."
+  },
+  "papel#paper": {
+    "key": "papel#paper",
+    "kind": "word",
+    "lemma": "papel",
+    "gloss": "paper · role",
+    "info": "Papel = paper. 'Ter grande papel' = to play a big role."
+  },
   "para#to": {
     "key": "para#to",
     "kind": "common",
@@ -60,11 +74,103 @@
     "lemma": "pássaro",
     "gloss": "bird"
   },
+  "pegar#take-up": {
+    "key": "pegar#take-up",
+    "kind": "verb",
+    "lemma": "pegar",
+    "gloss": "to take (up) · to pick up · to catch",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (peguei).",
+      "use": "Pegar = to pick up, take, catch: pegar o ônibus (take the bus), pegar um resfriado (catch a cold). In 1899 you could say 'pegar de algo' (pegar da pena = take up the pen); today simply 'pegar a caneta'.",
+      "ex": [
+        ["Pega a caneta!","Grab the pen!"],
+        ["Vou pegar o metrô.","I'll take the metro."],
+        ["Peguei um resfriado.","I caught a cold."]
+      ]
+    }
+  },
+  "pena#pen": {
+    "key": "pena#pen",
+    "kind": "word",
+    "lemma": "pena",
+    "gloss": "pen · quill · feather",
+    "info": "A quill pen, from 'pena' = feather. Pena also means pity (que pena! = what a pity) and penalty."
+  },
+  "pensar-em#think-of": {
+    "key": "pensar-em#think-of",
+    "kind": "common",
+    "lemma": "pensar em",
+    "gloss": "to think of · to think about",
+    "info": "Pensar em + noun or infinitive: pensei em fazer = I thought of doing. Penso em você = I think of you."
+  },
+  "pensar#think": {
+    "key": "pensar#think",
+    "kind": "verb",
+    "lemma": "pensar",
+    "gloss": "to think",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pensar = to think. Pensar em = to think of / about. Pensar que = to think that (in speech 'achar que'). Bem pensado = all things considered.",
+      "ex": [
+        ["Penso em você.","I think of you."],
+        ["Pensei em viajar.","I thought about travelling."]
+      ]
+    }
+  },
+  "perder#lose": {
+    "key": "perder#lose",
+    "kind": "verb",
+    "lemma": "perder",
+    "gloss": "to lose",
+    "verb": {
+      "form": "Irregular in the eu form: perco, perde, perdemos, perdem; subjunctive perca.",
+      "use": "Perder = to lose (things, people, games) and to miss (perder o ônibus, miss the bus). Perder a ideia de = to give up the idea of.",
+      "ex": [
+        ["Perdi a chave.","I lost the key."],
+        ["Corre, senão você perde o trem!","Run, or you'll miss the train!"]
+      ]
+    }
+  },
+  "perpassar#glide-past": {
+    "key": "perpassar#glide-past",
+    "kind": "verb",
+    "lemma": "perpassar",
+    "gloss": "to glide past · to pass by",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perpassar = to pass lightly by, to run through. Literary: um arrepio perpassou o corpo (a shiver ran through the body).",
+      "ex": [
+        ["As sombras perpassavam.","The shadows glided past."],
+        ["Um medo perpassou a sala.","A fear ran through the room."]
+      ]
+    }
+  },
   "personagem#character": {
     "key": "personagem#character",
     "kind": "word",
     "lemma": "personagem",
     "gloss": "character · figure"
+  },
+  "pessoa#person": {
+    "key": "pessoa#person",
+    "kind": "word",
+    "lemma": "pessoa",
+    "gloss": "person",
+    "info": "Pessoas = people. Also 'toda a pessoa' = his whole person, all of him."
+  },
+  "pintar#paint": {
+    "key": "pintar#paint",
+    "kind": "verb",
+    "lemma": "pintar",
+    "gloss": "to paint",
+    "verb": {
+      "form": "Regular -ar verb; participle pintado.",
+      "use": "Pintar = to paint, to dye (pintar o cabelo). In Brazilian slang 'pintar' also means 'to turn up': pintou uma ideia (an idea popped up).",
+      "ex": [
+        ["Pintei a parede de azul.","I painted the wall blue."],
+        ["Ela pinta o cabelo.","She dyes her hair."]
+      ]
+    }
   },
   "pintor#painter": {
     "key": "pintor#painter",
@@ -72,11 +178,25 @@
     "lemma": "pintor",
     "gloss": "painter"
   },
+  "pintura#paint": {
+    "key": "pintura#paint",
+    "kind": "word",
+    "lemma": "pintura",
+    "gloss": "paint · dye · (also) painting",
+    "info": "Pintura is also the stuff you paint with, here hair dye: 'a pintura que se põe na barba'."
+  },
   "pintura#painting": {
     "key": "pintura#painting",
     "kind": "word",
     "lemma": "pintura",
     "gloss": "painting"
+  },
+  "pior#worse": {
+    "key": "pior#worse",
+    "kind": "word",
+    "lemma": "pior",
+    "gloss": "worse · worst",
+    "info": "The irregular comparative of mau / ruim (bad). O pior = the worst."
   },
   "poço#well": {
     "key": "poço#well",
@@ -84,11 +204,60 @@
     "lemma": "poço",
     "gloss": "well"
   },
+  "poder#can": {
+    "key": "poder#can",
+    "kind": "verb",
+    "lemma": "poder",
+    "gloss": "can · to be able · may",
+    "verb": {
+      "form": "Irregular: posso, pode, podemos, podem; past pude, pôde; imperfect podia; conditional poderia.",
+      "use": "Poder + infinitive = can, may. Poderia = could, would be able (polite: você poderia…?). Pode ser = maybe, it could be. Pôde (past) keeps its accent to tell it from pode (present).",
+      "ex": [
+        ["Você pode me ajudar?","Can you help me?"],
+        ["Poderia abrir a janela?","Could you open the window?"],
+        ["Pode ser que chova.","It might rain."]
+      ]
+    }
+  },
+  "poeta#poet": {
+    "key": "poeta#poet",
+    "kind": "word",
+    "lemma": "poeta",
+    "gloss": "poet"
+  },
+  "pois#well": {
+    "key": "pois#well",
+    "kind": "common",
+    "lemma": "pois",
+    "gloss": "well · so · then",
+    "info": "At the start of a sentence 'pois' opens a remark, often with surprise or emphasis: Pois, senhor… = Well, sir… It can also mean 'because' or 'since'.",
+    "note": "Still used in 'pois é' (that's right, yeah), very common in Brazil."
+  },
+  "política#politics": {
+    "key": "política#politics",
+    "kind": "word",
+    "lemma": "política",
+    "gloss": "politics · policy"
+  },
+  "ponta#end": {
+    "key": "ponta#end",
+    "kind": "word",
+    "lemma": "ponta",
+    "gloss": "end · tip · point",
+    "info": "'Atar as duas pontas' = tie the two ends together, like the two ends of a rope. Ponta also = tip (a ponta do dedo, fingertip)."
+  },
   "por-baixo#phrase": {
     "key": "por-baixo#phrase",
     "kind": "phrase",
     "lemma": "por baixo",
     "gloss": "underneath"
+  },
+  "por#for": {
+    "key": "por#for",
+    "kind": "common",
+    "lemma": "por",
+    "gloss": "for · because of · by · through",
+    "info": "Por has many uses: por isso (so, that's why), por graça (for fun), por ironia (out of irony), começar por (to begin with). Por + o / a joins up: pelo, pela."
   },
   "pôr#put": {
     "key": "pôr#put",
@@ -112,12 +281,25 @@
     "gloss": "however · though",
     "note": "Still used, but mainly in writing; in speech 'mas'."
   },
+  "pouco#little": {
+    "key": "pouco#little",
+    "kind": "common",
+    "lemma": "pouco",
+    "gloss": "little · not much · seldom",
+    "info": "Pouco = little, not much. Pouco apareço = I seldom go out. Um pouco = a bit (note the difference: pouco is 'little', um pouco is 'a little')."
+  },
   "prédio#building": {
     "key": "prédio#building",
     "kind": "word",
     "lemma": "prédio",
     "gloss": "building",
     "note": "Today 'prédio' almost always means a block of flats."
+  },
+  "preliminar#preliminary": {
+    "key": "preliminar#preliminary",
+    "kind": "word",
+    "lemma": "preliminar",
+    "gloss": "preliminary · groundwork"
   },
   "principal#main": {
     "key": "principal#main",

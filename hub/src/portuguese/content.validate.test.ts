@@ -30,7 +30,7 @@ const SRC = resolve(ROOT, "scripts/portuguese");
  * Chapters allowed to be annotated only in part. Chapter 2 holds paragraphs 1-5 (the phase 1 fixture)
  * until Task 3 of the annotate-ch1-20 plan finishes it: Task 3 must empty this list.
  */
-const PARTIAL_OK: number[] = [2];
+const PARTIAL_OK: number[] = [];
 /** What book.json says is annotated. Each batch task extends it; after Task 6 it is [1..20]. */
 const EXPECTED_ANNOTATED: number[] = [2];
 

@@ -10,5 +10,26 @@
     "kind": "word",
     "lemma": "janela",
     "gloss": "window"
+  },
+  "jardinar#garden": {
+    "key": "jardinar#garden",
+    "kind": "verb",
+    "lemma": "jardinar",
+    "gloss": "to garden",
+    "verb": {
+      "form": "Regular -ar verb (from jardim).",
+      "use": "Jardinar = to garden. Today Brazilians more often say 'cuidar do jardim' or 'mexer com jardinagem'.",
+      "ex": [
+        ["Ele gosta de jardinar.","He likes gardening."],
+        ["Mexo com jardinagem nos fins de semana.","I do some gardening at weekends."]
+      ]
+    }
+  },
+  "jurisprudência#law": {
+    "key": "jurisprudência#law",
+    "kind": "word",
+    "lemma": "jurisprudência",
+    "gloss": "jurisprudence · law",
+    "info": "The study of law. Today it also means 'case law' (past court decisions)."
   }
 }

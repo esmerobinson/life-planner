@@ -1,10 +1,37 @@
 {
+  "gastar#spend": {
+    "key": "gastar#spend",
+    "kind": "verb",
+    "lemma": "gastar",
+    "gloss": "to spend · to use up",
+    "verb": {
+      "form": "Regular -ar verb; participle gasto (gastado also exists).",
+      "use": "Gastar = to spend (money, time), to wear out. O tempo é gasto em… = the time is spent on…",
+      "ex": [
+        ["Gastei muito dinheiro.","I spent a lot of money."],
+        ["Não gaste seu tempo com isso.","Don't waste your time on that."]
+      ]
+    }
+  },
+  "geologia#geology": {
+    "key": "geologia#geology",
+    "kind": "word",
+    "lemma": "geologia",
+    "gloss": "geology"
+  },
   "gosto#taste": {
     "key": "gosto#taste",
     "kind": "word",
     "lemma": "gosto",
     "gloss": "taste · fashion",
     "info": "'era gosto do tempo' = it was the fashion of the time."
+  },
+  "grande#great": {
+    "key": "grande#great",
+    "kind": "word",
+    "lemma": "grande",
+    "gloss": "great",
+    "info": "Before a noun, grande often means 'great' rather than 'big': um grande homem = a great man; um homem grande = a big man."
   },
   "grande#large": {
     "key": "grande#large",

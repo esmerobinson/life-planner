@@ -7,14 +7,14 @@ describe("portuguese content loader", () => {
     const ch = await loadChapter(2);
     expect(ch).not.toBeNull();
     expect(ch!.label).toBe("CAPÍTULO II");
-    expect(ch!.paragraphs).toHaveLength(5);
+    expect(ch!.paragraphs).toHaveLength(9);
     expect(ch!.pages).toEqual([5, 7]);
-    expect(ch!.paragraphs.map((p) => p.words)).toEqual([23, 119, 34, 16, 58]);
-    expect(ch!.paragraphs.every((p) => p.page === 5)).toBe(true);
+    expect(ch!.paragraphs.map((p) => p.words)).toEqual([23, 119, 34, 16, 58, 183, 72, 126, 95]);
+    expect(ch!.paragraphs.map((p) => p.page)).toEqual([5, 5, 5, 5, 5, 5, 6, 6, 7]);
   });
 
   it("returns null for a chapter that is not annotated", async () => {
-    expect(await loadChapter(3)).toBeNull();
+    expect(await loadChapter(148)).toBeNull();
   });
 
   it("tokens reproduce each paragraph's text (word counts match)", async () => {

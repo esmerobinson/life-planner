@@ -11,12 +11,44 @@
     "lemma": "não",
     "gloss": "not · no"
   },
+  "narração#narrative": {
+    "key": "narração#narrative",
+    "kind": "word",
+    "lemma": "narração",
+    "gloss": "narrative · telling"
+  },
+  "nas#in-the": {
+    "key": "nas#in-the",
+    "kind": "common",
+    "lemma": "nas = em + as",
+    "gloss": "in the · on the (f. pl.)"
+  },
   "naturalmente#no-doubt": {
     "key": "naturalmente#no-doubt",
     "kind": "word",
     "lemma": "naturalmente",
     "gloss": "no doubt · presumably",
     "info": "Here it means 'as you'd expect', not 'in a natural way'."
+  },
+  "necessário#necessary": {
+    "key": "necessário#necessary",
+    "kind": "word",
+    "lemma": "necessário",
+    "gloss": "necessary · needed",
+    "info": "'Se fazer necessário' = to make yourself needed."
+  },
+  "nela#in-her": {
+    "key": "nela#in-her",
+    "kind": "common",
+    "lemma": "nela = em + ela",
+    "gloss": "in her · in it (f.)"
+  },
+  "nem#nor": {
+    "key": "nem#nor",
+    "kind": "common",
+    "lemma": "nem",
+    "gloss": "nor · not even",
+    "info": "Nem… nem… = neither… nor… Nem por isso = not for that reason. Nem tanto = not even that much."
   },
   "nero#nero": {
     "key": "nero#nero",
@@ -43,5 +75,18 @@
     "lemma": "nos = em + os",
     "gloss": "in the (m. pl.)",
     "info": "Careful: 'nos' can also mean 'us'."
+  },
+  "novembro#november": {
+    "key": "novembro#november",
+    "kind": "word",
+    "lemma": "novembro",
+    "gloss": "November",
+    "info": "Months are written with a small letter in Portuguese."
+  },
+  "nunca#never": {
+    "key": "nunca#never",
+    "kind": "common",
+    "lemma": "nunca",
+    "gloss": "never"
   }
 }

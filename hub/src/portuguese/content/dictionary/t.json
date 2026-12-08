@@ -5,6 +5,13 @@
     "lemma": "tal",
     "gloss": "such"
   },
+  "talvez#perhaps": {
+    "key": "talvez#perhaps",
+    "kind": "common",
+    "lemma": "talvez",
+    "gloss": "perhaps · maybe",
+    "info": "Talvez + Imperfeito / Presente do subjuntivo: talvez ele venha = maybe he'll come."
+  },
   "também#also": {
     "key": "também#also",
     "kind": "common",
@@ -16,6 +23,13 @@
     "kind": "common",
     "lemma": "tão",
     "gloss": "so"
+  },
+  "tarde#afternoon": {
+    "key": "tarde#afternoon",
+    "kind": "word",
+    "lemma": "tarde",
+    "gloss": "afternoon · late",
+    "info": "A tarde = the afternoon. As an adverb, tarde = late: cheguei tarde."
   },
   "tempo#time": {
     "key": "tempo#time",
@@ -45,11 +59,25 @@
     "gloss": "ceiling",
     "note": "Old spelling. Silent letters like this c were dropped from Brazilian spelling in 1943: today 'teto'."
   },
+  "tinta#dye": {
+    "key": "tinta#dye",
+    "kind": "word",
+    "lemma": "tinta",
+    "gloss": "dye · paint · ink",
+    "info": "Tinta = paint, ink, hair dye. Tinta de cabelo = hair dye."
+  },
   "título#title": {
     "key": "título#title",
     "kind": "word",
     "lemma": "título",
     "gloss": "title"
+  },
+  "todo#all": {
+    "key": "todo#all",
+    "kind": "common",
+    "lemma": "todo / toda",
+    "gloss": "all · every · the whole",
+    "info": "Todos os amigos = all the friends. Toda a cara = the whole face. Todo dia = every day."
   },
   "tomar#hold": {
     "key": "tomar#hold",
@@ -65,10 +93,44 @@
       ]
     }
   },
+  "trem#train": {
+    "key": "trem#train",
+    "kind": "word",
+    "lemma": "trem",
+    "gloss": "train",
+    "info": "In Minas Gerais 'trem' is also slang for 'thing': que trem é esse? = what's this thing?"
+  },
+  "tremer#tremble": {
+    "key": "tremer#tremble",
+    "kind": "verb",
+    "lemma": "tremer",
+    "gloss": "to tremble · to shake",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Tremer = to shake, tremble. Tremer de frio / de medo = to shake with cold / fear.",
+      "ex": [
+        ["Minhas mãos tremem.","My hands are shaking."],
+        ["Ela tremia de frio.","She was shivering with cold."]
+      ]
+    }
+  },
   "três#three": {
     "key": "três#three",
     "kind": "common",
     "lemma": "três",
     "gloss": "three"
+  },
+  "tu#you": {
+    "key": "tu#you",
+    "kind": "common",
+    "lemma": "tu",
+    "gloss": "you (informal)",
+    "info": "The informal 'you'. The book uses it to talk to the reader or to a friend, with its own verb forms: tu vais, tu incitas. See the grammar card on tu and vós."
+  },
+  "tudo#everything": {
+    "key": "tudo#everything",
+    "kind": "common",
+    "lemma": "tudo",
+    "gloss": "everything · all"
   }
 }

@@ -1,9 +1,69 @@
 {
+  "raro#rare": {
+    "key": "raro#rare",
+    "kind": "word",
+    "lemma": "raro",
+    "gloss": "rare · few"
+  },
   "razão#reason": {
     "key": "razão#reason",
     "kind": "word",
     "lemma": "razão",
     "gloss": "reason"
+  },
+  "recente#recent": {
+    "key": "recente#recent",
+    "kind": "word",
+    "lemma": "recente",
+    "gloss": "recent"
+  },
+  "recompor#rebuild": {
+    "key": "recompor#rebuild",
+    "kind": "verb",
+    "lemma": "recompor",
+    "gloss": "to rebuild · to piece together again",
+    "verb": {
+      "form": "Irregular, like pôr: recomponho, recompõe; past recompus, recompôs.",
+      "use": "Recompor = to put back together (re- + compor). Recompor-se = to pull yourself together, recover: ela se recompôs.",
+      "ex": [
+        ["Tentei recompor a história.","I tried to piece the story together."],
+        ["Ela chorou, mas logo se recompôs.","She cried, but soon pulled herself together."]
+      ]
+    }
+  },
+  "reconstituir#rebuild": {
+    "key": "reconstituir#rebuild",
+    "kind": "verb",
+    "lemma": "reconstituir",
+    "gloss": "to rebuild · to reconstruct",
+    "verb": {
+      "form": "Like other -uir verbs: reconstituo, reconstitui, reconstituímos, reconstituem.",
+      "use": "Reconstituir = to reconstruct (a scene, the past). The police 'reconstitui o crime' = reconstructs the crime.",
+      "ex": [
+        ["A polícia reconstituiu o crime.","The police reconstructed the crime."],
+        ["Quero reconstituir o passado.","I want to rebuild the past."]
+      ]
+    }
+  },
+  "recordação#memory": {
+    "key": "recordação#memory",
+    "kind": "word",
+    "lemma": "recordação",
+    "gloss": "memory · keepsake",
+    "info": "A memory of something, or an object kept to remember it (a souvenir)."
+  },
+  "relativo#relating": {
+    "key": "relativo#relating",
+    "kind": "word",
+    "lemma": "relativo",
+    "gloss": "relating (to) · about",
+    "info": "Relativo a = relating to, about."
+  },
+  "reminiscência#memory": {
+    "key": "reminiscência#memory",
+    "kind": "word",
+    "lemma": "reminiscência",
+    "gloss": "memory · reminiscence"
   },
   "reproduzir#reproduce": {
     "key": "reproduzir#reproduce",
@@ -18,6 +78,40 @@
         ["É difícil reproduzir esse som.","It's hard to reproduce that sound."]
       ]
     }
+  },
+  "restar#remain": {
+    "key": "restar#remain",
+    "kind": "verb",
+    "lemma": "restar",
+    "gloss": "to be left · to remain",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Like faltar, the thing left over is the subject: os amigos que me restam = the friends I have left (lit. that remain to me). Só resta esperar = all that's left is to wait.",
+      "ex": [
+        ["Restam dois pedaços.","There are two pieces left."],
+        ["Só me resta agradecer.","All I can do is thank you."]
+      ]
+    }
+  },
+  "restaurar#restore": {
+    "key": "restaurar#restore",
+    "kind": "verb",
+    "lemma": "restaurar",
+    "gloss": "to restore",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Restaurar = to restore, bring back. Common today for buildings and paintings: restaurar um quadro.",
+      "ex": [
+        ["Restauraram a igreja.","They restored the church."],
+        ["Quero restaurar a paz.","I want to restore the peace."]
+      ]
+    }
+  },
+  "rosto#face": {
+    "key": "rosto#face",
+    "kind": "word",
+    "lemma": "rosto",
+    "gloss": "face"
   },
   "rua-de-mata-cavalos#phrase": {
     "key": "rua-de-mata-cavalos#phrase",

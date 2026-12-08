@@ -1,4 +1,11 @@
 {
+  "a-certos-respeitos#phrase": {
+    "key": "a-certos-respeitos#phrase",
+    "kind": "phrase",
+    "lemma": "a certos respeitos",
+    "gloss": "in certain respects",
+    "note": "Today: 'em certos aspectos' or 'de certa forma'."
+  },
   "a-pena-na-mão#phrase": {
     "key": "a-pena-na-mão#phrase",
     "kind": "phrase",
@@ -7,17 +14,138 @@
     "info": "'os motivos que me põem a pena na mão' = the reasons that make me take up the pen. Pena = quill pen (also 'pity': que pena!).",
     "note": "Today: 'o que me levou a escrever'."
   },
+  "a#it": {
+    "key": "a#it",
+    "kind": "common",
+    "lemma": "a (pronoun)",
+    "gloss": "it · her",
+    "info": "An object pronoun: it or her, for a feminine thing or person. After some verb endings it is written -la or -na."
+  },
   "a#the": {
     "key": "a#the",
     "kind": "common",
     "lemma": "a",
     "gloss": "the (f.) · to · her / it"
   },
+  "a#to": {
+    "key": "a#to",
+    "kind": "common",
+    "lemma": "a (preposition)",
+    "gloss": "to · at",
+    "info": "The preposition a: to, at. Joined with the article it becomes ao, à, aos, às. In 'não a mim' (not me) it marks a person as the object."
+  },
+  "à#to-the": {
+    "key": "à#to-the",
+    "kind": "common",
+    "lemma": "à = a + a",
+    "gloss": "to the (f.) · at the",
+    "info": "The preposition a (to) + the article a (the) joined; the grave accent (`) shows the join. À noite = at night; vou à praia = I'm going to the beach."
+  },
+  "acabar-por#end-up": {
+    "key": "acabar-por#end-up",
+    "kind": "common",
+    "lemma": "acabar por",
+    "gloss": "to end up (doing)",
+    "info": "Acabar por + infinitive = to end up doing: acabou por exaurir-me = it ended up wearing me out. Today Brazilians usually say acabar + -ndo: acabou me cansando."
+  },
+  "acabar#end-up": {
+    "key": "acabar#end-up",
+    "kind": "verb",
+    "lemma": "acabar (acabar + -ndo, acabar por)",
+    "gloss": "to end up (doing)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar + gerúndio (-ndo) or acabar por + infinitive = to end up doing, finally to do: acabou recitando = he ended up reciting. Acabar alone = to finish; acabar de + infinitive = to have just done.",
+      "ex": [
+        ["Acabei comprando o vestido.","I ended up buying the dress."],
+        ["Ele acabou por desistir.","He finally gave up (formal)."]
+      ]
+    }
+  },
+  "achar#find": {
+    "key": "achar#find",
+    "kind": "verb",
+    "lemma": "achar",
+    "gloss": "to find · to think",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Achar = to find (achei a chave), and very often 'to think, reckon': acho que sim (I think so), o que você acha? (what do you think?).",
+      "ex": [
+        ["Achei minha carteira!","I found my wallet!"],
+        ["Acho que vai chover.","I think it's going to rain."],
+        ["Você que acha?","What do you think? (1899 word order)"]
+      ]
+    }
+  },
+  "acudir#come-to-mind": {
+    "key": "acudir#come-to-mind",
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to come to (mind) · to come to the rescue",
+    "note": "Literary. Today: 'me veio à cabeça' (it came to mind), 'socorrer' (to help).",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "Acudir = to come running to help: acudam! (help!). Also, of ideas, to come to mind: as ideias me acudiram. Literary today; in speech 'socorrer' (to help) and 'me veio à cabeça' (it came to mind).",
+      "ex": [
+        ["Os vizinhos acudiram.","The neighbours came to help."],
+        ["Me veio uma ideia.","An idea came to me (everyday)."]
+      ]
+    }
+  },
+  "adolescência#adolescence": {
+    "key": "adolescência#adolescence",
+    "kind": "word",
+    "lemma": "adolescência",
+    "gloss": "adolescence · youth"
+  },
   "agora#now": {
     "key": "agora#now",
     "kind": "common",
     "lemma": "agora",
     "gloss": "now"
+  },
+  "agradecer#thank": {
+    "key": "agradecer#thank",
+    "kind": "verb",
+    "lemma": "agradecer",
+    "gloss": "to thank (for)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (agradeço).",
+      "use": "Agradecer algo a alguém = to thank someone for something. Agradeço a ajuda = thank you for the help. Agradecer de cabeça = to nod your thanks.",
+      "ex": [
+        ["Agradeço o convite.","Thank you for the invitation."],
+        ["Quero agradecer a todos.","I want to thank everyone."]
+      ]
+    }
+  },
+  "aguentar#bear": {
+    "key": "aguentar#bear",
+    "kind": "verb",
+    "lemma": "aguentar",
+    "gloss": "to bear · to stand · to take",
+    "note": "Spelled 'aguenta' since 2009 (no ¨).",
+    "verb": {
+      "form": "Regular -ar verb. Spelled agüentar in the book (1899).",
+      "use": "Aguentar = to put up with, to hold out. Very common: não aguento mais = I can't take it any more. Aguenta firme! = hang in there!",
+      "ex": [
+        ["Não aguento mais esse calor.","I can't stand this heat any more."],
+        ["Aguenta aí, já vou.","Hang on, I'm coming."]
+      ]
+    }
+  },
+  "aí#there": {
+    "key": "aí#there",
+    "kind": "common",
+    "lemma": "aí",
+    "gloss": "there · here (now)",
+    "info": "Aí = there (near you), or 'then, at that point'. In 'Aí vindes outra vez' it points at the moment: here you come again."
+  },
+  "ainda#still": {
+    "key": "ainda#still",
+    "kind": "common",
+    "lemma": "ainda",
+    "gloss": "still · even · yet",
+    "info": "Ainda = still, yet. Ainda agora = even now. Ainda não = not yet."
   },
   "alcançar#grasp": {
     "key": "alcançar#grasp",
@@ -44,6 +172,21 @@
       "left": "Alcançar is very much alive, but for 'reach / achieve': alcançar a meta (reach the goal)."
     }
   },
+  "alcançar#manage": {
+    "key": "alcançar#manage",
+    "kind": "verb",
+    "lemma": "alcançar",
+    "gloss": "to manage (to) · to succeed in",
+    "note": "Today: 'conseguir' + infinitive.",
+    "verb": {
+      "form": "Regular -ar verb. ç before a / o (alcanço), c before e (alcancei).",
+      "use": "Alcançar + infinitive = to manage to: não alcançavam reconstituir = they couldn't manage to rebuild. Today: conseguir. Alcançar today means to reach or achieve.",
+      "ex": [
+        ["Não alcancei entender.","I couldn't manage to understand (1899 style)."],
+        ["Não consegui entender.","I couldn't understand (today)."]
+      ]
+    }
+  },
   "alcova#alcove": {
     "key": "alcova#alcove",
     "kind": "word",
@@ -51,12 +194,32 @@
     "gloss": "alcove (a small windowless bedroom)",
     "info": "Typical of old Rio houses."
   },
+  "alegre#happy": {
+    "key": "alegre#happy",
+    "kind": "word",
+    "lemma": "alegre",
+    "gloss": "happy · cheerful"
+  },
+  "algum#some": {
+    "key": "algum#some",
+    "kind": "common",
+    "lemma": "algum / alguma",
+    "gloss": "some · a few · any",
+    "info": "Alguns, algumas = some, a few. In a negative sentence it can mean 'none at all': sem dúvida alguma = without any doubt."
+  },
   "americano#american": {
     "key": "americano#american",
     "kind": "word",
     "lemma": "americano",
     "gloss": "American (of the Americas)",
     "info": "Here: from this side of the Atlantic, i.e. Brazilian, not 'from the USA'."
+  },
+  "amigo#friend": {
+    "key": "amigo#friend",
+    "kind": "word",
+    "lemma": "amigo / amiga",
+    "gloss": "friend",
+    "info": "Amiga = a female friend. 'Os amigos' can be all friends, or the men only when set against 'as amigas'."
   },
   "análogo#analogous": {
     "key": "análogo#analogous",
@@ -108,11 +271,65 @@
     "gloss": "to the · at the",
     "info": "'ao centro' = in the middle."
   },
+  "aos#to-the": {
+    "key": "aos#to-the",
+    "kind": "common",
+    "lemma": "aos = a + os",
+    "gloss": "to the (m. pl.)"
+  },
+  "apagar#fade": {
+    "key": "apagar#fade",
+    "kind": "verb",
+    "lemma": "apagar",
+    "gloss": "to fade · to put out · to erase",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (apaguei).",
+      "use": "Apagar = to put out (a light, a fire), to erase. Apagar-se = to go out, fade: a luz se apagou. Nunca se me apagou do espírito = it never faded from my mind.",
+      "ex": [
+        ["Apaga a luz!","Turn off the light!"],
+        ["A lembrança nunca se apagou.","The memory never faded."]
+      ]
+    }
+  },
+  "aparecer#appear": {
+    "key": "aparecer#appear",
+    "kind": "verb",
+    "lemma": "aparecer",
+    "gloss": "to appear · to show up · to go out (and be seen)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (apareço, apareça).",
+      "use": "Aparecer = to appear, show up. 'Aparece lá em casa!' = come round sometime! Pouco apareço = I'm seldom seen, I rarely go out.",
+      "ex": [
+        ["Ele apareceu de repente.","He showed up out of nowhere."],
+        ["Aparece lá em casa!","Come round to my place sometime!"]
+      ]
+    }
+  },
+  "apenas#only": {
+    "key": "apenas#only",
+    "kind": "common",
+    "lemma": "apenas",
+    "gloss": "only · just · merely",
+    "info": "Apenas = only, a bit more formal than 'só'. Apenas isso = just that."
+  },
+  "aquele#that": {
+    "key": "aquele#that",
+    "kind": "common",
+    "lemma": "aquele / aquela",
+    "gloss": "that (over there, back then)",
+    "info": "Aquele, aquela = that, for things far from you in space or time: aquela vida = that life (long ago). Joined with em it becomes naquele, naquela; with de, daquele, daquela."
+  },
   "aqui#here": {
     "key": "aqui#here",
     "kind": "common",
     "lemma": "aqui",
     "gloss": "here"
+  },
+  "árido#arid": {
+    "key": "árido#arid",
+    "kind": "word",
+    "lemma": "árido",
+    "gloss": "arid · dry and dull"
   },
   "as#the": {
     "key": "as#the",
@@ -133,6 +350,28 @@
     "lemma": "aspecto",
     "gloss": "look · appearance"
   },
+  "assentar-a-mão#phrase": {
+    "key": "assentar-a-mão#phrase",
+    "kind": "phrase",
+    "lemma": "assentar a mão",
+    "gloss": "to get your hand in · to practise",
+    "info": "Literally 'to settle the hand': to practise until you are steady and sure.",
+    "note": "Today: 'pegar o jeito' or 'treinar a mão'."
+  },
+  "assentar#settle": {
+    "key": "assentar#settle",
+    "kind": "verb",
+    "lemma": "assentar",
+    "gloss": "to settle · to steady",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Assentar = to settle, to lay firmly, to set down. Assentar a mão = to get your hand in. Today 'assentar' is used for dust settling (a poeira assentou) and for laying tiles or bricks.",
+      "ex": [
+        ["Assentei a mão com exercícios.","I got my hand in with exercises."],
+        ["Espera a poeira assentar.","Wait for the dust to settle."]
+      ]
+    }
+  },
   "assim#like-this": {
     "key": "assim#like-this",
     "kind": "common",
@@ -146,11 +385,31 @@
     "gloss": "two-storey",
     "info": "From 'sobrado', the two-storey townhouse of colonial Rio."
   },
+  "atar#tie": {
+    "key": "atar#tie",
+    "kind": "verb",
+    "lemma": "atar",
+    "gloss": "to tie (together)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atar = to tie, to join. Literary; in speech Brazilians say 'amarrar' (amarrar o sapato, tie your shoe). Atar survives in 'atar as pontas' and 'não ata nem desata' (he can't make up his mind).",
+      "ex": [
+        ["Ele atou as duas pontas da corda.","He tied the two ends of the rope."],
+        ["Amarra o cadarço!","Tie your shoelace! (everyday verb)"]
+      ]
+    }
+  },
   "augusto#augustus": {
     "key": "augusto#augustus",
     "kind": "name",
     "lemma": "Augusto",
     "gloss": "Augustus",
     "info": "The first Roman emperor."
+  },
+  "autópsia#autopsy": {
+    "key": "autópsia#autopsy",
+    "kind": "word",
+    "lemma": "autópsia",
+    "gloss": "autopsy"
   }
 }

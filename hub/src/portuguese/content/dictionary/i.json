@@ -1,9 +1,29 @@
 {
+  "idade#age": {
+    "key": "idade#age",
+    "kind": "word",
+    "lemma": "idade",
+    "gloss": "age"
+  },
+  "ideia#idea": {
+    "key": "ideia#idea",
+    "kind": "word",
+    "lemma": "ideia",
+    "gloss": "idea",
+    "info": "Written 'idéia' in the book (1899 spelling).",
+    "note": "Spelled 'ideia' since 2009."
+  },
   "igual#the-same": {
     "key": "igual#the-same",
     "kind": "word",
     "lemma": "igual",
     "gloss": "the same · equal"
+  },
+  "ilusão#illusion": {
+    "key": "ilusão#illusion",
+    "kind": "word",
+    "lemma": "ilusão",
+    "gloss": "illusion"
   },
   "imprimir#print": {
     "key": "imprimir#print",
@@ -20,17 +40,44 @@
       ]
     }
   },
+  "incitar#urge": {
+    "key": "incitar#urge",
+    "kind": "verb",
+    "lemma": "incitar",
+    "gloss": "to urge · to spur on",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Incitar alguém a + infinitive = to urge someone to do. Formal; in speech 'animar' or 'incentivar'.",
+      "ex": [
+        ["Ele me incitou a escrever.","He urged me to write."],
+        ["Ela me incentivou a estudar.","She encouraged me to study (everyday)."]
+      ]
+    }
+  },
   "indicação#instruction": {
     "key": "indicação#instruction",
     "kind": "word",
     "lemma": "indicação",
     "gloss": "instruction · direction"
   },
+  "inquieto#restless": {
+    "key": "inquieto#restless",
+    "kind": "word",
+    "lemma": "inquieto",
+    "gloss": "restless · uneasy"
+  },
   "interior#inner": {
     "key": "interior#inner",
     "kind": "word",
     "lemma": "interior",
     "gloss": "inner · indoor"
+  },
+  "interno#inside": {
+    "key": "interno#inside",
+    "kind": "word",
+    "lemma": "interno",
+    "gloss": "internal · (o interno) the inside",
+    "info": "'O interno' = what is inside, the inner part."
   },
   "ir#go": {
     "key": "ir#go",

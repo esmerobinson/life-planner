@@ -5,6 +5,13 @@
     "lemma": "um",
     "gloss": "a · one (m.)"
   },
+  "uma-vez-que#phrase": {
+    "key": "uma-vez-que#phrase",
+    "kind": "phrase",
+    "lemma": "uma vez que",
+    "gloss": "since · seeing that",
+    "info": "Uma vez que = since, given that. Still common in writing: uma vez que você chegou, podemos começar."
+  },
   "uma#a": {
     "key": "uma#a",
     "kind": "common",
