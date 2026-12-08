@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
    Coach link; an import with the Pretend phone series series' 14 episodes showing together on the Board
    (Series filter and Show by series); nothing scrolls sideways. The clock is fixed at 10:00 on
    Tuesday 1 December 2026. All data is made up.
-   WRITTEN, NOT RUN in the build session (no browser there). Set SHOTS_DIR to save screenshots. */
+   First run 4 Dec 2026 (publish-1204); fixed 8 Dec. Set SHOTS_DIR to save screenshots. */
 
 type Row = Record<string, unknown>;
 const DAY = "2026-12-01";
@@ -109,8 +109,17 @@ for (const width of [390, 1280]) {
       await page.reload();
       await expect(page.getByRole("tablist", { name: "Content" })).toBeVisible();
       await expect(page.getByRole("button", { name: "Star: Pretend tiny phone game" })).toHaveAttribute("aria-pressed", "true");
+      // The card Plan this made is still open after the reload (?open= in the URL, as everywhere in the
+      // app); on a phone that panel covers the page, so close it (Back there, Close on a computer) first.
+      const card = page.getByRole("complementary", { name: "Pretend tiny phone game (@pretend_maker)" });
+      await expect(card).toBeVisible();
+      await card.getByRole("button", { name: width === 390 ? "Back" : "Close", exact: true }).click();
+      await expect(card).toHaveCount(0);
       await page.getByRole("button", { name: "Open: Pretend tiny phone game" }).click();
-      await expect(page.getByRole("dialog", { name: "Pretend tiny phone game" }).getByRole("button", { name: "On the Board: Pretend tiny phone game" })).toBeVisible();
+      const reelAgain = page.getByRole("dialog", { name: "Pretend tiny phone game" });
+      await expect(reelAgain.getByRole("button", { name: "On the Board: Pretend tiny phone game" })).toBeVisible();
+      // The reel panel is full width on a phone: close it before going to the Board.
+      await reelAgain.getByRole("button", { name: "Close", exact: true }).click();
       await page.getByRole("tab", { name: "Board & to-dos" }).click();
       await expect(page.getByRole("region", { name: /^Idea, / }).getByText("Pretend tiny phone game (@pretend_maker)")).toBeVisible();
     });
@@ -124,7 +133,11 @@ for (const width of [390, 1280]) {
       await expect(page.getByText("Open on your Mac for pictures.")).toHaveCount(0);
       await page.getByRole("button", { name: "Open: Pretend tiny phone game" }).click();
       const reel = page.getByRole("dialog", { name: "Pretend tiny phone game" });
-      await expect(reel.locator("img")).toHaveCount(3);
+      // Its three frames; the contact sheet is a fourth picture, folded away until "Contact sheet" opens.
+      await expect(reel.locator(".content-reel-frames img")).toHaveCount(3);
+      await expect(reel.locator("img.content-reel-sheet")).toBeHidden();
+      await reel.getByText("Contact sheet").click();
+      await expect(reel.locator("img.content-reel-sheet")).toBeVisible();
       await reel.getByText("Transcript").click();
       await expect(reel).toContainText("pretend spoken words");
       await noSideways(page);
