@@ -169,6 +169,13 @@
       ]
     }
   },
+  "veleidade#notion": {
+    "key": "veleidade#notion",
+    "kind": "word",
+    "lemma": "veleidade",
+    "gloss": "notion · passing whim · faint wish",
+    "info": "A wish that comes suddenly and does not last, or a plan that will never be carried out. Literary. Ter veleidades de = to have a fancy to, half want to."
+  },
   "velhice#old-age": {
     "key": "velhice#old-age",
     "kind": "word",
@@ -252,6 +259,13 @@
     "lemma": "vergonha",
     "gloss": "shame · embarrassment",
     "info": "Ter vergonha de = to be embarrassed to, ashamed of. Que vergonha! = how embarrassing! Vergonha de dizer = shame at saying."
+  },
+  "verme#worm": {
+    "key": "verme#worm",
+    "kind": "word",
+    "lemma": "verme",
+    "gloss": "worm · grub",
+    "info": "A worm or grub, here the bookworm that eats paper. Also used for a despicable person: aquele verme! An earthworm is a minhoca."
   },
   "verniz#patent-leather": {
     "key": "verniz#patent-leather",

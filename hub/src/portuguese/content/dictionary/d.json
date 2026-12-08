@@ -1121,6 +1121,20 @@
       ]
     }
   },
+  "detestar#hate": {
+    "key": "detestar#hate",
+    "kind": "verb",
+    "lemma": "detestar",
+    "gloss": "to hate · to detest",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Detestar = to hate, can't stand: detesto acordar cedo. A little milder than odiar (to hate). Opposite: adorar.",
+      "ex": [
+        ["Detesto fila.","I hate queues."],
+        ["Ela detesta quando atrasam.","She hates it when people are late."]
+      ]
+    }
+  },
   "deus#god": {
     "key": "deus#god",
     "kind": "name",
@@ -1274,6 +1288,13 @@
     "gloss": "right · law · (adj.) right, straight",
     "info": "A right: direitos humanos. Direitos de autor / direitos autorais = royalties, copyright. Also law (estudar direito) and properly (faz direito!)."
   },
+  "discreto#discreet": {
+    "key": "discreto#discreet",
+    "kind": "word",
+    "lemma": "discreto",
+    "gloss": "discreet · tactful · quiet",
+    "info": "Careful not to draw attention or give things away: um silêncio discreto. Also plain, not showy: uma roupa discreta."
+  },
   "discurso#speech": {
     "key": "discurso#speech",
     "kind": "word",
@@ -1343,6 +1364,13 @@
         ["Estou disposto a ajudar.","I'm willing to help."]
       ]
     }
+  },
+  "dissertação#treatise": {
+    "key": "dissertação#treatise",
+    "kind": "word",
+    "lemma": "dissertação",
+    "gloss": "treatise · essay · dissertation",
+    "info": "A long written study of a subject. In Brazil today: a master's dissertation (dissertação de mestrado), or the essay in a school exam (the Enem's redação is a dissertação)."
   },
   "disso#of-that": {
     "key": "disso#of-that",

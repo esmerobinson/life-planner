@@ -262,6 +262,13 @@
       ]
     }
   },
+  "cantilena#same-old-song": {
+    "key": "cantilena#same-old-song",
+    "kind": "word",
+    "lemma": "cantilena",
+    "gloss": "the same old song · singsong · drone",
+    "info": "A slow, monotonous song; figuratively, the same tiresome words said over and over. A mesma cantilena = the same old story. Speech: a mesma ladainha, o mesmo papo."
+  },
   "canto#corner": {
     "key": "canto#corner",
     "kind": "word",
@@ -411,6 +418,21 @@
     "kind": "word",
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
+  },
+  "catar#pick-through": {
+    "key": "catar#pick-through",
+    "kind": "verb",
+    "lemma": "catar",
+    "gloss": "to pick through · to search · to pick out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Catar = to search carefully, pick out one by one: catar feijão (pick over the beans for stones, a Brazilian kitchen chore), catar piolho (pick out lice), catar conchas na praia (collect shells). In speech: vai catar coquinho! = get lost!",
+      "ex": [
+        ["Minha avó catava feijão na varanda.","My grandmother picked over the beans on the veranda."],
+        ["Catei moedas pelo chão.","I picked up coins off the floor."],
+        ["Vai catar coquinho!","Get lost! (lit. go pick up little coconuts)"]
+      ]
+    }
   },
   "católico#catholic": {
     "key": "católico#catholic",

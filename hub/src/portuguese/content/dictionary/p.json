@@ -62,6 +62,13 @@
     "gloss": "Pádua (the neighbour)",
     "info": "The surname of the family next door, Capitu's father."
   },
+  "pagão#pagan": {
+    "key": "pagão#pagan",
+    "kind": "word",
+    "lemma": "pagão",
+    "gloss": "pagan",
+    "info": "Of the old non-Christian religions, here the Greek ones. Feminine pagã; plural pagãos."
+  },
   "página#page": {
     "key": "página#page",
     "kind": "word",
@@ -293,6 +300,13 @@
     "gloss": "to move on to (doing)",
     "info": "'passo a escrever' = I move on to writing. A useful pattern: 'passou a trabalhar aqui' = he started working here."
   },
+  "passar-palavra#phrase": {
+    "key": "passar-palavra#phrase",
+    "kind": "phrase",
+    "lemma": "passar palavra",
+    "gloss": "to pass the word (round)",
+    "info": "To pass a message or an order from one person to the next, so that everyone says the same. Speech: combinar (to agree beforehand), espalhar (to spread the word)."
+  },
   "passar#go-beyond": {
     "key": "passar#go-beyond",
     "kind": "verb",
@@ -332,6 +346,20 @@
       "ex": [
         ["Passa pra cá, tem lugar.","Come over here, there's room."],
         ["Passamos para a outra sala.","We went through into the other room."]
+      ]
+    }
+  },
+  "passar#hand-on": {
+    "key": "passar#hand-on",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to pass (on) · to hand",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar = to hand, pass something to someone: passa o sal? (pass the salt?), passar a bola, passar um recado (pass on a message). Passar adiante = to pass on (news, a thing you don't need).",
+      "ex": [
+        ["Me passa o sal?","Can you pass me the salt?"],
+        ["Passa o recado pra ela.","Pass the message on to her."]
       ]
     }
   },

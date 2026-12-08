@@ -539,6 +539,20 @@
       ]
     }
   },
+  "enterrar#bury": {
+    "key": "enterrar#bury",
+    "kind": "verb",
+    "lemma": "enterrar",
+    "gloss": "to bury",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enterrar = to bury (in the earth, terra), a person or a thing: enterrar um tesouro. Figuratively: to bury, forget for ever: enterrar o passado. O enterro = the funeral.",
+      "ex": [
+        ["Ele foi enterrado no Rio.","He was buried in Rio."],
+        ["Vamos enterrar esse assunto.","Let's bury this subject."]
+      ]
+    }
+  },
   "entrada#entrance": {
     "key": "entrada#entrance",
     "kind": "word",
@@ -741,6 +755,20 @@
     "lemma": "escola",
     "gloss": "school · school of thought",
     "info": "A school; also a school of thought or style: a nova escola = the new school (of medicine, homeopathy)."
+  },
+  "escolher#choose": {
+    "key": "escolher#choose",
+    "kind": "verb",
+    "lemma": "escolher",
+    "gloss": "to choose · to pick",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Escolher = to choose, pick: pode escolher (you can choose). A escolha = the choice. Escolhido = chosen.",
+      "ex": [
+        ["Escolhe um filme pra gente ver.","Pick a film for us to watch."],
+        ["Não escolhi esse caminho.","I didn't choose this path."]
+      ]
+    }
   },
   "escolhido#chosen": {
     "key": "escolhido#chosen",

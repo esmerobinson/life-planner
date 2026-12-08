@@ -18718,5 +18718,224 @@
     "lemma": "para diante",
     "gloss": "forward(s) · onward",
     "info": "Forwards, onwards: daqui para diante = from now on. Speech: pra frente, daqui pra frente."
+  },
+  "lança#spear": {
+    "kind": "word",
+    "lemma": "lança",
+    "gloss": "spear · lance",
+    "info": "A long spear. In the Greek legend, Achilles wounded Telephus with his spear, and only rust scraped from the same spear could heal the wound."
+  },
+  "aquiles#achilles": {
+    "kind": "name",
+    "lemma": "Aquiles",
+    "gloss": "Achilles",
+    "info": "The Greek hero of the Trojan War, in Homer's Iliad. Calcanhar de Aquiles = Achilles' heel, a weak spot, also used in Portuguese."
+  },
+  "veleidade#notion": {
+    "kind": "word",
+    "lemma": "veleidade",
+    "gloss": "notion · passing whim · faint wish",
+    "info": "A wish that comes suddenly and does not last, or a plan that will never be carried out. Literary. Ter veleidades de = to have a fancy to, half want to."
+  },
+  "dissertação#treatise": {
+    "kind": "word",
+    "lemma": "dissertação",
+    "gloss": "treatise · essay · dissertation",
+    "info": "A long written study of a subject. In Brazil today: a master's dissertation (dissertação de mestrado), or the essay in a school exam (the Enem's redação is a dissertação)."
+  },
+  "a-este-propósito#phrase": {
+    "kind": "phrase",
+    "lemma": "a este propósito",
+    "gloss": "on this subject · in this connection",
+    "info": "About this, on this matter. A propósito = by the way, very common in speech: a propósito, você viu o João?"
+  },
+  "enterrar#bury": {
+    "kind": "verb",
+    "lemma": "enterrar",
+    "gloss": "to bury",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enterrar = to bury (in the earth, terra), a person or a thing: enterrar um tesouro. Figuratively: to bury, forget for ever: enterrar o passado. O enterro = the funeral.",
+      "ex": [
+        [
+          "Ele foi enterrado no Rio.",
+          "He was buried in Rio."
+        ],
+        [
+          "Vamos enterrar esse assunto.",
+          "Let's bury this subject."
+        ]
+      ]
+    }
+  },
+  "catar#pick-through": {
+    "kind": "verb",
+    "lemma": "catar",
+    "gloss": "to pick through · to search · to pick out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Catar = to search carefully, pick out one by one: catar feijão (pick over the beans for stones, a Brazilian kitchen chore), catar piolho (pick out lice), catar conchas na praia (collect shells). In speech: vai catar coquinho! = get lost!",
+      "ex": [
+        [
+          "Minha avó catava feijão na varanda.",
+          "My grandmother picked over the beans on the veranda."
+        ],
+        [
+          "Catei moedas pelo chão.",
+          "I picked up coins off the floor."
+        ],
+        [
+          "Vai catar coquinho!",
+          "Get lost! (lit. go pick up little coconuts)"
+        ]
+      ]
+    }
+  },
+  "origem#origin": {
+    "kind": "word",
+    "lemma": "origem",
+    "gloss": "origin · source",
+    "info": "Where something comes from. De origem italiana = of Italian origin. Plural origens."
+  },
+  "oráculo#oracle": {
+    "kind": "word",
+    "lemma": "oráculo",
+    "gloss": "oracle",
+    "info": "In ancient Greece, the answer a god gave through a priest or priestess, or the place where it was given (o oráculo de Delfos)."
+  },
+  "pagão#pagan": {
+    "kind": "word",
+    "lemma": "pagão",
+    "gloss": "pagan",
+    "info": "Of the old non-Christian religions, here the Greek ones. Feminine pagã; plural pagãos."
+  },
+  "israelita#israelite": {
+    "kind": "word",
+    "lemma": "israelita",
+    "gloss": "Israelite · Hebrew · Jewish",
+    "info": "Of the ancient people of Israel, the people of the Old Testament. For the modern state, Brazilians say israelense."
+  },
+  "verme#worm": {
+    "kind": "word",
+    "lemma": "verme",
+    "gloss": "worm · grub",
+    "info": "A worm or grub, here the bookworm that eats paper. Also used for a despicable person: aquele verme! An earthworm is a minhoca."
+  },
+  "roer#gnaw": {
+    "kind": "verb",
+    "lemma": "roer",
+    "gloss": "to gnaw · to nibble",
+    "verb": {
+      "form": "Irregular in a few forms: roo, rói, roemos, roem; past roí, roeu; participle roído.",
+      "use": "Roer = to gnaw: o rato roeu a roupa do rei de Roma (a famous tongue-twister). Roer as unhas = to bite your nails. Duro de roer = a hard nut to crack. Rói is the 3rd person singular.",
+      "ex": [
+        [
+          "O cachorro roeu o sapato.",
+          "The dog chewed the shoe."
+        ],
+        [
+          "Pare de roer as unhas!",
+          "Stop biting your nails!"
+        ],
+        [
+          "Esse problema é duro de roer.",
+          "This problem is a tough nut to crack."
+        ]
+      ]
+    }
+  },
+  "escolher#choose": {
+    "kind": "verb",
+    "lemma": "escolher",
+    "gloss": "to choose · to pick",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Escolher = to choose, pick: pode escolher (you can choose). A escolha = the choice. Escolhido = chosen.",
+      "ex": [
+        [
+          "Escolhe um filme pra gente ver.",
+          "Pick a film for us to watch."
+        ],
+        [
+          "Não escolhi esse caminho.",
+          "I didn't choose this path."
+        ]
+      ]
+    }
+  },
+  "detestar#hate": {
+    "kind": "verb",
+    "lemma": "detestar",
+    "gloss": "to hate · to detest",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Detestar = to hate, can't stand: detesto acordar cedo. A little milder than odiar (to hate). Opposite: adorar.",
+      "ex": [
+        [
+          "Detesto fila.",
+          "I hate queues."
+        ],
+        [
+          "Ela detesta quando atrasam.",
+          "She hates it when people are late."
+        ]
+      ]
+    }
+  },
+  "arrancar#get-out-of": {
+    "kind": "verb",
+    "lemma": "arrancar",
+    "gloss": "to get (something) out of (someone) · to pull out · to tear off",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (arranquei).",
+      "use": "Arrancar = to pull out, tear off: arrancar um dente (pull a tooth), arrancar uma folha. Arrancar algo de / a alguém = to drag something out of someone: arrancar uma confissão. Of a car: to pull away suddenly.",
+      "ex": [
+        [
+          "Não consegui arrancar nada dele.",
+          "I couldn't get anything out of him."
+        ],
+        [
+          "O dentista arrancou o dente.",
+          "The dentist pulled the tooth."
+        ]
+      ]
+    }
+  },
+  "passar#hand-on": {
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to pass (on) · to hand",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar = to hand, pass something to someone: passa o sal? (pass the salt?), passar a bola, passar um recado (pass on a message). Passar adiante = to pass on (news, a thing you don't need).",
+      "ex": [
+        [
+          "Me passa o sal?",
+          "Can you pass me the salt?"
+        ],
+        [
+          "Passa o recado pra ela.",
+          "Pass the message on to her."
+        ]
+      ]
+    }
+  },
+  "passar-palavra#phrase": {
+    "kind": "phrase",
+    "lemma": "passar palavra",
+    "gloss": "to pass the word (round)",
+    "info": "To pass a message or an order from one person to the next, so that everyone says the same. Speech: combinar (to agree beforehand), espalhar (to spread the word)."
+  },
+  "cantilena#same-old-song": {
+    "kind": "word",
+    "lemma": "cantilena",
+    "gloss": "the same old song · singsong · drone",
+    "info": "A slow, monotonous song; figuratively, the same tiresome words said over and over. A mesma cantilena = the same old story. Speech: a mesma ladainha, o mesmo papo."
+  },
+  "discreto#discreet": {
+    "kind": "word",
+    "lemma": "discreto",
+    "gloss": "discreet · tactful · quiet",
+    "info": "Careful not to draw attention or give things away: um silêncio discreto. Also plain, not showy: uma roupa discreta."
   }
 }
