@@ -111,7 +111,23 @@ split a sentence. "para" numbers are the paragraph position in the EPUB-derived 
 | IX | 9 | punct | `os outros, e acaso … com o céu,--compôs` | `os outros,--e acaso … com o céu--compôs` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
 | IX | 10 | punct | `escutai-a emendai-a` | `escutai-a, emendai-a` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
 | IX | 17 | punct | `evitado com efeito, há` | `evitado. Com efeito, há` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
+| XI | 3 | punct | `para o altar quando íamos` | `para o altar. Quando íamos` | https://www.gutenberg.org/ebooks/55752 (line 671) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XI |
+| XI | 3 | punct | `por outro nome Voltava` | `por outro nome. Voltava` | https://www.gutenberg.org/ebooks/55752 (line 680) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XI |
+| XII | 10 | punct | `admiráveis - mas` | `admiráveis; mas` | https://www.gutenberg.org/ebooks/55752 (line 747) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XII |
+| XIII | 9 | punct | `muro - vem cá` | `muro; vem cá` | https://www.gutenberg.org/ebooks/55752 (line 827) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIII |
+| XIV | 1 | case | `outro Capítulo` | `outro capítulo` | https://www.gutenberg.org/ebooks/55752 (line 891) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIV |
+| XV | 7 | punct | `mãe - fê-lo rir` | `mãe; fê-lo rir` | https://www.gutenberg.org/ebooks/55752 (line 947) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XV |
+| XV | 13 | punct | `sério - eu estava` | `sério; eu estava` | https://www.gutenberg.org/ebooks/55752 (line 965) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XV |
+| XVI | 11 | punct | `figura de - dous amigos` | `figura de dous amigos` | https://www.gutenberg.org/ebooks/55752 (line 1069) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVI |
+| XVI | 15 | word | `administração, ou um ou dous` | `administração, um ou dous` | https://www.gutenberg.org/ebooks/55752 (line 1082) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVI |
+| XVI | 18 | punct | `Ele fere e cura"` | `Ele fere e cura."` | https://www.gutenberg.org/ebooks/55752 (line 1093) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVI |
+| XVIII | 13 | punct | `um instante Mamãe é boa` | `um instante. Mamãe é boa` | https://www.gutenberg.org/ebooks/55752 (line 1178) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVIII |
+| XVIII | 37 | punct | `elogiado, D. Glória` | `elogiado. D. Glória` | https://www.gutenberg.org/ebooks/55752 (line 1283) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVIII |
+| XVIII | 44 | punct | `eterna Prometi` | `eterna. Prometi` | https://www.gutenberg.org/ebooks/55752 (line 1307) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVIII |
+| XVIII | 44 | word | `Capitu repetiu, acentuando` | `Capitu repetiu-os, acentuando` | https://www.gutenberg.org/ebooks/55752 (line 1308) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVIII |
+| XIII | 2 | restore | (missing) | `--Capitu!` (own paragraph, after "…da casa ao pé:") | https://www.gutenberg.org/ebooks/55752 (line 795) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIII |
 
+- XI–XX second pass (2026-12-08): a word-by-word comparison with Gutenberg found the slips above. Punctuation-only differences (comma vs semicolon) and paragraphing differences that do not split a sentence were left as the EPUB has them; the list is in the controller notes (proofread-XI-XX).
 Notes on specific rows:
 - XIV: the two names carved on the wall (BENTO / CAPITOLINA) were missing from the EPUB. Restored as one paragraph, `BENTO CAPITOLINA`, so chapter XIV now has one more paragraph than before.
 - XII para 10 and XV para 13: the EPUB broke a sentence across two paragraphs (after "uma flor -" and "fazê-"). Merged, so XII and XV each have one fewer paragraph than before.
