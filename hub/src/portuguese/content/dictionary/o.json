@@ -13,6 +13,13 @@
     "gloss": "the rest",
     "note": "Today: 'o resto'."
   },
+  "o-qual#phrase": {
+    "key": "o-qual#phrase",
+    "kind": "phrase",
+    "lemma": "o qual / a qual",
+    "gloss": "which",
+    "info": "Durante o qual = during which. Formal, used after prepositions; speech prefers 'que': durante o que."
+  },
   "o#him": {
     "key": "o#him",
     "kind": "common",
@@ -54,12 +61,48 @@
       ]
     }
   },
+  "olhar#look": {
+    "key": "olhar#look",
+    "kind": "verb",
+    "lemma": "olhar",
+    "gloss": "to look",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Olhar = to look (at): olha! (look!). Olha / olhe at the start of a sentence = 'look, listen…', to get someone's attention.",
+      "ex": [
+        ["Olha só!","Look at that!"],
+        ["Olha, não sei.","Look, I don't know."]
+      ]
+    }
+  },
+  "olhe-cá#phrase": {
+    "key": "olhe-cá#phrase",
+    "kind": "phrase",
+    "lemma": "olhe cá",
+    "gloss": "look here · listen",
+    "info": "Olhe = look (Imperativo of olhar), cá = here.",
+    "note": "Today: 'olha só' or 'escuta'. 'Cá' is rare in Brazil (it's 'aqui'), still common in Portugal."
+  },
   "olho#eye": {
     "key": "olho#eye",
     "kind": "word",
     "lemma": "olho",
     "gloss": "eye",
     "info": "Olho! / Olho vivo! = Watch out!"
+  },
+  "onde#where": {
+    "key": "onde#where",
+    "kind": "common",
+    "lemma": "onde",
+    "gloss": "where"
+  },
+  "ora-esta#phrase": {
+    "key": "ora-esta#phrase",
+    "kind": "phrase",
+    "lemma": "ora esta",
+    "gloss": "well, really! · what's this?",
+    "info": "An exclamation of surprise or mild annoyance.",
+    "note": "Today: 'Ué!' or 'Que isso!'."
   },
   "ora#well": {
     "key": "ora#well",
@@ -109,5 +152,28 @@
       ],
       "left": "Outrora appears in poetry and formal writing."
     }
+  },
+  "ouvir#hear": {
+    "key": "ouvir#hear",
+    "kind": "verb",
+    "lemma": "ouvir",
+    "gloss": "to hear · to listen",
+    "verb": {
+      "form": "Irregular in the eu form: ouço, ouve, ouvimos, ouvem; past ouvi, ouviu.",
+      "use": "Ouvir = to hear, listen. Ouvir + infinitive = to hear (something being done): ouvi proferir o meu nome = I heard my name spoken.",
+      "ex": [
+        ["Você ouviu isso?","Did you hear that?"],
+        ["Ouvi dizer que…","I heard that… (rumour)"],
+        ["Gosto de ouvir música.","I like listening to music."]
+      ]
+    }
+  },
+  "oxalá#if-only": {
+    "key": "oxalá#if-only",
+    "kind": "word",
+    "lemma": "oxalá",
+    "gloss": "I hope · if only",
+    "info": "Oxalá + subjunctive = I hope: oxalá tenham razão = I hope you're right. From Arabic 'in sha' Allah' (God willing).",
+    "note": "Literary today; say 'tomara que' or 'espero que'."
   }
 }

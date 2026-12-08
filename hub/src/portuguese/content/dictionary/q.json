@@ -12,11 +12,32 @@
     "gloss": "as for · as to",
     "info": "Quanto a + noun: quanto ao pequeno = as for the boy. Joins up with the article: quanto ao, quanto à, quanto às."
   },
+  "quanto-antes#phrase": {
+    "key": "quanto-antes#phrase",
+    "kind": "phrase",
+    "lemma": "quanto antes",
+    "gloss": "as soon as possible",
+    "info": "O quanto antes = as soon as possible. Still used, especially in writing."
+  },
+  "quase-que#phrase": {
+    "key": "quase-que#phrase",
+    "kind": "phrase",
+    "lemma": "quase que",
+    "gloss": "almost · hardly",
+    "info": "Quase que não sai = he hardly ever leaves. The 'que' adds emphasis; still said in speech."
+  },
   "quase#almost": {
     "key": "quase#almost",
     "kind": "common",
     "lemma": "quase",
     "gloss": "almost · nearly"
+  },
+  "quatorze#fourteen": {
+    "key": "quatorze#fourteen",
+    "kind": "common",
+    "lemma": "quatorze",
+    "gloss": "fourteen",
+    "info": "Also spelled catorze. Fez quatorze = she turned fourteen."
   },
   "quatro#four": {
     "key": "quatro#four",
@@ -37,6 +58,14 @@
     "lemma": "que",
     "gloss": "that · which · who",
     "info": "The all-purpose linking word. Here it joins a clause: 'now that…', 'the house that…'."
+  },
+  "que#what": {
+    "key": "que#what",
+    "kind": "common",
+    "lemma": "que (question)",
+    "gloss": "what",
+    "info": "In a question or exclamation: Que dificuldade? = What difficulty? Que é isso? = What's this?",
+    "note": "Today Brazilians usually say 'o que': O que você acha? O que é isso?"
   },
   "querer-dizer#phrase": {
     "key": "querer-dizer#phrase",

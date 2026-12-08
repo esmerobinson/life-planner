@@ -12,6 +12,13 @@
     "lemma": "hábito",
     "gloss": "habit · way of life"
   },
+  "haver-de#will": {
+    "key": "haver-de#will",
+    "kind": "common",
+    "lemma": "haver de",
+    "gloss": "will · shall · must",
+    "info": "The 'de' of haver de + infinitive: hei de trocar = I will (I'm determined to) change. See the haver de grammar card."
+  },
   "haver#ago": {
     "key": "haver#ago",
     "kind": "common",
@@ -20,11 +27,43 @@
     "info": "'há bastantes anos' = many years ago. Same today: 'há dois anos' = two years ago.",
     "note": "In speech Brazilians often use 'faz': faz muitos anos."
   },
+  "haver#for": {
+    "key": "haver#for",
+    "kind": "common",
+    "lemma": "haver (há + time + present)",
+    "gloss": "for (… now)",
+    "info": "Há + time with a present verb = for, up to now: há algum tempo estou para lhe dizer = I've been meaning to tell you for some time. Today also 'faz': faz tempo que…"
+  },
   "haver#there-is": {
     "key": "haver#there-is",
     "kind": "common",
     "lemma": "haver",
     "gloss": "there is · there are"
+  },
+  "haver#will": {
+    "key": "haver#will",
+    "kind": "verb",
+    "lemma": "haver de",
+    "gloss": "will · must · to be bound to",
+    "verb": {
+      "form": "Irregular: hei, há, havemos, hão; imperfect havia.",
+      "use": "Haver de + infinitive = will, must, am determined to. It is stronger than a plain future: hei de vencer = I WILL win. In a question it sounds doubtful: hei de crer? = am I to believe that?",
+      "ex": [
+        ["Hei de vencer!","I shall win!"],
+        ["Ela há de voltar.","She's bound to come back."],
+        ["Hás de ver.","You'll see (1899 / Portugal)."]
+      ]
+    },
+    "modern": {
+      "line": "…mas eu não vou mudar as datas da minha vida só pra agradar…",
+      "how": "Vou + infinitive = will, going to. For a strong 'I will': vou sim!, com certeza vou… 'Tem que' + infinitive = must, it has to: tem que cumprir.",
+      "ex": [
+        ["Não vou mudar as datas.","I won't change the dates."],
+        ["É promessa, tem que cumprir.","It's a vow, it has to be kept."],
+        ["Ele vai voltar, você vai ver.","He'll come back, you'll see."]
+      ],
+      "left": "Haver de lives on in set phrases and regional speech: 'Hei de vencer' (I shall overcome), 'há de ser' (it must be), and in Minas Gerais and the Northeast 'há de' is still heard for 'will'."
+    }
   },
   "história-dos-subúrbios#phrase": {
     "key": "história-dos-subúrbios#phrase",
@@ -32,6 +71,13 @@
     "lemma": "História dos Subúrbios",
     "gloss": "History of the Suburbs",
     "info": "An imaginary book title: a history of Rio's outer districts, such as Engenho Novo, where the narrator lives."
+  },
+  "história#story": {
+    "key": "história#story",
+    "kind": "word",
+    "lemma": "história",
+    "gloss": "story · history",
+    "info": "História = story and history. Histórias velhas = old stories, old tales."
   },
   "homem#man": {
     "key": "homem#man",

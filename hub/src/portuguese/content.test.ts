@@ -62,7 +62,7 @@ describe("portuguese content loader", () => {
     const occ = await occurrencesOf("criado#servant");
     expect(occ).toEqual([[2, 1]]);
     expect(await occurrencesOf("nope#x")).toEqual([]);
-    expect(BOOK).toEqual({ chapters: 148, pages: 310, annotated: [1, 2] });
+    expect(BOOK).toEqual({ chapters: 148, pages: 310, annotated: [1, 2, 3] });
   });
 });
 

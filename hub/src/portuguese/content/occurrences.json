@@ -1,4 +1,7 @@
 {
+  "1857#1857": [
+    [3,0]
+  ],
   "a-certos-respeitos#phrase": [
     [2,6]
   ],
@@ -6,8 +9,14 @@
     [2,0],
     [2,8]
   ],
+  "a-pique-de#phrase": [
+    [3,24]
+  ],
   "a#it": [
     [2,6]
+  ],
+  "a#that-which": [
+    [3,0]
   ],
   "a#the": [
     [1,0],
@@ -19,16 +28,33 @@
     [2,4],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,1],
+    [3,4],
+    [3,5],
+    [3,6],
+    [3,8],
+    [3,9],
+    [3,10],
+    [3,11],
+    [3,15]
   ],
   "a#to": [
     [2,5],
-    [2,8]
+    [2,8],
+    [3,16],
+    [3,18]
   ],
   "à#to-the": [
     [1,4],
     [2,5],
-    [2,7]
+    [2,7],
+    [3,0],
+    [3,10]
+  ],
+  "abafar#muffle": [
+    [3,4]
   ],
   "acabar-por#end-up": [
     [2,7]
@@ -45,6 +71,11 @@
     [1,5],
     [2,6]
   ],
+  "achar#think": [
+    [3,7],
+    [3,11],
+    [3,20]
+  ],
   "acordar#wake": [
     [1,1]
   ],
@@ -54,6 +85,9 @@
   "adolescência#adolescence": [
     [2,5]
   ],
+  "afeto#affection": [
+    [3,24]
+  ],
   "afinal#in-the-end": [
     [1,4]
   ],
@@ -61,6 +95,9 @@
     [2,0],
     [2,4],
     [2,8]
+  ],
+  "agradar#please": [
+    [3,0]
   ],
   "agradecer#thank": [
     [2,8]
@@ -72,7 +109,8 @@
     [2,7]
   ],
   "ainda#still": [
-    [2,8]
+    [2,8],
+    [3,17]
   ],
   "alcançar#grasp": [
     [2,2]
@@ -92,16 +130,34 @@
   "alegre#happy": [
     [2,8]
   ],
+  "alguém#someone": [
+    [3,4]
+  ],
   "algum#some": [
     [1,4],
     [1,5],
     [2,5],
     [2,6],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,4],
+    [3,6]
+  ],
+  "alma#soul": [
+    [3,9]
+  ],
+  "alto#high": [
+    [3,15],
+    [3,24]
   ],
   "amanhã#tomorrow": [
     [1,4]
+  ],
+  "amar#love": [
+    [3,0]
+  ],
+  "amargo#bitter": [
+    [3,24]
   ],
   "americano#american": [
     [2,4]
@@ -116,12 +172,22 @@
   "análogo#analogous": [
     [2,4]
   ],
+  "andar#get-going": [
+    [3,18]
+  ],
+  "andar#go-about": [
+    [3,6]
+  ],
   "anedota#story": [
     [1,4]
   ],
   "ano#year": [
     [2,1],
-    [2,5]
+    [2,5],
+    [3,0],
+    [3,10],
+    [3,11],
+    [3,23]
   ],
   "anterior#previous": [
     [2,3]
@@ -135,13 +201,17 @@
   "antigo#former": [
     [2,1],
     [2,5],
-    [2,6]
+    [2,6],
+    [3,16]
   ],
   "ao-fundo#phrase": [
     [2,1]
   ],
   "ao-pé-de#phrase": [
     [1,0]
+  ],
+  "ao-pé#phrase": [
+    [3,4]
   ],
   "ao#to-the": [
     [1,5],
@@ -165,7 +235,8 @@
   ],
   "aquele#that": [
     [2,6],
-    [2,8]
+    [2,8],
+    [3,11]
   ],
   "aqui#here": [
     [1,0],
@@ -182,10 +253,17 @@
     [2,2],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,8],
+    [3,11],
+    [3,24]
   ],
   "as#them": [
     [2,1]
+  ],
+  "às#to-the": [
+    [3,0]
   ],
   "aspecto#look": [
     [2,1]
@@ -198,16 +276,30 @@
   ],
   "assim#like-this": [
     [1,4],
-    [2,3]
+    [2,3],
+    [3,20]
+  ],
+  "assoar#blow-nose": [
+    [3,24]
   ],
   "assobradado#two-storey": [
     [2,1]
+  ],
+  "atalhar#cut-in": [
+    [3,16]
   ],
   "atar#tie": [
     [2,5]
   ],
   "até#until": [
     [1,5]
+  ],
+  "atrás#behind": [
+    [3,0],
+    [3,18]
+  ],
+  "atrever#dare": [
+    [3,6]
   ],
   "atribuir#attribute": [
     [1,5]
@@ -232,11 +324,23 @@
     [2,1]
   ],
   "bastar#be-enough": [
-    [1,0]
+    [1,0],
+    [3,10]
+  ],
+  "bem-pensado#phrase": [
+    [3,20]
   ],
   "bem#well": [
     [2,1],
-    [2,6]
+    [2,6],
+    [3,15]
+  ],
+  "bentinho#bentinho": [
+    [3,1],
+    [3,6],
+    [3,8],
+    [3,10],
+    [3,15]
   ],
   "bico#beak": [
     [2,1]
@@ -244,12 +348,28 @@
   "bilhete#note": [
     [1,4]
   ],
+  "bispo#bishop": [
+    [3,15]
+  ],
   "bolso#pocket": [
     [1,0],
     [1,4]
   ],
   "bonito#lovely": [
-    [1,3]
+    [1,3],
+    [3,6]
+  ],
+  "brasil#brazil": [
+    [3,17]
+  ],
+  "brasileiro#brazilian": [
+    [3,15]
+  ],
+  "brincar#play": [
+    [3,10]
+  ],
+  "buscar#fetch": [
+    [3,18]
   ],
   "busto#bust": [
     [2,7]
@@ -257,9 +377,15 @@
   "cabelo#hair": [
     [2,5]
   ],
+  "cada-um#phrase": [
+    [3,22]
+  ],
   "calado#quiet": [
     [1,4],
     [1,5]
+  ],
+  "cálculo#scheme": [
+    [3,9]
   ],
   "cama#bed": [
     [1,4]
@@ -269,6 +395,9 @@
   ],
   "campo-santo#cemetery": [
     [2,5]
+  ],
+  "cândido#innocent": [
+    [3,9]
   ],
   "cansar#tire": [
     [1,0],
@@ -280,13 +409,21 @@
   "canto#corner": [
     [2,2]
   ],
+  "capitu#capitu": [
+    [3,10]
+  ],
+  "capote#thrashing": [
+    [3,18]
+  ],
   "caro#dear": [
     [1,4]
   ],
   "casa#house": [
     [1,4],
     [2,1],
-    [2,3]
+    [2,3],
+    [3,0],
+    [3,4]
   ],
   "casmurro#withdrawn": [
     [1,4],
@@ -297,6 +434,9 @@
   ],
   "caverna#cave": [
     [1,4]
+  ],
+  "ceder#give-in": [
+    [3,16]
   ],
   "célebre#famous": [
     [2,8]
@@ -323,19 +463,31 @@
   "chamar#call": [
     [1,4]
   ],
+  "chorar#cry": [
+    [3,23]
+  ],
   "cidade#city": [
     [1,0],
     [1,4],
     [2,7]
   ],
+  "citar#quote": [
+    [3,17]
+  ],
   "clássico#classical": [
     [2,4]
+  ],
+  "clero#clergy": [
+    [3,17]
   ],
   "cochilar#doze": [
     [1,5]
   ],
   "coisa#thing": [
-    [2,6]
+    [2,6],
+    [3,8],
+    [3,11],
+    [3,23]
   ],
   "com#with": [
     [1,4],
@@ -343,10 +495,13 @@
     [2,1],
     [2,2],
     [2,4],
-    [2,8]
+    [2,8],
+    [3,6],
+    [3,11]
   ],
   "começar#begin": [
-    [2,8]
+    [2,8],
+    [3,18]
   ],
   "comentário#commentary": [
     [2,8]
@@ -357,6 +512,9 @@
   "comigo#with-me": [
     [1,4]
   ],
+  "como-a-cara-dele#phrase": [
+    [3,16]
+  ],
   "como#as": [
     [2,4],
     [2,5],
@@ -365,6 +523,12 @@
   "como#since": [
     [1,0],
     [2,7]
+  ],
+  "compreender#understand": [
+    [3,9]
+  ],
+  "concentração#concentration": [
+    [3,4]
   ],
   "conhecer#know": [
     [1,0]
@@ -382,6 +546,9 @@
   "consolar#console": [
     [2,5]
   ],
+  "constituinte#constituent-assembly": [
+    [3,15]
+  ],
   "construir#build": [
     [2,1]
   ],
@@ -397,19 +564,47 @@
     [2,7]
   ],
   "continuar#go-on": [
-    [1,1]
+    [1,1],
+    [3,22]
   ],
   "contraste#contrast": [
     [2,4]
   ],
+  "contudo#however": [
+    [3,23]
+  ],
+  "corredor#corridor": [
+    [3,4]
+  ],
+  "correr#turn-out": [
+    [3,8]
+  ],
+  "cosme#cosme": [
+    [3,11],
+    [3,16],
+    [3,22],
+    [3,24]
+  ],
   "crer#believe": [
-    [2,5]
+    [2,5],
+    [3,9],
+    [3,11],
+    [3,12],
+    [3,13],
+    [3,20],
+    [3,24]
   ],
   "criado#servant": [
     [2,1]
   ],
+  "criançola#big-kid": [
+    [3,10]
+  ],
   "criar#grow-up": [
     [2,1]
+  ],
+  "criar#raise": [
+    [3,11]
   ],
   "cuidar#suppose": [
     [1,4],
@@ -417,6 +612,10 @@
   ],
   "cumprimentar#greet": [
     [1,0]
+  ],
+  "cumprir#fulfil": [
+    [3,19],
+    [3,24]
   ],
   "curto#short": [
     [1,0]
@@ -426,7 +625,11 @@
     [1,4],
     [2,4],
     [2,5],
-    [2,7]
+    [2,7],
+    [3,0]
+  ],
+  "daí#from-there": [
+    [3,11]
   ],
   "daquela#of-that": [
     [2,1]
@@ -437,21 +640,27 @@
   "dar-curso#phrase": [
     [1,4]
   ],
+  "dar-por#phrase": [
+    [3,4]
+  ],
   "dar#give": [
     [1,4],
     [1,5],
     [2,1],
     [2,5],
-    [2,7]
+    [2,7],
+    [3,4]
   ],
   "das#of-the": [
     [2,1],
     [2,2],
-    [2,5]
+    [2,5],
+    [3,18]
   ],
   "data#date": [
     [2,5],
-    [2,7]
+    [2,7],
+    [3,0]
   ],
   "datar#date-from": [
     [2,5]
@@ -464,6 +673,9 @@
   ],
   "de-maior-tomo#phrase": [
     [2,8]
+  ],
+  "de-maneira-que#phrase": [
+    [3,8]
   ],
   "de-memória#phrase": [
     [2,6]
@@ -485,13 +697,26 @@
     [2,3],
     [2,5],
     [2,6],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,1],
+    [3,4],
+    [3,8],
+    [3,13],
+    [3,14],
+    [3,15],
+    [3,18],
+    [3,22],
+    [3,23]
   ],
   "decênio#decade": [
     [2,3]
   ],
   "decorar#decorate": [
     [2,3]
+  ],
+  "defender#defend": [
+    [3,17]
   ],
   "deitar#put-down": [
     [2,8]
@@ -500,13 +725,29 @@
     [1,4]
   ],
   "depois#then": [
-    [2,7]
+    [2,7],
+    [3,4],
+    [3,13],
+    [3,15]
   ],
   "desaparecer#disappear": [
     [2,1]
   ],
+  "desconfiar#suspect": [
+    [3,10]
+  ],
+  "desculpar#excuse": [
+    [3,24]
+  ],
+  "desde#since": [
+    [3,11]
+  ],
   "desejo#wish": [
-    [2,1]
+    [2,1],
+    [3,15]
+  ],
+  "desmiolado#scatterbrain": [
+    [3,8]
   ],
   "despir#strip": [
     [2,6]
@@ -516,6 +757,18 @@
   ],
   "deste#of-this": [
     [2,8]
+  ],
+  "destino#destiny": [
+    [3,15]
+  ],
+  "deus#god": [
+    [3,22]
+  ],
+  "dever#duty": [
+    [3,24]
+  ],
+  "dez#ten": [
+    [3,11]
   ],
   "dia#day": [
     [1,4],
@@ -529,6 +782,13 @@
     [2,5],
     [2,6]
   ],
+  "dificuldade#difficulty": [
+    [3,1],
+    [3,2],
+    [3,3],
+    [3,4],
+    [3,6]
+  ],
   "dispensar#excuse": [
     [1,4]
   ],
@@ -538,12 +798,20 @@
   "distração#amusement": [
     [2,6]
   ],
+  "divertir#have-fun": [
+    [3,11]
+  ],
   "dizer#say": [
     [1,1],
     [1,4],
     [2,0],
     [2,5],
-    [2,7]
+    [2,7],
+    [3,4],
+    [3,6],
+    [3,17],
+    [3,18],
+    [3,24]
   ],
   "do#of-the": [
     [1,0],
@@ -554,7 +822,11 @@
     [2,3],
     [2,4],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,4],
+    [3,5],
+    [3,6],
+    [3,11]
   ],
   "doce#sweet": [
     [2,6]
@@ -564,7 +836,8 @@
     [2,7]
   ],
   "dois#two": [
-    [2,5]
+    [2,5],
+    [3,10]
   ],
   "dom#dom": [
     [1,4],
@@ -572,6 +845,9 @@
   ],
   "domingo#sunday": [
     [1,4]
+  ],
+  "dona#dona": [
+    [3,1]
   ],
   "dormir#sleep": [
     [1,4],
@@ -583,6 +859,16 @@
     [1,5],
     [2,5]
   ],
+  "doutor#doctor": [
+    [3,17]
+  ],
+  "durante#during": [
+    [3,24]
+  ],
+  "é-que#phrase": [
+    [3,0],
+    [3,22]
+  ],
   "e#and": [
     [1,0],
     [1,4],
@@ -593,7 +879,14 @@
     [2,5],
     [2,6],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,1],
+    [3,4],
+    [3,6],
+    [3,10],
+    [3,15],
+    [3,24]
   ],
   "economia#layout": [
     [2,1]
@@ -602,16 +895,25 @@
     [2,8]
   ],
   "ela#she": [
-    [2,3]
+    [2,3],
+    [3,24]
   ],
   "ele#he": [
     [1,0],
-    [1,2]
+    [1,2],
+    [3,8]
   ],
   "eles#they": [
     [1,4],
     [1,5],
-    [2,7]
+    [2,7],
+    [3,6]
+  ],
+  "em-segredinhos#phrase": [
+    [3,8]
+  ],
+  "em-todo-caso#phrase": [
+    [3,14]
   ],
   "em-verdade#phrase": [
     [2,6]
@@ -621,10 +923,18 @@
     [2,1],
     [2,4],
     [2,5],
-    [2,6]
+    [2,6],
+    [3,9],
+    [3,11]
+  ],
+  "emoção#emotion": [
+    [3,24]
   ],
   "encanto#charm": [
     [2,6]
+  ],
+  "enchente#flood": [
+    [3,11]
   ],
   "encontrar#meet": [
     [1,0]
@@ -633,7 +943,8 @@
     [2,4]
   ],
   "enganar#deceive": [
-    [2,5]
+    [2,5],
+    [3,12]
   ],
   "engenho-novo#phrase": [
     [1,0],
@@ -649,14 +960,23 @@
   ],
   "entrar-a#start": [
     [1,4],
-    [2,7]
+    [2,7],
+    [3,24]
+  ],
+  "entrar#enter": [
+    [3,0],
+    [3,24]
   ],
   "entrar#start": [
     [1,4],
-    [2,7]
+    [2,7],
+    [3,24]
   ],
   "entretanto#however": [
     [2,6]
+  ],
+  "esconder#hide": [
+    [3,0]
   ],
   "escrever#write": [
     [2,0],
@@ -672,7 +992,9 @@
     [2,8]
   ],
   "esquecer#forget": [
-    [2,8]
+    [2,8],
+    [3,11],
+    [3,15]
   ],
   "esse#that": [
     [1,4]
@@ -680,18 +1002,32 @@
   "estação#season": [
     [2,2]
   ],
+  "estar-para#phrase": [
+    [3,6]
+  ],
   "estar#be": [
     [1,0],
     [1,4],
     [1,5],
     [2,3],
-    [2,5]
+    [2,5],
+    [3,4],
+    [3,6],
+    [3,11],
+    [3,12],
+    [3,17],
+    [3,23],
+    [3,24]
   ],
   "este#this": [
     [1,5],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,6]
+  ],
+  "estima#esteem": [
+    [3,24]
   ],
   "estranho#stranger": [
     [2,5]
@@ -702,13 +1038,20 @@
   "eu#i": [
     [1,0],
     [1,1],
-    [2,5]
+    [2,5],
+    [3,0],
+    [3,11],
+    [3,17],
+    [3,21]
   ],
   "evidente#obvious": [
     [2,5]
   ],
   "evocação#evocation": [
     [2,8]
+  ],
+  "examinar#examine": [
+    [3,13]
   ],
   "exato#true": [
     [2,6]
@@ -718,6 +1061,9 @@
   ],
   "exigir#require": [
     [2,7]
+  ],
+  "exortar#urge": [
+    [3,24]
   ],
   "explicar#explain": [
     [2,0]
@@ -732,7 +1078,9 @@
     [1,0],
     [2,5],
     [2,6],
-    [2,7]
+    [2,7],
+    [3,13],
+    [3,24]
   ],
   "falso#false": [
     [2,5]
@@ -740,19 +1088,32 @@
   "faltar#be-missing": [
     [2,5]
   ],
+  "família#family": [
+    [3,11]
+  ],
   "fausto#faust": [
     [2,7]
   ],
+  "fazer-que#phrase": [
+    [3,8]
+  ],
   "fazer#have-done": [
     [2,1],
-    [2,5]
+    [2,5],
+    [3,10]
   ],
   "fazer#make": [
     [1,4],
     [2,1],
     [2,6],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,15],
+    [3,18],
+    [3,20]
+  ],
+  "fazer#turn": [
+    [3,10]
   ],
   "fechar#close": [
     [1,0]
@@ -774,6 +1135,9 @@
     [2,2],
     [2,4]
   ],
+  "filha#daughter": [
+    [3,6]
+  ],
   "filosofia#philosophy": [
     [2,7]
   ],
@@ -791,7 +1155,8 @@
     [2,4]
   ],
   "força#strength": [
-    [2,7]
+    [2,7],
+    [3,24]
   ],
   "frequência#frequency": [
     [2,5]
@@ -799,14 +1164,32 @@
   "fumos-de-fidalgo#phrase": [
     [1,5]
   ],
+  "gamão#backgammon": [
+    [3,11],
+    [3,18]
+  ],
+  "ganhar#win": [
+    [3,15]
+  ],
   "gastar#spend": [
     [2,6]
+  ],
+  "gente#folk": [
+    [3,4],
+    [3,5]
   ],
   "geologia#geology": [
     [2,5]
   ],
   "gesto#gesture": [
-    [1,4]
+    [1,4],
+    [3,9]
+  ],
+  "glória#gloria": [
+    [3,1],
+    [3,18],
+    [3,23],
+    [3,24]
   ],
   "gostar#like": [
     [1,4]
@@ -814,11 +1197,18 @@
   "gosto#taste": [
     [2,4]
   ],
+  "governar#govern": [
+    [3,15],
+    [3,16]
+  ],
   "grande#great": [
     [2,8]
   ],
   "grande#large": [
-    [2,1]
+    [2,1],
+    [3,3],
+    [3,11],
+    [3,17]
   ],
   "grinalda#garland": [
     [2,1]
@@ -835,15 +1225,37 @@
   "hábito#habit": [
     [1,4]
   ],
+  "haver-de#will": [
+    [3,0],
+    [3,11],
+    [3,15],
+    [3,19]
+  ],
   "haver#ago": [
-    [2,1]
+    [2,1],
+    [3,11]
+  ],
+  "haver#for": [
+    [3,6]
   ],
   "haver#there-is": [
     [1,5],
-    [2,4]
+    [2,4],
+    [3,1],
+    [3,4],
+    [3,18]
+  ],
+  "haver#will": [
+    [3,0],
+    [3,11],
+    [3,15],
+    [3,19]
   ],
   "história-dos-subúrbios#phrase": [
     [2,7]
+  ],
+  "história#story": [
+    [3,0]
   ],
   "homem#man": [
     [1,5],
@@ -853,10 +1265,16 @@
     [2,6]
   ],
   "idade#age": [
-    [2,5]
+    [2,5],
+    [3,10]
   ],
   "ideia#idea": [
-    [2,8]
+    [2,8],
+    [3,1],
+    [3,15]
+  ],
+  "igreja#church": [
+    [3,15]
   ],
   "igual#the-same": [
     [2,1],
@@ -864,6 +1282,12 @@
   ],
   "ilusão#illusion": [
     [2,7]
+  ],
+  "imaginação#fancy": [
+    [3,11]
+  ],
+  "império#empire": [
+    [3,15]
   ],
   "imprimir#print": [
     [2,1]
@@ -877,6 +1301,9 @@
   "inquieto#restless": [
     [2,7]
   ],
+  "instante#moment": [
+    [3,4]
+  ],
   "inteiramente#entirely": [
     [1,0]
   ],
@@ -887,7 +1314,11 @@
     [2,5]
   ],
   "interromper#interrupt": [
-    [1,0]
+    [1,0],
+    [3,14]
+  ],
+  "ir-ter-com#phrase": [
+    [3,24]
   ],
   "ir#go": [
     [1,4],
@@ -895,13 +1326,26 @@
     [2,3],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,14],
+    [3,18]
+  ],
+  "ir#was-going-to": [
+    [3,0]
   ],
   "ironia#irony": [
     [1,5]
   ],
   "isso#that": [
-    [1,5]
+    [1,5],
+    [3,23]
+  ],
+  "isto#this": [
+    [3,6],
+    [3,23]
+  ],
+  "já-agora#phrase": [
+    [3,1]
   ],
   "já#already": [
     [1,2],
@@ -916,14 +1360,32 @@
   "jardinar#garden": [
     [2,6]
   ],
+  "josé-dias#phrase": [
+    [3,4],
+    [3,10],
+    [3,11],
+    [3,24]
+  ],
+  "junto#together": [
+    [3,8],
+    [3,11]
+  ],
   "jurisprudência#law": [
     [2,7]
   ],
+  "justina#justina": [
+    [3,20],
+    [3,24]
+  ],
   "lá#there": [
-    [1,4]
+    [1,4],
+    [3,8]
   ],
   "lacuna#gap": [
     [2,5]
+  ],
+  "lágrima#tear": [
+    [3,23]
   ],
   "lavadouro#wash-house": [
     [2,4]
@@ -942,13 +1404,17 @@
     [2,6],
     [2,8]
   ],
+  "levantar#get-up": [
+    [3,24]
+  ],
   "levar#carry": [
     [2,1]
   ],
   "lhe#to-him": [
     [1,4],
     [1,5],
-    [2,6]
+    [2,6],
+    [3,6]
   ],
   "lhes#to-them": [
     [2,1]
@@ -973,15 +1439,38 @@
   "lua#moon": [
     [1,0]
   ],
+  "lutar#fight": [
+    [3,6]
+  ],
+  "mãe#mother": [
+    [3,4],
+    [3,14],
+    [3,15],
+    [3,24]
+  ],
+  "maior#greater": [
+    [3,24]
+  ],
   "mais-ou-menos#phrase": [
     [2,1],
     [2,5]
+  ],
+  "mais-que-tempo#phrase": [
+    [3,1]
   ],
   "mal-comparando#phrase": [
     [2,5]
   ],
   "mal#badly": [
     [2,6]
+  ],
+  "mal#hardly": [
+    [3,10]
+  ],
+  "mano#brother": [
+    [3,11],
+    [3,18],
+    [3,23]
   ],
   "mas#but": [
     [1,4],
@@ -990,7 +1479,15 @@
     [2,5],
     [2,6],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,6],
+    [3,10],
+    [3,13],
+    [3,18],
+    [3,20],
+    [3,23],
+    [3,24]
   ],
   "massinissa#massinissa": [
     [2,2],
@@ -1008,14 +1505,17 @@
     [2,1],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,6]
   ],
   "medalhão#medallion": [
     [2,2]
   ],
   "melhor#better": [
     [1,5],
-    [2,8]
+    [2,8],
+    [3,18],
+    [3,22]
   ],
   "memória#memoir": [
     [2,7]
@@ -1024,6 +1524,12 @@
     [2,5],
     [2,6],
     [2,7]
+  ],
+  "mês#month": [
+    [3,0]
+  ],
+  "mesmo#really": [
+    [3,18]
   ],
   "mesmo#same": [
     [1,4],
@@ -1036,16 +1542,27 @@
   ],
   "meter#put": [
     [1,0],
-    [2,4]
+    [2,4],
+    [3,1],
+    [3,14]
   ],
   "metido-consigo#phrase": [
     [1,5]
+  ],
+  "metido-nos-cantos#phrase": [
+    [3,6],
+    [3,7]
   ],
   "meu#my": [
     [1,4],
     [1,5],
     [2,5],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,4],
+    [3,13],
+    [3,14],
+    [3,24]
   ],
   "mim#me": [
     [1,0],
@@ -1054,6 +1571,9 @@
   ],
   "ministro#minister": [
     [1,0]
+  ],
+  "missa#mass": [
+    [3,18]
   ],
   "miúdo#tiny": [
     [2,1]
@@ -1069,6 +1589,9 @@
   ],
   "modesto#modest": [
     [2,7]
+  ],
+  "modo-de-falar#phrase": [
+    [3,8]
   ],
   "modo#way": [
     [2,8]
@@ -1090,10 +1613,12 @@
   ],
   "muito#many": [
     [2,6],
-    [2,8]
+    [2,8],
+    [3,6]
   ],
   "muito#very": [
-    [1,3]
+    [1,3],
+    [3,13]
   ],
   "murmurar#murmur": [
     [1,2]
@@ -1101,7 +1626,14 @@
   "na#in-the": [
     [1,4],
     [2,1],
-    [2,5]
+    [2,5],
+    [3,0],
+    [3,1],
+    [3,4],
+    [3,24]
+  ],
+  "nada#nothing": [
+    [3,10]
   ],
   "não#not": [
     [1,0],
@@ -1110,7 +1642,20 @@
     [2,2],
     [2,5],
     [2,6],
-    [2,7]
+    [2,7],
+    [3,0],
+    [3,4],
+    [3,6],
+    [3,7],
+    [3,8],
+    [3,9],
+    [3,11],
+    [3,13],
+    [3,15],
+    [3,17],
+    [3,18],
+    [3,20],
+    [3,24]
   ],
   "narração#narrative": [
     [1,5],
@@ -1125,6 +1670,9 @@
   ],
   "necessário#necessary": [
     [2,7]
+  ],
+  "necessidade#need": [
+    [3,18]
   ],
   "nela#in-her": [
     [2,5]
@@ -1142,31 +1690,46 @@
     [2,2],
     [2,8]
   ],
+  "ninguém#nobody": [
+    [3,17]
+  ],
   "no-dia-seguinte#phrase": [
     [1,4]
   ],
   "no#in-the": [
     [1,0],
     [1,5],
-    [2,1]
+    [2,1],
+    [3,1],
+    [3,4],
+    [3,14],
+    [3,17]
   ],
   "nome#name": [
     [1,4],
-    [2,2]
+    [2,2],
+    [3,0]
   ],
   "nos#in-the": [
     [2,1],
     [2,2],
     [2,5]
   ],
+  "nosso#our": [
+    [3,1],
+    [3,6],
+    [3,11]
+  ],
   "novembro#november": [
-    [2,8]
+    [2,8],
+    [3,0]
   ],
   "num#in-a": [
     [1,0]
   ],
   "nunca#never": [
-    [2,8]
+    [2,8],
+    [3,10]
   ],
   "o-mais-do-tempo#phrase": [
     [2,6]
@@ -1174,13 +1737,20 @@
   "o-mais#phrase": [
     [2,4]
   ],
+  "o-qual#phrase": [
+    [3,24]
+  ],
   "o#him": [
-    [1,4]
+    [1,4],
+    [3,15]
   ],
   "o#that-which": [
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,4],
+    [3,17],
+    [3,18]
   ],
   "o#the": [
     [1,0],
@@ -1189,7 +1759,17 @@
     [2,1],
     [2,4],
     [2,5],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,1],
+    [3,6],
+    [3,8],
+    [3,9],
+    [3,11],
+    [3,12],
+    [3,15],
+    [3,17],
+    [3,18]
   ],
   "obra#work": [
     [1,5],
@@ -1199,11 +1779,21 @@
   "obrigar#oblige": [
     [2,5]
   ],
+  "olhe-cá#phrase": [
+    [3,18]
+  ],
   "olho#eye": [
     [1,0]
   ],
+  "onde#where": [
+    [3,11]
+  ],
+  "ora-esta#phrase": [
+    [3,23]
+  ],
   "ora#well": [
-    [2,7]
+    [2,7],
+    [3,11]
   ],
   "os#the": [
     [1,0],
@@ -1212,7 +1802,10 @@
     [2,2],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,10],
+    [3,11],
+    [3,15]
   ],
   "ou#or": [
     [1,0],
@@ -1227,19 +1820,48 @@
     [2,1],
     [2,5],
     [2,6],
-    [2,8]
+    [2,8],
+    [3,24]
   ],
   "outrora#formerly": [
     [2,4]
   ],
+  "ouvir#hear": [
+    [3,0],
+    [3,24]
+  ],
+  "oxalá#if-only": [
+    [3,13]
+  ],
   "pacato#quiet": [
     [2,4]
+  ],
+  "padre-feijó#phrase": [
+    [3,15]
   ],
   "padre-luís-gonçalves-dos-santos#phrase": [
     [2,7]
   ],
+  "padre#priest": [
+    [3,15],
+    [3,18]
+  ],
+  "pádua#padua": [
+    [3,4],
+    [3,5],
+    [3,11]
+  ],
+  "pai#father": [
+    [3,8]
+  ],
+  "palavra#word": [
+    [3,24]
+  ],
   "papel#paper": [
     [2,8]
+  ],
+  "papel#role": [
+    [3,17]
   ],
   "para-que#phrase": [
     [1,0]
@@ -1249,7 +1871,14 @@
     [1,4],
     [1,5],
     [2,3],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,6],
+    [3,24]
+  ],
+  "parecer#seem": [
+    [3,6],
+    [3,9]
   ],
   "parecido#alike": [
     [2,4]
@@ -1261,6 +1890,9 @@
   ],
   "particular#personal": [
     [2,1]
+  ],
+  "passado#last": [
+    [3,10]
   ],
   "passar-a#move-on": [
     [2,0]
@@ -1277,11 +1909,21 @@
   "pássaro#bird": [
     [2,1]
   ],
+  "pegar-de-namoro#phrase": [
+    [3,6]
+  ],
   "pegar#catch-on": [
     [1,4]
   ],
   "pegar#take-up": [
-    [2,7]
+    [2,7],
+    [3,6]
+  ],
+  "pela#for-the": [
+    [3,24]
+  ],
+  "pelo#for-the": [
+    [3,24]
   ],
   "pena#pen": [
     [2,7]
@@ -1292,21 +1934,36 @@
   "pensar#think": [
     [2,7]
   ],
+  "pequeno#kid": [
+    [3,8],
+    [3,10],
+    [3,11],
+    [3,18]
+  ],
   "pequeno#small": [
     [1,5]
   ],
+  "perdão#sorry": [
+    [3,17]
+  ],
   "perder#lose": [
     [2,5],
-    [2,6]
+    [2,6],
+    [3,11],
+    [3,15]
   ],
   "perpassar#glide-past": [
     [2,7]
+  ],
+  "persistir#persist": [
+    [3,1]
   ],
   "personagem#character": [
     [2,2]
   ],
   "pessoa#person": [
-    [2,5]
+    [2,5],
+    [3,0]
   ],
   "petrópolis#petropolis": [
     [1,4]
@@ -1334,19 +1991,29 @@
   "pode-ser-que#phrase": [
     [1,0]
   ],
+  "pode-ser#phrase": [
+    [3,13]
+  ],
   "poder#can": [
     [1,5],
-    [2,5]
+    [2,5],
+    [3,1],
+    [3,24]
   ],
   "poeta#poet": [
     [1,5],
     [2,7]
   ],
   "pois#well": [
-    [2,5]
+    [2,5],
+    [3,11],
+    [3,23]
   ],
   "política#politics": [
     [2,7]
+  ],
+  "político#political": [
+    [3,16]
   ],
   "ponta#end": [
     [2,5]
@@ -1370,6 +2037,13 @@
     [1,0],
     [2,0]
   ],
+  "porque#because": [
+    [3,6]
+  ],
+  "porta#door": [
+    [3,0],
+    [3,18]
+  ],
   "pouco#little": [
     [2,6]
   ],
@@ -1379,20 +2053,47 @@
   "preliminar#preliminary": [
     [2,7]
   ],
+  "presidir#preside": [
+    [3,15]
+  ],
+  "prima#cousin": [
+    [3,20],
+    [3,24]
+  ],
   "principal#main": [
-    [2,1]
+    [2,1],
+    [3,15]
+  ],
+  "proferir#utter": [
+    [3,0]
+  ],
+  "promessa#vow": [
+    [3,19],
+    [3,20],
+    [3,23]
   ],
   "próprio#own": [
     [2,1]
   ],
   "quando#when": [
-    [2,3]
+    [2,3],
+    [3,0]
   ],
   "quanto-a#phrase": [
-    [2,5]
+    [2,5],
+    [3,18]
+  ],
+  "quanto-antes#phrase": [
+    [3,14]
+  ],
+  "quase-que#phrase": [
+    [3,8]
   ],
   "quase#almost": [
     [2,5]
+  ],
+  "quatorze#fourteen": [
+    [3,10]
   ],
   "quatro#four": [
     [1,0],
@@ -1411,17 +2112,46 @@
     [2,5],
     [2,6],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,4],
+    [3,6],
+    [3,8],
+    [3,9],
+    [3,10],
+    [3,11],
+    [3,12],
+    [3,13],
+    [3,15],
+    [3,17],
+    [3,18],
+    [3,20],
+    [3,22],
+    [3,24]
+  ],
+  "que#what": [
+    [3,2],
+    [3,11],
+    [3,20],
+    [3,23]
   ],
   "querer-dizer#phrase": [
-    [2,6]
+    [2,6],
+    [3,11]
   ],
   "querer#want": [
-    [2,7]
+    [2,7],
+    [3,4],
+    [3,17],
+    [3,18]
   ],
   "quinze#fifteen": [
     [1,4],
-    [2,5]
+    [2,5],
+    [3,10]
+  ],
+  "rancor#grudge": [
+    [3,16]
   ],
   "rapaz#young-man": [
     [1,0]
@@ -1431,6 +2161,9 @@
   ],
   "razão#reason": [
     [2,2]
+  ],
+  "realmente#really": [
+    [3,18]
   ],
   "recente#recent": [
     [2,5]
@@ -1450,17 +2183,27 @@
   "recordação#memory": [
     [2,6]
   ],
+  "relação#acquaintance": [
+    [3,11]
+  ],
   "relativo#relating": [
     [2,7]
   ],
   "reminiscência#memory": [
     [2,8]
   ],
+  "remoto#remote": [
+    [3,0]
+  ],
   "renânia#renania": [
     [1,4]
   ],
   "reproduzir#reproduce": [
     [2,1]
+  ],
+  "responder#answer": [
+    [3,11],
+    [3,24]
   ],
   "restar#remain": [
     [2,5]
@@ -1472,45 +2215,96 @@
     [2,5]
   ],
   "rua-de-mata-cavalos#phrase": [
-    [2,1]
+    [2,1],
+    [3,0]
   ],
   "ruidoso#noisy": [
     [2,4]
   ],
   "saber#know": [
-    [1,5]
+    [1,5],
+    [3,4],
+    [3,20],
+    [3,22],
+    [3,24]
   ],
   "sabor#flavour": [
     [2,4]
   ],
+  "sair#leave": [
+    [3,8]
+  ],
+  "sala-de-visitas#phrase": [
+    [3,0]
+  ],
   "sala#room": [
-    [2,1]
+    [2,1],
+    [3,24]
+  ],
+  "satisfazer#satisfy": [
+    [3,15]
   ],
   "se#if": [
     [1,4],
     [1,5],
-    [2,5]
+    [2,5],
+    [3,4],
+    [3,6],
+    [3,18],
+    [3,24]
   ],
   "se#one": [
     [2,5]
   ],
   "se#self": [
-    [2,8]
+    [2,8],
+    [3,11],
+    [3,24]
   ],
   "seco#dry": [
     [2,7]
   ],
+  "seguir#follow": [
+    [3,24]
+  ],
+  "sem#without": [
+    [3,24]
+  ],
+  "semana#week": [
+    [3,10]
+  ],
   "semelhante#similar": [
     [2,5]
   ],
+  "seminário#seminary": [
+    [3,1],
+    [3,14]
+  ],
+  "sempre#always": [
+    [3,8]
+  ],
+  "senão#except": [
+    [3,13]
+  ],
   "senhor#sir": [
-    [2,5]
+    [2,5],
+    [3,10],
+    [3,12]
+  ],
+  "senhora#madam": [
+    [3,1],
+    [3,6],
+    [3,9],
+    [3,13]
   ],
   "sentar#sit": [
     [1,0]
   ],
   "sentido#sense": [
     [1,5]
+  ],
+  "separar#separate": [
+    [3,6]
   ],
   "ser#be": [
     [1,0],
@@ -1522,20 +2316,43 @@
     [2,5],
     [2,6],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,0],
+    [3,1],
+    [3,4],
+    [3,6],
+    [3,8],
+    [3,10],
+    [3,11],
+    [3,14],
+    [3,17],
+    [3,18],
+    [3,19],
+    [3,22],
+    [3,23]
   ],
   "seu#his": [
-    [1,5]
+    [1,5],
+    [3,9],
+    [3,15]
+  ],
+  "si#himself": [
+    [3,22]
+  ],
+  "silêncio#silence": [
+    [3,24]
   ],
   "sim#yes": [
-    [2,8]
+    [2,8],
+    [3,12]
   ],
   "só#alone": [
     [2,1]
   ],
   "só#only": [
     [1,4],
-    [2,5]
+    [2,5],
+    [3,0]
   ],
   "sombra#shade": [
     [2,7]
@@ -1545,7 +2362,8 @@
   ],
   "tal#such": [
     [2,2],
-    [2,5]
+    [2,5],
+    [3,9]
   ],
   "talvez#perhaps": [
     [2,7]
@@ -1557,7 +2375,9 @@
     [2,7]
   ],
   "tanto#so-much": [
-    [1,0]
+    [1,0],
+    [3,11],
+    [3,23]
   ],
   "tão#so": [
     [2,1],
@@ -1566,17 +2386,37 @@
   "tarde#afternoon": [
     [2,8]
   ],
+  "tartaruga#tortoise": [
+    [3,6]
+  ],
   "teatro#theatre": [
     [1,4]
   ],
   "tempo#time": [
     [2,4],
-    [2,7]
+    [2,7],
+    [3,6],
+    [3,14]
+  ],
+  "ter-que#have-to": [
+    [3,6],
+    [3,18]
+  ],
+  "ter-razão#phrase": [
+    [3,13]
   ],
   "ter#have": [
     [1,5],
     [2,4],
-    [2,8]
+    [2,8],
+    [3,6],
+    [3,9],
+    [3,10],
+    [3,13],
+    [3,15],
+    [3,17],
+    [3,18],
+    [3,24]
   ],
   "teto#ceiling": [
     [2,1],
@@ -1584,6 +2424,12 @@
   ],
   "tinta#dye": [
     [2,5]
+  ],
+  "tio#uncle": [
+    [3,11],
+    [3,16],
+    [3,22],
+    [3,24]
   ],
   "tirar#take-out": [
     [1,4]
@@ -1593,10 +2439,21 @@
     [2,0]
   ],
   "todo#all": [
-    [2,5]
+    [2,5],
+    [3,9],
+    [3,22]
   ],
   "tomar#hold": [
     [2,1]
+  ],
+  "tomara#if-only": [
+    [3,8]
+  ],
+  "traduzir#translate": [
+    [3,11]
+  ],
+  "tratar#see-to": [
+    [3,14]
   ],
   "trem#train": [
     [1,0],
@@ -1611,6 +2468,9 @@
     [2,1],
     [2,5]
   ],
+  "trocar#change": [
+    [3,0]
+  ],
   "tu#you": [
     [2,8]
   ],
@@ -1619,25 +2479,39 @@
     [2,5],
     [2,7]
   ],
+  "um-tanto#phrase": [
+    [3,0]
+  ],
   "um#a": [
     [1,0],
     [1,4],
     [2,1],
     [2,4],
     [2,5],
-    [2,7]
+    [2,7],
+    [3,8],
+    [3,11],
+    [3,15],
+    [3,18],
+    [3,24]
   ],
   "uma-noite-destas#phrase": [
     [1,0]
   ],
   "uma-vez-que#phrase": [
-    [2,7]
+    [2,7],
+    [3,15]
   ],
   "uma#a": [
     [2,4],
     [2,5],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,1],
+    [3,3],
+    [3,8],
+    [3,20],
+    [3,23]
   ],
   "umas#some": [
     [2,1]
@@ -1664,10 +2538,20 @@
     [2,5]
   ],
   "velho#old": [
-    [2,4]
+    [2,4],
+    [3,0]
+  ],
+  "veneração#veneration": [
+    [3,24]
   ],
   "ver#see": [
-    [1,4]
+    [1,4],
+    [3,4],
+    [3,8],
+    [3,10]
+  ],
+  "verdade#truth": [
+    [3,22]
   ],
   "verso#verse": [
     [1,0]
@@ -1684,7 +2568,8 @@
   "vida#life": [
     [2,4],
     [2,5],
-    [2,6]
+    [2,6],
+    [3,0]
   ],
   "vinte#twenty": [
     [2,5]
@@ -1695,7 +2580,9 @@
     [1,5],
     [2,3],
     [2,7],
-    [2,8]
+    [2,8],
+    [3,4],
+    [3,11]
   ],
   "viver#live": [
     [2,1],
@@ -1705,7 +2592,19 @@
     [1,4]
   ],
   "você#you": [
-    [1,4]
+    [1,4],
+    [3,11],
+    [3,18],
+    [3,20]
+  ],
+  "voltar#come-back": [
+    [3,4]
+  ],
+  "voz#voice": [
+    [3,4]
+  ],
+  "vulgar#plain-speech": [
+    [3,11]
   ],
   "vulgo#common-people": [
     [1,5]

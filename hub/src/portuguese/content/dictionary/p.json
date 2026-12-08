@@ -6,6 +6,13 @@
     "gloss": "quiet · peaceful",
     "note": "Still used: 'uma cidade pacata'."
   },
+  "padre-feijó#phrase": {
+    "key": "padre-feijó#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Feijó",
+    "gloss": "Father Feijó",
+    "info": "Diogo Antônio Feijó (1784–1843), a priest and politician who governed Brazil as regent (1835–1837), while Pedro II was a child."
+  },
   "padre-luís-gonçalves-dos-santos#phrase": {
     "key": "padre-luís-gonçalves-dos-santos#phrase",
     "kind": "phrase",
@@ -13,12 +20,46 @@
     "gloss": "Father Luís Gonçalves dos Santos",
     "info": "A Rio priest and historian (1767–1844), author of memoirs of Rio de Janeiro in the time of the Portuguese court (1825)."
   },
+  "padre#priest": {
+    "key": "padre#priest",
+    "kind": "word",
+    "lemma": "padre",
+    "gloss": "priest · Father (title)",
+    "info": "Padre Feijó = Father Feijó. Fazer alguém padre = to make someone a priest."
+  },
+  "pádua#padua": {
+    "key": "pádua#padua",
+    "kind": "name",
+    "lemma": "Pádua",
+    "gloss": "Pádua (the neighbour)",
+    "info": "The surname of the family next door, Capitu's father."
+  },
+  "pai#father": {
+    "key": "pai#father",
+    "kind": "word",
+    "lemma": "pai",
+    "gloss": "father",
+    "info": "Os pais = parents (father and mother)."
+  },
+  "palavra#word": {
+    "key": "palavra#word",
+    "kind": "word",
+    "lemma": "palavra",
+    "gloss": "word"
+  },
   "papel#paper": {
     "key": "papel#paper",
     "kind": "word",
     "lemma": "papel",
     "gloss": "paper · role",
     "info": "Papel = paper. 'Ter grande papel' = to play a big role."
+  },
+  "papel#role": {
+    "key": "papel#role",
+    "kind": "word",
+    "lemma": "papel",
+    "gloss": "role · part",
+    "info": "Ter um grande papel = to play a big role. Papel also means paper."
   },
   "para-que#phrase": {
     "key": "para-que#phrase",
@@ -34,6 +75,21 @@
     "gloss": "to · for",
     "info": "'fomos para a casa' = we went (moved) to the house.",
     "note": "Spoken Brazilian shortens it to 'pra'."
+  },
+  "parecer#seem": {
+    "key": "parecer#seem",
+    "kind": "verb",
+    "lemma": "parecer",
+    "gloss": "to seem · to look",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (pareço).",
+      "use": "Parecer = to seem. Me parece que… = it seems to me that… Parecer com = to look like: ela parece com a mãe.",
+      "ex": [
+        ["Parece que vai chover.","It looks like it's going to rain."],
+        ["Você parece cansada.","You look tired."],
+        ["Ele parece com o pai.","He looks like his father."]
+      ]
+    }
   },
   "parecido#alike": {
     "key": "parecido#alike",
@@ -52,6 +108,13 @@
     "kind": "word",
     "lemma": "particular",
     "gloss": "personal · private · peculiar"
+  },
+  "passado#last": {
+    "key": "passado#last",
+    "kind": "word",
+    "lemma": "passado",
+    "gloss": "last · past",
+    "info": "A semana passada = last week. 'À semana passada' is 1899 Portuguese; today 'na semana passada'."
   },
   "passar-a#move-on": {
     "key": "passar-a#move-on",
@@ -109,6 +172,14 @@
     "lemma": "pássaro",
     "gloss": "bird"
   },
+  "pegar-de-namoro#phrase": {
+    "key": "pegar-de-namoro#phrase",
+    "kind": "phrase",
+    "lemma": "pegar de namoro",
+    "gloss": "to start courting",
+    "info": "Namoro = courtship, going out together. Pegar de = to take up.",
+    "note": "Today: 'começar a namorar'. Namorar (to go out with) and namorado / namorada (boyfriend / girlfriend) are everyday."
+  },
   "pegar#catch-on": {
     "key": "pegar#catch-on",
     "kind": "verb",
@@ -138,6 +209,20 @@
       ]
     }
   },
+  "pela#for-the": {
+    "key": "pela#for-the",
+    "kind": "common",
+    "lemma": "pela = por + a",
+    "gloss": "for the · by the · through the · out of",
+    "info": "Por + a joined. Pela veneração = out of veneration. Pela janela = through the window."
+  },
+  "pelo#for-the": {
+    "key": "pelo#for-the",
+    "kind": "common",
+    "lemma": "pelo = por + o",
+    "gloss": "for the · by the · through the · out of",
+    "info": "Por + o joined. Pelo afeto = out of affection. Pelo menos = at least."
+  },
   "pena#pen": {
     "key": "pena#pen",
     "kind": "word",
@@ -166,12 +251,27 @@
       ]
     }
   },
+  "pequeno#kid": {
+    "key": "pequeno#kid",
+    "kind": "word",
+    "lemma": "pequeno / pequena (noun)",
+    "gloss": "the boy · the girl · the kid",
+    "info": "As a noun: o pequeno = the boy, a pequena = the girl, os pequenos = the children.",
+    "note": "Today 'o menino / a menina' or 'a criança'. 'Pequeno' as a noun survives in Portugal and in 'os pequenos' (the little ones)."
+  },
   "pequeno#small": {
     "key": "pequeno#small",
     "kind": "common",
     "lemma": "pequeno",
     "gloss": "small · little",
     "info": "'Com pequeno esforço' = with little effort."
+  },
+  "perdão#sorry": {
+    "key": "perdão#sorry",
+    "kind": "word",
+    "lemma": "perdão",
+    "gloss": "sorry · pardon · forgiveness",
+    "info": "Perdão! = Sorry! / Excuse me! Pedir perdão = to ask forgiveness."
   },
   "perder#lose": {
     "key": "perder#lose",
@@ -198,6 +298,20 @@
       "ex": [
         ["As sombras perpassavam.","The shadows glided past."],
         ["Um medo perpassou a sala.","A fear ran through the room."]
+      ]
+    }
+  },
+  "persistir#persist": {
+    "key": "persistir#persist",
+    "kind": "verb",
+    "lemma": "persistir",
+    "gloss": "to persist · to keep on",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Persistir em = to persist in, keep to: persiste na ideia = you're still set on the idea. In speech: 'insistir em', 'continuar com'.",
+      "ex": [
+        ["Ela persistiu até conseguir.","She kept at it until she managed."],
+        ["Você ainda insiste nessa ideia?","Are you still set on that idea?"]
       ]
     }
   },
@@ -274,6 +388,13 @@
     "gloss": "it may be that · maybe",
     "info": "Pode ser que + subjunctive: pode ser que chova = it might rain. Pode ser! alone = maybe! / sure, why not."
   },
+  "pode-ser#phrase": {
+    "key": "pode-ser#phrase",
+    "kind": "phrase",
+    "lemma": "pode ser",
+    "gloss": "maybe · that may be · sure",
+    "info": "Pode ser = maybe, it could be. As a reply to an offer it means 'sure, why not': 'Um café?' 'Pode ser.'"
+  },
   "poder#can": {
     "key": "poder#can",
     "kind": "verb",
@@ -308,6 +429,12 @@
     "kind": "word",
     "lemma": "política",
     "gloss": "politics · policy"
+  },
+  "político#political": {
+    "key": "político#political",
+    "kind": "word",
+    "lemma": "político",
+    "gloss": "political · politician"
   },
   "ponta#end": {
     "key": "ponta#end",
@@ -358,6 +485,18 @@
     "gloss": "however · though",
     "note": "Still used, but mainly in writing; in speech 'mas'."
   },
+  "porque#because": {
+    "key": "porque#because",
+    "kind": "common",
+    "lemma": "porque",
+    "gloss": "because"
+  },
+  "porta#door": {
+    "key": "porta#door",
+    "kind": "word",
+    "lemma": "porta",
+    "gloss": "door"
+  },
   "pouco#little": {
     "key": "pouco#little",
     "kind": "common",
@@ -378,11 +517,53 @@
     "lemma": "preliminar",
     "gloss": "preliminary · groundwork"
   },
+  "presidir#preside": {
+    "key": "presidir#preside",
+    "kind": "verb",
+    "lemma": "presidir",
+    "gloss": "to preside over · to chair",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Presidir = to preside over, chair (a meeting, an assembly). Presidente = president, chair.",
+      "ex": [
+        ["Ela preside a reunião.","She chairs the meeting."],
+        ["Quem presidiu a sessão?","Who chaired the session?"]
+      ]
+    }
+  },
+  "prima#cousin": {
+    "key": "prima#cousin",
+    "kind": "word",
+    "lemma": "primo / prima",
+    "gloss": "cousin",
+    "info": "Prima Justina = Cousin Justina. Older people were called by their family link: prima, mana, tio."
+  },
   "principal#main": {
     "key": "principal#main",
     "kind": "word",
     "lemma": "principal",
     "gloss": "main"
+  },
+  "proferir#utter": {
+    "key": "proferir#utter",
+    "kind": "verb",
+    "lemma": "proferir",
+    "gloss": "to utter · to say aloud",
+    "verb": {
+      "form": "Irregular in the eu form: profiro, profere.",
+      "use": "Proferir = to utter, pronounce. Formal: proferir um discurso (make a speech), proferir uma sentença (pass a sentence). In speech 'falar' or 'dizer'.",
+      "ex": [
+        ["Ouvi alguém falar meu nome.","I heard someone say my name (everyday)."],
+        ["O juiz proferiu a sentença.","The judge passed sentence."]
+      ]
+    }
+  },
+  "promessa#vow": {
+    "key": "promessa#vow",
+    "kind": "word",
+    "lemma": "promessa",
+    "gloss": "vow · promise",
+    "info": "Here a religious vow: a promise made to God or a saint in return for a favour. 'Fazer promessa' is still common in Brazil."
   },
   "próprio#own": {
     "key": "próprio#own",

@@ -6,12 +6,33 @@
     "gloss": "hair (on the head)",
     "info": "Brazilians use the singular for a head of hair: meu cabelo. The book's plural 'os cabelos' is more literary."
   },
+  "cada-um#phrase": {
+    "key": "cada-um#phrase",
+    "kind": "phrase",
+    "lemma": "cada um",
+    "gloss": "each one · everyone",
+    "info": "Cada um sabe de si = everyone knows his own business. Cada um por si = every man for himself."
+  },
+  "cada#each": {
+    "key": "cada#each",
+    "kind": "common",
+    "lemma": "cada",
+    "gloss": "each · every",
+    "info": "Cada um = each one, everyone. Cada vez = each time."
+  },
   "calado#quiet": {
     "key": "calado#quiet",
     "kind": "word",
     "lemma": "calado",
     "gloss": "quiet · silent",
     "info": "From calar, to fall silent. Ficar calado = to keep quiet. Cala a boca! = shut up!"
+  },
+  "cálculo#scheme": {
+    "key": "cálculo#scheme",
+    "kind": "word",
+    "lemma": "cálculo",
+    "gloss": "calculation · scheme · ulterior motive",
+    "info": "Cálculo = a calculation, and a scheming motive: he does things por cálculo (out of calculation). Also maths: calculus, and a (kidney) stone."
   },
   "cama#bed": {
     "key": "cama#bed",
@@ -33,6 +54,13 @@
     "gloss": "cemetery",
     "info": "Literally 'holy field'. 'Foram estudar a geologia dos campos-santos' is a joke: they are dead and buried.",
     "note": "Literary today; the everyday word is 'cemitério'."
+  },
+  "cândido#innocent": {
+    "key": "cândido#innocent",
+    "kind": "word",
+    "lemma": "cândido",
+    "gloss": "innocent · pure",
+    "info": "Printed 'candida' in this text; spelled cândida today. From the Latin for 'white'."
   },
   "cansar#tire": {
     "key": "cansar#tire",
@@ -61,6 +89,21 @@
     "lemma": "canto",
     "gloss": "corner",
     "info": "Canto also means 'song' (from cantar)."
+  },
+  "capitu#capitu": {
+    "key": "capitu#capitu",
+    "kind": "name",
+    "lemma": "Capitu",
+    "gloss": "Capitu",
+    "info": "Short for Capitolina, the girl next door, Pádua's daughter."
+  },
+  "capote#thrashing": {
+    "key": "capote#thrashing",
+    "kind": "word",
+    "lemma": "capote",
+    "gloss": "thrashing · crushing win (in a game)",
+    "info": "In games, a capote is a win by a huge margin. 'Você o que quer é um capote' = what you want is to thrash me (at backgammon). Capote also means a long cloak.",
+    "note": "Still used in games: dar um capote = to thrash someone; levar um capote = to be thrashed."
   },
   "caro#dear": {
     "key": "caro#dear",
@@ -103,6 +146,20 @@
     "kind": "word",
     "lemma": "caverna",
     "gloss": "cave · den"
+  },
+  "ceder#give-in": {
+    "key": "ceder#give-in",
+    "kind": "verb",
+    "lemma": "ceder",
+    "gloss": "to give in (to) · to give up",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ceder = to give in, yield, give up: ceder o lugar (give up your seat). Ceder a = to give way to: cedendo a antigos rancores = giving way to old grudges.",
+      "ex": [
+        ["Ele cedeu o lugar a uma senhora.","He gave up his seat to a lady."],
+        ["Não vou ceder.","I'm not going to give in."]
+      ]
+    }
   },
   "célebre#famous": {
     "key": "célebre#famous",
@@ -167,6 +224,20 @@
       ]
     }
   },
+  "chorar#cry": {
+    "key": "chorar#cry",
+    "kind": "verb",
+    "lemma": "chorar",
+    "gloss": "to cry · to weep",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Chorar = to cry. Chorar de rir = to cry with laughter. Choro = crying; also a style of Brazilian music.",
+      "ex": [
+        ["Por que você está chorando?","Why are you crying?"],
+        ["Chorei de rir.","I laughed till I cried."]
+      ]
+    }
+  },
   "cidade#city": {
     "key": "cidade#city",
     "kind": "word",
@@ -174,11 +245,31 @@
     "gloss": "city · town · (here) the centre of Rio",
     "info": "In the book 'a cidade' often means the centre of Rio, as opposed to the suburbs."
   },
+  "citar#quote": {
+    "key": "citar#quote",
+    "kind": "verb",
+    "lemma": "citar",
+    "gloss": "to quote · to cite · to mention",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Citar = to quote, cite, mention. Citação = a quotation.",
+      "ex": [
+        ["Ele citou um poeta.","He quoted a poet."],
+        ["Ela nem citou meu nome.","She didn't even mention my name."]
+      ]
+    }
+  },
   "clássico#classical": {
     "key": "clássico#classical",
     "kind": "word",
     "lemma": "clássico",
     "gloss": "classical"
+  },
+  "clero#clergy": {
+    "key": "clero#clergy",
+    "kind": "word",
+    "lemma": "clero",
+    "gloss": "clergy"
   },
   "cochilar#doze": {
     "key": "cochilar#doze",
@@ -252,6 +343,14 @@
     "gloss": "with me",
     "info": "Com + mim joined. Also contigo (with you, tu), conosco (with us), consigo (with himself)."
   },
+  "como-a-cara-dele#phrase": {
+    "key": "como-a-cara-dele#phrase",
+    "kind": "phrase",
+    "lemma": "como a cara dele",
+    "gloss": "as (badly as) you'd expect from him · his own way",
+    "info": "An insult: 'he governed like his face', no better than he looked. 'Cara' = face; 'é a cara dele' still means 'that's so like him'.",
+    "note": "Today: 'governou porcamente' (badly) or 'do jeito dele'."
+  },
   "como#as": {
     "key": "como#as",
     "kind": "common",
@@ -264,6 +363,26 @@
     "lemma": "como (at the start)",
     "gloss": "since · as · because",
     "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
+  },
+  "compreender#understand": {
+    "key": "compreender#understand",
+    "kind": "verb",
+    "lemma": "compreender",
+    "gloss": "to understand",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Compreender = to understand, a bit more formal than entender. Compreensivo = understanding (of a person).",
+      "ex": [
+        ["Compreendo.","I understand."],
+        ["Ela foi muito compreensiva.","She was very understanding."]
+      ]
+    }
+  },
+  "concentração#concentration": {
+    "key": "concentração#concentration",
+    "kind": "word",
+    "lemma": "concentração",
+    "gloss": "concentration · deep thought"
   },
   "conhecer#know": {
     "key": "conhecer#know",
@@ -328,6 +447,13 @@
         ["Ele nunca se consolou da perda.","He never got over the loss."]
       ]
     }
+  },
+  "constituinte#constituent-assembly": {
+    "key": "constituinte#constituent-assembly",
+    "kind": "name",
+    "lemma": "Constituinte",
+    "gloss": "the Constituent Assembly",
+    "info": "The assembly called in 1823 to write Brazil's first constitution, after independence. It was presided over by the bishop of Rio de Janeiro."
   },
   "construir#build": {
     "key": "construir#build",
@@ -398,6 +524,40 @@
     "lemma": "contraste",
     "gloss": "contrast"
   },
+  "contudo#however": {
+    "key": "contudo#however",
+    "kind": "common",
+    "lemma": "contudo",
+    "gloss": "however · and yet",
+    "note": "Formal. In speech: 'mas', 'só que'."
+  },
+  "corredor#corridor": {
+    "key": "corredor#corridor",
+    "kind": "word",
+    "lemma": "corredor",
+    "gloss": "corridor · hallway · (also) runner"
+  },
+  "correr#turn-out": {
+    "key": "correr#turn-out",
+    "kind": "verb",
+    "lemma": "correr",
+    "gloss": "to go, turn out (of events) · to run",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Correr = to run. Of events: to go, turn out: as coisas correram bem = things went well. Tudo corre bem = everything's going fine.",
+      "ex": [
+        ["Como correu a prova?","How did the exam go?"],
+        ["Ele corre todo dia.","He runs every day."]
+      ]
+    }
+  },
+  "cosme#cosme": {
+    "key": "cosme#cosme",
+    "kind": "name",
+    "lemma": "Cosme",
+    "gloss": "Cosme (Uncle Cosme)",
+    "info": "The narrator's uncle, his mother's brother."
+  },
   "crer#believe": {
     "key": "crer#believe",
     "kind": "verb",
@@ -422,6 +582,14 @@
     "info": "A noun here: a household servant. The word is also the past participle of criar (to raise), so literally 'someone raised in the house'.",
     "note": "A household 'criado' is a 19th-century word; today 'empregado' or 'funcionário'."
   },
+  "criançola#big-kid": {
+    "key": "criançola#big-kid",
+    "kind": "word",
+    "lemma": "criançola",
+    "gloss": "overgrown child · big kid",
+    "info": "From criança (child) + -ola, a playful ending: a pair of big kids, harmless.",
+    "note": "Rare today. Brazilians say 'duas crianças' or 'dois pirralhos' (two brats, fond)."
+  },
   "criar#grow-up": {
     "key": "criar#grow-up",
     "kind": "verb",
@@ -444,6 +612,20 @@
         ["Fui criada pelos meus avós.","I was raised by my grandparents."]
       ],
       "left": "Me criei is still heard in the South and in the countryside: 'me criei na roça' = I grew up in the countryside."
+    }
+  },
+  "criar#raise": {
+    "key": "criar#raise",
+    "kind": "verb",
+    "lemma": "criar",
+    "gloss": "to raise · to bring up",
+    "verb": {
+      "form": "Regular -ar verb; participle criado.",
+      "use": "Criar = to bring up (children), raise (animals), create. Ser criado por = to be brought up by. Foram criados juntos = they were brought up together.",
+      "ex": [
+        ["Fui criada pela minha avó.","I was brought up by my grandmother."],
+        ["Eles criam galinhas.","They keep chickens."]
+      ]
     }
   },
   "cuidar#suppose": {
@@ -481,6 +663,20 @@
       "ex": [
         ["Ele cumprimentou todo mundo.","He said hello to everyone."],
         ["Cumprimenta sua mãe por mim.","Say hello to your mother for me."]
+      ]
+    }
+  },
+  "cumprir#fulfil": {
+    "key": "cumprir#fulfil",
+    "kind": "verb",
+    "lemma": "cumprir",
+    "gloss": "to fulfil · to carry out · to keep (a promise)",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Cumprir = to fulfil, carry out: cumprir uma promessa (keep a promise), cumprir o dever (do your duty). Cumprir-se = to be fulfilled, come true.",
+      "ex": [
+        ["Cumpri minha promessa.","I kept my promise."],
+        ["A profecia se cumpriu.","The prophecy came true."]
       ]
     }
   },

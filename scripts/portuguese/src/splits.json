@@ -1,6 +1,7 @@
 {
   "a": [
     "a#it",
+    "a#that-which",
     "a#the",
     "a#to"
   ],
@@ -8,9 +9,17 @@
     "acabar#end-up",
     "acabar#finish"
   ],
+  "achar": [
+    "achar#find",
+    "achar#think"
+  ],
   "alcançar": [
     "alcançar#grasp",
     "alcançar#manage"
+  ],
+  "andar": [
+    "andar#get-going",
+    "andar#go-about"
   ],
   "antigo": [
     "antigo#ancient",
@@ -24,13 +33,22 @@
     "como#as",
     "como#since"
   ],
+  "criar": [
+    "criar#grow-up",
+    "criar#raise"
+  ],
   "de": [
     "de#by",
     "de#of"
   ],
+  "entrar": [
+    "entrar#enter",
+    "entrar#start"
+  ],
   "fazer": [
     "fazer#have-done",
-    "fazer#make"
+    "fazer#make",
+    "fazer#turn"
   ],
   "fim": [
     "fim#aim",
@@ -42,13 +60,24 @@
   ],
   "haver": [
     "haver#ago",
-    "haver#there-is"
+    "haver#for",
+    "haver#there-is",
+    "haver#will"
   ],
   "hábito": [
     "hábito#appearance",
     "hábito#habit"
   ],
+  "ir": [
+    "ir#go",
+    "ir#was-going-to"
+  ],
+  "mal": [
+    "mal#badly",
+    "mal#hardly"
+  ],
   "mesmo": [
+    "mesmo#really",
     "mesmo#same",
     "mesmo#self"
   ],
@@ -61,6 +90,10 @@
     "o#that-which",
     "o#the"
   ],
+  "papel": [
+    "papel#paper",
+    "papel#role"
+  ],
   "passar": [
     "passar#go-beyond",
     "passar#move-on",
@@ -70,13 +103,18 @@
     "pegar#catch-on",
     "pegar#take-up"
   ],
+  "pequeno": [
+    "pequeno#kid",
+    "pequeno#small"
+  ],
   "pintura": [
     "pintura#paint",
     "pintura#painting"
   ],
   "que": [
     "que#than",
-    "que#that"
+    "que#that",
+    "que#what"
   ],
   "se": [
     "se#if",

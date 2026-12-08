@@ -1,4 +1,25 @@
 {
+  "gamão#backgammon": {
+    "key": "gamão#backgammon",
+    "kind": "word",
+    "lemma": "gamão",
+    "gloss": "backgammon"
+  },
+  "ganhar#win": {
+    "key": "ganhar#win",
+    "kind": "verb",
+    "lemma": "ganhar",
+    "gloss": "to win · to gain · to earn",
+    "verb": {
+      "form": "Regular -ar verb; participles ganhado and ganho (ganho is the usual one).",
+      "use": "Ganhar = to win, earn, get: ganhar dinheiro (earn money), ganhar um presente (get a present). Tem-se ganho o principal = the main thing has been won.",
+      "ex": [
+        ["Ganhei!","I won!"],
+        ["Quanto você ganha?","How much do you earn?"],
+        ["Ganhei um livro de presente.","I got a book as a present."]
+      ]
+    }
+  },
   "gastar#spend": {
     "key": "gastar#spend",
     "kind": "verb",
@@ -13,6 +34,13 @@
       ]
     }
   },
+  "gente#folk": {
+    "key": "gente#folk",
+    "kind": "word",
+    "lemma": "gente",
+    "gloss": "people · folk · family",
+    "info": "A gente do Pádua = Pádua's family, his people. Careful: in Brazilian speech 'a gente' also means 'we' (a gente vai = we're going)."
+  },
   "geologia#geology": {
     "key": "geologia#geology",
     "kind": "word",
@@ -24,6 +52,13 @@
     "kind": "word",
     "lemma": "gesto",
     "gloss": "gesture · move"
+  },
+  "glória#gloria": {
+    "key": "glória#gloria",
+    "kind": "name",
+    "lemma": "Glória",
+    "gloss": "Glória (D. Glória, the narrator's mother)",
+    "info": "A first name meaning 'glory'."
   },
   "gostar#like": {
     "key": "gostar#like",
@@ -46,6 +81,20 @@
     "lemma": "gosto",
     "gloss": "taste · fashion",
     "info": "'era gosto do tempo' = it was the fashion of the time."
+  },
+  "governar#govern": {
+    "key": "governar#govern",
+    "kind": "verb",
+    "lemma": "governar",
+    "gloss": "to govern · to rule",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Governar = to govern, rule. Governo = government.",
+      "ex": [
+        ["Quem governa o país?","Who governs the country?"],
+        ["Pedro II governou por quase cinquenta anos.","Pedro II ruled for almost fifty years."]
+      ]
+    }
   },
   "grande#great": {
     "key": "grande#great",

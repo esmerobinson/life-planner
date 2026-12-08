@@ -1,4 +1,10 @@
 {
+  "rancor#grudge": {
+    "key": "rancor#grudge",
+    "kind": "word",
+    "lemma": "rancor",
+    "gloss": "grudge · resentment"
+  },
   "rapaz#young-man": {
     "key": "rapaz#young-man",
     "kind": "word",
@@ -16,6 +22,12 @@
     "kind": "word",
     "lemma": "razão",
     "gloss": "reason"
+  },
+  "realmente#really": {
+    "key": "realmente#really",
+    "kind": "word",
+    "lemma": "realmente",
+    "gloss": "really · truly"
   },
   "recente#recent": {
     "key": "recente#recent",
@@ -79,6 +91,13 @@
     "gloss": "memory · keepsake",
     "info": "A memory of something, or an object kept to remember it (a souvenir)."
   },
+  "relação#acquaintance": {
+    "key": "relação#acquaintance",
+    "kind": "word",
+    "lemma": "relação",
+    "gloss": "acquaintance · relationship",
+    "info": "As nossas relações = our acquaintance, our dealings with the family. Today relação usually means a relationship."
+  },
   "relativo#relating": {
     "key": "relativo#relating",
     "kind": "word",
@@ -91,6 +110,12 @@
     "kind": "word",
     "lemma": "reminiscência",
     "gloss": "memory · reminiscence"
+  },
+  "remoto#remote": {
+    "key": "remoto#remote",
+    "kind": "word",
+    "lemma": "remoto",
+    "gloss": "remote · distant"
   },
   "renânia#renania": {
     "key": "renânia#renania",
@@ -110,6 +135,20 @@
       "ex": [
         ["Ele reproduziu a casa antiga.","He reproduced the old house."],
         ["É difícil reproduzir esse som.","It's hard to reproduce that sound."]
+      ]
+    }
+  },
+  "responder#answer": {
+    "key": "responder#answer",
+    "kind": "verb",
+    "lemma": "responder",
+    "gloss": "to answer · to reply",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Responder = to answer. Responder a alguém / a uma pergunta. Sem responder = without answering.",
+      "ex": [
+        ["Ela não respondeu.","She didn't answer."],
+        ["Responde minha mensagem!","Reply to my message!"]
       ]
     }
   },

@@ -13,6 +13,12 @@
     "info": "Written 'idéia' in the book (1899 spelling).",
     "note": "Spelled 'ideia' since 2009."
   },
+  "igreja#church": {
+    "key": "igreja#church",
+    "kind": "word",
+    "lemma": "igreja",
+    "gloss": "church"
+  },
   "igual#the-same": {
     "key": "igual#the-same",
     "kind": "word",
@@ -24,6 +30,20 @@
     "kind": "word",
     "lemma": "ilusão",
     "gloss": "illusion"
+  },
+  "imaginação#fancy": {
+    "key": "imaginação#fancy",
+    "kind": "word",
+    "lemma": "imaginação",
+    "gloss": "imagination · fancy",
+    "info": "São imaginações = they're just fancies, things you've imagined."
+  },
+  "império#empire": {
+    "key": "império#empire",
+    "kind": "word",
+    "lemma": "Império",
+    "gloss": "the Empire (of Brazil) · empire",
+    "info": "Brazil was an empire from 1822 to 1889, ruled by Pedro I and Pedro II."
   },
   "imprimir#print": {
     "key": "imprimir#print",
@@ -66,6 +86,13 @@
     "lemma": "inquieto",
     "gloss": "restless · uneasy"
   },
+  "instante#moment": {
+    "key": "instante#moment",
+    "kind": "word",
+    "lemma": "instante",
+    "gloss": "moment · instant",
+    "info": "Um instante! = Just a moment!"
+  },
   "inteiramente#entirely": {
     "key": "inteiramente#entirely",
     "kind": "word",
@@ -99,6 +126,14 @@
       ]
     }
   },
+  "ir-ter-com#phrase": {
+    "key": "ir-ter-com#phrase",
+    "kind": "phrase",
+    "lemma": "ir ter com",
+    "gloss": "to go to (someone) · to go and join",
+    "info": "Foi ter com ela = went over to her.",
+    "note": "Today: 'foi até ela' or 'foi falar com ela'. Still used in Portugal."
+  },
   "ir#go": {
     "key": "ir#go",
     "kind": "verb",
@@ -114,6 +149,20 @@
       ]
     }
   },
+  "ir#was-going-to": {
+    "key": "ir#was-going-to",
+    "kind": "verb",
+    "lemma": "ir (imperfeito + infinitive)",
+    "gloss": "to be about to · was going to",
+    "verb": {
+      "form": "Irregular: imperfect ia, ia, íamos, iam.",
+      "use": "Ia + infinitive = was going to, was about to: ia entrar = I was about to go in. Very common today: eu ia te ligar = I was going to call you.",
+      "ex": [
+        ["Eu ia te ligar agora!","I was just about to call you!"],
+        ["Ia sair quando começou a chover.","I was about to go out when it started raining."]
+      ]
+    }
+  },
   "ironia#irony": {
     "key": "ironia#irony",
     "kind": "word",
@@ -126,5 +175,12 @@
     "lemma": "isso",
     "gloss": "that (thing)",
     "info": "Isso = that (near you, or just mentioned). Por isso = so, that's why. Isso! = That's it!"
+  },
+  "isto#this": {
+    "key": "isto#this",
+    "kind": "common",
+    "lemma": "isto",
+    "gloss": "this (thing)",
+    "info": "Isto = this, a thing near me or what I'm about to say. Speech today mostly uses 'isso' for both 'this' and 'that'."
   }
 }

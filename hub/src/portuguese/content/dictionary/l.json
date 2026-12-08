@@ -12,6 +12,13 @@
     "lemma": "lacuna",
     "gloss": "gap · something missing"
   },
+  "lágrima#tear": {
+    "key": "lágrima#tear",
+    "kind": "word",
+    "lemma": "lágrima",
+    "gloss": "tear (from crying)",
+    "info": "Cousa de lágrimas = something to cry about."
+  },
   "lavadouro#wash-house": {
     "key": "lavadouro#wash-house",
     "kind": "word",
@@ -71,6 +78,21 @@
       "ex": [
         ["Leio antes de dormir.","I read before going to sleep."],
         ["Você já leu esse livro?","Have you read this book?"]
+      ]
+    }
+  },
+  "levantar#get-up": {
+    "key": "levantar#get-up",
+    "kind": "verb",
+    "lemma": "levantar (levantar-se)",
+    "gloss": "to get up · to stand up · to lift",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Levantar-se = to get up, stand up. Levantar algo = to lift, raise. Brazilians often drop the se: levantei cedo.",
+      "ex": [
+        ["Levantei cedo hoje.","I got up early today."],
+        ["Ele se levantou da cadeira.","He got up from his chair."],
+        ["Levanta a mão!","Put your hand up!"]
       ]
     }
   },
@@ -139,5 +161,19 @@
     "kind": "word",
     "lemma": "lua",
     "gloss": "moon"
+  },
+  "lutar#fight": {
+    "key": "lutar#fight",
+    "kind": "verb",
+    "lemma": "lutar",
+    "gloss": "to fight · to struggle",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Lutar = to fight, to struggle. Lutar por = to fight for. Ter muito que lutar = to have a hard fight ahead.",
+      "ex": [
+        ["Ela lutou muito por isso.","She fought hard for that."],
+        ["Ele luta judô.","He does judo."]
+      ]
+    }
   }
 }

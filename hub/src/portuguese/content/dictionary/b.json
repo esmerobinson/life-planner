@@ -43,11 +43,25 @@
       ]
     }
   },
+  "bem-pensado#phrase": {
+    "key": "bem-pensado#phrase",
+    "kind": "phrase",
+    "lemma": "bem pensado",
+    "gloss": "all things considered · on reflection",
+    "info": "Literally 'well thought'. Also 'bem pensado!' = good thinking!"
+  },
   "bem#well": {
     "key": "bem#well",
     "kind": "common",
     "lemma": "bem",
     "gloss": "well"
+  },
+  "bentinho#bentinho": {
+    "key": "bentinho#bentinho",
+    "kind": "name",
+    "lemma": "Bentinho",
+    "gloss": "Bentinho (the narrator as a boy)",
+    "info": "Bento + -inho (little): 'little Bento', the narrator, Bento Santiago, as a teenager."
   },
   "bico#beak": {
     "key": "bico#beak",
@@ -62,6 +76,12 @@
     "gloss": "note (a short letter) · ticket",
     "info": "In 1899 a bilhete was a short note sent by hand. Today it is mostly a ticket (bilhete de metrô) or a note left for someone."
   },
+  "bispo#bishop": {
+    "key": "bispo#bishop",
+    "kind": "word",
+    "lemma": "bispo",
+    "gloss": "bishop"
+  },
   "bolso#pocket": {
     "key": "bolso#pocket",
     "kind": "word",
@@ -74,6 +94,46 @@
     "lemma": "bonito",
     "gloss": "lovely · beautiful · fine",
     "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
+  },
+  "brasil#brazil": {
+    "key": "brasil#brazil",
+    "kind": "name",
+    "lemma": "Brasil",
+    "gloss": "Brazil"
+  },
+  "brasileiro#brazilian": {
+    "key": "brasileiro#brazilian",
+    "kind": "word",
+    "lemma": "brasileiro",
+    "gloss": "Brazilian"
+  },
+  "brincar#play": {
+    "key": "brincar#play",
+    "kind": "verb",
+    "lemma": "brincar",
+    "gloss": "to play · to joke",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (brinquei).",
+      "use": "Brincar = to play (as children do) and to joke: estou brincando = I'm joking. For sports and games Brazilians say 'jogar'; for instruments 'tocar'.",
+      "ex": [
+        ["As crianças estão brincando no quintal.","The kids are playing in the yard."],
+        ["Tô brincando!","Just kidding!"]
+      ]
+    }
+  },
+  "buscar#fetch": {
+    "key": "buscar#fetch",
+    "kind": "verb",
+    "lemma": "buscar",
+    "gloss": "to fetch · to look for",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (busquei).",
+      "use": "Ir buscar = to go and get, fetch: vá buscar o gamão. Buscar alguém = to pick someone up: vou te buscar no aeroporto.",
+      "ex": [
+        ["Vai buscar a água, por favor.","Go and get the water, please."],
+        ["Te busco às oito.","I'll pick you up at eight."]
+      ]
+    }
   },
   "busto#bust": {
     "key": "busto#bust",

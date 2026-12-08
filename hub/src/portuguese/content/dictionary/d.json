@@ -5,6 +5,13 @@
     "lemma": "da = de + a",
     "gloss": "of the (f.)"
   },
+  "daí#from-there": {
+    "key": "daí#from-there",
+    "kind": "common",
+    "lemma": "daí = de + aí",
+    "gloss": "from there · from that · that's how",
+    "info": "Daí vieram as nossas relações = that's where our acquaintance came from. Also 'e daí?' = so what?"
+  },
   "daquela#of-that": {
     "key": "daquela#of-that",
     "kind": "common",
@@ -26,6 +33,14 @@
     "gloss": "to spread · to pass on",
     "info": "Dar curso à alcunha = to spread the nickname around, to keep it going.",
     "note": "Today: 'espalhar' (to spread)."
+  },
+  "dar-por#phrase": {
+    "key": "dar-por#phrase",
+    "kind": "phrase",
+    "lemma": "dar por (alguém)",
+    "gloss": "to notice (someone)",
+    "info": "Não deu por mim = he didn't notice me.",
+    "note": "Today: 'não me notou' or 'não me viu'. 'Dar por falta de' (to notice something is missing) is still used."
   },
   "dar#give": {
     "key": "dar#give",
@@ -88,6 +103,13 @@
     "gloss": "of greater weight · more important",
     "info": "Tomo = a volume of a book, and figuratively weight, importance.",
     "note": "Literary today. Brazilians say 'mais importante' or 'de mais peso'."
+  },
+  "de-maneira-que#phrase": {
+    "key": "de-maneira-que#phrase",
+    "kind": "phrase",
+    "lemma": "de maneira que",
+    "gloss": "in such a way that · so that",
+    "info": "Maneira = way, manner. Today also 'de um jeito que'."
   },
   "de-memória#phrase": {
     "key": "de-memória#phrase",
@@ -164,6 +186,20 @@
       ]
     }
   },
+  "defender#defend": {
+    "key": "defender#defend",
+    "kind": "verb",
+    "lemma": "defender",
+    "gloss": "to defend",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Defender = to defend, stand up for. Defender alguém = to take someone's side.",
+      "ex": [
+        ["Ela sempre me defende.","She always sticks up for me."],
+        ["Não estou defendendo ninguém.","I'm not defending anyone."]
+      ]
+    }
+  },
   "deitar#put-down": {
     "key": "deitar#put-down",
     "kind": "verb",
@@ -208,7 +244,7 @@
     "kind": "common",
     "lemma": "depois",
     "gloss": "then · afterwards · later",
-    "info": "Depois = afterwards, then. Depois de = after: depois da missa (after the mass)."
+    "info": "Depois = afterwards, then. Depois de = after: depois da missa (after the mass). 'E depois…' at the start of a point = and besides…"
   },
   "desaparecer#disappear": {
     "key": "desaparecer#disappear",
@@ -224,11 +260,54 @@
       ]
     }
   },
+  "desconfiar#suspect": {
+    "key": "desconfiar#suspect",
+    "kind": "verb",
+    "lemma": "desconfiar",
+    "gloss": "to suspect · to distrust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desconfiar = to suspect, be suspicious. Desconfiar de alguém = not to trust someone. Desconfiado = suspicious.",
+      "ex": [
+        ["Desconfio que ele mentiu.","I suspect he lied."],
+        ["Ela desconfia de todo mundo.","She doesn't trust anyone."]
+      ]
+    }
+  },
+  "desculpar#excuse": {
+    "key": "desculpar#excuse",
+    "kind": "verb",
+    "lemma": "desculpar (desculpar-se)",
+    "gloss": "to excuse · (desculpar-se) to apologize",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desculpar-se = to apologize, make excuses. Desculpa! / Desculpe! = Sorry! Pedir desculpas = to apologize.",
+      "ex": [
+        ["Desculpa o atraso!","Sorry I'm late!"],
+        ["Ele se desculpou com ela.","He apologized to her."]
+      ]
+    }
+  },
+  "desde#since": {
+    "key": "desde#since",
+    "kind": "common",
+    "lemma": "desde",
+    "gloss": "since · ever since · from",
+    "info": "Desde = since a point in time: desde 2020, desde criança (since I was a child)."
+  },
   "desejo#wish": {
     "key": "desejo#wish",
     "kind": "word",
     "lemma": "desejo",
     "gloss": "wish · desire"
+  },
+  "desmiolado#scatterbrain": {
+    "key": "desmiolado#scatterbrain",
+    "kind": "word",
+    "lemma": "desmiolado",
+    "gloss": "scatterbrain · empty-headed",
+    "info": "Literally 'without brains' (miolo = brains, the soft inside of bread).",
+    "note": "Today: 'cabeça de vento', 'avoada'."
   },
   "despir#strip": {
     "key": "despir#strip",
@@ -258,6 +337,32 @@
     "gloss": "of this · from this",
     "info": "'Deste modo' = in this way. Also desta, destes, destas."
   },
+  "destino#destiny": {
+    "key": "destino#destiny",
+    "kind": "word",
+    "lemma": "destino",
+    "gloss": "destiny · fate · destination"
+  },
+  "deus#god": {
+    "key": "deus#god",
+    "kind": "name",
+    "lemma": "Deus",
+    "gloss": "God",
+    "info": "Deus é que sabe = only God knows. Graças a Deus = thank God. Meu Deus! = my God!"
+  },
+  "dever#duty": {
+    "key": "dever#duty",
+    "kind": "word",
+    "lemma": "dever",
+    "gloss": "duty",
+    "info": "O dever = duty. Also a verb: dever = must, to owe."
+  },
+  "dez#ten": {
+    "key": "dez#ten",
+    "kind": "common",
+    "lemma": "dez",
+    "gloss": "ten"
+  },
   "dia#day": {
     "key": "dia#day",
     "kind": "word",
@@ -275,6 +380,12 @@
     "kind": "word",
     "lemma": "diferente",
     "gloss": "different"
+  },
+  "dificuldade#difficulty": {
+    "key": "dificuldade#difficulty",
+    "kind": "word",
+    "lemma": "dificuldade",
+    "gloss": "difficulty · problem"
   },
   "dispensar#excuse": {
     "key": "dispensar#excuse",
@@ -302,6 +413,20 @@
     "kind": "word",
     "lemma": "distração",
     "gloss": "amusement · pastime · distraction"
+  },
+  "divertir#have-fun": {
+    "key": "divertir#have-fun",
+    "kind": "verb",
+    "lemma": "divertir (divertir-se)",
+    "gloss": "to have fun · to amuse",
+    "verb": {
+      "form": "Irregular in the eu form: divirto, diverte, divertimos, divertem.",
+      "use": "Divertir-se = to have fun, enjoy yourself: divirta-se! (have fun!). Divertir alguém = to amuse someone. Divertido = fun.",
+      "ex": [
+        ["Divirta-se!","Have fun!"],
+        ["A gente se divertiu muito.","We had a great time."]
+      ]
+    }
   },
   "dizer#say": {
     "key": "dizer#say",
@@ -359,6 +484,13 @@
     "gloss": "Sunday",
     "info": "Domingo vou jantar = I'll come to dinner on Sunday: no word for 'on' is needed."
   },
+  "dona#dona": {
+    "key": "dona#dona",
+    "kind": "word",
+    "lemma": "Dona (D.)",
+    "gloss": "Dona (polite title for a woman)",
+    "info": "Dona, written D., goes before a woman's first name: D. Glória. Still everyday in Brazil: Dona Maria, a senhora quer café?"
+  },
   "dormir#sleep": {
     "key": "dormir#sleep",
     "kind": "verb",
@@ -378,5 +510,19 @@
     "kind": "common",
     "lemma": "dos = de + os",
     "gloss": "of the (m. pl.) · from the"
+  },
+  "doutor#doctor": {
+    "key": "doutor#doctor",
+    "kind": "word",
+    "lemma": "doutor",
+    "gloss": "Doctor (title) · sir",
+    "info": "In Brazil 'doutor' is a polite title for anyone with a degree, especially lawyers and doctors. Tio Cosme is a lawyer.",
+    "note": "Still used, especially to lawyers and doctors, and sometimes ironically."
+  },
+  "durante#during": {
+    "key": "durante#during",
+    "kind": "common",
+    "lemma": "durante",
+    "gloss": "during · for"
   }
 }

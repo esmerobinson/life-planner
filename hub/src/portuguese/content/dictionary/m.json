@@ -1,4 +1,10 @@
 {
+  "mãe#mother": {
+    "key": "mãe#mother",
+    "kind": "word",
+    "lemma": "mãe",
+    "gloss": "mother"
+  },
   "maior#greater": {
     "key": "maior#greater",
     "kind": "word",
@@ -12,6 +18,14 @@
     "lemma": "mais ou menos",
     "gloss": "more or less",
     "note": "Same today, and also 'so-so': 'Tudo bem?' 'Mais ou menos.'"
+  },
+  "mais-que-tempo#phrase": {
+    "key": "mais-que-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "(é) mais que tempo",
+    "gloss": "(it's) high time",
+    "info": "É mais que tempo = it's more than time, it's high time.",
+    "note": "Today: 'já passou da hora' or 'já está mais do que na hora'."
   },
   "mais#more": {
     "key": "mais#more",
@@ -33,6 +47,21 @@
     "lemma": "mal",
     "gloss": "badly · hardly",
     "info": "Mal = badly (durmo mal = I sleep badly). Before a number or verb it means 'hardly': mal tem quinze anos = he's barely fifteen."
+  },
+  "mal#hardly": {
+    "key": "mal#hardly",
+    "kind": "word",
+    "lemma": "mal",
+    "gloss": "hardly · barely",
+    "info": "Mal + verb or number = hardly, barely: mal tem quinze anos = he's barely fifteen. Mal cheguei, ele saiu = I'd hardly arrived when he left."
+  },
+  "mano#brother": {
+    "key": "mano#brother",
+    "kind": "word",
+    "lemma": "mano / mana",
+    "gloss": "brother · sister",
+    "info": "A fond family word between grown-up brothers and sisters: mano Cosme, mana Glória.",
+    "note": "Today in São Paulo slang 'mano' = bro, dude: E aí, mano?"
   },
   "mas#but": {
     "key": "mas#but",
@@ -91,6 +120,19 @@
     "lemma": "menos",
     "gloss": "less · fewer"
   },
+  "mês#month": {
+    "key": "mês#month",
+    "kind": "word",
+    "lemma": "mês",
+    "gloss": "month"
+  },
+  "mesmo#really": {
+    "key": "mesmo#really",
+    "kind": "common",
+    "lemma": "mesmo (adverb)",
+    "gloss": "really · actually · even",
+    "info": "Há mesmo necessidade? = Is there really any need? In speech 'mesmo' as 'really' is everyday: é mesmo? (really?)."
+  },
   "mesmo#same": {
     "key": "mesmo#same",
     "kind": "common",
@@ -136,6 +178,13 @@
     "info": "Literally 'put away with himself'.",
     "note": "Today: 'fechado' or 'na dele'. Careful: 'metido' alone today means stuck-up, snobbish."
   },
+  "metido-nos-cantos#phrase": {
+    "key": "metido-nos-cantos#phrase",
+    "kind": "phrase",
+    "lemma": "metido nos cantos",
+    "gloss": "tucked away in corners",
+    "info": "Metido = put, stuck (meter). Always off in corners together, away from the adults."
+  },
   "meu#my": {
     "key": "meu#my",
     "kind": "common",
@@ -156,6 +205,13 @@
     "lemma": "ministro",
     "gloss": "minister (of government)",
     "info": "Talking about 'a lua e os ministros' = the moon and the politicians: small talk."
+  },
+  "missa#mass": {
+    "key": "missa#mass",
+    "kind": "word",
+    "lemma": "missa",
+    "gloss": "mass (church service)",
+    "info": "Dizer missa = to say mass (what a priest does)."
   },
   "miúdo#tiny": {
     "key": "miúdo#tiny",
@@ -190,6 +246,13 @@
     "kind": "word",
     "lemma": "modesto",
     "gloss": "modest"
+  },
+  "modo-de-falar#phrase": {
+    "key": "modo-de-falar#phrase",
+    "kind": "phrase",
+    "lemma": "modo de falar",
+    "gloss": "figure of speech · way of speaking",
+    "info": "É um modo de falar = it's just a way of putting it. Today also 'é força de expressão'."
   },
   "modo#way": {
     "key": "modo#way",
