@@ -231,7 +231,8 @@ test.describe("phone layout at 390px", () => {
   test("fields are at least 16px (no iOS zoom on focus) on Sync, Goals and the Add form", async ({ page }) => {
     for (const path of ["/sync", "/goals", "/"]) {
       await page.goto(path);
-      if (path === "/") await page.getByRole("button", { name: "Add" }).click();
+      // Exact: Home's easy add has its own "Add to meetings" button (Meetings Phase 2).
+      if (path === "/") await page.getByRole("button", { name: "Add", exact: true }).click();
       // Goals v2: the Goals page has no form of its own; its fields are in the New goal sheet.
       if (path === "/goals") await page.getByRole("button", { name: "+ New goal" }).click();
       const fields = page.locator(".app-content").locator("input:not([type=checkbox]):not([type=file]), textarea, select");
