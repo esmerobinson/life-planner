@@ -109,6 +109,13 @@
     "lemma": "grande",
     "gloss": "large · big"
   },
+  "grato#grateful": {
+    "key": "grato#grateful",
+    "kind": "word",
+    "lemma": "grato",
+    "gloss": "grateful",
+    "info": "Formal; in speech 'agradecido'. Ficar grato a alguém = to be grateful to someone."
+  },
   "gravata-de-mola#phrase": {
     "key": "gravata-de-mola#phrase",
     "kind": "phrase",
@@ -121,6 +128,13 @@
     "kind": "word",
     "lemma": "gravata",
     "gloss": "tie (necktie)"
+  },
+  "grave#serious": {
+    "key": "grave#serious",
+    "kind": "word",
+    "lemma": "grave",
+    "gloss": "serious · grave",
+    "info": "Gravíssimo = extremely serious: the -íssimo superlative."
   },
   "grinalda#garland": {
     "key": "grinalda#garland",

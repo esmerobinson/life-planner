@@ -19,6 +19,13 @@
     "gloss": "as soon as possible",
     "info": "O quanto antes = as soon as possible. Still used, especially in writing."
   },
+  "quarto#room": {
+    "key": "quarto#room",
+    "kind": "word",
+    "lemma": "quarto",
+    "gloss": "room · bedroom",
+    "info": "Quarto = bedroom. Also 'quarter' (um quarto = a quarter)."
+  },
   "quase-que#phrase": {
     "key": "quase-que#phrase",
     "kind": "phrase",
@@ -66,6 +73,12 @@
     "gloss": "what",
     "info": "In a question or exclamation: Que dificuldade? = What difficulty? Que é isso? = What's this?",
     "note": "Today Brazilians usually say 'o que': O que você acha? O que é isso?"
+  },
+  "quem#who": {
+    "key": "quem#who",
+    "kind": "common",
+    "lemma": "quem",
+    "gloss": "who · whoever"
   },
   "querer-dizer#phrase": {
     "key": "querer-dizer#phrase",

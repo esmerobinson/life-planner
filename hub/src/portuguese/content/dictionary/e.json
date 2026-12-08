@@ -29,6 +29,12 @@
       "left": "Economia now means economy or savings: fazer economia = to save money."
     }
   },
+  "efeito#effect": {
+    "key": "efeito#effect",
+    "kind": "word",
+    "lemma": "efeito",
+    "gloss": "effect"
+  },
   "eia#come-on": {
     "key": "eia#come-on",
     "kind": "word",
@@ -49,6 +55,26 @@
     "lemma": "ele",
     "gloss": "he · him · it (m.)",
     "info": "In speech Brazilians also use ele as an object: vi ele = I saw him (written: eu o vi)."
+  },
+  "elegância#elegance": {
+    "key": "elegância#elegance",
+    "kind": "word",
+    "lemma": "elegância",
+    "gloss": "elegance"
+  },
+  "eleger#elect": {
+    "key": "eleger#elect",
+    "kind": "verb",
+    "lemma": "eleger",
+    "gloss": "to elect",
+    "verb": {
+      "form": "Regular -er verb; g → j before a / o (elejo); participles elegido and eleito (eleito with ser).",
+      "use": "Eleger = to elect. Ser eleito = to be elected: foi eleito deputado. Eleição = election.",
+      "ex": [
+        ["Ela foi eleita prefeita.","She was elected mayor."],
+        ["O povo elege o presidente.","The people elect the president."]
+      ]
+    }
   },
   "eles#they": {
     "key": "eles#they",
@@ -89,6 +115,21 @@
     "kind": "word",
     "lemma": "emoção",
     "gloss": "emotion · feeling"
+  },
+  "encaixilhar#frame": {
+    "key": "encaixilhar#frame",
+    "kind": "verb",
+    "lemma": "encaixilhar",
+    "gloss": "to frame (a picture)",
+    "note": "Rare. Today: 'emoldurar', 'enquadrar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encaixilhar = to put in a frame (caixilho). Rare today: Brazilians say 'emoldurar' or 'mandar enquadrar'.",
+      "ex": [
+        ["Encaixilhou o retrato.","He framed the portrait (1899 style)."],
+        ["Mandei emoldurar a foto.","I had the photo framed (today)."]
+      ]
+    }
   },
   "encanto#charm": {
     "key": "encanto#charm",
@@ -158,6 +199,12 @@
         ["Preciso passar essa camisa.","I need to iron this shirt."]
       ]
     }
+  },
+  "enorme#enormous": {
+    "key": "enorme#enormous",
+    "kind": "word",
+    "lemma": "enorme",
+    "gloss": "enormous · huge"
   },
   "então#then": {
     "key": "então#then",
@@ -234,6 +281,28 @@
     "info": "Entretanto = however, nevertheless. In Portugal it also means 'meanwhile'.",
     "note": "Today in speech: 'mas' or 'só que'."
   },
+  "enxovalhar#soil": {
+    "key": "enxovalhar#soil",
+    "kind": "verb",
+    "lemma": "enxovalhar",
+    "gloss": "to soil · to stain · to sully",
+    "note": "Literary. Today: 'sujar', 'estragar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enxovalhar = to make dirty, crumple; figuratively, to disgrace. Literary; today 'sujar', 'amassar'.",
+      "ex": [
+        ["Enxovalhou a roupa nova.","He soiled his new clothes (literary)."],
+        ["Sujei a camisa.","I got my shirt dirty (everyday)."]
+      ]
+    }
+  },
+  "escola#school": {
+    "key": "escola#school",
+    "kind": "word",
+    "lemma": "escola",
+    "gloss": "school · school of thought",
+    "info": "A nova escola = the new school of medicine, homeopathy."
+  },
   "esconder#hide": {
     "key": "esconder#hide",
     "kind": "verb",
@@ -247,6 +316,35 @@
         ["Onde você escondeu o presente?","Where did you hide the present?"]
       ]
     }
+  },
+  "escovar#brush": {
+    "key": "escovar#brush",
+    "kind": "verb",
+    "lemma": "escovar",
+    "gloss": "to brush",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escovar = to brush: escovar os dentes (brush your teeth), escovar o cabelo. Escova = brush; 'fazer escova' = to have a blow-dry.",
+      "ex": [
+        ["Escova os dentes!","Brush your teeth!"],
+        ["Ele escovava o casaco velho.","He used to brush his old coat."]
+      ]
+    }
+  },
+  "escravatura#slaves": {
+    "key": "escravatura#slaves",
+    "kind": "word",
+    "lemma": "escravatura",
+    "gloss": "the enslaved people (of a household) · slavery",
+    "info": "Here 'a nossa escravatura' = the people the family held in slavery on the estate. Escravatura also means the system of slavery: a abolição da escravatura."
+  },
+  "escravo#enslaved-person": {
+    "key": "escravo#enslaved-person",
+    "kind": "word",
+    "lemma": "escravo / escrava",
+    "gloss": "enslaved person · slave",
+    "info": "Brazil was the last country in the Americas to abolish slavery, on 13 May 1888 (the Lei Áurea). In 1857 the narrator's family owned enslaved people.",
+    "note": "Historians and the press today often say 'escravizado / escravizada' (enslaved), to stress that it was done to people."
   },
   "escrever#write": {
     "key": "escrever#write",
@@ -368,6 +466,13 @@
     "lemma": "estima",
     "gloss": "esteem · regard"
   },
+  "estipêndio#pay": {
+    "key": "estipêndio#pay",
+    "kind": "word",
+    "lemma": "estipêndio",
+    "gloss": "pay · stipend",
+    "note": "Very formal. Today: 'salário', 'pagamento'."
+  },
   "estranho#stranger": {
     "key": "estranho#stranger",
     "kind": "word",
@@ -394,6 +499,12 @@
     "kind": "common",
     "lemma": "eu",
     "gloss": "I"
+  },
+  "europa#europe": {
+    "key": "europa#europe",
+    "kind": "name",
+    "lemma": "Europa",
+    "gloss": "Europe"
   },
   "evidente#obvious": {
     "key": "evidente#obvious",

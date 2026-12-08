@@ -52,6 +52,20 @@
       ]
     }
   },
+  "impedir#prevent": {
+    "key": "impedir#prevent",
+    "kind": "verb",
+    "lemma": "impedir",
+    "gloss": "to prevent · to stop",
+    "verb": {
+      "form": "Irregular in the eu form: impeço, impede; subjunctive impeça.",
+      "use": "Impedir alguém de + infinitive (or impedir que + subjunctive) = to stop someone doing. Quem lhe impede que vá? = who's stopping you from going?",
+      "ex": [
+        ["A chuva me impediu de sair.","The rain stopped me from going out."],
+        ["Nada impede que você vá.","Nothing's stopping you from going."]
+      ]
+    }
+  },
   "império#empire": {
     "key": "império#empire",
     "kind": "word",
@@ -93,6 +107,27 @@
     "kind": "word",
     "lemma": "indicação",
     "gloss": "instruction · direction"
+  },
+  "indicar#prescribe": {
+    "key": "indicar#prescribe",
+    "kind": "verb",
+    "lemma": "indicar",
+    "gloss": "to prescribe · to recommend · to point out",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (indiquei).",
+      "use": "Indicar = to point out, recommend: me indica um restaurante? (can you recommend a restaurant?). Of a medicine: to prescribe, to be indicated for. Remédios indicados nos livros = remedies the books prescribe.",
+      "ex": [
+        ["Me indica um bom médico?","Can you recommend a good doctor?"],
+        ["O remédio é indicado para febre.","The medicine is for fever."]
+      ]
+    }
+  },
+  "índole#nature": {
+    "key": "índole#nature",
+    "kind": "word",
+    "lemma": "índole",
+    "gloss": "nature · character",
+    "info": "Your natural character: uma pessoa de boa índole = a good-natured person."
   },
   "inquieto#restless": {
     "key": "inquieto#restless",
@@ -203,5 +238,12 @@
     "lemma": "isto",
     "gloss": "this (thing)",
     "info": "Isto = this, a thing near me or what I'm about to say. Speech today mostly uses 'isso' for both 'this' and 'that'."
+  },
+  "itaguaí#itaguai": {
+    "key": "itaguaí#itaguai",
+    "kind": "name",
+    "lemma": "Itaguaí",
+    "gloss": "Itaguaí",
+    "info": "A town in Rio de Janeiro state, west of the city, then an area of large estates."
   }
 }

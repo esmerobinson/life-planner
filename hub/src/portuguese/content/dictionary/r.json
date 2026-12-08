@@ -11,6 +11,12 @@
     "lemma": "rapaz",
     "gloss": "young man · lad"
   },
+  "rápido#quick": {
+    "key": "rápido#quick",
+    "kind": "word",
+    "lemma": "rápido",
+    "gloss": "quick · fast"
+  },
   "raro#rare": {
     "key": "raro#rare",
     "kind": "word",
@@ -28,6 +34,20 @@
     "kind": "word",
     "lemma": "realmente",
     "gloss": "really · truly"
+  },
+  "receber#receive": {
+    "key": "receber#receive",
+    "kind": "verb",
+    "lemma": "receber",
+    "gloss": "to receive · to get · to accept",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Receber = to receive, get (a letter, a salary), welcome (guests). Não quis receber = refused to accept (payment).",
+      "ex": [
+        ["Recebi sua mensagem.","I got your message."],
+        ["Ela recebe bem as visitas.","She's a good host."]
+      ]
+    }
   },
   "recente#recent": {
     "key": "recente#recent",
@@ -91,6 +111,34 @@
     "gloss": "memory · keepsake",
     "info": "A memory of something, or an object kept to remember it (a souvenir)."
   },
+  "recusar#refuse": {
+    "key": "recusar#refuse",
+    "kind": "verb",
+    "lemma": "recusar",
+    "gloss": "to refuse · to turn down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recusar = to refuse, turn down (an offer, an invitation). Recusar-se a + infinitive = to refuse to.",
+      "ex": [
+        ["Ela recusou o convite.","She turned down the invitation."],
+        ["Ele se recusou a pagar.","He refused to pay."]
+      ]
+    }
+  },
+  "reinar#rage": {
+    "key": "reinar#rage",
+    "kind": "verb",
+    "lemma": "reinar",
+    "gloss": "to rage · to prevail · to reign",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reinar = to reign (a king), and of a state of things, to prevail, be everywhere: reinava o silêncio (silence reigned). Reinando febres = fevers raging.",
+      "ex": [
+        ["Reinava um silêncio total.","Total silence reigned."],
+        ["O rei reinou trinta anos.","The king reigned for thirty years."]
+      ]
+    }
+  },
   "relação#acquaintance": {
     "key": "relação#acquaintance",
     "kind": "word",
@@ -105,6 +153,19 @@
     "gloss": "relating (to) · about",
     "info": "Relativo a = relating to, about."
   },
+  "religioso#religious": {
+    "key": "religioso#religious",
+    "kind": "word",
+    "lemma": "religioso",
+    "gloss": "religious"
+  },
+  "remédio#medicine": {
+    "key": "remédio#medicine",
+    "kind": "word",
+    "lemma": "remédio",
+    "gloss": "medicine · remedy",
+    "info": "Remédio = medicine, pills. Não tem remédio = there's nothing to be done."
+  },
   "reminiscência#memory": {
     "key": "reminiscência#memory",
     "kind": "word",
@@ -117,12 +178,33 @@
     "lemma": "remoto",
     "gloss": "remote · distant"
   },
+  "remuneração#payment": {
+    "key": "remuneração#payment",
+    "kind": "word",
+    "lemma": "remuneração",
+    "gloss": "payment · pay",
+    "info": "Formal: payment for work. Everyday: pagamento, salário."
+  },
   "renânia#renania": {
     "key": "renânia#renania",
     "kind": "name",
     "lemma": "Renania",
     "gloss": "Renania (a district of Petrópolis)",
     "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
+  },
+  "repetir#repeat": {
+    "key": "repetir#repeat",
+    "kind": "verb",
+    "lemma": "repetir",
+    "gloss": "to repeat",
+    "verb": {
+      "form": "Irregular in the eu form: repito, repete.",
+      "use": "Repetir = to repeat, say again. Repete, por favor = say that again, please. Also to have seconds (of food): vou repetir!",
+      "ex": [
+        ["Pode repetir?","Could you say that again?"],
+        ["Vou repetir o feijão.","I'm going back for more beans."]
+      ]
+    }
   },
   "reproduzir#reproduce": {
     "key": "reproduzir#reproduce",
@@ -149,6 +231,20 @@
       "ex": [
         ["Ela não respondeu.","She didn't answer."],
         ["Responde minha mensagem!","Reply to my message!"]
+      ]
+    }
+  },
+  "restabelecer#restore": {
+    "key": "restabelecer#restore",
+    "kind": "verb",
+    "lemma": "restabelecer",
+    "gloss": "to restore · to set right",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (restabeleço).",
+      "use": "Restabelecer = to restore, re-establish (order, the truth, power). Restabelecer-se = to recover (from illness).",
+      "ex": [
+        ["A energia foi restabelecida.","The power was restored."],
+        ["Ele já se restabeleceu.","He's recovered now."]
       ]
     }
   },
@@ -180,12 +276,47 @@
       ]
     }
   },
+  "rígido#stiff": {
+    "key": "rígido#stiff",
+    "kind": "word",
+    "lemma": "rígido",
+    "gloss": "stiff · rigid · strict"
+  },
   "rio-de-janeiro#phrase": {
     "key": "rio-de-janeiro#phrase",
     "kind": "phrase",
     "lemma": "Rio de Janeiro",
     "gloss": "Rio de Janeiro",
     "info": "'January River': the Portuguese reached the bay in January 1502. Capital of Brazil until 1960."
+  },
+  "rir#laugh": {
+    "key": "rir#laugh",
+    "kind": "verb",
+    "lemma": "rir",
+    "gloss": "to laugh",
+    "verb": {
+      "form": "Irregular: rio, ri, rimos, riem; imperfect ria; past ri, riu.",
+      "use": "Rir = to laugh. Rir de = to laugh at. Morrer de rir = to die laughing. In speech also 'dar risada'.",
+      "ex": [
+        ["Rimos muito.","We laughed a lot."],
+        ["Não ri de mim!","Don't laugh at me!"],
+        ["Morri de rir.","I died laughing."]
+      ]
+    }
+  },
+  "riso#laugh": {
+    "key": "riso#laugh",
+    "kind": "word",
+    "lemma": "riso",
+    "gloss": "laugh · laughter",
+    "info": "From rir. Today also 'risada': dar risada = to laugh."
+  },
+  "robespierre#robespierre": {
+    "key": "robespierre#robespierre",
+    "kind": "name",
+    "lemma": "Robespierre",
+    "gloss": "Robespierre",
+    "info": "Maximilien Robespierre, a leader of the French Revolution: a favourite topic for after-dinner talk."
   },
   "rodaque#frock-coat": {
     "key": "rodaque#frock-coat",
@@ -200,6 +331,13 @@
     "kind": "word",
     "lemma": "rosto",
     "gloss": "face"
+  },
+  "roupa#clothes": {
+    "key": "roupa#clothes",
+    "kind": "word",
+    "lemma": "roupa",
+    "gloss": "clothes · clothing",
+    "info": "A roupa (singular) = clothes. Roupa suja = dirty laundry."
   },
   "rua-de-mata-cavalos#phrase": {
     "key": "rua-de-mata-cavalos#phrase",

@@ -12,6 +12,13 @@
     "gloss": "from there · from that · that's how",
     "info": "Daí vieram as nossas relações = that's where our acquaintance came from. Also 'e daí?' = so what?"
   },
+  "dali#from-there": {
+    "key": "dali#from-there",
+    "kind": "common",
+    "lemma": "dali = de + ali",
+    "gloss": "from there · from then",
+    "info": "Dali a duas semanas = two weeks later (from then)."
+  },
   "daquela#of-that": {
     "key": "daquela#of-that",
     "kind": "common",
@@ -33,6 +40,13 @@
     "gloss": "to spread · to pass on",
     "info": "Dar curso à alcunha = to spread the nickname around, to keep it going.",
     "note": "Today: 'espalhar' (to spread)."
+  },
+  "dar-por-falta#phrase": {
+    "key": "dar-por-falta#phrase",
+    "kind": "phrase",
+    "lemma": "dar por falta de",
+    "gloss": "to miss · to notice something is missing",
+    "info": "Dava-se por falta dele = people missed him (noticed he wasn't there). Still used: dei por falta da carteira = I noticed my wallet was gone."
   },
   "dar-por#phrase": {
     "key": "dar-por#phrase",
@@ -83,6 +97,21 @@
       ]
     }
   },
+  "de-atropelo#phrase": {
+    "key": "de-atropelo#phrase",
+    "kind": "phrase",
+    "lemma": "de atropelo",
+    "gloss": "in a hurried jumble · haphazardly",
+    "info": "Atropelo = a rush, a jostle. Read 'de atropelo' = read in a hurry, without order.",
+    "note": "Today: 'às pressas', 'de qualquer jeito'."
+  },
+  "de-cabeça#phrase": {
+    "key": "de-cabeça#phrase",
+    "kind": "phrase",
+    "lemma": "de cabeça",
+    "gloss": "with a nod · in your head",
+    "info": "Agradecer de cabeça = to nod your thanks. Today 'de cabeça' mostly means 'in your head, from memory': fazer conta de cabeça."
+  },
   "de-espaço-a-espaço#phrase": {
     "key": "de-espaço-a-espaço#phrase",
     "kind": "phrase",
@@ -125,6 +154,13 @@
     "gloss": "specially · deliberately",
     "info": "Here: he had the house built specially, as a deliberate plan to copy the house he grew up in (a purpose-built house). The everyday meaning is 'on purpose': Fiz de propósito = I did it on purpose; Não foi de propósito = It wasn't on purpose.",
     "note": "Both meanings are alive today. For this sense Brazilians might also say 'especialmente' or 'sob medida' (made to measure)."
+  },
+  "de-quando-em-quando#phrase": {
+    "key": "de-quando-em-quando#phrase",
+    "kind": "phrase",
+    "lemma": "de quando em quando",
+    "gloss": "now and then",
+    "info": "Today also 'de vez em quando'."
   },
   "de-vista-e-de-chapéu#phrase": {
     "key": "de-vista-e-de-chapéu#phrase",
@@ -238,6 +274,14 @@
       "left": "'Deitar' as 'throw, put' lives on in Portugal (deitar fora = throw away) and in Brazilian 'deitar e rolar' = to do as you please (lit. lie down and roll)."
     }
   },
+  "deixar-se-estar#phrase": {
+    "key": "deixar-se-estar#phrase",
+    "kind": "phrase",
+    "lemma": "deixar-se estar",
+    "gloss": "to stay put · to remain",
+    "info": "Deixou-se estar calado = he stayed silent, let himself stay quiet.",
+    "note": "Today: 'ficou calado'."
+  },
   "deixar#leave": {
     "key": "deixar#leave",
     "kind": "verb",
@@ -253,12 +297,45 @@
       ]
     }
   },
+  "dela#from-her": {
+    "key": "dela#from-her",
+    "kind": "common",
+    "lemma": "dela = de + ela",
+    "gloss": "of her · from her · hers",
+    "info": "Despedir-se dela = to say goodbye to her. O livro dela = her book."
+  },
+  "dele#of-him": {
+    "key": "dele#of-him",
+    "kind": "common",
+    "lemma": "dele = de + ele",
+    "gloss": "of him · his",
+    "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
+  },
+  "dente#tooth": {
+    "key": "dente#tooth",
+    "kind": "word",
+    "lemma": "dente",
+    "gloss": "tooth"
+  },
   "depois#then": {
     "key": "depois#then",
     "kind": "common",
     "lemma": "depois",
     "gloss": "then · afterwards · later",
     "info": "Depois = afterwards, then. Depois de = after: depois da missa (after the mass). 'E depois…' at the start of a point = and besides…"
+  },
+  "depressa#quickly": {
+    "key": "depressa#quickly",
+    "kind": "word",
+    "lemma": "depressa",
+    "gloss": "quickly · fast",
+    "info": "Depressa! = Hurry up! Today also 'rápido'."
+  },
+  "deputado#deputy": {
+    "key": "deputado#deputy",
+    "kind": "word",
+    "lemma": "deputado",
+    "gloss": "deputy (member of parliament)"
   },
   "desaparecer#disappear": {
     "key": "desaparecer#disappear",
@@ -271,6 +348,20 @@
       "ex": [
         ["O gato desapareceu.","The cat disappeared."],
         ["Minhas chaves desapareceram de novo!","My keys have disappeared again!"]
+      ]
+    }
+  },
+  "descompor#lose-composure": {
+    "key": "descompor#lose-composure",
+    "kind": "verb",
+    "lemma": "descompor (descompor-se)",
+    "gloss": "to lose your composure · to let yourself go",
+    "verb": {
+      "form": "Irregular, like pôr: descomponho, descompõe; imperfect descompunha; past descompus.",
+      "use": "Descompor-se = to lose your composure, go to pieces. Descompor alguém = to tell someone off. Literary; today 'perder a compostura', 'se soltar'.",
+      "ex": [
+        ["Ele nunca se descompõe.","He never loses his composure."],
+        ["Ela se soltou na festa.","She let her hair down at the party (everyday)."]
       ]
     }
   },
@@ -323,6 +414,34 @@
     "info": "Literally 'without brains' (miolo = brains, the soft inside of bread).",
     "note": "Today: 'cabeça de vento', 'avoada'."
   },
+  "despedir#dismiss": {
+    "key": "despedir#dismiss",
+    "kind": "verb",
+    "lemma": "despedir",
+    "gloss": "to dismiss · to fire",
+    "verb": {
+      "form": "Irregular in the eu form: despeço, despede.",
+      "use": "Despedir alguém = to dismiss, fire someone. Ser despedido = to be fired. Today Brazilians also say 'demitir' or 'mandar embora'.",
+      "ex": [
+        ["Ele foi despedido.","He was fired."],
+        ["A empresa mandou vinte pessoas embora.","The company let twenty people go."]
+      ]
+    }
+  },
+  "despedir#say-goodbye": {
+    "key": "despedir#say-goodbye",
+    "kind": "verb",
+    "lemma": "despedir (despedir-se)",
+    "gloss": "to say goodbye · to take your leave",
+    "verb": {
+      "form": "Irregular in the eu form: despeço, despede.",
+      "use": "Despedir-se de alguém = to say goodbye to someone. Despedida = farewell; despedida de solteiro = stag party.",
+      "ex": [
+        ["Ela saiu sem se despedir.","She left without saying goodbye."],
+        ["Vim me despedir.","I've come to say goodbye."]
+      ]
+    }
+  },
   "despir#strip": {
     "key": "despir#strip",
     "kind": "verb",
@@ -371,6 +490,13 @@
     "gloss": "duty",
     "info": "O dever = duty. Also a verb: dever = must, to owe."
   },
+  "devido#proper": {
+    "key": "devido#proper",
+    "kind": "word",
+    "lemma": "devido",
+    "gloss": "proper · due",
+    "info": "No devido lugar = in its proper place. Devido a = due to, because of."
+  },
   "dez#ten": {
     "key": "dez#ten",
     "kind": "common",
@@ -401,6 +527,26 @@
     "lemma": "dificuldade",
     "gloss": "difficulty · problem"
   },
+  "digno#worthy": {
+    "key": "digno#worthy",
+    "kind": "word",
+    "lemma": "digno",
+    "gloss": "worthy · decent · dignified"
+  },
+  "dispensar#do-without": {
+    "key": "dispensar#do-without",
+    "kind": "verb",
+    "lemma": "dispensar",
+    "gloss": "to do without · to spare",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispensar = to do without, spare: não podia dispensá-lo = couldn't do without him. Dispenso! = No, thanks! (I can do without it).",
+      "ex": [
+        ["Não posso dispensar sua ajuda.","I can't do without your help."],
+        ["Dispensa apresentações.","He needs no introduction."]
+      ]
+    }
+  },
   "dispensar#excuse": {
     "key": "dispensar#excuse",
     "kind": "verb",
@@ -427,6 +573,20 @@
     "kind": "word",
     "lemma": "distração",
     "gloss": "amusement · pastime · distraction"
+  },
+  "divertir#amuse": {
+    "key": "divertir#amuse",
+    "kind": "verb",
+    "lemma": "divertir",
+    "gloss": "to amuse · to entertain",
+    "verb": {
+      "form": "Irregular in the eu form: divirto, diverte, divertimos, divertem.",
+      "use": "Divertir alguém = to amuse, entertain someone. Divertido = fun, funny.",
+      "ex": [
+        ["Ele divertia as visitas.","He entertained the guests."],
+        ["O filme é muito divertido.","The film is really fun."]
+      ]
+    }
   },
   "divertir#have-fun": {
     "key": "divertir#have-fun",
@@ -483,6 +643,13 @@
     "lemma": "documento",
     "gloss": "document"
   },
+  "doente#patient": {
+    "key": "doente#patient",
+    "kind": "word",
+    "lemma": "doente",
+    "gloss": "sick person · patient · ill",
+    "info": "Doente = ill, and as a noun a sick person, a patient."
+  },
   "dois#two": {
     "key": "dois#two",
     "kind": "common",
@@ -498,6 +665,13 @@
     "gloss": "Dom (a title for nobles and clergy)",
     "info": "A title of honour, like 'Lord' or 'Sir', for kings, nobles and bishops: Dom Pedro II. Its feminine is Dona (D.), which is still the everyday polite title for a woman."
   },
+  "dom#gift": {
+    "key": "dom#gift",
+    "kind": "word",
+    "lemma": "dom",
+    "gloss": "gift · talent",
+    "info": "Ter o dom de = to have a gift for. Different from Dom, the title."
+  },
   "domingo#sunday": {
     "key": "domingo#sunday",
     "kind": "word",
@@ -511,6 +685,13 @@
     "lemma": "Dona (D.)",
     "gloss": "Dona (polite title for a woman)",
     "info": "Dona, written D., goes before a woman's first name: D. Glória. Still everyday in Brazil: Dona Maria, a senhora quer café?"
+  },
+  "dor#grief": {
+    "key": "dor#grief",
+    "kind": "word",
+    "lemma": "dor",
+    "gloss": "grief · pain",
+    "info": "Dor = pain (dor de cabeça = headache) and grief, sorrow."
   },
   "dormir#sleep": {
     "key": "dormir#sleep",
@@ -545,5 +726,19 @@
     "kind": "common",
     "lemma": "durante",
     "gloss": "during · for"
+  },
+  "durar#last": {
+    "key": "durar#last",
+    "kind": "verb",
+    "lemma": "durar",
+    "gloss": "to last",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Durar = to last. A roupa durava-lhe muito = his clothes lasted him a long time. Quanto tempo dura? = How long does it last?",
+      "ex": [
+        ["O filme dura duas horas.","The film lasts two hours."],
+        ["Esse sapato durou anos.","These shoes lasted for years."]
+      ]
+    }
   }
 }

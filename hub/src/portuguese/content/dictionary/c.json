@@ -55,6 +55,13 @@
     "gloss": "calculation · scheme · ulterior motive",
     "info": "Cálculo = a calculation, and a scheming motive: he does things por cálculo (out of calculation). Also maths: calculus, and a (kidney) stone."
   },
+  "calor#heat": {
+    "key": "calor#heat",
+    "kind": "word",
+    "lemma": "calor",
+    "gloss": "heat",
+    "info": "Que calor! = It's so hot! Estou com calor = I'm hot."
+  },
   "calva#bald-patch": {
     "key": "calva#bald-patch",
     "kind": "word",
@@ -134,12 +141,26 @@
     "info": "In games, a capote is a win by a huge margin. 'Você o que quer é um capote' = what you want is to thrash me (at backgammon). Capote also means a long cloak.",
     "note": "Still used in games: dar um capote = to thrash someone; levar um capote = to be thrashed."
   },
+  "cara#face": {
+    "key": "cara#face",
+    "kind": "word",
+    "lemma": "cara",
+    "gloss": "face",
+    "info": "A cara = the face. In Brazilian slang 'o cara' = the guy, and 'cara!' = man!, dude!"
+  },
   "caro#dear": {
     "key": "caro#dear",
     "kind": "word",
     "lemma": "caro",
     "gloss": "dear · expensive",
     "info": "Meu caro = my dear (in a letter). Usually caro means expensive: tá caro!"
+  },
+  "casa-de-sapé#phrase": {
+    "key": "casa-de-sapé#phrase",
+    "kind": "phrase",
+    "lemma": "casa de sapé",
+    "gloss": "thatched hut",
+    "info": "Sapé is a tall grass used for thatching: the home of the poor in the countryside."
   },
   "casa#house": {
     "key": "casa#house",
@@ -237,6 +258,27 @@
     "gloss": "certificate",
     "info": "An official certificate: certidão de nascimento = birth certificate."
   },
+  "certo#certain": {
+    "key": "certo#certain",
+    "kind": "common",
+    "lemma": "certo",
+    "gloss": "a certain · some · right",
+    "info": "Before a noun: a certain, some (certa autoridade = a certain authority). After a noun or alone: right, correct (está certo = that's right)."
+  },
+  "cerzir#darn": {
+    "key": "cerzir#darn",
+    "kind": "verb",
+    "lemma": "cerzir",
+    "gloss": "to darn (mend)",
+    "verb": {
+      "form": "Irregular in the eu form: cirzo, cirze.",
+      "use": "Cerzir = to darn, mend with stitches that hardly show. Rare today; in speech 'remendar', 'costurar'.",
+      "ex": [
+        ["Ela cerzia as meias.","She used to darn the socks."],
+        ["Remendei a calça.","I patched up the trousers (everyday)."]
+      ]
+    }
+  },
   "césar#julius-caesar": {
     "key": "césar#julius-caesar",
     "kind": "name",
@@ -256,6 +298,13 @@
     "lemma": "chá",
     "gloss": "tea · light evening meal",
     "info": "In 1899 Rio, 'tomar chá' was also a light evening meal with tea, bread and cakes."
+  },
+  "chácara#grounds": {
+    "key": "chácara#grounds",
+    "kind": "word",
+    "lemma": "chácara",
+    "gloss": "grounds · garden · small country property",
+    "info": "In 1850s Rio, a house with a large garden and outbuildings. Ao fundo da chácara = at the back of the grounds."
   },
   "chacarinha#little-garden": {
     "key": "chacarinha#little-garden",
@@ -279,6 +328,19 @@
         ["Chama um táxi.","Call a taxi."]
       ]
     }
+  },
+  "charlatão#charlatan": {
+    "key": "charlatão#charlatan",
+    "kind": "word",
+    "lemma": "charlatão",
+    "gloss": "charlatan · quack"
+  },
+  "cheio#full": {
+    "key": "cheio#full",
+    "kind": "word",
+    "lemma": "cheio",
+    "gloss": "full",
+    "info": "Cheio de = full of. In slang 'estar cheio' = to be fed up: tô cheio disso!"
   },
   "chita#chintz": {
     "key": "chita#chintz",
@@ -356,6 +418,14 @@
     "lemma": "clero",
     "gloss": "clergy"
   },
+  "cobre#coin": {
+    "key": "cobre#coin",
+    "kind": "word",
+    "lemma": "cobre",
+    "gloss": "copper · (os cobres) coppers, small change",
+    "info": "Os cobres = copper coins, a little money.",
+    "note": "Today: 'uns trocados' (some change) or 'uma grana' (slang, money)."
+  },
   "cochilar#doze": {
     "key": "cochilar#doze",
     "kind": "verb",
@@ -378,6 +448,12 @@
     "gloss": "thing",
     "info": "Written 'cousa' in the book, a common form in the 1800s. 'Outra cousa' = something else.",
     "note": "Today: 'coisa'. 'Cousa' has dropped out of Brazilian Portuguese."
+  },
+  "com-o-tempo#phrase": {
+    "key": "com-o-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "com o tempo",
+    "gloss": "in time · over time"
   },
   "com#with": {
     "key": "com#with",
@@ -420,6 +496,13 @@
         ["Vamos comer fora?","Shall we eat out?"]
       ]
     }
+  },
+  "comida#food": {
+    "key": "comida#food",
+    "kind": "word",
+    "lemma": "comida",
+    "gloss": "food · meals",
+    "info": "Casa e comida = board and lodging."
   },
   "comigo#with-me": {
     "key": "comigo#with-me",
@@ -469,6 +552,13 @@
       ]
     }
   },
+  "comunicativo#infectious": {
+    "key": "comunicativo#infectious",
+    "kind": "word",
+    "lemma": "comunicativo",
+    "gloss": "infectious · communicative",
+    "info": "Um riso comunicativo = a laugh that spreads to others. Of a person: chatty, outgoing."
+  },
   "concentração#concentration": {
     "key": "concentração#concentration",
     "kind": "word",
@@ -480,6 +570,34 @@
     "kind": "word",
     "lemma": "conclusão",
     "gloss": "conclusion"
+  },
+  "confessar#confess": {
+    "key": "confessar#confess",
+    "kind": "verb",
+    "lemma": "confessar",
+    "gloss": "to confess · to admit",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Confessar = to confess, admit. Confesso que… = I admit that…",
+      "ex": [
+        ["Confesso que não li.","I admit I didn't read it."],
+        ["Ele confessou tudo.","He confessed everything."]
+      ]
+    }
+  },
+  "confiar#entrust": {
+    "key": "confiar#entrust",
+    "kind": "verb",
+    "lemma": "confiar",
+    "gloss": "to entrust · to trust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Confiar algo a alguém = to entrust someone with something. Confiar em alguém = to trust someone. Confia em mim! = Trust me!",
+      "ex": [
+        ["Confio em você.","I trust you."],
+        ["Ele me confiou a chave.","He entrusted me with the key."]
+      ]
+    }
   },
   "conhecer#know": {
     "key": "conhecer#know",
@@ -495,6 +613,19 @@
         ["Prazer em conhecer!","Nice to meet you!"]
       ]
     }
+  },
+  "conosco#with-us": {
+    "key": "conosco#with-us",
+    "kind": "common",
+    "lemma": "conosco",
+    "gloss": "with us",
+    "info": "Com + nós joined. In speech also 'com a gente'."
+  },
+  "consciência#conscience": {
+    "key": "consciência#conscience",
+    "kind": "word",
+    "lemma": "consciência",
+    "gloss": "conscience · awareness"
   },
   "conseguir#manage": {
     "key": "conseguir#manage",
@@ -516,6 +647,20 @@
     "kind": "word",
     "lemma": "conselho",
     "gloss": "advice · council"
+  },
+  "consentir#allow": {
+    "key": "consentir#allow",
+    "kind": "verb",
+    "lemma": "consentir",
+    "gloss": "to allow · to consent",
+    "verb": {
+      "form": "Irregular in the eu form: consinto, consente.",
+      "use": "Consentir = to consent, allow. Consentir que + subjunctive: não consentiu que ele deixasse = she wouldn't let him leave.",
+      "ex": [
+        ["O pai consentiu o casamento.","The father consented to the marriage."],
+        ["Não vou deixar você ir.","I won't let you go (everyday)."]
+      ]
+    }
   },
   "consequência#consequence": {
     "key": "consequência#consequence",
@@ -636,6 +781,27 @@
     "gloss": "however · and yet",
     "note": "Formal. In speech: 'mas', 'só que'."
   },
+  "cópia#copying": {
+    "key": "cópia#copying",
+    "kind": "word",
+    "lemma": "cópia",
+    "gloss": "copying · copy",
+    "info": "A cópia de papéis = the copying of documents, by hand, before typewriters."
+  },
+  "copiar#copy": {
+    "key": "copiar#copy",
+    "kind": "verb",
+    "lemma": "copiar",
+    "gloss": "to copy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Copiar = to copy (by hand, or on a computer). Copia e cola = copy and paste.",
+      "ex": [
+        ["Copiei as palavras.","I copied out the words."],
+        ["Não copia a minha prova!","Don't copy my test!"]
+      ]
+    }
+  },
   "corredor#corridor": {
     "key": "corredor#corridor",
     "kind": "word",
@@ -655,6 +821,13 @@
         ["Ele corre todo dia.","He runs every day."]
       ]
     }
+  },
+  "cortesia#courtesy": {
+    "key": "cortesia#courtesy",
+    "kind": "word",
+    "lemma": "cortesia",
+    "gloss": "courtesy · polite act",
+    "info": "De cortesia = free, on the house."
   },
   "coser#press-against": {
     "key": "coser#press-against",
@@ -797,6 +970,20 @@
       "ex": [
         ["Cumpri minha promessa.","I kept my promise."],
         ["A profecia se cumpriu.","The prophecy came true."]
+      ]
+    }
+  },
+  "curar#cure": {
+    "key": "curar#cure",
+    "kind": "verb",
+    "lemma": "curar",
+    "gloss": "to cure · to heal",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Curar = to cure, heal. Curar-se = to get better. Cura = cure.",
+      "ex": [
+        ["O remédio curou a febre.","The medicine cured the fever."],
+        ["Ela já se curou.","She's better now."]
       ]
     }
   },

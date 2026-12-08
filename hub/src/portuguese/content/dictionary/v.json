@@ -70,6 +70,21 @@
     "lemma": "velho",
     "gloss": "old"
   },
+  "vender#pass-off": {
+    "key": "vender#pass-off",
+    "kind": "verb",
+    "lemma": "vender (vender-se por)",
+    "gloss": "to pass yourself off (as) · to sell",
+    "note": "'Vender-se por' is old. Today: 'se passar por' (to pass yourself off as).",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Vender = to sell. Vender-se por = to pass yourself off as: vendendo-se por médico = making himself out to be a doctor.",
+      "ex": [
+        ["Vendo meu carro.","I'm selling my car."],
+        ["Ele se passava por médico.","He passed himself off as a doctor (today)."]
+      ]
+    }
+  },
   "veneração#veneration": {
     "key": "veneração#veneration",
     "kind": "word",
@@ -113,6 +128,14 @@
     "gloss": "garment · clothing",
     "info": "Formal or literary. Everyday: roupa."
   },
+  "vestido#clothes": {
+    "key": "vestido#clothes",
+    "kind": "word",
+    "lemma": "vestido",
+    "gloss": "clothes · suit (of clothes)",
+    "info": "In 1899 'vestido' could mean any garment or a man's suit.",
+    "note": "Today 'vestido' means a woman's dress. For clothes in general: 'roupa'."
+  },
   "vexar#embarrass": {
     "key": "vexar#embarrass",
     "kind": "verb",
@@ -144,7 +167,7 @@
     "kind": "word",
     "lemma": "vez",
     "gloss": "time (occasion)",
-    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes."
+    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes. 'Muita vez' (1899) = often; today 'muitas vezes'."
   },
   "viagem#journey": {
     "key": "viagem#journey",
@@ -220,6 +243,13 @@
         ["Voltou a chover.","It started raining again."]
       ]
     }
+  },
+  "vontade#will": {
+    "key": "vontade#will",
+    "kind": "word",
+    "lemma": "vontade",
+    "gloss": "will · wish · desire",
+    "info": "Sem vontade = without (real) wish, half-hearted. Ter vontade de = to feel like: tenho vontade de chorar. Fique à vontade = make yourself at home."
   },
   "vos#you-all": {
     "key": "vos#you-all",

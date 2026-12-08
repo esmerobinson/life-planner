@@ -6,6 +6,13 @@
     "gloss": "in certain respects",
     "note": "Today: 'em certos aspectos' or 'de certa forma'."
   },
+  "a-não-ser#phrase": {
+    "key": "a-não-ser#phrase",
+    "kind": "phrase",
+    "lemma": "a não ser (a não sermos nós)",
+    "gloss": "if it weren't for · except",
+    "info": "A não ser + personal infinitive = if it were not for: a não sermos nós = if it weren't for us. A não ser que = unless."
+  },
   "a-pena-na-mão#phrase": {
     "key": "a-pena-na-mão#phrase",
     "kind": "phrase",
@@ -21,6 +28,13 @@
     "gloss": "on the point of · about to",
     "info": "Estive a pique de entrar = I was on the point of going in.",
     "note": "Today: 'estive a ponto de' or 'quase entrei'."
+  },
+  "a-tal-ponto#phrase": {
+    "key": "a-tal-ponto#phrase",
+    "kind": "phrase",
+    "lemma": "a tal ponto (que)",
+    "gloss": "so much (that) · to such a point (that)",
+    "info": "A tal ponto que = so much that. Here the 'que' is left out, as 1899 writing sometimes did."
   },
   "a#it": {
     "key": "a#it",
@@ -70,6 +84,55 @@
       ]
     }
   },
+  "abaixo-de-deus#phrase": {
+    "key": "abaixo-de-deus#phrase",
+    "kind": "phrase",
+    "lemma": "abaixo de Deus",
+    "gloss": "under God · after God",
+    "info": "Second only to God. 'Abaixo de Deus, a nossa família era tudo' = after God, our family was everything."
+  },
+  "abaixo#below": {
+    "key": "abaixo#below",
+    "kind": "common",
+    "lemma": "abaixo",
+    "gloss": "below · under · down",
+    "info": "Abaixo de = below, under. Abaixo! = down with…!"
+  },
+  "abotoar#button": {
+    "key": "abotoar#button",
+    "kind": "verb",
+    "lemma": "abotoar",
+    "gloss": "to button (up)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abotoar = to do up buttons. Botão = button. Abotoado = buttoned up.",
+      "ex": [
+        ["Abotoa o casaco, está frio.","Button up your coat, it's cold."],
+        ["Ele andava sempre abotoado.","He always went about buttoned up."]
+      ]
+    }
+  },
+  "abusar#take-advantage": {
+    "key": "abusar#take-advantage",
+    "kind": "verb",
+    "lemma": "abusar",
+    "gloss": "to take advantage · to abuse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abusar (de) = to overdo, take advantage of: não abuse! = don't push your luck! Abusar da bondade = to take advantage of someone's kindness.",
+      "ex": [
+        ["Não abusa!","Don't push it!"],
+        ["Ele abusa da paciência dela.","He tries her patience."]
+      ]
+    }
+  },
+  "acabar-de#have-just": {
+    "key": "acabar-de#have-just",
+    "kind": "common",
+    "lemma": "acabar de",
+    "gloss": "to have just (done)",
+    "info": "Acabar de + infinitive = to have just done: acabei de chegar = I've just arrived. Acabava de nascer = had just been born."
+  },
   "acabar-por#end-up": {
     "key": "acabar-por#end-up",
     "kind": "common",
@@ -106,6 +169,41 @@
       ]
     }
   },
+  "acabar#have-just": {
+    "key": "acabar#have-just",
+    "kind": "verb",
+    "lemma": "acabar (acabar de)",
+    "gloss": "to have just (done)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar de + infinitive = to have just done: acabei de comer (I've just eaten). Imperfeito: acabava de = had just: eu acabava de nascer = I had just been born.",
+      "ex": [
+        ["Acabei de chegar.","I've just arrived."],
+        ["Ela acabava de sair quando eu liguei.","She had just gone out when I called."]
+      ]
+    }
+  },
+  "aceitar#accept": {
+    "key": "aceitar#accept",
+    "kind": "verb",
+    "lemma": "aceitar",
+    "gloss": "to accept",
+    "verb": {
+      "form": "Regular -ar verb; participles aceitado and aceito (aceito is the usual one in Brazil).",
+      "use": "Aceitar = to accept, take. Aceita um café? = Would you like a coffee? Se fazer aceito = to make yourself accepted.",
+      "ex": [
+        ["Aceita um café?","Would you like a coffee?"],
+        ["Aceitamos cartão.","We take cards."]
+      ]
+    }
+  },
+  "acertado#right": {
+    "key": "acertado#right",
+    "kind": "word",
+    "lemma": "acertado",
+    "gloss": "right · wise · correct",
+    "info": "O mais acertado = the most correct thing (to say). From acertar, to get right."
+  },
   "achar#find": {
     "key": "achar#find",
     "kind": "verb",
@@ -135,6 +233,21 @@
         ["O que você acha?","What do you think?"]
       ]
     }
+  },
+  "acima#above": {
+    "key": "acima#above",
+    "kind": "common",
+    "lemma": "acima",
+    "gloss": "above · over · up",
+    "info": "Acima de = above. Acima de tudo = above all."
+  },
+  "acionado#gesture": {
+    "key": "acionado#gesture",
+    "kind": "word",
+    "lemma": "acionado",
+    "gloss": "gesture · gesticulation",
+    "info": "An old noun: the gestures and movements of someone speaking or acting. Today 'acionado' is only the participle of acionar (to set off, to call in): acionar a polícia.",
+    "note": "Gone in this sense. Today: 'gestos', 'gesticulação'."
   },
   "aço#steel": {
     "key": "aço#steel",
@@ -176,6 +289,26 @@
     "kind": "word",
     "lemma": "adolescência",
     "gloss": "adolescence · youth"
+  },
+  "adquirir#acquire": {
+    "key": "adquirir#acquire",
+    "kind": "verb",
+    "lemma": "adquirir",
+    "gloss": "to acquire · to gain",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Adquirir = to acquire, get (formal): adquirir experiência, adquirir um imóvel (buy a property).",
+      "ex": [
+        ["Adquiri experiência.","I gained experience."],
+        ["Ele adquiriu um apartamento.","He bought an apartment."]
+      ]
+    }
+  },
+  "advogado#lawyer": {
+    "key": "advogado#lawyer",
+    "kind": "word",
+    "lemma": "advogado",
+    "gloss": "lawyer"
   },
   "afeto#affection": {
     "key": "afeto#affection",
@@ -224,6 +357,14 @@
       ]
     }
   },
+  "agregado#dependant": {
+    "key": "agregado#dependant",
+    "kind": "word",
+    "lemma": "agregado",
+    "gloss": "agregado (a family dependant)",
+    "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
+    "note": "Today 'agregado' is a family member by marriage or a hanger-on: 'o namorado dela é o agregado da casa'."
+  },
   "aguentar#bear": {
     "key": "aguentar#bear",
     "kind": "verb",
@@ -252,6 +393,20 @@
     "lemma": "ainda",
     "gloss": "still · even · yet",
     "info": "Ainda = still, yet. Ainda agora = even now. Ainda não = not yet."
+  },
+  "ajudar#help": {
+    "key": "ajudar#help",
+    "kind": "verb",
+    "lemma": "ajudar",
+    "gloss": "to help",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ajudar = to help. Ajudar alguém a + infinitive. Me ajuda? = Can you help me?",
+      "ex": [
+        ["Me ajuda com isso?","Can you help me with this?"],
+        ["Ele ajudou a divulgar a ideia.","He helped spread the idea."]
+      ]
+    }
   },
   "alcançar#grasp": {
     "key": "alcançar#grasp",
@@ -341,6 +496,13 @@
     "gloss": "some · a few · any",
     "info": "Alguns, algumas = some, a few. In a negative sentence it can mean 'none at all': sem dúvida alguma = without any doubt."
   },
+  "ali#there": {
+    "key": "ali#there",
+    "kind": "common",
+    "lemma": "ali",
+    "gloss": "there",
+    "info": "Ali = there (a place you can point to). Aí = there near you; lá = over there, far."
+  },
   "alma#soul": {
     "key": "alma#soul",
     "kind": "word",
@@ -409,6 +571,14 @@
     "lemma": "análogo",
     "gloss": "analogous · similar"
   },
+  "andaço#outbreak": {
+    "key": "andaço#outbreak",
+    "kind": "word",
+    "lemma": "andaço",
+    "gloss": "outbreak (of illness)",
+    "info": "A short, mild epidemic that goes around.",
+    "note": "Popular and rare today; Brazilians say 'surto' (outbreak) or 'tá dando uma virose por aí' (there's a bug going around)."
+  },
   "andar#get-going": {
     "key": "andar#get-going",
     "kind": "verb",
@@ -462,6 +632,13 @@
     "lemma": "antes",
     "gloss": "before"
   },
+  "antes#rather": {
+    "key": "antes#rather",
+    "kind": "common",
+    "lemma": "antes (antes… que)",
+    "gloss": "rather (than)",
+    "info": "Antes… que… = rather… than…: vinham antes do cálculo que da índole = they came from calculation rather than from his nature."
+  },
   "antigo#ancient": {
     "key": "antigo#ancient",
     "kind": "word",
@@ -475,11 +652,33 @@
     "gloss": "former · old",
     "info": "Before the noun it often means 'former'."
   },
+  "ao-cabo#phrase": {
+    "key": "ao-cabo#phrase",
+    "kind": "phrase",
+    "lemma": "ao cabo",
+    "gloss": "in the end · all in all",
+    "info": "Cabo = end. Ao cabo de = at the end of.",
+    "note": "Today: 'no fim das contas'. 'Levar a cabo' (carry out) is still used."
+  },
+  "ao-contrário-de#phrase": {
+    "key": "ao-contrário-de#phrase",
+    "kind": "phrase",
+    "lemma": "ao contrário de",
+    "gloss": "unlike · contrary to",
+    "info": "Ao contrário das pessoas = unlike the people. Ao contrário = the other way round, on the contrary."
+  },
   "ao-fundo#phrase": {
     "key": "ao-fundo#phrase",
     "kind": "phrase",
     "lemma": "ao fundo",
     "gloss": "at the back"
+  },
+  "ao-menos#phrase": {
+    "key": "ao-menos#phrase",
+    "kind": "phrase",
+    "lemma": "ao menos",
+    "gloss": "at least",
+    "info": "Today 'pelo menos' is more common."
   },
   "ao-pé-de#phrase": {
     "key": "ao-pé-de#phrase",
@@ -503,6 +702,13 @@
     "lemma": "ao = a + o",
     "gloss": "to the · at the",
     "info": "'ao centro' = in the middle."
+  },
+  "aonde#where-to": {
+    "key": "aonde#where-to",
+    "kind": "common",
+    "lemma": "aonde",
+    "gloss": "where (to)",
+    "info": "Aonde = to where, with verbs of movement: vá aonde quiser = go wherever you like. In speech Brazilians often use 'onde' for both."
   },
   "aos#to-the": {
     "key": "aos#to-the",
@@ -544,6 +750,27 @@
     "lemma": "apenas",
     "gloss": "only · just · merely",
     "info": "Apenas = only, a bit more formal than 'só'. Apenas isso = just that."
+  },
+  "apólice#bond": {
+    "key": "apólice#bond",
+    "kind": "word",
+    "lemma": "apólice",
+    "gloss": "bond · (insurance) policy",
+    "info": "Here a government bond (apólice da dívida pública) that paid interest: a common bequest. Today mostly an insurance policy: apólice de seguro."
+  },
+  "aprovar#approve": {
+    "key": "aprovar#approve",
+    "kind": "verb",
+    "lemma": "aprovar",
+    "gloss": "to approve · to pass (an exam)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Aprovar = to approve of. Ser aprovado = to pass (an exam): fui aprovada!",
+      "ex": [
+        ["Ela sorriu, aprovando.","She smiled her approval."],
+        ["Fui aprovada no exame!","I passed the exam!"]
+      ]
+    }
   },
   "aquele#that": {
     "key": "aquele#that",
@@ -730,6 +957,13 @@
       ]
     }
   },
+  "audiência#hearing": {
+    "key": "audiência#hearing",
+    "kind": "word",
+    "lemma": "audiência",
+    "gloss": "hearing · audience",
+    "info": "Certa audiência = people listened to him. Today also a court hearing, and TV ratings."
+  },
   "augusto#augustus": {
     "key": "augusto#augustus",
     "kind": "name",
@@ -748,5 +982,18 @@
     "kind": "word",
     "lemma": "autor",
     "gloss": "author"
+  },
+  "autoridade#authority": {
+    "key": "autoridade#authority",
+    "kind": "word",
+    "lemma": "autoridade",
+    "gloss": "authority"
+  },
+  "autos#court-records": {
+    "key": "autos#court-records",
+    "kind": "word",
+    "lemma": "autos",
+    "gloss": "court records · case files",
+    "info": "Os autos = the papers of a court case. Also autos = cars (short for automóveis), a later meaning."
   }
 }

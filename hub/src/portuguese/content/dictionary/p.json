@@ -103,6 +103,13 @@
     "lemma": "parede",
     "gloss": "wall"
   },
+  "parte#place": {
+    "key": "parte#place",
+    "kind": "word",
+    "lemma": "parte",
+    "gloss": "place · part",
+    "info": "Outras partes = other places. Em toda parte = everywhere."
+  },
   "particular#personal": {
     "key": "particular#personal",
     "kind": "word",
@@ -193,6 +200,21 @@
     "gloss": "step · pace · walk",
     "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
   },
+  "pedir#ask": {
+    "key": "pedir#ask",
+    "kind": "verb",
+    "lemma": "pedir",
+    "gloss": "to ask (for) · to order",
+    "verb": {
+      "form": "Irregular in the eu form: peço, pede, pedimos, pedem.",
+      "use": "Pedir = to ask for (something), to request, to order (food). Perguntar = to ask (a question). Pedir para + infinitive = to ask to.",
+      "ex": [
+        ["Pedi uma pizza.","I ordered a pizza."],
+        ["Ele pediu ajuda.","He asked for help."],
+        ["Ela pediu para sair.","She asked to leave."]
+      ]
+    }
+  },
   "pegar-de-namoro#phrase": {
     "key": "pegar-de-namoro#phrase",
     "kind": "phrase",
@@ -251,6 +273,20 @@
     "gloss": "pen · quill · feather",
     "info": "A quill pen, from 'pena' = feather. Pena also means pity (que pena! = what a pity) and penalty."
   },
+  "pendurar#hang": {
+    "key": "pendurar#hang",
+    "kind": "verb",
+    "lemma": "pendurar",
+    "gloss": "to hang (up)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pendurar = to hang something up. Slang: pendurar a conta = to run up a tab.",
+      "ex": [
+        ["Pendura o casaco aí.","Hang your coat there."],
+        ["Pendurei o quadro na sala.","I hung the picture in the living room."]
+      ]
+    }
+  },
   "pensar-em#think-of": {
     "key": "pensar-em#think-of",
     "kind": "common",
@@ -305,6 +341,34 @@
       "ex": [
         ["Perdi a chave.","I lost the key."],
         ["Corre, senão você perde o trem!","Run, or you'll miss the train!"]
+      ]
+    }
+  },
+  "perguntar#ask": {
+    "key": "perguntar#ask",
+    "kind": "verb",
+    "lemma": "perguntar",
+    "gloss": "to ask (a question)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perguntar = to ask a question: perguntar a alguém. Pedir = to ask for something. Posso perguntar uma coisa? = Can I ask you something?",
+      "ex": [
+        ["Posso te perguntar uma coisa?","Can I ask you something?"],
+        ["Ele perguntou o seu nome.","He asked your name."]
+      ]
+    }
+  },
+  "permitir#allow": {
+    "key": "permitir#allow",
+    "kind": "verb",
+    "lemma": "permitir",
+    "gloss": "to allow · to let",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Permitir = to allow. Permitir a alguém + infinitive: não lhe permitia aceitar = didn't allow him to accept. Everyday: deixar.",
+      "ex": [
+        ["Não é permitido fumar.","Smoking is not allowed."],
+        ["Meus pais não me deixam sair.","My parents don't let me go out (everyday)."]
       ]
     }
   },
@@ -402,6 +466,13 @@
     "gloss": "worse · worst",
     "info": "The irregular comparative of mau / ruim (bad). O pior = the worst."
   },
+  "pobre#poor": {
+    "key": "pobre#poor",
+    "kind": "word",
+    "lemma": "pobre",
+    "gloss": "poor · a poor person",
+    "info": "O pobre = the poor man. Before a noun: pobre homem = poor (unfortunate) man."
+  },
   "poço#well": {
     "key": "poço#well",
     "kind": "word",
@@ -463,6 +534,14 @@
     "lemma": "político",
     "gloss": "political · politician"
   },
+  "polo#pole": {
+    "key": "polo#pole",
+    "kind": "word",
+    "lemma": "polo",
+    "gloss": "pole (North / South)",
+    "info": "Written pólo in the book.",
+    "note": "Spelled 'polo' since 2009 (the accent was dropped)."
+  },
   "ponta#end": {
     "key": "ponta#end",
     "kind": "word",
@@ -475,6 +554,13 @@
     "kind": "phrase",
     "lemma": "por baixo",
     "gloss": "underneath"
+  },
+  "por-cima-de#phrase": {
+    "key": "por-cima-de#phrase",
+    "kind": "phrase",
+    "lemma": "por cima de",
+    "gloss": "above · over",
+    "info": "Por cima da cama = above the bed. Today also 'em cima de' (on top of)."
   },
   "por-dentro#phrase": {
     "key": "por-dentro#phrase",
@@ -531,12 +617,27 @@
     "lemma": "porta",
     "gloss": "door"
   },
+  "posto-que#phrase": {
+    "key": "posto-que#phrase",
+    "kind": "phrase",
+    "lemma": "posto que",
+    "gloss": "though · although",
+    "info": "In 1899 and in good writing, posto que = although.",
+    "note": "Today: 'embora' or 'apesar de'. Careful: many Brazilians now use 'posto que' for 'because', which grammars count as a mistake."
+  },
   "pouco#little": {
     "key": "pouco#little",
     "kind": "common",
     "lemma": "pouco",
     "gloss": "little · not much · seldom",
     "info": "Pouco = little, not much. Pouco apareço = I seldom go out. Um pouco = a bit (note the difference: pouco is 'little', um pouco is 'a little')."
+  },
+  "preciso#necessary": {
+    "key": "preciso#necessary",
+    "kind": "word",
+    "lemma": "preciso",
+    "gloss": "necessary · precise",
+    "info": "Se era preciso = if necessary, if need be. É preciso + infinitive = it's necessary to. Also from precisar: preciso de ajuda = I need help."
   },
   "prédio#building": {
     "key": "prédio#building",
@@ -611,6 +712,13 @@
     "gloss": "beginning · principle",
     "info": "Um princípio de calva = the start of a bald patch. No princípio = in the beginning. Also 'principle': um homem de princípios."
   },
+  "procedimento#conduct": {
+    "key": "procedimento#conduct",
+    "kind": "word",
+    "lemma": "procedimento",
+    "gloss": "conduct · behaviour · procedure",
+    "info": "Today mostly 'procedure' (um procedimento médico)."
+  },
   "proferir#utter": {
     "key": "proferir#utter",
     "kind": "verb",
@@ -646,6 +754,27 @@
     "gloss": "vow · promise",
     "info": "Here a religious vow: a promise made to God or a saint in return for a favour. 'Fazer promessa' is still common in Brazil."
   },
+  "propaganda#promotion": {
+    "key": "propaganda#promotion",
+    "kind": "word",
+    "lemma": "propaganda",
+    "gloss": "promotion · spreading (of an idea)",
+    "info": "In 1899 propaganda = spreading a cause. Today in Brazil propaganda is everyday for 'an advert': vi uma propaganda na TV."
+  },
+  "propor#propose": {
+    "key": "propor#propose",
+    "kind": "verb",
+    "lemma": "propor",
+    "gloss": "to propose · to suggest",
+    "verb": {
+      "form": "Irregular, like pôr: proponho, propõe; past propus, propôs.",
+      "use": "Propor = to propose, suggest. Propor a alguém + infinitive = to suggest that someone do something.",
+      "ex": [
+        ["Proponho um brinde!","I propose a toast!"],
+        ["Ele me propôs sociedade.","He offered me a partnership."]
+      ]
+    }
+  },
   "próprio#own": {
     "key": "próprio#own",
     "kind": "word",
@@ -653,5 +782,20 @@
     "gloss": "(my) own",
     "info": "'é própria' = it is my own (I own it, not rented).",
     "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  },
+  "pungir#pierce": {
+    "key": "pungir#pierce",
+    "kind": "verb",
+    "lemma": "pungir",
+    "gloss": "to pierce · to sting",
+    "note": "Literary. Today: 'a dor que ele sentiu', 'doeu muito nele'.",
+    "verb": {
+      "form": "Rare -ir verb, used mostly in the 3rd person: punge, pungiu.",
+      "use": "Pungir = to prick, to pierce (with pain or grief). Literary. Pungente = poignant, piercing.",
+      "ex": [
+        ["A dor o pungiu.","The grief pierced him (literary)."],
+        ["Uma cena pungente.","A poignant scene."]
+      ]
+    }
   }
 }

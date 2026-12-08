@@ -1,4 +1,11 @@
 {
+  "o-bastante#phrase": {
+    "key": "o-bastante#phrase",
+    "kind": "phrase",
+    "lemma": "o bastante",
+    "gloss": "enough",
+    "info": "O bastante para = enough to. Today also 'o suficiente'."
+  },
   "o-mais-do-tempo#phrase": {
     "key": "o-mais-do-tempo#phrase",
     "kind": "phrase",
@@ -39,6 +46,20 @@
     "kind": "common",
     "lemma": "o",
     "gloss": "the (m.) · it / him"
+  },
+  "obedecer#obey": {
+    "key": "obedecer#obey",
+    "kind": "verb",
+    "lemma": "obedecer",
+    "gloss": "to obey",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (obedeço).",
+      "use": "Obedecer (a) = to obey. Obedeço = I obey, at your service.",
+      "ex": [
+        ["Obedeça às regras.","Follow the rules."],
+        ["O cachorro obedece.","The dog does what it's told."]
+      ]
+    }
   },
   "obra#work": {
     "key": "obra#work",
@@ -96,6 +117,20 @@
     "lemma": "onde",
     "gloss": "where"
   },
+  "opinar#give-opinion": {
+    "key": "opinar#give-opinion",
+    "kind": "verb",
+    "lemma": "opinar",
+    "gloss": "to give an opinion",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Opinar = to give your opinion, have your say. Opinião = opinion.",
+      "ex": [
+        ["Todo mundo quer opinar.","Everyone wants to have their say."],
+        ["Posso opinar?","Can I say what I think?"]
+      ]
+    }
+  },
   "ora-esta#phrase": {
     "key": "ora-esta#phrase",
     "kind": "phrase",
@@ -112,11 +147,25 @@
     "info": "Opens a sentence: 'well, now…'. Alone, 'Ora!' brushes something aside: 'Oh, come on!'. 'Ora esta!' = Well, really!",
     "note": "Today in speech: 'bom', 'então'. 'Ora!' survives in 'ora, ora' (well, well)."
   },
+  "ordenado#wage": {
+    "key": "ordenado#wage",
+    "kind": "word",
+    "lemma": "ordenado",
+    "gloss": "wage · salary",
+    "note": "Today: 'salário'."
+  },
   "os#the": {
     "key": "os#the",
     "kind": "common",
     "lemma": "os",
     "gloss": "the (m. pl.)"
+  },
+  "ótimo#excellent": {
+    "key": "ótimo#excellent",
+    "kind": "word",
+    "lemma": "ótimo",
+    "gloss": "excellent · great",
+    "info": "The irregular superlative of bom (good). Ótimo! = Great! Everyday Brazilian."
   },
   "ou#or": {
     "key": "ou#or",
@@ -152,6 +201,13 @@
       ],
       "left": "Outrora appears in poetry and formal writing."
     }
+  },
+  "outrossim#likewise": {
+    "key": "outrossim#likewise",
+    "kind": "word",
+    "lemma": "outrossim",
+    "gloss": "likewise · also · moreover",
+    "note": "Very formal today, mostly in legal writing. Everyday: 'também', 'além disso'."
   },
   "ouvir#hear": {
     "key": "ouvir#hear",

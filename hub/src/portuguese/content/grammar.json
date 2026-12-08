@@ -498,5 +498,74 @@
       ["Agrees like any adjective:"," gravíssima, gravíssimos."],
       ["Some are irregular:"," ótimo (best, very good), péssimo (very bad), máximo, mínimo."]
     ]
+  },
+  "personal-infinitive": {
+    "id": "personal-infinitive",
+    "title": "The personal infinitive: a não sermos nós",
+    "short": [
+      ["An infinitive with a person ending:"," ser → sermos (for nós), fazer → fazerem (for eles)."],
+      ["Only Portuguese has it"," among the big Romance languages."]
+    ],
+    "what": [
+      ["Personal infinitive:"," an infinitive that shows who does the action, with endings like a normal verb."],
+      ["Used after prepositions"," (para, sem, a, até, depois de) when the infinitive has its own subject."]
+    ],
+    "build": {
+      "intro": "Infinitive + ending (eu and ele have none):",
+      "rows": [
+        ["eu","ser"],
+        ["você / ele / ela","ser"],
+        ["nós","sermos"],
+        ["vocês / eles / elas","serem"],
+        ["a não ser + it","a não sermos nós = if it weren't for us"]
+      ]
+    },
+    "today": [
+      ["Everyday:"," para a gente ir, para vocês saberem, antes de eles chegarem."],
+      ["Speech often drops the ending"," with 'a gente': para a gente ser (not sermos)."]
+    ],
+    "ex": [
+      ["Trouxe isso para vocês verem.","I brought this for you to see."],
+      ["Antes de eles chegarem, vamos arrumar.","Before they arrive, let's tidy up."],
+      ["É melhor sairmos cedo.","We'd better leave early."]
+    ],
+    "watch": [
+      ["Looks like the future subjunctive"," in regular verbs (quando falarmos): with irregular verbs they differ: para sermos (inf.) vs quando formos (subj.)."],
+      ["Not needed when the subject is the same"," and obvious: quero sair (not quero sairmos)."]
+    ]
+  },
+  "pluperfect-ra": {
+    "id": "pluperfect-ra",
+    "title": "fizera, tomara: 'had done' in one word",
+    "short": [
+      ["-ra ending"," (fizera, tomara) = the simple mais-que-perfeito: 'had done'."],
+      ["Today:"," tinha feito, tinha tomado."]
+    ],
+    "what": [
+      ["Mais-que-perfeito (pluperfect):"," an action before another past action: a trip he had made (before he told about it)."],
+      ["Simple form:"," one word, built on the pretérito perfeito; literary today."]
+    ],
+    "build": {
+      "intro": "Take the eles form of the pretérito perfeito, drop -ram, add -ra:",
+      "rows": [
+        ["fizeram → fize-","fizera = had done"],
+        ["tomaram → toma-","tomara = had taken"],
+        ["foram → fo-","fora = had been / had gone"],
+        ["today, spoken and written","tinha + participle: tinha feito, tinha tomado"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," tinha + past participle: ele tinha feito uma viagem."],
+      ["The -ra form survives"," in literature, the news (formal) and in set words: tomara! (if only!), quem dera! (if only!), pudera! (no wonder!)."]
+    ],
+    "ex": [
+      ["Quando cheguei, ele já tinha saído.","When I arrived, he had already left."],
+      ["Contou uma viagem que tinha feito.","He told about a trip he had made."],
+      ["Quem dera!","If only! (an old -ra form)"]
+    ],
+    "watch": [
+      ["Not a subjunctive:"," fizera is not fizesse (if… did)."],
+      ["Same spelling, two uses:"," tomara = had taken, but tomara que… = I hope that…"]
+    ]
   }
 }

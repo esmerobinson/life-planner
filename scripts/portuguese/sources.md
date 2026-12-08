@@ -75,4 +75,12 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `rodaque#frock-coat` | A man's coat, a kind of frock coat, no longer in use. | Aulete Digital, *rodaque* ("tipo de casaco de homem, espécie de sobrecasaca já em desuso"). |
 | `presilha#trouser-strap` | A strap that holds, tightens or stretches another piece; "as presilhas das calças". The under-the-foot trouser strap is the reading the sentence about keeping trousers taut requires. | Aulete Digital, *presilha* (sense 1; original entry example). |
 | `rio-de-janeiro#phrase` † | The Portuguese reached Guanabara Bay on 1 January 1502 and took it for a river mouth. | Wikipedia (pt), "Rio de Janeiro" (história). |
+| `acionado#gesture` | Old noun: gestures, gesticulation accompanying speech. | Aulete Digital, *acionado* (noun sense: "gesticulação, gestos"). |
+| `andaço#outbreak` | A short, mild epidemic going round. | Aulete Digital, *andaço*. |
+| `agregado#dependant` | (Bras.) A person living with a family as a member of the household without being a relative or a servant. | Aulete Digital, *agregado* (Bras. sense). |
+| `escravo#enslaved-person` | Abolition in Brazil: Lei Áurea, 13 May 1888, the last in the Americas; current press use of *escravizado*. | Wikipedia (pt), "Lei Áurea"; Wikipedia (pt), "Escravidão no Brasil". |
+| `posto-que#phrase` | *Posto que* = concessive "although"; the causal use is treated as an error by normative grammars. | Priberam Dúvidas, "posto que"; Aulete Digital, *posto que*. |
+| `pluperfect-ra` card | The simple mais-que-perfeito in -ra is formed from the 3rd plural pretérito stem; literary in Brazil; survives in *tomara*, *quem dera*, *pudera*. | Cunha & Cintra, *Nova Gramática do Português Contemporâneo*, mais-que-perfeito; Bechara, *Moderna Gramática Portuguesa*. |
+| `personal-infinitive` card | Inflected infinitive (sermos, serem), its use after prepositions, and its overlap with the future subjunctive in regular verbs. | Cunha & Cintra, *Nova Gramática*, infinitivo pessoal; Bechara, *Moderna Gramática Portuguesa*. |
+| `lembrar#remember` (não me lembra) | The construction with the thing remembered as subject (*não me lembra*) is old / European; Brazilian usage prefers *lembrar(-se) de*. | Priberam Dúvidas, "lembrar / lembrar-se"; Aulete Digital, *lembrar*. |
 | `de#by` | Passive "by" was often *de* in 19th-century Portuguese (*levado de*); today *por*; *de* survives with feelings and states (*cheio de*, *cercado de*). | Cunha & Cintra, chapter "Preposição" (Preposições: *de* and *por* with the agente da passiva). |
