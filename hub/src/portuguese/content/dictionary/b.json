@@ -34,6 +34,13 @@
     "gloss": "bass (voice) · low · short",
     "info": "In music: the lowest male voice, or a bass guitar. Everyday: low, short (ele é baixo = he's short), quiet (fala baixo = speak quietly)."
   },
+  "baixo#short": {
+    "key": "baixo#short",
+    "kind": "word",
+    "lemma": "baixo",
+    "gloss": "short · low",
+    "info": "Of a person: short, not tall (ele é baixo = he's short; the opposite is alto). Of things: low (uma mesa baixa). Falar baixo = to speak quietly."
+  },
   "balbuciar#stammer": {
     "key": "balbuciar#stammer",
     "kind": "verb",

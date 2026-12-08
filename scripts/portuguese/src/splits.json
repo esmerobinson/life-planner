@@ -47,6 +47,10 @@
     "as#the",
     "as#them"
   ],
+  "baixo": [
+    "baixo#bass",
+    "baixo#short"
+  ],
   "bilhete": [
     "bilhete#note",
     "bilhete#ticket"
@@ -84,6 +88,10 @@
   "curar": [
     "curar#cure",
     "curar#tend"
+  ],
+  "cálice": [
+    "cálice#chalice",
+    "cálice#glass"
   ],
   "dar": [
     "dar#come-across",
@@ -142,12 +150,21 @@
     "esperar#hope",
     "esperar#wait"
   ],
+  "exato": [
+    "exato#exact",
+    "exato#true"
+  ],
   "fazer": [
     "fazer#become",
+    "fazer#do",
     "fazer#have-done",
     "fazer#make",
     "fazer#make-do",
     "fazer#turn"
+  ],
+  "feio": [
+    "feio#ugly",
+    "feio#wrong"
   ],
   "ficar": [
     "ficar#be-located",
@@ -259,6 +276,7 @@
     "passar#go-over",
     "passar#happen",
     "passar#move-on",
+    "passar#run-hand",
     "passar#spend"
   ],
   "pegar": [
@@ -278,6 +296,10 @@
   "pintura": [
     "pintura#paint",
     "pintura#painting"
+  ],
+  "ponto": [
+    "ponto#point",
+    "ponto#stitch"
   ],
   "preto": [
     "preto#black",
@@ -314,6 +336,10 @@
     "senhora#lady",
     "senhora#madam"
   ],
+  "surdo": [
+    "surdo#deaf",
+    "surdo#silent"
+  ],
   "só": [
     "só#alone",
     "só#only"
@@ -330,6 +356,10 @@
   "tomar": [
     "tomar#hold",
     "tomar#take-on"
+  ],
+  "trazer": [
+    "trazer#bring",
+    "trazer#wear"
   ],
   "vagar": [
     "vagar#slowness",

@@ -7181,7 +7181,7 @@
     "kind": "word",
     "lemma": "escola",
     "gloss": "school · school of thought",
-    "info": "A nova escola = the new school of medicine, homeopathy."
+    "info": "A school; also a school of thought or style: a nova escola = the new school (of medicine, homeopathy)."
   },
   "consciência#conscience": {
     "kind": "word",
@@ -11685,7 +11685,7 @@
     "kind": "word",
     "lemma": "quê",
     "gloss": "what",
-    "info": "Que takes an accent when it stands alone or ends a sentence: o quê? (what?), por quê? (why?). Here alone, as an exclamation: 'What…?'"
+    "info": "Que takes an accent when it stands alone or ends a sentence: o quê? (what?), por quê? (why?), de quê? (of what?). Alone it can be an exclamation: quê?! (what?!)."
   },
   "beber#drink": {
     "kind": "verb",
@@ -14212,7 +14212,7 @@
     "kind": "common",
     "lemma": "ouvir a + person",
     "gloss": "(to hear) from · (hear) someone say",
-    "info": "The 'a' of 'ouvir a alguém' = to hear (something said) by someone: ouvir à vizinha = to hear the neighbour (say). Here a + a (the) joins into à, before 'minha vizinha'.",
+    "info": "The 'a' of 'ouvir a alguém' = to hear (something said) by someone: ouvir à vizinha = to hear the neighbour (say).",
     "note": "Today: 'ouvir a minha vizinha perguntar' or 'ouvir da minha vizinha'."
   },
   "hoje#today": {
@@ -14862,7 +14862,7 @@
     "kind": "word",
     "lemma": "colégio",
     "gloss": "school (often a private secondary school)",
-    "info": "In Brazil a colégio is a school, especially a private one; in 1899 girls were often sent to a convent school. Not 'college' (= faculdade)."
+    "info": "In Brazil a colégio is a school, especially a private one; in the 1800s girls were often sent to a convent school. Not 'college' (= faculdade)."
   },
   "travessura#prank": {
     "kind": "word",
@@ -17015,7 +17015,7 @@
     "kind": "common",
     "lemma": "elas",
     "gloss": "they · them (f. pl.)",
-    "info": "Elas = they, for women or feminine things (here, the hands). For a mixed group, eles."
+    "info": "Elas = they, for women or feminine things. For a mixed group, eles."
   },
   "repentino#sudden": {
     "kind": "word",
@@ -17218,7 +17218,7 @@
     "gloss": "to make legitimate · to bear out",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Legitimar = to make lawful or legitimate, to justify. Formal; here, to make Capitu's answer look true.",
+      "use": "Legitimar = to make lawful or legitimate, to justify. Formal.",
       "ex": [
         [
           "O voto legitima o governo.",
@@ -17275,7 +17275,7 @@
     "info": "From terno (tender). Com ternura = tenderly."
   },
   "dezessete#seventeen": {
-    "kind": "word",
+    "kind": "common",
     "lemma": "dezessete",
     "gloss": "seventeen",
     "info": "Brazil spells it dezessete; Portugal writes dezassete."
@@ -17296,7 +17296,7 @@
     "kind": "word",
     "lemma": "repartição",
     "gloss": "government office · department",
-    "info": "A section of a government office. Repartição pública = a public office. Pádua is a civil servant."
+    "info": "A section of a government office. Repartição pública = a public office."
   },
   "relatório#report": {
     "kind": "word",
@@ -17400,7 +17400,7 @@
     "kind": "word",
     "lemma": "amador",
     "gloss": "enthusiast · fancier · amateur",
-    "info": "From amar (to love): someone who loves a hobby, here a bird fancier. Today mostly 'amateur': teatro amador."
+    "info": "From amar (to love): someone who loves a hobby, for example a bird fancier. Today mostly 'amateur': teatro amador."
   },
   "armar#set": {
     "kind": "verb",
@@ -17431,7 +17431,8 @@
     "kind": "phrase",
     "lemma": "jogar o siso",
     "gloss": "to play the staring game (whoever laughs first loses)",
-    "info": "Siso = good sense, a serious face (also dente do siso = wisdom tooth). From the chapter, the game is to look at each other with a straight face: whoever laughs first loses."
+    "info": "Siso = good sense, a serious face. The game: two people look at each other with a straight face, and whoever laughs first loses.",
+    "note": "Today: 'brincar de sério' / 'o jogo do sério'."
   },
   "de-resto#phrase": {
     "kind": "phrase",
@@ -17488,5 +17489,103 @@
     "lemma": "de todos os diabos",
     "gloss": "a devil of a · tremendous",
     "info": "Literally 'of all the devils': um barulho de todos os diabos = a devil of a din. Informal."
+  },
+  "baixo#short": {
+    "kind": "word",
+    "lemma": "baixo",
+    "gloss": "short · low",
+    "info": "Of a person: short, not tall (ele é baixo = he's short; the opposite is alto). Of things: low (uma mesa baixa). Falar baixo = to speak quietly."
+  },
+  "trazer#bring": {
+    "kind": "verb",
+    "lemma": "trazer",
+    "gloss": "to bring · to carry · to keep (in a state)",
+    "verb": {
+      "form": "Irregular: trago, traz, trazemos, trazem; past trouxe; future trarei; subjunctive traga, trouxesse.",
+      "use": "Trazer = to bring (towards the speaker) or to carry: traz um café! (bring a coffee!). It can also mean to bring about (a chuva trouxe frio) or to keep something in a state: trazer a casa limpa. Levar is the opposite: to take away.",
+      "ex": [
+        [
+          "Traz o guarda-chuva!",
+          "Bring the umbrella!"
+        ],
+        [
+          "A notícia trouxe alegria.",
+          "The news brought joy."
+        ],
+        [
+          "Ela traz as unhas sempre feitas.",
+          "She always keeps her nails done."
+        ]
+      ]
+    }
+  },
+  "exato#exact": {
+    "kind": "word",
+    "lemma": "exato",
+    "gloss": "exact · precise",
+    "info": "Exact, precise: a hora exata = the exact time. Exato! = exactly! The 'c' of the old spelling 'exacto' is gone in Brazil."
+  },
+  "fazer#do": {
+    "kind": "verb",
+    "lemma": "fazer",
+    "gloss": "to do",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram; participle feito.",
+      "use": "Fazer covers both 'make' and 'do'. As 'do': fazer o mesmo (do the same), fazer o mal (do harm), fazê-lo (do it). O que você está fazendo? = what are you doing?",
+      "ex": [
+        [
+          "O que você vai fazer hoje?",
+          "What are you going to do today?"
+        ],
+        [
+          "Fiz tudo sozinha.",
+          "I did it all on my own."
+        ]
+      ]
+    }
+  },
+  "passar#run-hand": {
+    "kind": "verb",
+    "lemma": "passar (passar a mão)",
+    "gloss": "(passar a mão por / em) to run your hand over · through",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar a mão por / em = to run your hand over or through, to stroke: passou a mão no cabelo dela. Passar a mão na cabeça de alguém = to let someone off lightly (Brazil).",
+      "ex": [
+        [
+          "Ela passou a mão no meu cabelo.",
+          "She ran her hand through my hair."
+        ],
+        [
+          "Não passa a mão na cabeça dele!",
+          "Don't let him off the hook!"
+        ]
+      ]
+    }
+  },
+  "cálice#chalice": {
+    "kind": "word",
+    "lemma": "cálice (1899: cálix)",
+    "gloss": "chalice (at mass)",
+    "info": "The cup that holds the wine at mass. The book spells it cálix, an older form; today cálice.",
+    "note": "Today written cálice."
+  },
+  "ponto#stitch": {
+    "kind": "word",
+    "lemma": "ponto",
+    "gloss": "stitch",
+    "info": "A stitch in sewing; also a stitch in a wound: levar pontos = to have stitches. Dar uns pontos = to put in a few stitches."
+  },
+  "surdo#deaf": {
+    "kind": "word",
+    "lemma": "surdo",
+    "gloss": "deaf",
+    "info": "Unable to hear. Surdo como uma porta = as deaf as a post (lit. a door)."
+  },
+  "feio#wrong": {
+    "kind": "word",
+    "lemma": "feio",
+    "gloss": "(ser feio) wrong · not nice (to do)",
+    "info": "Ser feio + infinitive / que = to be wrong, not the done thing: é feio mentir = it's wrong to lie. Said to children: que feio! = that's not nice!"
   }
 }

@@ -823,6 +823,13 @@
       ]
     }
   },
+  "surdo#deaf": {
+    "key": "surdo#deaf",
+    "kind": "word",
+    "lemma": "surdo",
+    "gloss": "deaf",
+    "info": "Unable to hear. Surdo como uma porta = as deaf as a post (lit. a door)."
+  },
   "surdo#silent": {
     "key": "surdo#silent",
     "kind": "word",

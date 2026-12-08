@@ -68,7 +68,7 @@
     "kind": "common",
     "lemma": "elas",
     "gloss": "they · them (f. pl.)",
-    "info": "Elas = they, for women or feminine things (here, the hands). For a mixed group, eles."
+    "info": "Elas = they, for women or feminine things. For a mixed group, eles."
   },
   "ele#he": {
     "key": "ele#he",
@@ -684,7 +684,7 @@
     "kind": "word",
     "lemma": "escola",
     "gloss": "school · school of thought",
-    "info": "A nova escola = the new school of medicine, homeopathy."
+    "info": "A school; also a school of thought or style: a nova escola = the new school (of medicine, homeopathy)."
   },
   "escolhido#chosen": {
     "key": "escolhido#chosen",
@@ -1261,6 +1261,13 @@
         ["Examinei tudo com cuidado.","I looked into everything carefully."]
       ]
     }
+  },
+  "exato#exact": {
+    "key": "exato#exact",
+    "kind": "word",
+    "lemma": "exato",
+    "gloss": "exact · precise",
+    "info": "Exact, precise: a hora exata = the exact time. Exato! = exactly! The 'c' of the old spelling 'exacto' is gone in Brazil."
   },
   "exato#true": {
     "key": "exato#true",

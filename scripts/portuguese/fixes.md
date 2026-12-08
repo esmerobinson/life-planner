@@ -126,6 +126,8 @@ split a sentence. "para" numbers are the paragraph position in the EPUB-derived 
 | XVIII | 44 | punct | `eterna Prometi` | `eterna. Prometi` | https://www.gutenberg.org/ebooks/55752 (line 1307) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVIII |
 | XVIII | 44 | word | `Capitu repetiu, acentuando` | `Capitu repetiu-os, acentuando` | https://www.gutenberg.org/ebooks/55752 (line 1308) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XVIII |
 | XIII | 2 | restore | (missing) | `--Capitu!` (own paragraph, after "…da casa ao pé:") | https://www.gutenberg.org/ebooks/55752 (line 795) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIII |
+| XIV | 5 | punct | `leitora minha devota a limpeza` | `leitora minha devota; a limpeza` | https://www.gutenberg.org/ebooks/55752 ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIV |
+| XV | 13 | punct | `tarde é mister` | `tarde; é mister` | https://www.gutenberg.org/ebooks/55752 ; https://pt.wikisource.org/wiki/Dom_Casmurro/XV |
 
 - XI–XX second pass (2026-12-08): a word-by-word comparison with Gutenberg found the slips above. Punctuation-only differences (comma vs semicolon) and paragraphing differences that do not split a sentence were left as the EPUB has them; the list is in the controller notes (proofread-XI-XX).
 Notes on specific rows:
