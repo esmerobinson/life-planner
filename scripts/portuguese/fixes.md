@@ -99,7 +99,6 @@ split a sentence. "para" numbers are the paragraph position in the EPUB-derived 
 | XII | - | variant (both 1899 transcriptions agree) | `ensaiava o estilo` | `ensaiava o estio` | https://pt.wikisource.org/wiki/Dom_Casmurro/XII ; https://www.gutenberg.org/ebooks/55752 |
 | XII | - | variant (both 1899 transcriptions agree) | `não estabelecemos logo` | `não restabelecemos logo` | https://pt.wikisource.org/wiki/Dom_Casmurro/XII ; https://www.gutenberg.org/ebooks/55752 |
 | XII | - | variant (both 1899 transcriptions agree) | `a comoção que me davam` | `a emoção que me davam` | https://pt.wikisource.org/wiki/Dom_Casmurro/XII ; https://www.gutenberg.org/ebooks/55752 |
-| XII | - | variant (both 1899 transcriptions agree) | `dizia que os dela eram muito mais` | `dizia que eram muito mais` | https://pt.wikisource.org/wiki/Dom_Casmurro/XII ; https://www.gutenberg.org/ebooks/55752 |
 | IX | - | variant (both 1899 transcriptions agree) | `e do dó fez-se ré` | `e o dó fez-se ré` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
 
 Notes on specific rows:
@@ -116,6 +115,7 @@ Left as in the EPUB (the word variants where both 1899 transcriptions agree were
 - II: "Padre Luís" (1899: "padre Luiz").
 - IV: "servia a prolongar" (1899: "servir a prolongar"); "um arco de aço" (1899: "um aro de aço").
 - V: "disseram-me; não me lembra" (1899: comma).
+- XII (sources disagree, EPUB kept): "dizia que os dela eram muito mais lindos que os meus" (Gutenberg agrees with the EPUB; only Wikisource drops "os dela").
 - VII (sources disagree, EPUB kept): "por lhe ter ficado a esperança" (Gutenberg: "tirado"; Wikisource agrees with the EPUB).
 - various: comma/semicolon differences ("tio Cosme, ..."), "mas uma promessa assim" (1899 has a comma), "Quê..." (1899 "Quê...?"), "boa demais" (1899 "de mais"), "Chorou por quê?" (1899 "porque?").
 - Modern spelling throughout (xale/chale, ótimo/optimo, Itaguaí/Itaguahy, and so on) is the EPUB's and was not touched.
