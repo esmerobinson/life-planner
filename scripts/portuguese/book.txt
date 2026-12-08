@@ -1,9 +1,9 @@
 P|Machado de Assis
 H|CAPÍTULO PRIMEIRO / DO TÍTULO
 P|Uma noite destas, vindo da cidade para o Engenho Novo, encontrei num trem da Central um rapaz aqui do bairro, que eu conheço de vista e de chapéu. Cumprimentou-me, sentou-se ao pé de mim, falou da lua e dos ministros, e acabou recitando-me versos. A viagem era curta, e os versos pode ser que não fossem inteiramente maus. Sucedeu, porém, que, como eu estava cansado, fechei os olhos três ou quatro vezes; tanto bastou para que ele interrompesse a leitura e metesse os versos no bolso.
-P|-- Continue, disse eu acordando.
-P|-- Já acabei, murmurou ele.
-P|-- São muito bonitos.
+P|--Continue, disse eu acordando.
+P|--Já acabei, murmurou ele.
+P|--São muito bonitos.
 P|Vi-lhe fazer um gesto para tirá-los outra vez do bolso, mas não passou do gesto; estava amuado. No dia seguinte entrou a dizer de mim nomes feios, e acabou alcunhando-me Dom Casmurro. Os vizinhos, que não gostam dos meus hábitos reclusos e calados, deram curso à alcunha, que afinal pegou. Nem por isso me zanguei. Contei a anedota aos amigos da cidade, e eles, por graça, chamam-me assim, alguns em bilhetes: "Dom Casmurro, domingo vou jantar com você."--"Vou para Petrópolis, Dom Casmurro; a casa é a mesma da Renania; vê se deixas essa caverna do Engenho Novo, e vai lá passar uns quinze dias comigo."--"Meu caro Dom Casmurro, não cuide que o dispenso do teatro amanhã; venha e dormirá aqui na cidade; dou-lhe camarote, dou-lhe chá, dou-lhe cama; só não lhe dou moça."
 P|Não consultes dicionários. Casmurro não está aqui no sentido que eles lhe dão, mas no que lhe pôs o vulgo de homem calado e metido consigo. Dom veio por ironia, para atribuir-me fumos de fidalgo. Tudo por estar cochilando! Também não achei melhor título para a minha narração - se não tiver outro daqui até ao fim do livro, vai este mesmo. O meu poeta do trem ficará sabendo que não lhe guardo rancor. E com pequeno esforço, sendo o título seu, poderá cuidar que a obra é sua. Há livros que apenas terão isso dos seus autores; alguns nem tanto.
 H|CAPÍTULO II/ DO LIVRO
@@ -32,12 +32,12 @@ P|--Sim, creio que o senhor está enganado.
 P|--Pode ser, minha senhora. Oxalá tenham razão; mas creia que não falei senão depois de muito examinar...
 P|--Em todo caso, vai sendo tempo, interrompeu minha mãe; vou tratar de metê-lo no seminário quanto antes.
 P|--Bem, uma vez que não perdeu a idéia de o fazer padre, tem-se ganho o principal. Bentinho há de satisfazer os desejos de sua mãe. E depois a igreja brasileira tem altos destinos. Não esqueçamos que um bispo presidiu a Constituinte, e que o Padre Feijó governou o Império...
-P|-- Governou como a cara dele! atalhou tio Cosme, cedendo a antigos rancores políticos.
+P|--Governou como a cara dele! atalhou tio Cosme, cedendo a antigos rancores políticos.
 P|--Perdão, doutor, não estou defendendo ninguém, estou citando. O que eu quero é dizer que o clero ainda tem grande papel no Brasil.
 P|--Você o que quer é um capote; ande, vá buscar o gamão. Quanto ao pequeno, se tem de ser padre, realmente é melhor que não comece a dizer missa atrás das portas. Mas, olhe cá, mana Glória, há mesmo necessidade de fazê-lo padre?
-P|-- É promessa, há de cumprir-se.
+P|--É promessa, há de cumprir-se.
 P|--Sei que você fez promessa... mas uma promessa assim... não sei... Creio que, bem pensado... Você que acha, prima Justina?
-P|-- Eu?
+P|--Eu?
 P|--Verdade é que cada um sabe melhor de si, continuou tio Cosme; Deus é que sabe de todos.
 P|Contudo, uma promessa de tantos anos... Mas, que é isso, mana Glória? Está chorando? Ora esta! Pois isto é cousa de lágrimas?
 P|Minha mãe assoou-se sem responder. Prima Justina creio que se levantou e foi ter com ela. Seguiu-se um alto silêncio, durante o qual estive a pique de entrar na sala, mas outra força maior, outra emoção... Não pude ouvir as palavras que tio Cosme entrou a dizer. Prima Justina exortava: "Prima Glória! Prima Glória!" José Dias desculpava-se: "Se soubesse, não teria falado, mas falei pela veneração, pela estima, pelo afeto, para cumprir um dever amargo, um dever amaríssimo... "
@@ -161,7 +161,7 @@ H|CAPÍTULO XV / OUTRA VOZ REPENTINA
 P|Outra voz repentina, mas desta vez uma voz de homem:
 P|--Vocês estão jogando o siso?
 P|Era o pai de Capitu, que estava à porta dos fundos, ao pé da mulher. Soltamos as mãos depressa, e ficamos atrapalhados. Capitu foi ao muro, e, com o prego, disfarçadamente, apagou os nossos nomes escritos.
-P|-- Capitu!
+P|--Capitu!
 P|--Papai!
 P|--Não me estragues o reboco do muro.
 P|Capitu riscava sobre o riscado, para apagar bem o escrito. Pádua saiu ao quintal, a ver o que era, mas já a filha tinha começado outra cousa, um perfil, que disse ser o retrato dele, e tanto podia ser dele como da mãe; fê-lo rir, era o essencial. De resto, ele chegou sem cólera, todo meigo, apesar do gesto duvidoso, ou menos que duvidoso em que nos apanhou. Era um homem baixo e grosso, pernas e braços curtos, costas abauladas, donde lhe veio a alcunha de Tartaruga, que José Dias lhe pôs. Ninguém lhe chamava assim lá em casa; era só o agregado.
@@ -239,9 +239,9 @@ P|--Pode ser um bom empenho.
 P|--Mas se foi ele mesmo que falou...
 P|--Não importa, continuou Capitu; dirá agora outra cousa. Ele gosta muito de você. Não lhe fale acanhado. Tudo é que você não tenha medo, mostre que há de vir a ser dono da casa, mostre que quer e que pode. Dê-lhe bem a entender que não é favor. Faça-lhe também elogios; ele gosta muito de ser elogiado. D. Glória presta-lhe atenção; mas o principal não é isso; é que ele, tendo de servir a você, falará com muito mais calor que outra pessoa.
 P|--Não acho, não, Capitu.
-P|-- Então vá para o seminário.
-P|-- Isso não.
-P|-- Mas que se perde em experimentar? Experimentemos; faça o que lhe digo. Dona Glória pode ser que mude de resolução; se não mudar, faz-se outra cousa, mete-se então o Padre Cabral. Você não se lembra como é que foi ao teatro pela primeira vez há dous meses? D. Glória não queria e bastava isso para que José Dias não teimasse; mas ele queria ir, e fez um discurso, lembra-se?
+P|--Então vá para o seminário.
+P|--Isso não.
+P|--Mas que se perde em experimentar? Experimentemos; faça o que lhe digo. Dona Glória pode ser que mude de resolução; se não mudar, faz-se outra cousa, mete-se então o Padre Cabral. Você não se lembra como é que foi ao teatro pela primeira vez há dous meses? D. Glória não queria e bastava isso para que José Dias não teimasse; mas ele queria ir, e fez um discurso, lembra-se?
 P|--Lembra-me; disse que o teatro era uma escola de costumes.
 P|--Justo; tanto falou que sua mãe acabou consentindo, e pagou a entrada aos dous... Ande, peça, mande. Olhe, diga-lhe que está pronto a ir estudar leis em São Paulo.
 P|Estremeci de prazer. S. Paulo era um frágil biombo, destinado a ser arredado um dia, em vez da grossa parede espiritual e eterna. Prometi falar a José Dias nos termos propostos. Capitu repetiu-os, acentuando alguns como principais; e inquiria-me depois sobre eles, a ver se entendera bem, se não trocara uns por outros. E insistia em que pedisse com boa cara, mas assim como quem pede um copo de água a pessoa que tem obrigação de o trazer. Conto estas minúcias para que melhor se entenda aquela manhã da minha amiga; logo virá a tarde, e da manhã e da tarde se fará o primeiro dia, como no Gênesis, onde se fizeram sucessivamente sete.

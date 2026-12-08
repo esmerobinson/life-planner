@@ -648,7 +648,7 @@
     "key": "acudir#come-running",
     "kind": "verb",
     "lemma": "acudir",
-    "gloss": "to come running (to help)",
+    "gloss": "to come running (to help) · to help, provide for",
     "verb": {
       "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
       "use": "Acudir = to rush to help: acudam! (help!). Literary today; in speech: socorrer, correr pra ajudar.",
@@ -1180,6 +1180,20 @@
       "ex": [
         ["Não alcancei entender.","I couldn't manage to understand (1899 style)."],
         ["Não consegui entender.","I couldn't understand (today)."]
+      ]
+    }
+  },
+  "alcançar#reach": {
+    "key": "alcançar#reach",
+    "kind": "verb",
+    "lemma": "alcançar",
+    "gloss": "to reach · to achieve · to attain",
+    "verb": {
+      "form": "Regular -ar verb. ç before a / o (alcanço), c before e (alcancei).",
+      "use": "Alcançar = to reach (a place, a level, someone ahead of you) or to achieve an aim: alcançar a meta, alcançar o objetivo. Still everyday in Brazil, a little formal in speech, where people also say chegar a or conseguir.",
+      "ex": [
+        ["Ela alcançou a meta do mês.","She reached her target for the month."],
+        ["Não consigo alcançar a prateleira.","I can't reach the shelf."]
       ]
     }
   },

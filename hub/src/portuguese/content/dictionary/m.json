@@ -133,6 +133,20 @@
     "gloss": "Mummy · Mum",
     "info": "What a child calls its mother. Still used in Brazil, especially by children; adults mostly say 'mãe'. Papai = Daddy."
   },
+  "mandar#command": {
+    "key": "mandar#command",
+    "kind": "verb",
+    "lemma": "mandar",
+    "gloss": "to give orders · to be in charge",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mandar alone = to give the orders, be the boss: quem manda aqui sou eu (I'm the one in charge here). Mandar em alguém = to boss someone about. Also everyday: mandar = to send, and mandar + infinitive = to have something done.",
+      "ex": [
+        ["Quem manda aqui?","Who's in charge here?"],
+        ["Ela manda e desmanda na casa.","She rules the roost at home."]
+      ]
+    }
+  },
   "mandar#have-done": {
     "key": "mandar#have-done",
     "kind": "verb",

@@ -25,7 +25,8 @@
   ],
   "alcançar": [
     "alcançar#grasp",
-    "alcançar#manage"
+    "alcançar#manage",
+    "alcançar#reach"
   ],
   "amigo": [
     "amigo#friend",
@@ -252,6 +253,7 @@
     "mal#harm"
   ],
   "mandar": [
+    "mandar#command",
     "mandar#have-done",
     "mandar#send"
   ],
