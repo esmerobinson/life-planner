@@ -27,6 +27,13 @@
     "lemma": "sabor",
     "gloss": "flavour"
   },
+  "sabugueiro#elder": {
+    "key": "sabugueiro#elder",
+    "kind": "word",
+    "lemma": "sabugueiro",
+    "gloss": "elder (shrub)",
+    "info": "The elder, a shrub with clusters of small white flowers and dark berries."
+  },
   "sacrificar#sacrifice": {
     "key": "sacrificar#sacrifice",
     "kind": "verb",
@@ -433,6 +440,14 @@
       ]
     }
   },
+  "ser-mister#phrase": {
+    "key": "ser-mister#phrase",
+    "kind": "phrase",
+    "lemma": "é mister",
+    "gloss": "it is necessary",
+    "info": "Mister = need, necessity. É mister + infinitive = one must.",
+    "note": "Old-fashioned. Today: 'é preciso', 'é necessário'."
+  },
   "ser#be": {
     "key": "ser#be",
     "kind": "verb",
@@ -469,6 +484,13 @@
     "lemma": "sereno",
     "gloss": "serene · calm",
     "info": "Calm, peaceful. As a noun, o sereno = the night dew: ficar no sereno = to stay out in the night air."
+  },
+  "sério#serious": {
+    "key": "sério#serious",
+    "kind": "word",
+    "lemma": "sério",
+    "gloss": "serious · straight-faced",
+    "info": "Serious, not laughing; also honest: um homem sério. Sério? = really? Falando sério = seriously."
   },
   "serviço#chore": {
     "key": "serviço#chore",
@@ -589,6 +611,13 @@
     "lemma": "só",
     "gloss": "only · just",
     "info": "Só = only, just: só não lhe dou moça = the only thing I won't give you is a girl. Before a verb or noun it means 'only'; after 'estar' or 'viver' it means 'alone'."
+  },
+  "sob#under": {
+    "key": "sob#under",
+    "kind": "common",
+    "lemma": "sob",
+    "gloss": "under",
+    "info": "Under, beneath (a bit formal): sob pressão = under pressure. For a place, speech says debaixo de: debaixo da mesa."
   },
   "sobre#on": {
     "key": "sobre#on",
@@ -836,5 +865,12 @@
         ["Ele suspira por ela.","He pines for her."]
       ]
     }
+  },
+  "susto#fright": {
+    "key": "susto#fright",
+    "kind": "word",
+    "lemma": "susto",
+    "gloss": "fright · scare",
+    "info": "Levar um susto = to get a fright. Que susto! = you scared me!"
   }
 }

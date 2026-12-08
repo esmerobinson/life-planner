@@ -47,6 +47,13 @@
     "gloss": "great big one · big lump (of a boy)",
     "info": "Tamanho (size) + -ão (big): a great big one. Um tamanhão destes = a great big lad like this. Brazilian speech today: um marmanjo desses."
   },
+  "tamanho#size": {
+    "key": "tamanho#size",
+    "kind": "word",
+    "lemma": "tamanho",
+    "gloss": "size",
+    "info": "Size. Que tamanho você veste? = what size do you wear?"
+  },
   "também#also": {
     "key": "também#also",
     "kind": "common",
@@ -274,6 +281,13 @@
     "gloss": "tender · gentle",
     "info": "Tender, loving: um olhar terno. Superlative terníssimo = most tender. In Brazil, as a noun, terno is also a man's suit (terno e gravata)."
   },
+  "ternura#tenderness": {
+    "key": "ternura#tenderness",
+    "kind": "word",
+    "lemma": "ternura",
+    "gloss": "tenderness",
+    "info": "From terno (tender). Com ternura = tenderly."
+  },
   "terra#ground": {
     "key": "terra#ground",
     "kind": "word",
@@ -497,6 +511,13 @@
         ["Ela trabalha com design.","She works in design."]
       ]
     }
+  },
+  "trabalho#work": {
+    "key": "trabalho#work",
+    "kind": "word",
+    "lemma": "trabalho",
+    "gloss": "work · job · task",
+    "info": "Work, a job. Trabalhos = pieces of work, tasks. Dar trabalho = to be a lot of work."
   },
   "traduzir#translate": {
     "key": "traduzir#translate",

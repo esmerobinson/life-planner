@@ -88,6 +88,13 @@
       "left": "Quatuor survives only as a learned musical term."
     }
   },
+  "que-é-um-desespero#phrase": {
+    "key": "que-é-um-desespero#phrase",
+    "kind": "phrase",
+    "lemma": "que é um desespero",
+    "gloss": "so much it's maddening",
+    "info": "After a verb, 'que é um…' says how much: escrevo que é um desespero = I write so much it's maddening. Compare ela canta que é uma beleza (she sings beautifully)."
+  },
   "que#for": {
     "key": "que#for",
     "kind": "common",
@@ -158,6 +165,14 @@
     "lemma": "queixo",
     "gloss": "chin",
     "info": "Ficar de queixo caído = to be open-mouthed with amazement (literally 'with your chin dropped')."
+  },
+  "quem-dirá#phrase": {
+    "key": "quem-dirá#phrase",
+    "kind": "phrase",
+    "lemma": "quem dirá",
+    "gloss": "who would think · who'd believe",
+    "info": "A surprised question: who would say…?",
+    "note": "Today: 'quem diria' (quem diria que ela tem quatorze anos?)."
   },
   "quem#who": {
     "key": "quem#who",

@@ -284,6 +284,13 @@
     "gloss": "suddenly · all of a sudden",
     "info": "Very common. In Brazilian speech de repente also means 'maybe': de repente a gente vai = maybe we'll go."
   },
+  "de-resto#phrase": {
+    "key": "de-resto#phrase",
+    "kind": "phrase",
+    "lemma": "de resto",
+    "gloss": "for that matter · besides",
+    "info": "A bit literary. In speech: aliás, além disso."
+  },
   "de-sempre#phrase": {
     "key": "de-sempre#phrase",
     "kind": "phrase",
@@ -305,6 +312,13 @@
     "lemma": "de todo",
     "gloss": "fully · entirely · (with não) not quite",
     "info": "Completely; with não, not entirely: não está de todo errado = it's not entirely wrong."
+  },
+  "de-todos-os-diabos#phrase": {
+    "key": "de-todos-os-diabos#phrase",
+    "kind": "phrase",
+    "lemma": "de todos os diabos",
+    "gloss": "a devil of a · tremendous",
+    "info": "Literally 'of all the devils': um barulho de todos os diabos = a devil of a din. Informal."
   },
   "de-um-lado-para-outro#phrase": {
     "key": "de-um-lado-para-outro#phrase",
@@ -532,6 +546,14 @@
     "lemma": "dele = de + ele",
     "gloss": "of him · his",
     "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
+  },
+  "demais#besides": {
+    "key": "demais#besides",
+    "kind": "word",
+    "lemma": "demais",
+    "gloss": "besides · moreover",
+    "info": "At the start of a clause, demais = besides, what's more (literary). Today: além disso. Demais now mostly means 'too much'.",
+    "note": "Today: 'além disso'."
   },
   "demais#the-rest": {
     "key": "demais#the-rest",
@@ -965,6 +987,20 @@
     "gloss": "disuse · lack of use",
     "info": "Cair em desuso = to fall out of use: essa palavra caiu em desuso."
   },
+  "desviar#turn-away": {
+    "key": "desviar#turn-away",
+    "kind": "verb",
+    "lemma": "desviar",
+    "gloss": "to turn away · to turn aside · to divert",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desviar = to turn aside: desviar o olhar / o rosto (look away). Also to swerve, and to divert (desviar dinheiro = to embezzle).",
+      "ex": [
+        ["Ela desviou o olhar.","She looked away."],
+        ["O motorista desviou do buraco.","The driver swerved round the pothole."]
+      ]
+    }
+  },
   "deus#god": {
     "key": "deus#god",
     "kind": "name",
@@ -1046,6 +1082,13 @@
     "gloss": "sixteen",
     "info": "Dez + e + seis. In Portugal it is written dezasseis."
   },
+  "dezessete#seventeen": {
+    "key": "dezessete#seventeen",
+    "kind": "word",
+    "lemma": "dezessete",
+    "gloss": "seventeen",
+    "info": "Brazil spells it dezessete; Portugal writes dezassete."
+  },
   "dia#day": {
     "key": "dia#day",
     "kind": "word",
@@ -1117,6 +1160,13 @@
     "lemma": "discurso",
     "gloss": "speech · words · discourse",
     "info": "A speech, or what someone said: o discurso do presidente. Fazer um discurso = to give a speech."
+  },
+  "disfarçadamente#on-the-sly": {
+    "key": "disfarçadamente#on-the-sly",
+    "kind": "word",
+    "lemma": "disfarçadamente",
+    "gloss": "on the sly · without letting it show",
+    "info": "From disfarçar (to disguise, hide what you are doing) + -mente (= -ly). Disfarça! = act normal!"
   },
   "dispensar#do-without": {
     "key": "dispensar#do-without",
@@ -1473,6 +1523,13 @@
         ["Esse sapato durou anos.","These shoes lasted for years."]
       ]
     }
+  },
+  "duvidoso#doubtful": {
+    "key": "duvidoso#doubtful",
+    "kind": "word",
+    "lemma": "duvidoso",
+    "gloss": "doubtful · questionable",
+    "info": "From dúvida (doubt). Uncertain, or not quite proper: um gesto duvidoso = a questionable gesture."
   },
   "dúzia#dozen": {
     "key": "dúzia#dozen",

@@ -117,6 +117,13 @@
     "gloss": "Pandora (Greek myth)",
     "info": "In Greek myth, Pandora opened a jar (later told as a box) that let out all the evils of the world; only hope stayed inside."
   },
+  "papai#daddy": {
+    "key": "papai#daddy",
+    "kind": "word",
+    "lemma": "papai",
+    "gloss": "Daddy",
+    "info": "What a child calls its father. Still used in Brazil, especially by children; adults mostly say 'pai'. Papai Noel = Father Christmas."
+  },
   "papel#paper": {
     "key": "papel#paper",
     "kind": "word",
@@ -221,6 +228,13 @@
     "kind": "word",
     "lemma": "particular",
     "gloss": "personal · private · peculiar"
+  },
+  "particularmente#especially": {
+    "key": "particularmente#especially",
+    "kind": "word",
+    "lemma": "particularmente",
+    "gloss": "especially · particularly",
+    "info": "Particular + -mente (= -ly). Also 'personally': particularmente, eu prefiro… = personally, I prefer…"
   },
   "partidário#party-man": {
     "key": "partidário#party-man",
@@ -350,6 +364,13 @@
       ]
     }
   },
+  "passarinho#little-bird": {
+    "key": "passarinho#little-bird",
+    "kind": "word",
+    "lemma": "passarinho",
+    "gloss": "little bird · songbird",
+    "info": "Pássaro + -inho. In Brazil the usual word for any small bird. Um passarinho me contou = a little bird told me."
+  },
   "pássaro#bird": {
     "key": "pássaro#bird",
     "kind": "word",
@@ -390,6 +411,13 @@
     "lemma": "pé",
     "gloss": "foot",
     "info": "Foot. A pé = on foot. De pé / em pé = standing. Ao pé de = at the foot of, next to."
+  },
+  "pé#plant": {
+    "key": "pé#plant",
+    "kind": "word",
+    "lemma": "pé (pé de)",
+    "gloss": "(pé de …) a plant · a tree",
+    "info": "In Brazil, pé de + a plant or fruit = a single plant or tree of that kind: pé de manga (a mango tree), pé de alface (a head of lettuce). Very common."
   },
   "peça#piece": {
     "key": "peça#piece",
@@ -694,6 +722,13 @@
         ["Perdoei tudo a ele.","I forgave him everything."]
       ]
     }
+  },
+  "perfil#profile": {
+    "key": "perfil#profile",
+    "kind": "word",
+    "lemma": "perfil",
+    "gloss": "profile",
+    "info": "A face seen from the side; also a social-media profile: o meu perfil no Instagram. Plural perfis."
   },
   "pergunta#question": {
     "key": "pergunta#question",

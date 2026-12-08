@@ -253,6 +253,13 @@
       ]
     }
   },
+  "encantado#enchanted": {
+    "key": "encantado#enchanted",
+    "kind": "word",
+    "lemma": "encantado",
+    "gloss": "enchanted · delighted",
+    "info": "Charmed, delighted: encantado com / de = delighted with. Encantada! = delighted (to meet you)!"
+  },
   "encanto#charm": {
     "key": "encanto#charm",
     "kind": "word",
@@ -489,6 +496,13 @@
         ["Não entendi nada.","I didn't understand a thing."]
       ]
     }
+  },
+  "entrada#entrance": {
+    "key": "entrada#entrance",
+    "kind": "word",
+    "lemma": "entrada",
+    "gloss": "entrance · coming in",
+    "info": "The act of coming in, or the way in. Also a ticket (comprar entrada), a starter on a menu, and a down payment."
   },
   "entrar-a#start": {
     "key": "entrar-a#start",
@@ -955,6 +969,13 @@
     "gloss": "that (near you) · this",
     "info": "Esse, essa = that (near the person you talk to): essa caverna = that cave of yours. In Brazilian speech esse also does the job of este (this)."
   },
+  "essencial#main-thing": {
+    "key": "essencial#main-thing",
+    "kind": "word",
+    "lemma": "essencial",
+    "gloss": "(o essencial) the main thing",
+    "info": "Essential. O essencial = the main thing, what matters most."
+  },
   "essencialmente#essentially": {
     "key": "essencialmente#essentially",
     "kind": "word",
@@ -983,6 +1004,13 @@
         ["Travei na frente de todo mundo.","I froze in front of everyone. (everyday)"]
       ]
     }
+  },
+  "estar-com-vontade-de#phrase": {
+    "key": "estar-com-vontade-de#phrase",
+    "kind": "phrase",
+    "lemma": "estar com vontade de",
+    "gloss": "to feel like · to be longing to",
+    "info": "Very common today: estou com vontade de comer pizza = I feel like pizza. Also ter vontade de."
   },
   "estar-para#phrase": {
     "key": "estar-para#phrase",
@@ -1068,6 +1096,20 @@
     "lemma": "estipêndio",
     "gloss": "pay · stipend",
     "note": "Very formal. Today: 'salário', 'pagamento'."
+  },
+  "estragar#spoil": {
+    "key": "estragar#spoil",
+    "kind": "verb",
+    "lemma": "estragar",
+    "gloss": "to spoil · to ruin · to damage",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (estraguei, estrague).",
+      "use": "Estragar = to spoil, ruin, damage. Of food: to go off (o leite estragou). Estragar a surpresa = to ruin the surprise.",
+      "ex": [
+        ["O leite estragou.","The milk has gone off."],
+        ["Não estraga a surpresa!","Don't spoil the surprise!"]
+      ]
+    }
   },
   "estranho#stranger": {
     "key": "estranho#stranger",

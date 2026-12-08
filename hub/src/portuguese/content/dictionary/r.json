@@ -120,6 +120,13 @@
     "gloss": "rebellion · revolt",
     "info": "A revolt; today often a prison riot (rebelião no presídio)."
   },
+  "reboco#plaster": {
+    "key": "reboco#plaster",
+    "kind": "word",
+    "lemma": "reboco",
+    "gloss": "plaster (on a wall)",
+    "info": "The coat of plaster or render on a wall."
+  },
   "receber#receive": {
     "key": "receber#receive",
     "kind": "verb",
@@ -330,6 +337,13 @@
     "gloss": "relating (to) · about",
     "info": "Relativo a = relating to, about."
   },
+  "relatório#report": {
+    "key": "relatório#report",
+    "kind": "word",
+    "lemma": "relatório",
+    "gloss": "report",
+    "info": "A written report: fazer um relatório."
+  },
   "religioso#religious": {
     "key": "religioso#religious",
     "kind": "word",
@@ -382,6 +396,20 @@
         ["Não repare a bagunça!","Excuse the mess!"]
       ]
     }
+  },
+  "repartição#department": {
+    "key": "repartição#department",
+    "kind": "word",
+    "lemma": "repartição",
+    "gloss": "government office · department",
+    "info": "A section of a government office. Repartição pública = a public office. Pádua is a civil servant."
+  },
+  "repentino#sudden": {
+    "key": "repentino#sudden",
+    "kind": "word",
+    "lemma": "repentino",
+    "gloss": "sudden",
+    "info": "Sudden, unexpected. De repente = suddenly, the everyday word."
   },
   "repetição#repetition": {
     "key": "repetição#repetition",
@@ -613,6 +641,13 @@
         ["Morri de rir.","I died laughing."]
       ]
     }
+  },
+  "riscado#scratches": {
+    "key": "riscado#scratches",
+    "kind": "word",
+    "lemma": "riscado",
+    "gloss": "the scratched lines · what was scratched",
+    "info": "From riscar (to scratch, draw lines). O riscado = the lines already scratched. Brazilian idiom: entender do riscado = to know your stuff."
   },
   "riscar#scratch": {
     "key": "riscar#scratch",

@@ -305,6 +305,13 @@
     "gloss": "hints · half-said things",
     "info": "Things half said, hinted at. Falar por meias palavras = to speak in hints. A saying: a bom entendedor, meia palavra basta = a word to the wise is enough."
   },
+  "meigo#gentle": {
+    "key": "meigo#gentle",
+    "kind": "word",
+    "lemma": "meigo",
+    "gloss": "gentle · sweet · tender",
+    "info": "Gentle and affectionate: um gato meigo, uma voz meiga."
+  },
   "meio#half": {
     "key": "meio#half",
     "kind": "word",

@@ -17016,5 +17016,477 @@
     "lemma": "elas",
     "gloss": "they · them (f. pl.)",
     "info": "Elas = they, for women or feminine things (here, the hands). For a mixed group, eles."
+  },
+  "repentino#sudden": {
+    "kind": "word",
+    "lemma": "repentino",
+    "gloss": "sudden",
+    "info": "Sudden, unexpected. De repente = suddenly, the everyday word."
+  },
+  "vocês#you-all": {
+    "kind": "common",
+    "lemma": "vocês",
+    "gloss": "you (plural)",
+    "info": "The everyday plural 'you' in Brazil, with the 3rd person plural verb: vocês estão, vocês querem. Vós has gone from speech."
+  },
+  "atrapalhado#flustered": {
+    "kind": "word",
+    "lemma": "atrapalhado",
+    "gloss": "flustered · in a muddle",
+    "info": "Confused, flustered, caught out. From atrapalhar = to get in the way, mess up: não atrapalha! = don't get in the way!"
+  },
+  "disfarçadamente#on-the-sly": {
+    "kind": "word",
+    "lemma": "disfarçadamente",
+    "gloss": "on the sly · without letting it show",
+    "info": "From disfarçar (to disguise, hide what you are doing) + -mente (= -ly). Disfarça! = act normal!"
+  },
+  "papai#daddy": {
+    "kind": "word",
+    "lemma": "papai",
+    "gloss": "Daddy",
+    "info": "What a child calls its father. Still used in Brazil, especially by children; adults mostly say 'pai'. Papai Noel = Father Christmas."
+  },
+  "estragar#spoil": {
+    "kind": "verb",
+    "lemma": "estragar",
+    "gloss": "to spoil · to ruin · to damage",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (estraguei, estrague).",
+      "use": "Estragar = to spoil, ruin, damage. Of food: to go off (o leite estragou). Estragar a surpresa = to ruin the surprise.",
+      "ex": [
+        [
+          "O leite estragou.",
+          "The milk has gone off."
+        ],
+        [
+          "Não estraga a surpresa!",
+          "Don't spoil the surprise!"
+        ]
+      ]
+    }
+  },
+  "reboco#plaster": {
+    "kind": "word",
+    "lemma": "reboco",
+    "gloss": "plaster (on a wall)",
+    "info": "The coat of plaster or render on a wall."
+  },
+  "riscado#scratches": {
+    "kind": "word",
+    "lemma": "riscado",
+    "gloss": "the scratched lines · what was scratched",
+    "info": "From riscar (to scratch, draw lines). O riscado = the lines already scratched. Brazilian idiom: entender do riscado = to know your stuff."
+  },
+  "perfil#profile": {
+    "kind": "word",
+    "lemma": "perfil",
+    "gloss": "profile",
+    "info": "A face seen from the side; also a social-media profile: o meu perfil no Instagram. Plural perfis."
+  },
+  "essencial#main-thing": {
+    "kind": "word",
+    "lemma": "essencial",
+    "gloss": "(o essencial) the main thing",
+    "info": "Essential. O essencial = the main thing, what matters most."
+  },
+  "cólera#anger": {
+    "kind": "word",
+    "lemma": "cólera",
+    "gloss": "anger · rage",
+    "info": "Anger, rage (literary). In speech: raiva. Cólera is also the disease cholera."
+  },
+  "meigo#gentle": {
+    "kind": "word",
+    "lemma": "meigo",
+    "gloss": "gentle · sweet · tender",
+    "info": "Gentle and affectionate: um gato meigo, uma voz meiga."
+  },
+  "duvidoso#doubtful": {
+    "kind": "word",
+    "lemma": "duvidoso",
+    "gloss": "doubtful · questionable",
+    "info": "From dúvida (doubt). Uncertain, or not quite proper: um gesto duvidoso = a questionable gesture."
+  },
+  "grosso#stocky": {
+    "kind": "word",
+    "lemma": "grosso",
+    "gloss": "stocky · thick-set",
+    "info": "Of a person's build: stocky, thick-set. Careful: about a person, Brazilian speech today takes grosso to mean rude; for build say 'atarracado' or 'parrudo'."
+  },
+  "abaulado#rounded": {
+    "kind": "word",
+    "lemma": "abaulado",
+    "gloss": "rounded · curved",
+    "info": "Curved like the lid of a trunk (baú). Costas abauladas = a rounded, hunched back."
+  },
+  "pé#plant": {
+    "kind": "word",
+    "lemma": "pé (pé de)",
+    "gloss": "(pé de …) a plant · a tree",
+    "info": "In Brazil, pé de + a plant or fruit = a single plant or tree of that kind: pé de manga (a mango tree), pé de alface (a head of lettuce). Very common."
+  },
+  "sabugueiro#elder": {
+    "kind": "word",
+    "lemma": "sabugueiro",
+    "gloss": "elder (shrub)",
+    "info": "The elder, a shrub with clusters of small white flowers and dark berries."
+  },
+  "ficar#be-located": {
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to be (located) · to stand",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei, fique).",
+      "use": "Ficar = to be, for where a place or thing is: onde fica a estação? (where is the station?). Very common in Brazil for directions and addresses.",
+      "ex": [
+        [
+          "Onde fica o banheiro?",
+          "Where's the bathroom?"
+        ],
+        [
+          "A praia fica a dez minutos daqui.",
+          "The beach is ten minutes from here."
+        ]
+      ]
+    }
+  },
+  "sério#serious": {
+    "kind": "word",
+    "lemma": "sério",
+    "gloss": "serious · straight-faced",
+    "info": "Serious, not laughing; also honest: um homem sério. Sério? = really? Falando sério = seriously."
+  },
+  "convidar#invite": {
+    "kind": "verb",
+    "lemma": "convidar",
+    "gloss": "to invite",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Convidar alguém para / a = to invite someone to: me convidou pro aniversário. Convite = an invitation.",
+      "ex": [
+        [
+          "Ela me convidou pra festa.",
+          "She invited me to the party."
+        ],
+        [
+          "Vou convidar todo mundo.",
+          "I'm going to invite everyone."
+        ]
+      ]
+    }
+  },
+  "jogo#game": {
+    "kind": "word",
+    "lemma": "jogo",
+    "gloss": "game · match",
+    "info": "A game; in sport, a match: o jogo do Flamengo. Plural jogos (the o sounds open)."
+  },
+  "susto#fright": {
+    "kind": "word",
+    "lemma": "susto",
+    "gloss": "fright · scare",
+    "info": "Levar um susto = to get a fright. Que susto! = you scared me!"
+  },
+  "naturalmente#naturally": {
+    "kind": "word",
+    "lemma": "naturalmente",
+    "gloss": "naturally · by nature · in a natural way",
+    "info": "Natural + -mente (= -ly): by its nature, without effort. Also 'of course': naturalmente!"
+  },
+  "sob#under": {
+    "kind": "common",
+    "lemma": "sob",
+    "gloss": "under",
+    "info": "Under, beneath (a bit formal): sob pressão = under pressure. For a place, speech says debaixo de: debaixo da mesa."
+  },
+  "entrada#entrance": {
+    "kind": "word",
+    "lemma": "entrada",
+    "gloss": "entrance · coming in",
+    "info": "The act of coming in, or the way in. Also a ticket (comprar entrada), a starter on a menu, and a down payment."
+  },
+  "capaz#able": {
+    "kind": "word",
+    "lemma": "capaz",
+    "gloss": "able · capable",
+    "info": "Capaz de = able to. In Brazilian speech also 'likely': é capaz de chover = it might rain. Plural capazes."
+  },
+  "legitimar#justify": {
+    "kind": "verb",
+    "lemma": "legitimar",
+    "gloss": "to make legitimate · to bear out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Legitimar = to make lawful or legitimate, to justify. Formal; here, to make Capitu's answer look true.",
+      "ex": [
+        [
+          "O voto legitima o governo.",
+          "The vote makes the government legitimate."
+        ],
+        [
+          "Nada legitima a violência.",
+          "Nothing justifies violence."
+        ]
+      ]
+    }
+  },
+  "desviar#turn-away": {
+    "kind": "verb",
+    "lemma": "desviar",
+    "gloss": "to turn away · to turn aside · to divert",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desviar = to turn aside: desviar o olhar / o rosto (look away). Also to swerve, and to divert (desviar dinheiro = to embezzle).",
+      "ex": [
+        [
+          "Ela desviou o olhar.",
+          "She looked away."
+        ],
+        [
+          "O motorista desviou do buraco.",
+          "The driver swerved round the pothole."
+        ]
+      ]
+    }
+  },
+  "cedo#early": {
+    "kind": "word",
+    "lemma": "cedo",
+    "gloss": "early · soon",
+    "info": "Early: acordar cedo (wake up early). Mais cedo ou mais tarde = sooner or later."
+  },
+  "artificialmente#artificially": {
+    "kind": "word",
+    "lemma": "artificialmente",
+    "gloss": "artificially · by effort",
+    "info": "Artificial + -mente (= -ly): not by nature, by art or effort."
+  },
+  "encantado#enchanted": {
+    "kind": "word",
+    "lemma": "encantado",
+    "gloss": "enchanted · delighted",
+    "info": "Charmed, delighted: encantado com / de = delighted with. Encantada! = delighted (to meet you)!"
+  },
+  "ternura#tenderness": {
+    "kind": "word",
+    "lemma": "ternura",
+    "gloss": "tenderness",
+    "info": "From terno (tender). Com ternura = tenderly."
+  },
+  "dezessete#seventeen": {
+    "kind": "word",
+    "lemma": "dezessete",
+    "gloss": "seventeen",
+    "info": "Brazil spells it dezessete; Portugal writes dezassete."
+  },
+  "bom#well": {
+    "kind": "word",
+    "lemma": "bom (estar bom)",
+    "gloss": "(estar bom / boa) well · in good health",
+    "info": "With estar, bom / boa = well, in good health: está boa? = is she well? Tudo bom? = all well?"
+  },
+  "trabalho#work": {
+    "kind": "word",
+    "lemma": "trabalho",
+    "gloss": "work · job · task",
+    "info": "Work, a job. Trabalhos = pieces of work, tasks. Dar trabalho = to be a lot of work."
+  },
+  "repartição#department": {
+    "kind": "word",
+    "lemma": "repartição",
+    "gloss": "government office · department",
+    "info": "A section of a government office. Repartição pública = a public office. Pádua is a civil servant."
+  },
+  "relatório#report": {
+    "kind": "word",
+    "lemma": "relatório",
+    "gloss": "report",
+    "info": "A written report: fazer um relatório."
+  },
+  "gaturamo#euphonia": {
+    "kind": "word",
+    "lemma": "gaturamo",
+    "gloss": "euphonia (a small songbird)",
+    "info": "Several small songbirds common in Brazil, also called tem-tem. In English, euphonias; long kept as cage birds for their song."
+  },
+  "gaiola#cage": {
+    "kind": "word",
+    "lemma": "gaiola",
+    "gloss": "cage · birdcage",
+    "info": "A cage, especially for birds."
+  },
+  "facilmente#easily": {
+    "kind": "word",
+    "lemma": "facilmente",
+    "gloss": "easily",
+    "info": "Fácil + -mente (= -ly). In speech also 'fácil': dá pra ver fácil."
+  },
+  "demais#besides": {
+    "kind": "word",
+    "lemma": "demais",
+    "gloss": "besides · moreover",
+    "info": "At the start of a clause, demais = besides, what's more (literary). Today: além disso. Demais now mostly means 'too much'.",
+    "note": "Today: 'além disso'."
+  },
+  "particularmente#especially": {
+    "kind": "word",
+    "lemma": "particularmente",
+    "gloss": "especially · particularly",
+    "info": "Particular + -mente (= -ly). Also 'personally': particularmente, eu prefiro… = personally, I prefer…"
+  },
+  "passarinho#little-bird": {
+    "kind": "word",
+    "lemma": "passarinho",
+    "gloss": "little bird · songbird",
+    "info": "Pássaro + -inho. In Brazil the usual word for any small bird. Um passarinho me contou = a little bird told me."
+  },
+  "vário#various": {
+    "kind": "word",
+    "lemma": "vário",
+    "gloss": "various · of many kinds",
+    "info": "De vária espécie = of various kinds. Today usually plural: vários = several (vários dias)."
+  },
+  "cor#colour": {
+    "kind": "word",
+    "lemma": "cor",
+    "gloss": "colour",
+    "info": "Plural cores. De que cor? = what colour?"
+  },
+  "tamanho#size": {
+    "kind": "word",
+    "lemma": "tamanho",
+    "gloss": "size",
+    "info": "Size. Que tamanho você veste? = what size do you wear?"
+  },
+  "área#courtyard": {
+    "kind": "word",
+    "lemma": "área",
+    "gloss": "courtyard · open space · area",
+    "info": "In an old house, the open courtyard inside. Today área = area; in a Brazilian flat, área de serviço = the laundry area."
+  },
+  "cercar#surround": {
+    "kind": "verb",
+    "lemma": "cercar",
+    "gloss": "to surround · to fence in",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (cerquei).",
+      "use": "Cercar = to surround, enclose, fence in. Cercado de = surrounded by: cercado de amigos.",
+      "ex": [
+        [
+          "A casa é cercada de árvores.",
+          "The house is surrounded by trees."
+        ],
+        [
+          "Os fãs cercaram o carro.",
+          "The fans surrounded the car."
+        ]
+      ]
+    }
+  },
+  "canário#canary": {
+    "kind": "word",
+    "lemma": "canário",
+    "gloss": "canary",
+    "info": "A small yellow songbird kept in cages."
+  },
+  "barulho#noise": {
+    "kind": "word",
+    "lemma": "barulho",
+    "gloss": "noise · din",
+    "info": "Fazer barulho = to make noise. Que barulho! = what a racket!"
+  },
+  "amador#fancier": {
+    "kind": "word",
+    "lemma": "amador",
+    "gloss": "enthusiast · fancier · amateur",
+    "info": "From amar (to love): someone who loves a hobby, here a bird fancier. Today mostly 'amateur': teatro amador."
+  },
+  "armar#set": {
+    "kind": "verb",
+    "lemma": "armar",
+    "gloss": "to set (a trap) · to set up · to arm",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Armar = to set up: armar uma armadilha (set a trap), armar a barraca (pitch the tent). Brazilian slang: armar um barraco = to make a scene.",
+      "ex": [
+        [
+          "Armamos a barraca perto do rio.",
+          "We pitched the tent near the river."
+        ],
+        [
+          "Ela armou o maior barraco.",
+          "She made a huge scene."
+        ]
+      ]
+    }
+  },
+  "alçapão#bird-trap": {
+    "kind": "word",
+    "lemma": "alçapão",
+    "gloss": "bird trap · trapdoor",
+    "info": "A trap for catching birds; also a trapdoor in a floor. Plural alçapões."
+  },
+  "jogar-o-siso#phrase": {
+    "kind": "phrase",
+    "lemma": "jogar o siso",
+    "gloss": "to play the staring game (whoever laughs first loses)",
+    "info": "Siso = good sense, a serious face (also dente do siso = wisdom tooth). From the chapter, the game is to look at each other with a straight face: whoever laughs first loses."
+  },
+  "de-resto#phrase": {
+    "kind": "phrase",
+    "lemma": "de resto",
+    "gloss": "for that matter · besides",
+    "info": "A bit literary. In speech: aliás, além disso."
+  },
+  "lá-em-casa#phrase": {
+    "kind": "phrase",
+    "lemma": "lá em casa",
+    "gloss": "at our house · at home",
+    "info": "Very common in Brazil for 'at my (our) home': lá em casa a gente almoça cedo."
+  },
+  "nem-assim#phrase": {
+    "kind": "phrase",
+    "lemma": "nem assim",
+    "gloss": "not even then · not even so",
+    "info": "Nem = not even; assim = like that. Mesmo assim = even so."
+  },
+  "ser-mister#phrase": {
+    "kind": "phrase",
+    "lemma": "é mister",
+    "gloss": "it is necessary",
+    "info": "Mister = need, necessity. É mister + infinitive = one must.",
+    "note": "Old-fashioned. Today: 'é preciso', 'é necessário'."
+  },
+  "quem-dirá#phrase": {
+    "kind": "phrase",
+    "lemma": "quem dirá",
+    "gloss": "who would think · who'd believe",
+    "info": "A surprised question: who would say…?",
+    "note": "Today: 'quem diria' (quem diria que ela tem quatorze anos?)."
+  },
+  "estar-com-vontade-de#phrase": {
+    "kind": "phrase",
+    "lemma": "estar com vontade de",
+    "gloss": "to feel like · to be longing to",
+    "info": "Very common today: estou com vontade de comer pizza = I feel like pizza. Also ter vontade de."
+  },
+  "que-é-um-desespero#phrase": {
+    "kind": "phrase",
+    "lemma": "que é um desespero",
+    "gloss": "so much it's maddening",
+    "info": "After a verb, 'que é um…' says how much: escrevo que é um desespero = I write so much it's maddening. Compare ela canta que é uma beleza (she sings beautifully)."
+  },
+  "agora-mesmo#phrase": {
+    "kind": "phrase",
+    "lemma": "agora mesmo",
+    "gloss": "right now · just now",
+    "info": "Mesmo stresses agora: this very moment. Very common: faço agora mesmo = I'll do it right now."
+  },
+  "de-todos-os-diabos#phrase": {
+    "kind": "phrase",
+    "lemma": "de todos os diabos",
+    "gloss": "a devil of a · tremendous",
+    "info": "Literally 'of all the devils': um barulho de todos os diabos = a devil of a din. Informal."
   }
 }

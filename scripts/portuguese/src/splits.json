@@ -51,6 +51,10 @@
     "bilhete#note",
     "bilhete#ticket"
   ],
+  "bom": [
+    "bom#good",
+    "bom#well"
+  ],
   "casar": [
     "casar#marry",
     "casar#match"
@@ -93,6 +97,10 @@
   "deixar": [
     "deixar#leave",
     "deixar#stop-doing"
+  ],
+  "demais": [
+    "demais#besides",
+    "demais#the-rest"
   ],
   "descobrir": [
     "descobrir#discover",
@@ -142,6 +150,7 @@
     "fazer#turn"
   ],
   "ficar": [
+    "ficar#be-located",
     "ficar#become",
     "ficar#stay"
   ],
@@ -164,6 +173,10 @@
   "grande": [
     "grande#great",
     "grande#large"
+  ],
+  "grosso": [
+    "grosso#stocky",
+    "grosso#thick"
   ],
   "haver": [
     "haver#ago",
@@ -209,6 +222,10 @@
   "muito": [
     "muito#many",
     "muito#very"
+  ],
+  "naturalmente": [
+    "naturalmente#naturally",
+    "naturalmente#no-doubt"
   ],
   "nos": [
     "nos#in-the",
@@ -269,6 +286,10 @@
   "próprio": [
     "próprio#own",
     "próprio#self"
+  ],
+  "pé": [
+    "pé#foot",
+    "pé#plant"
   ],
   "que": [
     "que#for",

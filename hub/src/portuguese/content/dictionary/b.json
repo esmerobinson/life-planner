@@ -82,6 +82,13 @@
     "gloss": "baritone",
     "info": "The male voice between tenor and bass."
   },
+  "barulho#noise": {
+    "key": "barulho#noise",
+    "kind": "word",
+    "lemma": "barulho",
+    "gloss": "noise · din",
+    "info": "Fazer barulho = to make noise. Que barulho! = what a racket!"
+  },
   "bastante#quite-a-few": {
     "key": "bastante#quite-a-few",
     "kind": "word",
@@ -289,6 +296,13 @@
     "lemma": "bom",
     "gloss": "good · kind",
     "info": "Bom, boa, bons, boas. Boa criatura = a good soul, a kind person. Bom dia = good morning; tudo bom? = how's it going?"
+  },
+  "bom#well": {
+    "key": "bom#well",
+    "kind": "word",
+    "lemma": "bom (estar bom)",
+    "gloss": "(estar bom / boa) well · in good health",
+    "info": "With estar, bom / boa = well, in good health: está boa? = is she well? Tudo bom? = all well?"
   },
   "bondade#goodness": {
     "key": "bondade#goodness",

@@ -6,6 +6,13 @@
     "gloss": "Gabriel (the archangel)",
     "info": "The archangel Gabriel; also a common name."
   },
+  "gaiola#cage": {
+    "key": "gaiola#cage",
+    "kind": "word",
+    "lemma": "gaiola",
+    "gloss": "cage · birdcage",
+    "info": "A cage, especially for birds."
+  },
   "gamão#backgammon": {
     "key": "gamão#backgammon",
     "kind": "word",
@@ -40,6 +47,13 @@
         ["Não gaste seu tempo com isso.","Don't waste your time on that."]
       ]
     }
+  },
+  "gaturamo#euphonia": {
+    "key": "gaturamo#euphonia",
+    "kind": "word",
+    "lemma": "gaturamo",
+    "gloss": "euphonia (a small songbird)",
+    "info": "Several small songbirds common in Brazil, also called tem-tem. In English, euphonias; long kept as cage birds for their song."
   },
   "gênero#kind": {
     "key": "gênero#kind",
@@ -227,6 +241,13 @@
         ["Ela gritou de medo.","She screamed in fear."]
       ]
     }
+  },
+  "grosso#stocky": {
+    "key": "grosso#stocky",
+    "kind": "word",
+    "lemma": "grosso",
+    "gloss": "stocky · thick-set",
+    "info": "Of a person's build: stocky, thick-set. Careful: about a person, Brazilian speech today takes grosso to mean rude; for build say 'atarracado' or 'parrudo'."
   },
   "grosso#thick": {
     "key": "grosso#thick",

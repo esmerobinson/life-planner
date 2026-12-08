@@ -116,6 +116,13 @@
       ]
     }
   },
+  "vário#various": {
+    "key": "vário#various",
+    "kind": "word",
+    "lemma": "vário",
+    "gloss": "various · of many kinds",
+    "info": "De vária espécie = of various kinds. Today usually plural: vários = several (vários dias)."
+  },
   "velhice#old-age": {
     "key": "velhice#old-age",
     "kind": "word",
@@ -465,6 +472,13 @@
     "lemma": "você",
     "gloss": "you",
     "info": "The everyday 'you' in Brazil, with the 3rd person verb: você vai. In 1899 it was friendly and familiar; to be polite you said o senhor / a senhora."
+  },
+  "vocês#you-all": {
+    "key": "vocês#you-all",
+    "kind": "common",
+    "lemma": "vocês",
+    "gloss": "you (plural)",
+    "info": "The everyday plural 'you' in Brazil, with the 3rd person plural verb: vocês estão, vocês querem. Vós has gone from speech."
   },
   "volta#turn": {
     "key": "volta#turn",
