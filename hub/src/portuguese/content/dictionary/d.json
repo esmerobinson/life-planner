@@ -129,6 +129,13 @@
     "gloss": "to take a step",
     "info": "Dar (to give) + um passo: Portuguese 'gives' a step where English 'takes' one. Also figuratively: um grande passo = a big step."
   },
+  "dar-um-pulo#phrase": {
+    "key": "dar-um-pulo#phrase",
+    "kind": "phrase",
+    "lemma": "dar um pulo",
+    "gloss": "to give a leap · to jump",
+    "info": "Pulo = a jump. Dar um pulo = to jump; in Brazilian speech also 'to pop over': dou um pulo aí mais tarde (I'll pop round later)."
+  },
   "dar#come-across": {
     "key": "dar#come-across",
     "kind": "verb",
@@ -824,6 +831,20 @@
     "gloss": "desperately",
     "info": "From desesperado (desperate) + -mente (= -ly)."
   },
+  "desfitar#look-away": {
+    "key": "desfitar#look-away",
+    "kind": "verb",
+    "lemma": "desfitar",
+    "gloss": "to look away · to take your eyes off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desfitar = to stop gazing, look away (des- = un- + fitar). Rare and literary; in speech: desviar o olhar (to look away).",
+      "ex": [
+        ["Os olhos fitavam-se e desfitavam-se.","Their eyes met and looked away. (literary)"],
+        ["Ela desviou o olhar.","She looked away. (everyday)"]
+      ]
+    }
+  },
   "desgosto#sorrow": {
     "key": "desgosto#sorrow",
     "kind": "word",
@@ -951,6 +972,13 @@
     "gloss": "God",
     "info": "Deus é que sabe = only God knows. Graças a Deus = thank God. Meu Deus! = my God!"
   },
+  "devagar#slowly": {
+    "key": "devagar#slowly",
+    "kind": "word",
+    "lemma": "devagar",
+    "gloss": "slowly",
+    "info": "Very common: fala devagar, por favor (speak slowly, please). Devagarinho = nice and slowly."
+  },
   "dever#duty": {
     "key": "dever#duty",
     "kind": "word",
@@ -1023,6 +1051,13 @@
     "kind": "word",
     "lemma": "dia",
     "gloss": "day"
+  },
+  "diante#in-front": {
+    "key": "diante#in-front",
+    "kind": "common",
+    "lemma": "diante",
+    "gloss": "(diante de) in front of · before",
+    "info": "Diante de = in front of, before (a bit formal): diante dela = before her. Em diante = from then on: de hoje em diante (from today on). In speech: na frente de."
   },
   "dicionário#dictionary": {
     "key": "dicionário#dictionary",
@@ -1122,6 +1157,20 @@
       "ex": [
         ["A polícia dispersou a multidão.","The police dispersed the crowd."],
         ["Me disperso muito fácil.","I get distracted very easily."]
+      ]
+    }
+  },
+  "dispor#arrange": {
+    "key": "dispor#arrange",
+    "kind": "verb",
+    "lemma": "dispor",
+    "gloss": "to arrange · to set out · (dispor de) to have available",
+    "verb": {
+      "form": "Irregular, like pôr: disponho, dispõe; past dispus, dispôs; past participle disposto.",
+      "use": "Dispor = to arrange, set out in order. Dispor de = to have at your disposal: disponho de pouco tempo. Disposto (adjective) = willing, or full of energy: estou disposta hoje!",
+      "ex": [
+        ["Dispôs as cadeiras em círculo.","She set the chairs out in a circle."],
+        ["Estou disposto a ajudar.","I'm willing to help."]
       ]
     }
   },

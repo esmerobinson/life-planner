@@ -183,6 +183,20 @@
     "gloss": "sea",
     "info": "The sea. Viagem de mar = sea voyage. Frente para o mar = facing the sea."
   },
+  "marcar#note": {
+    "key": "marcar#note",
+    "kind": "verb",
+    "lemma": "marcar",
+    "gloss": "to note · to mark · (today) to arrange",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (marquei).",
+      "use": "Marcar = to mark, note down: marcar a hora. Very common today for arranging: marcar um encontro (arrange to meet), marcar consulta (book an appointment). Marcar bobeira = to slip up (slang).",
+      "ex": [
+        ["Vamos marcar um café?","Shall we arrange a coffee?"],
+        ["Marquei a data no calendário.","I marked the date on the calendar."]
+      ]
+    }
+  },
   "marcolini#marcolini": {
     "key": "marcolini#marcolini",
     "kind": "name",
@@ -480,6 +494,13 @@
     "gloss": "mercy",
     "info": "Mercy, compassion. The Santa Casa de Misericórdia hospitals are named after it."
   },
+  "missa-nova#phrase": {
+    "key": "missa-nova#phrase",
+    "kind": "phrase",
+    "lemma": "missa nova",
+    "gloss": "a new priest's first mass",
+    "info": "Not just 'a new mass': the first mass a newly ordained priest celebrates."
+  },
   "missa#mass": {
     "key": "missa#mass",
     "kind": "word",
@@ -690,6 +711,20 @@
     "lemma": "motivo",
     "gloss": "reason · motive"
   },
+  "mover#move": {
+    "key": "mover#move",
+    "kind": "verb",
+    "lemma": "mover",
+    "gloss": "to move",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Mover = to move (something); mover-se = to move yourself. In speech mexer is more usual: não se mexe! (don't move!).",
+      "ex": [
+        ["Não consigo mover o braço.","I can't move my arm."],
+        ["Não se mexe!","Don't move! (everyday)"]
+      ]
+    }
+  },
   "movimento#movement": {
     "key": "movimento#movement",
     "kind": "word",
@@ -737,6 +772,13 @@
     "lemma": "muito (adverb)",
     "gloss": "very · a lot",
     "info": "Before an adjective or after a verb it never changes: muito bonitos (very pretty), estudou muito (he studied a lot)."
+  },
+  "mulher#woman": {
+    "key": "mulher#woman",
+    "kind": "word",
+    "lemma": "mulher",
+    "gloss": "woman",
+    "info": "Plural mulheres. Mulher also means 'wife': a minha mulher = my wife."
   },
   "mulheres-patuscas-de-windsor#phrase": {
     "key": "mulheres-patuscas-de-windsor#phrase",

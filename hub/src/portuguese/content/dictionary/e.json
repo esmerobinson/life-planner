@@ -63,6 +63,13 @@
     "gloss": "she · it (f.)",
     "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
   },
+  "elas#they": {
+    "key": "elas#they",
+    "kind": "common",
+    "lemma": "elas",
+    "gloss": "they · them (f. pl.)",
+    "info": "Elas = they, for women or feminine things (here, the hands). For a mixed group, eles."
+  },
   "ele#he": {
     "key": "ele#he",
     "kind": "common",
@@ -595,6 +602,13 @@
       ]
     }
   },
+  "epístola#epistle": {
+    "key": "epístola#epistle",
+    "kind": "word",
+    "lemma": "epístola",
+    "gloss": "Epistle (reading at mass)",
+    "info": "A letter of the Apostles in the New Testament, read at mass. In the old mass the Epistle was read on one side of the altar and the Gospel on the other."
+  },
   "equitação#riding": {
     "key": "equitação#riding",
     "kind": "word",
@@ -615,6 +629,13 @@
         ["Levanta a mão!","Raise your hand! (everyday)"]
       ]
     }
+  },
+  "erro#mistake": {
+    "key": "erro#mistake",
+    "kind": "word",
+    "lemma": "erro",
+    "gloss": "mistake · error",
+    "info": "Erro de ortografia = spelling mistake. Cometer um erro = to make a mistake."
   },
   "esburacar#make-holes": {
     "key": "esburacar#make-holes",
@@ -913,6 +934,13 @@
       "left": "The thing-as-subject pattern (esqueceu-me) survives in Portugal and formal writing: 'esqueceu-me o nome dele' (his name escapes me)."
     }
   },
+  "esquecido#forgotten": {
+    "key": "esquecido#forgotten",
+    "kind": "word",
+    "lemma": "esquecido",
+    "gloss": "forgotten · forgetful",
+    "info": "The past participle of esquecer used as an adjective: forgotten, or forgetful (sou muito esquecida = I'm very forgetful). De esquecidas = from forgetting (about it)."
+  },
   "esquerda#left": {
     "key": "esquerda#left",
     "kind": "word",
@@ -1013,6 +1041,13 @@
       ]
     }
   },
+  "estilo#style": {
+    "key": "estilo#style",
+    "kind": "word",
+    "lemma": "estilo",
+    "gloss": "style",
+    "info": "The way something is written or done. Ter estilo = to be stylish."
+  },
   "estima#esteem": {
     "key": "estima#esteem",
     "kind": "word",
@@ -1069,6 +1104,13 @@
     "gloss": "stirrup",
     "info": "The metal loop for the rider's foot. Also the step of a carriage or old tram."
   },
+  "estudante#student": {
+    "key": "estudante#student",
+    "kind": "word",
+    "lemma": "estudante",
+    "gloss": "student",
+    "info": "The same for a man or a woman: o / a estudante."
+  },
   "estudar#study": {
     "key": "estudar#study",
     "kind": "verb",
@@ -1115,6 +1157,13 @@
     "kind": "name",
     "lemma": "Europa",
     "gloss": "Europe"
+  },
+  "evangelho#gospel": {
+    "key": "evangelho#gospel",
+    "kind": "word",
+    "lemma": "evangelho",
+    "gloss": "Gospel",
+    "info": "One of the four books of Jesus's life, read at mass. Evangélico = evangelical."
   },
   "evidente#obvious": {
     "key": "evidente#obvious",

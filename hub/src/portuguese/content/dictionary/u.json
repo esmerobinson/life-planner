@@ -20,6 +20,13 @@
     "gloss": "one or two · the odd one",
     "info": "A few, one here and there: um ou outro erro = the odd mistake."
   },
+  "um-para-o-outro#phrase": {
+    "key": "um-para-o-outro#phrase",
+    "kind": "phrase",
+    "lemma": "um para o outro",
+    "gloss": "at each other · to each other",
+    "info": "Each other, for two people: olhar um para o outro = to look at each other. With two women: uma para a outra. Feitos um para o outro = made for each other."
+  },
   "um-tanto#phrase": {
     "key": "um-tanto#phrase",
     "kind": "phrase",
@@ -80,6 +87,27 @@
     "lemma": "unido",
     "gloss": "close together · united",
     "info": "Unido = joined, close. Unidinhos = unidos + -inho: snugly close, inseparable. A família é muito unida = the family is very close."
+  },
+  "unir#join": {
+    "key": "unir#join",
+    "kind": "verb",
+    "lemma": "unir",
+    "gloss": "to join · to unite",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Unir = to join together, unite: a música nos une. Unir-se = to join forces, come together.",
+      "ex": [
+        ["A tragédia uniu a família.","The tragedy brought the family together."],
+        ["Vamos unir forças.","Let's join forces."]
+      ]
+    }
+  },
+  "uns-pelos-outros#phrase": {
+    "key": "uns-pelos-outros#phrase",
+    "kind": "phrase",
+    "lemma": "uns pelos outros",
+    "gloss": "into one another",
+    "info": "Uns… outros = one another, each other. Meter-se uns pelos outros = to plunge into one another. Compare 'uns aos outros' = to each other."
   },
   "uns#some": {
     "key": "uns#some",

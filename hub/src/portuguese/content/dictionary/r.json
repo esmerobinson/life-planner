@@ -80,6 +80,20 @@
     "gloss": "flat · shallow · low",
     "info": "Flat, low: sapato raso (flat shoe). Also shallow: água rasa."
   },
+  "raspar#scrape": {
+    "key": "raspar#scrape",
+    "kind": "verb",
+    "lemma": "raspar",
+    "gloss": "to scrape · to scratch off · to shave",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Raspar = to scrape, scratch off: raspar a tinta (scrape off the paint). Raspar a cabeça = to shave your head. Raspadinha = a scratch card.",
+      "ex": [
+        ["Raspa a panela antes de lavar.","Scrape the pan before you wash it."],
+        ["Ele raspou a cabeça.","He shaved his head."]
+      ]
+    }
+  },
   "razão#reason": {
     "key": "razão#reason",
     "kind": "word",

@@ -43,6 +43,7 @@
     "antigo#former"
   ],
   "as": [
+    "as#that-which",
     "as#the",
     "as#them"
   ],
@@ -301,12 +302,17 @@
     "tartaruga#tortoiseshell"
   ],
   "ter": [
+    "ter#consider",
     "ter#have",
     "ter#hold-back"
   ],
   "tomar": [
     "tomar#hold",
     "tomar#take-on"
+  ],
+  "vagar": [
+    "vagar#slowness",
+    "vagar#wander"
   ],
   "vender": [
     "vender#pass-off",

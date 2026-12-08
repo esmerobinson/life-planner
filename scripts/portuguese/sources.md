@@ -150,3 +150,6 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `taramela#latch` | *Taramela* = "peça de madeira que gira em torno de um prego para fechar portas". | Priberam Dicionário, *taramela* (senses 1–2). |
 | `curar#tend` | *Curar* = "ter atenção ou cuidados com" (= cuidar, tratar). | Priberam Dicionário, *curar* (sense 4). |
 | `gesto#face`, `rumor#noise` † | Old senses *gesto* = face, expression; *rumor* = low noise. | Not checked in a dictionary; meaning from context and older usage. |
+| `curial#proper` | *Curial* = "da cúria"; fig. "próprio, conveniente, conforme ao uso forense". | Priberam Dicionário, *curial* (senses 1, 3). |
+| `missa-nova#phrase` | *Missa nova* = "a primeira que o padre celebra". | Priberam Dicionário, *missa* (locução *missa nova*). |
+| `face#cheek`, `católico#catholic`, `epístola#epistle` † | *Face* = cheek in older usage; *católico* = universal (Greek *katholikos*); Epistle and Gospel read on opposite sides of the altar in the old Roman rite. | General knowledge; not checked in a dictionary. |

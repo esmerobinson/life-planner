@@ -6,6 +6,13 @@
     "gloss": "there (over there)",
     "info": "Lá = there, away from both of us. Vai lá = go on, go there."
   },
+  "lábio#lip": {
+    "key": "lábio#lip",
+    "kind": "word",
+    "lemma": "lábio",
+    "gloss": "lip",
+    "info": "Plural lábios. In speech also 'boca': um beijo na boca."
+  },
   "lacuna#gap": {
     "key": "lacuna#gap",
     "kind": "word",
@@ -62,6 +69,20 @@
     "gloss": "wash-house · washing place",
     "info": "Where clothes were washed by hand.",
     "note": "Today: 'tanque' or 'área de serviço'."
+  },
+  "lavar#wash": {
+    "key": "lavar#wash",
+    "kind": "verb",
+    "lemma": "lavar",
+    "gloss": "to wash · to wash away",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Lavar = to wash: lavar a louça (do the dishes), lavar as mãos. Lavar a alma = to feel cleansed, relieved (Brazil, informal).",
+      "ex": [
+        ["Vou lavar a louça.","I'll do the dishes."],
+        ["Esse gol lavou a alma.","That goal made it all worthwhile."]
+      ]
+    }
   },
   "lazer#leisure": {
     "key": "lazer#leisure",
@@ -266,6 +287,13 @@
     "lemma": "ligeiro",
     "gloss": "light · swift",
     "note": "Ele é ligeiro = he's quick / sharp; vai ligeiro! = be quick!"
+  },
+  "limpeza#cleanness": {
+    "key": "limpeza#cleanness",
+    "kind": "word",
+    "lemma": "limpeza",
+    "gloss": "cleanness · purity · cleaning",
+    "info": "From limpo (clean). A limpeza da intenção = the purity of the intention. Fazer a limpeza = to do the cleaning."
   },
   "lindo#beautiful": {
     "key": "lindo#beautiful",
