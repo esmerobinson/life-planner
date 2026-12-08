@@ -255,6 +255,13 @@
     "gloss": "nerve",
     "info": "A nerve. Estar uma pilha de nervos = to be a bundle of nerves. Nervoso = nervous, or (Brazil) angry: fiquei nervosa!"
   },
+  "nessa#in-that": {
+    "key": "nessa#in-that",
+    "kind": "common",
+    "lemma": "nessa = em + essa",
+    "gloss": "in that · on that (f.)",
+    "info": "Em + essa joined. Nessa ocasião = on that occasion. Also nesse, nesses, nessas. Speech: nessa hora = at that moment."
+  },
   "nesta#in-this": {
     "key": "nesta#in-this",
     "kind": "common",
@@ -319,6 +326,13 @@
     "kind": "word",
     "lemma": "nome",
     "gloss": "name"
+  },
+  "norte#north": {
+    "key": "norte#north",
+    "kind": "word",
+    "lemma": "norte",
+    "gloss": "north · (o Norte) the North",
+    "info": "O Norte = the north of Brazil. In 1899 'o Norte' covered the whole north and northeast; today the Norte (Amazon states) and the Nordeste (northeast) are separate regions."
   },
   "nos#in-the": {
     "key": "nos#in-the",

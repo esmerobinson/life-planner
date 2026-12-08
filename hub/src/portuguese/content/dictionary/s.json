@@ -69,6 +69,22 @@
     "gloss": "sacristan · altar server",
     "info": "The man who looks after the sacristy (the room for the priest's robes and vessels) and helps the priest at mass."
   },
+  "sair#come-up": {
+    "key": "sair#come-up",
+    "kind": "verb",
+    "lemma": "sair",
+    "gloss": "to come up · to be won (a prize)",
+    "info": "Of a lottery prize: to come up for someone. The person who wins is 'lhe' (to him), and the prize is the subject.",
+    "verb": {
+      "form": "Irregular: saio, sai, saímos, saem; past saí, saiu.",
+      "use": "Sair usually means 'to go out', but a prize or a result 'sai' when it comes up: saiu o resultado (the result came out), o prêmio saiu para Recife (the prize went to someone in Recife). For the person, Brazilians say 'ganhar na loteria'.",
+      "ex": [
+        ["O prêmio saiu para um apostador de São Paulo.","The prize went to a player in São Paulo."],
+        ["Já saiu o resultado da prova?","Are the exam results out yet?"],
+        ["Ele ganhou na loteria.","He won the lottery."]
+      ]
+    }
+  },
   "sair#leave": {
     "key": "sair#leave",
     "kind": "verb",
@@ -103,6 +119,20 @@
     "lemma": "saldo",
     "gloss": "remains · balance · what is left",
     "info": "The balance of an account (o saldo da conta), what is left over. 'Os saldos da juventude' = what was left of her youth. Saldo positivo = a good outcome."
+  },
+  "salvar#save": {
+    "key": "salvar#save",
+    "kind": "verb",
+    "lemma": "salvar",
+    "gloss": "to save · to rescue",
+    "verb": {
+      "form": "Regular -ar verb; participles salvado and salvo.",
+      "use": "Salvar = to save, rescue: salvar a vida de alguém. Also to save a file: salvar o arquivo. Salve! is an old greeting, now slang in São Paulo.",
+      "ex": [
+        ["O médico salvou a vida dele.","The doctor saved his life."],
+        ["Não esquece de salvar o arquivo.","Don't forget to save the file."]
+      ]
+    }
   },
   "salvo#except": {
     "key": "salvo#except",
@@ -146,6 +176,20 @@
     "gloss": "shoe",
     "info": "A shoe. Sapato raso = a flat shoe."
   },
+  "sarar#heal": {
+    "key": "sarar#heal",
+    "kind": "verb",
+    "lemma": "sarar",
+    "gloss": "to heal · to get better",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sarar = to heal, get well: a ferida sarou (the wound healed), já sarei da gripe (I'm over the flu). In Brazilian slang 'sarado' = fit, toned (from working out).",
+      "ex": [
+        ["A ferida já sarou.","The wound has healed."],
+        ["Sarou da gripe?","Are you over the flu?"]
+      ]
+    }
+  },
   "satanás#satan": {
     "key": "satanás#satan",
     "kind": "name",
@@ -180,6 +224,13 @@
         ["Ele satisfez os desejos da mãe.","He fulfilled his mother's wishes."]
       ]
     }
+  },
+  "saudade#longing": {
+    "key": "saudade#longing",
+    "kind": "word",
+    "lemma": "saudade",
+    "gloss": "longing · missing (someone or something)",
+    "info": "The feeling of missing someone or something that is gone or far away. Ter / sentir saudade(s) de = to miss: tenho saudade de você (I miss you). Saudades! = I miss you! A famous word with no single English equivalent."
   },
   "saúde#health": {
     "key": "saúde#health",
@@ -222,6 +273,13 @@
     "gloss": "secret",
     "info": "The adjective; the noun is segredo (a secret). Amigo secreto = Secret Santa."
   },
+  "seguinte#following": {
+    "key": "seguinte#following",
+    "kind": "word",
+    "lemma": "seguinte",
+    "gloss": "following · next",
+    "info": "Next, following: no dia seguinte (the next day). In speech 'o seguinte' = the thing is: o seguinte: amanhã não posso."
+  },
   "seguir#follow": {
     "key": "seguir#follow",
     "kind": "verb",
@@ -263,6 +321,13 @@
         ["Ela segurava o freio do cavalo.","She was holding the horse's bridle."]
       ]
     }
+  },
+  "seis#six": {
+    "key": "seis#six",
+    "kind": "common",
+    "lemma": "seis",
+    "gloss": "six",
+    "info": "Six. Careful in Brazil: when saying phone numbers, people say 'meia' (half a dozen) for six, so it isn't confused with três."
   },
   "seiva#sap": {
     "key": "seiva#sap",
@@ -338,6 +403,13 @@
     "lemma": "senão",
     "gloss": "except · only · otherwise",
     "info": "Não… senão… = only: não falei senão depois de… = I only spoke after… On its own, senão = otherwise, or else: corre, senão você perde o trem."
+  },
+  "senhor#lord": {
+    "key": "senhor#lord",
+    "kind": "word",
+    "lemma": "Senhor",
+    "gloss": "the Lord (God)",
+    "info": "O Senhor, with a capital S = the Lord, God. Nosso Senhor = Our Lord. Brazilians say 'Nossa Senhora!' (Our Lady!) and 'Nossa!' for surprise."
   },
   "senhor#sir": {
     "key": "senhor#sir",
@@ -440,6 +512,13 @@
       ]
     }
   },
+  "sepultura#grave": {
+    "key": "sepultura#grave",
+    "kind": "word",
+    "lemma": "sepultura",
+    "gloss": "grave · tomb",
+    "info": "A grave. From sepultar (to bury). Everyday speech also says 'túmulo' or 'cova'."
+  },
   "ser-mister#phrase": {
     "key": "ser-mister#phrase",
     "kind": "phrase",
@@ -477,6 +556,13 @@
     "gloss": "evening gathering · the evening hours",
     "info": "The time after dinner when the family sat together talking, reading, playing cards.",
     "note": "Old in this sense. Today 'fazer serão' = to work late."
+  },
+  "serenidade#calm": {
+    "key": "serenidade#calm",
+    "kind": "word",
+    "lemma": "serenidade",
+    "gloss": "calm · serenity",
+    "info": "Calm, peace of mind. From sereno (serene)."
   },
   "sereno#serene": {
     "key": "sereno#serene",
@@ -619,6 +705,21 @@
     "gloss": "under",
     "info": "Under, beneath (a bit formal): sob pressão = under pressure. For a place, speech says debaixo de: debaixo da mesa."
   },
+  "sobrar#be-left-over": {
+    "key": "sobrar#be-left-over",
+    "kind": "verb",
+    "lemma": "sobrar",
+    "gloss": "to be left over · to be too much",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sobrar = to be left over: sobrou comida (there was food left over). The thing left over is the subject. Sobrar also means 'to be more than enough', and in slang, to be left out: eu sobrei (I was left on my own).",
+      "ex": [
+        ["Sobrou bolo de ontem.","There's cake left from yesterday."],
+        ["Guarda o que sobrar.","Keep whatever's left over. (sobrar: future subjunctive)"],
+        ["Não sobrou ninguém.","There was nobody left."]
+      ]
+    }
+  },
   "sobre#on": {
     "key": "sobre#on",
     "kind": "common",
@@ -631,6 +732,45 @@
     "kind": "word",
     "lemma": "sobremesa",
     "gloss": "dessert"
+  },
+  "sobrevivente#surviving": {
+    "key": "sobrevivente#surviving",
+    "kind": "word",
+    "lemma": "sobrevivente",
+    "gloss": "surviving · survivor",
+    "info": "Surviving; as a noun, a survivor. From sobreviver (to survive)."
+  },
+  "sofrer#bear": {
+    "key": "sofrer#bear",
+    "kind": "verb",
+    "lemma": "sofrer",
+    "gloss": "to bear · to endure · to suffer",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Sofrer = to suffer: sofrer de dor de cabeça (to suffer from headaches), sofrer um acidente (to have an accident). In 1899 it also meant 'to bear, put up with': não podia sofrer a desgraça = he couldn't bear the disgrace.",
+      "ex": [
+        ["Ela sofre de enxaqueca.","She suffers from migraines."],
+        ["Ele sofreu muito com a separação.","He suffered a lot over the break-up."]
+      ]
+    },
+    "note": "In the sense 'to bear, put up with' Brazilians say 'aguentar' or 'suportar'.",
+    "modern": {
+      "line": "…não ia aguentar a vergonha, ia se matar.",
+      "how": "Aguentar = to bear, stand, put up with: não aguento mais (I can't take any more). Suportar = to bear, a bit more formal; não suporto (I can't stand) is also used for people. Sofrer today means to suffer pain or sadness, not to tolerate.",
+      "ex": [
+        ["Não aguento mais esse calor.","I can't stand this heat any more."],
+        ["Ela não suporta mentira.","She can't stand lies."],
+        ["Ele sofreu muito.","He suffered a lot."]
+      ],
+      "left": "The old sense survives in the adjective 'insofrível' (unbearable, formal) and in 'sofrido' (long-suffering): uma vida sofrida."
+    }
+  },
+  "solo#solo": {
+    "key": "solo#solo",
+    "kind": "word",
+    "lemma": "solo",
+    "gloss": "solo (a card game)",
+    "info": "An old card game, a kind of ombre (voltarete). Solo also means the ground, soil, and a solo in music."
   },
   "soltar#let-go": {
     "key": "soltar#let-go",
@@ -766,6 +906,20 @@
       ]
     }
   },
+  "substituir#stand-in": {
+    "key": "substituir#stand-in",
+    "kind": "verb",
+    "lemma": "substituir",
+    "gloss": "to stand in for · to replace",
+    "verb": {
+      "form": "Regular -ir verb; substituo, substitui, substituímos, substituem.",
+      "use": "Substituir = to replace, to stand in for someone. Substituto = a stand-in, substitute (a substitute teacher is 'professor substituto').",
+      "ex": [
+        ["Quem vai substituir a professora?","Who's going to stand in for the teacher?"],
+        ["Substituí o açúcar por mel.","I replaced the sugar with honey."]
+      ]
+    }
+  },
   "suceder#happen": {
     "key": "suceder#happen",
     "kind": "verb",
@@ -787,6 +941,13 @@
     "lemma": "suficiente",
     "gloss": "sufficient · enough",
     "info": "Enough: dinheiro suficiente."
+  },
+  "supérfluo#unnecessary": {
+    "key": "supérfluo#unnecessary",
+    "kind": "word",
+    "lemma": "supérfluo",
+    "gloss": "unnecessary · superfluous",
+    "info": "More than is needed: gastos supérfluos = needless spending, luxuries."
   },
   "superlativo#superlative": {
     "key": "superlativo#superlative",
@@ -822,6 +983,13 @@
         ["Vamos supor que ele venha.","Let's suppose he comes."]
       ]
     }
+  },
+  "suposição#assumption": {
+    "key": "suposição#assumption",
+    "kind": "word",
+    "lemma": "suposição",
+    "gloss": "assumption · supposition",
+    "info": "Something you take for granted. From supor (to suppose). Na suposição de = on the assumption of."
   },
   "surdo#deaf": {
     "key": "surdo#deaf",

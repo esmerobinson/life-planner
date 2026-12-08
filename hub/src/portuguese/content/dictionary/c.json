@@ -433,6 +433,13 @@
     "gloss": "gentleman",
     "info": "A gentleman, a well-mannered man: ele é um cavalheiro. Not to be confused with cavaleiro (a rider, a knight)."
   },
+  "cavalo-do-cabo#phrase": {
+    "key": "cavalo-do-cabo#phrase",
+    "kind": "phrase",
+    "lemma": "cavalo do Cabo",
+    "gloss": "a horse from the Cape",
+    "info": "A horse from the Cape of Good Hope, in southern Africa: an imported horse, a costly show of wealth."
+  },
   "cavalo#horse": {
     "key": "cavalo#horse",
     "kind": "word",
@@ -606,6 +613,13 @@
     "gloss": "ground · floor",
     "info": "The ground, or the floor of a room: senta no chão (sit on the floor)."
   },
+  "chapéu#hat": {
+    "key": "chapéu#hat",
+    "kind": "word",
+    "lemma": "chapéu",
+    "gloss": "hat",
+    "info": "A hat. In the 1800s men raised or touched their hats to greet people in the street. Chapéu-coco = bowler hat; chapéu de palha = straw hat."
+  },
   "charlatão#charlatan": {
     "key": "charlatão#charlatan",
     "kind": "word",
@@ -660,6 +674,13 @@
     "lemma": "cheio",
     "gloss": "full",
     "info": "Cheio de = full of. In slang 'estar cheio' = to be fed up: tô cheio disso!"
+  },
+  "cheio#plump": {
+    "key": "cheio#plump",
+    "kind": "word",
+    "lemma": "cheio",
+    "gloss": "full-figured · plump",
+    "info": "Of a person's body: well-filled, full-figured. Rosto cheio = a round face. Today for a person: cheinha (affectionate) or gordinha."
   },
   "cheirar#smell": {
     "key": "cheirar#smell",
@@ -1475,6 +1496,21 @@
       ]
     }
   },
+  "contentar#be-content": {
+    "key": "contentar#be-content",
+    "kind": "verb",
+    "lemma": "contentar",
+    "gloss": "(contentar-se) to be content (with)",
+    "note": "Today: 'contentar-se com'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Contentar-se com = to be content with, settle for: me contento com pouco (I'm happy with little). In 1899 it could take 'de' + infinitive: não se contentou de reformar = he wasn't content to renew. Today: 'se contentar com' or 'não ficou só em'.",
+      "ex": [
+        ["Ela se contenta com pouco.","She's happy with little."],
+        ["Não se contentou com o segundo lugar.","He wasn't satisfied with second place."]
+      ]
+    }
+  },
   "contestar#dispute": {
     "key": "contestar#dispute",
     "kind": "verb",
@@ -1509,6 +1545,22 @@
         ["Continua chovendo.","It's still raining."]
       ]
     }
+  },
+  "conto#million-reis": {
+    "key": "conto#million-reis",
+    "kind": "word",
+    "lemma": "conto (de réis)",
+    "gloss": "conto · a thousand mil-réis",
+    "info": "Short for conto de réis: a million réis, the old money. Os dez contos = the ten contos. The everyday meaning of conto today is 'short story'.",
+    "note": "Conto as money belongs to the old réis; today conto = a short story. In Portugal 'um conto' was slang for a thousand escudos."
+  },
+  "contos-de-réis#phrase": {
+    "key": "contos-de-réis#phrase",
+    "kind": "phrase",
+    "lemma": "contos de réis",
+    "gloss": "contos (thousands of mil-réis)",
+    "info": "Old Brazilian money. One conto de réis = 1,000,000 réis = 1,000 mil-réis, a large sum; ten contos could buy a modest house. Réis is the old plural of real.",
+    "note": "The réis ended in 1942. Brazil's money is the real again since 1994, plural reais."
   },
   "contra#against": {
     "key": "contra#against",
@@ -1566,6 +1618,20 @@
     "info": "Plural conversações. A talk between people.",
     "note": "Today in speech: 'conversa' (as conversas de casa). 'Conversação' is used for language classes: aula de conversação."
   },
+  "conversar#chat": {
+    "key": "conversar#chat",
+    "kind": "verb",
+    "lemma": "conversar",
+    "gloss": "to chat · to talk",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Conversar = to have a conversation, chat: conversar com alguém (talk with someone), conversar sobre algo. Precisamos conversar = we need to talk. A conversa = a conversation.",
+      "ex": [
+        ["Vamos conversar depois?","Shall we talk later?"],
+        ["Ficamos conversando até tarde.","We stayed up chatting until late."]
+      ]
+    }
+  },
   "convidar#invite": {
     "key": "convidar#invite",
     "kind": "verb",
@@ -1579,6 +1645,13 @@
         ["Vou convidar todo mundo.","I'm going to invite everyone."]
       ]
     }
+  },
+  "copa#tableware": {
+    "key": "copa#tableware",
+    "kind": "word",
+    "lemma": "copa",
+    "gloss": "tableware · china and silver · pantry",
+    "info": "Old: the household's table service, the plates, glasses and silver (and the pantry where they are kept). In a Brazilian house today a copa is a small eating area next to the kitchen. A Copa = the (football) World Cup."
   },
   "cópia#copying": {
     "key": "cópia#copying",
@@ -1671,6 +1744,13 @@
     "gloss": "body",
     "info": "The body. De corpo e alma = body and soul, wholeheartedly."
   },
+  "correção#correction": {
+    "key": "correção#correction",
+    "kind": "word",
+    "lemma": "correção",
+    "gloss": "correction · discipline · chastening",
+    "info": "Correcting, setting right; in the Bible, discipline, a punishment that teaches. Today also marking: a correção das provas (marking the exams)."
+  },
   "corredor#corridor": {
     "key": "corredor#corridor",
     "kind": "word",
@@ -1733,6 +1813,21 @@
         ["Os políticos cortejam os eleitores.","Politicians court the voters."]
       ]
     }
+  },
+  "cortejar#greet": {
+    "key": "cortejar#greet",
+    "kind": "verb",
+    "lemma": "cortejar",
+    "gloss": "to greet · to salute (politely)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cortejar has two senses: to greet someone politely, with a bow or by raising your hat (old), and to court, woo, flatter. Only the second is used today, and it is formal. For greeting, Brazilians say 'cumprimentar'.",
+      "ex": [
+        ["Cumprimentou os vizinhos com o chapéu.","He greeted the neighbours with his hat."],
+        ["Ele cumprimenta todo mundo na rua.","He says hello to everyone in the street."]
+      ]
+    },
+    "note": "Old in this sense. Today: 'cumprimentar'."
   },
   "cortesia#courtesy": {
     "key": "cortesia#courtesy",
@@ -1931,6 +2026,20 @@
     "lemma": "cuidado",
     "gloss": "care · attention · (pl.) attentions",
     "info": "Care, attention: os cuidados = the little attentions you give someone. Cuidado! = watch out! Tomar cuidado = to be careful."
+  },
+  "cuidar#look-after": {
+    "key": "cuidar#look-after",
+    "kind": "verb",
+    "lemma": "cuidar",
+    "gloss": "(cuidar de) to look after · to take care of",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cuidar de = to look after, take care of: cuidar das crianças, cuidar da casa. Cuide-se! / Se cuida! = take care! Cuidado! = careful!",
+      "ex": [
+        ["Quem cuida do cachorro?","Who looks after the dog?"],
+        ["Se cuida!","Take care!"]
+      ]
+    }
   },
   "cuidar#suppose": {
     "key": "cuidar#suppose",

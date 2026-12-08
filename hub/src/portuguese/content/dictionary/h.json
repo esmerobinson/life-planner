@@ -93,12 +93,33 @@
       "left": "Haver de lives on in set phrases and regional speech: 'Hei de vencer' (I shall overcome), 'há de ser' (it must be), and in Minas Gerais and the Northeast 'há de' is still heard for 'will'."
     }
   },
+  "hégira#hegira": {
+    "key": "hégira#hegira",
+    "kind": "word",
+    "lemma": "hégira",
+    "gloss": "Hegira · the start of an era",
+    "info": "The Hegira: the flight of the Prophet Muhammad from Mecca to Medina in 622, from which the Muslim calendar counts its years. Used figuratively for the date from which someone counts everything."
+  },
   "hesitação#hesitation": {
     "key": "hesitação#hesitation",
     "kind": "word",
     "lemma": "hesitação",
     "gloss": "hesitation",
     "info": "From hesitar (to hesitate)."
+  },
+  "hesitar#hesitate": {
+    "key": "hesitar#hesitate",
+    "kind": "verb",
+    "lemma": "hesitar",
+    "gloss": "to hesitate",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Hesitar = to hesitate. Hesitar em + infinitive = to hesitate to: não hesite em ligar (don't hesitate to call). Sem hesitar = without hesitating.",
+      "ex": [
+        ["Ele hesitou antes de responder.","He hesitated before answering."],
+        ["Não hesite em pedir ajuda.","Don't hesitate to ask for help."]
+      ]
+    }
   },
   "história-dos-subúrbios#phrase": {
     "key": "história-dos-subúrbios#phrase",
@@ -139,6 +160,13 @@
     "kind": "word",
     "lemma": "homeopatia",
     "gloss": "homeopathy"
+  },
+  "honorários#pay": {
+    "key": "honorários#pay",
+    "kind": "word",
+    "lemma": "honorários",
+    "gloss": "pay · fees",
+    "info": "Payment for a job (always plural). Today used mainly for the fees of lawyers, doctors and other professionals: os honorários do advogado."
   },
   "hora#hour": {
     "key": "hora#hour",

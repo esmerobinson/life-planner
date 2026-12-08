@@ -246,6 +246,13 @@
     "gloss": "oral · spoken",
     "info": "Spoken, not written: prova oral (an oral exam). Plural orais."
   },
+  "ordem#order": {
+    "key": "ordem#order",
+    "kind": "word",
+    "lemma": "ordem",
+    "gloss": "order · command",
+    "info": "An order, a command (por ordem de = by order of); also order, tidiness (em ordem). Ordem e Progresso = the motto on Brazil's flag. Plural ordens."
+  },
   "ordenado#wage": {
     "key": "ordenado#wage",
     "kind": "word",
@@ -266,6 +273,13 @@
     "lemma": "orgia",
     "gloss": "orgy · wild excess",
     "info": "A wild party, an excess of anything: orgias de latim = a feast of Latin, Latin to excess (a joke)."
+  },
+  "orgulho#pride": {
+    "key": "orgulho#pride",
+    "kind": "word",
+    "lemma": "orgulho",
+    "gloss": "pride",
+    "info": "Pride: ter orgulho de = to be proud of. Orgulhoso = proud. Parada do Orgulho LGBT = the Pride parade."
   },
   "original#original": {
     "key": "original#original",

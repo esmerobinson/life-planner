@@ -69,6 +69,13 @@
     "gloss": "page",
     "info": "Virar a página = to turn the page, to move on."
   },
+  "pai-de-família#phrase": {
+    "key": "pai-de-família#phrase",
+    "kind": "phrase",
+    "lemma": "pai de família",
+    "gloss": "family man · head of the family",
+    "info": "A man with a wife and children to look after, expected to be responsible. Still everyday: ele é pai de família."
+  },
   "pai#father": {
     "key": "pai#father",
     "kind": "word",
@@ -137,6 +144,13 @@
     "lemma": "papel",
     "gloss": "role · part",
     "info": "Ter um grande papel = to play a big role. Papel also means paper."
+  },
+  "para-diante#phrase": {
+    "key": "para-diante#phrase",
+    "kind": "phrase",
+    "lemma": "para diante",
+    "gloss": "forward(s) · onward",
+    "info": "Forwards, onwards: daqui para diante = from now on. Speech: pra frente, daqui pra frente."
   },
   "para-que#phrase": {
     "key": "para-que#phrase",
@@ -807,6 +821,13 @@
       ]
     }
   },
+  "perpétuo#perpetual": {
+    "key": "perpétuo#perpetual",
+    "kind": "word",
+    "lemma": "perpétuo",
+    "gloss": "perpetual · in perpetuity",
+    "info": "Lasting for ever. Uma sepultura perpétua = a grave bought for ever, not rented for a few years. Prisão perpétua = life imprisonment."
+  },
   "persistir#persist": {
     "key": "persistir#persist",
     "kind": "verb",
@@ -1061,6 +1082,13 @@
     "lemma": "por baixo",
     "gloss": "underneath"
   },
+  "por-causa-de#phrase": {
+    "key": "por-causa-de#phrase",
+    "kind": "phrase",
+    "lemma": "por causa de",
+    "gloss": "because of",
+    "info": "Because of: por causa da chuva (because of the rain). Por causa disso = because of that. Very common."
+  },
   "por-cima-de#phrase": {
     "key": "por-cima-de#phrase",
     "kind": "phrase",
@@ -1189,6 +1217,13 @@
       ],
       "left": "Posto que survives in formal writing, where dictionaries give it two senses: 'although' and 'since, because'."
     }
+  },
+  "póstumo#posthumous": {
+    "key": "póstumo#posthumous",
+    "kind": "word",
+    "lemma": "póstumo",
+    "gloss": "posthumous · after the end",
+    "info": "Coming after death: um livro póstumo. Figuratively, lasting after something is over. (Machado de Assis (the author) also wrote Memórias Póstumas de Brás Cubas, 1881.)"
   },
   "pouco-a-pouco#phrase": {
     "key": "pouco-a-pouco#phrase",
@@ -1579,6 +1614,13 @@
       ]
     }
   },
+  "propriedade#property": {
+    "key": "propriedade#property",
+    "kind": "word",
+    "lemma": "propriedade",
+    "gloss": "property · ownership",
+    "info": "Something you own, especially land or a house. Com propriedade = with authority, knowing what you're talking about."
+  },
   "próprio#own": {
     "key": "próprio#own",
     "kind": "word",
@@ -1593,6 +1635,13 @@
     "lemma": "próprio",
     "gloss": "(after a pronoun) -self · the very · itself",
     "info": "After a pronoun, próprio stresses it like mesmo: a si próprio = to himself, ela própria = she herself. Before a noun: the very, itself (no próprio quintal = in the yard itself)."
+  },
+  "prostrado#prostrate": {
+    "key": "prostrado#prostrate",
+    "kind": "word",
+    "lemma": "prostrado",
+    "gloss": "prostrate · laid low · crushed",
+    "info": "Knocked flat by illness or grief, without strength. From prostrar (to lay low)."
   },
   "provável#likely": {
     "key": "provável#likely",

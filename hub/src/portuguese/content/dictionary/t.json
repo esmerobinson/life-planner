@@ -561,6 +561,14 @@
     "gloss": "plait · braid",
     "info": "A plait of hair. Fazer trança = to plait your hair."
   },
+  "tranquilo#peaceful": {
+    "key": "tranquilo#peaceful",
+    "kind": "word",
+    "lemma": "tranquilo",
+    "gloss": "peaceful · calm · undisturbed",
+    "info": "Written 'tranqüilo' in the book (with the old ü). Calm, untroubled. In speech 'Tranquilo!' = no problem!, and 'tá tranquilo' = it's all fine.",
+    "note": "Spelled 'tranquilo' since 2009, without the ü."
+  },
   "transcrever#transcribe": {
     "key": "transcrever#transcribe",
     "kind": "verb",

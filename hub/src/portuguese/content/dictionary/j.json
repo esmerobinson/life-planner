@@ -53,6 +53,20 @@
       ]
     }
   },
+  "jó#job": {
+    "key": "jó#job",
+    "kind": "name",
+    "lemma": "Jó",
+    "gloss": "Job",
+    "info": "In the Bible, the patient man tested by suffering, in the Book of Job. A paciência de Jó = the patience of Job, still a common saying."
+  },
+  "joãozinho#joaozinho": {
+    "key": "joãozinho#joaozinho",
+    "kind": "name",
+    "lemma": "Joãozinho",
+    "gloss": "Joãozinho (little João, a pet name)",
+    "info": "João + -zinho: a pet name for João. Pádua's wife calls him this."
+  },
   "jogar-o-siso#phrase": {
     "key": "jogar-o-siso#phrase",
     "kind": "phrase",
@@ -81,6 +95,14 @@
     "lemma": "jogo",
     "gloss": "game · match",
     "info": "A game; in sport, a match: o jogo do Flamengo. Plural jogos (the o sounds open)."
+  },
+  "joia#jewel": {
+    "key": "joia#jewel",
+    "kind": "word",
+    "lemma": "joia",
+    "gloss": "jewel · piece of jewellery",
+    "info": "Written 'jóia' in the book (1899 spelling). Joias = jewellery. In Brazilian speech 'Joia!' = great, OK!, and 'tudo joia?' = how's it going?",
+    "note": "Spelled 'joia' since 2009."
   },
   "josé-dias#phrase": {
     "key": "josé-dias#phrase",
@@ -130,6 +152,13 @@
     "lemma": "jurisprudência",
     "gloss": "jurisprudence · law",
     "info": "The study of law. Today it also means 'case law' (past court decisions)."
+  },
+  "justamente#exactly": {
+    "key": "justamente#exactly",
+    "kind": "word",
+    "lemma": "justamente",
+    "gloss": "exactly · precisely · just so",
+    "info": "Exactly, precisely: justamente! = exactly! Also 'fairly, rightly'. Speech: exatamente, isso mesmo."
   },
   "justina#justina": {
     "key": "justina#justina",
