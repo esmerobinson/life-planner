@@ -186,6 +186,14 @@
     "gloss": "note (a short letter) · ticket",
     "info": "In 1899 a bilhete was a short note sent by hand. Today it is mostly a ticket (bilhete de metrô) or a note left for someone."
   },
+  "bilhete#ticket": {
+    "key": "bilhete#ticket",
+    "kind": "word",
+    "lemma": "bilhete",
+    "gloss": "ticket",
+    "info": "A ticket: bilhete de loteria = a lottery ticket. Bilhete branco = a blank, a ticket that wins nothing.",
+    "note": "Still 'bilhete' for lottery tickets; for travel Brazilians usually say 'passagem', for shows 'ingresso'."
+  },
   "bispo#bishop": {
     "key": "bispo#bishop",
     "kind": "word",

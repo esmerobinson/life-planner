@@ -240,7 +240,7 @@
     "kind": "phrase",
     "lemma": "sempre que",
     "gloss": "whenever · every time",
-    "info": "Sempre que + verb = every time that: sempre que chove, alago a rua. For the future it takes the subjunctive: sempre que puder (whenever you can)."
+    "info": "Sempre que + verb = every time that: sempre que chove, a rua alaga (every time it rains, the street floods). For the future it takes the subjunctive: sempre que puder (whenever you can)."
   },
   "sempre#always": {
     "key": "sempre#always",
@@ -262,6 +262,13 @@
     "gloss": "sir · (o senhor) you · gentleman",
     "info": "Senhor = sir, gentleman, and the polite 'you' to a man: o senhor está enganado = you are mistaken (sir). Sr. is its short form.",
     "note": "Still the polite 'you' in Brazil, especially to older people: O senhor quer um café?"
+  },
+  "senhora#lady": {
+    "key": "senhora#lady",
+    "kind": "word",
+    "lemma": "senhora",
+    "gloss": "lady · woman",
+    "info": "A woman, politely: uma senhora de idade = an elderly lady."
   },
   "senhora#madam": {
     "key": "senhora#madam",

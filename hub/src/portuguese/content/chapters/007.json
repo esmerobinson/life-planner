@@ -167,7 +167,7 @@
         [" ",null],
         ["uma","uma#a"],
         [" ",null],
-        ["senhora","senhora#madam"],
+        ["senhora","senhora#lady"],
         [" ",null],
         ["mineira","mineiro#from-minas"],
         [", ",null],
@@ -292,7 +292,7 @@
         [" ",null],
         ["eterno","eterno#eternal"],
         [" ",null],
-        ["vestido","vestido#clothes"],
+        ["vestido","vestido#dress"],
         [" ",null],
         ["escuro","escuro#dark"],
         [", ",null],
@@ -713,7 +713,7 @@
         [" ",null],
         ["no","no#in-the"],
         [" ",null],
-        ["bilhete","bilhete#note"],
+        ["bilhete","bilhete#ticket"],
         [" ",null],
         ["comprado","comprar#buy",null,"comprado"],
         [" ",null],
@@ -886,7 +886,7 @@
         [" ",null],
         ["os","os#the"],
         [" ",null],
-        ["bilhetes","bilhete#note"],
+        ["bilhetes","bilhete#ticket"],
         [" ",null],
         ["brancos","branco#white"],
         [" ",null],
@@ -1102,7 +1102,7 @@
     "vendeu": "Pretérito perfeito, 3rd person singular, of vender: 'she sold', the first in a list of things she did.",
     "comprou": "Pretérito perfeito, 3rd person singular, of comprar: 'she bought'. The list goes on: slaves, buildings, bonds.",
     "pôs": "Pretérito perfeito, 3rd person singular, of pôr: 'pôs ao ganho' = sent out to earn money for her. Pôs is irregular.",
-    "alugou": "Pretérito perfeito, 3rd person singular, of alugar: 'or hired out'. The subject is still D. Glória.",
+    "alugou": "Pretérito perfeito, 3rd person singular, of alugar: 'or hired out'. The subject is D. Glória.",
     "deixou-se": "Pretérito perfeito, 3rd person singular, of deixar, with se: 'deixou-se estar' = she stayed on, let herself stay.",
     "estar": "Infinitive, after 'deixou-se': 'to stay (on)'.",
     "vivera": "Mais-que-perfeito, 3rd person singular, of viver: 'where she had lived', before her husband died. Today: tinha vivido.",
@@ -1126,7 +1126,7 @@
     "guiando": "Gerúndio (-ndo = '-ing') of guiar: 'and directing', at the same time.",
     "tenho-retrato": "Presente, eu, of ter: 'I have her portrait there', now, as he writes.",
     "escureceu": "Pretérito perfeito, 3rd person singular, of escurecer: the subject is 'a pintura': 'has darkened'. The pretérito perfeito for a change that is complete.",
-    "dá": "Presente, 3rd person singular, of dar: 'dá idéia de' = gives an idea of. The subject is still 'a pintura'.",
+    "dá": "Presente, 3rd person singular, of dar: 'dá idéia de' = gives an idea of. The subject is 'a pintura'.",
     "lembra": "Presente, 3rd person singular, of lembrar, with me and não: 'não me lembra nada dele' = nothing of him comes back to me, I remember nothing of him. 1899 pattern.",
     "era-alto": "Imperfeito, 3rd person singular, of ser: 'that he was tall', how he was.",
     "usava": "Imperfeito, 3rd person singular, of usar: 'he wore (a big head of hair)', his usual look.",
@@ -1221,7 +1221,7 @@
     {
       "id": "imperative",
       "here": [
-        ["Vejam como esta moça me quer","Olha como essa moça me ama","Plural command (vocês): vejam."]
+        ["Vejam como esta moça me quer","Olhem como essa moça me ama","Plural command (vocês): vejam."]
       ]
     },
     {

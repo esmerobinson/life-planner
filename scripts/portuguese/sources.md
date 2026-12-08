@@ -125,3 +125,7 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `quatuor#quartet` | *Quatuor* = "o mesmo que quarteto"; *quatuor de cordas* = *quarteto de cordas*. | Aulete Digital, *quatuor*. |
 | `terno#tender` | [Brasil] *terno* = a complete outfit, a man's suit. | Priberam Dicionário, *terno*. |
 | `cantar#sing` (slang), `adiantar#get-ahead` (*não adianta*), `denúncia#report` (*disque-denúncia*) † | Modern Brazilian senses. | Not checked; current usage. |
+| `utilidade#use` (reading) † | *Desapropriação por utilidade pública* = the legal formula for compulsory purchase (Decreto-Lei 3.365/1941, planalto.gov.br). Reading the tenor's line as a joke on it is interpretation. | Decreto-Lei 3.365/1941: fetch failed (connection reset), not checked †. |
+| `preto#black-man` note † | *Negro* = pretos + pardos. | IBGE usage; Estatuto da Igualdade Racial (Lei 12.288/2010), art. 1: not re-fetched †. |
+| `guapo#dashing` note † | *Guapo* = brave in Rio Grande do Sul speech. | Not checked; reviewer's note. |
+| `cálice#glass` note † | *Cálice* by Chico Buarque and Gilberto Gil: written 1973, censored, released 1978. | Not checked; general knowledge. |

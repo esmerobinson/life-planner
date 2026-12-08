@@ -650,7 +650,7 @@
         [" ",null],
         ["teria","ter#have",null,"teria-passado"],
         [" ",null],
-        ["passado","passar#go-by",null,"passado"],
+        ["passado","passar#happen",null,"passado"],
         [" ",null],
         ["sem",null,"sem-mais-nada#phrase"],
         [" ",null,"sem-mais-nada#phrase"],
@@ -983,7 +983,7 @@
         [" ",null],
         ["as","as#the"],
         [" ",null],
-        ["partes","parte#place"],
+        ["partes","parte#part"],
         [", ",null],
         ["primárias","primário#leading"],
         [" ",null],
@@ -1286,13 +1286,13 @@
         [". ",null],
         ["As","as#the"],
         [" ",null],
-        ["partes","parte#place"],
+        ["partes","parte#part"],
         [" ",null],
         ["orquestrais","orquestral#orchestral"],
         [" ",null],
         ["são","ser#be",null,"são-tratadas"],
         [" ",null],
-        ["aliás","aliás#moreover"],
+        ["aliás","aliás#on-the-other-hand"],
         [" ",null],
         ["tratadas","tratar#see-to",null,"tratadas"],
         [" ",null],
@@ -2108,7 +2108,7 @@
     "vinha": "Imperfeito, 3rd person singular, of vir: 'he came (to dine)', now and then.",
     "jantar": "Infinitive, after 'vinha': vir + infinitive = to come and do something.",
     "repetiu-me": "Pretérito perfeito, 3rd person singular, of repetir, + me: 'he repeated to me', that one night.",
-    "dissesse": "Imperfeito do subjuntivo, eu, of dizer: after 'como' (as, since), 1899 used the subjunctive: 'as I told him'. Today: 'como eu disse'.",
+    "dissesse": "Imperfeito do subjuntivo, eu, of dizer: after 'como' meaning 'when / since' (literary), the subjunctive: 'when I told him'. Today: 'quando eu disse a ele'.",
     "podia-ser": "Imperfeito, 3rd person singular, of poder: the subject is 'a vida': 'could be'. Reported in the past.",
     "ser-ópera": "Infinitive, after 'podia': poder + infinitive.",
     "abanou": "Pretérito perfeito, 3rd person singular, of abanar: 'he shook (his head)', one gesture.",
@@ -2135,8 +2135,8 @@
     "foi-descoberta": "Pretérito perfeito, 3rd person singular, of ser, + past participle: 'was discovered'. Ser + participle = the passive. The same 'foi' also serves 'ele expulso' (he was expelled).",
     "descoberta": "Past participle, feminine singular, of descobrir: agrees with 'uma rebelião'. Descobrir has an irregular participle: descoberto.",
     "expulso": "Past participle, masculine singular, of expulsar: agrees with 'ele'. 'Foi' is understood: (he was) expelled. Expulsar uses the short participle expulso with ser.",
-    "teria-passado": "Futuro do pretérito (conditional), 3rd person singular, of ter, + past participle: 'would have passed (off)'. With se, passar-se = to happen.",
-    "passado": "Past participle of passar: after 'teria', the -do form never changes.",
+    "teria-passado": "Futuro do pretérito (conditional), 3rd person singular, of ter, + past participle: 'se teria passado' = would have happened.",
+    "passado": "Past participle of passar, with se: passar-se = to happen (here: it would all have ended there). After 'teria', the -do form never changes.",
     "houvesse": "Imperfeito do subjuntivo, 3rd person singular, of haver, + past participle: 'se Deus não houvesse escrito' = if God had not written. Haver here = ter (had).",
     "escrito": "Past participle of escrever, after 'houvesse': escrever has an irregular participle, escrito.",
     "abrira": "Mais-que-perfeito, 3rd person singular, of abrir: 'abrira mão de' = had given up. The -ra form = the one-word mais-que-perfeito.",
@@ -2169,7 +2169,7 @@
     "executada": "Past participle, feminine singular, of executar: agrees with 'a ópera'.",
     "criou": "Pretérito perfeito, 3rd person singular, of criar: the subject is Deus: 'He created'.",
     "inventou": "Pretérito perfeito, 3rd person singular, of inventar: 'and invented (a whole company)'.",
-    "ouvi": "Imperativo, 2nd person plural ('vós'), of ouvir: 'listen to!'. Satan's vós again. It looks like 'ouvi' (I heard), but here it is a command.",
+    "ouvi": "Imperativo, 2nd person plural ('vós'), of ouvir: 'listen!'. Satan speaks to God with the grand vós. It looks like 'ouvi' (I heard), but here it is a command.",
     "quero-saber": "Presente, eu, of querer, with não: 'não quero saber de' = I want nothing to do with.",
     "saber-ensaios": "Infinitive, after 'quero': 'saber de' = to hear of, to have to do with.",
     "basta-me": "Presente, 3rd person singular, of bastar, + me: 'it is enough for me'. The subject is 'haver composto o libreto'.",
@@ -2203,7 +2203,7 @@
     "sejam": "Presente do subjuntivo, 3rd person plural ('they'), of ser, + past participle: after 'é provável que': 'that these (the gaps) will be filled'. Seja is irregular.",
     "preenchidas": "Past participle, feminine plural, of preencher: agrees with 'estas' (the gaps).",
     "explicadas": "Past participle, feminine plural, of explicar: agrees with 'estas'.",
-    "desapareçam": "Presente do subjuntivo, 3rd person plural ('they'), of desaparecer: still after 'é provável que': 'and those (the rough edges) disappear'. c → ç before a.",
+    "desapareçam": "Presente do subjuntivo, 3rd person plural ('they'), of desaparecer: after 'é provável que', the subjunctive: 'and those (the rough edges) disappear'. c → ç before a.",
     "negando": "Gerúndio (-ndo = '-ing') of negar, with se and não: 'não se negando a' = not refusing to, since he doesn't refuse. Negar-se a = to refuse to.",
     "emendar": "Infinitive, after 'negando a': 'to revise'.",
     "achar-que": "Futuro do subjuntivo, 3rd person singular, of achar: after 'onde' (wherever), for places not yet known. It looks like the infinitive.",
@@ -2215,7 +2215,7 @@
     "corrompeu": "Pretérito perfeito, 3rd person singular, of corromper: the subject is 'a partitura': 'has corrupted'.",
     "seja-bonita": "Presente do subjuntivo, 3rd person singular, of ser: after 'posto' (although), the subjunctive: 'although it may be pretty'.",
     "trabalhada": "Past participle, feminine singular, of trabalhar: agrees with 'a partitura': 'worked (with art)'.",
-    "é-diversa": "Presente, 3rd person singular, of ser: the subject is still 'a partitura': 'is utterly different'.",
+    "é-diversa": "Presente, 3rd person singular, of ser: the subject is 'a partitura', understood: 'is utterly different'.",
     "está-texto": "Presente, 3rd person singular, of estar, with não: 'is not in the text'. Estar for where something is.",
     "é-excrescência": "Presente, 3rd person singular, of ser: 'it is an excrescence'.",
     "imitar": "Infinitive, after 'para': 'to imitate'.",
@@ -2272,7 +2272,7 @@
       "id": "past-unreal-if",
       "here": [
         ["Tudo se teria passado sem mais nada, se Deus não houvesse escrito","Tudo teria acabado ali, se Deus não tivesse escrito","houvesse escrito = had written; teria passado = would have passed."],
-        ["a colaboração amiga teriam evitado","uma colaboração teria evitado","teriam evitado = would have avoided (the 'if' is understood)."]
+        ["a audiência prévia e a colaboração amiga teriam evitado","ouvir antes e colaborar como amigos teria evitado","teriam = would have; plural, two subjects. The 'if' is understood."]
       ]
     },
     {
@@ -2293,7 +2293,7 @@
     {
       "id": "past-subjunctive",
       "here": [
-        ["como eu lhe dissesse que","como eu disse pra ele que","After 'como' (as, since): 1899 literary use."],
+        ["como eu lhe dissesse que","quando eu disse pra ele que","como = when, since (literary): subjunctive."],
         ["Pode ser também que a música… fosse aborrecível","Pode ser também que a música… fosse chata","After 'pode ser que' (maybe)."],
         ["consentiu em que a ópera fosse executada","concordou que a ópera fosse tocada","After 'consentiu em que' (agreed that)."]
       ]
@@ -2322,7 +2322,7 @@
     {
       "id": "se-passive",
       "here": [
-        ["não se podendo calcular","sem que dê pra calcular","se = one: no one named."],
+        ["não se podendo calcular","e não dá pra calcular","se = one: no one named."],
         ["Não se ouve?","Não dá pra ouvir?","se = one: can't it be heard?"]
       ]
     },
