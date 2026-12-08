@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createMeeting, deleteMeeting, keepMeeting, stillOnMeeting, updateMeeting, withHttps, type MeetingInput } from "../data/meetingsRepo";
 import { acceptSuggestion, type WaitingSuggestion } from "../data/suggestionsRepo";
 import { dayLabel, timeLabel } from "../domain/display";
@@ -84,12 +84,15 @@ export function MeetingPanel({
   onChanged: () => Promise<void>;
 }) {
   const panel = usePanel();
-  const [d, setD] = useState<Draft>(() => {
-    if (meeting || suggestion) return draftOf(meeting ?? suggestion!.view, today);
-    const start = pendingDraft;
-    pendingDraft = null;
-    return draftOf(start ?? undefined, today);
-  });
+  // The easy add's words start an empty form. Read here, taken (cleared) only once the form is on
+  // screen: React may render a new component twice and keep the second render (StrictMode, the dev
+  // server the e2e runs against), so taking them while rendering left the form empty
+  // (e2e meetings-calendars:113, publish-1204).
+  const [d, setD] = useState<Draft>(() => draftOf(meeting ?? suggestion?.view ?? pendingDraft ?? undefined, today));
+  useEffect(() => {
+    if (!meeting && !suggestion) pendingDraft = null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (p: Partial<Draft>) => setD((cur) => ({ ...cur, ...p }));

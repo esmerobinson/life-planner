@@ -139,6 +139,21 @@ describe("Home: invites she hasn't answered", () => {
     await u.click(within(panel).getByRole("button", { name: "Accept" }));
     await waitFor(async () => expect(await db.meetings.get(`m-${SRC}`)).toMatchObject({ notes: "Pretend agenda" }));
     expect((await db.suggestions.get(`s-${SRC}`))!.status).toBe("accepted");
+    // The panel closes and Home shows the meeting (e2e meetings-calendars:104).
+    await waitFor(() => expect(screen.queryByRole("complementary", { name: "Pretend sync" })).toBeNull());
+    expect(await within(await section()).findByRole("button", { name: "Pretend sync" })).toBeInTheDocument();
+  });
+
+  it("Edit in StrictMode (the dev server, e2e meetings-calendars:104): Accept closes the form and Home shows the meeting", async () => {
+    const u = user();
+    renderApp("/", TODAY, { strict: true });
+    await u.click(await within(await section()).findByRole("button", { name: "Edit: Pretend sync" }));
+    const panel = await screen.findByRole("complementary", { name: "Pretend sync" });
+    expect(within(panel).getByLabelText("Starts")).toHaveValue("10:00");
+    await u.click(within(panel).getByRole("button", { name: "Accept" }));
+    await waitFor(() => expect(screen.queryByRole("complementary", { name: "Pretend sync" })).toBeNull());
+    expect(await within(await section()).findByRole("button", { name: "Pretend sync" })).toBeInTheDocument();
+    expect((await db.suggestions.get(`s-${SRC}`))!.status).toBe("accepted");
   });
 
   it("more than 3: the first 3, then N more", async () => {
@@ -191,6 +206,34 @@ describe("Home: Open Calendar and the easy add", () => {
     expect(within(panel).getByLabelText("Title")).toHaveValue("Pretend haircut");
     expect(within(panel).getByLabelText("Day")).toHaveValue("2026-11-27");
     expect(await db.meetings.count()).toBe(0);
+  });
+
+  // e2e meetings-calendars:113 (publish-1204): in StrictMode (the dev server) React renders a new
+  // component twice and keeps the second; the form took the easy add's words on the first render
+  // and found nothing on the second, so the title was empty.
+  it("in StrictMode too, the full form starts with what the easy add understood", async () => {
+    const u = user();
+    renderApp("/", TODAY, { strict: true });
+    const s = await section();
+    await u.type(within(s).getByLabelText("Add a meeting in one line"), "Pretend haircut friday");
+    await u.click(within(s).getByRole("button", { name: "Add to meetings" }));
+    const panel = await screen.findByRole("complementary", { name: "New meeting" });
+    expect(within(panel).getByLabelText("Title")).toHaveValue("Pretend haircut");
+    expect(within(panel).getByLabelText("Day")).toHaveValue("2026-11-27");
+  });
+
+  it("the easy add's words are used once: + Meeting afterwards starts empty", async () => {
+    const u = user();
+    renderApp("/", TODAY, { strict: true });
+    const s = await section();
+    await u.type(within(s).getByLabelText("Add a meeting in one line"), "Pretend haircut friday");
+    await u.click(within(s).getByRole("button", { name: "Add to meetings" }));
+    const panel = await screen.findByRole("complementary", { name: "New meeting" });
+    await u.click(within(panel).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("complementary", { name: "New meeting" })).toBeNull());
+    await u.click(within(s).getByRole("button", { name: "+ Meeting" }));
+    const again = await screen.findByRole("complementary", { name: "New meeting" });
+    expect(within(again).getByLabelText("Title")).toHaveValue("");
   });
 });
 
