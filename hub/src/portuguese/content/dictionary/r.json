@@ -777,6 +777,21 @@
     "info": "A kind of man's coat of the time, long and fitted.",
     "note": "Gone from use, like the coat itself."
   },
+  "roer#gnaw": {
+    "key": "roer#gnaw",
+    "kind": "verb",
+    "lemma": "roer",
+    "gloss": "to gnaw · to nibble",
+    "verb": {
+      "form": "Irregular in a few forms: roo, rói, roemos, roem; past roí, roeu; participle roído.",
+      "use": "Roer = to gnaw: o rato roeu a roupa do rei de Roma (a famous tongue-twister). Roer as unhas = to bite your nails. Duro de roer = a hard nut to crack. Rói is the 3rd person singular.",
+      "ex": [
+        ["O cachorro roeu o sapato.","The dog chewed the shoe."],
+        ["Pare de roer as unhas!","Stop biting your nails!"],
+        ["Esse problema é duro de roer.","This problem is a tough nut to crack."]
+      ]
+    }
+  },
   "rosto#face": {
     "key": "rosto#face",
     "kind": "word",

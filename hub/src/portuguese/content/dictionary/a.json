@@ -27,6 +27,13 @@
     "gloss": "in spite of · despite",
     "info": "Formal. In speech: apesar de."
   },
+  "a-este-propósito#phrase": {
+    "key": "a-este-propósito#phrase",
+    "kind": "phrase",
+    "lemma": "a este propósito",
+    "gloss": "on this subject · in this connection",
+    "info": "About this, on this matter. A propósito = by the way, very common in speech: a propósito, você viu o João?"
+  },
   "a-fim-de#phrase": {
     "key": "a-fim-de#phrase",
     "kind": "phrase",
@@ -1679,6 +1686,13 @@
       ]
     }
   },
+  "aquiles#achilles": {
+    "key": "aquiles#achilles",
+    "kind": "name",
+    "lemma": "Aquiles",
+    "gloss": "Achilles",
+    "info": "The Greek hero of the Trojan War, in Homer's Iliad. Calcanhar de Aquiles = Achilles' heel, a weak spot, also used in Portuguese."
+  },
   "aquilo#that": {
     "key": "aquilo#that",
     "kind": "word",
@@ -1737,6 +1751,20 @@
       "ex": [
         ["Armamos a barraca perto do rio.","We pitched the tent near the river."],
         ["Ela armou o maior barraco.","She made a huge scene."]
+      ]
+    }
+  },
+  "arrancar#get-out-of": {
+    "key": "arrancar#get-out-of",
+    "kind": "verb",
+    "lemma": "arrancar",
+    "gloss": "to get (something) out of (someone) · to pull out · to tear off",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (arranquei).",
+      "use": "Arrancar = to pull out, tear off: arrancar um dente (pull a tooth), arrancar uma folha. Arrancar algo de / a alguém = to drag something out of someone: arrancar uma confissão. Of a car: to pull away suddenly.",
+      "ex": [
+        ["Não consegui arrancar nada dele.","I couldn't get anything out of him."],
+        ["O dentista arrancou o dente.","The dentist pulled the tooth."]
       ]
     }
   },

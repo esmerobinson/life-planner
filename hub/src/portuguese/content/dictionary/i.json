@@ -478,6 +478,13 @@
     "lemma": "ironia",
     "gloss": "irony"
   },
+  "israelita#israelite": {
+    "key": "israelita#israelite",
+    "kind": "word",
+    "lemma": "israelita",
+    "gloss": "Israelite · Hebrew · Jewish",
+    "info": "Of the ancient people of Israel, the people of the Old Testament. For the modern state, Brazilians say israelense."
+  },
   "isso#that": {
     "key": "isso#that",
     "kind": "common",

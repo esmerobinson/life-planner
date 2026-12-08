@@ -40,6 +40,13 @@
     "gloss": "tear (from crying)",
     "info": "Cousa de lágrimas = something to cry about."
   },
+  "lança#spear": {
+    "key": "lança#spear",
+    "kind": "word",
+    "lemma": "lança",
+    "gloss": "spear · lance",
+    "info": "A long spear. In the Greek legend, Achilles wounded Telephus with his spear, and only rust scraped from the same spear could heal the wound."
+  },
   "lance#moment": {
     "key": "lance#moment",
     "kind": "word",

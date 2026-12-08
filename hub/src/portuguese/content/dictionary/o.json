@@ -239,6 +239,13 @@
     "info": "Opens a sentence: 'well, now…'. Alone, 'Ora!' brushes something aside: 'Oh, come on!'. 'Ora esta!' = Well, really!",
     "note": "Today in speech: 'bom', 'então'. 'Ora!' survives in 'ora, ora' (well, well)."
   },
+  "oráculo#oracle": {
+    "key": "oráculo#oracle",
+    "kind": "word",
+    "lemma": "oráculo",
+    "gloss": "oracle",
+    "info": "In ancient Greece, the answer a god gave through a priest or priestess, or the place where it was given (o oráculo de Delfos)."
+  },
   "oral#oral": {
     "key": "oral#oral",
     "kind": "word",
@@ -280,6 +287,13 @@
     "lemma": "orgulho",
     "gloss": "pride",
     "info": "Pride: ter orgulho de = to be proud of. Orgulhoso = proud. Parada do Orgulho LGBT = the Pride parade."
+  },
+  "origem#origin": {
+    "key": "origem#origin",
+    "kind": "word",
+    "lemma": "origem",
+    "gloss": "origin · source",
+    "info": "Where something comes from. De origem italiana = of Italian origin. Plural origens."
   },
   "original#original": {
     "key": "original#original",
