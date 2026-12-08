@@ -30,6 +30,8 @@ export interface Inputs {
   grammar: Record<string, GrammarPoint>;
   aliases: Record<string, string>;
   splits: Record<string, string[]>;
+  /** The raw text of the JSON sources, so repeated keys (which JSON.parse silently drops) can be caught. */
+  raw?: Partial<Record<"dictionary" | "grammar" | "aliases" | "splits", string>>;
 }
 
 export interface Outputs {
@@ -59,6 +61,37 @@ export function roman(n: number): string {
   let out = "";
   for (const [v, s] of table) while (n >= v) (out += s), (n -= v);
   return out;
+}
+
+/** The names a verb's why may start with: its form, as listed in the guide (section 10). */
+export const FORM_NAMES = [
+  "Presente do subjuntivo", "Imperfeito do subjuntivo", "Futuro do subjuntivo", "Futuro do pretérito",
+  "Presente", "Pretérito perfeito", "Imperfeito", "Mais-que-perfeito", "Futuro", "Imperativo",
+  "Personal infinitive", "Infinitive", "Gerúndio", "Past participle",
+];
+/** A verb's why: a form name, then the rest of the form up to the first colon, then the reason. */
+export const WHY_SHAPE = new RegExp(`^(?:${FORM_NAMES.join("|")})(?=[\\s,:(+])[^:]{0,120}: \\S`);
+
+/** Keys that appear more than once at the top level of a JSON object's text (JSON.parse keeps only the last). */
+export function duplicateTopLevelKeys(text: string): string[] {
+  const seen = new Set<string>();
+  const dups: string[] = [];
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "{" || ch === "[") depth++;
+    else if (ch === "}" || ch === "]") depth--;
+    else if (ch === '"') {
+      const start = i;
+      for (i++; i < text.length && text[i] !== '"'; i++) if (text[i] === "\\") i++;
+      if (depth === 1 && /^\s*:/.test(text.slice(i + 1, i + 64))) {
+        const key = JSON.parse(text.slice(start, i + 1)) as string;
+        if (seen.has(key)) dups.push(key);
+        seen.add(key);
+      }
+    }
+  }
+  return dups;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -273,6 +306,9 @@ export function buildContent(inp: Inputs): { outputs: Outputs; errors: string[] 
       errors.push(`page_map.json chapter ${i + 1}: ${pm.length} pages for a heading + ${c.paragraphs.length} paragraphs`);
   });
 
+  for (const [name, text] of Object.entries(inp.raw ?? {}))
+    for (const k of duplicateTopLevelKeys(text ?? "")) errors.push(`${name}.json: "${k}" appears twice (only the last one would be kept)`);
+
   const nums = Object.keys(inp.chapters).map(Number).sort((a, b) => a - b);
   for (const n of nums) {
     const file = `${String(n).padStart(3, "0")}.md`;
@@ -322,9 +358,14 @@ export function buildContent(inp: Inputs): { outputs: Outputs; errors: string[] 
           const prev = list[list.length - 1];
           if (!prev || prev[0] !== n || prev[1] !== i) list.push([n, i]);
         }
+        const isVerb = !!entry && inp.dictionary[entry]?.kind === "verb";
+        if (isVerb && !why) errors.push(`${at}: verb "${text}" has no why ({key|why-id})`);
+        if (why && !isVerb) errors.push(`${at}: "${text}" has a why but is not a verb`);
         if (why) {
           usedWhy.add(why);
           if (src.why[why] === undefined) errors.push(`${at}: why "${why}" has no line in the why: block`);
+          else if (isVerb && !WHY_SHAPE.test(src.why[why]))
+            errors.push(`${at}: why "${why}" must start with the form (Presente, Pretérito perfeito, Infinitive…) and a colon`);
         }
       }
       paragraphs.push({ tokens, en: p.en, page: pm[i + 1], words: countWords(tokens) });
@@ -388,14 +429,21 @@ export function loadInputs(dir = HERE): Inputs {
     const m = /^(\d{3})\.md$/.exec(f);
     if (m) chapters[Number(m[1])] = readFileSync(resolve(chapterDir, f), "utf8");
   }
+  const raw = {
+    dictionary: readFileSync(resolve(dir, "src/dictionary.json"), "utf8"),
+    grammar: readFileSync(resolve(dir, "src/grammar.json"), "utf8"),
+    aliases: readFileSync(resolve(dir, "src/aliases.json"), "utf8"),
+    splits: readFileSync(resolve(dir, "src/splits.json"), "utf8"),
+  };
   return {
     book: readFileSync(resolve(dir, "book.txt"), "utf8"),
     pageMap: readJson(resolve(dir, "page_map.json")),
     chapters,
-    dictionary: readJson(resolve(dir, "src/dictionary.json")),
-    grammar: readJson(resolve(dir, "src/grammar.json")),
-    aliases: readJson(resolve(dir, "src/aliases.json")),
-    splits: readJson(resolve(dir, "src/splits.json")),
+    dictionary: JSON.parse(raw.dictionary),
+    grammar: JSON.parse(raw.grammar),
+    aliases: JSON.parse(raw.aliases),
+    splits: JSON.parse(raw.splits),
+    raw,
   };
 }
 

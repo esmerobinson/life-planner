@@ -83,6 +83,21 @@ describe("<DetailsPanel> word", () => {
     expect(repo.unsaveCard).toHaveBeenCalledWith("vocab", "agora#now");
   });
 
+  it("a card saved under a phase 1 key (põem#put) shows as saved on the põem token, and unsaving removes that card", async () => {
+    const token = chapter.paragraphs[0].tokens.find((t) => t[0] === "põem")!;
+    expect(token[1]).toBe("pôr#put");
+    const vocab = { id: cardId("vocab", "põem#put"), kind: "vocab", ref: "põem#put", chapter: 2, para: 0, savedAt: 1 } as PtCardRow;
+    const conj = { id: cardId("conjugation", "põem#put"), kind: "conjugation", ref: "põem#put", chapter: 2, para: 0, savedAt: 1 } as PtCardRow;
+    setup(pick({ key: token[1]! }), { cards: [vocab, conj] });
+    expect(await screen.findByRole("button", { name: "Saved ✓" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Flagged ✓" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Saved ✓" }));
+    await waitFor(() => expect(repo.unsaveCard).toHaveBeenCalledWith("vocab", "põem#put"));
+    fireEvent.click(screen.getByRole("button", { name: "Flagged ✓" }));
+    await waitFor(() => expect(repo.unsaveCard).toHaveBeenCalledWith("conjugation", "põem#put"));
+    expect(repo.saveCard).not.toHaveBeenCalled();
+  });
+
   it("a removed card is not saved; phrases say Turns of phrase", async () => {
     const row = { id: cardId("phrase", "a-pena-na-mão#phrase"), kind: "phrase", ref: "a-pena-na-mão#phrase", chapter: 2, para: 0, savedAt: 1, removed: true } as PtCardRow;
     setup(pick({ key: "a-pena-na-mão#phrase", phrase: true, text: "a pena na mão", why: undefined }), { cards: [row] });

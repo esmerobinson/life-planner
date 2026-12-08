@@ -10,11 +10,13 @@ import { describe, expect, it } from "vitest";
 import {
   buildContent,
   dictionaryChunk as buildChunk,
+  duplicateTopLevelKeys,
   loadInputs,
   parseChapterSource,
   readBook,
   roman,
   tokenize,
+  WHY_SHAPE,
   type Inputs,
 } from "../../../scripts/portuguese/build";
 import { dictionaryChunk, loadEntry, type Book, type Chapter, type Entry, type GrammarPoint, type Token } from "./content";
@@ -190,7 +192,28 @@ describe("build: whole chapters", () => {
     ["a page map that does not fit", { pageMap: [[1, 1], [3, 3]] }, /page_map/],
     ["a grammar id that does not exist", { chapters: { 1: CH1 + "nope:\n- a | b | c\n" } }, /grammar "nope"/],
     ["a grammar row without three parts", { chapters: { 1: CH1 + "nope:\n- a | b\n" }, grammar: { nope: {} as GrammarPoint } }, /three parts/],
+    [
+      "a key written twice in dictionary.json",
+      { raw: { dictionary: '{\n  "mar#sea": {"kind": "word", "lemma": "mar", "gloss": "sea"},\n  "mar#sea": {"kind": "word", "lemma": "mar", "gloss": "ocean"}\n}' } },
+      /dictionary\.json: "mar#sea" appears twice/,
+    ],
+    ["a grammar id written twice in grammar.json", { raw: { grammar: '{"a-card": {"id": "a-card"}, "a-card": {"id": "a-card"}}' } }, /grammar\.json: "a-card" appears twice/],
+    ["a verb why that does not start with its form", { chapters: { 1: CH1.replace("vive: Presente, ela:", "vive: She lives now, so:") } }, /why "vive" must start with the form/],
+    ["a verb with no why", { chapters: { 1: CH1.replace("vive{viver#live|vive}", "vive{viver#live}").replace("vive: Presente, ela: how she lives now.\n", "") } }, /verb "vive" has no why/],
+    ["a why on a word that is not a verb", { chapters: { 1: CH1.replace("só{só#alone}", "só{só#alone|vive}") } }, /"só" has a why but is not a verb/],
   ];
+
+  it("finds repeated top-level keys only, ignoring nested ones and keys inside strings", () => {
+    const text = '{\n "a#x": {"k": 1, "k": 2, "note": "\\"a#x\\": no"},\n "b#y": ["a#x"],\n "a#x": {}\n}';
+    expect(duplicateTopLevelKeys(text)).toEqual(["a#x"]);
+    expect(duplicateTopLevelKeys('{"a": 1, "b": {"a": 2}}')).toEqual([]);
+  });
+
+  it("a why starts with a form name from the guide", () => {
+    for (const ok of ["Presente, eu: now.", "Infinitive after fazer/mandar: to build.", "Gerúndio (-ndo = '-ing') + lhe (to it): giving.", "Presente do subjuntivo, nós: let's."])
+      expect(ok).toMatch(WHY_SHAPE);
+    for (const bad of ["Present, eu: now.", "He lives now: so.", "Presentes, eu: x"]) expect(bad).not.toMatch(WHY_SHAPE);
+  });
   it.each(broken)("fails the build on %s", (_name, over, message) => {
     const { errors } = buildContent(inputs(over));
     expect(errors.join("\n")).toMatch(message);
@@ -362,7 +385,7 @@ describe("content: every key, why and grammar point resolves", () => {
           if (why) {
             expect(entry && dictionary[entry]?.kind, `${at}: why on a non-verb`).toBe("verb");
             expect(c.why[why], `${at} why ${why}`).toBeTypeOf("string");
-            expect(c.why[why], `${at} why ${why} must start "<form>: "`).toMatch(/^[^:]{3,120}: \S/);
+            expect(c.why[why], `${at} why ${why} must start with its form name, then ": "`).toMatch(WHY_SHAPE);
             used.add(why);
           }
         }
@@ -456,6 +479,7 @@ describe("content: wording lint", () => {
   walk("dictionary", dictionary);
   walk("grammar", grammar);
   for (const c of chapters) {
+    walk(`ch${c.n}.titleEn`, c.titleEn);
     walk(`ch${c.n}.why`, c.why);
     walk(`ch${c.n}.grammar`, c.grammar);
     c.paragraphs.forEach((p, i) => walk(`ch${c.n}¶${i + 1}.en`, p.en));
