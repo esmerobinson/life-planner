@@ -53,6 +53,13 @@
     "lemma": "Mata-cavalos",
     "gloss": "the street (see Rua de Mata-cavalos)"
   },
+  "mau#bad": {
+    "key": "mau#bad",
+    "kind": "word",
+    "lemma": "mau / má",
+    "gloss": "bad",
+    "info": "Mau, má, maus, más = bad. Opposite of bom. In speech 'ruim' is more common: um filme ruim."
+  },
   "me#me": {
     "key": "me#me",
     "kind": "common",
@@ -121,6 +128,14 @@
       "left": "Meter today lives in informal set phrases: meter o nariz (stick your nose in), meter o pé (to leave, take off), meter a mão (to steal, or to punch). Avoid it as a plain 'put'."
     }
   },
+  "metido-consigo#phrase": {
+    "key": "metido-consigo#phrase",
+    "kind": "phrase",
+    "lemma": "metido consigo",
+    "gloss": "withdrawn · kept to himself",
+    "info": "Literally 'put away with himself'.",
+    "note": "Today: 'fechado' or 'na dele'. Careful: 'metido' alone today means stuck-up, snobbish."
+  },
   "meu#my": {
     "key": "meu#my",
     "kind": "common",
@@ -135,6 +150,13 @@
     "gloss": "me (after a preposition)",
     "info": "The form of 'me' after a preposition: para mim, de mim, a mim, por mim. With com it joins up: comigo."
   },
+  "ministro#minister": {
+    "key": "ministro#minister",
+    "kind": "word",
+    "lemma": "ministro",
+    "gloss": "minister (of government)",
+    "info": "Talking about 'a lua e os ministros' = the moon and the politicians: small talk."
+  },
   "miúdo#tiny": {
     "key": "miúdo#tiny",
     "kind": "word",
@@ -148,6 +170,13 @@
     "lemma": "mobília",
     "gloss": "furniture",
     "note": "Today 'móveis' is more common."
+  },
+  "moça#girl": {
+    "key": "moça#girl",
+    "kind": "word",
+    "lemma": "moça",
+    "gloss": "girl · young woman",
+    "info": "Moça = a young woman; moço = a young man. Still common, a bit old-fashioned in big cities. The joke: he offers everything but female company."
   },
   "mocidade#youth": {
     "key": "mocidade#youth",
@@ -222,5 +251,19 @@
     "lemma": "muito (adverb)",
     "gloss": "very · a lot",
     "info": "Before an adjective or after a verb it never changes: muito bonitos (very pretty), estudou muito (he studied a lot)."
+  },
+  "murmurar#murmur": {
+    "key": "murmurar#murmur",
+    "kind": "verb",
+    "lemma": "murmurar",
+    "gloss": "to murmur",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Murmurar = to murmur, say quietly. In speech: 'falar baixinho'.",
+      "ex": [
+        ["Ele murmurou um obrigado.","He murmured a thank-you."],
+        ["Fala baixinho, o bebê está dormindo.","Speak quietly, the baby is asleep (everyday)."]
+      ]
+    }
   }
 }

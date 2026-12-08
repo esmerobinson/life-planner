@@ -36,6 +36,9 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `future-subjunctive` | The futuro do subjuntivo is built on the 3rd person plural pretérito perfeito minus *-ram* (+ *-r*); used after *se*, *quando*, *assim que*, relative *que / onde / como* for possible future events; with *espero que* the present subjunctive is used instead. | Cunha & Cintra, chapter "Verbo" (futuro do subjuntivo: formação e emprego). |
 | `future-subjunctive` † | Spanish has the future subjunctive only in legal and set phrases; Portuguese uses it in everyday speech. | Cunha & Cintra, chapter "Verbo" (note on the future subjunctive in the Romance languages). |
 | `se-passive` | *se* with a 3rd person verb and no expressed agent = the passive / indeterminate *se* (*vende-se*, *diz-se*); normative grammar makes the verb agree with a plural subject (*vendem-se casas*). | Cunha & Cintra, chapter "Pronomes" (pronome *se*: apassivador and indeterminador); Bechara 2015. |
+| `imperative` | Commands to *você / o senhor* use the present subjunctive form (*continue, venha*); the affirmative *tu* command is the *tu* present minus -s (*vê, vai*); the negative *tu* command is *não* + present subjunctive (*não consultes*). | Cunha & Cintra, chapter "Verbo" (Imperativo: formação). |
+| `imperative` † | Spoken Brazilian uses the *tu*-derived form (*vem, fala, olha*) as the everyday command even with *você*. | Bagno 2012 (imperativo no português brasileiro); Castilho 2010. |
+| `futuro-probability` | The futuro do presente and futuro do pretérito express supposition or probability in the present and past (*terão*, *teria uns cinquenta anos*); speech prefers *dever* + infinitive. | Cunha & Cintra, chapter "Verbo" (emprego do futuro: "para exprimir incerteza, probabilidade"); Bagno 2012. |
 | `tu-vos` † | *Tu* is used in the South (Rio Grande do Sul), parts of the North and Northeast and in Rio speech, often with the 3rd person verb (*tu vai*); *vós* is gone from speech, kept in liturgy and formal rhetoric. | Bagno 2012 (pronomes de 2ª pessoa); Castilho 2010 (tu / você in Brazilian Portuguese). |
 
 ## Then-and-now claims in entries
@@ -51,4 +54,10 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `deitar#put-down` † | *Deitar fora* = throw away (Portugal); *deitar e rolar* = do as you please (Brazil, informal). | Aulete Digital, *deitar* (locuções); Michaelis, *deitar*. |
 | `ligeiro#light` | In Brazil *ligeiro* is mainly "quick, nimble". | Aulete Digital, *ligeiro*. |
 | `campo-santo#cemetery`, `mocidade#youth`, `eia#come-on`, `molesto#irksome` | Marked as literary / dated in today's Brazilian usage. | Aulete Digital and Michaelis, each headword. |
+| `casmurro#withdrawn` | Two dictionary senses: "muito teimoso" (stubborn) and "retraído, triste" (withdrawn, sullen). | Aulete Digital, *casmurro* (senses 1–4). |
+| `vulgo#common-people` † | *Vulgo* = "also known as" before a nickname (*Fulano, vulgo Zé*). | Aulete Digital and Michaelis, *vulgo* (adv.). |
+| `cuidar#suppose` † | *Cuidar que* = to think, suppose (old); today *cuidar de* = take care of. | Aulete Digital, *cuidar* (original entry, "julgar, pensar"). |
+| `central#central-railway` † | The Estrada de Ferro Dom Pedro II was renamed Estrada de Ferro Central do Brasil in 1889; Engenho Novo is a station on the line. | Wikipedia (pt), "Estrada de Ferro Central do Brasil". |
+| `renânia#renania` | Petrópolis's districts (quarteirões) were named by Major Koeler after the colonists' German regions: Mosela, Renânia, Westfália… | Correio da Manhã, "Petrópolis homenageia Major Koeler em solenidade" (2025), correiodamanha.com.br. |
+| `cochilar#doze` † | *Cochilar* comes from Kimbundu. | Houaiss, *cochilar* (etimologia: quimbundo *kukoxila*). |
 | `de#by` | Passive "by" was often *de* in 19th-century Portuguese (*levado de*); today *por*; *de* survives with feelings and states (*cheio de*, *cercado de*). | Cunha & Cintra, chapter "Preposição" (Preposições: *de* and *por* with the agente da passiva). |

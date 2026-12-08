@@ -4,6 +4,10 @@
     "a#the",
     "a#to"
   ],
+  "acabar": [
+    "acabar#end-up",
+    "acabar#finish"
+  ],
   "alcançar": [
     "alcançar#grasp",
     "alcançar#manage"
@@ -28,6 +32,10 @@
     "fazer#have-done",
     "fazer#make"
   ],
+  "fim": [
+    "fim#aim",
+    "fim#end"
+  ],
   "grande": [
     "grande#great",
     "grande#large"
@@ -49,8 +57,18 @@
     "muito#very"
   ],
   "o": [
+    "o#him",
     "o#that-which",
     "o#the"
+  ],
+  "passar": [
+    "passar#go-beyond",
+    "passar#move-on",
+    "passar#spend"
+  ],
+  "pegar": [
+    "pegar#catch-on",
+    "pegar#take-up"
   ],
   "pintura": [
     "pintura#paint",

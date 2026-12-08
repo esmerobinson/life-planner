@@ -20,6 +20,13 @@
     "gloss": "paper · role",
     "info": "Papel = paper. 'Ter grande papel' = to play a big role."
   },
+  "para-que#phrase": {
+    "key": "para-que#phrase",
+    "kind": "phrase",
+    "lemma": "para que",
+    "gloss": "so that · for (someone) to",
+    "info": "Para que + subjunctive = so that: falei devagar para que ele entendesse."
+  },
   "para#to": {
     "key": "para#to",
     "kind": "common",
@@ -53,6 +60,20 @@
     "gloss": "to move on to (doing)",
     "info": "'passo a escrever' = I move on to writing. A useful pattern: 'passou a trabalhar aqui' = he started working here."
   },
+  "passar#go-beyond": {
+    "key": "passar#go-beyond",
+    "kind": "verb",
+    "lemma": "passar (passar de)",
+    "gloss": "to go beyond · to get past",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar de = to go beyond, get past: não passou do gesto = it went no further than the gesture. Já passou das dez = it's gone ten.",
+      "ex": [
+        ["Não passou de um susto.","It was nothing more than a scare."],
+        ["Já passa da meia-noite.","It's past midnight."]
+      ]
+    }
+  },
   "passar#move-on": {
     "key": "passar#move-on",
     "kind": "verb",
@@ -68,11 +89,39 @@
       ]
     }
   },
+  "passar#spend": {
+    "key": "passar#spend",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to spend (time)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar + time = to spend it: passar uns dias = to spend a few days. Passar as férias = to spend the holidays.",
+      "ex": [
+        ["Passei uma semana na praia.","I spent a week at the beach."],
+        ["Vem passar o fim de semana aqui!","Come and spend the weekend here!"]
+      ]
+    }
+  },
   "pássaro#bird": {
     "key": "pássaro#bird",
     "kind": "word",
     "lemma": "pássaro",
     "gloss": "bird"
+  },
+  "pegar#catch-on": {
+    "key": "pegar#catch-on",
+    "kind": "verb",
+    "lemma": "pegar",
+    "gloss": "to catch on · to stick",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (pegou, peguei).",
+      "use": "Of a name, a fashion or an idea: pegar = to catch on, to stick. A moda pegou = the fashion caught on. Also of plants (to take root) and engines (to start): o carro não pegou.",
+      "ex": [
+        ["O apelido pegou.","The nickname stuck."],
+        ["O carro não pegou.","The car wouldn't start."]
+      ]
+    }
   },
   "pegar#take-up": {
     "key": "pegar#take-up",
@@ -117,6 +166,13 @@
       ]
     }
   },
+  "pequeno#small": {
+    "key": "pequeno#small",
+    "kind": "common",
+    "lemma": "pequeno",
+    "gloss": "small · little",
+    "info": "'Com pequeno esforço' = with little effort."
+  },
   "perder#lose": {
     "key": "perder#lose",
     "kind": "verb",
@@ -157,6 +213,13 @@
     "lemma": "pessoa",
     "gloss": "person",
     "info": "Pessoas = people. Also 'toda a pessoa' = his whole person, all of him."
+  },
+  "petrópolis#petropolis": {
+    "key": "petrópolis#petropolis",
+    "kind": "name",
+    "lemma": "Petrópolis",
+    "gloss": "Petrópolis",
+    "info": "A mountain town near Rio, the emperor's summer residence. Rich families spent the hot months there."
   },
   "pintar#paint": {
     "key": "pintar#paint",
@@ -203,6 +266,13 @@
     "kind": "word",
     "lemma": "poço",
     "gloss": "well"
+  },
+  "pode-ser-que#phrase": {
+    "key": "pode-ser-que#phrase",
+    "kind": "phrase",
+    "lemma": "pode ser que",
+    "gloss": "it may be that · maybe",
+    "info": "Pode ser que + subjunctive: pode ser que chova = it might rain. Pode ser! alone = maybe! / sure, why not."
   },
   "poder#can": {
     "key": "poder#can",
@@ -251,6 +321,13 @@
     "kind": "phrase",
     "lemma": "por baixo",
     "gloss": "underneath"
+  },
+  "por-graça#phrase": {
+    "key": "por-graça#phrase",
+    "kind": "phrase",
+    "lemma": "por graça",
+    "gloss": "for fun · as a joke",
+    "note": "Today: 'de brincadeira' or 'pra zoar' (slang)."
   },
   "por#for": {
     "key": "por#for",

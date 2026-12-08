@@ -323,5 +323,75 @@
       ["-s at the end of a verb"," in the book often means tu: incitas, deixas, vais."],
       ["vos is not vós:"," vos = you / to you (object), vós = you (subject)."]
     ]
+  },
+  "imperative": {
+    "id": "imperative",
+    "title": "Telling someone to do something: continue, venha, vê",
+    "short": [
+      ["To você / o senhor:"," use the Presente do subjuntivo form: continue, venha, fique, não cuide."],
+      ["To tu:"," the plain tu form without -s: vê, vai; but não + subjuntivo: não consultes."]
+    ],
+    "what": [
+      ["Imperativo:"," the verb form for commands, requests and invitations."],
+      ["Two 'yous', two sets of forms:"," polite você / o senhor in the 3rd person, friendly tu with its own forms."]
+    ],
+    "build": {
+      "intro": "How the command is made:",
+      "rows": [
+        ["você: -ar verbs → -e","continuar → continue, ficar → fique"],
+        ["você: -er / -ir verbs → -a","vir → venha, cuidar (não) → não cuide"],
+        ["tu, positive","tu vês → vê, tu vais → vai (drop the -s)"],
+        ["tu, negative","não + subjuntivo: não consultes, não vás"],
+        ["vocês","continuem, venham"]
+      ]
+    },
+    "today": [
+      ["Most of Brazil, in speech:"," the tu form for everyone, even with você: vem cá! fala! olha! senta aí!"],
+      ["Polite or written:"," the subjunctive form: Venha conhecer! Continue, por favor."],
+      ["Softer:"," Pode + infinitive: pode sentar = do sit down."]
+    ],
+    "ex": [
+      ["Venha jantar com a gente!","Come and have dinner with us! (polite / written)"],
+      ["Vem cá!","Come here! (everyday speech)"],
+      ["Não se preocupe.","Don't worry."]
+    ],
+    "watch": [
+      ["Same form, two jobs:"," continue is also 'that he may continue' (subjunctive)."],
+      ["Spoken Brazil mixes:"," vem / venha, fala / fale are both normal; the tu form sounds warmer."]
+    ]
+  },
+  "futuro-probability": {
+    "id": "futuro-probability",
+    "title": "Futuro for 'probably': terão, teria",
+    "short": [
+      ["Futuro"," (terá, terão) can mean 'probably is / probably has' now."],
+      ["Futuro do pretérito"," (teria) can mean 'probably was / probably had' then."]
+    ],
+    "what": [
+      ["A guess, not a future:"," the speaker isn't sure, so he puts the verb in the future."],
+      ["English uses 'must' or 'probably':"," teria cinquenta anos = he must have been about fifty."]
+    ],
+    "build": {
+      "intro": "The forms:",
+      "rows": [
+        ["Futuro (now, a guess)","ele terá, eles terão = he / they probably have"],
+        ["Futuro do pretérito (then, a guess)","ele teria = he probably had, he must have had"],
+        ["Built on","the infinitive + -á, -ão / -ia: ter → terá, teria"]
+      ]
+    },
+    "today": [
+      ["In speech:"," deve + infinitive: deve ter uns cinquenta anos = he must be about fifty."],
+      ["Also:"," acho que, talvez, provavelmente."],
+      ["The futuro for guessing:"," still alive in questions: Que horas serão? = I wonder what time it is."]
+    ],
+    "ex": [
+      ["Deve ter uns trinta anos.","He must be about thirty."],
+      ["Onde estará ela agora?","Where can she be now? (I wonder)"],
+      ["Teria uns vinte anos na época.","She'd have been about twenty then."]
+    ],
+    "watch": [
+      ["Not a promise:"," 'terão isso' here is 'probably have', not 'will have'."],
+      ["teria"," is also the plain conditional: eu teria ido = I would have gone."]
+    ]
   }
 }

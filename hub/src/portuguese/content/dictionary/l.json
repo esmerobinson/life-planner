@@ -1,4 +1,11 @@
 {
+  "lá#there": {
+    "key": "lá#there",
+    "kind": "common",
+    "lemma": "lá",
+    "gloss": "there (over there)",
+    "info": "Lá = there, away from both of us. Vai lá = go on, go there."
+  },
   "lacuna#gap": {
     "key": "lacuna#gap",
     "kind": "word",
@@ -20,6 +27,12 @@
     "gloss": "vegetables",
     "info": "Singular used for 'vegetables' in general.",
     "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
+  },
+  "leitura#reading": {
+    "key": "leitura#reading",
+    "kind": "word",
+    "lemma": "leitura",
+    "gloss": "reading"
   },
   "lembrar#occur-to": {
     "key": "lembrar#occur-to",
@@ -120,5 +133,11 @@
     "kind": "word",
     "lemma": "louça",
     "gloss": "china · crockery"
+  },
+  "lua#moon": {
+    "key": "lua#moon",
+    "kind": "word",
+    "lemma": "lua",
+    "gloss": "moon"
   }
 }

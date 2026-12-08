@@ -1,4 +1,10 @@
 {
+  "rapaz#young-man": {
+    "key": "rapaz#young-man",
+    "kind": "word",
+    "lemma": "rapaz",
+    "gloss": "young man · lad"
+  },
   "raro#rare": {
     "key": "raro#rare",
     "kind": "word",
@@ -16,6 +22,27 @@
     "kind": "word",
     "lemma": "recente",
     "gloss": "recent"
+  },
+  "recitar#recite": {
+    "key": "recitar#recite",
+    "kind": "verb",
+    "lemma": "recitar",
+    "gloss": "to recite",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recitar = to recite (a poem, from memory or reading). Recitar versos = to recite poetry.",
+      "ex": [
+        ["Ela recitou um poema.","She recited a poem."],
+        ["Ele adora recitar versos.","He loves reciting poetry."]
+      ]
+    }
+  },
+  "recluso#reclusive": {
+    "key": "recluso#reclusive",
+    "kind": "word",
+    "lemma": "recluso",
+    "gloss": "reclusive · shut away",
+    "info": "Also a noun: a recluse, and in law a prisoner."
   },
   "recompor#rebuild": {
     "key": "recompor#rebuild",
@@ -64,6 +91,13 @@
     "kind": "word",
     "lemma": "reminiscência",
     "gloss": "memory · reminiscence"
+  },
+  "renânia#renania": {
+    "key": "renânia#renania",
+    "kind": "name",
+    "lemma": "Renania",
+    "gloss": "Renania (a district of Petrópolis)",
+    "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
   },
   "reproduzir#reproduce": {
     "key": "reproduzir#reproduce",

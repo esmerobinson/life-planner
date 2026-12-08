@@ -36,6 +36,13 @@
     "gloss": "she · it (f.)",
     "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
   },
+  "ele#he": {
+    "key": "ele#he",
+    "kind": "common",
+    "lemma": "ele",
+    "gloss": "he · him · it (m.)",
+    "info": "In speech Brazilians also use ele as an object: vi ele = I saw him (written: eu o vi)."
+  },
   "eles#they": {
     "key": "eles#they",
     "kind": "common",
@@ -60,6 +67,21 @@
     "kind": "word",
     "lemma": "encanto",
     "gloss": "charm · delight"
+  },
+  "encontrar#meet": {
+    "key": "encontrar#meet",
+    "kind": "verb",
+    "lemma": "encontrar",
+    "gloss": "to meet · to find",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encontrar = to meet (by chance or by plan) and to find. Encontrar-se com = to meet up with. A gente se encontra lá = we'll meet there.",
+      "ex": [
+        ["Encontrei um amigo no metrô.","I ran into a friend on the metro."],
+        ["Não encontro meus óculos.","I can't find my glasses."],
+        ["A gente se encontra às oito?","Shall we meet at eight?"]
+      ]
+    }
   },
   "enfim#in-short": {
     "key": "enfim#in-short",
@@ -164,6 +186,12 @@
       ]
     }
   },
+  "esforço#effort": {
+    "key": "esforço#effort",
+    "kind": "word",
+    "lemma": "esforço",
+    "gloss": "effort"
+  },
   "espinho#thorn": {
     "key": "espinho#thorn",
     "kind": "word",
@@ -200,6 +228,13 @@
       ],
       "left": "The thing-as-subject pattern (esqueceu-me) survives in Portugal and formal writing: 'esqueceu-me o nome dele' (his name escapes me)."
     }
+  },
+  "esse#that": {
+    "key": "esse#that",
+    "kind": "common",
+    "lemma": "esse / essa",
+    "gloss": "that (near you) · this",
+    "info": "Esse, essa = that (near the person you talk to): essa caverna = that cave of yours. In Brazilian speech esse also does the job of este (this)."
   },
   "estação#season": {
     "key": "estação#season",
