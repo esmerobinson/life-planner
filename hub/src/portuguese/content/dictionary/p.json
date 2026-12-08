@@ -47,6 +47,13 @@
     "lemma": "palavra",
     "gloss": "word"
   },
+  "pálido#pale": {
+    "key": "pálido#pale",
+    "kind": "word",
+    "lemma": "pálido",
+    "gloss": "pale",
+    "info": "Pale. Ficar pálido = to go pale."
+  },
   "papel#paper": {
     "key": "papel#paper",
     "kind": "word",
@@ -115,6 +122,28 @@
     "kind": "word",
     "lemma": "particular",
     "gloss": "personal · private · peculiar"
+  },
+  "partidário#party-man": {
+    "key": "partidário#party-man",
+    "kind": "word",
+    "lemma": "partidário",
+    "gloss": "party man · supporter · partisan",
+    "info": "A supporter of a cause or a political party (partido). Ser partidário de = to be in favour of."
+  },
+  "partir#set-off": {
+    "key": "partir#set-off",
+    "kind": "verb",
+    "lemma": "partir",
+    "gloss": "to set off · to leave · to break",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Partir = to leave, set off (a little formal; speech: sair, ir embora). Also to break, split: partir o pão. A partir de = from (a time or place) on: a partir de hoje.",
+      "ex": [
+        ["O trem parte às oito.","The train leaves at eight."],
+        ["A partir de amanhã, tudo muda.","From tomorrow on, everything changes."],
+        ["Partiu o bolo em oito.","She cut the cake into eight."]
+      ]
+    }
   },
   "passado#last": {
     "key": "passado#last",
@@ -199,6 +228,13 @@
     "lemma": "passo",
     "gloss": "step · pace · walk",
     "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
+  },
+  "pé#foot": {
+    "key": "pé#foot",
+    "kind": "word",
+    "lemma": "pé",
+    "gloss": "foot",
+    "info": "Foot. A pé = on foot. De pé / em pé = standing. Ao pé de = at the foot of, next to."
   },
   "pedir#ask": {
     "key": "pedir#ask",
@@ -344,6 +380,21 @@
       ]
     }
   },
+  "perder#miss": {
+    "key": "perder#miss",
+    "kind": "verb",
+    "lemma": "perder",
+    "gloss": "to miss (an event, a bus)",
+    "verb": {
+      "form": "Irregular in the eu form: perco (presente), perca (subjunctive); otherwise regular -er.",
+      "use": "Perder = to lose, and also to miss something you could have seen or caught: perder o ônibus (miss the bus), não perder um jogo (never miss a game). Perder a hora = to oversleep.",
+      "ex": [
+        ["Perdi o ônibus.","I missed the bus."],
+        ["Ele não perde um jogo do Flamengo.","He never misses a Flamengo game."],
+        ["Perdi a hora hoje.","I overslept today."]
+      ]
+    }
+  },
   "perguntar#ask": {
     "key": "perguntar#ask",
     "kind": "verb",
@@ -406,6 +457,27 @@
     "lemma": "personagem",
     "gloss": "character · figure"
   },
+  "persuasão#conviction": {
+    "key": "persuasão#conviction",
+    "kind": "word",
+    "lemma": "persuasão",
+    "gloss": "conviction · persuasion",
+    "info": "Being persuaded, or the act of persuading. Sorrir de persuasão = to smile because you are convinced (here, by the praise)."
+  },
+  "perto#near": {
+    "key": "perto#near",
+    "kind": "common",
+    "lemma": "perto",
+    "gloss": "near · close",
+    "info": "Perto de = near: perto do júri (near the court), perto de casa (near home). Aqui perto = near here."
+  },
+  "pesado#heavy": {
+    "key": "pesado#heavy",
+    "kind": "word",
+    "lemma": "pesado",
+    "gloss": "heavy",
+    "info": "Heavy. In slang: hard, intense: o clima ficou pesado (the atmosphere got heavy)."
+  },
   "pescoço#neck": {
     "key": "pescoço#neck",
     "kind": "word",
@@ -425,6 +497,14 @@
     "lemma": "Petrópolis",
     "gloss": "Petrópolis",
     "info": "A mountain town near Rio, the emperor's summer residence. Rich families spent the hot months there."
+  },
+  "pilhéria#joke": {
+    "key": "pilhéria#joke",
+    "kind": "word",
+    "lemma": "pilhéria",
+    "gloss": "joke · witticism",
+    "info": "A witty or teasing remark.",
+    "note": "Old-fashioned today. Brazilians say 'piada' (joke) or 'brincadeira'."
   },
   "pintar#paint": {
     "key": "pintar#paint",
@@ -569,12 +649,27 @@
     "gloss": "inside · on the inside",
     "info": "Por dentro = on the inside. Estar por dentro = to be in the know (slang)."
   },
+  "por-gosto#phrase": {
+    "key": "por-gosto#phrase",
+    "kind": "phrase",
+    "lemma": "por gosto",
+    "gloss": "for pleasure · because you like it",
+    "info": "Por gosto = for the pleasure of it, by choice: não é por gosto (it's not because I want to)."
+  },
   "por-graça#phrase": {
     "key": "por-graça#phrase",
     "kind": "phrase",
     "lemma": "por graça",
     "gloss": "for fun · as a joke",
     "note": "Today: 'de brincadeira' or 'pra zoar' (slang)."
+  },
+  "por-mais-que#phrase": {
+    "key": "por-mais-que#phrase",
+    "kind": "phrase",
+    "lemma": "por mais (…) que",
+    "gloss": "however (much) · no matter how",
+    "info": "Por mais que + subjunctive = however much, no matter how: por mais que eu tente (however hard I try). With an adjective in the middle: por mais modesto que seja (however modest he may be). Always followed by the subjunctive.",
+    "note": "Still everyday Brazilian: por mais que eu queira…"
   },
   "por#for": {
     "key": "por#for",
@@ -631,6 +726,20 @@
     "lemma": "pouco",
     "gloss": "little · not much · seldom",
     "info": "Pouco = little, not much. Pouco apareço = I seldom go out. Um pouco = a bit (note the difference: pouco is 'little', um pouco is 'a little')."
+  },
+  "pousar#rest": {
+    "key": "pousar#rest",
+    "kind": "verb",
+    "lemma": "pousar",
+    "gloss": "to set down · to rest · (birds, planes) to land",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pousar = to put down gently, to rest something on: pousou a mão no meu ombro. Birds and planes pousam (land). Also, informally, to stay the night: pousar na casa de alguém.",
+      "ex": [
+        ["O avião pousou às dez.","The plane landed at ten."],
+        ["Pousou o copo na mesa.","He set the glass down on the table."]
+      ]
+    }
   },
   "preciso#necessary": {
     "key": "preciso#necessary",
@@ -692,12 +801,27 @@
     "lemma": "preto",
     "gloss": "black"
   },
+  "preto#black-man": {
+    "key": "preto#black-man",
+    "kind": "word",
+    "lemma": "preto",
+    "gloss": "Black man (in 1899, often an enslaved man)",
+    "info": "In the book 'o preto' is a Black man; in a Rio household of 1857 he would almost always have been enslaved (slavery in Brazil lasted until 1888).",
+    "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery."
+  },
   "prima#cousin": {
     "key": "prima#cousin",
     "kind": "word",
     "lemma": "primo / prima",
     "gloss": "cousin",
     "info": "Prima Justina = Cousin Justina. Older people were called by their family link: prima, mana, tio."
+  },
+  "primeiro#first": {
+    "key": "primeiro#first",
+    "kind": "word",
+    "lemma": "primeiro",
+    "gloss": "first",
+    "info": "O primeiro = the first one. As an adverb: primeiro = first (primeiro, vamos comer)."
   },
   "principal#main": {
     "key": "principal#main",
@@ -782,6 +906,13 @@
     "gloss": "(my) own",
     "info": "'é própria' = it is my own (I own it, not rented).",
     "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  },
+  "público#public": {
+    "key": "público#public",
+    "kind": "word",
+    "lemma": "público",
+    "gloss": "public",
+    "info": "Public: escola pública (state school). As a noun: o público = the audience."
   },
   "pungir#pierce": {
     "key": "pungir#pierce",

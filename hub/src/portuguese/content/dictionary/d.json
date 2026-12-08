@@ -19,6 +19,13 @@
     "gloss": "from there · from then",
     "info": "Dali a duas semanas = two weeks later (from then)."
   },
+  "dama#lady": {
+    "key": "dama#lady",
+    "kind": "word",
+    "lemma": "dama",
+    "gloss": "lady",
+    "info": "A lady (a little formal). Also the queen in cards, and draughts: jogar damas (to play draughts). Dama de honra = bridesmaid."
+  },
   "daquela#of-that": {
     "key": "daquela#of-that",
     "kind": "common",
@@ -40,6 +47,14 @@
     "gloss": "to spread · to pass on",
     "info": "Dar curso à alcunha = to spread the nickname around, to keep it going.",
     "note": "Today: 'espalhar' (to spread)."
+  },
+  "dar-para#phrase": {
+    "key": "dar-para#phrase",
+    "kind": "phrase",
+    "lemma": "dar para",
+    "gloss": "to be up to · to be cut out for · (dá pra) it's possible",
+    "info": "Não dar para algo = not to be fit for it, not up to it: ele não dá pra isso (he's not cut out for it).",
+    "note": "Very common today in speech, as 'dar pra': dá pra me ajudar? (can you help me?), não dá (it can't be done)."
   },
   "dar-por-falta#phrase": {
     "key": "dar-por-falta#phrase",
@@ -192,6 +207,13 @@
     "lemma": "de",
     "gloss": "of · from"
   },
+  "debate#debate": {
+    "key": "debate#debate",
+    "kind": "word",
+    "lemma": "debate",
+    "gloss": "debate · argument",
+    "info": "A debate or discussion. Here, the arguments in court."
+  },
   "decênio#decade": {
     "key": "decênio#decade",
     "kind": "word",
@@ -250,6 +272,13 @@
       ]
     }
   },
+  "defesa#defence": {
+    "key": "defesa#defence",
+    "kind": "word",
+    "lemma": "defesa",
+    "gloss": "defence · speech for the defence",
+    "info": "Defence, in war, sport or court. In court, a defesa = the defence lawyer's case or speech."
+  },
   "deitar#put-down": {
     "key": "deitar#put-down",
     "kind": "verb",
@@ -274,6 +303,13 @@
       "left": "'Deitar' as 'throw, put' lives on in Portugal (deitar fora = throw away) and in Brazilian 'deitar e rolar' = to do as you please (lit. lie down and roll)."
     }
   },
+  "deixar-de#stop-doing": {
+    "key": "deixar-de#stop-doing",
+    "kind": "common",
+    "lemma": "deixar de",
+    "gloss": "to stop (doing) · to fail to",
+    "info": "The 'de' of deixar de + infinitive: deixei de fumar = I stopped smoking; não deixe de ir = don't fail to go."
+  },
   "deixar-se-estar#phrase": {
     "key": "deixar-se-estar#phrase",
     "kind": "phrase",
@@ -294,6 +330,21 @@
         ["Deixei o celular em casa.","I left my phone at home."],
         ["Deixa eu ver!","Let me see!"],
         ["Deixei de fumar.","I stopped smoking."]
+      ]
+    }
+  },
+  "deixar#stop-doing": {
+    "key": "deixar#stop-doing",
+    "kind": "verb",
+    "lemma": "deixar de",
+    "gloss": "to stop (doing) · (não deixar de) not to fail to",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Deixar de + infinitive = to stop doing, give up: deixei de fumar (I gave up smoking). With a negative it means 'not fail to', 'be sure to': não deixe de ir! (be sure to go!). Raramente deixava de… = it rarely failed to…",
+      "ex": [
+        ["Deixei de fumar.","I gave up smoking."],
+        ["Não deixe de me ligar!","Be sure to call me!"],
+        ["Ela nunca deixa de responder.","She never fails to reply."]
       ]
     }
   },
@@ -337,6 +388,13 @@
     "lemma": "deputado",
     "gloss": "deputy (member of parliament)"
   },
+  "desamparado#helpless": {
+    "key": "desamparado#helpless",
+    "kind": "word",
+    "lemma": "desamparado",
+    "gloss": "helpless · abandoned",
+    "info": "Without help or protection (amparo = support)."
+  },
   "desaparecer#disappear": {
     "key": "desaparecer#disappear",
     "kind": "verb",
@@ -350,6 +408,13 @@
         ["Minhas chaves desapareceram de novo!","My keys have disappeared again!"]
       ]
     }
+  },
+  "descanso#rest": {
+    "key": "descanso#rest",
+    "kind": "word",
+    "lemma": "descanso",
+    "gloss": "rest · break",
+    "info": "Rest, a pause. The verb is descansar (to rest). Descanso de tela = screensaver."
   },
   "descompor#lose-composure": {
     "key": "descompor#lose-composure",
@@ -393,6 +458,13 @@
       ]
     }
   },
+  "desde-que#phrase": {
+    "key": "desde-que#phrase",
+    "kind": "phrase",
+    "lemma": "desde que",
+    "gloss": "ever since · (+ subjunctive) as long as",
+    "info": "Desde que + a past verb = ever since: desde que ela chegou (ever since she arrived). Desde que + subjunctive = as long as, provided that: pode ir, desde que volte cedo (you can go, as long as you come back early)."
+  },
   "desde#since": {
     "key": "desde#since",
     "kind": "common",
@@ -405,6 +477,13 @@
     "kind": "word",
     "lemma": "desejo",
     "gloss": "wish · desire"
+  },
+  "desesperadamente#desperately": {
+    "key": "desesperadamente#desperately",
+    "kind": "word",
+    "lemma": "desesperadamente",
+    "gloss": "desperately",
+    "info": "From desesperado (desperate) + -mente (= -ly)."
   },
   "desmiolado#scatterbrain": {
     "key": "desmiolado#scatterbrain",
@@ -456,6 +535,13 @@
       ]
     }
   },
+  "desta-vez#phrase": {
+    "key": "desta-vez#phrase",
+    "kind": "phrase",
+    "lemma": "desta vez",
+    "gloss": "this time",
+    "info": "Desta vez = this time (de + esta + vez): desta vez eu pago (this time I'm paying). Also 'dessa vez' in speech."
+  },
   "destas#of-these": {
     "key": "destas#of-these",
     "kind": "common",
@@ -469,6 +555,13 @@
     "lemma": "deste = de + este",
     "gloss": "of this · from this",
     "info": "'Deste modo' = in this way. Also desta, destes, destas."
+  },
+  "destes#of-these": {
+    "key": "destes#of-these",
+    "kind": "common",
+    "lemma": "destes (= de + estes)",
+    "gloss": "of these · like this",
+    "info": "De + estes joined. After a noun, 'um … destes' = a … like this, this kind of: um dia destes (one of these days), um tamanhão destes (a big lad like this). In speech: 'desses'."
   },
   "destino#destiny": {
     "key": "destino#destiny",
@@ -489,6 +582,39 @@
     "lemma": "dever",
     "gloss": "duty",
     "info": "O dever = duty. Also a verb: dever = must, to owe."
+  },
+  "dever#must": {
+    "key": "dever#must",
+    "kind": "verb",
+    "lemma": "dever",
+    "gloss": "must · should · ought to",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Dever + infinitive = must, should: você deve descansar (you should rest). It also says what is probably true: deve estar chovendo (it must be raining). Dever = to owe: devo dez reais a ele.",
+      "ex": [
+        ["Você deve descansar.","You should rest."],
+        ["Ele deve chegar logo.","He should be here soon (probably)."],
+        ["Quanto te devo?","How much do I owe you?"]
+      ]
+    }
+  },
+  "deveras#really": {
+    "key": "deveras#really",
+    "kind": "word",
+    "lemma": "deveras",
+    "gloss": "really · truly",
+    "info": "Deveras = really, in earnest (from de + veras, 'true things').",
+    "note": "Rare today, literary. People say 'de verdade' or 'mesmo'.",
+    "modern": {
+      "line": "Agora é que ele vai namorar de verdade.",
+      "how": "De verdade after a verb = really, for real: gosto de verdade. Mesmo works the same way: é mesmo! (it really is!). Sério? = really?",
+      "ex": [
+        ["Agora é pra valer.","Now it's for real."],
+        ["Você gostou mesmo?","Did you really like it?"],
+        ["Ele estava com medo de verdade.","He was really scared."]
+      ],
+      "left": "'Deveras' survives in formal writing and jokes, often for effect: 'deveras interessante' (most interesting)."
+    }
   },
   "devido#proper": {
     "key": "devido#proper",
@@ -693,12 +819,27 @@
     "gloss": "Dona (polite title for a woman)",
     "info": "Dona, written D., goes before a woman's first name: D. Glória. Still everyday in Brazil: Dona Maria, a senhora quer café?"
   },
+  "donde#from-where": {
+    "key": "donde#from-where",
+    "kind": "common",
+    "lemma": "donde (= de + onde)",
+    "gloss": "from where · whence",
+    "info": "De + onde joined: from where.",
+    "note": "Today Brazilians write and say 'de onde': de onde você é?"
+  },
   "dor#grief": {
     "key": "dor#grief",
     "kind": "word",
     "lemma": "dor",
     "gloss": "grief · pain",
     "info": "Dor = pain (dor de cabeça = headache) and grief, sorrow."
+  },
+  "dorminhoco#sleepy": {
+    "key": "dorminhoco#sleepy",
+    "kind": "word",
+    "lemma": "dorminhoco",
+    "gloss": "sleepy · sleepyhead",
+    "info": "Someone who sleeps a lot, a sleepyhead; olhos dorminhocos = sleepy, heavy-lidded eyes. Still used, often fondly: seu dorminhoco!"
   },
   "dormir#sleep": {
     "key": "dormir#sleep",

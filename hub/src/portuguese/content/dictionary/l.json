@@ -33,6 +33,14 @@
     "gloss": "broad · broadly · wide",
     "info": "Rir largo = to laugh broadly, heartily. Careful: largo means wide, not 'large' (large = grande)."
   },
+  "largo#long": {
+    "key": "largo#long",
+    "kind": "word",
+    "lemma": "largo",
+    "gloss": "long (of time) · lengthy",
+    "info": "For time, largo can mean long, drawn out: largos anos (long years). This is literary; usually largo = wide, broad (uma rua larga). It never means 'large' (= grande).",
+    "note": "Today for time: 'longo' or 'muito tempo': depois de longos instantes."
+  },
   "lavadouro#wash-house": {
     "key": "lavadouro#wash-house",
     "kind": "word",
@@ -40,6 +48,13 @@
     "gloss": "wash-house · washing place",
     "info": "Where clothes were washed by hand.",
     "note": "Today: 'tanque' or 'área de serviço'."
+  },
+  "lazer#leisure": {
+    "key": "lazer#leisure",
+    "kind": "word",
+    "lemma": "lazer",
+    "gloss": "leisure · free time",
+    "info": "Free time, recreation: área de lazer (recreation area in a building)."
   },
   "legado#legacy": {
     "key": "legado#legacy",
@@ -181,6 +196,13 @@
     "gloss": "to them",
     "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
     "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
+  },
+  "lição#lesson": {
+    "key": "lição#lesson",
+    "kind": "word",
+    "lemma": "lição",
+    "gloss": "lesson",
+    "info": "A lesson, or homework: fazer a lição (do your homework). Lição de vida = a life lesson. For a class, Brazilians usually say 'aula'."
   },
   "ligeiro#light": {
     "key": "ligeiro#light",

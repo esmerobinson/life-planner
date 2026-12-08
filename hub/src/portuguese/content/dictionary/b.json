@@ -63,6 +63,25 @@
     "gloss": "Bentinho (the narrator as a boy)",
     "info": "Bento + -inho (little): 'little Bento', the narrator, Bento Santiago, as a teenager."
   },
+  "besta#mule": {
+    "key": "besta#mule",
+    "kind": "word",
+    "lemma": "besta",
+    "gloss": "mule (for riding) · beast",
+    "info": "In 1899 a besta was a riding animal, usually a mule; it is pronounced with a closed e (bêsta).",
+    "note": "Today 'besta' is mainly an insult (idiot) or slang. A mule is 'mula'.",
+    "modern": {
+      "line": "…vê-lo montar todas as manhãs a mula que minha mãe deu pra ele…",
+      "how": "For the animal, Brazilians say mula (mule) or burro (donkey; also used loosely for any mule). Besta lives on as slang: besta = stupid, an idiot; ficar besta = to be amazed; metido a besta = stuck-up.",
+      "ex": [
+        ["Ele subiu na mula.","He got on the mule."],
+        ["Não seja besta!","Don't be an idiot!"],
+        ["Fiquei besta com o preço.","I was stunned by the price."],
+        ["Ela é meio metida a besta.","She's a bit stuck-up."]
+      ],
+      "left": "The animal sense survives in country speech and in set phrases like 'besta de carga' (beast of burden). In the North and Northeast, besta can also mean a mare."
+    }
+  },
   "bico#beak": {
     "key": "bico#beak",
     "kind": "word",

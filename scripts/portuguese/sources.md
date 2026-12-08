@@ -44,6 +44,7 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `ter-participle` | The pretérito perfeito composto (*tenho visto*) expresses an action repeated or continuing from the past up to the present, unlike the English present perfect; a single finished action takes the pretérito perfeito simples. | Cunha & Cintra, chapter "Verbo" (pretérito perfeito composto: emprego). |
 | `superlative-issimo` | The absolute synthetic superlative in *-íssimo*; learned forms on the Latin stem (*amaríssimo*, *facílimo*); irregular *ótimo*, *péssimo*, *máximo*, *mínimo*; popular *amarguíssimo*. | Cunha & Cintra, chapter "Adjetivo" (superlativo absoluto sintético). |
 | `tu-vos` † | *Tu* is used in the South (Rio Grande do Sul), parts of the North and Northeast and in Rio speech, often with the 3rd person verb (*tu vai*); *vós* is gone from speech, kept in liturgy and formal rhetoric. | Bagno 2012 (pronomes de 2ª pessoa); Castilho 2010 (tu / você in Brazilian Portuguese). |
+| `gerund-helpers` † | Auxiliary + gerúndio periphrases (estar, ir, andar, viver, ficar + -ndo) express duration and its kind (in progress, gradual, habitual, continuing); European Portuguese prefers estar a + infinitive. | Cunha & Cintra, chapter "Verbo" (conjugações perifrásticas: auxiliares + gerúndio); Bagno 2012 (gerúndio no português brasileiro). |
 
 ## Then-and-now claims in entries
 
@@ -84,3 +85,20 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `personal-infinitive` card † | Inflected infinitive (sermos, serem), its use after prepositions, and its overlap with the future subjunctive in regular verbs. | Cunha & Cintra, *Nova Gramática*, chapter "Verbo" (infinitivo pessoal); Bechara, *Moderna Gramática Portuguesa*, chapter "Verbo" (infinitivo pessoal). |
 | `lembrar#remember` (não me lembra) † | The construction with the thing remembered as subject (*não me lembra* = it doesn't come back to me) is old / European; Brazilian usage prefers *lembrar(-se) de*. | Aulete Digital, *lembrar* (intransitive sense: "vir à memória"). |
 | `de#by` | Passive "by" was often *de* in 19th-century Portuguese (*levado de*); today *por*; *de* survives with feelings and states (*cheio de*, *cercado de*). | Cunha & Cintra, chapter "Preposição" (Preposições: *de* and *por* with the agente da passiva). |
+| `besta#mule` | *Besta* = a riding animal, a mule; [Brasil, informal] *besta* = stupid, *ficar besta* = amazed, *metido a besta* = stuck-up; [Brasil: Norte, Nordeste] *besta* = mare; pronounced with closed e. | Priberam Dicionário, *besta¹* (senses 1–3, 8–11; locuções). |
+| `surto#leap` | Original sense "elevação, voo alto", "impulso, arrancada"; today "aparecimento inesperado" (*surto de hepatite*) and *Psic.* "crise psicótica". | Aulete Digital, *surto* (senses 1–5). |
+| `selim#saddle` | *Selim*: 1. seat of a bicycle or motorbike; 2. a small, flat saddle. | Aulete Digital, *selim*. |
+| `florear#show-off` | *Florear*: "tornar-se vistoso; demonstrar brilho"; also to embellish a story or speech with flourishes. | Aulete Digital, *florear* (senses 3, 4, 7). |
+| `foro#courts` | *Foro*: "tribunal em que se administra justiça"; *foro íntimo* = conscience. | Aulete Digital, *foro²* (original entry). |
+| `capitalismo#capitalism` | *Capitalista*: "pessoa que vive da renda de um capital" (the sense behind the book's joke). | Aulete Digital, *capitalista* (sense 3). |
+| `referir#recount` | *Referir*: "expor oralmente ou por escrito; contar, relatar"; *referir-se a* = to refer to. | Aulete Digital, *referir* (senses 1–2, 6). |
+| `deveras#really` | *Deveras* = "na verdade, realmente, de fato"; from *de* + *veras*. | Aulete Digital, *deveras*. |
+| `pilhéria#joke` | *Pilhéria* = "dito engraçado…; piada, chiste"; labelled *pop.* in the original entry. | Aulete Digital, *pilhéria*. |
+| `namorar#court` | *Namorar*: 1. "ter relações amorosas"; 2. "cortejar, galantear"; 3. to eye something with desire (*namorando esse carro*). | Aulete Digital, *namorar*. |
+| `escanchar#sit-astride`, `enfeixar#gather`, `apear#lift-down` | *Escanchar(-se)* = to sit astride as on a horse; *enfeixar* = to tie in a bundle, gather what was scattered; *apear* = to get down or help down from a mount or vehicle. | Aulete Digital, each headword. |
+| `largo#long` | *Largo*, sense "que se prolonga; demorado, longo" (*por um largo tempo*). | Aulete Digital, *largo¹* (sense 5). |
+| `aljube#aljube` | *Aljube*: old underground prison for clergy; from Arabic *al-jubb*. The Rio Aljube: a former church prison at the foot of the Morro da Conceição. | Aulete Digital, *aljube*; Wikipedia (pt), "Museu Penitenciário do Estado do Rio de Janeiro" (search snippet only †). |
+| `rua-das-violas#phrase` † | Named after the viola makers who had workshops there. | Search result only (UFG music journal article); not opened. |
+| `preto#black-man` † | *Preto* is the official IBGE colour/race category; both *preto* and *negro* are used by Black Brazilians. | IBGE census categories (branca, preta, parda, amarela, indígena); not re-checked. |
+| `vigário#parish-priest` † | *Conto do vigário* = a confidence trick. | Aulete Digital, *conto* / *vigário* (locução); not found in the fetched *vigário* text. |
+| `medo#fear` † | *Ter medo a* (old) vs *ter medo de* (today). | Aulete Digital, *medo* (fetched; shows only *medo de* in modern examples); the *medo a* claim from the text itself. |

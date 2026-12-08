@@ -27,6 +27,13 @@
     "info": "Destas = of these (days): a recent night.",
     "note": "Still said: 'um dia desses' = the other day."
   },
+  "uma-ou-outra-vez#phrase": {
+    "key": "uma-ou-outra-vez#phrase",
+    "kind": "phrase",
+    "lemma": "uma ou outra vez",
+    "gloss": "now and then · once in a while",
+    "info": "Lit. 'one or another time': now and then. Today also: de vez em quando, uma vez ou outra."
+  },
   "uma-vez-que#phrase": {
     "key": "uma-vez-que#phrase",
     "kind": "phrase",

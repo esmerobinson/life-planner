@@ -53,6 +53,20 @@
       ]
     }
   },
+  "jogar#play": {
+    "key": "jogar#play",
+    "kind": "verb",
+    "lemma": "jogar",
+    "gloss": "to play (a game) · to throw",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (joguei).",
+      "use": "Jogar = to play a game or sport: jogar futebol, jogar cartas. Brincar is to play as children do. Jogar also means to throw: jogar fora (throw away).",
+      "ex": [
+        ["Vamos jogar baralho?","Shall we play cards?"],
+        ["Joga isso fora!","Throw that away!"]
+      ]
+    }
+  },
   "josé-dias#phrase": {
     "key": "josé-dias#phrase",
     "kind": "phrase",
@@ -66,6 +80,13 @@
     "lemma": "junto",
     "gloss": "together · (junto de) next to",
     "info": "Agrees like an adjective: sempre juntos (always together), juntas (two women together)."
+  },
+  "júri#jury": {
+    "key": "júri#jury",
+    "kind": "word",
+    "lemma": "júri",
+    "gloss": "jury · jury court",
+    "info": "The jury, or the court where a jury sits (o Tribunal do Júri, for serious crimes)."
   },
   "jurisprudência#law": {
     "key": "jurisprudência#law",

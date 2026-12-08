@@ -20,6 +20,21 @@
     "gloss": "each · every",
     "info": "Cada um = each one, everyone. Cada vez = each time."
   },
+  "cair#fall": {
+    "key": "cair#fall",
+    "kind": "verb",
+    "lemma": "cair",
+    "gloss": "to fall · to drop",
+    "verb": {
+      "form": "Irregular: caio, cai, caímos, caem; imperfeito caía.",
+      "use": "Cair = to fall: caí da bicicleta (I fell off my bike). Many uses: a ficha caiu (the penny dropped), cair bem (to suit, go down well), cair na real (to face reality).",
+      "ex": [
+        ["Cuidado pra não cair!","Careful not to fall!"],
+        ["Essa cor cai bem em você.","That colour suits you."],
+        ["A ficha caiu.","The penny dropped."]
+      ]
+    }
+  },
   "calado#quiet": {
     "key": "calado#quiet",
     "kind": "word",
@@ -126,6 +141,13 @@
     "gloss": "corner",
     "info": "Canto also means 'song' (from cantar)."
   },
+  "capitalismo#capitalism": {
+    "key": "capitalismo#capitalism",
+    "kind": "word",
+    "lemma": "capitalismo",
+    "gloss": "capitalism · (here) living off capital",
+    "info": "Today: capitalism, the economic system. In the book (1899) it is a joke: 'as serenas funções do capitalismo' = the calm life of a capitalista, a man who lives on the income from his money."
+  },
   "capitu#capitu": {
     "key": "capitu#capitu",
     "kind": "name",
@@ -147,6 +169,13 @@
     "lemma": "cara",
     "gloss": "face",
     "info": "A cara = the face. In Brazilian slang 'o cara' = the guy, and 'cara!' = man!, dude!"
+  },
+  "carne#flesh": {
+    "key": "carne#flesh",
+    "kind": "word",
+    "lemma": "carne",
+    "gloss": "flesh · meat",
+    "info": "Meat, and the flesh of the body. As carnes = a person's bulk, his body. Em carne e osso = in the flesh."
   },
   "caro#dear": {
     "key": "caro#dear",
@@ -204,6 +233,13 @@
     "kind": "word",
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
+  },
+  "cavalo#horse": {
+    "key": "cavalo#horse",
+    "kind": "word",
+    "lemma": "cavalo",
+    "gloss": "horse",
+    "info": "A cavalo = on horseback. Andar a cavalo = to ride."
   },
   "caverna#cave": {
     "key": "caverna#cave",
@@ -329,6 +365,13 @@
       ]
     }
   },
+  "chão#ground": {
+    "key": "chão#ground",
+    "kind": "word",
+    "lemma": "chão",
+    "gloss": "ground · floor",
+    "info": "The ground, or the floor of a room: senta no chão (sit on the floor)."
+  },
   "charlatão#charlatan": {
     "key": "charlatão#charlatan",
     "kind": "word",
@@ -425,6 +468,13 @@
     "gloss": "copper · (os cobres) coppers, small change",
     "info": "Os cobres = copper coins, a little money.",
     "note": "Today: 'uns trocados' (some change) or 'uma grana' (slang, money)."
+  },
+  "cocheira#stable": {
+    "key": "cocheira#stable",
+    "kind": "word",
+    "lemma": "cocheira",
+    "gloss": "stable · coach house",
+    "info": "Where horses and carriages were kept (from coche, coach)."
   },
   "cochilar#doze": {
     "key": "cochilar#doze",
@@ -802,6 +852,13 @@
       ]
     }
   },
+  "corpo#body": {
+    "key": "corpo#body",
+    "kind": "word",
+    "lemma": "corpo",
+    "gloss": "body",
+    "info": "The body. De corpo e alma = body and soul, wholeheartedly."
+  },
   "corredor#corridor": {
     "key": "corredor#corridor",
     "kind": "word",
@@ -850,6 +907,13 @@
     "lemma": "Cosme",
     "gloss": "Cosme (Uncle Cosme)",
     "info": "The narrator's uncle, his mother's brother."
+  },
+  "costume#custom": {
+    "key": "costume#custom",
+    "kind": "word",
+    "lemma": "costume",
+    "gloss": "custom · habit",
+    "info": "A custom or habit: os costumes do tempo (the customs of the time). De costume = usual: como de costume (as usual). Careful: a costume to wear is 'fantasia'."
   },
   "crer#believe": {
     "key": "crer#believe",
@@ -921,6 +985,13 @@
       ]
     }
   },
+  "crime#crime": {
+    "key": "crime#crime",
+    "kind": "word",
+    "lemma": "crime",
+    "gloss": "crime · (no crime) criminal law",
+    "info": "A crime. For a lawyer, 'trabalhar no crime' = to work in criminal law (today: 'na área criminal')."
+  },
   "cuidar#suppose": {
     "key": "cuidar#suppose",
     "kind": "verb",
@@ -958,6 +1029,13 @@
         ["Cumprimenta sua mãe por mim.","Say hello to your mother for me."]
       ]
     }
+  },
+  "cumprimento#compliment": {
+    "key": "cumprimento#compliment",
+    "kind": "word",
+    "lemma": "cumprimento",
+    "gloss": "compliment · greeting · congratulations",
+    "info": "A greeting or a compliment. Meus cumprimentos! = my congratulations! / my compliments. Careful: comprimento (with o) = length."
   },
   "cumprir#fulfil": {
     "key": "cumprir#fulfil",

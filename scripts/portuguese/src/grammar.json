@@ -1362,5 +1362,92 @@
         " tomara = had taken, but tomara que… = I hope that…"
       ]
     ]
+  },
+  "gerund-helpers": {
+    "id": "gerund-helpers",
+    "title": "Helper verb + -ndo: ia comendo, vivia olhando",
+    "short": [
+      [
+        "Helper verb + gerúndio (-ndo)",
+        " = an action that goes on over time."
+      ],
+      [
+        "The helper says how it goes on:",
+        " now, bit by bit, all the time, or staying put."
+      ]
+    ],
+    "what": [
+      [
+        "Gerúndio:",
+        " the -ndo form of a verb (comendo, olhando), like English '-ing'."
+      ],
+      [
+        "One idea:",
+        " the helper verb (estar, ir, viver, ficar, andar) adds a shade to the -ndo verb, as English does with 'keep on', 'go on', 'be always'."
+      ]
+    ],
+    "build": {
+      "intro": "Helper verb, in any tense + gerúndio:",
+      "rows": [
+        [
+          "estar + -ndo",
+          "in progress right now: está chovendo = it's raining"
+        ],
+        [
+          "ir + -ndo",
+          "going on bit by bit: vai melhorando = it's gradually getting better"
+        ],
+        [
+          "viver + -ndo",
+          "always doing it: vive reclamando = he's forever complaining"
+        ],
+        [
+          "ficar + -ndo",
+          "staying put doing it: fiquei esperando = I stayed there waiting"
+        ],
+        [
+          "andar + -ndo",
+          "doing it lately, here and there: anda dizendo = he's been going around saying"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Everyday Brazilian:",
+        " all five are alive in speech: tô indo (I'm on my way), vai levando (getting by), vive viajando."
+      ],
+      [
+        "Getting by:",
+        " 'vou levando' = I'm getting by, the usual answer to 'tudo bem?' when things are so-so."
+      ]
+    ],
+    "ex": [
+      [
+        "Ela vive viajando.",
+        "She's always travelling."
+      ],
+      [
+        "Aos poucos, fui entendendo.",
+        "Little by little, I came to understand."
+      ],
+      [
+        "Fiquei te esperando uma hora!",
+        "I sat waiting for you for an hour!"
+      ],
+      [
+        "Ele anda dizendo que vai se mudar.",
+        "He's been saying he's going to move."
+      ]
+    ],
+    "watch": [
+      [
+        "Portugal is different:",
+        " European Portuguese says estar a + infinitive (está a chover); Brazil says está chovendo."
+      ],
+      [
+        "Not a separate action:",
+        " in 'ia comendo' he is not 'going' anywhere: ir only shows the action going on."
+      ]
+    ]
   }
 }

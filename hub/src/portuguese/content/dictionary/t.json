@@ -12,6 +12,13 @@
     "gloss": "perhaps · maybe",
     "info": "Talvez + Imperfeito / Presente do subjuntivo: talvez ele venha = maybe he'll come."
   },
+  "tamanhão#great-big": {
+    "key": "tamanhão#great-big",
+    "kind": "word",
+    "lemma": "tamanhão",
+    "gloss": "great big one · big lump (of a boy)",
+    "info": "Tamanho (size) + -ão (big): a great big one. Um tamanhão destes = a great big lad like this. Brazilian speech today: um marmanjo desses."
+  },
   "também#also": {
     "key": "também#also",
     "kind": "common",
@@ -86,6 +93,13 @@
       ]
     }
   },
+  "terra#ground": {
+    "key": "terra#ground",
+    "kind": "word",
+    "lemma": "terra",
+    "gloss": "ground · earth · land",
+    "info": "The ground, earth, soil, land; also the Earth, and your homeland (minha terra = where I come from)."
+  },
   "testamento#will": {
     "key": "testamento#will",
     "kind": "word",
@@ -147,6 +161,13 @@
     "gloss": "all · every · the whole",
     "info": "Todos os amigos = all the friends. Toda a cara = the whole face. Todo dia = every day."
   },
+  "toga#gown": {
+    "key": "toga#gown",
+    "kind": "word",
+    "lemma": "toga",
+    "gloss": "gown (of a lawyer or judge) · toga",
+    "info": "The black gown worn by lawyers and judges in court, or a Roman toga."
+  },
   "tomar#hold": {
     "key": "tomar#hold",
     "kind": "verb",
@@ -191,6 +212,20 @@
         ["Ele bem que queria que ela ficasse.","He'd have loved her to stay."]
       ],
       "left": "'Tomara!' alone is an everyday reply: 'Você vai passar na prova.' 'Tomara!' (= I hope so!). 'Tomara ele que' with a named person is the old pattern."
+    }
+  },
+  "trabalhar#work": {
+    "key": "trabalhar#work",
+    "kind": "verb",
+    "lemma": "trabalhar",
+    "gloss": "to work",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Trabalhar = to work. Trabalhar em / com = to work in, with: trabalho com marketing. Trabalhar no crime (1899, of a lawyer) = to work in criminal law.",
+      "ex": [
+        ["Trabalho num banco.","I work in a bank."],
+        ["Ela trabalha com design.","She works in design."]
+      ]
     }
   },
   "traduzir#translate": {
@@ -256,6 +291,13 @@
         ["Ela tremia de frio.","She was shivering with cold."]
       ]
     }
+  },
+  "trêmulo#trembling": {
+    "key": "trêmulo#trembling",
+    "kind": "word",
+    "lemma": "trêmulo",
+    "gloss": "trembling · shaky",
+    "info": "Shaking. From tremer (to tremble)."
   },
   "três#three": {
     "key": "três#three",

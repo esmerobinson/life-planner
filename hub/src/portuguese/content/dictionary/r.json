@@ -17,6 +17,13 @@
     "lemma": "rápido",
     "gloss": "quick · fast"
   },
+  "raramente#rarely": {
+    "key": "raramente#rarely",
+    "kind": "word",
+    "lemma": "raramente",
+    "gloss": "rarely · seldom",
+    "info": "From raro (rare) + -mente (= -ly)."
+  },
   "raro#rare": {
     "key": "raro#rare",
     "kind": "word",
@@ -125,6 +132,28 @@
       ]
     }
   },
+  "referir#recount": {
+    "key": "referir#recount",
+    "kind": "verb",
+    "lemma": "referir",
+    "gloss": "to recount · to tell · (referir-se a) to refer to",
+    "note": "In this sense, formal today. Brazilians say 'contar': contava os debates.",
+    "verb": {
+      "form": "Irregular in the eu form: refiro (presente), refira (subjunctive); otherwise regular -ir.",
+      "use": "Referir = to tell, report (formal): o livro refere as façanhas… Today it is mostly referir-se a = to refer to, to mean: a quem você se refere? (who do you mean?).",
+      "ex": [
+        ["A quem você está se referindo?","Who are you referring to?"],
+        ["Ele me contou a discussão toda.","He told me the whole argument (everyday)."]
+      ]
+    }
+  },
+  "reflexão#reflection": {
+    "key": "reflexão#reflection",
+    "kind": "word",
+    "lemma": "reflexão",
+    "gloss": "reflection · thought",
+    "info": "Thinking something over. The verb is refletir."
+  },
   "reinar#rage": {
     "key": "reinar#rage",
     "kind": "verb",
@@ -220,6 +249,13 @@
       ]
     }
   },
+  "respiração#breathing": {
+    "key": "respiração#breathing",
+    "kind": "word",
+    "lemma": "respiração",
+    "gloss": "breathing · breath",
+    "info": "Ter a respiração curta = to be short of breath."
+  },
   "responder#answer": {
     "key": "responder#answer",
     "kind": "verb",
@@ -276,6 +312,13 @@
       ]
     }
   },
+  "resto#rest": {
+    "key": "resto#rest",
+    "kind": "word",
+    "lemma": "resto",
+    "gloss": "rest · remainder",
+    "info": "What is left: o resto = the rest. Os restos = leftovers."
+  },
   "rígido#stiff": {
     "key": "rígido#stiff",
     "kind": "word",
@@ -318,6 +361,13 @@
     "gloss": "Robespierre",
     "info": "Maximilien Robespierre, a leader of the French Revolution: a favourite topic for after-dinner talk."
   },
+  "roça#countryside": {
+    "key": "roça#countryside",
+    "kind": "word",
+    "lemma": "roça",
+    "gloss": "the country · small farm",
+    "info": "The countryside, a farm in the interior. Da roça = from the country, countrified: comida da roça (country food). Still everyday in Brazil."
+  },
   "rodaque#frock-coat": {
     "key": "rodaque#frock-coat",
     "kind": "word",
@@ -338,6 +388,13 @@
     "lemma": "roupa",
     "gloss": "clothes · clothing",
     "info": "A roupa (singular) = clothes. Roupa suja = dirty laundry."
+  },
+  "rua-das-violas#phrase": {
+    "key": "rua-das-violas#phrase",
+    "kind": "phrase",
+    "lemma": "Rua das Violas",
+    "gloss": "Rua das Violas (a street in old Rio)",
+    "info": "A street in the centre of Rio, named after the viola (guitar) makers. The book calls it 'antiga' (former): by the time of writing it had another name."
   },
   "rua-de-mata-cavalos#phrase": {
     "key": "rua-de-mata-cavalos#phrase",

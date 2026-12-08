@@ -82,6 +82,21 @@
     "lemma": "eles / elas",
     "gloss": "they · them"
   },
+  "em-cima-de#phrase": {
+    "key": "em-cima-de#phrase",
+    "kind": "phrase",
+    "lemma": "em cima de",
+    "gloss": "on top of · on",
+    "info": "Em cima de = on, on top of: em cima da mesa (on the table). Em cima alone = up, upstairs. With the article it joins: em cima do, em cima da."
+  },
+  "em-rapaz#phrase": {
+    "key": "em-rapaz#phrase",
+    "kind": "phrase",
+    "lemma": "em rapaz",
+    "gloss": "as a young man",
+    "info": "Em + a stage of life = when he was…: em rapaz (as a young man), em pequeno (as a child).",
+    "note": "Today: 'quando era jovem', 'quando ele era moço'."
+  },
   "em-segredinhos#phrase": {
     "key": "em-segredinhos#phrase",
     "kind": "phrase",
@@ -109,6 +124,13 @@
     "kind": "common",
     "lemma": "em",
     "gloss": "in · on · at"
+  },
+  "embaixo#below": {
+    "key": "embaixo#below",
+    "kind": "common",
+    "lemma": "embaixo",
+    "gloss": "below · underneath · downstairs",
+    "info": "Lá embaixo = down there. Embaixo de = under: embaixo da mesa (under the table)."
   },
   "emoção#emotion": {
     "key": "emoção#emotion",
@@ -158,6 +180,27 @@
       ]
     }
   },
+  "enfeixar#gather": {
+    "key": "enfeixar#gather",
+    "kind": "verb",
+    "lemma": "enfeixar",
+    "gloss": "to gather up · to bundle together",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enfeixar = to tie in a bundle (feixe = bundle), to gather together what was scattered. A literary word; in speech: juntar, reunir.",
+      "ex": [
+        ["Enfeixou a lenha.","He tied the firewood in a bundle."],
+        ["Juntou todas as forças e pulou.","He gathered all his strength and jumped (everyday)."]
+      ]
+    }
+  },
+  "enfim#at-last": {
+    "key": "enfim#at-last",
+    "kind": "common",
+    "lemma": "enfim",
+    "gloss": "at last · finally",
+    "info": "Enfim = at last, finally, after a long wait: enfim sós! (alone at last!). It can also mean 'in short, anyway', summing up."
+  },
   "enfim#in-short": {
     "key": "enfim#in-short",
     "kind": "word",
@@ -205,6 +248,27 @@
     "kind": "word",
     "lemma": "enorme",
     "gloss": "enormous · huge"
+  },
+  "enquanto#while": {
+    "key": "enquanto#while",
+    "kind": "common",
+    "lemma": "enquanto",
+    "gloss": "while · as long as",
+    "info": "Enquanto = while (at the same time): enquanto ele comia, eu lia. Enquanto isso = meanwhile."
+  },
+  "enriquecer#get-rich": {
+    "key": "enriquecer#get-rich",
+    "kind": "verb",
+    "lemma": "enriquecer",
+    "gloss": "to get rich · to enrich",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (enriqueço).",
+      "use": "Enriquecer = to grow rich (ele enriqueceu com o comércio) or to make richer (a leitura enriquece). Everyday speech also says 'ficar rico'.",
+      "ex": [
+        ["Ele enriqueceu vendendo café.","He got rich selling coffee."],
+        ["Ler enriquece o vocabulário.","Reading enriches your vocabulary."]
+      ]
+    }
   },
   "então#then": {
     "key": "então#then",
@@ -281,6 +345,20 @@
     "info": "Entretanto = however, nevertheless. In Portugal it also means 'meanwhile'.",
     "note": "Today in speech: 'mas' or 'só que'."
   },
+  "enviuvar#be-widowed": {
+    "key": "enviuvar#be-widowed",
+    "kind": "verb",
+    "lemma": "enviuvar",
+    "gloss": "to be widowed · to become a widow(er)",
+    "verb": {
+      "form": "Regular -ar verb: enviúvo, enviúva (the u takes an accent in the stressed forms).",
+      "use": "Enviuvar = to lose your husband or wife. It is active in Portuguese: ela enviuvou cedo = she was widowed young. In everyday speech people also say 'ficar viúvo / viúva'.",
+      "ex": [
+        ["Minha avó enviuvou aos quarenta anos.","My grandmother was widowed at forty."],
+        ["Ele ficou viúvo muito cedo.","He was widowed very young (everyday)."]
+      ]
+    }
+  },
   "enxovalhar#soil": {
     "key": "enxovalhar#soil",
     "kind": "verb",
@@ -293,6 +371,41 @@
       "ex": [
         ["Enxovalhou a roupa nova.","He soiled his new clothes (literary)."],
         ["Sujei a camisa.","I got my shirt dirty (everyday)."]
+      ]
+    }
+  },
+  "equitação#riding": {
+    "key": "equitação#riding",
+    "kind": "word",
+    "lemma": "equitação",
+    "gloss": "horse riding · horsemanship",
+    "info": "The art or sport of riding (equestrian). Aula de equitação = a riding lesson."
+  },
+  "erguer#raise": {
+    "key": "erguer#raise",
+    "kind": "verb",
+    "lemma": "erguer",
+    "gloss": "to raise · to lift",
+    "verb": {
+      "form": "Regular -er verb; gu → g before a / o (ergo, erga).",
+      "use": "Erguer = to raise, lift up (a little formal): erguer os olhos (look up), erguer um prédio (put up a building). In speech: levantar.",
+      "ex": [
+        ["Ergueu os olhos do livro.","She looked up from her book."],
+        ["Levanta a mão!","Raise your hand! (everyday)"]
+      ]
+    }
+  },
+  "escanchar#sit-astride": {
+    "key": "escanchar#sit-astride",
+    "kind": "verb",
+    "lemma": "escanchar",
+    "gloss": "to sit (someone) astride",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escanchar = to open your legs as if mounting a horse, to sit astride something; escanchar alguém em = to plonk someone astride. A rare word; in speech: sentar de perna aberta, montar.",
+      "ex": [
+        ["Escanchou o menino no cavalo.","He sat the boy astride the horse."],
+        ["Ela montou na garupa da moto.","She climbed on the back of the motorbike (everyday)."]
       ]
     }
   },
@@ -360,11 +473,25 @@
       ]
     }
   },
+  "escritório#office": {
+    "key": "escritório#office",
+    "kind": "word",
+    "lemma": "escritório",
+    "gloss": "office",
+    "info": "An office: escritório de advocacia (a law firm). Also a study at home."
+  },
   "esforço#effort": {
     "key": "esforço#effort",
     "kind": "word",
     "lemma": "esforço",
     "gloss": "effort"
+  },
+  "específico#specific": {
+    "key": "específico#specific",
+    "kind": "word",
+    "lemma": "específico",
+    "gloss": "specific · (in the book, as a joke) of the species",
+    "info": "Specific, particular. In 'idéias públicas e específicas' it plays on 'espécie' (species): ideas to do with carrying on the species, i.e. sex, as against politics."
   },
   "espinho#thorn": {
     "key": "espinho#thorn",
@@ -480,6 +607,13 @@
     "gloss": "stranger · strange",
     "info": "As a noun: a stranger. As an adjective: strange, odd (que estranho! = how strange!)."
   },
+  "estribo#stirrup": {
+    "key": "estribo#stirrup",
+    "kind": "word",
+    "lemma": "estribo",
+    "gloss": "stirrup",
+    "info": "The metal loop for the rider's foot. Also the step of a carriage or old tram."
+  },
   "estudar#study": {
     "key": "estudar#study",
     "kind": "verb",
@@ -518,6 +652,13 @@
     "lemma": "evocação",
     "gloss": "evocation · calling up (the past)",
     "info": "From evocar, to call up a memory or a spirit."
+  },
+  "exaltado#hot-headed": {
+    "key": "exaltado#hot-headed",
+    "kind": "word",
+    "lemma": "exaltado",
+    "gloss": "hot-headed · fiery · worked up",
+    "info": "Fiery, passionate, easily worked up. Ficar exaltado = to get heated."
   },
   "examinar#examine": {
     "key": "examinar#examine",
@@ -608,5 +749,12 @@
     "kind": "word",
     "lemma": "externo",
     "gloss": "external · outward"
+  },
+  "extinto#defunct": {
+    "key": "extinto#defunct",
+    "kind": "word",
+    "lemma": "extinto",
+    "gloss": "defunct · no longer existing · extinct",
+    "info": "Something that no longer exists: o extinto Aljube = the Aljube, which is gone now. Also extinct (animals) and put out (a fire)."
   }
 }

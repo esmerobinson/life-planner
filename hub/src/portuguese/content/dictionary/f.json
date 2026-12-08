@@ -263,6 +263,13 @@
     "gloss": "end",
     "info": "O fim do livro = the end of the book. Fim de semana = weekend. Por fim = finally."
   },
+  "físico#physical": {
+    "key": "físico#physical",
+    "kind": "word",
+    "lemma": "físico",
+    "gloss": "physical",
+    "info": "Physical. As a noun: o físico = your physique, build; um físico = a physicist."
+  },
   "fisionomia#expression": {
     "key": "fisionomia#expression",
     "kind": "word",
@@ -276,6 +283,21 @@
     "lemma": "flor",
     "gloss": "flower"
   },
+  "florear#show-off": {
+    "key": "florear#show-off",
+    "kind": "verb",
+    "lemma": "florear",
+    "gloss": "to cut a dash · to show off",
+    "note": "Today 'florear' is mostly to embroider a story or speech. For showing off: 'se exibir', 'se mostrar', 'aparecer'.",
+    "verb": {
+      "form": "Regular -ar verb, but e → ei in the stressed forms: floreio, floreia (like passear).",
+      "use": "Florear = to make a show, put on flourishes (flor = flower). In the book: to ride about and show off in front of the girls. Today: florear uma história = to embellish a story.",
+      "ex": [
+        ["Ele gosta de florear as histórias.","He likes to embellish his stories."],
+        ["Ele adora se exibir.","He loves showing off (everyday)."]
+      ]
+    }
+  },
   "força#strength": {
     "key": "força#strength",
     "kind": "word",
@@ -283,11 +305,48 @@
     "gloss": "strength · force",
     "info": "As forças = your strength, energy. 'Força!' = Come on, you can do it!"
   },
+  "formar#form": {
+    "key": "formar#form",
+    "kind": "verb",
+    "lemma": "formar",
+    "gloss": "to form · to shape · (formado para) cut out for",
+    "note": "Today 'formado' mostly means 'graduated': ele é formado em Direito (he has a law degree).",
+    "verb": {
+      "form": "Regular -ar verb; participle formado.",
+      "use": "Formar = to form, to shape, to make up. Formado para = made for, cut out for. Today the participle is used above all for degrees: formar-se = to graduate; formado em Medicina = a medical graduate.",
+      "ex": [
+        ["Ela se formou em 2020.","She graduated in 2020."],
+        ["Ele é formado em Direito.","He has a law degree."],
+        ["Formaram uma fila.","They formed a queue."]
+      ]
+    }
+  },
+  "foro#courts": {
+    "key": "foro#courts",
+    "kind": "word",
+    "lemma": "foro",
+    "gloss": "the courts · the bar",
+    "info": "The law courts, where justice is done. No foro = at the bar, practising law. Foro íntimo = your own conscience."
+  },
+  "fortuna#fortune": {
+    "key": "fortuna#fortune",
+    "kind": "word",
+    "lemma": "fortuna",
+    "gloss": "fortune · luck · wealth",
+    "info": "Fortuna = chance, luck (a fortuna = Fortune, fate), or a great deal of money: ele fez fortuna (he made a fortune)."
+  },
   "frase#sentence": {
     "key": "frase#sentence",
     "kind": "word",
     "lemma": "frase",
     "gloss": "sentence · phrase"
+  },
+  "freio#bridle": {
+    "key": "freio#bridle",
+    "kind": "word",
+    "lemma": "freio",
+    "gloss": "bridle · bit · (today) brake",
+    "info": "The metal bit in a horse's mouth, and the bridle that holds it. Today mostly a brake: o freio do carro."
   },
   "frequência#frequency": {
     "key": "frequência#frequency",
@@ -311,5 +370,12 @@
     "gloss": "airs of a nobleman · pretensions to rank",
     "info": "Fumos = smoke, so 'pretensions'; fidalgo = a nobleman (from 'filho de algo', son of someone).",
     "note": "Today: 'ares de nobre' or 'pose de rico'."
+  },
+  "função#function": {
+    "key": "função#function",
+    "kind": "word",
+    "lemma": "função",
+    "gloss": "function · duty · job",
+    "info": "A role or job: as funções de um juiz (a judge's duties). Also: função = a function (in maths, on a phone)."
   }
 }

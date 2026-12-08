@@ -117,6 +117,35 @@
       ]
     }
   },
+  "segundo#second": {
+    "key": "segundo#second",
+    "kind": "word",
+    "lemma": "segundo",
+    "gloss": "second",
+    "info": "Second (in order), and a second of time: só um segundo! Segundo also means 'according to': segundo ele = according to him."
+  },
+  "segurar#hold": {
+    "key": "segurar#hold",
+    "kind": "verb",
+    "lemma": "segurar",
+    "gloss": "to hold",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Segurar = to hold, to keep hold of: segura minha mão (hold my hand). Segurar as pontas = to hold out, cope (slang). Seguro = safe, insurance.",
+      "ex": [
+        ["Segura isso pra mim?","Can you hold this for me?"],
+        ["Ela segurava o freio do cavalo.","She was holding the horse's bridle."]
+      ]
+    }
+  },
+  "selim#saddle": {
+    "key": "selim#saddle",
+    "kind": "word",
+    "lemma": "selim",
+    "gloss": "saddle (small, flat)",
+    "info": "A small, flat riding saddle.",
+    "note": "Today 'selim' is a bicycle or motorbike seat; a horse's saddle is 'sela'."
+  },
   "sem#without": {
     "key": "sem#without",
     "kind": "common",
@@ -230,6 +259,13 @@
     "info": "The time after dinner when the family sat together talking, reading, playing cards.",
     "note": "Old in this sense. Today 'fazer serão' = to work late."
   },
+  "sereno#serene": {
+    "key": "sereno#serene",
+    "kind": "word",
+    "lemma": "sereno",
+    "gloss": "serene · calm",
+    "info": "Calm, peaceful. As a noun, o sereno = the night dew: ficar no sereno = to stay out in the night air."
+  },
   "servir#serve": {
     "key": "servir#serve",
     "kind": "verb",
@@ -258,6 +294,13 @@
     "lemma": "seu / sua",
     "gloss": "his · her · its · their · your",
     "info": "Seu agrees with the thing owned, not the owner: sua obra = his work. In Brazilian speech seu usually means 'your', and 'dele / dela' is used for his / her."
+  },
+  "sexual#sexual": {
+    "key": "sexual#sexual",
+    "kind": "word",
+    "lemma": "sexual",
+    "gloss": "sexual",
+    "info": "As in English. Plural sexuais."
   },
   "si#himself": {
     "key": "si#himself",
@@ -328,11 +371,33 @@
       ]
     }
   },
+  "sozinho#alone": {
+    "key": "sozinho#alone",
+    "kind": "word",
+    "lemma": "sozinho",
+    "gloss": "alone · on your own",
+    "info": "Alone, by yourself: moro sozinha (I live alone); fiz sozinho (I did it myself). Very common in speech."
+  },
   "subalterno#servile": {
     "key": "subalterno#servile",
     "kind": "word",
     "lemma": "subalterno",
     "gloss": "servile · subordinate · inferior"
+  },
+  "subir#go-up": {
+    "key": "subir#go-up",
+    "kind": "verb",
+    "lemma": "subir",
+    "gloss": "to go up · to rise · to climb",
+    "verb": {
+      "form": "Irregular: subo, sobe, subimos, sobem (u → o in sobe, sobem).",
+      "use": "Subir = to go up, to climb, to rise: subir a escada (go up the stairs), subir no ônibus (get on the bus). Os preços subiram = prices went up.",
+      "ex": [
+        ["Sobe aqui!","Come up here!"],
+        ["Subi no ônibus errado.","I got on the wrong bus."],
+        ["O preço subiu muito.","The price went up a lot."]
+      ]
+    }
   },
   "suceder#happen": {
     "key": "suceder#happen",
@@ -369,6 +434,14 @@
         ["Vamos supor que ele venha.","Let's suppose he comes."]
       ]
     }
+  },
+  "surto#leap": {
+    "key": "surto#leap",
+    "kind": "word",
+    "lemma": "surto",
+    "gloss": "leap · upward surge",
+    "info": "Originally a flight upwards, a leap, a surge.",
+    "note": "Today 'surto' means an outbreak (surto de dengue) or a fit, a breakdown (ele teve um surto)."
   },
   "suspirar#sigh": {
     "key": "suspirar#sigh",
