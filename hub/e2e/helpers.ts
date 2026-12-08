@@ -13,6 +13,19 @@ export async function openCardInMap(page: Page, tab: Locator, line: string): Pro
   return map;
 }
 
+/**
+ * A Wednesday for specs whose Home must not change with the weekday: on Mondays and Tuesdays
+ * therapy homework adds "Add this week's therapy homework" as one more mint row (Esme, 1 Dec 2026).
+ */
+export const A_WEDNESDAY = "2026-11-25";
+/** The Monday of that week (the therapy homework prompt shows). */
+export const A_MONDAY = "2026-11-23";
+
+/** Fixes the page's clock at 10:00 on `day` (call before the first goto). Timers still run. */
+export async function fixDay(page: Page, day: string): Promise<void> {
+  await page.clock.setFixedTime(new Date(`${day}T10:00:00`));
+}
+
 /** The page's own local calendar date, shifted by `offset` days (YYYY-MM-DD). */
 export async function pageDate(page: Page, offset = 0): Promise<string> {
   return page.evaluate((off) => {

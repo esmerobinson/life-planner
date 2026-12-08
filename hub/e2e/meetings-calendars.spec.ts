@@ -103,11 +103,19 @@ for (const width of [1280, 390]) {
 
     test("Edit an invite: the form filled in, saving accepts it", async ({ page }) => {
       await open(page, width);
-      await section(page).getByRole("button", { name: "Edit: Pretend sync" }).click();
+      const s = section(page);
+      // Each step waits for the app's own state, never a time (it was flaky under a loaded full run).
+      await expect(s.getByText("Invites waiting (1)")).toBeVisible();
+      await s.getByRole("button", { name: "Edit: Pretend sync" }).click();
       const panel = page.getByRole("complementary", { name: "Pretend sync" });
       await expect(panel.getByLabel("Starts")).toHaveValue("11:00");
-      await panel.getByRole("button", { name: "Accept" }).click();
-      await expect(section(page).getByRole("button", { name: "Pretend sync", exact: true })).toBeVisible();
+      const accept = panel.getByRole("button", { name: "Accept", exact: true });
+      await expect(accept).toBeEnabled();
+      await accept.click();
+      // The panel closes only after the save and the refresh have finished (MeetingPanel.save).
+      await expect(panel).toHaveCount(0);
+      await expect(s.getByText("Invites waiting (1)")).toHaveCount(0);
+      await expect(s.getByRole("button", { name: "Pretend sync", exact: true })).toBeVisible();
     });
 
     test("the easy add: one line with a day and a time is added; without a time the full form opens", async ({ page }) => {

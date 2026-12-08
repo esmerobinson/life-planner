@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { FAKE_CARD_TEXT_V2 } from "../src/test/exerciseCards";
-import { pageDate } from "./helpers";
+import { A_MONDAY, A_WEDNESDAY, fixDay, pageDate } from "./helpers";
 
 /* Home is the Today page (Esme, 2026-11-04: "today page is a little redundant with the
    existence of home"): its list starts with the three Journal rows, mint, then the to-dos;
@@ -16,7 +16,9 @@ async function shoot(page: Page, name: string) {
   if (dir) await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
 }
 
-async function livedIn(page: Page) {
+/** The day is fixed (a Wednesday unless said): Home's mint rows depend on the weekday. */
+async function livedIn(page: Page, day = A_WEDNESDAY) {
+  await fixDay(page, day);
   await page.goto("/");
   await expect(page.getByText("Nothing planned for today.").first()).toBeVisible();
   const days = await Promise.all([0, -1, -2, -3, -4, -30].map((o) => pageDate(page, o)));
@@ -197,5 +199,25 @@ test.describe("at 390px", () => {
     expect(Math.round(m.footerTop! - m.routineBottom!)).toBe(32);
     expect(m.sideways).toBe(false);
     await shoot(page, "home-390");
+  });
+});
+
+// Therapy homework (Esme, 1 Dec 2026): on Mondays and Tuesdays, until this week's session has
+// homework, Home has one more mint row after the exercise; any other day it doesn't.
+test.describe("the therapy homework prompt follows the weekday", () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+  test("Monday: 'Add this week's therapy homework' after the exercise, and it opens the Therapy homework tab", async ({ page }) => {
+    await livedIn(page, A_MONDAY);
+    const rows = page.getByRole("list", { name: "Journal" }).locator("li.journal-row .strip-title");
+    await expect(rows).toHaveText(["Mental health exercise", "Add this week's therapy homework", "Morning pages", "Daily check-in"]);
+    await page.getByRole("button", { name: "Add this week's therapy homework", exact: true }).click();
+    await expect(page).toHaveURL(/\/journal\/therapy/);
+  });
+
+  test("Wednesday: no prompt, the three rows", async ({ page }) => {
+    await livedIn(page, A_WEDNESDAY);
+    const rows = page.getByRole("list", { name: "Journal" }).locator("li.journal-row .strip-title");
+    await expect(rows).toHaveText(["Mental health exercise", "Morning pages", "Daily check-in"]);
+    await expect(page.getByText("Add this week's therapy homework")).toHaveCount(0);
   });
 });

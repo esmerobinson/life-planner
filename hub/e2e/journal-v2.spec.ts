@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { FAKE_CARD_TEXT_V2 } from "../src/test/exerciseCards";
-import { openCardInMap, openReadBackPart, pageDate } from "./helpers";
+import { A_WEDNESDAY, fixDay, openCardInMap, openReadBackPart, pageDate } from "./helpers";
 
 /* Journal v2 end to end, with a lived-in FICTIONAL journal: the rows on Home (at the top of
    Today's list) and in Mind's Habits box; then every Journal tab (the
@@ -22,6 +22,8 @@ async function noSidewaysScroll(page: Page) {
 
 /** Unlocked, v2 cards, a week of pretend history, a Mind habit and two to-dos for today. */
 async function livedIn(page: Page) {
+  // A fixed Wednesday: on Mondays and Tuesdays Home has a fourth mint row (therapy homework).
+  await fixDay(page, A_WEDNESDAY);
   await page.goto("/");
   await expect(page.getByText("Nothing planned for today.").first()).toBeVisible();
   const days = await Promise.all([0, -1, -2, -3, -4, -5, -6, -30].map((o) => pageDate(page, o)));
