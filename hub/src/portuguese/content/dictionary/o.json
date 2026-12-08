@@ -260,6 +260,13 @@
     "gloss": "ear",
     "info": "The outer ear. Ouvido = the inner ear, hearing. De orelha em pé = on the alert (ears pricked)."
   },
+  "orgia#orgy": {
+    "key": "orgia#orgy",
+    "kind": "word",
+    "lemma": "orgia",
+    "gloss": "orgy · wild excess",
+    "info": "A wild party, an excess of anything: orgias de latim = a feast of Latin, Latin to excess (a joke)."
+  },
   "original#original": {
     "key": "original#original",
     "kind": "word",
@@ -280,6 +287,13 @@
     "lemma": "orquestral",
     "gloss": "orchestral",
     "info": "Of the orchestra; plural orquestrais."
+  },
+  "ortografia#spelling": {
+    "key": "ortografia#spelling",
+    "kind": "word",
+    "lemma": "ortografia",
+    "gloss": "spelling (system)",
+    "info": "The rules for writing words correctly. Portuguese spelling has been reformed several times since 1899."
   },
   "os#that-which": {
     "key": "os#that-which",

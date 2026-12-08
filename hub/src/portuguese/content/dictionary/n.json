@@ -234,6 +234,13 @@
     "gloss": "Nero",
     "info": "Roman emperor."
   },
+  "nervo#nerve": {
+    "key": "nervo#nerve",
+    "kind": "word",
+    "lemma": "nervo",
+    "gloss": "nerve",
+    "info": "A nerve. Estar uma pilha de nervos = to be a bundle of nerves. Nervoso = nervous, or (Brazil) angry: fiquei nervosa!"
+  },
   "nesta#in-this": {
     "key": "nesta#in-this",
     "kind": "common",
@@ -326,6 +333,13 @@
     "lemma": "nosso / nossa",
     "gloss": "our · ours",
     "info": "O nosso Bentinho = our Bentinho: a fond way of talking about someone in the family."
+  },
+  "nota#note": {
+    "key": "nota#note",
+    "kind": "word",
+    "lemma": "nota",
+    "gloss": "note · (school) mark · banknote",
+    "info": "A written note; a mark at school (tirei nota dez); a banknote (uma nota de cem). Custar uma nota = to cost a fortune."
   },
   "notar#notice": {
     "key": "notar#notice",

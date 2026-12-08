@@ -196,6 +196,13 @@
     "gloss": "Bentinho (the narrator as a boy)",
     "info": "Bento + -inho (little): 'little Bento', the narrator, Bento Santiago, as a teenager."
   },
+  "bento#bento": {
+    "key": "bento#bento",
+    "kind": "name",
+    "lemma": "Bento",
+    "gloss": "Bento (the narrator's name)",
+    "info": "The narrator's real first name. Bentinho = little Bento, what the family calls him. Bento also means 'blessed' (água benta = holy water)."
+  },
   "besta#mule": {
     "key": "besta#mule",
     "kind": "word",

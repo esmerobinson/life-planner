@@ -1,4 +1,12 @@
 {
+  "face#cheek": {
+    "key": "face#cheek",
+    "kind": "word",
+    "lemma": "face",
+    "gloss": "cheek · face",
+    "info": "In 1899 Portuguese, face often meant the cheek: as faces coradas = rosy cheeks. Today face is formal for 'face' (the everyday word is rosto or cara), and a cheek is a bochecha.",
+    "note": "Today for a cheek: 'bochecha'."
+  },
   "fácil#easy": {
     "key": "fácil#easy",
     "kind": "word",
@@ -412,6 +420,21 @@
     "gloss": "expression · look (of a face)",
     "info": "The look a face has, the character it shows, rather than its shape."
   },
+  "fitar#gaze": {
+    "key": "fitar#gaze",
+    "kind": "verb",
+    "lemma": "fitar",
+    "gloss": "to gaze at · to stare at",
+    "note": "Literary. In speech: 'olhar fixo para', 'encarar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fitar = to fix your eyes on, gaze at. Fitar-se = to gaze at each other. Literary; in speech: olhar fixo, encarar (to stare at, also to face up to).",
+      "ex": [
+        ["Fitou o mar em silêncio.","She gazed at the sea in silence. (literary)"],
+        ["Por que você está me encarando?","Why are you staring at me? (everyday)"]
+      ]
+    }
+  },
   "flor#flower": {
     "key": "flor#flower",
     "kind": "word",
@@ -576,6 +599,20 @@
     "lemma": "função",
     "gloss": "function · duty · job",
     "info": "A role or job: as funções de um juiz (a judge's duties). Also: função = a function (in maths, on a phone)."
+  },
+  "fundir#merge": {
+    "key": "fundir#merge",
+    "kind": "verb",
+    "lemma": "fundir",
+    "gloss": "to melt together · to merge · to fuse",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Fundir = to melt (metal), to fuse, to merge: as duas empresas se fundiram. In slang 'fundir a cuca' = to fry your brain.",
+      "ex": [
+        ["As duas empresas se fundiram.","The two companies merged."],
+        ["Essa prova fundiu minha cuca.","That exam fried my brain."]
+      ]
+    }
   },
   "fundo#bottom": {
     "key": "fundo#bottom",

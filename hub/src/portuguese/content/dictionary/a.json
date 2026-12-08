@@ -1269,6 +1269,13 @@
     "lemma": "anterior",
     "gloss": "previous"
   },
+  "antes-que#phrase": {
+    "key": "antes-que#phrase",
+    "kind": "phrase",
+    "lemma": "antes que",
+    "gloss": "before (+ subjunctive)",
+    "info": "Antes que + subjunctive = before something happens: antes que seja tarde (before it's too late). Always the subjunctive. With the same subject, speech prefers antes de + infinitive."
+  },
   "antes#before": {
     "key": "antes#before",
     "kind": "common",
@@ -1669,6 +1676,13 @@
     "lemma": "às vezes",
     "gloss": "sometimes",
     "info": "Sometimes. Very common: às vezes eu esqueço. Note the accent: às = a + as."
+  },
+  "as#that-which": {
+    "key": "as#that-which",
+    "kind": "common",
+    "lemma": "as",
+    "gloss": "the ones · those (f. pl.)",
+    "info": "Before 'de' or 'que', as means 'the ones' (feminine): as do amar = those (the rules) of loving; as que eu vi = the ones I saw."
   },
   "as#the": {
     "key": "as#the",

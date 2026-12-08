@@ -261,6 +261,13 @@
     "gloss": "capitalism · (here) living off capital",
     "info": "Today: capitalism, the economic system. In the book (1899) it is a joke: 'as serenas funções do capitalismo' = the calm life of a capitalista, a man who lives on the income from his money."
   },
+  "capitolina#capitolina": {
+    "key": "capitolina#capitolina",
+    "kind": "name",
+    "lemma": "Capitolina",
+    "gloss": "Capitolina (Capitu's full name)",
+    "info": "Capitu's full name. Capitu is its short, affectionate form."
+  },
   "capitu#capitu": {
     "key": "capitu#capitu",
     "kind": "name",
@@ -382,6 +389,13 @@
     "kind": "word",
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
+  },
+  "católico#catholic": {
+    "key": "católico#catholic",
+    "kind": "word",
+    "lemma": "católico",
+    "gloss": "catholic · universal · Catholic",
+    "info": "Of the Catholic Church; also, from the Greek, 'universal': a língua católica dos homens = the universal language of mankind (a pun)."
   },
   "causa#cause": {
     "key": "causa#cause",
@@ -1177,6 +1191,13 @@
     "gloss": "confidence · secret shared",
     "info": "Something told in secret: fazer uma confidência = to confide something."
   },
+  "confissão#confession": {
+    "key": "confissão#confession",
+    "kind": "word",
+    "lemma": "confissão",
+    "gloss": "confession",
+    "info": "Plural confissões. Also the Catholic sacrament: ir à confissão."
+  },
   "confuso#confused": {
     "key": "confuso#confused",
     "kind": "word",
@@ -1927,6 +1948,13 @@
         ["Ela cuida muito do cabelo.","She really looks after her hair."]
       ]
     }
+  },
+  "curial#proper": {
+    "key": "curial#proper",
+    "kind": "word",
+    "lemma": "curial",
+    "gloss": "proper · fitting",
+    "info": "Originally 'of the (Church or law) court'; figuratively, proper, in good form. Menos curial = a bit improper. A rare, learned word."
   },
   "curioso#curious": {
     "key": "curioso#curious",

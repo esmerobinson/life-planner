@@ -173,6 +173,20 @@
     "gloss": "tenor",
     "info": "The high male singing voice, or a singer with that voice."
   },
+  "tentar#try": {
+    "key": "tentar#try",
+    "kind": "verb",
+    "lemma": "tentar",
+    "gloss": "to try · (also) to tempt",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tentar = to try: tentar + infinitive (tentei dormir = I tried to sleep). Also 'to tempt': não me tente! Tentativa = an attempt.",
+      "ex": [
+        ["Tenta de novo!","Try again!"],
+        ["Tentei te ligar.","I tried to call you."]
+      ]
+    }
+  },
   "teoria#theory": {
     "key": "teoria#theory",
     "kind": "word",
@@ -193,6 +207,21 @@
     "lemma": "ter razão",
     "gloss": "to be right",
     "info": "Você tem razão = you're right. Not 'to have a reason'. Still everyday."
+  },
+  "ter#consider": {
+    "key": "ter#consider",
+    "kind": "verb",
+    "lemma": "ter (ter por)",
+    "gloss": "(ter por) to consider · to take (someone) for",
+    "note": "Literary. Today: 'achar', 'considerar'.",
+    "verb": {
+      "form": "Irregular: tenho, tem, temos, têm; subjunctive tenha, tenhas.",
+      "use": "Ter por / ter como = to consider, regard as: tinha-o por louco = she thought him mad. Literary; in speech: achar (ela me acha maluco), considerar.",
+      "ex": [
+        ["Todos o tinham por honesto.","Everyone took him for an honest man. (literary)"],
+        ["Ela me acha meio maluco.","She thinks I'm a bit crazy. (everyday)"]
+      ]
+    }
   },
   "ter#have": {
     "key": "ter#have",
@@ -414,6 +443,14 @@
     "lemma": "tonto",
     "gloss": "dizzy · giddy · (also) silly",
     "info": "Dizzy, light-headed: fiquei tonto = I felt dizzy. Also 'silly, foolish': deixa de ser tonto!"
+  },
+  "tornar-a#again": {
+    "key": "tornar-a#again",
+    "kind": "common",
+    "lemma": "tornar a + infinitive",
+    "gloss": "(to do) again",
+    "info": "The 'a' of tornar a + infinitive: to do something again: tornou a sair = he went out again. Literary; in speech: voltar a (voltou a sair) or 'de novo'.",
+    "note": "Today: 'voltar a' or 'de novo'."
   },
   "tornar#return": {
     "key": "tornar#return",

@@ -48,6 +48,13 @@
     "gloss": "sacrifice",
     "info": "In Catholic language, the mass is 'the sacrifice'. Everyday: something given up: fazer um sacrifício."
   },
+  "sacrilégio#sacrilege": {
+    "key": "sacrilégio#sacrilege",
+    "kind": "word",
+    "lemma": "sacrilégio",
+    "gloss": "sacrilege",
+    "info": "An offence against something holy. Não me tenhas por sacrilégio = don't think me sacrilegious (literally 'a sacrilege')."
+  },
   "sacristão#sacristan": {
     "key": "sacristão#sacristan",
     "kind": "word",
@@ -376,6 +383,13 @@
     "gloss": "sense · meaning",
     "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
   },
+  "sentir-falta-de#phrase": {
+    "key": "sentir-falta-de#phrase",
+    "kind": "phrase",
+    "lemma": "sentir (a) falta de",
+    "gloss": "to miss · to feel the lack of",
+    "info": "Falta = lack. Sentir falta de = to miss (a person, a thing): sinto falta de você = I miss you. Today usually without 'a'."
+  },
   "sentir#feel": {
     "key": "sentir#feel",
     "kind": "verb",
@@ -433,6 +447,13 @@
         ["Foi um dia ótimo.","It was a great day (one event, over: perfeito)."]
       ]
     }
+  },
+  "seráfico#seraphic": {
+    "key": "seráfico#seraphic",
+    "kind": "word",
+    "lemma": "seráfico",
+    "gloss": "seraphic · angelic",
+    "info": "Like a seraph, the highest kind of angel: pure, heavenly."
   },
   "serão#evening": {
     "key": "serão#evening",
@@ -581,6 +602,20 @@
     "kind": "word",
     "lemma": "sobremesa",
     "gloss": "dessert"
+  },
+  "soltar#let-go": {
+    "key": "soltar#let-go",
+    "kind": "verb",
+    "lemma": "soltar",
+    "gloss": "to let go (of) · to release · to loosen",
+    "verb": {
+      "form": "Regular -ar verb; past participle soltado / solto.",
+      "use": "Soltar = to let go, release, set free: solta o cachorro! Soltar-se = to come loose, to loosen up. Soltar pipa = to fly a kite (Brazil).",
+      "ex": [
+        ["Me solta!","Let go of me!"],
+        ["As crianças soltavam pipa na praia.","The kids were flying kites on the beach."]
+      ]
+    }
   },
   "sombra#shade": {
     "key": "sombra#shade",

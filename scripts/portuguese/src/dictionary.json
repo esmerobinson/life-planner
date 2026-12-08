@@ -16530,5 +16530,491 @@
         ]
       ]
     }
+  },
+  "dar-um-pulo#phrase": {
+    "kind": "phrase",
+    "lemma": "dar um pulo",
+    "gloss": "to give a leap · to jump",
+    "info": "Pulo = a jump. Dar um pulo = to jump; in Brazilian speech also 'to pop over': dou um pulo aí mais tarde (I'll pop round later)."
+  },
+  "antes-que#phrase": {
+    "kind": "phrase",
+    "lemma": "antes que",
+    "gloss": "before (+ subjunctive)",
+    "info": "Antes que + subjunctive = before something happens: antes que seja tarde (before it's too late). Always the subjunctive. With the same subject, speech prefers antes de + infinitive."
+  },
+  "raspar#scrape": {
+    "kind": "verb",
+    "lemma": "raspar",
+    "gloss": "to scrape · to scratch off · to shave",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Raspar = to scrape, scratch off: raspar a tinta (scrape off the paint). Raspar a cabeça = to shave your head. Raspadinha = a scratch card.",
+      "ex": [
+        [
+          "Raspa a panela antes de lavar.",
+          "Scrape the pan before you wash it."
+        ],
+        [
+          "Ele raspou a cabeça.",
+          "He shaved his head."
+        ]
+      ]
+    }
+  },
+  "dispor#arrange": {
+    "kind": "verb",
+    "lemma": "dispor",
+    "gloss": "to arrange · to set out · (dispor de) to have available",
+    "verb": {
+      "form": "Irregular, like pôr: disponho, dispõe; past dispus, dispôs; past participle disposto.",
+      "use": "Dispor = to arrange, set out in order. Dispor de = to have at your disposal: disponho de pouco tempo. Disposto (adjective) = willing, or full of energy: estou disposta hoje!",
+      "ex": [
+        [
+          "Dispôs as cadeiras em círculo.",
+          "She set the chairs out in a circle."
+        ],
+        [
+          "Estou disposto a ajudar.",
+          "I'm willing to help."
+        ]
+      ]
+    }
+  },
+  "bento#bento": {
+    "kind": "name",
+    "lemma": "Bento",
+    "gloss": "Bento (the narrator's name)",
+    "info": "The narrator's real first name. Bentinho = little Bento, what the family calls him. Bento also means 'blessed' (água benta = holy water)."
+  },
+  "capitolina#capitolina": {
+    "kind": "name",
+    "lemma": "Capitolina",
+    "gloss": "Capitolina (Capitu's full name)",
+    "info": "Capitu's full name. Capitu is its short, affectionate form."
+  },
+  "devagar#slowly": {
+    "kind": "word",
+    "lemma": "devagar",
+    "gloss": "slowly",
+    "info": "Very common: fala devagar, por favor (speak slowly, please). Devagarinho = nice and slowly."
+  },
+  "um-para-o-outro#phrase": {
+    "kind": "phrase",
+    "lemma": "um para o outro",
+    "gloss": "at each other · to each other",
+    "info": "Each other, for two people: olhar um para o outro = to look at each other. With two women: uma para a outra. Feitos um para o outro = made for each other."
+  },
+  "confissão#confession": {
+    "kind": "word",
+    "lemma": "confissão",
+    "gloss": "confession",
+    "info": "Plural confissões. Also the Catholic sacrament: ir à confissão."
+  },
+  "página#page": {
+    "kind": "word",
+    "lemma": "página",
+    "gloss": "page",
+    "info": "Virar a página = to turn the page, to move on."
+  },
+  "poupar#spare": {
+    "kind": "verb",
+    "lemma": "poupar",
+    "gloss": "to spare · to save",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Poupar = to spare (someone something), to save (money, energy): poupar dinheiro. Poupe-me! = spare me! Poupança = a savings account.",
+      "ex": [
+        [
+          "Me poupe dos detalhes!",
+          "Spare me the details!"
+        ],
+        [
+          "Estou poupando pra viajar.",
+          "I'm saving up to travel."
+        ]
+      ]
+    }
+  },
+  "mover#move": {
+    "kind": "verb",
+    "lemma": "mover",
+    "gloss": "to move",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Mover = to move (something); mover-se = to move yourself. In speech mexer is more usual: não se mexe! (don't move!).",
+      "ex": [
+        [
+          "Não consigo mover o braço.",
+          "I can't move my arm."
+        ],
+        [
+          "Não se mexe!",
+          "Don't move! (everyday)"
+        ]
+      ]
+    }
+  },
+  "fundir#merge": {
+    "kind": "verb",
+    "lemma": "fundir",
+    "gloss": "to melt together · to merge · to fuse",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Fundir = to melt (metal), to fuse, to merge: as duas empresas se fundiram. In slang 'fundir a cuca' = to fry your brain.",
+      "ex": [
+        [
+          "As duas empresas se fundiram.",
+          "The two companies merged."
+        ],
+        [
+          "Essa prova fundiu minha cuca.",
+          "That exam fried my brain."
+        ]
+      ]
+    }
+  },
+  "marcar#note": {
+    "kind": "verb",
+    "lemma": "marcar",
+    "gloss": "to note · to mark · (today) to arrange",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (marquei).",
+      "use": "Marcar = to mark, note down: marcar a hora. Very common today for arranging: marcar um encontro (arrange to meet), marcar consulta (book an appointment). Marcar bobeira = to slip up (slang).",
+      "ex": [
+        [
+          "Vamos marcar um café?",
+          "Shall we arrange a coffee?"
+        ],
+        [
+          "Marquei a data no calendário.",
+          "I marked the date on the calendar."
+        ]
+      ]
+    }
+  },
+  "sentir-falta-de#phrase": {
+    "kind": "phrase",
+    "lemma": "sentir (a) falta de",
+    "gloss": "to miss · to feel the lack of",
+    "info": "Falta = lack. Sentir falta de = to miss (a person, a thing): sinto falta de você = I miss you. Today usually without 'a'."
+  },
+  "nota#note": {
+    "kind": "word",
+    "lemma": "nota",
+    "gloss": "note · (school) mark · banknote",
+    "info": "A written note; a mark at school (tirei nota dez); a banknote (uma nota de cem). Custar uma nota = to cost a fortune."
+  },
+  "erro#mistake": {
+    "kind": "word",
+    "lemma": "erro",
+    "gloss": "mistake · error",
+    "info": "Erro de ortografia = spelling mistake. Cometer um erro = to make a mistake."
+  },
+  "ortografia#spelling": {
+    "kind": "word",
+    "lemma": "ortografia",
+    "gloss": "spelling (system)",
+    "info": "The rules for writing words correctly. Portuguese spelling has been reformed several times since 1899."
+  },
+  "estudante#student": {
+    "kind": "word",
+    "lemma": "estudante",
+    "gloss": "student",
+    "info": "The same for a man or a woman: o / a estudante."
+  },
+  "orgia#orgy": {
+    "kind": "word",
+    "lemma": "orgia",
+    "gloss": "orgy · wild excess",
+    "info": "A wild party, an excess of anything: orgias de latim = a feast of Latin, Latin to excess (a joke)."
+  },
+  "virgem#virgin": {
+    "kind": "word",
+    "lemma": "virgem",
+    "gloss": "virgin · untouched",
+    "info": "Virgem de = untouched by, with no experience of. A Virgem = the Virgin Mary. Plural virgens."
+  },
+  "mulher#woman": {
+    "kind": "word",
+    "lemma": "mulher",
+    "gloss": "woman",
+    "info": "Plural mulheres. Mulher also means 'wife': a minha mulher = my wife."
+  },
+  "soltar#let-go": {
+    "kind": "verb",
+    "lemma": "soltar",
+    "gloss": "to let go (of) · to release · to loosen",
+    "verb": {
+      "form": "Regular -ar verb; past participle soltado / solto.",
+      "use": "Soltar = to let go, release, set free: solta o cachorro! Soltar-se = to come loose, to loosen up. Soltar pipa = to fly a kite (Brazil).",
+      "ex": [
+        [
+          "Me solta!",
+          "Let go of me!"
+        ],
+        [
+          "As crianças soltavam pipa na praia.",
+          "The kids were flying kites on the beach."
+        ]
+      ]
+    }
+  },
+  "esquecido#forgotten": {
+    "kind": "word",
+    "lemma": "esquecido",
+    "gloss": "forgotten · forgetful",
+    "info": "The past participle of esquecer used as an adjective: forgotten, or forgetful (sou muito esquecida = I'm very forgetful). De esquecidas = from forgetting (about it)."
+  },
+  "fitar#gaze": {
+    "kind": "verb",
+    "lemma": "fitar",
+    "gloss": "to gaze at · to stare at",
+    "note": "Literary. In speech: 'olhar fixo para', 'encarar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fitar = to fix your eyes on, gaze at. Fitar-se = to gaze at each other. Literary; in speech: olhar fixo, encarar (to stare at, also to face up to).",
+      "ex": [
+        [
+          "Fitou o mar em silêncio.",
+          "She gazed at the sea in silence. (literary)"
+        ],
+        [
+          "Por que você está me encarando?",
+          "Why are you staring at me? (everyday)"
+        ]
+      ]
+    }
+  },
+  "desfitar#look-away": {
+    "kind": "verb",
+    "lemma": "desfitar",
+    "gloss": "to look away · to take your eyes off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desfitar = to stop gazing, look away (des- = un- + fitar). Rare and literary; in speech: desviar o olhar (to look away).",
+      "ex": [
+        [
+          "Os olhos fitavam-se e desfitavam-se.",
+          "Their eyes met and looked away. (literary)"
+        ],
+        [
+          "Ela desviou o olhar.",
+          "She looked away. (everyday)"
+        ]
+      ]
+    }
+  },
+  "vagar#wander": {
+    "kind": "verb",
+    "lemma": "vagar",
+    "gloss": "to wander · to roam",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (vaguei).",
+      "use": "Vagar = to wander about with no fixed aim. Also (of a job or seat) to become free: vagou uma vaga (a vacancy came up). In speech for wandering: andar sem rumo.",
+      "ex": [
+        [
+          "Vagou pela cidade a noite toda.",
+          "He wandered the city all night."
+        ],
+        [
+          "Vagou um lugar na turma.",
+          "A place came up in the class."
+        ]
+      ]
+    }
+  },
+  "tornar-a#again": {
+    "kind": "common",
+    "lemma": "tornar a + infinitive",
+    "gloss": "(to do) again",
+    "info": "The 'a' of tornar a + infinitive: to do something again: tornou a sair = he went out again. Literary; in speech: voltar a (voltou a sair) or 'de novo'.",
+    "note": "Today: 'voltar a' or 'de novo'."
+  },
+  "uns-pelos-outros#phrase": {
+    "kind": "phrase",
+    "lemma": "uns pelos outros",
+    "gloss": "into one another",
+    "info": "Uns… outros = one another, each other. Meter-se uns pelos outros = to plunge into one another. Compare 'uns aos outros' = to each other."
+  },
+  "diante#in-front": {
+    "kind": "common",
+    "lemma": "diante",
+    "gloss": "(diante de) in front of · before",
+    "info": "Diante de = in front of, before (a bit formal): diante dela = before her. Em diante = from then on: de hoje em diante (from today on). In speech: na frente de."
+  },
+  "face#cheek": {
+    "kind": "word",
+    "lemma": "face",
+    "gloss": "cheek · face",
+    "info": "In 1899 Portuguese, face often meant the cheek: as faces coradas = rosy cheeks. Today face is formal for 'face' (the everyday word is rosto or cara), and a cheek is a bochecha.",
+    "note": "Today for a cheek: 'bochecha'."
+  },
+  "epístola#epistle": {
+    "kind": "word",
+    "lemma": "epístola",
+    "gloss": "Epistle (reading at mass)",
+    "info": "A letter of the Apostles in the New Testament, read at mass. In the old mass the Epistle was read on one side of the altar and the Gospel on the other."
+  },
+  "evangelho#gospel": {
+    "kind": "word",
+    "lemma": "evangelho",
+    "gloss": "Gospel",
+    "info": "One of the four books of Jesus's life, read at mass. Evangélico = evangelical."
+  },
+  "lábio#lip": {
+    "kind": "word",
+    "lemma": "lábio",
+    "gloss": "lip",
+    "info": "Plural lábios. In speech also 'boca': um beijo na boca."
+  },
+  "patena#paten": {
+    "kind": "word",
+    "lemma": "patena",
+    "gloss": "paten (the plate for the host at mass)",
+    "info": "The small gold plate that holds the host at mass, used with the chalice (cálice)."
+  },
+  "missa-nova#phrase": {
+    "kind": "phrase",
+    "lemma": "missa nova",
+    "gloss": "a new priest's first mass",
+    "info": "Not just 'a new mass': the first mass a newly ordained priest celebrates."
+  },
+  "católico#catholic": {
+    "kind": "word",
+    "lemma": "católico",
+    "gloss": "catholic · universal · Catholic",
+    "info": "Of the Catholic Church; also, from the Greek, 'universal': a língua católica dos homens = the universal language of mankind (a pun)."
+  },
+  "ter#consider": {
+    "kind": "verb",
+    "lemma": "ter (ter por)",
+    "gloss": "(ter por) to consider · to take (someone) for",
+    "note": "Literary. Today: 'achar', 'considerar'.",
+    "verb": {
+      "form": "Irregular: tenho, tem, temos, têm; subjunctive tenha, tenhas.",
+      "use": "Ter por / ter como = to consider, regard as: tinha-o por louco = she thought him mad. Literary; in speech: achar (ela me acha maluco), considerar.",
+      "ex": [
+        [
+          "Todos o tinham por honesto.",
+          "Everyone took him for an honest man. (literary)"
+        ],
+        [
+          "Ela me acha meio maluco.",
+          "She thinks I'm a bit crazy. (everyday)"
+        ]
+      ]
+    }
+  },
+  "sacrilégio#sacrilege": {
+    "kind": "word",
+    "lemma": "sacrilégio",
+    "gloss": "sacrilege",
+    "info": "An offence against something holy. Não me tenhas por sacrilégio = don't think me sacrilegious (literally 'a sacrilege')."
+  },
+  "limpeza#cleanness": {
+    "kind": "word",
+    "lemma": "limpeza",
+    "gloss": "cleanness · purity · cleaning",
+    "info": "From limpo (clean). A limpeza da intenção = the purity of the intention. Fazer a limpeza = to do the cleaning."
+  },
+  "intenção#intention": {
+    "kind": "word",
+    "lemma": "intenção",
+    "gloss": "intention",
+    "info": "Plural intenções. Com boa intenção = with good intentions. Sem intenção = unintentionally."
+  },
+  "lavar#wash": {
+    "kind": "verb",
+    "lemma": "lavar",
+    "gloss": "to wash · to wash away",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Lavar = to wash: lavar a louça (do the dishes), lavar as mãos. Lavar a alma = to feel cleansed, relieved (Brazil, informal).",
+      "ex": [
+        [
+          "Vou lavar a louça.",
+          "I'll do the dishes."
+        ],
+        [
+          "Esse gol lavou a alma.",
+          "That goal made it all worthwhile."
+        ]
+      ]
+    }
+  },
+  "curial#proper": {
+    "kind": "word",
+    "lemma": "curial",
+    "gloss": "proper · fitting",
+    "info": "Originally 'of the (Church or law) court'; figuratively, proper, in good form. Menos curial = a bit improper. A rare, learned word."
+  },
+  "estilo#style": {
+    "kind": "word",
+    "lemma": "estilo",
+    "gloss": "style",
+    "info": "The way something is written or done. Ter estilo = to be stylish."
+  },
+  "unir#join": {
+    "kind": "verb",
+    "lemma": "unir",
+    "gloss": "to join · to unite",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Unir = to join together, unite: a música nos une. Unir-se = to join forces, come together.",
+      "ex": [
+        [
+          "A tragédia uniu a família.",
+          "The tragedy brought the family together."
+        ],
+        [
+          "Vamos unir forças.",
+          "Let's join forces."
+        ]
+      ]
+    }
+  },
+  "nervo#nerve": {
+    "kind": "word",
+    "lemma": "nervo",
+    "gloss": "nerve",
+    "info": "A nerve. Estar uma pilha de nervos = to be a bundle of nerves. Nervoso = nervous, or (Brazil) angry: fiquei nervosa!"
+  },
+  "seráfico#seraphic": {
+    "kind": "word",
+    "lemma": "seráfico",
+    "gloss": "seraphic · angelic",
+    "info": "Like a seraph, the highest kind of angel: pure, heavenly."
+  },
+  "tentar#try": {
+    "kind": "verb",
+    "lemma": "tentar",
+    "gloss": "to try · (also) to tempt",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tentar = to try: tentar + infinitive (tentei dormir = I tried to sleep). Also 'to tempt': não me tente! Tentativa = an attempt.",
+      "ex": [
+        [
+          "Tenta de novo!",
+          "Try again!"
+        ],
+        [
+          "Tentei te ligar.",
+          "I tried to call you."
+        ]
+      ]
+    }
+  },
+  "as#that-which": {
+    "kind": "common",
+    "lemma": "as",
+    "gloss": "the ones · those (f. pl.)",
+    "info": "Before 'de' or 'que', as means 'the ones' (feminine): as do amar = those (the rules) of loving; as que eu vi = the ones I saw."
+  },
+  "elas#they": {
+    "kind": "common",
+    "lemma": "elas",
+    "gloss": "they · them (f. pl.)",
+    "info": "Elas = they, for women or feminine things (here, the hands). For a mixed group, eles."
   }
 }

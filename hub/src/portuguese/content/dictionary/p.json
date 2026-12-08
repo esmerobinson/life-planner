@@ -62,6 +62,13 @@
     "gloss": "Pádua (the neighbour)",
     "info": "The surname of the family next door, Capitu's father."
   },
+  "página#page": {
+    "key": "página#page",
+    "kind": "word",
+    "lemma": "página",
+    "gloss": "page",
+    "info": "Virar a página = to turn the page, to move on."
+  },
   "pai#father": {
     "key": "pai#father",
     "kind": "word",
@@ -355,6 +362,13 @@
     "lemma": "passo",
     "gloss": "step · pace · walk",
     "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
+  },
+  "patena#paten": {
+    "key": "patena#paten",
+    "kind": "word",
+    "lemma": "patena",
+    "gloss": "paten (the plate for the host at mass)",
+    "info": "The small gold plate that holds the host at mass, used with the chalice (cálice)."
   },
   "pau#wood": {
     "key": "pau#wood",
@@ -1133,6 +1147,20 @@
     "lemma": "pouco",
     "gloss": "little · not much · seldom",
     "info": "Pouco = little, not much. Pouco apareço = I seldom go out. Um pouco = a bit (note the difference: pouco is 'little', um pouco is 'a little')."
+  },
+  "poupar#spare": {
+    "key": "poupar#spare",
+    "kind": "verb",
+    "lemma": "poupar",
+    "gloss": "to spare · to save",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Poupar = to spare (someone something), to save (money, energy): poupar dinheiro. Poupe-me! = spare me! Poupança = a savings account.",
+      "ex": [
+        ["Me poupe dos detalhes!","Spare me the details!"],
+        ["Estou poupando pra viajar.","I'm saving up to travel."]
+      ]
+    }
   },
   "pousar#rest": {
     "key": "pousar#rest",

@@ -38,6 +38,20 @@
     "info": "A noun here: unhurried slowness. Com vagar = slowly, at leisure.",
     "note": "Literary. Today: 'lentidão', or 'com calma'."
   },
+  "vagar#wander": {
+    "key": "vagar#wander",
+    "kind": "verb",
+    "lemma": "vagar",
+    "gloss": "to wander · to roam",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (vaguei).",
+      "use": "Vagar = to wander about with no fixed aim. Also (of a job or seat) to become free: vagou uma vaga (a vacancy came up). In speech for wandering: andar sem rumo.",
+      "ex": [
+        ["Vagou pela cidade a noite toda.","He wandered the city all night."],
+        ["Vagou um lugar na turma.","A place came up in the class."]
+      ]
+    }
+  },
   "vagaroso#slow": {
     "key": "vagaroso#slow",
     "kind": "word",
@@ -375,6 +389,13 @@
         ["Ele veio a ser presidente.","He went on to become president."]
       ]
     }
+  },
+  "virgem#virgin": {
+    "key": "virgem#virgin",
+    "kind": "word",
+    "lemma": "virgem",
+    "gloss": "virgin · untouched",
+    "info": "Virgem de = untouched by, with no experience of. A Virgem = the Virgin Mary. Plural virgens."
   },
   "virtude#virtue": {
     "key": "virtude#virtue",
