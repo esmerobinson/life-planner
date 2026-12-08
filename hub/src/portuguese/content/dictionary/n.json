@@ -12,6 +12,38 @@
     "gloss": "nothing · anything",
     "info": "With não it means 'anything': nunca vi nada = I've never seen anything. De nada = you're welcome."
   },
+  "namorar#court": {
+    "key": "namorar#court",
+    "kind": "verb",
+    "lemma": "namorar",
+    "gloss": "to court · to flirt · (today) to date",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899 namorar meant to court, to flirt, to woo: young men rode past a girl's window, looked and sighed. Today it means to go out with someone, be boyfriend and girlfriend.",
+      "ex": [
+        ["Eles namoram há três anos.","They've been going out for three years."],
+        ["Ela está namorando um cara de São Paulo.","She's seeing a guy from São Paulo."]
+      ]
+    },
+    "modern": {
+      "line": "Agora é que ele vai começar a paquerar de verdade.",
+      "how": "Namorar today = to be in a relationship: namorado, namorada = boyfriend, girlfriend. For the 1899 sense (flirting, trying your luck): paquerar, flertar, dar em cima de alguém (to hit on someone). Ficar com alguém = to make out, have a casual thing.",
+      "ex": [
+        ["Ele vive paquerando as meninas.","He's always flirting with the girls."],
+        ["Ela é minha namorada.","She's my girlfriend."],
+        ["Ele deu em cima de mim.","He hit on me."],
+        ["A gente só ficou.","We only made out (nothing serious)."]
+      ],
+      "left": "The old sense lives on loosely: namorar algo = to eye something longingly ('vivo namorando aquele carro' = I keep eyeing that car)."
+    }
+  },
+  "namoro#courtship": {
+    "key": "namoro#courtship",
+    "kind": "word",
+    "lemma": "namoro",
+    "gloss": "courtship · romance · (today) relationship",
+    "info": "In 1899, courting, flirting. Today a namoro is a steady relationship: um namoro de dois anos (a two-year relationship)."
+  },
   "não-as-havendo#phrase": {
     "key": "não-as-havendo#phrase",
     "kind": "phrase",
@@ -71,6 +103,13 @@
     "lemma": "naturalmente",
     "gloss": "no doubt · presumably",
     "info": "Here it means 'as you'd expect', not 'in a natural way'."
+  },
+  "natureza#nature": {
+    "key": "natureza#nature",
+    "kind": "word",
+    "lemma": "natureza",
+    "gloss": "nature",
+    "info": "Nature, the natural world, or someone's character: é da natureza dele (it's in his nature)."
   },
   "necessário#necessary": {
     "key": "necessário#necessary",
@@ -210,6 +249,12 @@
     "lemma": "nosso / nossa",
     "gloss": "our · ours",
     "info": "O nosso Bentinho = our Bentinho: a fond way of talking about someone in the family."
+  },
+  "nove#nine": {
+    "key": "nove#nine",
+    "kind": "common",
+    "lemma": "nove",
+    "gloss": "nine"
   },
   "novembro#november": {
     "key": "novembro#november",

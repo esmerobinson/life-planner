@@ -1,4 +1,11 @@
 {
+  "a-cavalo#phrase": {
+    "key": "a-cavalo#phrase",
+    "kind": "phrase",
+    "lemma": "a cavalo",
+    "gloss": "on horseback",
+    "info": "Montar a cavalo = to ride a horse. Andar a cavalo = to go riding."
+  },
   "a-certos-respeitos#phrase": {
     "key": "a-certos-respeitos#phrase",
     "kind": "phrase",
@@ -35,6 +42,13 @@
     "lemma": "a tal ponto (que)",
     "gloss": "so much (that) · to such a point (that)",
     "info": "A tal ponto que = so much that. Here the 'que' is left out, as 1899 writing sometimes did."
+  },
+  "a-trote#phrase": {
+    "key": "a-trote#phrase",
+    "kind": "phrase",
+    "lemma": "a trote",
+    "gloss": "at a trot",
+    "info": "Trote = a trot (a horse's pace between walking and galloping). Trote also means a prank call, and the hazing of new university students in Brazil."
   },
   "a#it": {
     "key": "a#it",
@@ -255,6 +269,20 @@
     "lemma": "aço",
     "gloss": "steel"
   },
+  "acomodar#settle": {
+    "key": "acomodar#settle",
+    "kind": "verb",
+    "lemma": "acomodar",
+    "gloss": "to settle · to make comfortable · to fit in",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acomodar = to arrange, settle, make room for: acomodar as malas no carro (fit the bags in the car). Acomodar-se = to get comfortable; also to settle for less, get complacent.",
+      "ex": [
+        ["Acomodei as crianças no quarto.","I settled the children in the bedroom."],
+        ["Não se acomode!","Don't settle for less!"]
+      ]
+    }
+  },
   "acordar#wake": {
     "key": "acordar#wake",
     "kind": "verb",
@@ -266,6 +294,20 @@
       "ex": [
         ["Acordei cedo.","I woke up early."],
         ["Me acorda às sete?","Will you wake me at seven?"]
+      ]
+    }
+  },
+  "acostumar#get-used": {
+    "key": "acostumar#get-used",
+    "kind": "verb",
+    "lemma": "acostumar",
+    "gloss": "to get used to · to accustom",
+    "verb": {
+      "form": "Regular -ar verb; participle acostumado.",
+      "use": "Acostumar-se a / com = to get used to: me acostumei com o frio. Estar acostumado = to be used to it. Speech often drops the se: você acostuma (you get used to it).",
+      "ex": [
+        ["Você acaba se acostumando.","You end up getting used to it."],
+        ["Não estou acostumada com isso.","I'm not used to this."]
       ]
     }
   },
@@ -309,6 +351,20 @@
     "kind": "word",
     "lemma": "advogado",
     "gloss": "lawyer"
+  },
+  "afagar#stroke": {
+    "key": "afagar#stroke",
+    "kind": "verb",
+    "lemma": "afagar",
+    "gloss": "to stroke · to caress · to soothe",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (afaguei).",
+      "use": "Afagar = to stroke tenderly, pet, soothe. A little literary; in speech: fazer carinho (em).",
+      "ex": [
+        ["Afagou os cabelos do filho.","She stroked her son's hair."],
+        ["Ela fez carinho no cachorro.","She petted the dog (everyday)."]
+      ]
+    }
   },
   "afeto#affection": {
     "key": "afeto#affection",
@@ -483,6 +539,13 @@
     "lemma": "alegre",
     "gloss": "happy · cheerful"
   },
+  "além-de#phrase": {
+    "key": "além-de#phrase",
+    "kind": "phrase",
+    "lemma": "além de",
+    "gloss": "besides · as well as",
+    "info": "Além de = besides, apart from: além de bonito, é barato (as well as being nice, it's cheap). Além disso = besides, what's more."
+  },
   "alguém#someone": {
     "key": "alguém#someone",
     "kind": "common",
@@ -502,6 +565,13 @@
     "lemma": "ali",
     "gloss": "there",
     "info": "Ali = there (a place you can point to). Aí = there near you; lá = over there, far."
+  },
+  "aljube#aljube": {
+    "key": "aljube#aljube",
+    "kind": "name",
+    "lemma": "Aljube",
+    "gloss": "the Aljube (an old prison in Rio)",
+    "info": "An old church prison in the centre of Rio de Janeiro, at the foot of the Morro da Conceição. As a common noun, aljube (from Arabic al-jubb) was an old word for a prison for clergy, a dark jail."
   },
   "alma#soul": {
     "key": "alma#soul",
@@ -543,6 +613,20 @@
     "gloss": "bitter",
     "info": "Amaríssimo = most bitter, very bitter: the -íssimo superlative, built on the Latin form amar-."
   },
+  "ameaçar#threaten": {
+    "key": "ameaçar#threaten",
+    "kind": "verb",
+    "lemma": "ameaçar",
+    "gloss": "to threaten",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (ameace).",
+      "use": "Ameaçar = to threaten someone, or (of things) to look as if something will happen: ameaça chover = it looks like rain. Ameaçar + infinitive = to threaten to do, to start to.",
+      "ex": [
+        ["Está ameaçando chover.","It looks like it's going to rain."],
+        ["Ele ameaçou ir embora.","He threatened to leave."]
+      ]
+    }
+  },
   "americano#american": {
     "key": "americano#american",
     "kind": "word",
@@ -556,6 +640,13 @@
     "lemma": "amigo / amiga",
     "gloss": "friend",
     "info": "Amiga = a female friend. 'Os amigos' can be all friends, or the men only when set against 'as amigas'."
+  },
+  "amor#love": {
+    "key": "amor#love",
+    "kind": "word",
+    "lemma": "amor",
+    "gloss": "love",
+    "info": "Love. Also an endearment: meu amor (my love), amor! (darling!)."
   },
   "amuado#sulky": {
     "key": "amuado#sulky",
@@ -736,6 +827,20 @@
       ]
     }
   },
+  "apear#lift-down": {
+    "key": "apear#lift-down",
+    "kind": "verb",
+    "lemma": "apear",
+    "gloss": "to lift down (from a horse) · to dismount",
+    "verb": {
+      "form": "Regular -ar verb, but e → ei in the stressed forms: apeio, apeia, apeiam (like passear).",
+      "use": "Apear = to get down or help someone down from a horse or a vehicle (a + pé: to put on foot). Apear-se = to dismount. Rare today; in speech: descer, tirar.",
+      "ex": [
+        ["Apeou a criança do cavalo.","She lifted the child down from the horse."],
+        ["Desce do cavalo!","Get off the horse! (everyday)"]
+      ]
+    }
+  },
   "apenas#only": {
     "key": "apenas#only",
     "kind": "common",
@@ -743,12 +848,40 @@
     "gloss": "only · just · merely",
     "info": "Apenas = only, a bit more formal than 'só'. Apenas isso = just that."
   },
+  "apesar-de#phrase": {
+    "key": "apesar-de#phrase",
+    "kind": "phrase",
+    "lemma": "apesar de",
+    "gloss": "in spite of · despite",
+    "info": "Apesar de = despite: apesar da chuva (despite the rain). With a clause: apesar de que…, or more often 'mesmo assim' (even so)."
+  },
   "apólice#bond": {
     "key": "apólice#bond",
     "kind": "word",
     "lemma": "apólice",
     "gloss": "bond · (insurance) policy",
     "info": "Here a government bond (apólice da dívida pública) that paid interest: a common bequest. Today mostly an insurance policy: apólice de seguro."
+  },
+  "após#after": {
+    "key": "após#after",
+    "kind": "common",
+    "lemma": "após",
+    "gloss": "after",
+    "info": "Após = after, a little formal: após o jantar. In speech: depois de (depois do jantar)."
+  },
+  "aprender#learn": {
+    "key": "aprender#learn",
+    "kind": "verb",
+    "lemma": "aprender",
+    "gloss": "to learn",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Aprender = to learn. Aprender a + infinitive = to learn to do: aprendi a nadar. To teach is ensinar.",
+      "ex": [
+        ["Aprendi a dirigir com dezoito anos.","I learned to drive at eighteen."],
+        ["Estou aprendendo português.","I'm learning Portuguese."]
+      ]
+    }
   },
   "aprovar#approve": {
     "key": "aprovar#approve",
@@ -771,6 +904,13 @@
     "gloss": "that (over there, back then)",
     "info": "Aquele, aquela = that, for things far from you in space or time: aquela vida = that life (long ago). Joined with em it becomes naquele, naquela; with de, daquele, daquela."
   },
+  "aqui-mesmo#phrase": {
+    "key": "aqui-mesmo#phrase",
+    "kind": "phrase",
+    "lemma": "aqui mesmo",
+    "gloss": "right here",
+    "info": "Mesmo after a place word = right, exactly: aqui mesmo (right here), agora mesmo (right now)."
+  },
   "aqui#here": {
     "key": "aqui#here",
     "kind": "common",
@@ -782,6 +922,13 @@
     "kind": "word",
     "lemma": "arco",
     "gloss": "hoop · arch · bow"
+  },
+  "ardor#ardour": {
+    "key": "ardor#ardour",
+    "kind": "word",
+    "lemma": "ardor",
+    "gloss": "ardour · passion · burning",
+    "info": "Passion, eagerness; also a burning feeling (from arder, to burn)."
   },
   "árido#arid": {
     "key": "árido#arid",

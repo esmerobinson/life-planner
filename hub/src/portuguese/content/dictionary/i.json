@@ -88,6 +88,13 @@
       ]
     }
   },
+  "impulso#heave": {
+    "key": "impulso#heave",
+    "kind": "word",
+    "lemma": "impulso",
+    "gloss": "heave · push · impulse",
+    "info": "A push or thrust: dar um impulso = to give a push, to heave yourself up. Also an impulse: comprei por impulso (I bought it on impulse)."
+  },
   "incitar#urge": {
     "key": "incitar#urge",
     "kind": "verb",
@@ -219,6 +226,13 @@
         ["Eu ia te ligar agora!","I was just about to call you!"]
       ]
     }
+  },
+  "irmão#brother": {
+    "key": "irmão#brother",
+    "kind": "word",
+    "lemma": "irmão / irmã",
+    "gloss": "brother · sister",
+    "info": "Irmão = brother, irmã = sister, irmãos = brothers and sisters, siblings."
   },
   "ironia#irony": {
     "key": "ironia#irony",

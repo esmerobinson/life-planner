@@ -114,6 +114,13 @@
     "gloss": "truth",
     "info": "Verdade é que… = the truth is that… É verdade = it's true. Na verdade = actually."
   },
+  "vergonha#shame": {
+    "key": "vergonha#shame",
+    "kind": "word",
+    "lemma": "vergonha",
+    "gloss": "shame · embarrassment",
+    "info": "Ter vergonha de = to be embarrassed to, ashamed of. Que vergonha! = how embarrassing! Vergonha de dizer = shame at saying."
+  },
   "verso#verse": {
     "key": "verso#verse",
     "kind": "word",
@@ -135,6 +142,21 @@
     "gloss": "clothes · suit (of clothes)",
     "info": "In 1899 'vestido' could mean any garment or a man's suit.",
     "note": "Today 'vestido' means a woman's dress. For clothes in general: 'roupa'."
+  },
+  "vestir#put-on": {
+    "key": "vestir#put-on",
+    "kind": "verb",
+    "lemma": "vestir",
+    "gloss": "to put on (clothes) · to dress",
+    "verb": {
+      "form": "Irregular in the eu form: visto (presente), vista (subjunctive); otherwise regular -ir.",
+      "use": "Vestir = to put on (a piece of clothing) or to dress someone: vestir a camisa, vestir o filho. Vestir-se = to get dressed. In speech, 'pôr' and 'botar' are common for putting clothes on: põe o casaco!",
+      "ex": [
+        ["Vou vestir uma camisa.","I'll put a shirt on."],
+        ["Ela vestiu as crianças.","She dressed the children."],
+        ["Veste o casaco, está frio!","Put your coat on, it's cold!"]
+      ]
+    }
   },
   "vexar#embarrass": {
     "key": "vexar#embarrass",
@@ -182,11 +204,25 @@
     "lemma": "vida",
     "gloss": "life"
   },
+  "vigário#parish-priest": {
+    "key": "vigário#parish-priest",
+    "kind": "word",
+    "lemma": "vigário",
+    "gloss": "parish priest · vicar",
+    "info": "The priest in charge of a parish. 'Conto do vigário' = a con trick, a scam (lit. the vicar's tale), very common in Brazil."
+  },
   "vinte#twenty": {
     "key": "vinte#twenty",
     "kind": "common",
     "lemma": "vinte",
     "gloss": "twenty"
+  },
+  "vir-a#come-to": {
+    "key": "vir-a#come-to",
+    "kind": "common",
+    "lemma": "vir a",
+    "gloss": "to come to (do)",
+    "info": "The 'a' of vir a + infinitive: vim a aprender = I came to learn, I ended up learning."
   },
   "vir#come": {
     "key": "vir#come",
@@ -201,6 +237,27 @@
         ["Quando você vier, me liga.","When you come, call me."]
       ]
     }
+  },
+  "vir#come-to": {
+    "key": "vir#come-to",
+    "kind": "verb",
+    "lemma": "vir a",
+    "gloss": "to come to (do) · to end up (doing)",
+    "verb": {
+      "form": "Irregular: venho, vem, vimos, vêm; past vim, veio. The second verb stays in the infinitive.",
+      "use": "Vir a + infinitive = to come to do, to end up doing, often after a while: vim a saber = I came to know, I found out. Formal or written in Brazil; in speech: acabar (acabei sabendo), descobrir.",
+      "ex": [
+        ["Só vim a saber disso anos depois.","I only found out about it years later."],
+        ["Ele veio a ser presidente.","He went on to become president."]
+      ]
+    }
+  },
+  "viúvo#widower": {
+    "key": "viúvo#widower",
+    "kind": "word",
+    "lemma": "viúvo / viúva",
+    "gloss": "widower · widow · widowed",
+    "info": "Viúvo = widower, viúva = widow. As an adjective: widowed. For a mixed group the masculine plural covers both: os três viúvos = the three widowed (two women and a man, or the like)."
   },
   "viver#live": {
     "key": "viver#live",

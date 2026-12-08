@@ -98,6 +98,13 @@
     "lemma": "homeopatia",
     "gloss": "homeopathy"
   },
+  "hora#hour": {
+    "key": "hora#hour",
+    "kind": "word",
+    "lemma": "hora",
+    "gloss": "hour · time",
+    "info": "Hour, or the time of day: que horas são? (what time is it?). Horas de lazer = leisure hours."
+  },
   "hortar#tend-vegetables": {
     "key": "hortar#tend-vegetables",
     "kind": "verb",

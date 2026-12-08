@@ -33,6 +33,13 @@
     "info": "É mais que tempo = it's more than time, it's high time.",
     "note": "Today: 'já passou da hora' or 'já está mais do que na hora'."
   },
+  "mais-tarde#phrase": {
+    "key": "mais-tarde#phrase",
+    "kind": "phrase",
+    "lemma": "mais tarde",
+    "gloss": "later",
+    "info": "Mais tarde = later (on). Até mais tarde! = see you later!"
+  },
   "mais#more": {
     "key": "mais#more",
     "kind": "common",
@@ -61,12 +68,26 @@
     "gloss": "hardly · barely",
     "info": "Mal + verb or number = hardly, barely: mal tem quinze anos = he's barely fifteen. Mal cheguei, ele saiu = I'd hardly arrived when he left."
   },
+  "mamãe#mummy": {
+    "key": "mamãe#mummy",
+    "kind": "word",
+    "lemma": "mamãe",
+    "gloss": "Mummy · Mum",
+    "info": "What a child calls its mother. Still used in Brazil, especially by children; adults mostly say 'mãe'. Papai = Daddy."
+  },
   "maneira#manner": {
     "key": "maneira#manner",
     "kind": "word",
     "lemma": "maneira",
     "gloss": "manner · way",
     "info": "De maneira que = so that. Maneiro (slang, Rio) = cool."
+  },
+  "manhã#morning": {
+    "key": "manhã#morning",
+    "kind": "word",
+    "lemma": "manhã",
+    "gloss": "morning",
+    "info": "De manhã = in the morning. Todas as manhãs = every morning. Amanhã (tomorrow) comes from the same word."
   },
   "mano#brother": {
     "key": "mano#brother",
@@ -76,12 +97,26 @@
     "info": "A fond family word between grown-up brothers and sisters: mano Cosme, mana Glória.",
     "note": "Today in São Paulo slang 'mano' = bro, dude: E aí, mano?"
   },
+  "manso#tame": {
+    "key": "manso#tame",
+    "kind": "word",
+    "lemma": "manso",
+    "gloss": "tame · gentle · calm",
+    "info": "Tame (animals), gentle (people), calm (water). Devagar e manso = slow and steady."
+  },
   "manual#manual": {
     "key": "manual#manual",
     "kind": "word",
     "lemma": "manual",
     "gloss": "manual · handbook",
     "info": "Here a handbook of homeopathy, the guide that homeopaths travelled with."
+  },
+  "mão#hand": {
+    "key": "mão#hand",
+    "kind": "word",
+    "lemma": "mão",
+    "gloss": "hand",
+    "info": "Plural mãos. Many phrases: à mão (by hand, handy), de mãos dadas (hand in hand), mão de obra (labour)."
   },
   "mas#but": {
     "key": "mas#but",
@@ -101,6 +136,20 @@
     "kind": "name",
     "lemma": "Mata-cavalos",
     "gloss": "the street (see Rua de Mata-cavalos)"
+  },
+  "matar#kill": {
+    "key": "matar#kill",
+    "kind": "verb",
+    "lemma": "matar",
+    "gloss": "to kill",
+    "verb": {
+      "form": "Regular -ar verb; participle matado (with ter) or morto (with ser and estar).",
+      "use": "Matar = to kill. Many everyday uses: matar aula (to skip class), matar a saudade (to catch up with someone you've missed), matar a sede (to quench your thirst).",
+      "ex": [
+        ["Vamos matar a saudade!","Let's catch up, I've missed you!"],
+        ["Ele matou aula ontem.","He skipped class yesterday."]
+      ]
+    }
   },
   "mau#bad": {
     "key": "mau#bad",
@@ -126,6 +175,14 @@
     "kind": "word",
     "lemma": "médico",
     "gloss": "doctor (medical)"
+  },
+  "medo#fear": {
+    "key": "medo#fear",
+    "kind": "word",
+    "lemma": "medo",
+    "gloss": "fear",
+    "info": "Ter medo de = to be afraid of: tenho medo de altura (I'm afraid of heights). The book also has 'medo a' (medo ao cavalo), which Brazilians no longer say.",
+    "note": "Today: 'ter medo de'. 'Medo a' is old-fashioned."
   },
   "melhor#better": {
     "key": "melhor#better",
@@ -246,6 +303,13 @@
     "gloss": "minister (of government)",
     "info": "Talking about 'a lua e os ministros' = the moon and the politicians: small talk."
   },
+  "minuto#minute": {
+    "key": "minuto#minute",
+    "kind": "word",
+    "lemma": "minuto",
+    "gloss": "minute",
+    "info": "Um minuto! = Just a minute!"
+  },
   "missa#mass": {
     "key": "missa#mass",
     "kind": "word",
@@ -321,11 +385,33 @@
     "lemma": "monotonia",
     "gloss": "monotony"
   },
+  "montar#ride": {
+    "key": "montar#ride",
+    "kind": "verb",
+    "lemma": "montar",
+    "gloss": "to ride · to mount (a horse)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Montar = to get on a horse or other animal, or to ride: saber montar = to know how to ride. Montar a cavalo = to ride a horse. Montar also means to assemble, set up: montar um móvel (put together a piece of furniture).",
+      "ex": [
+        ["Você sabe montar a cavalo?","Can you ride a horse?"],
+        ["Ele montou na mula.","He got on the mule."],
+        ["Montei a estante sozinha.","I put the bookcase together on my own."]
+      ]
+    }
+  },
   "monumental#monumental": {
     "key": "monumental#monumental",
     "kind": "word",
     "lemma": "monumental",
     "gloss": "monumental · grand"
+  },
+  "moral#moral": {
+    "key": "moral#moral",
+    "kind": "word",
+    "lemma": "moral",
+    "gloss": "moral · mental",
+    "info": "Moral, to do with right and wrong, or with the mind and spirit: forças morais = strength of mind, willpower. A moral = morals; o moral = morale."
   },
   "morar#live": {
     "key": "morar#live",
@@ -352,6 +438,20 @@
       "ex": [
         ["Meu avô morreu ano passado.","My grandfather died last year."],
         ["Tô morrendo de fome!","I'm starving!"]
+      ]
+    }
+  },
+  "mostrar#show": {
+    "key": "mostrar#show",
+    "kind": "verb",
+    "lemma": "mostrar",
+    "gloss": "to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mostrar = to show: me mostra! (show me!). Mostrar que = to show that.",
+      "ex": [
+        ["Me mostra a foto!","Show me the photo!"],
+        ["Isso mostra que ele estava certo.","That shows he was right."]
       ]
     }
   },

@@ -46,9 +46,17 @@
     "de#by",
     "de#of"
   ],
+  "deixar": [
+    "deixar#leave",
+    "deixar#stop-doing"
+  ],
   "despedir": [
     "despedir#dismiss",
     "despedir#say-goodbye"
+  ],
+  "dever": [
+    "dever#duty",
+    "dever#must"
   ],
   "dispensar": [
     "dispensar#do-without",
@@ -61,6 +69,10 @@
   "dom": [
     "dom#dom",
     "dom#gift"
+  ],
+  "enfim": [
+    "enfim#at-last",
+    "enfim#in-short"
   ],
   "entrar": [
     "entrar#enter",
@@ -102,6 +114,10 @@
     "ir#go",
     "ir#going-to"
   ],
+  "largo": [
+    "largo#broadly",
+    "largo#long"
+  ],
   "lembrar": [
     "lembrar#occur-to",
     "lembrar#remember"
@@ -124,6 +140,10 @@
     "o#that-which",
     "o#the"
   ],
+  "o-mais": [
+    "o-mais#most",
+    "o-mais#phrase"
+  ],
   "papel": [
     "papel#paper",
     "papel#role"
@@ -142,9 +162,17 @@
     "pequeno#kid",
     "pequeno#small"
   ],
+  "perder": [
+    "perder#lose",
+    "perder#miss"
+  ],
   "pintura": [
     "pintura#paint",
     "pintura#painting"
+  ],
+  "preto": [
+    "preto#black",
+    "preto#black-man"
   ],
   "que": [
     "que#than",
@@ -163,5 +191,9 @@
   "tomar": [
     "tomar#hold",
     "tomar#take-on"
+  ],
+  "vir": [
+    "vir#come",
+    "vir#come-to"
   ]
 }

@@ -74,6 +74,20 @@
     "info": "In a question or exclamation: Que dificuldade? = What difficulty? Que é isso? = What's this?",
     "note": "Today Brazilians usually say 'o que': O que você acha? O que é isso?"
   },
+  "queixar#complain": {
+    "key": "queixar#complain",
+    "kind": "verb",
+    "lemma": "queixar-se",
+    "gloss": "to complain",
+    "verb": {
+      "form": "Regular -ar verb, used with se: queixo-me, queixa-se.",
+      "use": "Queixar-se de = to complain about. In speech Brazilians prefer reclamar (de): ele vive reclamando. Uma queixa = a complaint (also a police report: dar queixa).",
+      "ex": [
+        ["Ela se queixou do barulho.","She complained about the noise."],
+        ["Para de reclamar!","Stop complaining! (everyday)"]
+      ]
+    }
+  },
   "quem#who": {
     "key": "quem#who",
     "kind": "common",

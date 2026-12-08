@@ -60,6 +60,20 @@
     "gloss": "Glória (D. Glória, the narrator's mother)",
     "info": "A first name meaning 'glory'."
   },
+  "gordo#fat": {
+    "key": "gordo#fat",
+    "kind": "word",
+    "lemma": "gordo",
+    "gloss": "fat",
+    "info": "Fat. Also, fondly, 'gordo / gorda' as a nickname. The noun for fat (on the body, in food) is gordura."
+  },
+  "gordura#fat": {
+    "key": "gordura#fat",
+    "kind": "word",
+    "lemma": "gordura",
+    "gloss": "fat · fatness",
+    "info": "Fat (in food or on the body), being fat. The adjective is gordo."
+  },
   "gostar#like": {
     "key": "gostar#like",
     "kind": "verb",
@@ -141,6 +155,20 @@
     "kind": "word",
     "lemma": "grinalda",
     "gloss": "garland"
+  },
+  "gritar#shout": {
+    "key": "gritar#shout",
+    "kind": "verb",
+    "lemma": "gritar",
+    "gloss": "to shout · to scream",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Gritar = to shout, scream, yell. Gritar com alguém = to shout at someone. Um grito = a shout.",
+      "ex": [
+        ["Não grita comigo!","Don't shout at me!"],
+        ["Ela gritou de medo.","She screamed in fear."]
+      ]
+    }
   },
   "guardar-rancor#phrase": {
     "key": "guardar-rancor#phrase",

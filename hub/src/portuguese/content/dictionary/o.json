@@ -13,6 +13,14 @@
     "gloss": "most of the time",
     "note": "Today: 'a maior parte do tempo' or 'quase sempre'."
   },
+  "o-mais#most": {
+    "key": "o-mais#most",
+    "kind": "phrase",
+    "lemma": "o mais (de)",
+    "gloss": "most (of) · the greater part (of)",
+    "info": "O mais de = most of, the greater part of: levaram-lhe o mais do ardor = took most of his ardour.",
+    "note": "Today: 'a maior parte de' or 'quase todo': quase todo o ardor."
+  },
   "o-mais#phrase": {
     "key": "o-mais#phrase",
     "kind": "phrase",
@@ -68,6 +76,13 @@
     "gloss": "work (of writing, art) · building works",
     "info": "Uma obra = a work, a book. Today 'obra' is also building or repair work: a rua está em obras."
   },
+  "obrigação#obligation": {
+    "key": "obrigação#obligation",
+    "kind": "word",
+    "lemma": "obrigação",
+    "gloss": "obligation · duty",
+    "info": "A duty, something you must do. Obrigado (thank you) comes from the same word: 'I am obliged'."
+  },
   "obrigar#oblige": {
     "key": "obrigar#oblige",
     "kind": "verb",
@@ -81,6 +96,13 @@
         ["A chuva nos obrigou a ficar.","The rain forced us to stay."]
       ]
     }
+  },
+  "ofício#profession": {
+    "key": "ofício#profession",
+    "kind": "word",
+    "lemma": "ofício",
+    "gloss": "profession · trade · (official) letter",
+    "info": "A trade or profession: os ossos do ofício (the downside of the job). Also an official letter."
   },
   "olhar#look": {
     "key": "olhar#look",
@@ -146,6 +168,13 @@
     "gloss": "well · now then",
     "info": "Opens a sentence: 'well, now…'. Alone, 'Ora!' brushes something aside: 'Oh, come on!'. 'Ora esta!' = Well, really!",
     "note": "Today in speech: 'bom', 'então'. 'Ora!' survives in 'ora, ora' (well, well)."
+  },
+  "oral#oral": {
+    "key": "oral#oral",
+    "kind": "word",
+    "lemma": "oral",
+    "gloss": "oral · spoken",
+    "info": "Spoken, not written: prova oral (an oral exam). Plural orais."
   },
   "ordenado#wage": {
     "key": "ordenado#wage",
