@@ -76,6 +76,13 @@
     "gloss": "from here · from now",
     "info": "Daqui até ao fim = from now until the end. Daqui a três meses = three months from now."
   },
+  "dar-a-entender#phrase": {
+    "key": "dar-a-entender#phrase",
+    "kind": "phrase",
+    "lemma": "dar a entender",
+    "gloss": "to make (someone) understand · to hint",
+    "info": "To let it be understood, give someone to understand, hint: deu a entender que ia sair. Dar bem a entender = to make it quite clear."
+  },
   "dar-à-luz#phrase": {
     "key": "dar-à-luz#phrase",
     "kind": "phrase",
@@ -234,6 +241,13 @@
     "gloss": "with a nod · in your head",
     "info": "Agradecer de cabeça = to nod your thanks. Today 'de cabeça' mostly means 'in your head, from memory': fazer conta de cabeça."
   },
+  "de-cor#phrase": {
+    "key": "de-cor#phrase",
+    "kind": "phrase",
+    "lemma": "de cor",
+    "gloss": "by heart",
+    "info": "Saber de cor = to know by heart. Still everyday: sei de cor (e salteado) = I know it inside out. The o is open: 'cór'."
+  },
   "de-espaço-a-espaço#phrase": {
     "key": "de-espaço-a-espaço#phrase",
     "kind": "phrase",
@@ -246,6 +260,13 @@
     "kind": "phrase",
     "lemma": "de frente",
     "gloss": "at the front · facing the street"
+  },
+  "de-longe#phrase": {
+    "key": "de-longe#phrase",
+    "kind": "phrase",
+    "lemma": "de longe",
+    "gloss": "from long ago · from afar · by far",
+    "info": "From far away, or (of time) from long ago. Today mostly 'from a distance' (vi de longe) or 'by far' (o melhor de longe)."
   },
   "de-maior-tomo#phrase": {
     "key": "de-maior-tomo#phrase",
@@ -304,6 +325,13 @@
     "lemma": "de resto",
     "gloss": "for that matter · besides",
     "info": "A bit literary. In speech: aliás, além disso."
+  },
+  "de-salto#phrase": {
+    "key": "de-salto#phrase",
+    "kind": "phrase",
+    "lemma": "de salto",
+    "gloss": "at a leap · in one jump",
+    "info": "All at once, in one leap. Salto = a jump; in Brazil also a heel (sapato de salto alto = high heels)."
   },
   "de-sempre#phrase": {
     "key": "de-sempre#phrase",
@@ -401,6 +429,20 @@
       "left": "Decênio survives only in legal and statistical writing."
     }
   },
+  "declarar#declare": {
+    "key": "declarar#declare",
+    "kind": "verb",
+    "lemma": "declarar",
+    "gloss": "to declare · to state",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Declarar = to state openly, declare: declarar guerra, declarar o imposto de renda (file your tax return). Declarar-se a alguém = to declare your love.",
+      "ex": [
+        ["Ele se declarou pra ela.","He told her he loved her."],
+        ["Tenho que declarar o imposto de renda.","I have to file my income tax return."]
+      ]
+    }
+  },
   "decorar#decorate": {
     "key": "decorar#decorate",
     "kind": "verb",
@@ -494,6 +536,13 @@
       ],
       "left": "'Deitar' as 'throw, put' lives on in Portugal (deitar fora = throw away) and in Brazilian 'deitar e rolar' = to do as you please (lit. lie down and roll)."
     }
+  },
+  "deixa-estar#phrase": {
+    "key": "deixa-estar#phrase",
+    "kind": "phrase",
+    "lemma": "deixa estar",
+    "gloss": "just you wait · never mind",
+    "info": "Deixe / deixa estar = leave it be; as a threat, 'just you wait (you'll see)'. Today: 'deixa estar' is still said, but 'você vai ver!' (you'll see!) is more usual for a threat."
   },
   "deixar-de#stop-doing": {
     "key": "deixar-de#stop-doing",
@@ -594,6 +643,13 @@
     "gloss": "(os / as demais) the other · the rest",
     "info": "With os / as before it: the others, the rest: as demais virtudes = the other virtues. On its own after a verb or adjective, demais means 'too much, too': é caro demais. In speech 'demais!' = great, awesome."
   },
+  "demais#too-much": {
+    "key": "demais#too-much",
+    "kind": "word",
+    "lemma": "demais",
+    "gloss": "too · too much",
+    "info": "After an adjective or verb: too, too much: boa demais = too good; fala demais = talks too much. In speech, 'demais!' = great!: o show foi demais!"
+  },
   "demasiado#too-much": {
     "key": "demasiado#too-much",
     "kind": "word",
@@ -669,6 +725,21 @@
     "lemma": "depressa",
     "gloss": "quickly · fast",
     "info": "Depressa! = Hurry up! Today also 'rápido'."
+  },
+  "deprimir#belittle": {
+    "key": "deprimir#belittle",
+    "kind": "verb",
+    "lemma": "deprimir",
+    "gloss": "to belittle · to disparage · to depress",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Deprimir once meant to lower, belittle, disparage. Today it means to depress, make sad: o tempo cinzento me deprime. Deprimido = depressed.",
+      "ex": [
+        ["Esse tempo nublado me deprime.","This cloudy weather depresses me."],
+        ["Ele ficou deprimido.","He got depressed."]
+      ]
+    },
+    "note": "In the sense 'to belittle', today: 'menosprezar', 'diminuir', 'falar mal de'."
   },
   "deputado#deputy": {
     "key": "deputado#deputy",
@@ -851,6 +922,20 @@
       ]
     }
   },
+  "descrer#disbelieve": {
+    "key": "descrer#disbelieve",
+    "kind": "verb",
+    "lemma": "descrer",
+    "gloss": "to disbelieve · to lose faith",
+    "verb": {
+      "form": "Irregular like crer: descreio, descrê; past descri, descreu.",
+      "use": "Descrer = not to believe, to lose faith. Rare; in speech: não acreditar, duvidar. Descrente = unbeliever, someone who has lost hope.",
+      "ex": [
+        ["Ele descrê de tudo.","He believes in nothing."],
+        ["Ela não acredita nem duvida.","She neither believes nor doubts. (speech)"]
+      ]
+    }
+  },
   "desculpar#excuse": {
     "key": "desculpar#excuse",
     "kind": "verb",
@@ -998,6 +1083,13 @@
       ]
     }
   },
+  "despeito#pique": {
+    "key": "despeito#pique",
+    "kind": "word",
+    "lemma": "despeito",
+    "gloss": "pique · resentment · spite",
+    "info": "Hurt pride, resentment at being slighted. A despeito de = in spite of (formal)."
+  },
   "despesa#expense": {
     "key": "despesa#expense",
     "kind": "word",
@@ -1068,6 +1160,20 @@
     "lemma": "destes (= de + estes)",
     "gloss": "of these · like this",
     "info": "De + estes joined. After a noun, 'um … destes' = a … like this, this kind of: um dia destes (one of these days), um tamanhão destes (a big lad like this). In speech: 'desses'."
+  },
+  "destinar#mean": {
+    "key": "destinar#mean",
+    "kind": "verb",
+    "lemma": "destinar",
+    "gloss": "(destinado a) meant to · intended for",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Destinar = to set aside, intend for: dinheiro destinado à escola. Destinado a = meant to, bound to: destinado a sofrer. O destino = fate, destination.",
+      "ex": [
+        ["Esse dinheiro é destinado às obras.","This money is meant for the building work."],
+        ["Parecia destinado ao sucesso.","He seemed destined for success."]
+      ]
+    }
   },
   "destino#destiny": {
     "key": "destino#destiny",
@@ -1365,6 +1471,13 @@
       ]
     }
   },
+  "disposto#ready": {
+    "key": "disposto#ready",
+    "kind": "word",
+    "lemma": "disposto",
+    "gloss": "ready · willing · disposed",
+    "info": "Disposto a + infinitive = ready, willing to. In Brazilian speech also 'full of energy': acordei disposta (I woke up full of beans)."
+  },
   "dissertação#treatise": {
     "key": "dissertação#treatise",
     "kind": "word",
@@ -1379,6 +1492,13 @@
     "gloss": "of that",
     "info": "'antes disso' = before that."
   },
+  "disto#of-this": {
+    "key": "disto#of-this",
+    "kind": "common",
+    "lemma": "disto = de + isto",
+    "gloss": "of this · about this · from this",
+    "info": "De + isto joined. Speech mostly says 'disso' for both 'of this' and 'of that'."
+  },
   "distração#amusement": {
     "key": "distração#amusement",
     "kind": "word",
@@ -1391,6 +1511,13 @@
     "lemma": "distribuição",
     "gloss": "giving out · distribution",
     "info": "Handing out: a distribuição dos prêmios = the prize-giving."
+  },
+  "diuturno#long-lasting": {
+    "key": "diuturno#long-lasting",
+    "kind": "word",
+    "lemma": "diuturno",
+    "gloss": "long-lasting · day after day",
+    "info": "Lasting a long time, kept up day after day. Very literary; speech: constante, demorado, persistente."
   },
   "diverso#different": {
     "key": "diverso#different",
@@ -1447,6 +1574,13 @@
     "lemma": "divisão",
     "gloss": "division · sharing out",
     "info": "Dividing up; also a division in sport, a room partition."
+  },
+  "dizer-respeito#phrase": {
+    "key": "dizer-respeito#phrase",
+    "kind": "phrase",
+    "lemma": "dizer respeito a",
+    "gloss": "to concern · to have to do with",
+    "info": "Dizer respeito a = to concern: isso não lhe diz respeito = that's none of your business. Still used, a bit formal."
   },
   "dizer#say": {
     "key": "dizer#say",
@@ -1581,6 +1715,13 @@
     "gloss": "from where · whence",
     "info": "De + onde joined: from where.",
     "note": "Today Brazilians write and say 'de onde': de onde você é?"
+  },
+  "dono#master": {
+    "key": "dono#master",
+    "kind": "word",
+    "lemma": "dono",
+    "gloss": "master · owner",
+    "info": "The owner, the one in charge: dono da casa = master of the house. Dona = the woman owner, and the title Dona. Dono do cachorro = the dog's owner."
   },
   "dor#grief": {
     "key": "dor#grief",

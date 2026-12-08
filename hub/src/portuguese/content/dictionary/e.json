@@ -117,6 +117,27 @@
     "gloss": "Eliphaz",
     "info": "In the Bible, one of Job's three friends, who come to comfort him in his suffering."
   },
+  "elogiar#praise": {
+    "key": "elogiar#praise",
+    "kind": "verb",
+    "lemma": "elogiar",
+    "gloss": "to praise · to compliment",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Elogiar = to praise, compliment: elogiou o meu cabelo. Ser elogiado = to be praised.",
+      "ex": [
+        ["O chefe elogiou o trabalho dela.","The boss praised her work."],
+        ["Ele adora ser elogiado.","He loves being praised."]
+      ]
+    }
+  },
+  "elogio#compliment": {
+    "key": "elogio#compliment",
+    "kind": "word",
+    "lemma": "elogio",
+    "gloss": "compliment · praise",
+    "info": "A compliment, words of praise: fazer elogios = to pay compliments. From elogiar."
+  },
   "em-cena#phrase": {
     "key": "em-cena#phrase",
     "kind": "phrase",
@@ -144,6 +165,20 @@
     "lemma": "em demasia",
     "gloss": "too · overly · to excess",
     "info": "Too much, to excess. Formal; in speech: demais (doce demais = too sweet)."
+  },
+  "em-frente#phrase": {
+    "key": "em-frente#phrase",
+    "kind": "phrase",
+    "lemma": "em frente",
+    "gloss": "in front · opposite",
+    "info": "In front, opposite: parou em frente = stopped in front. Em frente a / de = opposite. Siga em frente = go straight on."
+  },
+  "em-meio-de#phrase": {
+    "key": "em-meio-de#phrase",
+    "kind": "phrase",
+    "lemma": "em meio a / de",
+    "gloss": "in the middle of · amid",
+    "info": "In the middle of, amid: em meio à crise. Brazil today says 'em meio a' (em meio à confusão) or 'no meio de'."
   },
   "em-pé#phrase": {
     "key": "em-pé#phrase",
@@ -212,6 +247,13 @@
     "gloss": "in truth · truly",
     "note": "Today: 'na verdade' (actually, in fact)."
   },
+  "em-vez-de#phrase": {
+    "key": "em-vez-de#phrase",
+    "kind": "phrase",
+    "lemma": "em vez de",
+    "gloss": "instead of",
+    "info": "Instead of: em vez da parede = instead of the wall. Em vez de + infinitive = instead of doing. Also 'ao invés de'."
+  },
   "em#in": {
     "key": "em#in",
     "kind": "common",
@@ -224,6 +266,20 @@
     "lemma": "embaixo",
     "gloss": "below · underneath · downstairs",
     "info": "Lá embaixo = down there. Embaixo de = under: embaixo da mesa (under the table)."
+  },
+  "embarcar#board": {
+    "key": "embarcar#board",
+    "kind": "verb",
+    "lemma": "embarcar",
+    "gloss": "to board · to embark",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (embarquei).",
+      "use": "Embarcar = to get on (a ship, plane, train): embarcar no voo. In speech also 'to go along with, fall for': embarcar numa ideia, embarcar numa furada (fall for a con).",
+      "ex": [
+        ["O voo embarca às dez.","The flight boards at ten."],
+        ["Não embarca nessa!","Don't fall for that!"]
+      ]
+    }
   },
   "emendar#correct": {
     "key": "emendar#correct",
@@ -244,6 +300,24 @@
     "kind": "word",
     "lemma": "emoção",
     "gloss": "emotion · feeling"
+  },
+  "empenho#influence": {
+    "key": "empenho#influence",
+    "kind": "word",
+    "lemma": "empenho",
+    "gloss": "influence · intercession · advocate",
+    "info": "In 1899, someone's influence used on your behalf, or the person who uses it: um bom empenho = a good advocate, a useful connection. Today empenho usually means effort, commitment: com muito empenho.",
+    "note": "Today for this sense: 'pistolão' (an influential backer), 'quem indique', 'um padrinho'.",
+    "modern": {
+      "line": "Ele pode ser um bom padrinho pra você.",
+      "how": "Padrinho = godfather; also a powerful backer who helps you get on. Pistolão = string-pulling, a backer with influence. Quem indica = 'who recommends you': conseguiu o emprego por indicação. Empenho today = effort, dedication.",
+      "ex": [
+        ["Conseguiu o emprego por indicação.","He got the job through a recommendation."],
+        ["Ele tem um padrinho na empresa.","He's got someone pulling strings for him at the company."],
+        ["Ela estudou com muito empenho.","She studied very hard."]
+      ],
+      "left": "'Empenho' as influence still appears in formal writing (os empenhos de um amigo). Empenhar-se = to make an effort; empenhar = to pawn (empenhar as joias)."
+    }
   },
   "empregado#employee": {
     "key": "empregado#employee",
@@ -456,6 +530,20 @@
       ]
     }
   },
+  "enojar#upset": {
+    "key": "enojar#upset",
+    "kind": "verb",
+    "lemma": "enojar",
+    "gloss": "to upset · to sicken · to disgust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enojar = to disgust, sicken; figuratively, to upset, annoy. Literary today. The noun nojo (disgust) is everyday: que nojo! (gross!). Don't confuse with enjoar (to feel sick).",
+      "ex": [
+        ["Aquela cena me enojou.","That scene disgusted me."],
+        ["Que nojo!","Gross!"]
+      ]
+    }
+  },
   "enorme#enormous": {
     "key": "enorme#enormous",
     "kind": "word",
@@ -613,6 +701,13 @@
     "gloss": "between · among",
     "info": "Entre = between, among. Entre! = come in! (from the verb entrar)."
   },
+  "entreaberto#half-open": {
+    "key": "entreaberto#half-open",
+    "kind": "word",
+    "lemma": "entreaberto",
+    "gloss": "half-open · ajar",
+    "info": "Entre (between) + aberto (open): partly open. A porta entreaberta = the door ajar."
+  },
   "entretanto#however": {
     "key": "entretanto#however",
     "kind": "common",
@@ -692,6 +787,13 @@
     "lemma": "epístola",
     "gloss": "Epistle (reading at mass)",
     "info": "A letter of the Apostles in the New Testament, read at mass. In the old mass the Epistle was read on one side of the altar and the Gospel on the other."
+  },
+  "equilibrado#level-headed": {
+    "key": "equilibrado#level-headed",
+    "kind": "word",
+    "lemma": "equilibrado",
+    "gloss": "level-headed · balanced",
+    "info": "Of a person: sensible, calm, balanced. Uma dieta equilibrada = a balanced diet."
   },
   "equitação#riding": {
     "key": "equitação#riding",
@@ -890,6 +992,38 @@
     "gloss": "dark",
     "info": "Dark. No escuro = in the dark. Azul-escuro = dark blue."
   },
+  "escusado#pointless": {
+    "key": "escusado#pointless",
+    "kind": "word",
+    "lemma": "escusado",
+    "gloss": "pointless · no use · unnecessary",
+    "info": "Unnecessary, useless. É escusado + infinitive = it's no use…, there's no point…",
+    "note": "Formal or European today. Brazilians say 'não adianta'.",
+    "modern": {
+      "line": "…não adianta eles insistirem comigo, não vou.",
+      "how": "Não adianta + infinitive = it's no use (doing): não adianta chorar. Não tem por que = there's no reason to. Não precisa = there's no need. Escusado and escusar sound formal or Portuguese.",
+      "ex": [
+        ["Não adianta insistir.","It's no use insisting."],
+        ["Não adianta chorar agora.","There's no point crying now."],
+        ["Não precisa se preocupar.","There's no need to worry."]
+      ],
+      "left": "'Escusado será dizer que…' (needless to say…) is still used in formal and European writing. The noun escusa (an excuse, a refusal) is formal."
+    }
+  },
+  "escusar#excuse": {
+    "key": "escusar#excuse",
+    "kind": "verb",
+    "lemma": "escusar",
+    "gloss": "to excuse · to overlook · to do without",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escusar = to excuse, pardon, overlook; also to do without. Formal and rare in Brazil; speech: desculpar, perdoar, relevar.",
+      "ex": [
+        ["Desculpa o atraso.","Sorry I'm late. (speech: desculpar)"],
+        ["Dá pra relevar isso.","You can overlook that."]
+      ]
+    }
+  },
   "escutar#listen": {
     "key": "escutar#listen",
     "kind": "verb",
@@ -992,6 +1126,20 @@
     "kind": "word",
     "lemma": "espírito",
     "gloss": "mind · spirit"
+  },
+  "espiritual#spiritual": {
+    "key": "espiritual#spiritual",
+    "kind": "word",
+    "lemma": "espiritual",
+    "gloss": "spiritual",
+    "info": "Of the spirit or the soul, religious. Plural espirituais."
+  },
+  "espontaneamente#of-her-own-accord": {
+    "key": "espontaneamente#of-her-own-accord",
+    "kind": "word",
+    "lemma": "espontaneamente",
+    "gloss": "of one's own accord · spontaneously",
+    "info": "Espontâneo + -mente (= -ly): freely, without being asked."
   },
   "espreitar#watch": {
     "key": "espreitar#watch",
@@ -1466,6 +1614,20 @@
       ]
     }
   },
+  "experimentar#try": {
+    "key": "experimentar#try",
+    "kind": "verb",
+    "lemma": "experimentar",
+    "gloss": "to try · to try out · to taste",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Experimentar = to try out, test: experimentar uma roupa (try on clothes), experimentar a comida (taste the food). Also to experience: experimentar uma emoção. For 'to attempt', speech says 'tentar'.",
+      "ex": [
+        ["Posso experimentar essa calça?","Can I try on these trousers?"],
+        ["Experimenta o molho!","Taste the sauce!"]
+      ]
+    }
+  },
   "explicar#explain": {
     "key": "explicar#explain",
     "kind": "verb",
@@ -1479,6 +1641,13 @@
         ["Me explica de novo?","Can you explain it to me again? (spoken)"]
       ]
     }
+  },
+  "explosão#outburst": {
+    "key": "explosão#outburst",
+    "kind": "word",
+    "lemma": "explosão",
+    "gloss": "outburst · explosion",
+    "info": "An explosion; of feelings, an outburst. Plural explosões."
   },
   "expor#set-out": {
     "key": "expor#set-out",

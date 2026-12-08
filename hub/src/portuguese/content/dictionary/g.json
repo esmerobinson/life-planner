@@ -62,6 +62,13 @@
     "gloss": "kind · sort · genre",
     "info": "A kind or sort; a genre (gênero musical); grammatical gender; gender. Portugal spells it género."
   },
+  "gênesis#genesis": {
+    "key": "gênesis#genesis",
+    "kind": "name",
+    "lemma": "Gênesis",
+    "gloss": "Genesis",
+    "info": "The first book of the Bible, which tells of the creation of the world in six days: 'and the evening and the morning were the first day'."
+  },
   "gênio#genius": {
     "key": "gênio#genius",
     "kind": "word",
@@ -215,6 +222,13 @@
     "lemma": "grato",
     "gloss": "grateful",
     "info": "Formal; in speech 'agradecido'. Ficar grato a alguém = to be grateful to someone."
+  },
+  "grau#degree": {
+    "key": "grau#degree",
+    "kind": "word",
+    "lemma": "grau",
+    "gloss": "degree · level",
+    "info": "A degree (of temperature, an angle, intensity): vinte graus. Also a level of schooling: ensino de segundo grau (the old name for secondary school)."
   },
   "gravata-de-mola#phrase": {
     "key": "gravata-de-mola#phrase",

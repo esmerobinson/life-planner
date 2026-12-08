@@ -103,6 +103,13 @@
     "gloss": "noise · din",
     "info": "Fazer barulho = to make noise. Que barulho! = what a racket!"
   },
+  "bastante#enough": {
+    "key": "bastante#enough",
+    "kind": "word",
+    "lemma": "bastante",
+    "gloss": "enough · sufficient",
+    "info": "After a noun, bastante = enough: cousa bastante a explicar = a thing enough to explain. Today bastante usually means 'quite, a lot' (bastante gente = quite a lot of people); for 'enough', speech says 'suficiente' or 'o bastante'."
+  },
   "bastante#quite-a-few": {
     "key": "bastante#quite-a-few",
     "kind": "word",
@@ -154,6 +161,13 @@
         ["Vamos bater um papo?","Shall we have a chat?"]
       ]
     }
+  },
+  "beata#church-hen": {
+    "key": "beata#church-hen",
+    "kind": "word",
+    "lemma": "beata",
+    "gloss": "church hen · over-pious woman",
+    "info": "A woman who spends her life in church and at prayers, often said with scorn. Masculine beato. Still used in Brazil, usually as a mild insult or joke."
   },
   "beber#drink": {
     "key": "beber#drink",
@@ -271,11 +285,25 @@
     "info": "A ticket: bilhete de loteria = a lottery ticket. Bilhete branco = a blank, a ticket that wins nothing.",
     "note": "Still 'bilhete' for lottery tickets; for travel Brazilians usually say 'passagem', for shows 'ingresso'."
   },
+  "biombo#folding-screen": {
+    "key": "biombo#folding-screen",
+    "kind": "word",
+    "lemma": "biombo",
+    "gloss": "folding screen",
+    "info": "A light folding screen of hinged panels, used to divide a room; from Japanese byōbu, via the Portuguese in Japan."
+  },
   "bispo#bishop": {
     "key": "bispo#bishop",
     "kind": "word",
     "lemma": "bispo",
     "gloss": "bishop"
+  },
+  "boa-vida#easygoing-sort": {
+    "key": "boa-vida#easygoing-sort",
+    "kind": "word",
+    "lemma": "boa-vida",
+    "gloss": "easygoing sort · someone who takes life easy",
+    "info": "Someone who likes an easy life and avoids effort or trouble. Still used: ele é um boa-vida."
   },
   "boca#mouth": {
     "key": "boca#mouth",
@@ -346,6 +374,13 @@
     "gloss": "butterfly",
     "info": "Also the turnstile on a Brazilian bus (a borboleta)."
   },
+  "bordéus#bordeaux": {
+    "key": "bordéus#bordeaux",
+    "kind": "name",
+    "lemma": "Bordéus",
+    "gloss": "Bordeaux",
+    "info": "The French port city. Steamers ran between Rio and Bordeaux."
+  },
   "botica#medicine-chest": {
     "key": "botica#medicine-chest",
     "kind": "word",
@@ -380,6 +415,13 @@
     "kind": "word",
     "lemma": "branco",
     "gloss": "white"
+  },
+  "brando#gentle": {
+    "key": "brando#gentle",
+    "kind": "word",
+    "lemma": "brando",
+    "gloss": "gentle · mild · soft",
+    "info": "Soft, mild, gentle. Fogo brando = low heat (in cooking)."
   },
   "brasil#brazil": {
     "key": "brasil#brazil",

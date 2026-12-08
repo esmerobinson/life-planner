@@ -27,6 +27,13 @@
     "gloss": "in spite of · despite",
     "info": "Formal. In speech: apesar de."
   },
+  "à-espera#phrase": {
+    "key": "à-espera#phrase",
+    "kind": "phrase",
+    "lemma": "à espera",
+    "gloss": "waiting",
+    "info": "À espera (de) = waiting (for): ficou à espera = she was left waiting. Speech: esperando."
+  },
   "a-este-propósito#phrase": {
     "key": "a-este-propósito#phrase",
     "kind": "phrase",
@@ -55,6 +62,14 @@
     "gloss": "us · people · (today) we",
     "info": "In the book, 'olhando para a gente' = looking at people, at us (whoever looks at the portrait).",
     "note": "Today 'a gente' is the everyday Brazilian 'we', with a 3rd person verb: a gente vai = we're going."
+  },
+  "a-modo-que#phrase": {
+    "key": "a-modo-que#phrase",
+    "kind": "phrase",
+    "lemma": "a modo que",
+    "gloss": "seemingly · it seems",
+    "info": "It seems, apparently (old, now rare or regional).",
+    "note": "Today: 'parece que', 'pelo jeito'."
   },
   "a-não-ser#phrase": {
     "key": "a-não-ser#phrase",
@@ -85,6 +100,13 @@
     "lemma": "a pretexto de",
     "gloss": "on the pretext of · under the excuse of",
     "info": "A pretexto de nada = for no reason at all, on no pretext. Today also 'com o pretexto de' or 'sob o pretexto de'."
+  },
+  "a-princípio#phrase": {
+    "key": "a-princípio#phrase",
+    "kind": "phrase",
+    "lemma": "a princípio",
+    "gloss": "at first",
+    "info": "At first, to begin with: a princípio não gostei = at first I didn't like it. Em princípio = in principle."
   },
   "a-tal-ponto#phrase": {
     "key": "a-tal-ponto#phrase",
@@ -261,6 +283,13 @@
       ]
     }
   },
+  "aborrecido#unpleasant": {
+    "key": "aborrecido#unpleasant",
+    "kind": "word",
+    "lemma": "aborrecido",
+    "gloss": "unpleasant · annoying · upset",
+    "info": "Of a thing: unpleasant, annoying. Of a person: annoyed, upset (ficou aborrecida). In Portugal also 'boring'."
+  },
   "aborrecível#tiresome": {
     "key": "aborrecível#tiresome",
     "kind": "word",
@@ -417,6 +446,13 @@
       ]
     }
   },
+  "acanhado#shy": {
+    "key": "acanhado#shy",
+    "kind": "word",
+    "lemma": "acanhado",
+    "gloss": "shy · timid · bashful",
+    "info": "Shy, held back; also cramped, small (um quarto acanhado). Speech: tímido, com vergonha."
+  },
   "ação#action": {
     "key": "ação#action",
     "kind": "word",
@@ -456,6 +492,20 @@
       "ex": [
         ["Acende a luz, por favor.","Switch the light on, please."],
         ["Acendeu uma vela.","She lit a candle."]
+      ]
+    }
+  },
+  "acentuar#stress": {
+    "key": "acentuar#stress",
+    "kind": "verb",
+    "lemma": "acentuar",
+    "gloss": "to stress · to emphasise · to accent",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acentuar = to stress, emphasise; also to put an accent on a letter. Acentuar-se = to get stronger: a crise se acentuou.",
+      "ex": [
+        ["Ela acentuou a importância do prazo.","She stressed the importance of the deadline."],
+        ["Não esqueça de acentuar 'você'.","Don't forget the accent on 'você'."]
       ]
     }
   },
@@ -616,6 +666,21 @@
       ]
     }
   },
+  "acudir#reply": {
+    "key": "acudir#reply",
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to put in · to answer quickly",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "In dialogue, acudir = to reply at once, to put in, to break in: acudi logo = I put in at once. Literary; speech says 'respondi logo', 'emendei'.",
+      "ex": [
+        ["— Não foi nada, acudiu ela.","\"It was nothing,\" she put in quickly. (written style)"],
+        ["— Não foi nada, respondeu ela logo.","\"It was nothing,\" she answered at once."]
+      ]
+    },
+    "note": "Literary. Today: 'respondi logo', 'emendei', 'atalhei'."
+  },
   "acusar#accuse": {
     "key": "acusar#accuse",
     "kind": "verb",
@@ -697,6 +762,20 @@
       "ex": [
         ["Ela administra a loja da família.","She runs the family shop."],
         ["Ele não sabe administrar o dinheiro.","He doesn't know how to manage money."]
+      ]
+    }
+  },
+  "admirar#surprise": {
+    "key": "admirar#surprise",
+    "kind": "verb",
+    "lemma": "admirar",
+    "gloss": "to surprise · to admire",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Admirar = to admire, and also to surprise: não admira que… = no wonder that… (followed by the subjunctive). Admirar-se de = to be surprised at. Me admira você! = I'm surprised at you!",
+      "ex": [
+        ["Não admira que ela esteja cansada.","No wonder she's tired."],
+        ["Admiro muito o seu trabalho.","I really admire your work."]
       ]
     }
   },
@@ -832,6 +911,13 @@
     "gloss": "in the end · after all",
     "info": "Afinal = in the end, finally. Afinal, o que você quer? = So what do you actually want?"
   },
+  "afirmação#statement": {
+    "key": "afirmação#statement",
+    "kind": "word",
+    "lemma": "afirmação",
+    "gloss": "statement · assertion",
+    "info": "Something you state firmly. From afirmar (to state). Plural afirmações."
+  },
   "afirmar#claim": {
     "key": "afirmar#claim",
     "kind": "verb",
@@ -852,6 +938,27 @@
     "lemma": "afirmativamente",
     "gloss": "yes · in the affirmative",
     "info": "From afirmativo + -mente. Responder afirmativamente = to say yes (formal)."
+  },
+  "aflição#distress": {
+    "key": "aflição#distress",
+    "kind": "word",
+    "lemma": "aflição",
+    "gloss": "distress · anguish · anxiety",
+    "info": "Worry, anguish. Que aflição! = how nerve-racking! In speech also 'the creeps': me dá aflição ver isso (it makes me squirm)."
+  },
+  "afligir#distress": {
+    "key": "afligir#distress",
+    "kind": "verb",
+    "lemma": "afligir",
+    "gloss": "to distress · to trouble · to worry",
+    "verb": {
+      "form": "Regular -ir verb; g → j before a / o (aflijo, aflija). Participle aflito (adjective) or afligido.",
+      "use": "Afligir = to cause anguish, worry: o que te aflige? (what's troubling you?). Afligir-se = to get worried. Aflito = distressed; aflição = distress. Both still everyday.",
+      "ex": [
+        ["Essa notícia me afligiu muito.","That news really upset me."],
+        ["Não se aflija, vai dar tudo certo.","Don't worry, it'll all be fine."]
+      ]
+    }
   },
   "aflito#distressed": {
     "key": "aflito#distressed",
@@ -1228,6 +1335,13 @@
     "gloss": "both",
     "info": "Ambos = both (a little formal). In speech: os dois, as duas."
   },
+  "ameaça#threat": {
+    "key": "ameaça#threat",
+    "kind": "word",
+    "lemma": "ameaça",
+    "gloss": "threat",
+    "info": "A threat, or a danger that may come: ameaça de chuva. From ameaçar (to threaten)."
+  },
   "ameaçar#threaten": {
     "key": "ameaçar#threaten",
     "kind": "verb",
@@ -1347,6 +1461,13 @@
     "lemma": "anedota",
     "gloss": "story · anecdote",
     "info": "A short, often funny story. Today 'anedota' usually means a joke; Brazilians say 'piada' or 'história'."
+  },
+  "ânimo#courage": {
+    "key": "ânimo#courage",
+    "kind": "word",
+    "lemma": "ânimo",
+    "gloss": "courage · spirit · heart",
+    "info": "Spirit, courage, the will to act: faltar ânimo = to lack the heart (to do something). Ânimo! = cheer up! Estar sem ânimo = to feel low."
   },
   "anjo#angel": {
     "key": "anjo#angel",
@@ -1603,6 +1724,20 @@
     "gloss": "after",
     "info": "Após = after, a little formal: após o jantar. In speech: depois de (depois do jantar)."
   },
+  "apregoar#cry-wares": {
+    "key": "apregoar#cry-wares",
+    "kind": "verb",
+    "lemma": "apregoar",
+    "gloss": "to cry (wares) · to announce loudly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apregoar = to cry out, announce in the street, as sellers did: apregoar o peixe. Figuratively: to proclaim, boast about. From pregão (a street cry).",
+      "ex": [
+        ["O vendedor apregoava as frutas na feira.","The seller was crying his fruit at the market."],
+        ["Ele vive apregoando as próprias virtudes.","He's always boasting about his own virtues."]
+      ]
+    }
+  },
   "aprender#learn": {
     "key": "aprender#learn",
     "kind": "verb",
@@ -1796,6 +1931,27 @@
       ]
     }
   },
+  "arredar#move-aside": {
+    "key": "arredar#move-aside",
+    "kind": "verb",
+    "lemma": "arredar",
+    "gloss": "to move aside · to push back",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arredar = to move something out of the way. Old; it survives in 'não arredar pé' = not to budge, to stand your ground. Everyday: afastar, tirar do caminho.",
+      "ex": [
+        ["Ela não arredou pé da porta.","She didn't budge from the door."],
+        ["Afasta essa cadeira, por favor.","Move that chair out of the way, please. (speech)"]
+      ]
+    }
+  },
+  "arrependido#sorry": {
+    "key": "arrependido#sorry",
+    "kind": "word",
+    "lemma": "arrependido",
+    "gloss": "sorry · regretful · repentant",
+    "info": "Sorry for something you did. From arrepender-se (to regret). Estou arrependida = I regret it."
+  },
   "arrepio#shiver": {
     "key": "arrepio#shiver",
     "kind": "word",
@@ -1934,6 +2090,13 @@
       ]
     }
   },
+  "assustado#frightened": {
+    "key": "assustado#frightened",
+    "kind": "word",
+    "lemma": "assustado",
+    "gloss": "frightened · startled · scared",
+    "info": "Scared, startled. From assustar (to frighten); susto = a fright. Everyday."
+  },
   "astronômico#astronomical": {
     "key": "astronômico#astronomical",
     "kind": "word",
@@ -2017,6 +2180,20 @@
       "left": "Atender a (to heed) lives in formal and official writing: atender aos requisitos (to meet the requirements), atender a um pedido (to grant a request)."
     }
   },
+  "atingir#reach": {
+    "key": "atingir#reach",
+    "kind": "verb",
+    "lemma": "atingir",
+    "gloss": "to reach · to attain · to hit",
+    "verb": {
+      "form": "Regular -ir verb; g → j before a / o (atinjo, atinja).",
+      "use": "Atingir = to reach a level or a goal (atingir a meta), or to hit, affect: a crise atingiu todo mundo. A bit formal; speech: chegar a, alcançar.",
+      "ex": [
+        ["A temperatura atingiu 40 graus.","The temperature reached 40 degrees."],
+        ["A crise atingiu muita gente.","The crisis hit a lot of people."]
+      ]
+    }
+  },
   "atirar#throw": {
     "key": "atirar#throw",
     "kind": "verb",
@@ -2066,6 +2243,13 @@
       ]
     }
   },
+  "atrevido#bold": {
+    "key": "atrevido#bold",
+    "kind": "word",
+    "lemma": "atrevido",
+    "gloss": "bold · daring · cheeky",
+    "info": "Daring, bold; of a person's manner, cheeky, forward: que atrevido! = what a cheek! From atrever-se (to dare)."
+  },
   "atribuir#attribute": {
     "key": "atribuir#attribute",
     "kind": "verb",
@@ -2080,6 +2264,13 @@
       ]
     }
   },
+  "aturdido#stunned": {
+    "key": "aturdido#stunned",
+    "kind": "word",
+    "lemma": "aturdido",
+    "gloss": "stunned · dazed · bewildered",
+    "info": "Knocked senseless by a blow, a noise or a shock. Literary; speech: atordoado, chocado, passado (Fiquei passada! = I was stunned)."
+  },
   "audiência#hearing": {
     "key": "audiência#hearing",
     "kind": "word",
@@ -2093,6 +2284,13 @@
     "lemma": "Augusto",
     "gloss": "Augustus",
     "info": "The first Roman emperor."
+  },
+  "ausente#absent": {
+    "key": "ausente#absent",
+    "kind": "word",
+    "lemma": "ausente",
+    "gloss": "absent · not there · imaginary",
+    "info": "Not present. Um doce ausente = a sweet that isn't there (an imaginary one, in a game)."
   },
   "autópsia#autopsy": {
     "key": "autópsia#autopsy",

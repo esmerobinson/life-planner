@@ -69,6 +69,21 @@
     "gloss": "pagan",
     "info": "Of the old non-Christian religions, here the Greek ones. Feminine pagã; plural pagãos."
   },
+  "pagar#pay": {
+    "key": "pagar#pay",
+    "kind": "verb",
+    "lemma": "pagar",
+    "gloss": "to pay · to pay for",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (paguei). Participle pago (pagado also exists).",
+      "use": "Pagar = to pay: pagar a conta. Me paga! / você me paga! = you'll pay for this! (a threat). Pagar o pato = to take the blame. Pagar mico = to embarrass yourself (slang).",
+      "ex": [
+        ["Quem vai pagar a conta?","Who's going to pay the bill?"],
+        ["Você me paga!","You'll pay for this!"],
+        ["Paguei o maior mico.","I made a total fool of myself."]
+      ]
+    }
+  },
   "página#page": {
     "key": "página#page",
     "kind": "word",
@@ -131,6 +146,13 @@
     "gloss": "Pandora (Greek myth)",
     "info": "In Greek myth, Pandora opened a jar (later told as a box) that let out all the evils of the world; only hope stayed inside."
   },
+  "papa-missas#mass-eater": {
+    "key": "papa-missas#mass-eater",
+    "kind": "word",
+    "lemma": "papa-missas",
+    "gloss": "mass-gobbler · someone always at Mass",
+    "info": "Papar (to gobble) + missas (Masses): a person who is forever at Mass. Informal and scornful. Rare today."
+  },
   "papai#daddy": {
     "key": "papai#daddy",
     "kind": "word",
@@ -151,6 +173,13 @@
     "lemma": "papel",
     "gloss": "role · part",
     "info": "Ter um grande papel = to play a big role. Papel also means paper."
+  },
+  "paquete#steamer": {
+    "key": "paquete#steamer",
+    "kind": "word",
+    "lemma": "paquete",
+    "gloss": "steamer · packet boat",
+    "info": "A steamship carrying passengers and mail on a regular route, e.g. Rio to Europe. Old; today: navio."
   },
   "para-diante#phrase": {
     "key": "para-diante#phrase",
@@ -180,6 +209,13 @@
     "gloss": "to · for",
     "info": "'fomos para a casa' = we went (moved) to the house.",
     "note": "Spoken Brazilian shortens it to 'pra'."
+  },
+  "parado#still": {
+    "key": "parado#still",
+    "kind": "word",
+    "lemma": "parado",
+    "gloss": "still · motionless · stopped",
+    "info": "Not moving, from parar (to stop). Fica parado! = keep still! In Brazilian speech also 'dull, quiet': a cidade está parada."
   },
   "parar#stop": {
     "key": "parar#stop",
@@ -623,6 +659,13 @@
     "gloss": "through the · down the · by the (f. pl.)",
     "info": "Por + as joined: pelas costas = down (her) back; also 'behind someone's back'. Also pelo, pela, pelos."
   },
+  "pelo-que#phrase": {
+    "key": "pelo-que#phrase",
+    "kind": "phrase",
+    "lemma": "pelo que",
+    "gloss": "and so · for which reason",
+    "info": "Por + o que: for which reason, therefore. Formal. Pelo que eu sei = as far as I know (everyday)."
+  },
   "pelo#for-the": {
     "key": "pelo#for-the",
     "kind": "common",
@@ -779,6 +822,13 @@
       ]
     }
   },
+  "perfeição#perfection": {
+    "key": "perfeição#perfection",
+    "kind": "word",
+    "lemma": "perfeição",
+    "gloss": "perfection",
+    "info": "Perfection. À perfeição = perfectly. Plural perfeições."
+  },
   "perfil#profile": {
     "key": "perfil#profile",
     "kind": "word",
@@ -813,6 +863,13 @@
     "lemma": "perícia",
     "gloss": "skill · expertise",
     "info": "Great skill. Today also an expert examination (perícia médica, perícia policial)."
+  },
+  "perigo#danger": {
+    "key": "perigo#danger",
+    "kind": "word",
+    "lemma": "perigo",
+    "gloss": "danger",
+    "info": "Danger, risk: correr perigo = to be in danger. Perigoso = dangerous."
   },
   "permitir#allow": {
     "key": "permitir#allow",
@@ -923,6 +980,20 @@
     "lemma": "Petrópolis",
     "gloss": "Petrópolis",
     "info": "A mountain town near Rio, the emperor's summer residence. Rich families spent the hot months there."
+  },
+  "picar#sting": {
+    "key": "picar#sting",
+    "kind": "verb",
+    "lemma": "picar",
+    "gloss": "to sting · to prick · to chop",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (piquei).",
+      "use": "Picar = to sting, bite (insects): o mosquito me picou. Also to chop: picar cebola. Figuratively: to sting someone's pride. Picar a mula = to clear off (slang).",
+      "ex": [
+        ["Uma abelha me picou.","A bee stung me."],
+        ["Pica a cebola bem miudinho.","Chop the onion very finely."]
+      ]
+    }
   },
   "pilhéria#joke": {
     "key": "pilhéria#joke",
@@ -1083,6 +1154,13 @@
     "gloss": "end · tip · point",
     "info": "'Atar as duas pontas' = tie the two ends together, like the two ends of a rope. Ponta also = tip (a ponta do dedo, fingertip)."
   },
+  "ponte#bridge": {
+    "key": "ponte#bridge",
+    "kind": "word",
+    "lemma": "ponte",
+    "gloss": "bridge",
+    "info": "A bridge. Ponte aérea = the Rio–São Paulo air shuttle. Fazer ponte = to take the day off between a holiday and the weekend (also 'enforcar')."
+  },
   "ponto#point": {
     "key": "ponto#point",
     "kind": "word",
@@ -1159,6 +1237,13 @@
     "gloss": "however (much) · no matter how",
     "info": "Por mais que + subjunctive = however much, no matter how: por mais que eu tente (however hard I try). With an adjective in the middle: por mais modesto que seja (however modest he may be). Always followed by the subjunctive.",
     "note": "Still everyday Brazilian: por mais que eu queira…"
+  },
+  "por-mal#phrase": {
+    "key": "por-mal#phrase",
+    "kind": "phrase",
+    "lemma": "por mal",
+    "gloss": "out of unkindness · to hurt",
+    "info": "With bad intent. Não foi por mal = I didn't mean any harm, very common in Brazilian speech."
   },
   "por-meio-de#phrase": {
     "key": "por-meio-de#phrase",
@@ -1295,6 +1380,20 @@
       ]
     }
   },
+  "praia#beach": {
+    "key": "praia#beach",
+    "kind": "word",
+    "lemma": "praia",
+    "gloss": "beach · shore",
+    "info": "A beach, the shore. Ir à praia = to go to the beach. Não é a minha praia = it's not my thing."
+  },
+  "prática#practice": {
+    "key": "prática#practice",
+    "kind": "word",
+    "lemma": "prática",
+    "gloss": "practice",
+    "info": "Practice, as opposed to theory: na prática = in practice. Also a habit, or training (falta prática)."
+  },
   "prazer#pleasure": {
     "key": "prazer#pleasure",
     "kind": "word",
@@ -1371,6 +1470,13 @@
         ["Prefiro chá a café.","I prefer tea to coffee."]
       ]
     }
+  },
+  "pregão#street-cry": {
+    "key": "pregão#street-cry",
+    "kind": "word",
+    "lemma": "pregão",
+    "gloss": "street cry · seller's call",
+    "info": "The sing-song call of a street seller announcing his wares. Today pregão is also an auction or a public tender (licitação)."
   },
   "prego#nail": {
     "key": "prego#nail",
@@ -1551,6 +1657,13 @@
     "gloss": "beginning · principle",
     "info": "Um princípio de calva = the start of a bald patch. No princípio = in the beginning. Also 'principle': um homem de princípios."
   },
+  "privilégio#privilege": {
+    "key": "privilégio#privilege",
+    "kind": "word",
+    "lemma": "privilégio",
+    "gloss": "privilege",
+    "info": "A special right or advantage."
+  },
   "procedimento#conduct": {
     "key": "procedimento#conduct",
     "kind": "word",
@@ -1692,6 +1805,27 @@
     "gloss": "public",
     "info": "Public: escola pública (state school). As a noun: o público = the audience."
   },
+  "puerícia#childhood": {
+    "key": "puerícia#childhood",
+    "kind": "word",
+    "lemma": "puerícia",
+    "gloss": "childhood (literary)",
+    "info": "Childhood, the years from about seven to the teens. A learned word from Latin puer (boy). Everyday: infância."
+  },
+  "pular#jump": {
+    "key": "pular#jump",
+    "kind": "verb",
+    "lemma": "pular",
+    "gloss": "to jump · to skip",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pular = to jump, the everyday Brazilian word: pular corda (skip rope), pular carnaval (go out partying at Carnival). Pular uma página = to skip a page.",
+      "ex": [
+        ["As crianças pulavam no sofá.","The children were jumping on the sofa."],
+        ["Vamos pular carnaval em Salvador.","We're going to party at Carnival in Salvador."]
+      ]
+    }
+  },
   "pulso#pulse": {
     "key": "pulso#pulse",
     "kind": "word",
@@ -1713,6 +1847,20 @@
         ["Uma cena pungente.","A poignant scene."]
       ]
     }
+  },
+  "punho#fist": {
+    "key": "punho#fist",
+    "kind": "word",
+    "lemma": "punho",
+    "gloss": "fist · wrist · cuff",
+    "info": "A closed hand; also the wrist and the cuff of a sleeve. De próprio punho = in your own handwriting."
+  },
+  "pupila#pupil": {
+    "key": "pupila#pupil",
+    "kind": "word",
+    "lemma": "pupila",
+    "gloss": "pupil (of the eye)",
+    "info": "The black centre of the eye. Also, in old usage, a girl under a guardian's care."
   },
   "puro#pure": {
     "key": "puro#pure",

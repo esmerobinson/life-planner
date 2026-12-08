@@ -54,6 +54,13 @@
     "gloss": "size",
     "info": "Size. Que tamanho você veste? = what size do you wear?"
   },
+  "tamanho#such-great": {
+    "key": "tamanho#such-great",
+    "kind": "word",
+    "lemma": "tamanho",
+    "gloss": "such (a great) · so big",
+    "info": "Before a noun, tamanho / tamanha = so great, such a: tamanha explosão = such an outburst. A bit literary; speech: uma explosão dessas, tão grande."
+  },
   "também#also": {
     "key": "também#also",
     "kind": "common",
@@ -274,6 +281,13 @@
     "gloss": "trio · tercet",
     "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = probably Adam, Eve and the serpent."
   },
+  "termo#term": {
+    "key": "termo#term",
+    "kind": "word",
+    "lemma": "termo",
+    "gloss": "term · word · (pl.) wording",
+    "info": "A word or expression; nos termos propostos = in the wording suggested. Also an end (pôr termo a = to put an end to) and a deadline."
+  },
   "terno#tender": {
     "key": "terno#tender",
     "kind": "word",
@@ -370,6 +384,13 @@
     "lemma": "título",
     "gloss": "title"
   },
+  "toada#tune": {
+    "key": "toada#tune",
+    "kind": "word",
+    "lemma": "toada",
+    "gloss": "tune · melody",
+    "info": "A tune, a simple melody; in Brazil also a kind of country song. Na mesma toada = in the same way, at the same pace."
+  },
   "todo-o-mundo#phrase": {
     "key": "todo-o-mundo#phrase",
     "kind": "phrase",
@@ -404,6 +425,13 @@
         ["Ela não tolera lactose.","She's lactose intolerant."]
       ]
     }
+  },
+  "tom#tone": {
+    "key": "tom#tone",
+    "kind": "word",
+    "lemma": "tom",
+    "gloss": "tone",
+    "info": "Tone of voice, a musical key, a shade of colour. Plural tons. Em tom de brincadeira = jokingly."
   },
   "tomar#hold": {
     "key": "tomar#hold",
@@ -457,6 +485,14 @@
     "lemma": "tonto",
     "gloss": "dizzy · giddy · (also) silly",
     "info": "Dizzy, light-headed: fiquei tonto = I felt dizzy. Also 'silly, foolish': deixa de ser tonto!"
+  },
+  "tornar-a-si#phrase": {
+    "key": "tornar-a-si#phrase",
+    "kind": "phrase",
+    "lemma": "tornar a si",
+    "gloss": "to come to (oneself) · to come round",
+    "info": "To recover consciousness or composure.",
+    "note": "Today: 'voltar a si'."
   },
   "tornar-a#again": {
     "key": "tornar-a#again",

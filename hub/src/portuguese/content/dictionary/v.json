@@ -443,6 +443,13 @@
     "lemma": "vinte",
     "gloss": "twenty"
   },
+  "vintém#penny": {
+    "key": "vintém#penny",
+    "kind": "word",
+    "lemma": "vintém",
+    "gloss": "penny · farthing (an old coin)",
+    "info": "An old coin worth twenty réis, very little money. Sem um vintém = without a penny. Still in the saying 'não tem um vintém' = he's broke."
+  },
   "vir-a#come-to": {
     "key": "vir-a#come-to",
     "kind": "common",

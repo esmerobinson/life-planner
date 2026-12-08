@@ -125,6 +125,13 @@
     "gloss": "together · (junto de) next to",
     "info": "Agrees like an adjective: sempre juntos (always together), juntas (two women together)."
   },
+  "juramento#oath": {
+    "key": "juramento#oath",
+    "kind": "word",
+    "lemma": "juramento",
+    "gloss": "oath · vow",
+    "info": "A sworn promise. From jurar (to swear). Fazer um juramento = to take an oath."
+  },
   "jurar#swear": {
     "key": "jurar#swear",
     "kind": "verb",

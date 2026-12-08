@@ -182,3 +182,15 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `catar#pick-through` | *Catar*: 1. "Pesquisar, buscar"; 3. "Buscar e matar parasitas (ex.: catar pulgas)"; 4. "Examinar atentamente." *Catar feijão*, *vai catar coquinho* † current usage. | Priberam Dicionário, *catar* (senses 1, 3, 4). |
 | `lança#spear` †, chapter XVII title † | Telephus wounded and healed by Achilles' spear (rust from it); title's "Ele fere e cura" from Job 5:18. | General knowledge; not re-checked. |
 | `israelita#israelite`, `roer#gnaw`, `dissertação#treatise` † | *Israelense* for the modern state; *o rato roeu a roupa do rei de Roma*; *dissertação de mestrado*. | Not checked; current usage. |
+| `papa-missas#mass-eater` | *Papa-missas*: [Informal, Depreciativo] "Pessoa que vai muito à missa; pessoa que denota grande devoção religiosa." = PAPA-HÓSTIAS. | Priberam Dicionário, *papa-missas*. |
+| `carola#holy-joe` | *Carola*1 5. "Que ou quem é muito devoto ou frequentador habitual de igrejas. = BEATO"; 6. = FANÁTICO. Brazilian scornful use † current usage. | Priberam Dicionário, *carola* (senses 5–6). |
+| `sinhazinha#missy` | [Brasil, Informal] "Forma de tratamento usada por escravos para designar a filha dos senhores ou uma jovem donzela." | Priberam Dicionário, *sinhazinha* (sense 1). |
+| `deprimir#belittle` | *Deprimir*: 2. "Abaixar; diminuir"; 3. [Figurado] "Abater, humilhar"; 4. "Depreciar, menoscabar." | Priberam Dicionário, *deprimir* (senses 2–4). |
+| `empenho#influence` | *Empenho*: 3. "…mediação, protecção; protector"; pl. *empenhos* "Influências que se movem em favor de alguém." Modern *pistolão*, *padrinho*, *por indicação* † current usage. | Priberam Dicionário, *empenho* (senses 3–4). |
+| `sege#chaise` | *Sege*: 1. "Carruagem antiga, com duas rodas e um só assento"; 2. [Popular] "Qualquer carruagem." | Priberam Dicionário, *sege*. |
+| `escusado#pointless` | *Escusado* 3. "Que se pode dispensar" (ex.: "é bem escusado repetir o que todos conhecem") = INÚTIL, DESNECESSÁRIO. *Não adianta* † current usage; *escusado será dizer* † not in the entry. | Priberam Dicionário, *escusado* (sense 3). |
+| `enojar#upset` | *Enojar*: 1. "Causar nojo a"; 2. [Figurado] "Enfadar, incomodar"; 3. "Ofender." | Priberam Dicionário, *enojar*. |
+| `a-modo-que#phrase` | *A modo que*: "Segundo parece." | Priberam Dicionário, *modo* (locução). |
+| `acudir#reply` | *Acudir* 5. "Retorquir de pronto. = REPLICAR". | Priberam Dicionário, *acudir* (sense 5). |
+| Ch. XVIII spelling *animo* | The 1899 text prints *animo* (Gutenberg 55752 has the same); accent on all proparoxytones from the 1943 Formulário Ortográfico †. | Gutenberg 55752 (local copy, checked); 1943 rule as for the `spelling-1899` card, not re-opened. |
+| `fortaleza-da-laje#phrase`, `biombo#folding-screen`, `canoa#canoe`, `lei#law`, `usar#be-used-to`, `paquete#steamer`, `vintém#penny` † | Fort on a rock at the mouth of Guanabara Bay; *byōbu*; Taíno *canoa*; São Paulo law school 1827; *costumar*; steamer; 20-réis coin. | General knowledge and current usage; not checked in a dictionary. |

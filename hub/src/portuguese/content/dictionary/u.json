@@ -116,6 +116,31 @@
     "gloss": "some · about",
     "info": "Before a number, uns / umas = about: uns quinze dias = about a fortnight."
   },
+  "usar#be-used-to": {
+    "key": "usar#be-used-to",
+    "kind": "verb",
+    "lemma": "usar",
+    "gloss": "(usar + infinitive) to be in the habit of",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899 usar + infinitive = to be in the habit of doing: usava repeti-la = she used to sing it. Today usar means to use or to wear; for habits Brazilians say costumar.",
+      "ex": [
+        ["Ela costumava cantar essa música.","She used to sing that song."],
+        ["Eu costumo acordar cedo.","I usually wake up early."]
+      ]
+    },
+    "note": "Today: 'costumar' + infinitive.",
+    "modern": {
+      "line": "…costumava cantar ela nas nossas brincadeiras de criança.",
+      "how": "Costumar + infinitive = to usually do, to be in the habit of: costumo correr de manhã. In the imperfeito it is 'used to': costumava ir = used to go. The imperfeito alone also says 'used to': ela cantava essa música.",
+      "ex": [
+        ["Costumo almoçar ao meio-dia.","I usually have lunch at noon."],
+        ["A gente costumava brincar na rua.","We used to play in the street."],
+        ["Ela cantava essa música sempre.","She always used to sing that song."]
+      ],
+      "left": "The old sense lives in the nouns uso and usança (custom) and in 'como é de uso' (as is customary), in formal writing. Usos e costumes = customs and practices."
+    }
+  },
   "usar#use": {
     "key": "usar#use",
     "kind": "verb",

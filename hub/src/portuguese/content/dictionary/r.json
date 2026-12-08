@@ -183,6 +183,20 @@
     "gloss": "reclusive · shut away",
     "info": "Also a noun: a recluse, and in law a prisoner."
   },
+  "recolher#draw-in": {
+    "key": "recolher#draw-in",
+    "kind": "verb",
+    "lemma": "recolher",
+    "gloss": "to draw in · to gather in · to take back",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Recolher = to gather in, collect, take back: recolher a roupa do varal (bring in the washing), recolher o lixo (collect the rubbish). Recolher-se = to withdraw, go to bed. Toque de recolher = a curfew.",
+      "ex": [
+        ["Vai recolher a roupa, que vai chover.","Go and bring in the washing, it's going to rain."],
+        ["Ela se recolheu cedo.","She went to bed early."]
+      ]
+    }
+  },
   "recompor#rebuild": {
     "key": "recompor#rebuild",
     "kind": "verb",
@@ -296,6 +310,20 @@
       ]
     }
   },
+  "refletir#reflect": {
+    "key": "refletir#reflect",
+    "kind": "verb",
+    "lemma": "refletir",
+    "gloss": "to reflect · to think (it over)",
+    "verb": {
+      "form": "Irregular in the eu form: reflito, reflete; subjunctive reflita.",
+      "use": "Refletir = to think deeply, consider (refletir sobre algo), and to reflect light or an image. Reflexão = reflection, thought.",
+      "ex": [
+        ["Preciso refletir antes de decidir.","I need to think it over before deciding."],
+        ["O lago refletia as montanhas.","The lake reflected the mountains."]
+      ]
+    }
+  },
   "reflexão#reflection": {
     "key": "reflexão#reflection",
     "kind": "word",
@@ -373,6 +401,20 @@
       ]
     }
   },
+  "rejeitar#reject": {
+    "key": "rejeitar#reject",
+    "kind": "verb",
+    "lemma": "rejeitar",
+    "gloss": "to reject · to turn down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rejeitar = to reject, turn down: rejeitar uma proposta. A rejeição = rejection.",
+      "ex": [
+        ["Ela rejeitou o convite.","She turned down the invitation."],
+        ["O projeto foi rejeitado.","The project was rejected."]
+      ]
+    }
+  },
   "relação#acquaintance": {
     "key": "relação#acquaintance",
     "kind": "word",
@@ -393,6 +435,20 @@
     "lemma": "relatório",
     "gloss": "report",
     "info": "A written report: fazer um relatório."
+  },
+  "relembrar#recall": {
+    "key": "relembrar#recall",
+    "kind": "verb",
+    "lemma": "relembrar",
+    "gloss": "to recall · to remember (again)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Relembrar = to remember again, call back to mind: relembrar os velhos tempos. Relembrar é viver = remembering is living (a saying).",
+      "ex": [
+        ["Gosto de relembrar a infância.","I like looking back on my childhood."],
+        ["Vamos relembrar os pontos principais.","Let's go over the main points again."]
+      ]
+    }
   },
   "religioso#religious": {
     "key": "religioso#religious",
@@ -432,6 +488,20 @@
     "lemma": "Renania",
     "gloss": "Renania (a district of Petrópolis)",
     "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
+  },
+  "reparar#make-amends": {
+    "key": "reparar#make-amends",
+    "kind": "verb",
+    "lemma": "reparar",
+    "gloss": "to make amends for · to repair",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reparar = to repair, put right: reparar um erro, reparar uma injustiça. In Brazilian speech reparar is also 'to notice': reparou no cabelo dela? and 'não repara a bagunça' = excuse the mess.",
+      "ex": [
+        ["Ele tentou reparar o erro.","He tried to put the mistake right."],
+        ["Não repara a bagunça!","Excuse the mess!"]
+      ]
+    }
   },
   "reparar#notice": {
     "key": "reparar#notice",
@@ -523,6 +593,20 @@
         ["É difícil reproduzir esse som.","It's hard to reproduce that sound."]
       ]
     }
+  },
+  "resistência#resistance": {
+    "key": "resistência#resistance",
+    "kind": "word",
+    "lemma": "resistência",
+    "gloss": "resistance",
+    "info": "Resisting, opposition; also stamina (ter resistência)."
+  },
+  "resolução#decision": {
+    "key": "resolução#decision",
+    "kind": "word",
+    "lemma": "resolução",
+    "gloss": "decision · resolve · resolution",
+    "info": "A decision, firm intention: mudar de resolução = to change your mind. Also resolution (of a screen, a problem). Plural resoluções."
   },
   "respectivo#corresponding": {
     "key": "respectivo#corresponding",
@@ -671,11 +755,32 @@
     "gloss": "revelation",
     "info": "Plural revelações. Also a newcomer who impresses: a revelação do ano."
   },
+  "rico#rich": {
+    "key": "rico#rich",
+    "kind": "word",
+    "lemma": "rico",
+    "gloss": "rich",
+    "info": "Rich, wealthy; also rich in something (rico em ferro). Um ricaço = a very rich man."
+  },
+  "ridículo#ridiculous": {
+    "key": "ridículo#ridiculous",
+    "kind": "word",
+    "lemma": "ridículo",
+    "gloss": "ridiculous",
+    "info": "Laughable, absurd. Que ridículo! = how ridiculous! Passar ridículo = to make a fool of yourself."
+  },
   "rígido#stiff": {
     "key": "rígido#stiff",
     "kind": "word",
     "lemma": "rígido",
     "gloss": "stiff · rigid · strict"
+  },
+  "rijo#hard": {
+    "key": "rijo#hard",
+    "kind": "word",
+    "lemma": "rijo",
+    "gloss": "hard · firmly · vigorously",
+    "info": "Hard, stiff, strong; as an adverb, hard, with force: jurava rijo = he swore hard. Rare in Brazil today; speech: com força, firme."
   },
   "rio-de-janeiro#phrase": {
     "key": "rio-de-janeiro#phrase",
@@ -741,6 +846,13 @@
     "gloss": "smiling · cheerful",
     "info": "Always smiling, cheerful. From riso (laughter). Um futuro risonho = a bright future."
   },
+  "rispidez#sharpness": {
+    "key": "rispidez#sharpness",
+    "kind": "word",
+    "lemma": "rispidez",
+    "gloss": "sharpness · harshness · curtness",
+    "info": "A harsh, curt manner. From ríspido (harsh)."
+  },
   "ritual#ritual": {
     "key": "ritual#ritual",
     "kind": "word",
@@ -791,6 +903,27 @@
         ["Esse problema é duro de roer.","This problem is a tough nut to crack."]
       ]
     }
+  },
+  "romper#burst-out": {
+    "key": "romper#burst-out",
+    "kind": "verb",
+    "lemma": "romper",
+    "gloss": "(romper em) to burst out (in) · to break",
+    "verb": {
+      "form": "Regular -er verb; participle rompido (roto is old).",
+      "use": "Romper = to break, tear: romper um contrato, romper com alguém (break up with someone). Romper em = to burst out in: romper em lágrimas (burst into tears). Ao romper do dia = at daybreak.",
+      "ex": [
+        ["Ela rompeu em lágrimas.","She burst into tears."],
+        ["Eles romperam o namoro.","They broke up."]
+      ]
+    }
+  },
+  "rosário#rosary": {
+    "key": "rosário#rosary",
+    "kind": "word",
+    "lemma": "rosário",
+    "gloss": "rosary",
+    "info": "A string of beads for counting prayers, and the prayers themselves. Rezar o rosário = to say the rosary. Um rosário de queixas = a long string of complaints."
   },
   "rosto#face": {
     "key": "rosto#face",
@@ -845,6 +978,13 @@
     "kind": "word",
     "lemma": "ruidoso",
     "gloss": "noisy"
+  },
+  "ruim#bad": {
+    "key": "ruim#bad",
+    "kind": "word",
+    "lemma": "ruim",
+    "gloss": "bad · nasty · wicked",
+    "info": "Bad, nasty (people and things). The everyday Brazilian word for 'bad': o filme é ruim. Of a person, ruim = mean, wicked. Note the stress on the i: ru-IM."
   },
   "rumor#noise": {
     "key": "rumor#noise",
