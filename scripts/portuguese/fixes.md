@@ -42,6 +42,7 @@ split a sentence. "para" numbers are the paragraph position in the EPUB-derived 
 | III | 18 | punct | `estou citando O que eu` | `estou citando. O que eu` | https://pt.wikisource.org/wiki/Dom_Casmurro/III ; https://www.gutenberg.org/ebooks/55752 |
 | III | 24 | punct | `Ora esta pois isto é` | `Ora esta! Pois isto é` | https://pt.wikisource.org/wiki/Dom_Casmurro/III ; https://www.gutenberg.org/ebooks/55752 |
 | IV | 3 | scan | `arrastado se era dos preguiçosos` | `arrastado dos preguiçosos` | https://pt.wikisource.org/wiki/Dom_Casmurro/IV ; https://www.gutenberg.org/ebooks/55752 |
+| V | 1 | typo | `a tal ponto ás bochechas` | `a tal ponto as bochechas` | https://pt.wikisource.org/wiki/Dom_Casmurro/V |
 | V | 9 | punct | `ao sétimo dia. depois` | `ao sétimo dia, depois` | https://pt.wikisource.org/wiki/Dom_Casmurro/V ; https://www.gutenberg.org/ebooks/55752 |
 | VI | 2 | punct | `quisesse ser. sorria` | `quisesse ser, sorria` | https://pt.wikisource.org/wiki/Dom_Casmurro/VI ; https://www.gutenberg.org/ebooks/55752 |
 | IX | 5 | scan | `dos comprimirás, quando` | `dos comprimários, quando` | https://pt.wikisource.org/wiki/Dom_Casmurro/IX ; https://www.gutenberg.org/ebooks/55752 |
