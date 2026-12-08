@@ -6,12 +6,12 @@
     "gloss": "to have (something) done",
     "note": "Today: 'mandei construí-la' or, in speech, 'mandei construir ela'. Pronouns joined after a conjugated verb, as in fi-la, sound very 1800s.",
     "verb": {
-      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram.",
+      "form": "fazer + infinitive: someone else does the action for you (fiz construir = I had it built). Fazer itself is irregular (past fiz, fez).",
       "use": "Fazer is irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram; future subjunctive fizer ('se eu fizer'). When the pronoun o/a joins a form ending in -z, -s or -r, the letter drops and o/a becomes lo/la: fiz + a → fi-la.",
       "ex": [
-        ["Fiz o jantar.","I made dinner."],
-        ["Mandei construir uma casa.","I had a house built (modern way to say 'fi-la construir')."],
-        ["Se você fizer isso, me avisa.","If you do that, let me know (fizer: future subjunctive)."]
+        ["O imperador fez construir um palácio em Petrópolis.","The emperor had a palace built in Petrópolis (1899 style: fazer + infinitive)."],
+        ["Mandei pintar a casa.","I had the house painted (today: mandar + infinitive)."],
+        ["Vou mandar consertar o relógio.","I'm going to have the watch repaired."]
       ]
     },
     "modern": {

@@ -5,7 +5,8 @@ How to annotate a chapter of *Dom Casmurro* (1899) for the Portuguese reader in 
 ## 1. Before you start
 
 - **Read first:** this guide, spec section 6, the approved chapter 2 source (`src/chapters/002.md`), and the current `src/dictionary.json` and `src/grammar.json`.
-- **Gold standard:** the chapter 2 entries Esme approved (`põem`, `vexa`, `de propósito`, the pronoun cards). Match their tone, depth and structure. The approved sample page is `.superpowers/sdd/2026-12-08-portuguese-annotate-ch1-20/Sample.dc.html`.
+- **Gold standard:** the chapter 2 entries Esme approved (`põem`, `vexa`, `de propósito`, the pronoun cards). Match their tone, depth and structure. The worked examples quoted in this guide are copied word for word from her approved sample and are the authoritative copy. The sample page itself (`.superpowers/sdd/2026-12-08-portuguese-annotate-ch1-20/Sample.dc.html`) is not in git and may be missing: you don't need it.
+- **Never edit the text of approved chapter 2 entries.** Esme approved them. Reuse them as they are. If one is wrong for your occurrence, make a new sense (section 4).
 - **The text is fixed:** `book.txt` is the corrected 1899 text. Never change a word, accent or comma in a chapter source; the build fails if the source text differs from `book.txt`. If you find a slip in the text, stop and report it: it needs a `fixes.md` row, a rebuilt PDF and a rebuilt page map (see `README.md`).
 - **Keep the book's spelling:** *tecto*, *idéia*, *cousa* stay as printed. Teach the change in a then-and-now note or the `spelling-1899` grammar card instead.
 - **One chapter at a time:** write `src/chapters/NNN.md`, add new entries and cards, then build and validate (section 12).
@@ -87,7 +88,11 @@ lets-subjunctive:
 - **Split only when the meaning really differs:** *criado* = servant vs *criado* = raised; *de* = of vs *de* = by (after a passive); *fazer* = to make vs *fazer* + infinitive = to have something done; *antigo* = former vs ancient; *há* = there is vs *há* + time = ago.
 - **Same sense, different form:** one entry. *é* and *era* are both `ser#be`; *pintura* and *pinturas* are both `pintura#painting`.
 - **When you split:** add the lemma and all its keys to `src/splits.json`. The validator fails on any lemma with two senses that is not listed there, so a person (the reviewer) confirms each split.
-- **Reuse before you write.** If the existing entry fits this occurrence, use its key, even if its info quotes another chapter. Write a new sense only when the existing gloss would be wrong here.
+- **Reuse before you write.** The rule on `info`, the same as in section 6:
+  - **never edit approved chapter 2 entries' text** (Esme approved it);
+  - **an existing `info` that begins "Here:"** describes where the entry is first met; it is fine to reuse the entry as it is;
+  - **a new `info`** is written to stay true wherever the entry is reused; detail that only fits one occurrence goes in that occurrence's why (verbs) or is left out;
+  - **a genuinely different meaning = a new sense** (a new key).
 
 ## 5. Find and reuse existing entries
 
@@ -103,10 +108,14 @@ lets-subjunctive:
   - `verb`: any verb form, participles and gerunds included;
   - `word`: nouns, adjectives, adverbs;
   - `common`: articles, prepositions, contractions, pronouns, conjunctions, numbers, very frequent adverbs (tappable, not underlined);
-  - `name`: people, places, books;
+  - `name`: a one-word name of a person, place or book (`César`, `Mata-cavalos`). A name of two or more words (*Dom Casmurro*, *Engenho Novo*, *José Dias*) is marked as a phrase, `[[Engenho Novo|engenho-novo#phrase]]`, with kind `phrase`;
   - `phrase`: turns of phrase, only used inside `[[…]]`.
 - **`gloss`:** the meaning **in this context first**, then the other common meanings: `specially · deliberately`. Nouns singular, adjectives as in English. Verbs start with "to": `to put`, `to come · (here) to date from`.
-- **`info` (optional):** one or two plain sentences: what it means here, what to notice. Must stay true wherever the entry is reused.
+- **`info` (optional):** one or two plain sentences: what it means, what to notice. The rule on `info`, the same as in section 4:
+  - **never edit approved chapter 2 entries' text** (Esme approved it);
+  - **an existing `info` that begins "Here:"** describes where the entry is first met; it is fine to reuse the entry as it is;
+  - **a new `info`** is written to stay true wherever the entry is reused; detail that only fits one occurrence goes in that occurrence's why (verbs) or is left out;
+  - **a genuinely different meaning = a new sense** (a new key).
 - **`note` (optional):** the short then-and-now line: `Today: 'década'.` Add it whenever usage has changed.
 - **`verb` (required for verbs):** `form`, `use`, `ex` (section 7).
 - **`modern` (optional, when usage has changed):** `line`, `how`, `ex`, `left`, all four (section 8).
@@ -130,7 +139,7 @@ lets-subjunctive:
 - **`gloss`:** the infinitive's meaning in context: `to put`.
 - **`verb.form`:** the verb's pattern, true for every occurrence: regular or irregular, and the forms that look unlike the infinitive. `Irregular: ponho, põe, pomos, põem; past pus, pôs.`
 - **Why this form here (the chapter's `why:` line), every verb occurrence:**
-  - starts with the **form**, tense then person, then a colon: `Presente, 3rd person plural ('they'):`, `Pretérito perfeito, eu:`, `Infinitive, after 'passo a':`, `Past participle, feminine singular:`;
+  - starts with the **form**, tense then person, then a colon: `Presente, 3rd person plural ('they'):`, `Pretérito perfeito, eu:`, `Infinitive, after 'passo a':`, `Past participle, feminine singular:`. The form and person names are listed in section 10, and the build fails a why that doesn't start with one;
   - then **why this form**: who the subject is and why this tense (*põem* is "they" because its subject is *os motivos*);
   - joined pronouns are explained here: `fiz + a → fi-la: the z drops and 'a' becomes 'la'`;
   - one why per occurrence: reuse a why id only if every word of it is true for both places.
@@ -274,7 +283,12 @@ pronoun-which:
 - **No cross-reference chatter.** Not "appears two sentences later", "see the last paragraph", "as we saw". Each note stands on its own. (The "Appears in" list is generated; never write it by hand.)
 - **Plain English for a B1 learner.** Short sentences, everyday words.
 - **Define a grammar term the first time an entry or card uses it**, in brackets or after a colon: `Gerúndio (-ndo = '-ing')`, `particípio (past participle)`, `Indirect object: something goes TO it`.
-- **Tense names, always these:** Presente · Pretérito perfeito · Imperfeito · Mais-que-perfeito · Futuro · Futuro do pretérito (conditional) · Presente do subjuntivo · Imperfeito do subjuntivo · Futuro do subjuntivo · Imperativo · Infinitive · Gerúndio · Past participle. Persons: eu, você / ele / ela (3rd person singular), nós, vocês / eles / elas (3rd person plural).
+- **Form names, always these, spelled exactly so:** Presente · Pretérito perfeito · Imperfeito · Mais-que-perfeito · Futuro · Futuro do pretérito (conditional) · Presente do subjuntivo · Imperfeito do subjuntivo · Futuro do subjuntivo · Imperativo · Infinitive · Personal infinitive · Gerúndio · Past participle. A verb's why must start with one of them (the build checks): `Presente`, never `Present`.
+- **Person labels, in the approved whys' style, always these:**
+  - **eu** and **nós** for the 1st person: `Presente, eu:`, `Presente do subjuntivo, nós:`;
+  - **3rd person singular** for você / ele / ela / it, and **3rd person plural** for vocês / eles / elas, adding the English pronoun in brackets when it helps: `Presente, 3rd person plural ('they'):`;
+  - **tu / vós** (rare in the book): `2nd person singular ('tu')`, `2nd person plural ('vós')`;
+  - participles name gender and number instead: `Past participle, feminine singular:`.
 - **No placeholders.** `TODO`, `TBD`, `???` fail the build or the validator.
 
 ## 11. Paragraph English
