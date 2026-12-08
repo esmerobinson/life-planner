@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardId, isPtRowId, validPtRow } from "./rows";
+import { cardId, isPtRowId, MAX_QUOTE, validPtRow } from "./rows";
 import { validPrefs } from "../reminders/duePrefs";
 
 const card = { id: "pt:card:vocab:criado#servant", kind: "vocab", ref: "criado#servant", chapter: 1, para: 2, savedAt: 5 };
@@ -54,5 +54,24 @@ describe("pt rows", () => {
   });
   it("cardId is deterministic", () => {
     expect(cardId("vocab", "criado#servant")).toBe("pt:card:vocab:criado#servant");
+  });
+});
+
+// Review (8 Dec 2026): the sync server refuses row ids over 128 characters, so a long phrase's card id
+// is a fixed-length fingerprint of it: never over the limit, the same phrase always one row.
+describe("card ids fit the sync server's 128-character limit", () => {
+  const long = "Pretend ".repeat(60).slice(0, MAX_QUOTE);
+  it("a short ref keeps its readable id", () => {
+    expect(cardId("phrase", "Pretend frase curta")).toBe("pt:card:phrase:Pretend frase curta");
+  });
+  it("a long phrase gets a short id, the same every time, different for a different phrase", () => {
+    const id = cardId("phrase", long);
+    expect(id.length).toBeLessThanOrEqual(128);
+    expect(cardId("phrase", long)).toBe(id);
+    expect(cardId("phrase", `${long.slice(0, -1)}x`)).not.toBe(id);
+  });
+  it("a long phrase's card row is still valid", () => {
+    const row = { id: cardId("phrase", long), kind: "phrase", ref: long, chapter: 1, para: 1, quote: long, savedAt: 1 };
+    expect(validPtRow(row)).toBe(true);
   });
 });

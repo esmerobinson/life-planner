@@ -40,8 +40,29 @@ export interface PtLinkRow { id: "pt:link"; habitId: string | null; suggested?: 
 export interface PtFlagRow { id: `pt:flag:${string}`; ref: string; chapter: number; para: number; note: string; at: number; updatedAt?: number }
 export type PtRow = PtProgressRow | PtDoneRow | PtDayRow | PtCardRow | PtLinkRow | PtFlagRow;
 
-/** Deterministic, so saving the same card twice is one row. */
-export const cardId = (kind: PtCardKind, ref: string): `pt:card:${string}` => `${PT_PREFIX}card:${kind}:${ref}`;
+/** The sync server refuses row ids longer than this (sync/src/http.ts MAX_ID_LENGTH). */
+const MAX_ROW_ID = 128;
+
+/** A fixed-length fingerprint of a string (two 32-bit FNV-1a passes with different seeds, as hex). */
+function fingerprint(text: string): string {
+  let a = 0x811c9dc5;
+  let b = 0x01000193 ^ text.length;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193) >>> 0;
+    b = Math.imul(b ^ c, 0x5bd1e995) >>> 0;
+  }
+  return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
+}
+
+/**
+ * Deterministic, so saving the same card twice is one row. A ref that would make the id longer than
+ * the sync server allows (a long phrase) is named by its fingerprint instead; the row keeps the full ref.
+ */
+export const cardId = (kind: PtCardKind, ref: string): `pt:card:${string}` => {
+  const plain = `${PT_PREFIX}card:${kind}:${ref}` as const;
+  return plain.length <= MAX_ROW_ID ? plain : `${PT_PREFIX}card:${kind}:#${fingerprint(ref)}`;
+};
 
 export const isPtRowId = (id: unknown): boolean => typeof id === "string" && id.startsWith(PT_PREFIX);
 
