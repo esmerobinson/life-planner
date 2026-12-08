@@ -199,6 +199,13 @@
     "gloss": "childhood",
     "info": "Amigo de infância = childhood friend."
   },
+  "infeliz#unfortunate": {
+    "key": "infeliz#unfortunate",
+    "kind": "word",
+    "lemma": "infeliz",
+    "gloss": "unfortunate · unhappy · poor (soul)",
+    "info": "Unhappy, unlucky. As a noun: an unfortunate person, a poor soul. In speech it can be an insult: aquele infeliz! (that wretch!). Plural infelizes."
+  },
   "inferior#inferior": {
     "key": "inferior#inferior",
     "kind": "word",
@@ -302,6 +309,41 @@
     "gloss": "intense · strong",
     "info": "Strong, powerful. In speech 'intenso' also describes a passionate person: ela é muito intensa."
   },
+  "interessante#interesting": {
+    "key": "interessante#interesting",
+    "kind": "word",
+    "lemma": "interessante",
+    "gloss": "interesting · curious",
+    "info": "Interesting. Before or after a noun: um fenômeno interessante = a curious phenomenon."
+  },
+  "interessar#take-interest": {
+    "key": "interessar#take-interest",
+    "kind": "verb",
+    "lemma": "interessar",
+    "gloss": "(interessar-se por) to take an interest in · to interest",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Interessar-se por = to take an interest in: ela se interessa por música. Without se, the thing that interests you is the subject: isso me interessa (that interests me). Não interessa = it doesn't matter, none of your business.",
+      "ex": [
+        ["Ele se interessa por política.","He's interested in politics."],
+        ["Isso não me interessa.","That doesn't interest me."]
+      ]
+    }
+  },
+  "interinidade#acting-post": {
+    "key": "interinidade#acting-post",
+    "kind": "word",
+    "lemma": "interinidade",
+    "gloss": "acting post · temporary tenure",
+    "info": "The state of holding a post as a stand-in, for a time. From interino (acting, temporary). A formal word."
+  },
+  "interino#acting": {
+    "key": "interino#acting",
+    "kind": "word",
+    "lemma": "interino",
+    "gloss": "acting · temporary",
+    "info": "Holding a post for a time, as a stand-in: presidente interino = acting president. Interina is the feminine."
+  },
   "interior#inner": {
     "key": "interior#inner",
     "kind": "word",
@@ -342,6 +384,20 @@
     "lemma": "intervalo",
     "gloss": "interval · break",
     "info": "A gap in time; the interval at a show; the break at school or work."
+  },
+  "intimar#order": {
+    "key": "intimar#order",
+    "kind": "verb",
+    "lemma": "intimar",
+    "gloss": "to order · to summon",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Intimar = to order formally; in law, to summon (to court): foi intimado a depor (he was summoned to testify). In Brazilian slang, 'intimar' someone = to put pressure on them, to call them out.",
+      "ex": [
+        ["Ele foi intimado pela justiça.","He was summoned by the court."],
+        ["Ela me intimou a voltar cedo.","She ordered me to come back early."]
+      ]
+    }
   },
   "intimidade#closeness": {
     "key": "intimidade#closeness",

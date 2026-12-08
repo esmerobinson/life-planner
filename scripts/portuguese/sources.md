@@ -163,3 +163,17 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `repartição#department` | "Secção de secretaria ou de uma direcção-geral de Secretaria de Estado." | Priberam Dicionário, *repartição* (sense 3). |
 | `alçapão#bird-trap` | "Armadilha para pássaros"; also a floor hatch. | Priberam Dicionário, *alçapão* (senses 1, 4). |
 | `pé#plant`, `grosso#stocky`, `área#courtyard`, `de-todos-os-diabos#phrase`, `quem-dirá#phrase` † | Brazilian *pé de* + plant; *grosso* = rude in modern speech; old-house *área*; idioms. | General knowledge; not checked in a dictionary. |
+| `cortejar#greet` | *Cortejar*: 1. "Cumprimentar cortesmente"; 2. "fazer a corte a. = GALANTEAR". | Priberam Dicionário, *cortejar* (senses 1–2). |
+| `acudir#come-running` (ch. XVI, *acudir às moléstias*) | *Acudir*: 1. "Prestar socorro ou auxílio. = AJUDAR, AUXILIAR, SOCORRER". | Priberam Dicionário, *acudir* (sense 1). |
+| `valer#help` | *Valer* (intr.) 7. "Ser útil. = AUXILIAR, SERVIR". *Valha-me Deus*, slang *valeu* † (current usage, not in the entry). | Priberam Dicionário, *valer* (sense 7). |
+| `solo#solo` | *Solo*3: [Jogos] "Jogo de cartas análogo ao voltarete." | Priberam Dicionário, *solo*. |
+| `a-tentos#phrase` | *Tento*2: "Peça ou marca para contar pontos no jogo." The locution *a tentos* (= without money) † is not listed; read from the sense. | Priberam Dicionário, *tento*. |
+| `desvanecimento#pride` | *Desvanecimento*: 1. "Acto de desvanecer"; 2. "Vaidade, orgulho, presunção"; 3. "Satisfação de si próprio." | Priberam Dicionário, *desvanecimento*. |
+| `copa#tableware` | *Copa*: 2. dependency where the table service is set out; 8. [Antigo] "Baixela"; 10–11. [Brasil] trophy / competition. Modern Brazilian *copa* = small eating area by the kitchen † (current usage). | Priberam Dicionário, *copa*. |
+| `efetivo#permanent-holder` | *Efetivo* 5. "Que ou quem pertence a um quadro profissional que não é provisório ou temporário." | Priberam Dicionário, *efetivo*. |
+| `hégira#hegira` | *Hégira*: 1. Muhammad's flight from Mecca to Medina, 622; 2. the Muslim era; 3. fig. "Êxodo, fuga". | Priberam Dicionário, *hégira*. |
+| `sofrer#bear` | *Sofrer*: 1. "Suportar, padecer com resignação e paciência; tolerar"; 3. "Admitir." | Priberam Dicionário, *sofrer* (senses 1, 3). |
+| `cavalo-do-cabo#phrase` † | Read as a horse imported from the Cape of Good Hope. | Not found in a dictionary or an annotated edition; interpretation. |
+| `contos-de-réis#phrase`, `conto#million-reis` † | 1 conto = 1,000 mil-réis = 1,000,000 réis; the réis replaced by the cruzeiro in 1942; the real since 1994. Priberam only lists the Portuguese informal sense (1,000 escudos). | Priberam Dicionário, *conto* (sense 4, Portugal); Brazilian values general knowledge, not re-checked. |
+| `deixar-se-disso#phrase`, `ralhar#scold`, `atender#heed`, `ministério-da-guerra#phrase`, `seis#six` † | *Deixa disso* / *turma do deixa-disso*; *dar bronca*; *dar ouvidos a*; Ministério da Defesa (1999); *meia* for six in phone numbers. | Not checked; current usage and general knowledge. |
+| Ch. XVI, Job quotation † | "Não desprezes a correção do Senhor; Ele fere e cura" paraphrases Job 5:17–18 (Eliphaz speaking). | General knowledge; Almeida translation not re-opened. |

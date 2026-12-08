@@ -14,6 +14,21 @@
     "gloss": "Raphael (the archangel)",
     "info": "The archangel Raphael; also a common name."
   },
+  "ralhar#scold": {
+    "key": "ralhar#scold",
+    "kind": "verb",
+    "lemma": "ralhar",
+    "gloss": "to scold · to tell off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ralhar com alguém = to scold someone. Understood in Brazil, but the everyday expression is 'dar bronca' (em alguém).",
+      "ex": [
+        ["A mãe ralhou com o filho.","The mother scolded her son."],
+        ["Meu chefe me deu uma bronca.","My boss told me off."]
+      ]
+    },
+    "note": "Today in Brazil: 'dar bronca' (em alguém), 'brigar com'."
+  },
   "rancor#grudge": {
     "key": "rancor#grudge",
     "kind": "word",
@@ -288,6 +303,20 @@
     "gloss": "reflection · thought",
     "info": "Thinking something over. The verb is refletir."
   },
+  "reformar#renew": {
+    "key": "reformar#renew",
+    "kind": "verb",
+    "lemma": "reformar",
+    "gloss": "to renew · to refurbish · to reform",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reformar = to do up, refurbish: reformar a casa / a cozinha (renovate the house / the kitchen). Uma reforma = a renovation, and also a reform. In Brazil, reformar also means to retire someone from the army.",
+      "ex": [
+        ["Vamos reformar o banheiro.","We're going to redo the bathroom."],
+        ["A casa está em reforma.","The house is being renovated."]
+      ]
+    }
+  },
   "reger#govern": {
     "key": "reger#govern",
     "kind": "verb",
@@ -308,6 +337,27 @@
     "lemma": "regra",
     "gloss": "rule",
     "info": "A rule. Em regra = as a rule."
+  },
+  "regressar#return": {
+    "key": "regressar#return",
+    "kind": "verb",
+    "lemma": "regressar",
+    "gloss": "to return · to come back",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Regressar = to return, come back. A bit formal; in speech Brazilians say 'voltar'. O regresso = the return.",
+      "ex": [
+        ["Ele regressou ao Brasil em maio.","He returned to Brazil in May."],
+        ["Quando você volta?","When are you coming back? (speech: voltar)"]
+      ]
+    }
+  },
+  "regulamentar#by-the-rules": {
+    "key": "regulamentar#by-the-rules",
+    "kind": "word",
+    "lemma": "regulamentar",
+    "gloss": "by the rules · regulation (adj.)",
+    "info": "Following the regulations (regulamento): por ordem regulamentar = because the rules say so. In football: o tempo regulamentar = normal time."
   },
   "reinar#rage": {
     "key": "reinar#rage",
@@ -473,6 +523,13 @@
         ["É difícil reproduzir esse som.","It's hard to reproduce that sound."]
       ]
     }
+  },
+  "respectivo#corresponding": {
+    "key": "respectivo#corresponding",
+    "kind": "word",
+    "lemma": "respectivo",
+    "gloss": "corresponding · respective",
+    "info": "That goes with each one: os respectivos honorários = the pay that goes with the post. Formal; common in written instructions."
   },
   "respiração#breathing": {
     "key": "respiração#breathing",
@@ -676,6 +733,13 @@
     "lemma": "riso",
     "gloss": "laugh · laughter",
     "info": "From rir. Today also 'risada': dar risada = to laugh."
+  },
+  "risonho#smiling": {
+    "key": "risonho#smiling",
+    "kind": "word",
+    "lemma": "risonho",
+    "gloss": "smiling · cheerful",
+    "info": "Always smiling, cheerful. From riso (laughter). Um futuro risonho = a bright future."
   },
   "ritual#ritual": {
     "key": "ritual#ritual",

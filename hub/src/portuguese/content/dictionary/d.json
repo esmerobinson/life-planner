@@ -178,6 +178,20 @@
       ]
     }
   },
+  "dar#take-place": {
+    "key": "dar#take-place",
+    "kind": "verb",
+    "lemma": "dar",
+    "gloss": "(dar-se) to take place · to happen",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar-se = to happen, take place (formal): o fato se deu em 1890. In everyday Brazilian, dar-se bem com = to get on well with: me dou bem com ela. For 'to happen', speech says 'acontecer'.",
+      "ex": [
+        ["O encontro se deu no Rio.","The meeting took place in Rio."],
+        ["Eu me dou bem com a minha sogra.","I get on well with my mother-in-law."]
+      ]
+    }
+  },
   "das#of-the": {
     "key": "das#of-the",
     "kind": "common",
@@ -488,6 +502,24 @@
     "gloss": "to stop (doing) · to fail to",
     "info": "The 'de' of deixar de + infinitive: deixei de fumar = I stopped smoking; não deixe de ir = don't fail to go."
   },
+  "deixar-se-disso#phrase": {
+    "key": "deixar-se-disso#phrase",
+    "kind": "phrase",
+    "lemma": "deixar(-se) disso",
+    "gloss": "to stop that · to drop it",
+    "info": "Deixe-se disso = stop that, don't be silly. Said to calm someone down or turn down an idea.",
+    "note": "Today: 'Deixa disso!', very common.",
+    "modern": {
+      "line": "Que público, seu Pádua? Deixa disso; seja homem.",
+      "how": "Deixa disso! = come off it, stop that (no se, and the tu-style command deixa). Para com isso! = stop it! Que bobagem! = what nonsense! Seu + name is the everyday polite way to address an older man: seu Pádua.",
+      "ex": [
+        ["Deixa disso, não foi nada.","Come off it, it was nothing."],
+        ["Para com isso!","Stop it!"],
+        ["Que bobagem, deixa disso.","What nonsense, drop it."]
+      ],
+      "left": "'Deixe-se disso' with se now sounds old or Portuguese. 'Deixa disso' is everywhere in Brazil, and 'turma do deixa-disso' = the people who step in to break up a fight."
+    }
+  },
   "deixar-se-estar#phrase": {
     "key": "deixar-se-estar#phrase",
     "kind": "phrase",
@@ -616,6 +648,13 @@
         ["O sorriso a denunciou.","Her smile gave her away."]
       ]
     }
+  },
+  "dependente#under": {
+    "key": "dependente#under",
+    "kind": "word",
+    "lemma": "dependente",
+    "gloss": "under · answering to · dependent",
+    "info": "Dependente de = depending on, coming under: a department answering to a ministry. As a noun: a dependant (on a tax form or health plan)."
   },
   "depois#then": {
     "key": "depois#then",
@@ -798,6 +837,20 @@
       ]
     }
   },
+  "desconhecer#fail-to-see": {
+    "key": "desconhecer#fail-to-see",
+    "kind": "verb",
+    "lemma": "desconhecer",
+    "gloss": "not to know · to fail to see · to deny",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (desconheço).",
+      "use": "Desconhecer = not to know, be unaware of: desconheço o assunto. Não desconhecer que = to be well aware that, not to deny that (formal). Desconhecido = unknown, a stranger.",
+      "ex": [
+        ["Desconheço esse autor.","I don't know that author."],
+        ["Não desconheço as dificuldades.","I'm well aware of the difficulties."]
+      ]
+    }
+  },
   "desculpar#excuse": {
     "key": "desculpar#excuse",
     "kind": "verb",
@@ -874,6 +927,27 @@
     "gloss": "sorrow · grief · disappointment",
     "info": "Sadness, grief, a heartbreak: dar desgosto aos pais (to break your parents' hearts). Not 'disgust' (= nojo)."
   },
+  "desgraça#disgrace": {
+    "key": "desgraça#disgrace",
+    "kind": "word",
+    "lemma": "desgraça",
+    "gloss": "disgrace · misfortune · ruin",
+    "info": "A great misfortune, ruin, or a fall from favour. In speech 'que desgraça!' = what a disaster!, and 'uma desgraça' can mean something awful: o jogo foi uma desgraça."
+  },
+  "desgraçado#ruined": {
+    "key": "desgraçado#ruined",
+    "kind": "word",
+    "lemma": "desgraçado",
+    "gloss": "ruined · wretched",
+    "info": "Struck by misfortune, ruined. Careful: in Brazilian speech 'desgraçado!' is a strong insult (wretch, bastard), and 'um calor desgraçado' = a hellish heat."
+  },
+  "designação#appointment": {
+    "key": "designação#appointment",
+    "kind": "word",
+    "lemma": "designação",
+    "gloss": "appointment · designation",
+    "info": "Being named for a post: designação para o cargo = appointment to the post. From designar (to appoint)."
+  },
   "desmentir#belie": {
     "key": "desmentir#belie",
     "kind": "verb",
@@ -924,6 +998,13 @@
       ]
     }
   },
+  "despesa#expense": {
+    "key": "despesa#expense",
+    "kind": "word",
+    "lemma": "despesa",
+    "gloss": "expense · spending",
+    "info": "An expense, money spent. Despesas da casa = household expenses. Dividir as despesas = to split the costs."
+  },
   "despir#strip": {
     "key": "despir#strip",
     "kind": "verb",
@@ -935,6 +1016,20 @@
       "ex": [
         ["Ele despiu o casaco.","He took off his coat (formal)."],
         ["Um quarto despido de móveis.","A room stripped of furniture."]
+      ]
+    }
+  },
+  "desprezar#scorn": {
+    "key": "desprezar#scorn",
+    "kind": "verb",
+    "lemma": "desprezar",
+    "gloss": "to despise · to scorn · to disregard",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desprezar = to look down on, despise, or to ignore, disregard: desprezar um conselho. O desprezo = contempt.",
+      "ex": [
+        ["Não despreze a ajuda dos outros.","Don't scorn other people's help."],
+        ["Ela desprezava gente falsa.","She despised fake people."]
       ]
     }
   },
@@ -986,6 +1081,31 @@
     "lemma": "desuso",
     "gloss": "disuse · lack of use",
     "info": "Cair em desuso = to fall out of use: essa palavra caiu em desuso."
+  },
+  "desvairado#beside-himself": {
+    "key": "desvairado#beside-himself",
+    "kind": "word",
+    "lemma": "desvairado",
+    "gloss": "beside oneself · frantic · crazed",
+    "info": "Out of one's mind with emotion, frantic. A literary word; in speech: desesperado, fora de si."
+  },
+  "desvanecimento#pride": {
+    "key": "desvanecimento#pride",
+    "kind": "word",
+    "lemma": "desvanecimento",
+    "gloss": "vanity · pride · self-satisfaction",
+    "info": "Old: vanity, pride in oneself. From desvanecer-se (to be flattered, puffed up).",
+    "note": "Today desvanecimento means 'fading away'. For pride: 'vaidade', 'orgulho'.",
+    "modern": {
+      "line": "…mas até com vaidade e orgulho.",
+      "how": "Vaidade = vanity. Orgulho = pride (good or bad): ter orgulho de = to be proud of. Se achar = to think you're great (slang): ele se acha.",
+      "ex": [
+        ["Tenho orgulho de você.","I'm proud of you."],
+        ["Ele fala do cargo com vaidade.","He talks about the job with vanity."],
+        ["Ela se acha!","She thinks she's all that!"]
+      ],
+      "left": "The verb lives on in its other sense: desvanecer = to fade, vanish (a esperança se desvaneceu). In formal speech 'fico desvanecido' = I'm flattered, honoured."
+    }
   },
   "desviar#turn-away": {
     "key": "desviar#turn-away",
@@ -1397,6 +1517,13 @@
     "lemma": "dom",
     "gloss": "gift · talent",
     "info": "Ter o dom de = to have a gift for. Different from Dom, the title."
+  },
+  "doméstico#household": {
+    "key": "doméstico#household",
+    "kind": "word",
+    "lemma": "doméstico",
+    "gloss": "household · domestic",
+    "info": "Of the house and home: tarefas domésticas = housework. Uma empregada doméstica = a housemaid. Animal doméstico = a pet."
   },
   "domingo#sunday": {
     "key": "domingo#sunday",

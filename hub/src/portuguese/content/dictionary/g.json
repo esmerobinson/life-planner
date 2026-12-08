@@ -103,6 +103,13 @@
     "gloss": "Glória (D. Glória, the narrator's mother)",
     "info": "A first name meaning 'glory'."
   },
+  "glória#glory": {
+    "key": "glória#glory",
+    "kind": "word",
+    "lemma": "glória",
+    "gloss": "glory · fame",
+    "info": "Glory, fame, honour. Glória a Deus! = Glory to God! Also a woman's name."
+  },
   "gole#sip": {
     "key": "gole#sip",
     "kind": "word",
@@ -194,6 +201,13 @@
     "kind": "word",
     "lemma": "grande",
     "gloss": "large · big"
+  },
+  "gratificação#allowance": {
+    "key": "gratificação#allowance",
+    "kind": "word",
+    "lemma": "gratificação",
+    "gloss": "allowance · bonus · extra pay",
+    "info": "Extra pay on top of a salary, for a special job or post. Also a reward or tip."
   },
   "grato#grateful": {
     "key": "grato#grateful",

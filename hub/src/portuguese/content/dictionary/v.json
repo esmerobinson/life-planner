@@ -66,6 +66,13 @@
     "gloss": "vague · (also) vacant, free",
     "info": "Unclear: uma resposta vaga. Also empty, free: o lugar está vago? = is this seat free?"
   },
+  "vaidade#vanity": {
+    "key": "vaidade#vanity",
+    "kind": "word",
+    "lemma": "vaidade",
+    "gloss": "vanity · pride",
+    "info": "Vanity, too much pride in yourself or your looks. Vaidoso = vain."
+  },
   "valer-a-pena#phrase": {
     "key": "valer-a-pena#phrase",
     "kind": "phrase",
@@ -86,6 +93,31 @@
         ["Valeu pela ajuda!","Thanks for the help!"],
         ["Esse vale por dois.","This one counts for two."]
       ]
+    }
+  },
+  "valer#help": {
+    "key": "valer#help",
+    "kind": "verb",
+    "lemma": "valer",
+    "gloss": "to come to (someone's) aid · to help",
+    "verb": {
+      "form": "Irregular in the eu form: valho; subjunctive valha.",
+      "use": "Valer a alguém = to help someone out, come to their rescue. This sense is literary today, but it lives on in the cry 'Valha-me Deus!' (God help me!) and, from the same verb, in slang 'Valeu!' = thanks!",
+      "ex": [
+        ["Valha-me Deus!","God help me!"],
+        ["Valeu pela ajuda!","Thanks for the help!"]
+      ]
+    },
+    "note": "Literary in this sense. Today: 'ajudar', 'socorrer', 'dar uma força'.",
+    "modern": {
+      "line": "Nem foi só nessa ocasião que minha mãe ajudou eles.",
+      "how": "Ajudar alguém = to help someone (no 'a' needed in speech). Dar uma força (a alguém) = to give someone a hand. Socorrer = to come to the rescue, in an emergency. Salvar = to save, get someone out of trouble: você me salvou!",
+      "ex": [
+        ["Minha mãe sempre ajudou eles.","My mother always helped them."],
+        ["Me dá uma força aqui?","Can you give me a hand here?"],
+        ["Você me salvou!","You saved me!"]
+      ],
+      "left": "'Valha-me Deus!' and 'Valha-nos Deus!' (God help us!) are still said, especially by older people. 'Valeu!' (thanks!) is everyday slang all over Brazil."
     }
   },
   "varanda#veranda": {
@@ -122,6 +154,20 @@
     "lemma": "vário",
     "gloss": "various · of many kinds",
     "info": "De vária espécie = of various kinds. Today usually plural: vários = several (vários dias)."
+  },
+  "velar#watch-over": {
+    "key": "velar#watch-over",
+    "kind": "verb",
+    "lemma": "velar",
+    "gloss": "(velar por) to watch over · to keep watch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Velar por = to watch over, take care of (formal). Velar alguém = to keep vigil over someone, especially the dead: um velório is a wake. Everyday speech says 'cuidar de'.",
+      "ex": [
+        ["Os pais velam pelos filhos.","Parents watch over their children."],
+        ["Passaram a noite velando o corpo.","They spent the night keeping vigil over the body."]
+      ]
+    }
   },
   "velhice#old-age": {
     "key": "velhice#old-age",
@@ -207,6 +253,13 @@
     "gloss": "shame · embarrassment",
     "info": "Ter vergonha de = to be embarrassed to, ashamed of. Que vergonha! = how embarrassing! Vergonha de dizer = shame at saying."
   },
+  "verniz#patent-leather": {
+    "key": "verniz#patent-leather",
+    "kind": "word",
+    "lemma": "verniz",
+    "gloss": "patent leather · varnish",
+    "info": "Varnish, or glossy patent leather: sapatos de verniz = patent-leather shoes, smart shoes for fine occasions. Today also nail varnish in Portugal; Brazil says esmalte."
+  },
   "verossimilhança#plausibility": {
     "key": "verossimilhança#plausibility",
     "kind": "word",
@@ -235,6 +288,13 @@
         ["Ela chorou muito.","She cried a lot. (everyday)"]
       ]
     }
+  },
+  "vertigem#giddiness": {
+    "key": "vertigem#giddiness",
+    "kind": "word",
+    "lemma": "vertigem",
+    "gloss": "giddiness · dizziness · vertigo",
+    "info": "Dizziness; also a giddy excitement that turns your head. Plural vertigens."
   },
   "véspera#day-before": {
     "key": "véspera#day-before",
@@ -279,6 +339,13 @@
         ["Veste o casaco, está frio!","Put your coat on, it's cold!"]
       ]
     }
+  },
+  "vexame#humiliation": {
+    "key": "vexame#humiliation",
+    "kind": "word",
+    "lemma": "vexame",
+    "gloss": "humiliation · shame · embarrassment",
+    "info": "A shameful, embarrassing situation. Still everyday in Brazil: passar vexame = to embarrass yourself. From vexar (to embarrass)."
   },
   "vexar#embarrass": {
     "key": "vexar#embarrass",
@@ -452,6 +519,13 @@
     "lemma": "vivo",
     "gloss": "living · alive · lively · bright",
     "info": "Alive (está vivo), lively, bright (cores vivas). Ao vivo = live (on TV)."
+  },
+  "vizinhança#neighbourhood": {
+    "key": "vizinhança#neighbourhood",
+    "kind": "word",
+    "lemma": "vizinhança",
+    "gloss": "the neighbours · neighbourhood",
+    "info": "The people who live nearby, or the area itself. A vizinhança toda sabe = all the neighbours know."
   },
   "vizinho#neighbour": {
     "key": "vizinho#neighbour",

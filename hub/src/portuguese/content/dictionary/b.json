@@ -76,6 +76,13 @@
     "gloss": "bandeau (hairstyle)",
     "info": "A 19th-century women's hairstyle: hair parted down the middle and drawn smoothly over each side of the forehead (from French bandeau)."
   },
+  "barato#cheap": {
+    "key": "barato#cheap",
+    "kind": "word",
+    "lemma": "barato",
+    "gloss": "cheap · inexpensive",
+    "info": "Cheap. Opposite: caro (dear). In Brazilian slang 'um barato' = something great, fun: a festa foi um barato!"
+  },
   "barba#beard": {
     "key": "barba#beard",
     "kind": "word",
@@ -392,6 +399,13 @@
     "lemma": "breve",
     "gloss": "brief · short",
     "info": "Short. Em breve = soon (em breve nos cinemas = coming soon)."
+  },
+  "brilhante#diamond": {
+    "key": "brilhante#diamond",
+    "kind": "word",
+    "lemma": "brilhante",
+    "gloss": "diamond · brilliant",
+    "info": "As a noun: a cut diamond. As an adjective: shining, brilliant: uma ideia brilhante."
   },
   "brincadeira#game": {
     "key": "brincadeira#game",

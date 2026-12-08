@@ -119,6 +119,13 @@
     "gloss": "to do harm · to be bad for",
     "info": "Fazer mal = to be bad for you, to hurt: açúcar faz mal (sugar is bad for you). Não faz mal! = it doesn't matter, never mind."
   },
+  "fazer-o-favor-de#phrase": {
+    "key": "fazer-o-favor-de#phrase",
+    "kind": "phrase",
+    "lemma": "fazer o favor de",
+    "gloss": "to be so kind as to · please",
+    "info": "Fazer o favor de + infinitive = to be so kind as to: faça o favor de sentar (please sit down). Por favor = please."
+  },
   "fazer-que#phrase": {
     "key": "fazer-que#phrase",
     "kind": "phrase",
@@ -291,6 +298,27 @@
     "lemma": "fenômeno",
     "gloss": "phenomenon",
     "info": "Brazil writes fenômeno (circumflex); Portugal writes fenómeno."
+  },
+  "ferida#wound": {
+    "key": "ferida#wound",
+    "kind": "word",
+    "lemma": "ferida",
+    "gloss": "wound · sore",
+    "info": "A wound, a sore, of the body or the feelings. Tocar na ferida = to touch a sore spot."
+  },
+  "ferir#wound": {
+    "key": "ferir#wound",
+    "kind": "verb",
+    "lemma": "ferir",
+    "gloss": "to wound · to hurt",
+    "verb": {
+      "form": "Irregular in the eu form: firo, fere, ferimos, ferem; subjunctive fira.",
+      "use": "Ferir = to wound, injure, hurt (the body or the feelings): ferir os sentimentos de alguém. Ferido = injured, hurt. For everyday hurting, speech often says 'machucar'.",
+      "ex": [
+        ["Duas pessoas ficaram feridas.","Two people were injured."],
+        ["Suas palavras me feriram.","Your words hurt me."]
+      ]
+    }
   },
   "fernandes#fernandes": {
     "key": "fernandes#fernandes",
@@ -556,6 +584,13 @@
     "lemma": "fortuna",
     "gloss": "fortune · luck · wealth",
     "info": "Fortuna = chance, luck (a fortuna = Fortune, fate), or a great deal of money: ele fez fortuna (he made a fortune)."
+  },
+  "fortunata#fortunata": {
+    "key": "fortunata#fortunata",
+    "kind": "name",
+    "lemma": "Fortunata",
+    "gloss": "Fortunata (D. Fortunata, Capitu's mother)",
+    "info": "A first name meaning 'lucky'."
   },
   "fotografia#photograph": {
     "key": "fotografia#photograph",

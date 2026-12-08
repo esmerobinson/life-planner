@@ -126,6 +126,13 @@
     "info": "Singular used for 'vegetables' in general.",
     "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
   },
+  "leitão#suckling-pig": {
+    "key": "leitão#suckling-pig",
+    "kind": "word",
+    "lemma": "leitão",
+    "gloss": "suckling pig",
+    "info": "A young pig still feeding on milk (leite), roasted whole for a feast. Leitão à pururuca = roast suckling pig with crackling, a Brazilian favourite."
+  },
   "leitor#reader": {
     "key": "leitor#reader",
     "kind": "word",

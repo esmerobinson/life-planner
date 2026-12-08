@@ -105,6 +105,13 @@
     "gloss": "crazy · mad · silly",
     "info": "Very common in Brazil, often affectionate: você é maluca! = you're crazy!"
   },
+  "maluquice#madness": {
+    "key": "maluquice#madness",
+    "kind": "word",
+    "lemma": "maluquice",
+    "gloss": "madness · craziness · silly idea",
+    "info": "From maluco (crazy). Que maluquice! = what nonsense!, how crazy! Still everyday."
+  },
   "mamãe#mummy": {
     "key": "mamãe#mummy",
     "kind": "word",
@@ -353,6 +360,13 @@
     "gloss": "boy · child",
     "info": "Menino = boy; menina = girl. Os meninos = the boys, or the children in general."
   },
+  "menor#smaller": {
+    "key": "menor#smaller",
+    "kind": "word",
+    "lemma": "menor",
+    "gloss": "smaller · lesser · younger",
+    "info": "The comparative of pequeno: smaller. O menor = the smallest. Also 'a minor' (someone under 18): proibido para menores."
+  },
   "menos#less": {
     "key": "menos#less",
     "kind": "common",
@@ -480,6 +494,14 @@
     "gloss": "from Minas Gerais · miner",
     "info": "Mineiro / mineira = from the state of Minas Gerais. Also a miner. Mineiros are famous for cheese bread, coffee and saying 'uai'."
   },
+  "ministério-da-guerra#phrase": {
+    "key": "ministério-da-guerra#phrase",
+    "kind": "phrase",
+    "lemma": "Ministério da Guerra",
+    "gloss": "the Ministry of War",
+    "info": "The government department in charge of the army.",
+    "note": "Brazil has had a Ministério da Defesa since 1999 instead."
+  },
   "ministro#minister": {
     "key": "ministro#minister",
     "kind": "word",
@@ -493,6 +515,13 @@
     "lemma": "minuto",
     "gloss": "minute",
     "info": "Um minuto! = Just a minute!"
+  },
+  "miséria#humiliation": {
+    "key": "miséria#humiliation",
+    "kind": "word",
+    "lemma": "miséria",
+    "gloss": "humiliation · wretched state · poverty",
+    "info": "Great poverty, or a wretched, shameful state. In speech 'uma miséria' = a pittance: ganha uma miséria (he earns a pittance)."
   },
   "misericórdia#mercy": {
     "key": "misericórdia#mercy",
@@ -738,6 +767,13 @@
     "lemma": "movimento",
     "gloss": "movement"
   },
+  "mudança#change": {
+    "key": "mudança#change",
+    "kind": "word",
+    "lemma": "mudança",
+    "gloss": "change",
+    "info": "A change: mudança de planos. Also a house move: fazer a mudança = to move house. From mudar."
+  },
   "mudar#change": {
     "key": "mudar#change",
     "kind": "verb",
@@ -751,6 +787,13 @@
         ["Ela se mudou para São Paulo.","She moved to São Paulo."]
       ]
     }
+  },
+  "mudo#silent": {
+    "key": "mudo#silent",
+    "kind": "word",
+    "lemma": "mudo",
+    "gloss": "silent · mute · speechless",
+    "info": "Not speaking, mute. Ficar mudo = to be struck dumb. Cinema mudo = silent film. On a phone: no mudo = on mute."
   },
   "muita-vez#phrase": {
     "key": "muita-vez#phrase",

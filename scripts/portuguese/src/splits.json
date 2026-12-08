@@ -67,6 +67,10 @@
     "chegar#arrive",
     "chegar#go-so-far"
   ],
+  "cheio": [
+    "cheio#full",
+    "cheio#plump"
+  ],
   "como": [
     "como#as",
     "como#since"
@@ -80,10 +84,18 @@
     "correr#run",
     "correr#turn-out"
   ],
+  "cortejar": [
+    "cortejar#court",
+    "cortejar#greet"
+  ],
   "criar": [
     "criar#create",
     "criar#grow-up",
     "criar#raise"
+  ],
+  "cuidar": [
+    "cuidar#look-after",
+    "cuidar#suppose"
   ],
   "curar": [
     "curar#cure",
@@ -96,7 +108,8 @@
   "dar": [
     "dar#come-across",
     "dar#give",
-    "dar#lead-to"
+    "dar#lead-to",
+    "dar#take-place"
   ],
   "de": [
     "de#by",
@@ -182,6 +195,10 @@
   "gesto": [
     "gesto#face",
     "gesto#gesture"
+  ],
+  "glória": [
+    "glória#gloria",
+    "glória#glory"
   ],
   "gosto": [
     "gosto#pleasure",
@@ -323,6 +340,10 @@
     "querer#love",
     "querer#want"
   ],
+  "sair": [
+    "sair#come-up",
+    "sair#leave"
+  ],
   "se": [
     "se#if",
     "se#one",
@@ -331,6 +352,10 @@
   "segundo": [
     "segundo#as",
     "segundo#second"
+  ],
+  "senhor": [
+    "senhor#lord",
+    "senhor#sir"
   ],
   "senhora": [
     "senhora#lady",
@@ -364,6 +389,10 @@
   "vagar": [
     "vagar#slowness",
     "vagar#wander"
+  ],
+  "valer": [
+    "valer#be-worth",
+    "valer#help"
   ],
   "vender": [
     "vender#pass-off",

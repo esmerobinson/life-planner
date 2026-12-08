@@ -1,4 +1,11 @@
 {
+  "à-beira-de#phrase": {
+    "key": "à-beira-de#phrase",
+    "kind": "phrase",
+    "lemma": "à beira de",
+    "gloss": "at the edge of · on the brink of",
+    "info": "Beira = edge, brink. À beira do rio = on the river bank; à beira-mar = by the sea. Figuratively: à beira de um ataque de nervos = on the verge of a nervous breakdown."
+  },
   "a-cavalo#phrase": {
     "key": "a-cavalo#phrase",
     "kind": "phrase",
@@ -85,6 +92,13 @@
     "lemma": "a tempo",
     "gloss": "in time",
     "info": "Early enough: chegou a tempo (he arrived in time). Em tempo = in time, too."
+  },
+  "a-tentos#phrase": {
+    "key": "a-tentos#phrase",
+    "kind": "phrase",
+    "lemma": "a tentos",
+    "gloss": "for counters (not for money)",
+    "info": "Tento = a counter or chip for keeping the score in a game. Jogar a tentos = to play for points only, without money: a friendly game."
   },
   "a-trote#phrase": {
     "key": "a-trote#phrase",
@@ -609,6 +623,13 @@
       ]
     }
   },
+  "adereço#jewellery-set": {
+    "key": "adereço#jewellery-set",
+    "kind": "word",
+    "lemma": "adereço",
+    "gloss": "set of jewellery · adornment",
+    "info": "Old: a matching set of jewellery (necklace, earrings, brooch). Today adereço is any accessory or prop: adereços de carnaval, adereços de cena (stage props)."
+  },
   "adiantar#get-ahead": {
     "key": "adiantar#get-ahead",
     "kind": "verb",
@@ -641,6 +662,34 @@
       "ex": [
         ["Adivinha!","Guess!"],
         ["Como você adivinhou?","How did you guess?"]
+      ]
+    }
+  },
+  "administração#administration": {
+    "key": "administração#administration",
+    "kind": "word",
+    "lemma": "administração",
+    "gloss": "administration · term in charge · management",
+    "info": "The running of something, or the time someone is in charge: na minha administração = while I was in charge. Administração de empresas = business administration."
+  },
+  "administrador#administrator": {
+    "key": "administrador#administrator",
+    "kind": "word",
+    "lemma": "administrador",
+    "gloss": "administrator · manager · head",
+    "info": "Someone in charge of running something: the head of a department, a manager. Administração = the running of something, or the post itself."
+  },
+  "administrar#run": {
+    "key": "administrar#run",
+    "kind": "verb",
+    "lemma": "administrar",
+    "gloss": "to run · to be in charge · to manage",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Administrar = to manage, run (a business, a department): administrar uma empresa. Also to give a medicine: administrar um remédio.",
+      "ex": [
+        ["Ela administra a loja da família.","She runs the family shop."],
+        ["Ele não sabe administrar o dinheiro.","He doesn't know how to manage money."]
       ]
     }
   },
@@ -797,6 +846,13 @@
     "gloss": "yes · in the affirmative",
     "info": "From afirmativo + -mente. Responder afirmativamente = to say yes (formal)."
   },
+  "aflito#distressed": {
+    "key": "aflito#distressed",
+    "kind": "word",
+    "lemma": "aflito",
+    "gloss": "distressed · anxious",
+    "info": "Worried and upset, in anguish. Still common: fiquei aflita (I got really worried). From afligir (to distress)."
+  },
   "agarrar#grab": {
     "key": "agarrar#grab",
     "kind": "verb",
@@ -888,6 +944,13 @@
         ["Aguenta aí, já vou.","Hang on, I'm coming."]
       ]
     }
+  },
+  "ah#ah": {
+    "key": "ah#ah",
+    "kind": "common",
+    "lemma": "ah",
+    "gloss": "ah! · oh!",
+    "info": "An exclamation of surprise, memory or feeling. Ah, sim! = Ah, yes!"
   },
   "aí#there": {
     "key": "aí#there",
@@ -998,6 +1061,13 @@
     "kind": "word",
     "lemma": "alegre",
     "gloss": "happy · cheerful"
+  },
+  "alegria#cheerfulness": {
+    "key": "alegria#cheerfulness",
+    "kind": "word",
+    "lemma": "alegria",
+    "gloss": "cheerfulness · joy · happiness",
+    "info": "Joy, good spirits. From alegre (cheerful). Que alegria! = how lovely!, what a joy!"
   },
   "além-de#phrase": {
     "key": "além-de#phrase",
@@ -1788,6 +1858,13 @@
       ]
     }
   },
+  "assim-mesmo#phrase": {
+    "key": "assim-mesmo#phrase",
+    "kind": "phrase",
+    "lemma": "assim mesmo",
+    "gloss": "just so · just like that · even so",
+    "info": "É assim mesmo = that's just how it is. Assim mesmo also means 'even so, all the same': estava cansada, mas foi assim mesmo. Both everyday."
+  },
   "assim#like-this": {
     "key": "assim#like-this",
     "kind": "common",
@@ -1886,6 +1963,46 @@
     "gloss": "attention",
     "info": "Atenção! = look out! Chamar a atenção = to attract attention, or to tell someone off."
   },
+  "atender#heed": {
+    "key": "atender#heed",
+    "kind": "verb",
+    "lemma": "atender",
+    "gloss": "(atender a) to heed · to pay attention to · to attend to",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Atender is everyday in Brazil: atender o telefone (answer the phone), atender um cliente (serve a customer), o médico atende às terças (the doctor sees patients on Tuesdays). Atender a = to heed, take notice of (formal): atender a um pedido.",
+      "ex": [
+        ["Pode atender o telefone?","Can you answer the phone?"],
+        ["O médico não atende hoje.","The doctor isn't seeing patients today."],
+        ["Não atendeu aos conselhos da mãe.","He didn't heed his mother's advice."]
+      ]
+    },
+    "note": "For 'he wouldn't listen to anything', speech today: 'ele não escutava nada', 'não dava ouvidos a nada'.",
+    "modern": {
+      "line": "…mas ele não escutava nada (or: não dava ouvidos a ninguém).",
+      "how": "Escutar / ouvir = to listen to: ele não escuta ninguém. Dar ouvidos a = to listen to, take notice of (lit. 'give ears to'): não dá ouvidos a ele. Não querer saber de = to refuse to hear about.",
+      "ex": [
+        ["Ele não escuta ninguém.","He doesn't listen to anyone."],
+        ["Não dá ouvidos a fofoca.","Don't pay attention to gossip."],
+        ["Ela não quis saber de nada.","She wouldn't hear of anything."]
+      ],
+      "left": "Atender a (to heed) lives in formal and official writing: atender aos requisitos (to meet the requirements), atender a um pedido (to grant a request)."
+    }
+  },
+  "atirar#throw": {
+    "key": "atirar#throw",
+    "kind": "verb",
+    "lemma": "atirar",
+    "gloss": "(atirar-se a) to throw oneself into · to throw · to shoot",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atirar = to throw (atirar uma pedra) or to shoot (atirar em alguém). Atirar-se a = to throw yourself into something, or at someone: ela se atirou nos braços dele. In speech, for throwing things, 'jogar' is more usual.",
+      "ex": [
+        ["Atirou-se ao trabalho.","He threw himself into his work."],
+        ["Não atire lixo na rua.","Don't throw rubbish in the street."]
+      ]
+    }
+  },
   "atordoado#dazed": {
     "key": "atordoado#dazed",
     "kind": "word",
@@ -1980,6 +2097,13 @@
     "lemma": "autos",
     "gloss": "court records · case files",
     "info": "Os autos = the papers of a court case. Also autos = cars (short for automóveis), a later meaning."
+  },
+  "auxílio#help": {
+    "key": "auxílio#help",
+    "kind": "word",
+    "lemma": "auxílio",
+    "gloss": "help · aid",
+    "info": "Help, assistance (a bit formal). In Brazil today also a state benefit: auxílio-doença (sick pay). Everyday word: ajuda."
   },
   "aventura#adventure": {
     "key": "aventura#adventure",

@@ -49,6 +49,13 @@
     "lemma": "efeito",
     "gloss": "effect"
   },
+  "efetivo#permanent-holder": {
+    "key": "efetivo#permanent-holder",
+    "kind": "word",
+    "lemma": "efetivo",
+    "gloss": "permanent holder (of a post) · permanent",
+    "info": "As a noun: the person who holds a post permanently, as opposed to a stand-in. Ser efetivado = to be made permanent in a job. As an adjective, efetivo also means effective, real."
+  },
   "eia#come-on": {
     "key": "eia#come-on",
     "kind": "word",
@@ -103,6 +110,13 @@
     "lemma": "eles / elas",
     "gloss": "they · them"
   },
+  "elifás#eliphaz": {
+    "key": "elifás#eliphaz",
+    "kind": "name",
+    "lemma": "Elifás",
+    "gloss": "Eliphaz",
+    "info": "In the Bible, one of Job's three friends, who come to comfort him in his suffering."
+  },
   "em-cena#phrase": {
     "key": "em-cena#phrase",
     "kind": "phrase",
@@ -117,12 +131,26 @@
     "gloss": "on top of · on",
     "info": "Em cima de = on, on top of: em cima da mesa (on the table). Em cima alone = up, upstairs. With the article it joins: em cima do, em cima da."
   },
+  "em-comissão#phrase": {
+    "key": "em-comissão#phrase",
+    "kind": "phrase",
+    "lemma": "em comissão",
+    "gloss": "on an official assignment",
+    "info": "Sent by the government on a special task for a time. Comissão also means a committee, and a commission (a percentage paid on a sale)."
+  },
   "em-demasia#phrase": {
     "key": "em-demasia#phrase",
     "kind": "phrase",
     "lemma": "em demasia",
     "gloss": "too · overly · to excess",
     "info": "Too much, to excess. Formal; in speech: demais (doce demais = too sweet)."
+  },
+  "em-pé#phrase": {
+    "key": "em-pé#phrase",
+    "kind": "phrase",
+    "lemma": "em pé",
+    "gloss": "standing (up)",
+    "info": "Standing, on your feet: ficar em pé = to stand. Still everyday: fiquei em pé no ônibus (I stood on the bus)."
   },
   "em-pequeno#phrase": {
     "key": "em-pequeno#phrase",
@@ -216,6 +244,20 @@
     "kind": "word",
     "lemma": "emoção",
     "gloss": "emotion · feeling"
+  },
+  "empregado#employee": {
+    "key": "empregado#employee",
+    "kind": "word",
+    "lemma": "empregado",
+    "gloss": "employee · clerk",
+    "info": "Someone who works for an employer: um empregado do banco. Empregado público = a civil servant. In Brazil 'empregada' alone often means a housemaid."
+  },
+  "emprego#job": {
+    "key": "emprego#job",
+    "kind": "word",
+    "lemma": "emprego",
+    "gloss": "job · employment",
+    "info": "A job: procurar emprego (look for work), perder o emprego (lose your job). Also 'use': o emprego de uma palavra."
   },
   "empresário#impresario": {
     "key": "empresário#impresario",
@@ -613,6 +655,20 @@
       "ex": [
         ["Enxovalhou a roupa nova.","He soiled his new clothes (literary)."],
         ["Sujei a camisa.","I got my shirt dirty (everyday)."]
+      ]
+    }
+  },
+  "enxugar#dry": {
+    "key": "enxugar#dry",
+    "kind": "verb",
+    "lemma": "enxugar",
+    "gloss": "to dry · to wipe dry",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (enxuguei).",
+      "use": "Enxugar = to dry with a cloth: enxugar a louça (dry the dishes), enxugar as lágrimas (dry your tears). Secar is also used: secar o cabelo. Enxugar a máquina = to slim down an organisation.",
+      "ex": [
+        ["Enxuga a louça pra mim?","Will you dry the dishes for me?"],
+        ["Ela enxugou as lágrimas.","She dried her tears."]
       ]
     }
   },
