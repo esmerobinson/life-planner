@@ -1,4 +1,11 @@
 {
+  "cá#here": {
+    "key": "cá#here",
+    "kind": "common",
+    "lemma": "cá",
+    "gloss": "here",
+    "info": "Here, to where I am, usually after a verb of movement: vem cá! (come here!). Brazilians mostly say 'aqui', but 'vem cá' and 'para cá' are everyday."
+  },
   "cabeça#head": {
     "key": "cabeça#head",
     "kind": "word",
@@ -77,6 +84,20 @@
     "gloss": "trousers",
     "info": "The book says 'as calças' (plural); Brazilians today say 'a calça' (singular): uma calça jeans."
   },
+  "calçar#wear-shoes": {
+    "key": "calçar#wear-shoes",
+    "kind": "verb",
+    "lemma": "calçar",
+    "gloss": "to wear · to put on (shoes)",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (calcei).",
+      "use": "Calçar = to put on or wear shoes, socks, gloves: calça o tênis! Quanto você calça? = what's your shoe size? (Vestir is for clothes.)",
+      "ex": [
+        ["Calça o sapato, vamos sair.","Put your shoes on, we're going out."],
+        ["Eu calço 38.","I'm a size 38 (shoes)."]
+      ]
+    }
+  },
   "calcular#calculate": {
     "key": "calcular#calculate",
     "kind": "verb",
@@ -140,6 +161,20 @@
     "lemma": "camarote",
     "gloss": "box (in a theatre) · cabin",
     "info": "A private box at the theatre. Today also a VIP box at Carnival or a stadium, and a cabin on a ship."
+  },
+  "caminhar#walk": {
+    "key": "caminhar#walk",
+    "kind": "verb",
+    "lemma": "caminhar",
+    "gloss": "to walk · to head (towards)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Caminhar = to walk, go on foot; caminhar para = to head towards. Today 'caminhada' is a walk for exercise: fazer caminhada.",
+      "ex": [
+        ["Caminhei até a praia.","I walked to the beach."],
+        ["Faço caminhada todo dia.","I go for a walk every day."]
+      ]
+    }
   },
   "campo-santo#cemetery": {
     "key": "campo-santo#cemetery",
@@ -520,6 +555,13 @@
     "lemma": "charlatão",
     "gloss": "charlatan · quack"
   },
+  "chave#key": {
+    "key": "chave#key",
+    "kind": "word",
+    "lemma": "chave",
+    "gloss": "key",
+    "info": "Fechar à chave = to lock. Chave also = key point: a chave do problema."
+  },
   "chegar-a#go-so-far": {
     "key": "chegar-a#go-so-far",
     "kind": "common",
@@ -561,6 +603,20 @@
     "lemma": "cheio",
     "gloss": "full",
     "info": "Cheio de = full of. In slang 'estar cheio' = to be fed up: tô cheio disso!"
+  },
+  "cheirar#smell": {
+    "key": "cheirar#smell",
+    "kind": "verb",
+    "lemma": "cheirar",
+    "gloss": "to smell",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cheirar a = to smell of (more usual in Portugal); Brazil also says 'ter cheiro de': a casa tem cheiro de café. Cheirar (with an object) = to sniff.",
+      "ex": [
+        ["Isso cheira a queimado.","This smells burnt."],
+        ["A cozinha tem cheiro de bolo.","The kitchen smells of cake. (everyday)"]
+      ]
+    }
   },
   "chianti#chianti": {
     "key": "chianti#chianti",
@@ -647,6 +703,13 @@
       ]
     }
   },
+  "claramente#clearly": {
+    "key": "claramente#clearly",
+    "kind": "word",
+    "lemma": "claramente",
+    "gloss": "clearly",
+    "info": "From claro + -mente."
+  },
   "claro#bright": {
     "key": "claro#bright",
     "kind": "word",
@@ -673,6 +736,34 @@
     "gloss": "copper · (os cobres) coppers, small change",
     "info": "Os cobres = copper coins, a little money.",
     "note": "Today: 'uns trocados' (some change) or 'uma grana' (slang, money)."
+  },
+  "cobrir#cover": {
+    "key": "cobrir#cover",
+    "kind": "verb",
+    "lemma": "cobrir",
+    "gloss": "to cover",
+    "verb": {
+      "form": "Irregular in the eu form: cubro, cobre, cobrimos, cobrem; past participle coberto.",
+      "use": "Cobrir = to cover. Cobrir alguém = to stand in for someone at work. Cobertor = blanket.",
+      "ex": [
+        ["Cobre a panela.","Put the lid on the pan."],
+        ["Você me cobre amanhã?","Will you cover for me tomorrow?"]
+      ]
+    }
+  },
+  "coçar#scratch": {
+    "key": "coçar#scratch",
+    "kind": "verb",
+    "lemma": "coçar",
+    "gloss": "to scratch (an itch)",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (cocei).",
+      "use": "Coçar = to scratch (your head, an itch). Coçar-se = to scratch yourself. Tá coçando = it itches.",
+      "ex": [
+        ["Não coça, senão piora.","Don't scratch, or it'll get worse."],
+        ["Meu braço está coçando.","My arm is itching."]
+      ]
+    }
   },
   "cocheira#stable": {
     "key": "cocheira#stable",
@@ -704,6 +795,13 @@
     "info": "Written 'cousa' in the book, a common form in the 1800s. 'Outra cousa' = something else.",
     "note": "Today: 'coisa'. 'Cousa' has dropped out of Brazilian Portuguese."
   },
+  "coitado#poor-thing": {
+    "key": "coitado#poor-thing",
+    "kind": "word",
+    "lemma": "coitado",
+    "gloss": "poor thing · poor (soul)",
+    "info": "Said with pity: coitada! = poor thing! Coitado do menino = the poor boy. Very common in Brazil."
+  },
   "colaboração#collaboration": {
     "key": "colaboração#collaboration",
     "kind": "word",
@@ -724,6 +822,13 @@
     "lemma": "coluna",
     "gloss": "column · pillar",
     "info": "A pillar; also a newspaper column, and the spine (coluna vertebral)."
+  },
+  "com-certeza#phrase": {
+    "key": "com-certeza#phrase",
+    "kind": "phrase",
+    "lemma": "com certeza",
+    "gloss": "for certain · surely · definitely",
+    "info": "Certeza = certainty. In Brazil 'com certeza!' is an everyday 'of course! absolutely!'."
   },
   "com-efeito#phrase": {
     "key": "com-efeito#phrase",
@@ -845,6 +950,13 @@
     "info": "An insult: 'he governed like his face', no better than he looked. 'Cara' = face; 'é a cara dele' still means 'that's so like him'.",
     "note": "Today: 'governou porcamente' (badly) or 'do jeito dele'."
   },
+  "como-se#phrase": {
+    "key": "como-se#phrase",
+    "kind": "phrase",
+    "lemma": "como se",
+    "gloss": "as if · as though",
+    "info": "Como se + Imperfeito do subjuntivo = as if: como se nada tivesse acontecido (as if nothing had happened). Always the subjunctive."
+  },
   "como#as": {
     "key": "como#as",
     "kind": "common",
@@ -948,6 +1060,13 @@
       ]
     }
   },
+  "comprido#long": {
+    "key": "comprido#long",
+    "kind": "word",
+    "lemma": "comprido",
+    "gloss": "long",
+    "info": "Long in length: cabelo comprido, uma rua comprida. For time, 'longo' is usual."
+  },
   "comprimário#supporting-singer": {
     "key": "comprimário#supporting-singer",
     "kind": "word",
@@ -961,6 +1080,13 @@
     "lemma": "comum",
     "gloss": "common · usual · ordinary",
     "info": "Plural comuns. Em comum = in common. Sabão comum = ordinary soap."
+  },
+  "comunicação#connection": {
+    "key": "comunicação#connection",
+    "kind": "word",
+    "lemma": "comunicação",
+    "gloss": "connection · communication",
+    "info": "Porta de comunicação = a connecting door between two places. Plural comunicações."
   },
   "comunicativo#infectious": {
     "key": "comunicativo#infectious",
@@ -1175,6 +1301,20 @@
       "ex": [
         ["Ela consolou a amiga.","She comforted her friend."],
         ["Ele nunca se consolou da perda.","He never got over the loss."]
+      ]
+    }
+  },
+  "consternar#dismay": {
+    "key": "consternar#dismay",
+    "kind": "verb",
+    "lemma": "consternar",
+    "gloss": "to dismay · to grieve",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Consternar = to fill with sorrow or dismay. Mostly as an adjective: consternado (devastated). Formal; in speech: deixar triste, abalar.",
+      "ex": [
+        ["A notícia consternou a cidade.","The news left the city grieving."],
+        ["Ela ficou muito abalada.","She was really shaken. (everyday)"]
       ]
     }
   },
@@ -1411,6 +1551,13 @@
     "gloss": "Corcovado (mountain in Rio)",
     "info": "The steep granite peak over Rio de Janeiro. The famous Christ statue on top was built later, in 1931."
   },
+  "corda#rope": {
+    "key": "corda#rope",
+    "kind": "word",
+    "lemma": "corda",
+    "gloss": "rope · cord · string",
+    "info": "A rope; the string of a guitar; a skipping rope (pular corda)."
+  },
   "cordovão#cordovan": {
     "key": "cordovão#cordovan",
     "kind": "word",
@@ -1531,6 +1678,13 @@
     "lemma": "Cosme",
     "gloss": "Cosme (Uncle Cosme)",
     "info": "The narrator's uncle, his mother's brother."
+  },
+  "costas#back": {
+    "key": "costas#back",
+    "kind": "word",
+    "lemma": "costas",
+    "gloss": "back (of the body)",
+    "info": "Always plural: as costas. Pelas costas = behind someone's back. Dor nas costas = backache."
   },
   "costume#custom": {
     "key": "costume#custom",
@@ -1756,6 +1910,21 @@
       "ex": [
         ["O remédio curou a febre.","The medicine cured the fever."],
         ["Ela já se curou.","She's better now."]
+      ]
+    }
+  },
+  "curar#tend": {
+    "key": "curar#tend",
+    "kind": "verb",
+    "lemma": "curar",
+    "gloss": "to tend · to care for",
+    "note": "Old in this sense. Today: 'cuidar de' (mãos bem cuidadas).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Curar (old) = to look after, take care of. Today curar means to cure, heal, and 'to take care of' is cuidar de: mãos bem cuidadas = well-cared-for hands.",
+      "ex": [
+        ["Tinha as mãos bem cuidadas.","She had well-cared-for hands. (today)"],
+        ["Ela cuida muito do cabelo.","She really looks after her hair."]
       ]
     }
   },

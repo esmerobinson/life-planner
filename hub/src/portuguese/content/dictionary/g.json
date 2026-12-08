@@ -68,6 +68,14 @@
     "lemma": "geologia",
     "gloss": "geology"
   },
+  "gesto#face": {
+    "key": "gesto#face",
+    "kind": "word",
+    "lemma": "gesto",
+    "gloss": "face · expression · look",
+    "info": "In older Portuguese, gesto could mean a person's face or expression: levava o gesto mudado = my face was changed. Today gesto means a gesture, a movement.",
+    "note": "Today: 'cara' or 'expressão' (eu devia estar com outra cara)."
+  },
   "gesto#gesture": {
     "key": "gesto#gesture",
     "kind": "word",
@@ -219,6 +227,13 @@
         ["Ela gritou de medo.","She screamed in fear."]
       ]
     }
+  },
+  "grosso#thick": {
+    "key": "grosso#thick",
+    "kind": "word",
+    "lemma": "grosso",
+    "gloss": "thick · coarse · (Brazil) rude",
+    "info": "Thick: cabelo grosso (thick hair). In Brazilian speech grosso also means rude, rough-mannered: não seja grosso!"
   },
   "grotesco#grotesque": {
     "key": "grotesco#grotesque",

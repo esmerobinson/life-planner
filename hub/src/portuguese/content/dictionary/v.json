@@ -383,6 +383,20 @@
     "gloss": "virtue",
     "info": "Em virtude de = because of (formal)."
   },
+  "visita#visit": {
+    "key": "visita#visit",
+    "kind": "word",
+    "lemma": "visita",
+    "gloss": "visit · visitor",
+    "info": "Fazer (uma) visita = to pay a visit. A visita can also be the visitor: chegou visita! = we've got visitors!"
+  },
+  "vista#eyes": {
+    "key": "vista#eyes",
+    "kind": "word",
+    "lemma": "vista",
+    "gloss": "sight · eyes · view",
+    "info": "The sense of sight, the eyes: tenho a vista cansada (my eyes are tired). Also a view: uma vista linda. À vista = in cash."
+  },
   "viúvo#widower": {
     "key": "viúvo#widower",
     "kind": "word",
@@ -452,6 +466,27 @@
         ["Voltou a chover.","It started raining again."]
       ]
     }
+  },
+  "voltar#turn": {
+    "key": "voltar#turn",
+    "kind": "verb",
+    "lemma": "voltar (voltar-se)",
+    "gloss": "to turn (towards) · (voltar-se) to turn round",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Voltar = to turn something towards: voltado para = facing. Voltar-se = to turn round, turn to: voltou-se para mim = he turned to me. In speech: virar (ela se virou).",
+      "ex": [
+        ["A casa é voltada para o mar.","The house faces the sea."],
+        ["Ela se virou pra mim.","She turned to me. (everyday)"]
+      ]
+    }
+  },
+  "vomitório#emetic": {
+    "key": "vomitório#emetic",
+    "kind": "word",
+    "lemma": "vomitório",
+    "gloss": "emetic (medicine to make you vomit)",
+    "info": "From vomitar (to vomit). An old treatment; the word is rare today."
   },
   "vontade#will": {
     "key": "vontade#will",

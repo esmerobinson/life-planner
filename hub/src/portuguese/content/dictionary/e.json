@@ -217,6 +217,20 @@
     "gloss": "impresario · manager",
     "info": "In the book: the manager of an opera company. Today: a businessman, or an artist's manager."
   },
+  "empurrar#push": {
+    "key": "empurrar#push",
+    "kind": "verb",
+    "lemma": "empurrar",
+    "gloss": "to push",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Empurrar = to push. On doors in Brazil: empurre (push) / puxe (pull). Empurrar com a barriga = to put something off (literally 'push it with your belly').",
+      "ex": [
+        ["Empurra a porta!","Push the door!"],
+        ["Ele vai empurrando com a barriga.","He keeps putting it off."]
+      ]
+    }
+  },
   "encaixilhar#frame": {
     "key": "encaixilhar#frame",
     "kind": "verb",
@@ -291,6 +305,20 @@
         ["Encontrei um amigo no metrô.","I ran into a friend on the metro."],
         ["Não encontro meus óculos.","I can't find my glasses."],
         ["A gente se encontra às oito?","Shall we meet at eight?"]
+      ]
+    }
+  },
+  "encostar#lean": {
+    "key": "encostar#lean",
+    "kind": "verb",
+    "lemma": "encostar",
+    "gloss": "to lean (against) · to put against",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encostar = to lean something against; encostar-se = to lean back on: encostou-se na parede. Encostar a porta = to push the door to (not quite shut).",
+      "ex": [
+        ["Encosta a porta, por favor.","Push the door to, please."],
+        ["Ele se encostou no carro.","He leaned against the car."]
       ]
     }
   },
@@ -588,6 +616,20 @@
       ]
     }
   },
+  "esburacar#make-holes": {
+    "key": "esburacar#make-holes",
+    "kind": "verb",
+    "lemma": "esburacar",
+    "gloss": "to make holes in",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (esburaquei).",
+      "use": "Esburacar = to dig or poke holes in something (from buraco, hole). Uma rua esburacada = a road full of potholes, a common complaint in Brazil.",
+      "ex": [
+        ["Essa rua está toda esburacada.","This road is full of potholes."],
+        ["O cachorro esburacou o jardim.","The dog dug holes all over the garden."]
+      ]
+    }
+  },
   "escanchar#sit-astride": {
     "key": "escanchar#sit-astride",
     "kind": "verb",
@@ -686,6 +728,13 @@
         ["Ela escreveu uma carta.","She wrote a letter."]
       ]
     }
+  },
+  "escrito#writing": {
+    "key": "escrito#writing",
+    "kind": "word",
+    "lemma": "escrito",
+    "gloss": "writing · what was written",
+    "info": "The past participle of escrever used as a noun: o escrito = the writing. Por escrito = in writing."
   },
   "escritório#office": {
     "key": "escritório#office",
@@ -824,6 +873,20 @@
     "kind": "word",
     "lemma": "espírito",
     "gloss": "mind · spirit"
+  },
+  "espreitar#watch": {
+    "key": "espreitar#watch",
+    "kind": "verb",
+    "lemma": "espreitar",
+    "gloss": "to watch (for) · to spy on · to peep at",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Espreitar = to watch secretly, peep, look out for: espreitar pela janela. Literary in Brazil; in speech: espiar, ficar de olho.",
+      "ex": [
+        ["Espreitou pela fechadura.","He peeped through the keyhole."],
+        ["Fica de olho nele.","Keep an eye on him. (everyday)"]
+      ]
+    }
   },
   "esquecer#forget": {
     "key": "esquecer#forget",
@@ -1136,6 +1199,27 @@
     "lemma": "excelente",
     "gloss": "excellent",
     "info": "Excellent; the same for masculine and feminine."
+  },
+  "exclamar#exclaim": {
+    "key": "exclamar#exclaim",
+    "kind": "verb",
+    "lemma": "exclamar",
+    "gloss": "to exclaim",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Exclamar = to cry out, exclaim. Ponto de exclamação = exclamation mark.",
+      "ex": [
+        ["Que lindo!, exclamou ela.","'How lovely!' she exclaimed."],
+        ["Ele exclamou de surpresa.","He cried out in surprise."]
+      ]
+    }
+  },
+  "exclusivamente#exclusively": {
+    "key": "exclusivamente#exclusively",
+    "kind": "word",
+    "lemma": "exclusivamente",
+    "gloss": "exclusively · only",
+    "info": "From exclusivo + -mente."
   },
   "exclusivismo#exclusiveness": {
     "key": "exclusivismo#exclusiveness",

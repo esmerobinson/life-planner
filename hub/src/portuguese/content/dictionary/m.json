@@ -1,4 +1,11 @@
 {
+  "mácula#stain": {
+    "key": "mácula#stain",
+    "kind": "word",
+    "lemma": "mácula",
+    "gloss": "stain · blemish",
+    "info": "Literary. Sem mácula = spotless, without a stain (also morally: pure)."
+  },
   "mãe#mother": {
     "key": "mãe#mother",
     "kind": "word",
@@ -104,6 +111,20 @@
     "lemma": "mamãe",
     "gloss": "Mummy · Mum",
     "info": "What a child calls its mother. Still used in Brazil, especially by children; adults mostly say 'mãe'. Papai = Daddy."
+  },
+  "mandar#have-done": {
+    "key": "mandar#have-done",
+    "kind": "verb",
+    "lemma": "mandar + infinitive",
+    "gloss": "to have (something) done · to order (done)",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Mandar + infinitive = to have something done, order it: mandei pintar a casa (I had the house painted). Mandar alone = to send (mandar uma mensagem) or to order (quem manda aqui? = who's the boss here?).",
+      "ex": [
+        ["Mandei consertar o carro.","I had the car repaired."],
+        ["Me manda uma mensagem.","Send me a message."]
+      ]
+    }
   },
   "maneira#manner": {
     "key": "maneira#manner",
@@ -270,6 +291,13 @@
     "gloss": "hints · half-said things",
     "info": "Things half said, hinted at. Falar por meias palavras = to speak in hints. A saying: a bom entendedor, meia palavra basta = a word to the wise is enough."
   },
+  "meio#half": {
+    "key": "meio#half",
+    "kind": "word",
+    "lemma": "meio",
+    "gloss": "half · rather · somewhat",
+    "info": "Before an adjective, meio = rather, a bit: meio desbotado = half faded. Very common in speech: tô meio cansada (I'm kind of tired). As a noun: the middle (no meio)."
+  },
   "melancolia#melancholy": {
     "key": "melancolia#melancholy",
     "kind": "word",
@@ -349,6 +377,13 @@
     "lemma": "mesmo (eu mesmo, este mesmo)",
     "gloss": "myself · himself · this very one",
     "info": "After a pronoun, mesmo stresses it: eu mesmo = I myself; ele mesmo = he himself. 'Vai este mesmo' = this very one will do."
+  },
+  "mesura#bow": {
+    "key": "mesura#bow",
+    "kind": "word",
+    "lemma": "mesura",
+    "gloss": "bow · curtsy · show of politeness",
+    "info": "A ceremonious bow or curtsy. Cheio de mesuras = overly polite, all bows and scrapes."
   },
   "metafísica#metaphysics": {
     "key": "metafísica#metaphysics",
@@ -593,6 +628,13 @@
       ]
     }
   },
+  "moreno#dark": {
+    "key": "moreno#dark",
+    "kind": "word",
+    "lemma": "moreno",
+    "gloss": "dark (hair, skin) · brunette · tanned",
+    "info": "In Brazil moreno / morena describes dark hair, or a skin from olive to brown; it is often a fond word: morena!"
+  },
   "morrer#die": {
     "key": "morrer#die",
     "kind": "verb",
@@ -654,6 +696,20 @@
     "lemma": "movimento",
     "gloss": "movement"
   },
+  "mudar#change": {
+    "key": "mudar#change",
+    "kind": "verb",
+    "lemma": "mudar",
+    "gloss": "to change · to move (house)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mudar = to change: mudar de ideia (to change your mind), mudar de roupa (to change clothes). Mudar-se = to move house: me mudei pro Rio.",
+      "ex": [
+        ["Mudei de ideia.","I've changed my mind."],
+        ["Ela se mudou para São Paulo.","She moved to São Paulo."]
+      ]
+    }
+  },
   "muita-vez#phrase": {
     "key": "muita-vez#phrase",
     "kind": "phrase",
@@ -709,6 +765,13 @@
         ["Fala baixinho, o bebê está dormindo.","Speak quietly, the baby is asleep (everyday)."]
       ]
     }
+  },
+  "muro#wall": {
+    "key": "muro#wall",
+    "kind": "word",
+    "lemma": "muro",
+    "gloss": "(outside) wall",
+    "info": "A free-standing wall round a yard or property. The wall of a room or building is 'parede'. Ficar em cima do muro = to sit on the fence."
   },
   "música#music": {
     "key": "música#music",

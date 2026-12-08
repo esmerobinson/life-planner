@@ -1,4 +1,11 @@
 {
+  "sabão#soap": {
+    "key": "sabão#soap",
+    "kind": "word",
+    "lemma": "sabão",
+    "gloss": "soap",
+    "info": "Plural sabões. In Brazil sabão is mostly laundry soap; a bar of toilet soap is 'sabonete'."
+  },
   "saber#know": {
     "key": "saber#know",
     "kind": "verb",
@@ -89,6 +96,13 @@
     "lemma": "salvo",
     "gloss": "except · safe",
     "info": "Salvo = except (formal): salvo engano = unless I'm mistaken. Also 'safe': são e salvo = safe and sound."
+  },
+  "sanguessuga#leech": {
+    "key": "sanguessuga#leech",
+    "kind": "word",
+    "lemma": "sanguessuga",
+    "gloss": "leech",
+    "info": "Sangue (blood) + sugar (to suck). Leeches were a common treatment in the 1800s. Today also a person who lives off others."
   },
   "santiago#santiago": {
     "key": "santiago#santiago",

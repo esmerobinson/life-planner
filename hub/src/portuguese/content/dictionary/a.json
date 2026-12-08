@@ -13,6 +13,13 @@
     "gloss": "in certain respects",
     "note": "Today: 'em certos aspectos' or 'de certa forma'."
   },
+  "a-despeito-de#phrase": {
+    "key": "a-despeito-de#phrase",
+    "kind": "phrase",
+    "lemma": "a despeito de",
+    "gloss": "in spite of · despite",
+    "info": "Formal. In speech: apesar de."
+  },
   "a-fim-de#phrase": {
     "key": "a-fim-de#phrase",
     "kind": "phrase",
@@ -254,6 +261,20 @@
     "lemma": "abrir mão de",
     "gloss": "to give up · to let go of",
     "info": "To give something up, renounce it. Very common today: não abro mão disso (I won't give that up)."
+  },
+  "abrir#carve": {
+    "key": "abrir#carve",
+    "kind": "verb",
+    "lemma": "abrir",
+    "gloss": "to carve · to cut (into a surface)",
+    "verb": {
+      "form": "Regular -ir verb; past participle aberto.",
+      "use": "Abrir can mean to cut, carve, open up a line or a way: abrir letras na madeira (carve letters in wood), abrir uma estrada (build a road). Aberto ao prego = cut with a nail.",
+      "ex": [
+        ["Abriu as iniciais na árvore.","He carved his initials in the tree."],
+        ["Abriram uma estrada na mata.","They cut a road through the forest."]
+      ]
+    }
   },
   "abrir#open": {
     "key": "abrir#open",
@@ -595,6 +616,13 @@
       ]
     }
   },
+  "adiante#ahead": {
+    "key": "adiante#ahead",
+    "kind": "common",
+    "lemma": "adiante",
+    "gloss": "ahead · forward · further on",
+    "info": "Correr adiante = to run on ahead. Mais adiante = further on, later. Ir adiante = to go ahead."
+  },
   "adivinhar#guess": {
     "key": "adivinhar#guess",
     "kind": "verb",
@@ -627,6 +655,20 @@
       "ex": [
         ["Admito que errei.","I admit I was wrong."],
         ["Não admito isso na minha casa!","I won't put up with that in my house!"]
+      ]
+    }
+  },
+  "adoecer#fall-ill": {
+    "key": "adoecer#fall-ill",
+    "kind": "verb",
+    "lemma": "adoecer",
+    "gloss": "to fall ill · to get sick",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (adoeço).",
+      "use": "Adoecer = to fall ill (from doente, ill). In speech: ficar doente.",
+      "ex": [
+        ["Ele adoeceu no inverno.","He fell ill in the winter."],
+        ["Fiquei doente na viagem.","I got sick on the trip. (everyday)"]
       ]
     }
   },
@@ -748,6 +790,20 @@
     "gloss": "yes · in the affirmative",
     "info": "From afirmativo + -mente. Responder afirmativamente = to say yes (formal)."
   },
+  "agarrar#grab": {
+    "key": "agarrar#grab",
+    "kind": "verb",
+    "lemma": "agarrar",
+    "gloss": "to grab · to seize · to hold on to",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Agarrar = to grab hold of; agarrar-se a = to cling to. In speech also 'pegar': pega ele!",
+      "ex": [
+        ["Agarrou a minha mão.","She grabbed my hand."],
+        ["Se agarra em mim!","Hold on to me!"]
+      ]
+    }
+  },
   "agora#now": {
     "key": "agora#now",
     "kind": "common",
@@ -789,6 +845,13 @@
     "gloss": "agregado (a family dependant)",
     "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
     "note": "Still used for someone who lives with a family without being part of it: 'o namorado dela virou agregado da casa'."
+  },
+  "água-de-toucador#phrase": {
+    "key": "água-de-toucador#phrase",
+    "kind": "phrase",
+    "lemma": "água de toucador",
+    "gloss": "toilet water (light perfume)",
+    "info": "Toucador = dressing table. Águas de toucador = scented waters for the toilette, light perfumes. Today: água de colônia, colônia."
   },
   "água#water": {
     "key": "água#water",
@@ -1166,6 +1229,13 @@
       ]
     }
   },
+  "andarilho#great-walker": {
+    "key": "andarilho#great-walker",
+    "kind": "word",
+    "lemma": "andarilho",
+    "gloss": "fond of walking · (as a noun) great walker, wanderer",
+    "info": "From andar (to walk): someone who walks a lot, a wanderer. In Brazil today also a homeless drifter who walks from town to town."
+  },
   "anedota#story": {
     "key": "anedota#story",
     "kind": "word",
@@ -1392,6 +1462,20 @@
     "lemma": "apesar de",
     "gloss": "in spite of · despite",
     "info": "Apesar de = despite: apesar da chuva (despite the rain). With a clause: apesar de que…, or more often 'mesmo assim' (even so)."
+  },
+  "aplicar#apply": {
+    "key": "aplicar#apply",
+    "kind": "verb",
+    "lemma": "aplicar",
+    "gloss": "to apply · to put on",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (apliquei).",
+      "use": "Aplicar = to apply (a treatment, a rule, a cream); aplicar uma injeção = to give an injection. Also to invest money.",
+      "ex": [
+        ["A enfermeira aplicou a vacina.","The nurse gave the vaccine."],
+        ["Aplique o creme duas vezes ao dia.","Apply the cream twice a day."]
+      ]
+    }
   },
   "apólice#bond": {
     "key": "apólice#bond",

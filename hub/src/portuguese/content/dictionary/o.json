@@ -28,6 +28,13 @@
     "gloss": "the rest",
     "note": "Today: 'o resto'."
   },
+  "o-mesmo-que#phrase": {
+    "key": "o-mesmo-que#phrase",
+    "kind": "phrase",
+    "lemma": "o mesmo que",
+    "gloss": "the same as · as good as",
+    "info": "Foi o mesmo que = it was the same as, it amounted to. Very common: é o mesmo que nada (it's as good as nothing)."
+  },
   "o-qual#phrase": {
     "key": "o-qual#phrase",
     "kind": "phrase",
@@ -103,6 +110,13 @@
     "lemma": "obscuridade",
     "gloss": "obscurity · unclear passage",
     "info": "Darkness; something hard to understand; also being unknown."
+  },
+  "obscuro#obscure": {
+    "key": "obscuro#obscure",
+    "kind": "word",
+    "lemma": "obscuro",
+    "gloss": "dim · obscure · unclear",
+    "info": "Dark, hard to make out, unclear: um cálculo obscuro = a half-conscious calculation."
   },
   "ocasião#occasion": {
     "key": "ocasião#occasion",

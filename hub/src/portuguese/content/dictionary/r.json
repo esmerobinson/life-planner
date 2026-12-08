@@ -59,6 +59,20 @@
     "lemma": "raro",
     "gloss": "rare · few"
   },
+  "rasgar#cut-open": {
+    "key": "rasgar#cut-open",
+    "kind": "verb",
+    "lemma": "rasgar",
+    "gloss": "to cut (an opening) · to tear",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (rasguei).",
+      "use": "Rasgar = to tear, rip: rasgou a carta. Also to open up, cut through: rasgar uma porta na parede, rasgar uma estrada. Rasgar elogios = to praise someone lavishly.",
+      "ex": [
+        ["Rasguei a calça.","I tore my trousers."],
+        ["Rasgaram uma janela na parede.","They cut a window into the wall."]
+      ]
+    }
+  },
   "raso#flat": {
     "key": "raso#flat",
     "kind": "word",
@@ -252,6 +266,20 @@
     "lemma": "reflexão",
     "gloss": "reflection · thought",
     "info": "Thinking something over. The verb is refletir."
+  },
+  "reger#govern": {
+    "key": "reger#govern",
+    "kind": "verb",
+    "lemma": "reger",
+    "gloss": "to govern · to rule · to conduct (music)",
+    "verb": {
+      "form": "Regular -er verb; g → j before a / o (rejo, reja).",
+      "use": "Reger = to rule, govern; also to conduct an orchestra (o regente = the conductor). Formal; in speech: comandar, mandar em.",
+      "ex": [
+        ["A lei que rege o país.","The law that governs the country."],
+        ["Ele rege a orquestra.","He conducts the orchestra."]
+      ]
+    }
   },
   "regra#rule": {
     "key": "regra#rule",
@@ -509,6 +537,13 @@
       ]
     }
   },
+  "reto#straight": {
+    "key": "reto#straight",
+    "kind": "word",
+    "lemma": "reto",
+    "gloss": "straight",
+    "info": "Straight, not curved: linha reta. In speech also 'direito': anda direito!"
+  },
   "retorquir#retort": {
     "key": "retorquir#retort",
     "kind": "verb",
@@ -564,6 +599,27 @@
         ["Morri de rir.","I died laughing."]
       ]
     }
+  },
+  "riscar#scratch": {
+    "key": "riscar#scratch",
+    "kind": "verb",
+    "lemma": "riscar",
+    "gloss": "to scratch (marks) · to scribble · to cross out",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (risquei).",
+      "use": "Riscar = to scratch, draw lines on, or cross out: riscar um nome da lista. Riscar um fósforo = to strike a match.",
+      "ex": [
+        ["Quem riscou a parede?","Who scribbled on the wall?"],
+        ["Risca o meu nome da lista.","Cross my name off the list."]
+      ]
+    }
+  },
+  "risco#scratch": {
+    "key": "risco#scratch",
+    "kind": "word",
+    "lemma": "risco",
+    "gloss": "scratch · line · mark",
+    "info": "A scratched line or mark (from riscar). The same word also means 'risk': correr risco = to run a risk."
   },
   "riso#laugh": {
     "key": "riso#laugh",
@@ -642,6 +698,13 @@
     "gloss": "street",
     "info": "A street. Na rua = in the street, out (estou na rua = I'm out). Rua! = get out!"
   },
+  "rude#rough": {
+    "key": "rude#rough",
+    "kind": "word",
+    "lemma": "rude",
+    "gloss": "rough · hard · coarse",
+    "info": "Of work or life: hard, rough (ofícios rudes = rough chores). It can also mean rude, uncouth, but 'mal-educado' is the everyday word for rude."
+  },
   "rudeza#roughness": {
     "key": "rudeza#roughness",
     "kind": "word",
@@ -654,5 +717,13 @@
     "kind": "word",
     "lemma": "ruidoso",
     "gloss": "noisy"
+  },
+  "rumor#noise": {
+    "key": "rumor#noise",
+    "kind": "word",
+    "lemma": "rumor",
+    "gloss": "noise · sound · (today) rumour",
+    "info": "In 1899 rumor was a low noise, a sound: o rumor da porta = the sound of the door. Today it means a rumour, gossip.",
+    "note": "For a sound today: 'barulho' or 'ruído'."
   }
 }
