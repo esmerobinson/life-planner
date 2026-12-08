@@ -1,4 +1,11 @@
 {
+  "fácil#easy": {
+    "key": "fácil#easy",
+    "kind": "word",
+    "lemma": "fácil",
+    "gloss": "easy",
+    "info": "Plural fáceis. Fácil de + infinitive = easy to: fácil de entender = easy to understand."
+  },
   "falar#speak": {
     "key": "falar#speak",
     "kind": "verb",
@@ -40,6 +47,13 @@
     "kind": "word",
     "lemma": "família",
     "gloss": "family"
+  },
+  "familiar#household": {
+    "key": "familiar#household",
+    "kind": "word",
+    "lemma": "familiar",
+    "gloss": "member of the household · family member · (adj.) familiar",
+    "info": "As a noun: a member of the family or of the household. Os familiares = the family. As an adjective: of the family, or familiar (um rosto familiar = a familiar face)."
   },
   "farsa#farce": {
     "key": "farsa#farce",
@@ -235,6 +249,14 @@
     "gloss": "holiday · party · celebration",
     "info": "Por festas = at the holidays (Christmas and New Year), when gifts were given. Boas festas! = Happy holidays! Today a festa is mostly a party."
   },
+  "ficar-a#keep-doing": {
+    "key": "ficar-a#keep-doing",
+    "kind": "common",
+    "lemma": "ficar a + infinitive",
+    "gloss": "(to stay, keep) doing",
+    "info": "The 'a' of ficar a + infinitive: ficava a olhar = she would stay there looking, keep looking. Portugal still says it this way.",
+    "note": "Brazil today uses the gerúndio: 'ficava olhando'."
+  },
   "ficar-sabendo#phrase": {
     "key": "ficar-sabendo#phrase",
     "kind": "phrase",
@@ -292,6 +314,13 @@
     "gloss": "daughter",
     "info": "Filho = son, filhos = children (sons and daughters)."
   },
+  "filho#son": {
+    "key": "filho#son",
+    "kind": "word",
+    "lemma": "filho",
+    "gloss": "son · child",
+    "info": "Filho = son; filha = daughter; os filhos = children (sons and daughters together): quantos filhos você tem? = how many children do you have?"
+  },
   "filosofia#philosophy": {
     "key": "filosofia#philosophy",
     "kind": "word",
@@ -318,6 +347,14 @@
     "lemma": "fim",
     "gloss": "end",
     "info": "O fim do livro = the end of the book. Fim de semana = weekend. Por fim = finally."
+  },
+  "findo#closed": {
+    "key": "findo#closed",
+    "kind": "word",
+    "lemma": "findo",
+    "gloss": "finished · closed · over",
+    "info": "An old participle of findar (to end): negócio findo = a closed matter. Still used in formal phrases: findo o prazo = once the deadline is over.",
+    "note": "Today: 'assunto encerrado' or 'página virada'."
   },
   "físico#physical": {
     "key": "físico#physical",

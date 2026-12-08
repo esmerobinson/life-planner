@@ -60,6 +60,24 @@
     "gloss": "so much · that much",
     "info": "Tanto bastou = that much was enough. Tanto… como… = both… and… Nem tanto = not even that much."
   },
+  "tão-depressa#phrase": {
+    "key": "tão-depressa#phrase",
+    "kind": "phrase",
+    "lemma": "tão depressa",
+    "gloss": "as soon as · no sooner (had…)",
+    "info": "Tão depressa + a past verb, then the main clause = as soon as: tão depressa vi…, deixei… = as soon as I saw…, I left. On its own, tão depressa = so fast: não corra tão depressa (don't run so fast).",
+    "note": "As a link word this is literary. Today: 'assim que' or 'logo que'.",
+    "modern": {
+      "line": "Assim que vi o agregado sumir no corredor, saí do esconderijo…",
+      "how": "Assim que / logo que + verb = as soon as. With a past verb it is a plain fact (assim que cheguei = as soon as I arrived); for the future it takes the future subjunctive (assim que você chegar = as soon as you arrive).",
+      "ex": [
+        ["Assim que cheguei, ele saiu.","As soon as I arrived, he left."],
+        ["Me liga assim que puder.","Call me as soon as you can."],
+        ["Logo que acordei, vi a mensagem.","As soon as I woke up, I saw the message."]
+      ],
+      "left": "Tão depressa keeps its plain meaning, 'so fast', in everyday speech: por que você fala tão depressa? (why do you talk so fast?). As 'as soon as' it is found only in older literary prose."
+    }
+  },
   "tão#so": {
     "key": "tão#so",
     "kind": "common",
@@ -106,6 +124,13 @@
         ["Não teima comigo!","Don't argue with me!"]
       ]
     }
+  },
+  "temente#fearing": {
+    "key": "temente#fearing",
+    "kind": "word",
+    "lemma": "temente",
+    "gloss": "fearing",
+    "info": "From temer (to fear). Almost only in 'temente a Deus' = God-fearing, still used of a pious person."
   },
   "tempo#time": {
     "key": "tempo#time",
@@ -177,11 +202,25 @@
     "gloss": "ground · earth · land",
     "info": "The ground, earth, soil, land; also the Earth, and your homeland (minha terra = where I come from)."
   },
+  "terror#terror": {
+    "key": "terror#terror",
+    "kind": "word",
+    "lemma": "terror",
+    "gloss": "terror · dread",
+    "info": "Great fear. Filme de terror = horror film."
+  },
   "testamento#will": {
     "key": "testamento#will",
     "kind": "word",
     "lemma": "testamento",
     "gloss": "will (testament)"
+  },
+  "testemunha#witness": {
+    "key": "testemunha#witness",
+    "kind": "word",
+    "lemma": "testemunha",
+    "gloss": "witness",
+    "info": "A person who sees something or confirms it. Always feminine (a testemunha), even for a man."
   },
   "teto#ceiling": {
     "key": "teto#ceiling",

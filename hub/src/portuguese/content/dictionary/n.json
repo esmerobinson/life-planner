@@ -152,6 +152,13 @@
       ]
     }
   },
+  "negócio#matter": {
+    "key": "negócio#matter",
+    "kind": "word",
+    "lemma": "negócio",
+    "gloss": "matter · affair · business",
+    "info": "A business, a deal, or simply a matter, a thing. In Brazilian speech negócio is an all-purpose 'thing': que negócio é esse? = what's this thing?"
+  },
   "nela#in-her": {
     "key": "nela#in-her",
     "kind": "common",
@@ -239,6 +246,13 @@
     "lemma": "no dia seguinte",
     "gloss": "the next day"
   },
+  "no-sentido-de#phrase": {
+    "key": "no-sentido-de#phrase",
+    "kind": "phrase",
+    "lemma": "no sentido de",
+    "gloss": "so as to · with a view to · in the sense of",
+    "info": "Literally 'in the direction of'. No sentido de + infinitive = aimed at, so as to: mudamos as regras no sentido de facilitar = we changed the rules to make things easier. Formal; in speech: pra."
+  },
   "no#in-the": {
     "key": "no#in-the",
     "kind": "common",
@@ -263,6 +277,20 @@
     "lemma": "nos = em + os",
     "gloss": "in the (m. pl.)",
     "info": "Careful: 'nos' can also mean 'us'."
+  },
+  "nos#us": {
+    "key": "nos#us",
+    "kind": "common",
+    "lemma": "nos",
+    "gloss": "us · to us · ourselves · each other",
+    "info": "The object pronoun of nós: ele nos viu = he saw us. With a verb that takes se it means 'ourselves' or 'each other': nos separamos = we parted. In speech Brazilians often say 'a gente': ele viu a gente."
+  },
+  "nós#we": {
+    "key": "nós#we",
+    "kind": "common",
+    "lemma": "nós",
+    "gloss": "we · us (after a preposition)",
+    "info": "Nós = we; after a preposition it means 'us': entre nós = between us, para nós = for us. In speech 'a gente' often replaces it (a gente vai = we're going)."
   },
   "nosso#our": {
     "key": "nosso#our",

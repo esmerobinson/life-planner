@@ -51,12 +51,19 @@
     "info": "Estive a pique de entrar = I was on the point of going in.",
     "note": "Today: 'estive a ponto de' or 'quase entrei'."
   },
+  "a-pretexto-de#phrase": {
+    "key": "a-pretexto-de#phrase",
+    "kind": "phrase",
+    "lemma": "a pretexto de",
+    "gloss": "on the pretext of · under the excuse of",
+    "info": "A pretexto de nada = for no reason at all, on no pretext. Today also 'com o pretexto de' or 'sob o pretexto de'."
+  },
   "a-tal-ponto#phrase": {
     "key": "a-tal-ponto#phrase",
     "kind": "phrase",
     "lemma": "a tal ponto (que)",
     "gloss": "so much (that) · to such a point (that)",
-    "info": "A tal ponto que = so much that. Here the 'que' is left out, as 1899 writing sometimes did."
+    "info": "A tal ponto que = so much that, to such a point that. 1899 writing sometimes left the 'que' out."
   },
   "a-tempo#phrase": {
     "key": "a-tempo#phrase",
@@ -621,6 +628,21 @@
       ]
     }
   },
+  "afeiçoar#grow-fond": {
+    "key": "afeiçoar#grow-fond",
+    "kind": "verb",
+    "lemma": "afeiçoar (afeiçoar-se a)",
+    "gloss": "(afeiçoar-se a) to grow fond of · to get attached to",
+    "note": "Literary. Today: 'se apegar a' or 'gostar cada vez mais de'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Afeiçoar-se a = to become attached to, grow fond of; from afeição (affection). Literary; everyday Brazilian says se apegar a (ela se apegou ao cachorro) or pegar carinho por.",
+      "ex": [
+        ["Afeiçoou-se ao menino.","He grew fond of the boy. (literary)"],
+        ["Me apeguei muito a essa cidade.","I got really attached to this city. (everyday)"]
+      ]
+    }
+  },
   "afeto#affection": {
     "key": "afeto#affection",
     "kind": "word",
@@ -647,6 +669,13 @@
         ["A polícia afirmou que…","The police said that…"]
       ]
     }
+  },
+  "afirmativamente#yes": {
+    "key": "afirmativamente#yes",
+    "kind": "word",
+    "lemma": "afirmativamente",
+    "gloss": "yes · in the affirmative",
+    "info": "From afirmativo + -mente. Responder afirmativamente = to say yes (formal)."
   },
   "agora#now": {
     "key": "agora#now",
@@ -689,6 +718,13 @@
     "gloss": "agregado (a family dependant)",
     "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
     "note": "Still used for someone who lives with a family without being part of it: 'o namorado dela virou agregado da casa'."
+  },
+  "água#water": {
+    "key": "água#water",
+    "kind": "word",
+    "lemma": "água",
+    "gloss": "water",
+    "info": "Feminine: a água. Água com gás / sem gás = sparkling / still water."
   },
   "aguentar#bear": {
     "key": "aguentar#bear",
@@ -862,6 +898,27 @@
     "kind": "word",
     "lemma": "alma",
     "gloss": "soul"
+  },
+  "altar#altar": {
+    "key": "altar#altar",
+    "kind": "word",
+    "lemma": "altar",
+    "gloss": "altar",
+    "info": "The table in a church where the mass is said. Plural altares."
+  },
+  "alterar#change": {
+    "key": "alterar#change",
+    "kind": "verb",
+    "lemma": "alterar",
+    "gloss": "to change · to alter",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Alterar = to change, modify: alterar a senha (change the password). Alterar-se = to get upset, lose your calm. In speech also mudar.",
+      "ex": [
+        ["Preciso alterar minha senha.","I need to change my password."],
+        ["Não se altere!","Don't get worked up!"]
+      ]
+    }
   },
   "alto#high": {
     "key": "alto#high",
@@ -1216,6 +1273,20 @@
     "gloss": "only · just · merely",
     "info": "Apenas = only, a bit more formal than 'só'. Apenas isso = just that."
   },
+  "apertar#squeeze": {
+    "key": "apertar#squeeze",
+    "kind": "verb",
+    "lemma": "apertar",
+    "gloss": "to squeeze · to press · to tighten",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apertar = to squeeze, press, tighten: apertar a mão (shake hands), apertar o botão (press the button), apertar o cinto (tighten your belt). O sapato está apertando = the shoe pinches.",
+      "ex": [
+        ["Aperta o botão do elevador.","Press the lift button."],
+        ["Ele me apertou a mão.","He shook my hand."]
+      ]
+    }
+  },
   "apesar-de#phrase": {
     "key": "apesar-de#phrase",
     "kind": "phrase",
@@ -1339,6 +1410,20 @@
     "lemma": "árido",
     "gloss": "arid · dry and dull"
   },
+  "arranjar#set-up": {
+    "key": "arranjar#set-up",
+    "kind": "verb",
+    "lemma": "arranjar",
+    "gloss": "to set up · to arrange · (today) to get, find",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arranjar = to arrange, set up, put in order. In Brazil it very often means to get, find, come up with: arranjar um emprego (find a job), arranjar tempo (make time), arranjar confusão (get into trouble).",
+      "ex": [
+        ["Arranjei um emprego novo.","I found a new job."],
+        ["Vou arranjar um tempinho pra você.","I'll make a little time for you."]
+      ]
+    }
+  },
   "arrastar#drag": {
     "key": "arrastar#drag",
     "kind": "verb",
@@ -1359,6 +1444,13 @@
     "lemma": "arte",
     "gloss": "art · skill",
     "info": "Art; skill. Com arte = skilfully. In Brazil, fazer arte = (of children) to get up to mischief."
+  },
+  "às-escondidas#phrase": {
+    "key": "às-escondidas#phrase",
+    "kind": "phrase",
+    "lemma": "às escondidas",
+    "gloss": "secretly · on the sly",
+    "info": "Without being seen: fumava às escondidas = he smoked in secret. Still common; also 'escondido' in speech (fez escondido)."
   },
   "às-vezes#phrase": {
     "key": "às-vezes#phrase",

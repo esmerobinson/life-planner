@@ -262,6 +262,13 @@
     "gloss": "memoir · memory",
     "info": "As memórias = memoirs, a written account of the past. Memória alone = memory."
   },
+  "menina#girl": {
+    "key": "menina#girl",
+    "kind": "word",
+    "lemma": "menina",
+    "gloss": "girl",
+    "info": "Menina = girl; menino = boy; os meninos = the children, or the boys. Brazilians also say 'menina!' to a friend, as 'girl!'."
+  },
   "menos#less": {
     "key": "menos#less",
     "kind": "common",
@@ -563,6 +570,13 @@
     "lemma": "morte",
     "gloss": "death",
     "info": "Death. Uma chatice de morte = deadly boring."
+  },
+  "morto#dead": {
+    "key": "morto#dead",
+    "kind": "word",
+    "lemma": "morto",
+    "gloss": "dead",
+    "info": "The past participle of morrer (to die), used as an adjective: nascer morto = to be stillborn. Morto de fome / de cansaço = starving / dead tired."
   },
   "mostrar#show": {
     "key": "mostrar#show",

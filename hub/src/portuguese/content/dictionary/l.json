@@ -48,6 +48,13 @@
     "info": "For time, largo can mean long, drawn out: largos anos (long years). This is literary; usually largo = wide, broad (uma rua larga). It never means 'large' (= grande).",
     "note": "Today for time: 'longo' or 'muito tempo': depois de longos instantes."
   },
+  "latim#latin": {
+    "key": "latim#latin",
+    "kind": "word",
+    "lemma": "latim",
+    "gloss": "Latin",
+    "info": "The language of ancient Rome and, in 1899, of the Catholic mass."
+  },
   "lavadouro#wash-house": {
     "key": "lavadouro#wash-house",
     "kind": "word",

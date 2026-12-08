@@ -47,6 +47,13 @@
     "gloss": "from here · from now",
     "info": "Daqui até ao fim = from now until the end. Daqui a três meses = three months from now."
   },
+  "dar-à-luz#phrase": {
+    "key": "dar-à-luz#phrase",
+    "kind": "phrase",
+    "lemma": "dar à luz",
+    "gloss": "to give birth (to)",
+    "info": "Literally 'to give to the light'. Ela deu à luz uma menina = she gave birth to a girl. Still the normal phrase today; in speech also 'ter um bebê'."
+  },
   "dar-curso#phrase": {
     "key": "dar-curso#phrase",
     "kind": "phrase",
@@ -772,11 +779,25 @@
     "gloss": "proper · due",
     "info": "No devido lugar = in its proper place. Devido a = due to, because of."
   },
+  "devoto#devout": {
+    "key": "devoto#devout",
+    "kind": "word",
+    "lemma": "devoto",
+    "gloss": "devout · pious",
+    "info": "Devoted to religion. As a noun, a devoto de um santo is someone with a special devotion to that saint: devoto de São Jorge."
+  },
   "dez#ten": {
     "key": "dez#ten",
     "kind": "common",
     "lemma": "dez",
     "gloss": "ten"
+  },
+  "dezesseis#sixteen": {
+    "key": "dezesseis#sixteen",
+    "kind": "common",
+    "lemma": "dezesseis",
+    "gloss": "sixteen",
+    "info": "Dez + e + seis. In Portugal it is written dezasseis."
   },
   "dia#day": {
     "key": "dia#day",
@@ -1038,6 +1059,13 @@
     "gloss": "Sunday",
     "info": "Domingo vou jantar = I'll come to dinner on Sunday: no word for 'on' is needed."
   },
+  "dominus-non-sum-dignus#phrase": {
+    "key": "dominus-non-sum-dignus#phrase",
+    "kind": "phrase",
+    "lemma": "Dominus, non sum dignus",
+    "gloss": "Lord, I am not worthy (Latin)",
+    "info": "Latin words said three times by priest and people before communion, from Matthew 8:8. The Latin mass says 'Domine' (O Lord); the book prints 'Dominus'. In Portuguese today: Senhor, eu não sou digno."
+  },
   "dona#dona": {
     "key": "dona#dona",
     "kind": "word",
@@ -1094,6 +1122,13 @@
     "gloss": "Doctor (title) · sir",
     "info": "In Brazil 'doutor' is a polite title for anyone with a degree, especially lawyers and doctors. Tio Cosme is a lawyer.",
     "note": "Still used, especially to lawyers and doctors, and sometimes ironically."
+  },
+  "doutrina#catechism": {
+    "key": "doutrina#catechism",
+    "kind": "word",
+    "lemma": "doutrina",
+    "gloss": "catechism · (Christian) doctrine",
+    "info": "The teachings of a religion or school of thought. For children, doutrina = catechism lessons (today: catequese)."
   },
   "drama#drama": {
     "key": "drama#drama",

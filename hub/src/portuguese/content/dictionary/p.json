@@ -20,6 +20,13 @@
       ]
     }
   },
+  "padre-cabral#phrase": {
+    "key": "padre-cabral#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Cabral",
+    "gloss": "Father Cabral",
+    "info": "A priest, an old friend of Uncle Cosme's, who comes to play games at the house. Padre before a name = Father."
+  },
   "padre-eterno#phrase": {
     "key": "padre-eterno#phrase",
     "kind": "phrase",
@@ -144,6 +151,13 @@
     "kind": "word",
     "lemma": "parede",
     "gloss": "wall"
+  },
+  "parente#relative": {
+    "key": "parente#relative",
+    "kind": "word",
+    "lemma": "parente",
+    "gloss": "relative · relation",
+    "info": "A member of your family: tios, primos… False friend: 'parents' = os pais."
   },
   "parte#part": {
     "key": "parte#part",
@@ -357,6 +371,31 @@
     "info": "Namoro = courtship, going out together. Pegar de = to take up.",
     "note": "Today: 'começar a namorar'. Namorar (to go out with) and namorado / namorada (boyfriend / girlfriend) are everyday."
   },
+  "pegar#appeal-to": {
+    "key": "pegar#appeal-to",
+    "kind": "verb",
+    "lemma": "pegar (pegar-se com)",
+    "gloss": "(pegar-se com) to appeal to · to turn to (God, a saint)",
+    "note": "Old. Today: 'apegar-se a Deus', 'pedir a Deus' or 'fazer uma promessa'.",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (peguei).",
+      "use": "Pegar-se com Deus / com um santo = to turn to God or a saint for protection, to plead for help. Old; today Brazilians say apegar-se a Deus (to cling to God), pedir a Deus, or fazer uma promessa a um santo.",
+      "ex": [
+        ["Pegou-se com Santo Antônio para achar marido.","She turned to St Anthony to find a husband. (old)"],
+        ["Ela se apegou a Deus na doença.","She clung to God during the illness. (today)"]
+      ]
+    },
+    "modern": {
+      "line": "…minha mãe se apegou a Deus pra que o segundo filho sobrevivesse, e fez uma promessa…",
+      "how": "Apegar-se a = to cling to, to hold on to (a person, a faith, an object). Pedir a Deus que + subjunctive = to ask God that… Fazer uma promessa (a um santo) = to make a vow, promise something in return for a favour.",
+      "ex": [
+        ["Me apeguei à minha fé.","I held on to my faith."],
+        ["Peço a Deus que dê tudo certo.","I pray to God it all works out."],
+        ["Fiz uma promessa a Nossa Senhora.","I made a vow to Our Lady."]
+      ],
+      "left": "Pegar-se com is gone from speech. Pegar-se a (to stick to, to cling) survives in writing, and apegar-se (to get attached) is everyday: não se apegue! = don't get attached!"
+    }
+  },
   "pegar#catch-on": {
     "key": "pegar#catch-on",
     "kind": "verb",
@@ -541,6 +580,13 @@
         ["Perdi a hora hoje.","I overslept today."]
       ]
     }
+  },
+  "perdido#lost": {
+    "key": "perdido#lost",
+    "kind": "word",
+    "lemma": "perdido",
+    "gloss": "lost",
+    "info": "The past participle of perder (to lose) used as an adjective. Alma perdida = lost soul. Estou perdido = I'm lost."
   },
   "perguntar#ask": {
     "key": "perguntar#ask",
@@ -953,12 +999,33 @@
       ]
     }
   },
+  "prazo#term": {
+    "key": "prazo#term",
+    "kind": "word",
+    "lemma": "prazo",
+    "gloss": "term · time allowed · deadline",
+    "info": "The time given to do or pay something: um prazo de um mês = a month's time. Today very often 'deadline': o prazo acaba amanhã. A prazo = on credit, in instalments."
+  },
   "precedência#precedence": {
     "key": "precedência#precedence",
     "kind": "word",
     "lemma": "precedência",
     "gloss": "precedence · priority",
     "info": "The right to come first."
+  },
+  "precipitar#rush": {
+    "key": "precipitar#rush",
+    "kind": "verb",
+    "lemma": "precipitar",
+    "gloss": "to rush · to hurry",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Precipitar = to hurry something on, make it happen too soon. Precipitar-se = to act hastily: não se precipite! (don't jump the gun!). Common in that sense: foi precipitado = it was rash.",
+      "ex": [
+        ["Não vamos precipitar as coisas.","Let's not rush things."],
+        ["Acho que você se precipitou.","I think you were too hasty."]
+      ]
+    }
   },
   "preciso#necessary": {
     "key": "preciso#necessary",
@@ -1112,6 +1179,13 @@
     "gloss": "leading · primary · main",
     "info": "First, main: partes primárias = leading parts. Also primary (escola primária, cores primárias)."
   },
+  "primeiras-letras#phrase": {
+    "key": "primeiras-letras#phrase",
+    "kind": "phrase",
+    "lemma": "primeiras letras",
+    "gloss": "first lessons · basic reading and writing",
+    "info": "Learning to read, write and count: the first stage of schooling. Escola de primeiras letras = an elementary school (19th century)."
+  },
   "primeiro#first": {
     "key": "primeiro#first",
     "kind": "word",
@@ -1167,6 +1241,13 @@
       ]
     }
   },
+  "projeto#plan": {
+    "key": "projeto#plan",
+    "kind": "word",
+    "lemma": "projeto",
+    "gloss": "plan · project",
+    "info": "Plural projetos. A plan or scheme for the future: os projetos dela = her plans. Today it also means a project at work or school."
+  },
   "prolongar#prolong": {
     "key": "prolongar#prolong",
     "kind": "verb",
@@ -1187,6 +1268,20 @@
     "lemma": "promessa",
     "gloss": "vow · promise",
     "info": "Here a religious vow: a promise made to God or a saint in return for a favour. 'Fazer promessa' is still common in Brazil."
+  },
+  "prometer#promise": {
+    "key": "prometer#promise",
+    "kind": "verb",
+    "lemma": "prometer",
+    "gloss": "to promise · to vow",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Prometer = to promise: prometer algo a alguém; prometer + infinitive (prometo voltar = I promise to come back); prometer que… Prometo! = I promise!",
+      "ex": [
+        ["Prometo que não conto pra ninguém.","I promise I won't tell anyone."],
+        ["Ele prometeu voltar cedo.","He promised to come back early."]
+      ]
+    }
   },
   "pronto#ready": {
     "key": "pronto#ready",

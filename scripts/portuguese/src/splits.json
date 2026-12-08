@@ -60,7 +60,12 @@
   ],
   "contar": [
     "contar#be-aged",
+    "contar#intend",
     "contar#tell"
+  ],
+  "correr": [
+    "correr#run",
+    "correr#turn-out"
   ],
   "criar": [
     "criar#create",
@@ -102,6 +107,14 @@
   "entrar": [
     "entrar#enter",
     "entrar#start"
+  ],
+  "entretanto": [
+    "entretanto#however",
+    "entretanto#meanwhile"
+  ],
+  "esperar": [
+    "esperar#hope",
+    "esperar#wait"
   ],
   "fazer": [
     "fazer#have-done",
@@ -166,6 +179,10 @@
     "muito#many",
     "muito#very"
   ],
+  "nos": [
+    "nos#in-the",
+    "nos#us"
+  ],
   "o": [
     "o#him",
     "o#that-which",
@@ -195,6 +212,7 @@
     "passar#spend"
   ],
   "pegar": [
+    "pegar#appeal-to",
     "pegar#catch-on",
     "pegar#stick",
     "pegar#take-up"
