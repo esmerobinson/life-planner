@@ -209,6 +209,23 @@ export function tokenize(md: string, where: string): Token[] {
 
 export const countWords = (tokens: Token[]) => tokens.filter((t) => /[\p{L}\p{N}]/u.test(t[0])).length;
 
+/**
+ * A phrase key may occur more than once in a paragraph (Dom Casmurro ... Dom Casmurro), but each run must be
+ * separated from the last run of the same key by at least one word outside the phrase. Two runs with only
+ * spaces or punctuation between them are one phrase marked in two halves. Returns the offending keys.
+ */
+export function splitPhrases(tokens: Token[]): string[] {
+  const bad: string[] = [];
+  const wordSince = new Map<string, boolean>(); // phrase key -> a word outside it was seen since its last run
+  tokens.forEach((t, j) => {
+    const ph = t[2] ?? null;
+    if (ph && tokens[j - 1]?.[2] !== ph && wordSince.get(ph) === false) bad.push(ph);
+    if (ph) wordSince.set(ph, false);
+    if (/[\p{L}\p{N}]/u.test(t[0])) for (const k of wordSince.keys()) if (k !== ph) wordSince.set(k, true);
+  });
+  return bad;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Chapter source
 // ---------------------------------------------------------------------------------------------
@@ -350,6 +367,7 @@ export function buildContent(inp: Inputs): { outputs: Outputs; errors: string[] 
         errors.push(`${at}: text differs from book.txt at character ${k}: "${plain.slice(k, k + 30)}" vs "${want.slice(k, k + 30)}"`);
       }
       if (/\bTODO\b|\?\?\?/.test(p.en)) errors.push(`${at}: English still says TODO`);
+      for (const k of splitPhrases(tokens)) errors.push(`${at}: phrase ${k} is split in two with no word between the halves`);
       for (const [text, entry, phrase, why] of tokens) {
         for (const k of [entry, phrase]) {
           if (!k) continue;

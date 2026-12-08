@@ -69,6 +69,7 @@
   "fazer": [
     "fazer#have-done",
     "fazer#make",
+    "fazer#make-do",
     "fazer#turn"
   ],
   "ficar": [
@@ -99,7 +100,7 @@
   ],
   "ir": [
     "ir#go",
-    "ir#was-going-to"
+    "ir#going-to"
   ],
   "lembrar": [
     "lembrar#occur-to",

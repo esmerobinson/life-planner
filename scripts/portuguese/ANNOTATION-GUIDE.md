@@ -36,6 +36,7 @@ How to annotate a chapter of *Dom Casmurro* (1899) for the Portuguese reader in 
 - **`word{key}`:** the word's entry. No space between the word and `{`. `fi-la{fazer#have-done}` marks the whole hyphenated word.
 - **`word{key|why-id}`:** a verb with its why. Every verb needs one; only verbs get one.
 - **`[[phrase text|key]]`:** a turn of phrase. Everything inside, spaces and punctuation included, belongs to the phrase. A phrase must start and end on whole words.
+- **The same phrase twice in a paragraph:** fine (*Dom Casmurro … Dom Casmurro*), as long as at least one word outside the phrase stands between the two. Two halves of one phrase with only spaces or punctuation between them fail the build: mark it once.
 - **A word inside a phrase:** can also carry its own entry: `[[vá{ir#go|vá} lá|vá-lá#phrase]]`. Only do this when the word needs teaching on its own.
 - **Punctuation, spaces and dashes:** written as plain text. The build splits them off by itself.
 - **Every word gets a key.** Common words (o, de, que…) too: they are tappable, just not underlined. The validator fails on any word without an entry or a phrase.

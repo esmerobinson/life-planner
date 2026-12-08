@@ -15,6 +15,7 @@ import {
   parseChapterSource,
   readBook,
   roman,
+  splitPhrases,
   tokenize,
   WHY_SHAPE,
   type Inputs,
@@ -159,6 +160,13 @@ describe("build: book.txt and markup", () => {
     ["a key that is not lemma#sense", "Ela{ela} vive."],
   ])("rejects %s", (_name, md) => {
     expect(() => tokenize(md, "t")).toThrow();
+  });
+
+  it("lets a phrase repeat in a paragraph only with a word between the runs", () => {
+    expect(splitPhrases(tokenize("[[Dom Casmurro|dc#phrase]], disse; [[Dom Casmurro|dc#phrase]].", "t"))).toEqual([]);
+    expect(splitPhrases(tokenize("[[Dom|dc#phrase]] [[Casmurro|dc#phrase]].", "t"))).toEqual(["dc#phrase"]);
+    expect(splitPhrases(tokenize("[[Dom|dc#phrase]], [[Casmurro|dc#phrase]].", "t"))).toEqual(["dc#phrase"]);
+    expect(splitPhrases(tokenize("[[a b|x#phrase]] [[c d|y#phrase]] [[a b|x#phrase]]", "t"))).toEqual([]);
   });
 });
 
@@ -397,15 +405,11 @@ describe("content: every key, why and grammar point resolves", () => {
   it("a phrase is one unbroken run of tokens", () => {
     for (const c of chapters)
       for (const p of c.paragraphs) {
-        const seen = new Set<string>();
+        expect(splitPhrases(p.tokens), `ch ${c.n}: phrase split in two (a repeat needs a word between the runs)`).toEqual([]);
         p.tokens.forEach((t, j) => {
           const ph = t[2];
           const starts = ph && p.tokens[j - 1]?.[2] !== ph;
           const ends = ph && p.tokens[j + 1]?.[2] !== ph;
-          if (starts) {
-            expect(seen.has(ph), `ch ${c.n}: ${ph} split in two (fine only if it really occurs twice)`).toBe(false);
-            seen.add(ph);
-          }
           if (starts || ends) expect(isWord(t[0]), `ch ${c.n}: ${ph} starts and ends on a word, not "${t[0]}"`).toBe(true);
         });
       }

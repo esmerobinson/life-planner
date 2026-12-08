@@ -161,7 +161,7 @@
     "gloss": "to finish · to end",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! For 'to have just done', see acabar de.",
+      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! Acabar de + infinitive = to have just done: acabei de chegar.",
       "ex": [
         ["Já acabei.","I've finished."],
         ["Acabou o café.","We're out of coffee."],
@@ -363,7 +363,7 @@
     "lemma": "agregado",
     "gloss": "agregado (a family dependant)",
     "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
-    "note": "Today 'agregado' is a family member by marriage or a hanger-on: 'o namorado dela é o agregado da casa'."
+    "note": "Still used for someone who lives with a family without being part of it: 'o namorado dela virou agregado da casa'."
   },
   "aguentar#bear": {
     "key": "aguentar#bear",
@@ -683,18 +683,10 @@
   "ao-pé-de#phrase": {
     "key": "ao-pé-de#phrase",
     "kind": "phrase",
-    "lemma": "ao pé de",
-    "gloss": "next to · at the foot of",
-    "info": "Literally 'at the foot of': close beside.",
-    "note": "Today: 'do lado de' or 'perto de'. 'Ao pé da letra' (literally) is still common."
-  },
-  "ao-pé#phrase": {
-    "key": "ao-pé#phrase",
-    "kind": "phrase",
-    "lemma": "ao pé",
-    "gloss": "next door · close by",
-    "info": "A casa ao pé = the house next door. With 'de': ao pé de mim = next to me.",
-    "note": "Today: 'a casa do lado' or 'a casa vizinha'."
+    "lemma": "ao pé (de)",
+    "gloss": "next to · close by · next door",
+    "info": "Literally 'at the foot (of)': close beside. Ao pé de mim = next to me. A casa ao pé = the house next door.",
+    "note": "Today: 'do lado (de)', 'perto (de)', 'a casa vizinha'. 'Ao pé da letra' (literally) is still common."
   },
   "ao#to-the": {
     "key": "ao#to-the",
