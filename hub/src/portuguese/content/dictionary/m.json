@@ -308,6 +308,13 @@
     "gloss": "myself · himself · this very one",
     "info": "After a pronoun, mesmo stresses it: eu mesmo = I myself; ele mesmo = he himself. 'Vai este mesmo' = this very one will do."
   },
+  "metafísica#metaphysics": {
+    "key": "metafísica#metaphysics",
+    "kind": "word",
+    "lemma": "metafísica",
+    "gloss": "metaphysics",
+    "info": "The branch of philosophy about the nature of reality; loosely, abstract, high-flown theorising."
+  },
   "meter#put": {
     "key": "meter#put",
     "kind": "verb",

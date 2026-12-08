@@ -298,6 +298,13 @@
     "lemma": "filosofia",
     "gloss": "philosophy"
   },
+  "filósofo#philosopher": {
+    "key": "filósofo#philosopher",
+    "kind": "word",
+    "lemma": "filósofo",
+    "gloss": "philosopher",
+    "info": "A philosopher; feminine filósofa."
+  },
   "fim#aim": {
     "key": "fim#aim",
     "kind": "word",

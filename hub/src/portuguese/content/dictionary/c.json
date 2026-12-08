@@ -184,6 +184,20 @@
     "lemma": "cansativo",
     "gloss": "tiring · tiresome"
   },
+  "cantar#sing": {
+    "key": "cantar#sing",
+    "kind": "verb",
+    "lemma": "cantar",
+    "gloss": "to sing",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To sing. In Brazilian slang, cantar alguém = to chat someone up.",
+      "ex": [
+        ["Ela canta muito bem.","She sings really well."],
+        ["Ele tentou me cantar na festa.","He tried to chat me up at the party."]
+      ]
+    }
+  },
   "cantarolar#hum": {
     "key": "cantarolar#hum",
     "kind": "verb",
@@ -287,6 +301,20 @@
         ["Eles se casaram em maio.","They got married in May."],
         ["Ela é casada com um francês.","She's married to a Frenchman."],
         ["Casou com a namorada de infância.","He married his childhood sweetheart."]
+      ]
+    }
+  },
+  "casar#match": {
+    "key": "casar#match",
+    "kind": "verb",
+    "lemma": "casar (casar-se com / a)",
+    "gloss": "to match · to go well with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Of things: to fit together, go well: as cores casam bem (the colours go well together). Of people: to marry.",
+      "ex": [
+        ["Essas cores casam bem.","These colours go well together."],
+        ["O vinho casa com o prato.","The wine goes with the dish."]
       ]
     }
   },

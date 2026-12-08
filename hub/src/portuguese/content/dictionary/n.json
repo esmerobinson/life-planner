@@ -52,6 +52,20 @@
     "info": "Havendo = gerúndio of haver (there being); as = them (the ideas). 'There being none of them': when he had no ideas.",
     "note": "Today: 'quando não tinha ideias'."
   },
+  "não-há-dúvida#phrase": {
+    "key": "não-há-dúvida#phrase",
+    "kind": "phrase",
+    "lemma": "não há dúvida",
+    "gloss": "there is no doubt",
+    "info": "There's no doubt (that). In speech also: sem dúvida, com certeza."
+  },
+  "não-só#phrase": {
+    "key": "não-só#phrase",
+    "kind": "phrase",
+    "lemma": "não só… mas (também)",
+    "gloss": "not only… but (also)",
+    "info": "Não só pela verossimilhança, mas porque… = not only for its plausibility, but because…"
+  },
   "não#not": {
     "key": "não#not",
     "kind": "common",

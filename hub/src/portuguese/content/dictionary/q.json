@@ -58,6 +58,22 @@
     "lemma": "quatro",
     "gloss": "four"
   },
+  "quatuor#quartet": {
+    "key": "quatuor#quartet",
+    "kind": "word",
+    "lemma": "quatuor",
+    "gloss": "quartet",
+    "info": "A piece for four voices or players (from Latin / French quatuor).",
+    "modern": {
+      "line": "Cantei um dueto terníssimo, depois um trio, depois um quarteto…",
+      "how": "A group or piece of four is a quarteto today: quarteto de cordas (string quartet).",
+      "ex": [
+        ["Ela toca num quarteto de cordas.","She plays in a string quartet."],
+        ["Os Beatles eram um quarteto.","The Beatles were a foursome."]
+      ],
+      "left": "Quatuor survives only as a learned musical term."
+    }
+  },
   "que#than": {
     "key": "que#than",
     "kind": "common",

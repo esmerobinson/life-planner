@@ -532,6 +532,20 @@
       ]
     }
   },
+  "adiantar#get-ahead": {
+    "key": "adiantar#get-ahead",
+    "kind": "verb",
+    "lemma": "adiantar (adiantar-se)",
+    "gloss": "to get ahead · to bring forward",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To move forward in time or get ahead: adiantar o relógio, adiantar o trabalho. Não adianta = it's no use.",
+      "ex": [
+        ["Não adianta chorar.","It's no use crying."],
+        ["Vou adiantar o trabalho hoje.","I'm going to get ahead with the work today."]
+      ]
+    }
+  },
   "admitir#admit": {
     "key": "admitir#admit",
     "kind": "verb",
