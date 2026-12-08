@@ -205,17 +205,18 @@
       ]
     }
   },
-  "ir#was-going-to": {
-    "key": "ir#was-going-to",
+  "ir#going-to": {
+    "key": "ir#going-to",
     "kind": "verb",
-    "lemma": "ir (imperfeito + infinitive)",
-    "gloss": "to be about to · was going to",
+    "lemma": "ir + infinitive",
+    "gloss": "to be going to · (ia) was about to",
     "verb": {
-      "form": "Irregular: imperfect ia, ia, íamos, iam.",
-      "use": "Ia + infinitive = was going to, was about to: ia entrar = I was about to go in. Very common today: eu ia te ligar = I was going to call you.",
+      "form": "Irregular: vou, vais (tu), vai, vamos, vão; imperfeito ia, ia, íamos, iam. The second verb stays in the infinitive.",
+      "use": "Ir + infinitive = the everyday future: vou jantar = I'm going to have dinner, I'll have dinner. In the imperfeito, ia + infinitive = was going to, was about to: ia entrar = I was about to go in. Much more common in speech than the one-word future (jantarei).",
       "ex": [
-        ["Eu ia te ligar agora!","I was just about to call you!"],
-        ["Ia sair quando começou a chover.","I was about to go out when it started raining."]
+        ["Vou jantar com você domingo.","I'll have dinner with you on Sunday."],
+        ["Você vai entender.","You'll understand."],
+        ["Eu ia te ligar agora!","I was just about to call you!"]
       ]
     }
   },

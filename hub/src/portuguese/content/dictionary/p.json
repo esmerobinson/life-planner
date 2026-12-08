@@ -51,8 +51,8 @@
     "key": "papel#paper",
     "kind": "word",
     "lemma": "papel",
-    "gloss": "paper · role",
-    "info": "Papel = paper. 'Ter grande papel' = to play a big role."
+    "gloss": "paper",
+    "info": "Papel = paper. Os papéis = papers, documents."
   },
   "papel#role": {
     "key": "papel#role",
@@ -623,7 +623,7 @@
     "lemma": "posto que",
     "gloss": "though · although",
     "info": "In 1899 and in good writing, posto que = although.",
-    "note": "Today: 'embora' or 'apesar de'. Careful: many Brazilians now use 'posto que' for 'because', which grammars count as a mistake."
+    "note": "Today: 'embora'. Many Brazilians, especially in legal writing, now use 'posto que' for 'because'; traditional grammars call that a mistake."
   },
   "pouco#little": {
     "key": "pouco#little",

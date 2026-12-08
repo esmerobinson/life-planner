@@ -7,7 +7,7 @@
   "paragraphs": [
     {
       "tokens": [
-        ["Ia","ir#was-going-to",null,"ia"],
+        ["Ia","ir#going-to",null,"ia"],
         [" ",null],
         ["entrar","entrar#enter",null,"entrar"],
         [" ",null],
@@ -298,9 +298,9 @@
         [" ",null],
         ["casa","casa#house"],
         [" ",null],
-        ["ao",null,"ao-pé#phrase"],
-        [" ",null,"ao-pé#phrase"],
-        ["pé",null,"ao-pé#phrase"],
+        ["ao",null,"ao-pé-de#phrase"],
+        [" ",null,"ao-pé-de#phrase"],
+        ["pé",null,"ao-pé-de#phrase"],
         [", ",null],
         ["a","a#the"],
         [" ",null],
@@ -502,7 +502,7 @@
         [" ",null],
         ["pai","pai#father"],
         [" ",null],
-        ["faz",null,"fazer-que#phrase"],
+        ["faz","fazer#make","fazer-que#phrase","faz-que"],
         [" ",null,"fazer-que#phrase"],
         ["que",null,"fazer-que#phrase"],
         [" ",null],
@@ -527,14 +527,7 @@
         ["maneira",null,"de-maneira-que#phrase"],
         [", ",null,"de-maneira-que#phrase"],
         ["que",null,"de-maneira-que#phrase"],
-        ["...",null]
-      ],
-      "en": "\"It's a way of speaking. Whispering secrets, always together. Bentinho hardly ever leaves the place. The girl is a scatterbrain; her father pretends not to see; he'd be only too glad if things turned out in such a way that…\"",
-      "page": 8,
-      "words": 36
-    },
-    {
-      "tokens": [
+        ["... ",null],
         ["Compreendo","compreender#understand",null,"compreendo"],
         [" ",null],
         ["o","o#the"],
@@ -569,12 +562,12 @@
         [" ",null],
         ["alma","alma#soul"],
         [" ",null],
-        ["candida","cândido#innocent"],
+        ["cândida","cândido#innocent"],
         ["...",null]
       ],
-      "en": "\"I understand your gesture; you don't believe in such scheming, you think everyone has an innocent soul…\"",
+      "en": "\"It's a way of speaking. Whispering secrets, always together. Bentinho hardly ever leaves the place. The girl is a scatterbrain; her father pretends not to see; he'd be only too glad if things turned out in such a way that… I understand your gesture; you don't believe in such scheming, you think everyone has an innocent soul…\"",
       "page": 8,
-      "words": 18
+      "words": 54
     },
     {
       "tokens": [
@@ -607,7 +600,7 @@
         [" ",null],
         ["que","que#that"],
         [" ",null],
-        ["faça","fazer#have-done",null,"faça"],
+        ["faça","fazer#make-do",null,"faça"],
         [" ",null],
         ["desconfiar","desconfiar#suspect",null,"desconfiar"],
         [". ",null],
@@ -746,7 +739,7 @@
         [" ",null],
         ["vulgar","vulgar#plain-speech"],
         [", ",null],
-        ["queria",null,"querer-dizer#phrase"],
+        ["queria","querer#want","querer-dizer#phrase","queria-dizer"],
         [" ",null,"querer-dizer#phrase"],
         ["dizer",null,"querer-dizer#phrase"],
         [": \"",null],
@@ -808,7 +801,7 @@
     {
       "tokens": [
         ["--",null],
-        ["Pode",null,"pode-ser#phrase"],
+        ["Pode","poder#can","pode-ser#phrase","pode-ser"],
         [" ",null,"pode-ser#phrase"],
         ["ser",null,"pode-ser#phrase"],
         [", ",null],
@@ -868,7 +861,7 @@
         [" ",null],
         ["mãe","mãe#mother"],
         ["; ",null],
-        ["vou","ir#go",null,"vou-tratar"],
+        ["vou","ir#going-to",null,"vou-tratar"],
         [" ",null],
         ["tratar","tratar#see-to",null,"tratar"],
         [" ",null],
@@ -1152,7 +1145,7 @@
         [". ",null],
         ["Mas","mas#but"],
         [", ",null],
-        ["olhe",null,"olhe-cá#phrase"],
+        ["olhe","olhar#look","olhe-cá#phrase","olhe-cá"],
         [" ",null,"olhe-cá#phrase"],
         ["cá",null,"olhe-cá#phrase"],
         [", ",null],
@@ -1374,7 +1367,7 @@
         [" ",null],
         ["e","e#and"],
         [" ",null],
-        ["foi",null,"ir-ter-com#phrase"],
+        ["foi","ir#go","ir-ter-com#phrase","foi-ter"],
         [" ",null,"ir-ter-com#phrase"],
         ["ter",null,"ir-ter-com#phrase"],
         [" ",null,"ir-ter-com#phrase"],
@@ -1507,12 +1500,17 @@
         ["amaríssimo","amargo#bitter"],
         ["... \"",null]
       ],
-      "en": "My mother blew her nose without answering. Cousin Justina, I believe, got up and went over to her. A deep silence followed, during which I was on the point of going into the room, but another, greater force, another emotion… I couldn't hear the words Uncle Cosme began to say. Cousin Justina was pleading: \"Cousin Glória! Cousin Glória!\" José Dias was apologizing: \"If I had known, I would not have spoken, but I spoke out of veneration, out of esteem, out of affection, to fulfil a bitter duty, a most bitter duty…\"",
+      "en": "My mother blew her nose without answering. Cousin Justina, I believe, got up and went over to her. A deep silence followed, during which I was on the point of going into the room, but another, greater force, another emotion… I couldn't hear the words Uncle Cosme began to say. Cousin Justina kept urging her: \"Cousin Glória! Cousin Glória!\" José Dias was apologizing: \"If I had known, I would not have spoken, but I spoke out of veneration, out of esteem, out of affection, to fulfil a bitter duty, a most bitter duty…\"",
       "page": 10,
       "words": 78
     }
   ],
   "why": {
+    "faz-que": "Presente, 3rd person singular, of fazer: 'faz que não vê' = pretends not to see. Fazer que + verb = to make as if, to pretend.",
+    "queria-dizer": "Imperfeito, 3rd person singular, of querer: 'queria dizer' = meant: what the gesture meant.",
+    "pode-ser": "Presente, 3rd person singular, of poder: 'pode ser' = maybe, it may be so.",
+    "olhe-cá": "Imperativo, 3rd person singular (você form), of olhar: 'olhe cá' = look here, now listen. It borrows the presente do subjuntivo form; in speech 'olha só'.",
+    "foi-ter": "Pretérito perfeito, 3rd person singular, of ir: 'went (over to her)'. Ir, not ser: she moved towards someone.",
     "ia": "Imperfeito, eu, of ir, + infinitive: 'I was about to go in'. Ia + infinitive = was going to, was about to, an action that hadn't happened yet.",
     "entrar": "Infinitive, after 'ia': the second verb stays in its base form.",
     "ouvi": "Pretérito perfeito, eu, of ouvir: one event that interrupts: 'when I heard'.",
@@ -1520,7 +1518,7 @@
     "escondi-me": "Pretérito perfeito, eu, reflexive (esconder-se), + me: 'I hid (myself)'. The next event in the chain.",
     "era-casa": "Imperfeito, 3rd person singular, of ser: the subject is 'a casa'. Background: describing the setting.",
     "é-remoto": "Presente, 3rd person singular, of ser: the subject is 'o ano'; it is remote now, as he writes.",
-    "hei-de-trocar": "Presente, eu, of haver, + de + infinitive: 'I will not change', said with determination. See the haver de card.",
+    "hei-de-trocar": "Presente, eu, of haver, + de + infinitive: 'I will not change', said with determination. Haver de + infinitive is a strong future: I refuse to change them.",
     "trocar": "Infinitive, after 'hei de': the verb that haver de makes future.",
     "agradar": "Infinitive, after 'para': 'to please'. After para the verb stays in the infinitive.",
     "amam": "Presente, 3rd person plural ('they'), of amar: the subject is 'as pessoas'. A general truth about such people.",
@@ -1545,7 +1543,7 @@
     "parece-bonito": "Presente, 3rd person singular, of parecer: 'it doesn't seem right to me'. The subject is the 'que' clause that follows.",
     "ande": "Presente do subjuntivo, 3rd person singular, of andar: after 'não me parece bonito que' (an opinion, a disapproval), the verb goes into the subjunctive. The subject is Bentinho.",
     "é-a-dificuldade": "Presente, 3rd person singular, of ser: 'esta é a dificuldade' = this is the difficulty.",
-    "pegam": "Presente, 3rd person plural ('they'), of pegar: after 'se'. With 'se', 1899 Portuguese could use the plain present for a real possibility: 'if they take up courting'.",
+    "pegam": "Presente, 3rd person plural ('they'), of pegar: after 'se', for a real possibility: 'if they take up courting'. Careful writing today prefers the future subjunctive (se eles começarem a namorar); speech also says 'se eles começam'.",
     "terá": "Futuro, 3rd person singular, of ter: 'you will have (a lot of fighting to do)'. Said to Dona Glória (a senhora).",
     "lutar": "Infinitive, after 'muito que': ter (muito) que + infinitive = to have (a lot) to do.",
     "separá-los": "Infinitive + pronoun os (them = the two children), after 'para': 'to separate them'. separar + os → separá-los.",
@@ -1559,7 +1557,7 @@
     "crê": "Presente, 3rd person singular, of crer: 'you don't believe in', said to Dona Glória (a senhora).",
     "parece-lhe": "Presente, 3rd person singular, of parecer, + lhe (to you): 'it seems to you that…'.",
     "têm": "Presente, 3rd person plural ('they'), of ter: the subject is 'todos', everyone. The circumflex in têm marks the plural (tem = has).",
-    "tenho-visto": "Presente, eu, of ter, + past participle: 'I've been seeing, I've seen (again and again)'. See the ter + participle card.",
+    "tenho-visto": "Presente, eu, of ter, + past participle: 'I've been seeing, I've seen (again and again)'. Presente of ter + participle = something repeated up to now.",
     "visto": "Past participle of ver, after 'tenho': ver has an irregular participle, visto.",
     "brincando": "Gerúndio (-ndo = '-ing') of brincar: 'the children playing', what they were doing.",
     "vi": "Pretérito perfeito, eu, of ver: 'I've never seen anything'. With nunca, the pretérito perfeito sums up the whole past.",
@@ -1567,9 +1565,9 @@
     "desconfiar": "Infinitive, after 'faça': fazer + infinitive = to make (someone) suspect.",
     "basta": "Presente, 3rd person singular, of bastar: the subject is 'a idade', after the verb: 'their age is enough'.",
     "tem-quinze": "Presente, 3rd person singular, of ter: age uses ter in Portuguese: 'he's barely fifteen' = he barely has fifteen years.",
-    "fez": "Pretérito perfeito, 3rd person singular, of fazer: 'she turned fourteen'. Fazer + age = to turn.",
+    "fez": "Pretérito perfeito, 3rd person singular, of fazer: 'she turned fourteen'. Fazer + age = to turn. 'À semana passada' (1899) = last week; today 'na semana passada'.",
     "são-criançolas": "Presente, 3rd person plural ('they'), of ser: the subject is the two children.",
-    "esqueça": "Presente do subjuntivo, 3rd person singular, of esquecer, with se and não: a polite negative command to José Dias, 'don't forget'.",
+    "esqueça": "Imperativo, 3rd person singular (você form), of esquecer, with se and não: 'don't forget', to José Dias. A negative polite command borrows the presente do subjuntivo form (não se esqueça).",
     "foram-criados": "Pretérito perfeito, 3rd person plural ('they'), of ser: ser + past participle = the passive, 'they were brought up'.",
     "criados": "Past participle, masculine plural, of criar: agrees with the two children. With ser it makes the passive.",
     "perdeu": "Pretérito perfeito, 3rd person singular, of perder: the subject is 'a família Pádua'. One past event, the flood.",
@@ -1654,7 +1652,7 @@
     "ouvir": "Infinitive, after 'pude': poder + infinitive.",
     "entrou": "Pretérito perfeito, 3rd person singular, of entrar: 'began (to say)'. Entrar a + infinitive = to start doing.",
     "dizer-palavras": "Infinitive, after 'entrou a': the words he began to say.",
-    "exortava": "Imperfeito, 3rd person singular, of exortar: 'was pleading', again and again. The imperfeito for an action going on in the background.",
+    "exortava": "Imperfeito, 3rd person singular, of exortar: 'was urging (her)', again and again. The imperfeito for an action going on in the background.",
     "desculpava-se": "Imperfeito, 3rd person singular, reflexive (desculpar-se): 'was apologizing', going on at the same time.",
     "soubesse": "Imperfeito do subjuntivo, eu, of saber: after 'se', for an imagined past: 'if I had known'. Soubesse is irregular.",
     "teria": "Futuro do pretérito (conditional), eu, of ter, + past participle: 'I would have (spoken)'. The other half of the 'if' sentence.",
@@ -1675,7 +1673,7 @@
       "id": "ter-participle",
       "here": [
         ["tenho visto os pequenos brincando","tenho visto as crianças brincando","Again and again, up to now."],
-        ["tem-se ganho o principal","o principal já está ganho","Has been gained (with se)."]
+        ["tem-se ganho o principal","o principal já está ganho","A finished result (1899 use), not a repeat."]
       ]
     },
     {

@@ -103,6 +103,20 @@
       ]
     }
   },
+  "fazer#make-do": {
+    "key": "fazer#make-do",
+    "kind": "verb",
+    "lemma": "fazer + infinitive (make someone do)",
+    "gloss": "to make (someone) do",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez; subjunctive faça; conditional faria. The second verb stays in the infinitive.",
+      "use": "Fazer + infinitive = to make someone do something, to cause it: fazer rir (make laugh), fazer pensar (make you think), fazer crer (make someone believe). Different from 'fazer construir' (to have something built by someone else).",
+      "ex": [
+        ["Ele me fez rir.","He made me laugh."],
+        ["Isso faz pensar.","That makes you think."]
+      ]
+    }
+  },
   "fazer#turn": {
     "key": "fazer#turn",
     "kind": "verb",

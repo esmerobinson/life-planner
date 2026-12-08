@@ -180,7 +180,7 @@
     "kind": "word",
     "lemma": "tomara",
     "gloss": "if only · I hope",
-    "info": "An old form of tomar used as a wish. 'Tomara ele que…' = he'd love it if…, he'd be only too glad if…",
+    "info": "The -ra (mais-que-perfeito) form of tomar, frozen as a wish word. 'Tomara ele que…' = he'd love it if…, he'd be only too glad if…",
     "note": "Very much alive: 'Tomara que…' + subjunctive = I hope that… Tomara que chova! = I hope it rains!",
     "modern": {
       "line": "…ele bem que queria que as coisas acontecessem de um jeito que…",
@@ -282,7 +282,7 @@
     "kind": "common",
     "lemma": "tu",
     "gloss": "you (informal)",
-    "info": "The informal 'you'. The book uses it to talk to the reader or to a friend, with its own verb forms: tu vais, tu incitas. See the grammar card on tu and vós."
+    "info": "The informal 'you'. The book uses it to talk to the reader or to a friend, with its own verb forms: tu vais, tu incitas."
   },
   "tudo#everything": {
     "key": "tudo#everything",

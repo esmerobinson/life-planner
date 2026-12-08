@@ -355,7 +355,7 @@
     "key": "descompor#lose-composure",
     "kind": "verb",
     "lemma": "descompor (descompor-se)",
-    "gloss": "to lose your composure · to let yourself go",
+    "gloss": "to let yourself go · to lose your composure",
     "verb": {
       "form": "Irregular, like pôr: descomponho, descompõe; imperfect descompunha; past descompus.",
       "use": "Descompor-se = to lose your composure, go to pieces. Descompor alguém = to tell someone off. Literary; today 'perder a compostura', 'se soltar'.",
@@ -551,13 +551,13 @@
     "key": "dispensar#excuse",
     "kind": "verb",
     "lemma": "dispensar",
-    "gloss": "to excuse (from) · to do without · to let go",
+    "gloss": "to excuse (from) · to let off",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Dispensar alguém de algo = to excuse someone from: não o dispenso do teatro = I won't let you off the theatre. Also to do without (dispenso a ajuda) and to dismiss (an employee).",
+      "use": "Dispensar alguém de algo = to excuse someone from something, to let them off: não o dispenso do teatro = I won't let you off the theatre. Also to dismiss (an employee).",
       "ex": [
         ["O professor dispensou a turma mais cedo.","The teacher let the class go early."],
-        ["Dispenso comentários.","I can do without the comments."]
+        ["Me dispensaram do plantão.","They let me off the shift."]
       ]
     }
   },
@@ -657,6 +657,13 @@
     "gloss": "two",
     "info": "Dois for masculine nouns, duas for feminine: dois anos, duas semanas. The book also uses the old form 'dous'.",
     "note": "'Dous' is an old form; today always 'dois'."
+  },
+  "dom-casmurro#phrase": {
+    "key": "dom-casmurro#phrase",
+    "kind": "phrase",
+    "lemma": "Dom Casmurro",
+    "gloss": "Dom Casmurro: the narrator's nickname ('Lord Sulky')",
+    "info": "The nickname the neighbours and friends give the narrator: Dom, the title of nobles, said in irony, + casmurro, a quiet man withdrawn into himself. It becomes the book's title."
   },
   "dom#dom": {
     "key": "dom#dom",

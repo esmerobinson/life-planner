@@ -1762,7 +1762,7 @@
     "kind": "common",
     "lemma": "tu",
     "gloss": "you (informal)",
-    "info": "The informal 'you'. The book uses it to talk to the reader or to a friend, with its own verb forms: tu vais, tu incitas. See the grammar card on tu and vós."
+    "info": "The informal 'you'. The book uses it to talk to the reader or to a friend, with its own verb forms: tu vais, tu incitas."
   },
   "vos#you-all": {
     "kind": "common",
@@ -2214,7 +2214,7 @@
     "kind": "word",
     "lemma": "ligeiro",
     "gloss": "light · swift",
-    "note": "In Brazil today 'ligeiro' mostly means quick (e.g. 'um lanche ligeiro', a quick snack)."
+    "note": "Ele é ligeiro = he's quick / sharp; vai ligeiro! = be quick!"
   },
   "poeta#poet": {
     "kind": "word",
@@ -2264,8 +2264,8 @@
   "papel#paper": {
     "kind": "word",
     "lemma": "papel",
-    "gloss": "paper · role",
-    "info": "Papel = paper. 'Ter grande papel' = to play a big role."
+    "gloss": "paper",
+    "info": "Papel = paper. Os papéis = papers, documents."
   },
   "reminiscência#memory": {
     "kind": "word",
@@ -3918,10 +3918,10 @@
   },
   "ao-pé-de#phrase": {
     "kind": "phrase",
-    "lemma": "ao pé de",
-    "gloss": "next to · at the foot of",
-    "info": "Literally 'at the foot of': close beside.",
-    "note": "Today: 'do lado de' or 'perto de'. 'Ao pé da letra' (literally) is still common."
+    "lemma": "ao pé (de)",
+    "gloss": "next to · close by · next door",
+    "info": "Literally 'at the foot (of)': close beside. Ao pé de mim = next to me. A casa ao pé = the house next door.",
+    "note": "Today: 'do lado (de)', 'perto (de)', 'a casa vizinha'. 'Ao pé da letra' (literally) is still common."
   },
   "pode-ser-que#phrase": {
     "kind": "phrase",
@@ -4215,7 +4215,7 @@
     "gloss": "to finish · to end",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! For 'to have just done', see acabar de.",
+      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! Acabar de + infinitive = to have just done: acabei de chegar.",
       "ex": [
         [
           "Já acabei.",
@@ -4518,18 +4518,18 @@
   "dispensar#excuse": {
     "kind": "verb",
     "lemma": "dispensar",
-    "gloss": "to excuse (from) · to do without · to let go",
+    "gloss": "to excuse (from) · to let off",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Dispensar alguém de algo = to excuse someone from: não o dispenso do teatro = I won't let you off the theatre. Also to do without (dispenso a ajuda) and to dismiss (an employee).",
+      "use": "Dispensar alguém de algo = to excuse someone from something, to let them off: não o dispenso do teatro = I won't let you off the theatre. Also to dismiss (an employee).",
       "ex": [
         [
           "O professor dispensou a turma mais cedo.",
           "The teacher let the class go early."
         ],
         [
-          "Dispenso comentários.",
-          "I can do without the comments."
+          "Me dispensaram do plantão.",
+          "They let me off the shift."
         ]
       ]
     }
@@ -4631,7 +4631,7 @@
     "kind": "common",
     "lemma": "haver de",
     "gloss": "will · shall · must",
-    "info": "The 'de' of haver de + infinitive: hei de trocar = I will (I'm determined to) change. See the haver de grammar card."
+    "info": "The 'de' of haver de + infinitive: hei de trocar = I will (I'm determined to) change."
   },
   "nosso#our": {
     "kind": "common",
@@ -4881,7 +4881,7 @@
     "kind": "word",
     "lemma": "tomara",
     "gloss": "if only · I hope",
-    "info": "An old form of tomar used as a wish. 'Tomara ele que…' = he'd love it if…, he'd be only too glad if…",
+    "info": "The -ra (mais-que-perfeito) form of tomar, frozen as a wish word. 'Tomara ele que…' = he'd love it if…, he'd be only too glad if…",
     "note": "Very much alive: 'Tomara que…' + subjunctive = I hope that… Tomara que chova! = I hope it rains!",
     "modern": {
       "line": "…ele bem que queria que as coisas acontecessem de um jeito que…",
@@ -5256,13 +5256,6 @@
     "info": "Não deu por mim = he didn't notice me.",
     "note": "Today: 'não me notou' or 'não me viu'. 'Dar por falta de' (to notice something is missing) is still used."
   },
-  "ao-pé#phrase": {
-    "kind": "phrase",
-    "lemma": "ao pé",
-    "gloss": "next door · close by",
-    "info": "A casa ao pé = the house next door. With 'de': ao pé de mim = next to me.",
-    "note": "Today: 'a casa do lado' or 'a casa vizinha'."
-  },
   "estar-para#phrase": {
     "kind": "phrase",
     "lemma": "estar para",
@@ -5348,7 +5341,7 @@
   "como-a-cara-dele#phrase": {
     "kind": "phrase",
     "lemma": "como a cara dele",
-    "gloss": "as (badly as) you'd expect from him · his own way",
+    "gloss": "badly, no better than his face (an insult)",
     "info": "An insult: 'he governed like his face', no better than he looked. 'Cara' = face; 'é a cara dele' still means 'that's so like him'.",
     "note": "Today: 'governou porcamente' (badly) or 'do jeito dele'."
   },
@@ -5397,25 +5390,6 @@
     "lemma": "o qual / a qual",
     "gloss": "which",
     "info": "Durante o qual = during which. Formal, used after prepositions; speech prefers 'que': durante o que."
-  },
-  "ir#was-going-to": {
-    "kind": "verb",
-    "lemma": "ir (imperfeito + infinitive)",
-    "gloss": "to be about to · was going to",
-    "verb": {
-      "form": "Irregular: imperfect ia, ia, íamos, iam.",
-      "use": "Ia + infinitive = was going to, was about to: ia entrar = I was about to go in. Very common today: eu ia te ligar = I was going to call you.",
-      "ex": [
-        [
-          "Eu ia te ligar agora!",
-          "I was just about to call you!"
-        ],
-        [
-          "Ia sair quando começou a chover.",
-          "I was about to go out when it started raining."
-        ]
-      ]
-    }
   },
   "entrar#enter": {
     "kind": "verb",
@@ -6281,7 +6255,7 @@
   "exortar#urge": {
     "kind": "verb",
     "lemma": "exortar",
-    "gloss": "to urge · to plead",
+    "gloss": "to urge · to exhort",
     "verb": {
       "form": "Regular -ar verb.",
       "use": "Exortar = to urge, exhort. Formal; in speech 'pedir', 'insistir'.",
@@ -7058,7 +7032,7 @@
     "lemma": "agregado",
     "gloss": "agregado (a family dependant)",
     "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
-    "note": "Today 'agregado' is a family member by marriage or a hanger-on: 'o namorado dela é o agregado da casa'."
+    "note": "Still used for someone who lives with a family without being part of it: 'o namorado dela virou agregado da casa'."
   },
   "fazenda#estate": {
     "kind": "word",
@@ -7566,7 +7540,7 @@
     "lemma": "posto que",
     "gloss": "though · although",
     "info": "In 1899 and in good writing, posto que = although.",
-    "note": "Today: 'embora' or 'apesar de'. Careful: many Brazilians now use 'posto que' for 'because', which grammars count as a mistake."
+    "note": "Today: 'embora'. Many Brazilians, especially in legal writing, now use 'posto que' for 'because'; traditional grammars call that a mistake."
   },
   "de-atropelo#phrase": {
     "kind": "phrase",
@@ -7602,7 +7576,7 @@
   "descompor#lose-composure": {
     "kind": "verb",
     "lemma": "descompor (descompor-se)",
-    "gloss": "to lose your composure · to let yourself go",
+    "gloss": "to let yourself go · to lose your composure",
     "verb": {
       "form": "Irregular, like pôr: descomponho, descompõe; imperfect descompunha; past descompus.",
       "use": "Descompor-se = to lose your composure, go to pieces. Descompor alguém = to tell someone off. Literary; today 'perder a compostura', 'se soltar'.",
@@ -8589,5 +8563,53 @@
     "lemma": "remuneração",
     "gloss": "payment · pay",
     "info": "Formal: payment for work. Everyday: pagamento, salário."
+  },
+  "ir#going-to": {
+    "kind": "verb",
+    "lemma": "ir + infinitive",
+    "gloss": "to be going to · (ia) was about to",
+    "verb": {
+      "form": "Irregular: vou, vais (tu), vai, vamos, vão; imperfeito ia, ia, íamos, iam. The second verb stays in the infinitive.",
+      "use": "Ir + infinitive = the everyday future: vou jantar = I'm going to have dinner, I'll have dinner. In the imperfeito, ia + infinitive = was going to, was about to: ia entrar = I was about to go in. Much more common in speech than the one-word future (jantarei).",
+      "ex": [
+        [
+          "Vou jantar com você domingo.",
+          "I'll have dinner with you on Sunday."
+        ],
+        [
+          "Você vai entender.",
+          "You'll understand."
+        ],
+        [
+          "Eu ia te ligar agora!",
+          "I was just about to call you!"
+        ]
+      ]
+    }
+  },
+  "fazer#make-do": {
+    "kind": "verb",
+    "lemma": "fazer + infinitive (make someone do)",
+    "gloss": "to make (someone) do",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez; subjunctive faça; conditional faria. The second verb stays in the infinitive.",
+      "use": "Fazer + infinitive = to make someone do something, to cause it: fazer rir (make laugh), fazer pensar (make you think), fazer crer (make someone believe). Different from 'fazer construir' (to have something built by someone else).",
+      "ex": [
+        [
+          "Ele me fez rir.",
+          "He made me laugh."
+        ],
+        [
+          "Isso faz pensar.",
+          "That makes you think."
+        ]
+      ]
+    }
+  },
+  "dom-casmurro#phrase": {
+    "kind": "phrase",
+    "lemma": "Dom Casmurro",
+    "gloss": "Dom Casmurro: the narrator's nickname ('Lord Sulky')",
+    "info": "The nickname the neighbours and friends give the narrator: Dom, the title of nobles, said in irony, + casmurro, a quiet man withdrawn into himself. It becomes the book's title."
   }
 }
