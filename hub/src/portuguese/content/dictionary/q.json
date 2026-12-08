@@ -80,6 +80,27 @@
     "info": "In a question or exclamation: Que dificuldade? = What difficulty? Que é isso? = What's this?",
     "note": "Today Brazilians usually say 'o que': O que você acha? O que é isso?"
   },
+  "quê#what": {
+    "key": "quê#what",
+    "kind": "word",
+    "lemma": "quê",
+    "gloss": "what",
+    "info": "Que takes an accent when it stands alone or ends a sentence: o quê? (what?), por quê? (why?). Here alone, as an exclamation: 'What…?'"
+  },
+  "queimar#burn": {
+    "key": "queimar#burn",
+    "kind": "verb",
+    "lemma": "queimar",
+    "gloss": "to burn",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To burn; queimar-se = to burn yourself, get sunburnt.",
+      "ex": [
+        ["Queimei a mão no fogão.","I burned my hand on the stove."],
+        ["A lâmpada queimou.","The bulb blew."]
+      ]
+    }
+  },
   "queixar#complain": {
     "key": "queixar#complain",
     "kind": "verb",
@@ -106,6 +127,13 @@
     "lemma": "querer dizer",
     "gloss": "to mean",
     "info": "Literally 'to want to say'. O que quer dizer isso? = What does that mean? Very common today."
+  },
+  "querer-saber-de#phrase": {
+    "key": "querer-saber-de#phrase",
+    "kind": "phrase",
+    "lemma": "não querer saber de",
+    "gloss": "to want nothing to do with",
+    "info": "Não quero saber de… = I won't hear of…, I want nothing to do with. Very common today: não quero saber de desculpa!"
   },
   "querer#love": {
     "key": "querer#love",

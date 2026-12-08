@@ -5,6 +5,22 @@
     "lemma": "mãe",
     "gloss": "mother"
   },
+  "maestro#composer": {
+    "key": "maestro#composer",
+    "kind": "word",
+    "lemma": "maestro",
+    "gloss": "composer · master of music",
+    "info": "In the book: a composer, a master musician (from Italian). 'De muito futuro' = with a great future.",
+    "modern": {
+      "line": "A música é de Satanás, jovem compositor de muito futuro.",
+      "how": "In Brazil today a maestro is the conductor of an orchestra; a composer is a compositor.",
+      "ex": [
+        ["O maestro levantou a batuta.","The conductor raised his baton."],
+        ["Tom Jobim foi um grande compositor.","Tom Jobim was a great composer."]
+      ],
+      "left": "Maestro is also a title of respect for great musicians: o maestro Tom Jobim."
+    }
+  },
   "magro#thin": {
     "key": "magro#thin",
     "kind": "word",
@@ -68,6 +84,13 @@
     "gloss": "hardly · barely",
     "info": "Mal + verb or number = hardly, barely: mal tem quinze anos = he's barely fifteen. Mal cheguei, ele saiu = I'd hardly arrived when he left."
   },
+  "mal#harm": {
+    "key": "mal#harm",
+    "kind": "word",
+    "lemma": "mal (noun)",
+    "gloss": "harm · a bad thing · evil",
+    "info": "As a noun: an evil, a harm, a mistake. O bem e o mal = good and evil. Foi um mal = it was a bad thing. Não faz mal = never mind."
+  },
   "mamãe#mummy": {
     "key": "mamãe#mummy",
     "kind": "word",
@@ -111,12 +134,33 @@
     "gloss": "manual · handbook",
     "info": "Here a handbook of homeopathy, the guide that homeopaths travelled with."
   },
+  "manuscrito#manuscript": {
+    "key": "manuscrito#manuscript",
+    "kind": "word",
+    "lemma": "manuscrito",
+    "gloss": "manuscript",
+    "info": "A handwritten document; an author's text before printing."
+  },
   "mão#hand": {
     "key": "mão#hand",
     "kind": "word",
     "lemma": "mão",
     "gloss": "hand",
     "info": "Plural mãos. Many phrases: à mão (by hand, handy), de mãos dadas (hand in hand), mão de obra (labour)."
+  },
+  "mar#sea": {
+    "key": "mar#sea",
+    "kind": "word",
+    "lemma": "mar",
+    "gloss": "sea",
+    "info": "The sea. Viagem de mar = sea voyage. Frente para o mar = facing the sea."
+  },
+  "marcolini#marcolini": {
+    "key": "marcolini#marcolini",
+    "kind": "name",
+    "lemma": "Marcolini",
+    "gloss": "Marcolini",
+    "info": "The old Italian tenor, the narrator's friend."
   },
   "maria-da-glória-fernandes-santiago#phrase": {
     "key": "maria-da-glória-fernandes-santiago#phrase",
@@ -137,6 +181,13 @@
     "kind": "common",
     "lemma": "mas",
     "gloss": "but"
+  },
+  "massa#mass": {
+    "key": "massa#mass",
+    "kind": "word",
+    "lemma": "massa",
+    "gloss": "mass · (massas corais) massed choirs",
+    "info": "A mass of people or things; also dough and pasta. In Brazilian slang, massa! = cool, great (especially in the Northeast)."
   },
   "massinissa#massinissa": {
     "key": "massinissa#massinissa",
@@ -303,6 +354,13 @@
     "gloss": "my · mine",
     "info": "Changes with the thing owned: meu livro, minha mãe, meus amigos, minhas amigas. 'O meu…' (with the article) is normal in writing and in much of Brazil."
   },
+  "miguel#michael": {
+    "key": "miguel#michael",
+    "kind": "name",
+    "lemma": "Miguel",
+    "gloss": "Michael (the archangel)",
+    "info": "The archangel Michael; also a common Brazilian name."
+  },
   "mim#me": {
     "key": "mim#me",
     "kind": "common",
@@ -331,12 +389,26 @@
     "gloss": "minute",
     "info": "Um minuto! = Just a minute!"
   },
+  "misericórdia#mercy": {
+    "key": "misericórdia#mercy",
+    "kind": "word",
+    "lemma": "misericórdia",
+    "gloss": "mercy",
+    "info": "Mercy, compassion. The Santa Casa de Misericórdia hospitals are named after it."
+  },
   "missa#mass": {
     "key": "missa#mass",
     "kind": "word",
     "lemma": "missa",
     "gloss": "mass (church service)",
     "info": "Dizer missa = to say mass (what a priest does)."
+  },
+  "místico#mystical": {
+    "key": "místico#mystical",
+    "kind": "word",
+    "lemma": "místico",
+    "gloss": "mystical",
+    "info": "Mystical, spiritual; also a mystic."
   },
   "miúdo#tiny": {
     "key": "miúdo#tiny",
@@ -499,6 +571,13 @@
       ]
     }
   },
+  "motivo#motif": {
+    "key": "motivo#motif",
+    "kind": "word",
+    "lemma": "motivo",
+    "gloss": "motif · theme",
+    "info": "In music or art: a recurring theme. Everyday: reason, motive (por que motivo?)."
+  },
   "motivo#reason": {
     "key": "motivo#reason",
     "kind": "word",
@@ -539,6 +618,13 @@
     "gloss": "very · a lot",
     "info": "Before an adjective or after a verb it never changes: muito bonitos (very pretty), estudou muito (he studied a lot)."
   },
+  "mulheres-patuscas-de-windsor#phrase": {
+    "key": "mulheres-patuscas-de-windsor#phrase",
+    "kind": "phrase",
+    "lemma": "As Mulheres Patuscas de Windsor",
+    "gloss": "The Merry Wives of Windsor",
+    "info": "Shakespeare's comedy The Merry Wives of Windsor. Patusco = jolly, fond of fun (an old word). Brazilian editions today usually call it 'As Alegres Comadres de Windsor'."
+  },
   "mundo#world": {
     "key": "mundo#world",
     "kind": "word",
@@ -559,5 +645,19 @@
         ["Fala baixinho, o bebê está dormindo.","Speak quietly, the baby is asleep (everyday)."]
       ]
     }
+  },
+  "música#music": {
+    "key": "música#music",
+    "kind": "word",
+    "lemma": "música",
+    "gloss": "music · song",
+    "info": "Music; also a song: qual é a sua música favorita?"
+  },
+  "músico#musician": {
+    "key": "músico#musician",
+    "kind": "word",
+    "lemma": "músico",
+    "gloss": "musician · composer",
+    "info": "A musician. Here: the composer of the score."
   }
 }

@@ -20,6 +20,20 @@
     "lemma": "sabor",
     "gloss": "flavour"
   },
+  "sacrificar#sacrifice": {
+    "key": "sacrificar#sacrifice",
+    "kind": "verb",
+    "lemma": "sacrificar",
+    "gloss": "to sacrifice",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (sacrifiquei).",
+      "use": "To sacrifice; also to put down an animal.",
+      "ex": [
+        ["Ela sacrificou tudo pelos filhos.","She sacrificed everything for her children."],
+        ["Não quero sacrificar meu fim de semana.","I don't want to give up my weekend."]
+      ]
+    }
+  },
   "sair#leave": {
     "key": "sair#leave",
     "kind": "verb",
@@ -62,12 +76,33 @@
     "gloss": "except · safe",
     "info": "Salvo = except (formal): salvo engano = unless I'm mistaken. Also 'safe': são e salvo = safe and sound."
   },
+  "santiago#santiago": {
+    "key": "santiago#santiago",
+    "kind": "name",
+    "lemma": "Santiago",
+    "gloss": "Santiago",
+    "info": "The narrator's surname: Bento Santiago."
+  },
   "sapato#shoe": {
     "key": "sapato#shoe",
     "kind": "word",
     "lemma": "sapato",
     "gloss": "shoe",
     "info": "A shoe. Sapato raso = a flat shoe."
+  },
+  "satanás#satan": {
+    "key": "satanás#satan",
+    "kind": "name",
+    "lemma": "Satanás",
+    "gloss": "Satan",
+    "info": "The devil. Also Satã. In the tenor's story, a young composer thrown out of heaven's conservatory."
+  },
+  "satanista#satanist": {
+    "key": "satanista#satanist",
+    "kind": "word",
+    "lemma": "satanista",
+    "gloss": "Satanist · Satan's supporter",
+    "info": "Here: a partisan of Satan, the composer, in the argument over the opera."
   },
   "satisfazer#satisfy": {
     "key": "satisfazer#satisfy",
@@ -160,6 +195,13 @@
     "info": "A small, flat riding saddle.",
     "note": "Today 'selim' is a bicycle or motorbike seat; a horse's saddle is 'sela'."
   },
+  "sem-mais-nada#phrase": {
+    "key": "sem-mais-nada#phrase",
+    "kind": "phrase",
+    "lemma": "sem mais nada",
+    "gloss": "with nothing more · and that's that",
+    "info": "With nothing else happening: it would have ended there. Assim, sem mais nem menos = just like that, out of the blue."
+  },
   "sem-que#phrase": {
     "key": "sem-que#phrase",
     "kind": "phrase",
@@ -192,6 +234,13 @@
     "lemma": "seminário",
     "gloss": "seminary (school for priests) · seminar",
     "info": "A school where boys and young men trained to be Catholic priests."
+  },
+  "sempre-que#phrase": {
+    "key": "sempre-que#phrase",
+    "kind": "phrase",
+    "lemma": "sempre que",
+    "gloss": "whenever · every time",
+    "info": "Sempre que + verb = every time that: sempre que chove, alago a rua. For the future it takes the subjunctive: sempre que puder (whenever you can)."
   },
   "sempre#always": {
     "key": "sempre#always",
@@ -344,6 +393,13 @@
     "gloss": "sexual",
     "info": "As in English. Plural sexuais."
   },
+  "shakespeare#shakespeare": {
+    "key": "shakespeare#shakespeare",
+    "kind": "name",
+    "lemma": "Shakespeare",
+    "gloss": "Shakespeare",
+    "info": "William Shakespeare (1564–1616), the English playwright."
+  },
   "si#himself": {
     "key": "si#himself",
     "kind": "common",
@@ -420,6 +476,13 @@
     "gloss": "dream",
     "info": "A dream. Also a doughnut filled with cream, sold in Brazilian bakeries."
   },
+  "soprano#soprano": {
+    "key": "soprano#soprano",
+    "kind": "word",
+    "lemma": "soprano",
+    "gloss": "soprano",
+    "info": "The highest female voice. Here 'o soprano' (masculine), the voice part; today people also say 'a soprano' for the singer."
+  },
   "sorrir#smile": {
     "key": "sorrir#smile",
     "kind": "verb",
@@ -476,6 +539,13 @@
       ]
     }
   },
+  "sublime#sublime": {
+    "key": "sublime#sublime",
+    "kind": "word",
+    "lemma": "sublime",
+    "gloss": "sublime · lofty",
+    "info": "Noble, exalted, of the highest beauty."
+  },
   "suceder#happen": {
     "key": "suceder#happen",
     "kind": "verb",
@@ -491,12 +561,33 @@
       ]
     }
   },
+  "suficiente#sufficient": {
+    "key": "suficiente#sufficient",
+    "kind": "word",
+    "lemma": "suficiente",
+    "gloss": "sufficient · enough",
+    "info": "Enough: dinheiro suficiente."
+  },
   "superlativo#superlative": {
     "key": "superlativo#superlative",
     "kind": "word",
     "lemma": "superlativo",
     "gloss": "superlative",
     "info": "A word for the highest degree: gravíssimo (extremely serious), amaríssimo (most bitter)."
+  },
+  "suplicar#plead": {
+    "key": "suplicar#plead",
+    "kind": "verb",
+    "lemma": "suplicar",
+    "gloss": "to plead · to beg",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (supliquei).",
+      "use": "To beg earnestly. In speech: implorar, pedir pelo amor de Deus.",
+      "ex": [
+        ["Ela suplicou que ele ficasse.","She begged him to stay."],
+        ["Suplico perdão.","I beg forgiveness."]
+      ]
+    }
   },
   "supor#suppose": {
     "key": "supor#suppose",

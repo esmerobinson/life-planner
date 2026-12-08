@@ -110,3 +110,15 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `alguma-vez#phrase` † | *Alguma vez* = sometimes (old) vs ever (today). | Not checked in a dictionary; usage note from the text and current usage. |
 | `a-gente#phrase` † | *A gente* + 3rd person singular = everyday Brazilian 'we'. | Castilho 2010; Bagno 2012 (pronome *a gente*), as for `fomos-ir-ser`. |
 | `guapo#dashing`, `moléstia#illness`, `de-sociedade#phrase` † | *Guapo* rare in Brazil; *moléstia* formal / Northeastern exclamation; *fazer um bolão* for a shared lottery ticket. | Not checked; current usage. |
+| `cálice#glass` | *Cálix* = "o mesmo que cálice"; *cálice* = small stemmed glass. | Priberam Dicionário, *cálix*. |
+| `cálice#glass` note † | Chico Buarque's song *Cálice* (1973) plays on *cale-se*. | Not checked; general knowledge. |
+| `maestro#composer` | *Maestro*: 1. person who conducts an orchestra, band or choir (= regente); 2. composer of music. | Priberam Dicionário, *maestro*. |
+| `aborrecível#tiresome` | *Aborrecível*: "que causa aborrecimento". | Priberam Dicionário, *aborrecível*. |
+| `posto#although` | *Posto que*: "ainda que, bem que; embora"; also "expressão que indica causa" (= dado que, visto que). | Priberam Dicionário, *posto* (locuções). |
+| `expulsar#expel` | *Expulsar*: particípio abundante (expulsado / expulso). | Priberam Dicionário, *expulsar*. |
+| `retorquir#retort` | *Retorquir* = replicar, objetar; retrucar. | Priberam Dicionário, *retorquir*. |
+| `comprimário#supporting-singer` | *Comprimário*: (teat.) the non-principal parts or artists in opera; cites this very sentence of *Dom Casmurro*; cf. Italian *comprimario*. | Aulete Digital, *comprimário*. |
+| `mulheres-patuscas-de-windsor#phrase` | *Patusco* = fond of merrymaking, jolly, playful. | Aulete Digital, *patusco*. The modern Brazilian title *As Alegres Comadres de Windsor* †: not checked. |
+| `chamado#called` | "Muitos são os chamados, poucos os escolhidos" = Matthew 22:14. | General knowledge †; not re-checked. |
+| `past-unreal-if` card † | *Se tivesse…, tinha…* in speech for *teria*. | Not checked in a grammar; current usage. |
+| `aliás#moreover`, `estribilho#refrain`, `recreio#amusement`, `emendar#correct` † | Modern senses (by the way; refrão; school break; emendar um feriado). | Not checked; current usage. |

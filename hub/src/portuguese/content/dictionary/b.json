@@ -1,10 +1,38 @@
 {
+  "babilônia#babylon": {
+    "key": "babilônia#babylon",
+    "kind": "name",
+    "lemma": "Babilônia",
+    "gloss": "Babylon",
+    "info": "The ancient city; also a byword for luxury or chaos. Portugal spells it Babilónia."
+  },
+  "bailado#ballet": {
+    "key": "bailado#ballet",
+    "kind": "word",
+    "lemma": "bailado",
+    "gloss": "ballet · dance",
+    "info": "A dance number or ballet. Today: balé (Brazil), or dança."
+  },
+  "bailarino#dancer": {
+    "key": "bailarino#dancer",
+    "kind": "word",
+    "lemma": "bailarino",
+    "gloss": "dancer · ballet dancer",
+    "info": "A dancer, especially a ballet dancer; feminine bailarina."
+  },
   "bairro#neighbourhood": {
     "key": "bairro#neighbourhood",
     "kind": "word",
     "lemma": "bairro",
     "gloss": "neighbourhood · district",
     "info": "Aqui do bairro = from round here, a local."
+  },
+  "baixo#bass": {
+    "key": "baixo#bass",
+    "kind": "word",
+    "lemma": "baixo",
+    "gloss": "bass (voice) · low · short",
+    "info": "In music: the lowest male voice, or a bass guitar. Everyday: low, short (ele é baixo = he's short), quiet (fala baixo = speak quietly)."
   },
   "bandó#bandeau": {
     "key": "bandó#bandeau",
@@ -18,6 +46,13 @@
     "kind": "word",
     "lemma": "barba",
     "gloss": "beard"
+  },
+  "barítono#baritone": {
+    "key": "barítono#baritone",
+    "kind": "word",
+    "lemma": "barítono",
+    "gloss": "baritone",
+    "info": "The male voice between tenor and bass."
   },
   "bastante#quite-a-few": {
     "key": "bastante#quite-a-few",
@@ -49,6 +84,34 @@
         ["Basta apertar o botão.","All you have to do is press the button."]
       ]
     }
+  },
+  "batalha#battle": {
+    "key": "batalha#battle",
+    "kind": "word",
+    "lemma": "batalha",
+    "gloss": "battle · struggle",
+    "info": "A battle; also a daily struggle: a batalha do dia a dia."
+  },
+  "beber#drink": {
+    "key": "beber#drink",
+    "kind": "verb",
+    "lemma": "beber",
+    "gloss": "to drink",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To drink; on its own, often to drink alcohol: ele bebe muito. Brazilians also say tomar for drinks: tomar um café.",
+      "ex": [
+        ["Quer beber alguma coisa?","Do you want something to drink?"],
+        ["Ele não bebe.","He doesn't drink (alcohol)."]
+      ]
+    }
+  },
+  "beleza#beauty": {
+    "key": "beleza#beauty",
+    "kind": "word",
+    "lemma": "beleza",
+    "gloss": "beauty",
+    "info": "Beauty. In Brazil, beleza! = great, OK, cool; beleza? = all right?"
   },
   "bem-amado#beloved": {
     "key": "bem-amado#beloved",
@@ -109,6 +172,13 @@
     "lemma": "bico",
     "gloss": "beak"
   },
+  "bigode#moustache": {
+    "key": "bigode#moustache",
+    "kind": "word",
+    "lemma": "bigode",
+    "gloss": "moustache",
+    "info": "A moustache; the plural bigodes can mean one moustache with two sides, as here."
+  },
   "bilhete#note": {
     "key": "bilhete#note",
     "kind": "word",
@@ -121,6 +191,13 @@
     "kind": "word",
     "lemma": "bispo",
     "gloss": "bishop"
+  },
+  "boca#mouth": {
+    "key": "boca#mouth",
+    "kind": "word",
+    "lemma": "boca",
+    "gloss": "mouth",
+    "info": "Mouth. Boca de forno = oven door; de boca aberta = open-mouthed, astonished."
   },
   "boceta#box": {
     "key": "boceta#box",
@@ -164,6 +241,20 @@
     "info": "A box of medicines; also an old word for a pharmacy.",
     "note": "Today: 'farmácia', 'kit de remédios'."
   },
+  "bradar#cry-out": {
+    "key": "bradar#cry-out",
+    "kind": "verb",
+    "lemma": "bradar",
+    "gloss": "to cry out · to shout",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To shout, cry out loudly. A literary word; in speech people say gritar.",
+      "ex": [
+        ["O povo bradava por justiça.","The people cried out for justice."],
+        ["'Basta!', bradou ele.","'Enough!' he shouted."]
+      ]
+    }
+  },
   "branco#white": {
     "key": "branco#white",
     "kind": "word",
@@ -181,6 +272,13 @@
     "kind": "word",
     "lemma": "brasileiro",
     "gloss": "Brazilian"
+  },
+  "breve#brief": {
+    "key": "breve#brief",
+    "kind": "word",
+    "lemma": "breve",
+    "gloss": "brief · short",
+    "info": "Short. Em breve = soon (em breve nos cinemas = coming soon)."
   },
   "brincar#play": {
     "key": "brincar#play",

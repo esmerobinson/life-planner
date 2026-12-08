@@ -33,6 +33,13 @@
     "gloss": "of that (one)",
     "info": "'daquela outra' = of that other one (the old house)."
   },
+  "daqueles#of-those": {
+    "key": "daqueles#of-those",
+    "kind": "common",
+    "lemma": "daqueles (= de + aqueles)",
+    "gloss": "of those",
+    "info": "De + aqueles: of those, from those. Also daquele, daquela, daquelas."
+  },
   "daqui#from-here": {
     "key": "daqui#from-here",
     "kind": "common",
@@ -184,6 +191,13 @@
     "gloss": "in partnership · jointly",
     "info": "Bought or owned together, shared: um bilhete comprado de sociedade = a ticket bought in partnership, so the prize is shared.",
     "note": "Today people say 'fazer um bolão' (to club together on a lottery ticket)."
+  },
+  "de-todo#phrase": {
+    "key": "de-todo#phrase",
+    "kind": "phrase",
+    "lemma": "de todo",
+    "gloss": "fully · entirely · (with não) not quite",
+    "info": "Completely; with não, not entirely: não está de todo errado = it's not entirely wrong."
   },
   "de-vista-e-de-chapéu#phrase": {
     "key": "de-vista-e-de-chapéu#phrase",
@@ -384,6 +398,20 @@
     "gloss": "of him · his",
     "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
   },
+  "demolir#demolish": {
+    "key": "demolir#demolish",
+    "kind": "verb",
+    "lemma": "demolir",
+    "gloss": "to demolish · to knock down",
+    "verb": {
+      "form": "-ir verb: demole, demolem; pretérito demoliu.",
+      "use": "To knock down a building.",
+      "ex": [
+        ["Vão demolir o prédio antigo.","They're going to knock down the old building."],
+        ["A casa foi demolida.","The house was demolished."]
+      ]
+    }
+  },
   "dente#tooth": {
     "key": "dente#tooth",
     "kind": "word",
@@ -431,6 +459,20 @@
       ]
     }
   },
+  "desaprender#unlearn": {
+    "key": "desaprender#unlearn",
+    "kind": "verb",
+    "lemma": "desaprender",
+    "gloss": "to unlearn · to forget (what you learned)",
+    "verb": {
+      "form": "Regular -er verb: des- + aprender.",
+      "use": "To forget how to do something you once learned.",
+      "ex": [
+        ["Desaprendi a nadar.","I've forgotten how to swim."],
+        ["Não se desaprende a andar de bicicleta.","You don't forget how to ride a bike."]
+      ]
+    }
+  },
   "descanso#rest": {
     "key": "descanso#rest",
     "kind": "word",
@@ -445,6 +487,20 @@
     "gloss": "descendant · descended",
     "info": "Descendente de = descended from: descendente de italianos (of Italian descent)."
   },
+  "descobrir#discover": {
+    "key": "descobrir#discover",
+    "kind": "verb",
+    "lemma": "descobrir",
+    "gloss": "to discover · to find out",
+    "verb": {
+      "form": "Irregular in the present eu form (descubro) and past participle (descoberto).",
+      "use": "To find out, discover; also to uncover. Descobri que… = I found out that…",
+      "ex": [
+        ["Descobri que ela mentiu.","I found out she lied."],
+        ["O segredo foi descoberto.","The secret was discovered."]
+      ]
+    }
+  },
   "descompor#lose-composure": {
     "key": "descompor#lose-composure",
     "kind": "verb",
@@ -458,6 +514,13 @@
         ["Ela se soltou na festa.","She let her hair down at the party (everyday)."]
       ]
     }
+  },
+  "desconcerto#discord": {
+    "key": "desconcerto#discord",
+    "kind": "word",
+    "lemma": "desconcerto",
+    "gloss": "discord · mismatch · disorder",
+    "info": "Lack of harmony, things that don't fit together; here also a pun on concerto. Rare today."
   },
   "desconfiar#suspect": {
     "key": "desconfiar#suspect",
@@ -613,6 +676,13 @@
     "lemma": "destino",
     "gloss": "destiny · fate · destination"
   },
+  "desuso#disuse": {
+    "key": "desuso#disuse",
+    "kind": "word",
+    "lemma": "desuso",
+    "gloss": "disuse · lack of use",
+    "info": "Cair em desuso = to fall out of use: essa palavra caiu em desuso."
+  },
   "deus#god": {
     "key": "deus#god",
     "kind": "name",
@@ -691,6 +761,13 @@
     "lemma": "diferente",
     "gloss": "different"
   },
+  "dificilmente#hardly": {
+    "key": "dificilmente#hardly",
+    "kind": "word",
+    "lemma": "dificilmente",
+    "gloss": "hardly · scarcely · with difficulty",
+    "info": "Hardly, unlikely to: dificilmente ele vem = he's unlikely to come."
+  },
   "dificuldade#difficulty": {
     "key": "dificuldade#difficulty",
     "kind": "word",
@@ -702,6 +779,20 @@
     "kind": "word",
     "lemma": "digno",
     "gloss": "worthy · decent · dignified"
+  },
+  "direita#right": {
+    "key": "direita#right",
+    "kind": "word",
+    "lemma": "direita",
+    "gloss": "right (side)",
+    "info": "The right-hand side: vire à direita = turn right. Also the political right."
+  },
+  "direito#right": {
+    "key": "direito#right",
+    "kind": "word",
+    "lemma": "direito",
+    "gloss": "right · law · (adj.) right, straight",
+    "info": "A right: direitos humanos. Direitos de autor / direitos autorais = royalties, copyright. Also law (estudar direito) and properly (faz direito!)."
   },
   "dispensar#do-without": {
     "key": "dispensar#do-without",
@@ -744,6 +835,20 @@
     "lemma": "distração",
     "gloss": "amusement · pastime · distraction"
   },
+  "distribuição#giving-out": {
+    "key": "distribuição#giving-out",
+    "kind": "word",
+    "lemma": "distribuição",
+    "gloss": "giving out · distribution",
+    "info": "Handing out: a distribuição dos prêmios = the prize-giving."
+  },
+  "diverso#different": {
+    "key": "diverso#different",
+    "kind": "word",
+    "lemma": "diverso",
+    "gloss": "different · various",
+    "info": "Before a noun, various (diversas vezes = several times); after or alone, different (diverso de = different from)."
+  },
   "divertir#amuse": {
     "key": "divertir#amuse",
     "kind": "verb",
@@ -772,6 +877,27 @@
       ]
     }
   },
+  "dividir#share": {
+    "key": "dividir#share",
+    "kind": "verb",
+    "lemma": "dividir",
+    "gloss": "to share · to divide · to split",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To share, split: dividir a conta (split the bill), dividir apartamento (share a flat).",
+      "ex": [
+        ["Vamos dividir a conta?","Shall we split the bill?"],
+        ["Divido apartamento com duas amigas.","I share a flat with two friends."]
+      ]
+    }
+  },
+  "divisão#division": {
+    "key": "divisão#division",
+    "kind": "word",
+    "lemma": "divisão",
+    "gloss": "division · sharing out",
+    "info": "Dividing up; also a division in sport, a room partition."
+  },
   "dizer#say": {
     "key": "dizer#say",
     "kind": "verb",
@@ -794,6 +920,13 @@
     "lemma": "do costume",
     "gloss": "usual · his usual",
     "info": "O passo do costume = his usual walk. Costume = habit, custom. Como de costume = as usual (still common)."
+  },
+  "dó#do-note": {
+    "key": "dó#do-note",
+    "kind": "word",
+    "lemma": "dó",
+    "gloss": "do · C (the note)",
+    "info": "The first note of the scale (do-re-mi). Brazil names notes dó, ré, mi, fá, sol, lá, si. Also pity: dar dó = to make you feel sorry."
   },
   "do#of-the": {
     "key": "do#of-the",
@@ -926,6 +1059,13 @@
     "gloss": "Doctor (title) · sir",
     "info": "In Brazil 'doutor' is a polite title for anyone with a degree, especially lawyers and doctors. Tio Cosme is a lawyer.",
     "note": "Still used, especially to lawyers and doctors, and sometimes ironically."
+  },
+  "drama#drama": {
+    "key": "drama#drama",
+    "kind": "word",
+    "lemma": "drama",
+    "gloss": "drama · play",
+    "info": "A play, the story on stage; also fuss: fazer drama = to make a fuss."
   },
   "durante#during": {
     "key": "durante#during",

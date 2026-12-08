@@ -1449,5 +1449,88 @@
         " in 'ia comendo' he is not 'going' anywhere: ir only shows the action going on."
       ]
     ]
+  },
+  "past-unreal-if": {
+    "id": "past-unreal-if",
+    "title": "Would have done, if… had done: teria feito, se tivesse feito",
+    "short": [
+      [
+        "teria + past participle",
+        " = would have (done)."
+      ],
+      [
+        "se + tivesse + past participle",
+        " = if (someone) had (done)."
+      ]
+    ],
+    "what": [
+      [
+        "One idea:",
+        " talking about a past that did not happen: what would have followed if something had gone differently."
+      ],
+      [
+        "Two halves:",
+        " the 'if' half uses the imperfeito do subjuntivo of ter (tivesse); the result half uses the futuro do pretérito of ter (teria)."
+      ]
+    ],
+    "build": {
+      "intro": "ter in two forms + past participle:",
+      "rows": [
+        [
+          "if-half: se + tivesse / tivéssemos / tivessem",
+          "se eu tivesse sabido = if I had known"
+        ],
+        [
+          "result-half: teria / teríamos / teriam",
+          "teria ido = would have gone"
+        ],
+        [
+          "in the book, haver for ter",
+          "se Deus não houvesse escrito = if God had not written"
+        ],
+        [
+          "the 'if' can stay unsaid",
+          "uma colaboração teria evitado = a collaboration would have avoided (if there had been one)"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Written Brazilian:",
+        " se eu tivesse sabido, teria ido."
+      ],
+      [
+        "Everyday speech:",
+        " the result half often uses the imperfeito instead: se eu tivesse sabido, tinha ido."
+      ],
+      [
+        "haver as the helper:",
+        " houvesse escrito, haver composto are formal or old; speech uses ter."
+      ]
+    ],
+    "ex": [
+      [
+        "Se eu tivesse sabido, teria ido.",
+        "If I had known, I would have gone."
+      ],
+      [
+        "Se você tivesse chegado antes, tinha visto.",
+        "If you'd got here earlier, you'd have seen it. (speech)"
+      ],
+      [
+        "Teria sido mais fácil de ônibus.",
+        "It would have been easier by bus."
+      ]
+    ],
+    "watch": [
+      [
+        "teria is not 'had':",
+        " teria feito = would have done; tinha feito = had done."
+      ],
+      [
+        "tivesse is not 'had' on its own:",
+        " it needs se (or another trigger) before it."
+      ]
+    ]
   }
 }

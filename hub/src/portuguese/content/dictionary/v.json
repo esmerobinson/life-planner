@@ -372,6 +372,13 @@
     "gloss": "you · to you (plural, vós)",
     "info": "The object form of vós, the old plural 'you': agradeço-vos = I thank you (all). Brazil has dropped vós; today: 'agradeço a vocês'."
   },
+  "vosso#your": {
+    "key": "vosso#your",
+    "kind": "word",
+    "lemma": "vosso",
+    "gloss": "your (vós)",
+    "info": "Your, belonging to vós: vossos pés = your feet. Gone from Brazilian speech; today seu or de vocês."
+  },
   "voz#voice": {
     "key": "voz#voice",
     "kind": "word",

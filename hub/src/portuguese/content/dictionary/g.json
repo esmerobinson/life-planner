@@ -1,4 +1,11 @@
 {
+  "gabriel#gabriel": {
+    "key": "gabriel#gabriel",
+    "kind": "name",
+    "lemma": "Gabriel",
+    "gloss": "Gabriel (the archangel)",
+    "info": "The archangel Gabriel; also a common name."
+  },
   "gamão#backgammon": {
     "key": "gamão#backgammon",
     "kind": "word",
@@ -34,6 +41,20 @@
       ]
     }
   },
+  "gênero#kind": {
+    "key": "gênero#kind",
+    "kind": "word",
+    "lemma": "gênero",
+    "gloss": "kind · sort · genre",
+    "info": "A kind or sort; a genre (gênero musical); grammatical gender; gender. Portugal spells it género."
+  },
+  "gênio#genius": {
+    "key": "gênio#genius",
+    "kind": "word",
+    "lemma": "gênio",
+    "gloss": "genius · nature · temper",
+    "info": "Genius (talent, or a gifted person); also temperament: ter mau gênio = to be bad-tempered. Here his nature, his gift. Portugal spells it génio."
+  },
   "gente#folk": {
     "key": "gente#folk",
     "kind": "word",
@@ -59,6 +80,13 @@
     "lemma": "Glória",
     "gloss": "Glória (D. Glória, the narrator's mother)",
     "info": "A first name meaning 'glory'."
+  },
+  "gole#sip": {
+    "key": "gole#sip",
+    "kind": "word",
+    "lemma": "gole",
+    "gloss": "sip · gulp · mouthful",
+    "info": "A mouthful of drink: um gole de água. Num gole só = in one gulp."
   },
   "gordo#fat": {
     "key": "gordo#fat",
@@ -109,6 +137,13 @@
         ["Pedro II governou por quase cinquenta anos.","Pedro II ruled for almost fifty years."]
       ]
     }
+  },
+  "graça#wit": {
+    "key": "graça#wit",
+    "kind": "word",
+    "lemma": "graça",
+    "gloss": "wit · humour · grace",
+    "info": "Ter graça = to be funny; sem graça = dull, or embarrassed. Also grace (graças a Deus) and de graça = free of charge."
   },
   "grande#great": {
     "key": "grande#great",
@@ -170,6 +205,13 @@
       ]
     }
   },
+  "grotesco#grotesque": {
+    "key": "grotesco#grotesque",
+    "kind": "word",
+    "lemma": "grotesco",
+    "gloss": "grotesque",
+    "info": "Absurd and ugly; o grotesco = the grotesque, comic distortion in art."
+  },
   "guapo#dashing": {
     "key": "guapo#dashing",
     "kind": "word",
@@ -212,5 +254,12 @@
         ["Quem vai dirigir?","Who's going to drive? (everyday)"]
       ]
     }
+  },
+  "guilhotina#guillotine": {
+    "key": "guilhotina#guillotine",
+    "kind": "word",
+    "lemma": "guilhotina",
+    "gloss": "guillotine",
+    "info": "The guillotine of the French Revolution."
   }
 }

@@ -13,6 +13,13 @@
     "info": "Written 'idéia' in the book (1899 spelling).",
     "note": "Spelled 'ideia' since 2009."
   },
+  "idoso#old": {
+    "key": "idoso#old",
+    "kind": "word",
+    "lemma": "idoso",
+    "gloss": "old · elderly",
+    "info": "Elderly; the polite word for old people today: os idosos (the elderly), fila para idosos. Here used playfully of a piece of music."
+  },
   "igreja#church": {
     "key": "igreja#church",
     "kind": "word",
@@ -38,6 +45,20 @@
     "gloss": "imagination · fancy",
     "info": "São imaginações = they're just fancies, things you've imagined."
   },
+  "imitar#imitate": {
+    "key": "imitar#imitate",
+    "kind": "verb",
+    "lemma": "imitar",
+    "gloss": "to imitate · to copy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To imitate someone or something; to do an impression of.",
+      "ex": [
+        ["Ele imita a voz do professor.","He does an impression of the teacher's voice."],
+        ["As crianças imitam os pais.","Children copy their parents."]
+      ]
+    }
+  },
   "imobilizar#hold-stiff": {
     "key": "imobilizar#hold-stiff",
     "kind": "verb",
@@ -58,6 +79,13 @@
     "lemma": "imoral",
     "gloss": "immoral",
     "info": "Plural imorais."
+  },
+  "imparcial#impartial": {
+    "key": "imparcial#impartial",
+    "kind": "word",
+    "lemma": "imparcial",
+    "gloss": "impartial · (os imparciais) neutral people",
+    "info": "Fair, neutral; plural imparciais, here as a noun: the impartial."
   },
   "impedir#prevent": {
     "key": "impedir#prevent",
@@ -94,6 +122,13 @@
         ["Você pode imprimir isso pra mim?","Can you print this for me?"]
       ]
     }
+  },
+  "impróprio#unbecoming": {
+    "key": "impróprio#unbecoming",
+    "kind": "word",
+    "lemma": "impróprio",
+    "gloss": "unbecoming · unfit · improper",
+    "info": "Not suited to, unworthy of: impróprio de = unbecoming to. Impróprio para menores = unsuitable for children; impróprio para banho = not safe for swimming (beach signs)."
   },
   "impulso#heave": {
     "key": "impulso#heave",
@@ -142,6 +177,34 @@
     "lemma": "índole",
     "gloss": "nature · character",
     "info": "Your natural character: uma pessoa de boa índole = a good-natured person."
+  },
+  "inferno#hell": {
+    "key": "inferno#hell",
+    "kind": "word",
+    "lemma": "inferno",
+    "gloss": "hell",
+    "info": "Hell. Vai pro inferno! = go to hell! Que inferno! = what a nightmare!"
+  },
+  "inglês#english": {
+    "key": "inglês#english",
+    "kind": "word",
+    "lemma": "inglês",
+    "gloss": "English",
+    "info": "English; feminine inglesa. Para inglês ver = for show (just to impress)."
+  },
+  "iniquidade#iniquity": {
+    "key": "iniquidade#iniquity",
+    "kind": "word",
+    "lemma": "iniquidade (1899: iniqüidade)",
+    "gloss": "iniquity · great injustice",
+    "info": "Great wickedness or injustice; formal. 1899 spelling iniqüidade, with the ü that marked a spoken u; dropped in 2009."
+  },
+  "injustiça#injustice": {
+    "key": "injustiça#injustice",
+    "kind": "word",
+    "lemma": "injustiça",
+    "gloss": "injustice",
+    "info": "Que injustiça! = how unfair!"
   },
   "inquieto#restless": {
     "key": "inquieto#restless",
@@ -207,6 +270,27 @@
       "ex": [
         ["Desculpa interromper.","Sorry to interrupt."],
         ["Ele interrompeu a leitura.","He broke off his reading."]
+      ]
+    }
+  },
+  "inútil#useless": {
+    "key": "inútil#useless",
+    "kind": "word",
+    "lemma": "inútil",
+    "gloss": "useless",
+    "info": "Useless, pointless; plural inúteis. Por inúteis = as useless."
+  },
+  "inventar#invent": {
+    "key": "inventar#invent",
+    "kind": "verb",
+    "lemma": "inventar",
+    "gloss": "to invent · to make up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To invent; also to make up (a story, an excuse): não inventa! = don't make things up / don't get any ideas!",
+      "ex": [
+        ["Quem inventou o avião?","Who invented the aeroplane?"],
+        ["Ele inventou uma desculpa.","He made up an excuse."]
       ]
     }
   },

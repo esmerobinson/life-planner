@@ -18,6 +18,10 @@
     "alcançar#grasp",
     "alcançar#manage"
   ],
+  "amigo": [
+    "amigo#friend",
+    "amigo#friendly"
+  ],
   "andar": [
     "andar#get-going",
     "andar#go-about"
@@ -34,6 +38,10 @@
     "as#the",
     "as#them"
   ],
+  "chegar": [
+    "chegar#arrive",
+    "chegar#go-so-far"
+  ],
   "como": [
     "como#as",
     "como#since"
@@ -43,6 +51,7 @@
     "contar#tell"
   ],
   "criar": [
+    "criar#create",
     "criar#grow-up",
     "criar#raise"
   ],
@@ -103,6 +112,7 @@
   "haver": [
     "haver#ago",
     "haver#for",
+    "haver#have",
     "haver#there-is",
     "haver#will"
   ],
@@ -128,12 +138,17 @@
   ],
   "mal": [
     "mal#badly",
-    "mal#hardly"
+    "mal#hardly",
+    "mal#harm"
   ],
   "mesmo": [
     "mesmo#really",
     "mesmo#same",
     "mesmo#self"
+  ],
+  "motivo": [
+    "motivo#motif",
+    "motivo#reason"
   ],
   "muito": [
     "muito#many",

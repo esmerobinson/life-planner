@@ -11273,5 +11273,2059 @@
     "lemma": "capítulo",
     "gloss": "chapter · episode",
     "info": "A chapter of a book; also an episode of a telenovela: o capítulo de hoje."
+  },
+  "desuso#disuse": {
+    "kind": "word",
+    "lemma": "desuso",
+    "gloss": "disuse · lack of use",
+    "info": "Cair em desuso = to fall out of use: essa palavra caiu em desuso."
+  },
+  "fazer-mal#phrase": {
+    "kind": "phrase",
+    "lemma": "fazer mal (a)",
+    "gloss": "to do harm · to be bad for",
+    "info": "Fazer mal = to be bad for you, to hurt: açúcar faz mal (sugar is bad for you). Não faz mal! = it doesn't matter, never mind."
+  },
+  "acrescentar#add": {
+    "kind": "verb",
+    "lemma": "acrescentar",
+    "gloss": "to add",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To add something to what was said or to a thing: acrescentou que… (he added that…). Acrescentar sal = to add salt.",
+      "ex": [
+        [
+          "Ela acrescentou que estava cansada.",
+          "She added that she was tired."
+        ],
+        [
+          "Acrescenta um pouco de sal.",
+          "Add a bit of salt."
+        ]
+      ]
+    }
+  },
+  "sempre-que#phrase": {
+    "kind": "phrase",
+    "lemma": "sempre que",
+    "gloss": "whenever · every time",
+    "info": "Sempre que + verb = every time that: sempre que chove, alago a rua. For the future it takes the subjunctive: sempre que puder (whenever you can)."
+  },
+  "companhia#company": {
+    "kind": "word",
+    "lemma": "companhia",
+    "gloss": "company · troupe",
+    "info": "A company of actors or singers; a business (companhia aérea = airline); someone's company: obrigada pela companhia."
+  },
+  "chegar#arrive": {
+    "kind": "verb",
+    "lemma": "chegar",
+    "gloss": "to arrive · to come",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (cheguei).",
+      "use": "To arrive: chegar a / em um lugar (Brazilians mostly say 'chegar em'). Chega! = that's enough!",
+      "ex": [
+        [
+          "Cheguei em casa tarde.",
+          "I got home late."
+        ],
+        [
+          "Chega! Não aguento mais.",
+          "Enough! I can't take any more."
+        ]
+      ]
+    }
+  },
+  "chegar#go-so-far": {
+    "kind": "verb",
+    "lemma": "chegar (chegar a)",
+    "gloss": "to go so far as (to)",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (cheguei).",
+      "use": "Chegar a + infinitive = to go so far as to, to even do: chegou a chorar (he even cried).",
+      "ex": [
+        [
+          "Ele chegou a pedir desculpas.",
+          "He even apologised."
+        ],
+        [
+          "Cheguei a pensar que você não vinha.",
+          "I actually started to think you weren't coming."
+        ]
+      ]
+    }
+  },
+  "chegar-a#go-so-far": {
+    "kind": "common",
+    "lemma": "chegar a + infinitive",
+    "gloss": "to go so far as to · to even (do)",
+    "info": "Chegar a + infinitive = to go as far as doing something: chegaram a dizer = they even said."
+  },
+  "empresário#impresario": {
+    "kind": "word",
+    "lemma": "empresário",
+    "gloss": "impresario · manager",
+    "info": "In the book: the manager of an opera company. Today: a businessman, or an artist's manager."
+  },
+  "expor#set-out": {
+    "kind": "verb",
+    "lemma": "expor",
+    "gloss": "to set out · to lay before · to explain",
+    "verb": {
+      "form": "Irregular, built on pôr: exponho, expõe; pretérito expus, expôs; imperfeito expunha.",
+      "use": "To lay out (facts, an argument) for someone; to exhibit (art); to expose (to risk): expor a ideia, expor quadros.",
+      "ex": [
+        [
+          "Ela expôs o problema ao chefe.",
+          "She laid out the problem for her boss."
+        ],
+        [
+          "Ele vai expor os quadros no museu.",
+          "He is going to exhibit his paintings at the museum."
+        ]
+      ]
+    }
+  },
+  "injustiça#injustice": {
+    "kind": "word",
+    "lemma": "injustiça",
+    "gloss": "injustice",
+    "info": "Que injustiça! = how unfair!"
+  },
+  "céu#heaven": {
+    "kind": "word",
+    "lemma": "céu",
+    "gloss": "heaven · sky",
+    "info": "The sky, and Heaven. Céu azul = blue sky. In the book, heaven as the home of God and the angels."
+  },
+  "cometer#commit": {
+    "kind": "verb",
+    "lemma": "cometer",
+    "gloss": "to commit · to make (a mistake)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To commit (a crime, an injustice) or make (a mistake): cometer um erro.",
+      "ex": [
+        [
+          "Todo mundo comete erros.",
+          "Everyone makes mistakes."
+        ],
+        [
+          "Ele cometeu um crime.",
+          "He committed a crime."
+        ]
+      ]
+    }
+  },
+  "bradar#cry-out": {
+    "kind": "verb",
+    "lemma": "bradar",
+    "gloss": "to cry out · to shout",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To shout, cry out loudly. A literary word; in speech people say gritar.",
+      "ex": [
+        [
+          "O povo bradava por justiça.",
+          "The people cried out for justice."
+        ],
+        [
+          "'Basta!', bradou ele.",
+          "'Enough!' he shouted."
+        ]
+      ]
+    }
+  },
+  "contra#against": {
+    "kind": "word",
+    "lemma": "contra",
+    "gloss": "against",
+    "info": "Against: contra a parede. Ser contra = to be against. Os prós e os contras = the pros and cons."
+  },
+  "iniquidade#iniquity": {
+    "kind": "word",
+    "lemma": "iniquidade (1899: iniqüidade)",
+    "gloss": "iniquity · great injustice",
+    "info": "Great wickedness or injustice; formal. 1899 spelling iniqüidade, with the ü that marked a spoken u; dropped in 2009."
+  },
+  "bigode#moustache": {
+    "kind": "word",
+    "lemma": "bigode",
+    "gloss": "moustache",
+    "info": "A moustache; the plural bigodes can mean one moustache with two sides, as here."
+  },
+  "cortejar#court": {
+    "kind": "verb",
+    "lemma": "cortejar",
+    "gloss": "to court · to woo",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To court someone, pay court to them; also to flatter (cortejar o poder). Formal; in speech: paquerar (flirt), dar em cima.",
+      "ex": [
+        [
+          "Ele cortejou a moça por meses.",
+          "He courted the girl for months."
+        ],
+        [
+          "Os políticos cortejam os eleitores.",
+          "Politicians court the voters."
+        ]
+      ]
+    }
+  },
+  "princesa#princess": {
+    "kind": "word",
+    "lemma": "princesa",
+    "gloss": "princess",
+    "info": "A princess. Brazil had princesses until 1889: Princesa Isabel signed the law ending slavery in 1888."
+  },
+  "babilônia#babylon": {
+    "kind": "name",
+    "lemma": "Babilônia",
+    "gloss": "Babylon",
+    "info": "The ancient city; also a byword for luxury or chaos. Portugal spells it Babilónia."
+  },
+  "às-vezes#phrase": {
+    "kind": "phrase",
+    "lemma": "às vezes",
+    "gloss": "sometimes",
+    "info": "Sometimes. Very common: às vezes eu esqueço. Note the accent: às = a + as."
+  },
+  "cantarolar#hum": {
+    "kind": "verb",
+    "lemma": "cantarolar",
+    "gloss": "to hum · to sing softly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To hum or sing quietly to yourself, half under your breath.",
+      "ex": [
+        [
+          "Ela cantarolava enquanto cozinhava.",
+          "She hummed while she cooked."
+        ],
+        [
+          "Ele sempre cantarola no banho.",
+          "He always sings to himself in the shower."
+        ]
+      ]
+    }
+  },
+  "abrir#open": {
+    "kind": "verb",
+    "lemma": "abrir",
+    "gloss": "to open",
+    "verb": {
+      "form": "Regular -ir verb; irregular past participle aberto.",
+      "use": "To open: abrir a porta, abrir a boca. Abrir mão de = to give up.",
+      "ex": [
+        [
+          "Abre a janela, por favor.",
+          "Open the window, please."
+        ],
+        [
+          "A loja abre às nove.",
+          "The shop opens at nine."
+        ]
+      ]
+    }
+  },
+  "boca#mouth": {
+    "kind": "word",
+    "lemma": "boca",
+    "gloss": "mouth",
+    "info": "Mouth. Boca de forno = oven door; de boca aberta = open-mouthed, astonished."
+  },
+  "idoso#old": {
+    "kind": "word",
+    "lemma": "idoso",
+    "gloss": "old · elderly",
+    "info": "Elderly; the polite word for old people today: os idosos (the elderly), fila para idosos. Here used playfully of a piece of music."
+  },
+  "possível#possible": {
+    "kind": "word",
+    "lemma": "possível",
+    "gloss": "possible",
+    "info": "O mais rápido possível = as fast as possible. Plural possíveis."
+  },
+  "chianti#chianti": {
+    "kind": "name",
+    "lemma": "Chianti",
+    "gloss": "Chianti (Italian red wine)",
+    "info": "A red wine from Tuscany, in Italy."
+  },
+  "mar#sea": {
+    "kind": "word",
+    "lemma": "mar",
+    "gloss": "sea",
+    "info": "The sea. Viagem de mar = sea voyage. Frente para o mar = facing the sea."
+  },
+  "batalha#battle": {
+    "kind": "word",
+    "lemma": "batalha",
+    "gloss": "battle · struggle",
+    "info": "A battle; also a daily struggle: a batalha do dia a dia."
+  },
+  "abanar#shake": {
+    "kind": "verb",
+    "lemma": "abanar",
+    "gloss": "to shake (the head) · to fan",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself.",
+      "ex": [
+        [
+          "O cachorro abanou o rabo.",
+          "The dog wagged its tail."
+        ],
+        [
+          "Ela se abanava com o leque.",
+          "She fanned herself with her fan."
+        ]
+      ]
+    }
+  },
+  "cabeça#head": {
+    "kind": "word",
+    "lemma": "cabeça",
+    "gloss": "head",
+    "info": "Head. Perder a cabeça = to lose your head; de cabeça para baixo = upside down."
+  },
+  "replicar#reply": {
+    "kind": "verb",
+    "lemma": "replicar",
+    "gloss": "to reply · to retort",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (repliquei).",
+      "use": "To answer back, reply to an argument. Formal; in speech: responder.",
+      "ex": [
+        [
+          "Ele replicou com calma.",
+          "He replied calmly."
+        ],
+        [
+          "Ela não replicou nada.",
+          "She made no reply."
+        ]
+      ]
+    }
+  },
+  "barítono#baritone": {
+    "kind": "word",
+    "lemma": "barítono",
+    "gloss": "baritone",
+    "info": "The male voice between tenor and bass."
+  },
+  "soprano#soprano": {
+    "kind": "word",
+    "lemma": "soprano",
+    "gloss": "soprano",
+    "info": "The highest female voice. Here 'o soprano' (masculine), the voice part; today people also say 'a soprano' for the singer."
+  },
+  "em-presença-de#phrase": {
+    "kind": "phrase",
+    "lemma": "em presença de",
+    "gloss": "in the presence of",
+    "info": "In front of, with someone watching. Today more often 'na presença de'."
+  },
+  "baixo#bass": {
+    "kind": "word",
+    "lemma": "baixo",
+    "gloss": "bass (voice) · low · short",
+    "info": "In music: the lowest male voice, or a bass guitar. Everyday: low, short (ele é baixo = he's short), quiet (fala baixo = speak quietly)."
+  },
+  "comprimário#supporting-singer": {
+    "kind": "word",
+    "lemma": "comprimário",
+    "gloss": "supporting singer · minor role",
+    "info": "In opera: a singer of small supporting parts (from Italian comprimario). As an adjective: secondary (partes comprimárias)."
+  },
+  "contralto#contralto": {
+    "kind": "word",
+    "lemma": "contralto",
+    "gloss": "contralto",
+    "info": "The lowest female voice."
+  },
+  "coro#chorus": {
+    "kind": "word",
+    "lemma": "coro",
+    "gloss": "chorus · choir",
+    "info": "A choir, or a chorus in an opera. Em coro = all together, in unison."
+  },
+  "numeroso#numerous": {
+    "kind": "word",
+    "lemma": "numeroso",
+    "gloss": "numerous · many · large",
+    "info": "Many; also large in number: uma família numerosa (a big family)."
+  },
+  "bailado#ballet": {
+    "kind": "word",
+    "lemma": "bailado",
+    "gloss": "ballet · dance",
+    "info": "A dance number or ballet. Today: balé (Brazil), or dança."
+  },
+  "orquestração#orchestration": {
+    "kind": "word",
+    "lemma": "orquestração",
+    "gloss": "orchestration",
+    "info": "How music is arranged for an orchestra; also figuratively, the planning behind something."
+  },
+  "excelente#excellent": {
+    "kind": "word",
+    "lemma": "excelente",
+    "gloss": "excellent",
+    "info": "Excellent; the same for masculine and feminine."
+  },
+  "marcolini#marcolini": {
+    "kind": "name",
+    "lemma": "Marcolini",
+    "gloss": "Marcolini",
+    "info": "The old Italian tenor, the narrator's friend."
+  },
+  "quê#what": {
+    "kind": "word",
+    "lemma": "quê",
+    "gloss": "what",
+    "info": "Que takes an accent when it stands alone or ends a sentence: o quê? (what?), por quê? (why?). Here alone, as an exclamation: 'What…?'"
+  },
+  "beber#drink": {
+    "kind": "verb",
+    "lemma": "beber",
+    "gloss": "to drink",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To drink; on its own, often to drink alcohol: ele bebe muito. Brazilians also say tomar for drinks: tomar um café.",
+      "ex": [
+        [
+          "Quer beber alguma coisa?",
+          "Do you want something to drink?"
+        ],
+        [
+          "Ele não bebe.",
+          "He doesn't drink (alcohol)."
+        ]
+      ]
+    }
+  },
+  "gole#sip": {
+    "kind": "word",
+    "lemma": "gole",
+    "gloss": "sip · gulp · mouthful",
+    "info": "A mouthful of drink: um gole de água. Num gole só = in one gulp."
+  },
+  "licor#liqueur": {
+    "kind": "word",
+    "lemma": "licor",
+    "gloss": "liqueur",
+    "info": "A sweet alcoholic drink, often fruit-based: licor de jabuticaba."
+  },
+  "cálice#glass": {
+    "kind": "word",
+    "lemma": "cálice (1899: cálix)",
+    "gloss": "small wine glass · chalice",
+    "info": "A small stemmed glass for wine or liqueur; also the chalice at Mass. The book spells it cálix, an older form.",
+    "note": "Today written cálice. Chico Buarque's song 'Cálice' (1973) plays on 'cale-se' (shut up)."
+  },
+  "criação#creation": {
+    "kind": "word",
+    "lemma": "criação",
+    "gloss": "creation · upbringing",
+    "info": "Creation (of the world, of art); also upbringing (uma boa criação) and the raising of animals (criação de gado)."
+  },
+  "resumir#sum-up": {
+    "kind": "verb",
+    "lemma": "resumir",
+    "gloss": "to sum up · to summarise",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To summarise, cut short: resumindo… (in short…). Not 'to resume' (that is retomar).",
+      "ex": [
+        [
+          "Resumindo: não deu certo.",
+          "In short: it didn't work."
+        ],
+        [
+          "Ela resumiu o livro em duas frases.",
+          "She summed up the book in two sentences."
+        ]
+      ]
+    }
+  },
+  "música#music": {
+    "kind": "word",
+    "lemma": "música",
+    "gloss": "music · song",
+    "info": "Music; also a song: qual é a sua música favorita?"
+  },
+  "satanás#satan": {
+    "kind": "name",
+    "lemma": "Satanás",
+    "gloss": "Satan",
+    "info": "The devil. Also Satã. In the tenor's story, a young composer thrown out of heaven's conservatory."
+  },
+  "jovem#young": {
+    "kind": "word",
+    "lemma": "jovem",
+    "gloss": "young · young person",
+    "info": "Young; also a noun: os jovens (young people). The same for masculine and feminine."
+  },
+  "maestro#composer": {
+    "kind": "word",
+    "lemma": "maestro",
+    "gloss": "composer · master of music",
+    "info": "In the book: a composer, a master musician (from Italian). 'De muito futuro' = with a great future.",
+    "modern": {
+      "line": "A música é de Satanás, jovem compositor de muito futuro.",
+      "how": "In Brazil today a maestro is the conductor of an orchestra; a composer is a compositor.",
+      "ex": [
+        [
+          "O maestro levantou a batuta.",
+          "The conductor raised his baton."
+        ],
+        [
+          "Tom Jobim foi um grande compositor.",
+          "Tom Jobim was a great composer."
+        ]
+      ],
+      "left": "Maestro is also a title of respect for great musicians: o maestro Tom Jobim."
+    }
+  },
+  "futuro#future": {
+    "kind": "word",
+    "lemma": "futuro",
+    "gloss": "future",
+    "info": "The future. De muito futuro = very promising. Also the future tense."
+  },
+  "conservatório#conservatory": {
+    "kind": "word",
+    "lemma": "conservatório",
+    "gloss": "conservatory · music school",
+    "info": "A school of music."
+  },
+  "rival#rival": {
+    "kind": "word",
+    "lemma": "rival",
+    "gloss": "rival",
+    "info": "A rival; plural rivais."
+  },
+  "miguel#michael": {
+    "kind": "name",
+    "lemma": "Miguel",
+    "gloss": "Michael (the archangel)",
+    "info": "The archangel Michael; also a common Brazilian name."
+  },
+  "rafael#raphael": {
+    "kind": "name",
+    "lemma": "Rafael",
+    "gloss": "Raphael (the archangel)",
+    "info": "The archangel Raphael; also a common name."
+  },
+  "gabriel#gabriel": {
+    "kind": "name",
+    "lemma": "Gabriel",
+    "gloss": "Gabriel (the archangel)",
+    "info": "The archangel Gabriel; also a common name."
+  },
+  "tolerar#tolerate": {
+    "kind": "verb",
+    "lemma": "tolerar",
+    "gloss": "to tolerate · to put up with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To put up with, bear. In speech often aguentar or suportar: não aguento mais.",
+      "ex": [
+        [
+          "Não tolero mentira.",
+          "I can't stand lies."
+        ],
+        [
+          "Ela não tolera lactose.",
+          "She's lactose intolerant."
+        ]
+      ]
+    }
+  },
+  "precedência#precedence": {
+    "kind": "word",
+    "lemma": "precedência",
+    "gloss": "precedence · priority",
+    "info": "The right to come first."
+  },
+  "distribuição#giving-out": {
+    "kind": "word",
+    "lemma": "distribuição",
+    "gloss": "giving out · distribution",
+    "info": "Handing out: a distribuição dos prêmios = the prize-giving."
+  },
+  "prêmio#prize": {
+    "kind": "word",
+    "lemma": "prêmio",
+    "gloss": "prize · award",
+    "info": "A prize; also an insurance premium. Portugal spells it prémio."
+  },
+  "em-demasia#phrase": {
+    "kind": "phrase",
+    "lemma": "em demasia",
+    "gloss": "too · overly · to excess",
+    "info": "Too much, to excess. Formal; in speech: demais (doce demais = too sweet)."
+  },
+  "místico#mystical": {
+    "kind": "word",
+    "lemma": "místico",
+    "gloss": "mystical",
+    "info": "Mystical, spiritual; also a mystic."
+  },
+  "condiscípulo#fellow-student": {
+    "kind": "word",
+    "lemma": "condiscípulo",
+    "gloss": "fellow student · schoolfellow",
+    "info": "Someone who studied with you. Formal; today: colega (de classe, de turma)."
+  },
+  "aborrecível#tiresome": {
+    "kind": "word",
+    "lemma": "aborrecível",
+    "gloss": "tiresome · irksome",
+    "info": "Annoying, boring: from aborrecer (to bore, annoy).",
+    "note": "Rare today; Brazilians say chato (boring, annoying)."
+  },
+  "gênio#genius": {
+    "kind": "word",
+    "lemma": "gênio",
+    "gloss": "genius · nature · temper",
+    "info": "Genius (talent, or a gifted person); also temperament: ter mau gênio = to be bad-tempered. Here his nature, his gift. Portugal spells it génio."
+  },
+  "essencialmente#essentially": {
+    "kind": "word",
+    "lemma": "essencialmente",
+    "gloss": "essentially · at heart",
+    "info": "From essencial + -mente (= -ly)."
+  },
+  "trágico#tragic": {
+    "kind": "word",
+    "lemma": "trágico",
+    "gloss": "tragic",
+    "info": "Tragic; also a tragic actor or writer."
+  },
+  "tramar#plot": {
+    "kind": "verb",
+    "lemma": "tramar",
+    "gloss": "to plot · to scheme",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To plot something secretly. O que você está tramando? = what are you up to?",
+      "ex": [
+        [
+          "O que vocês estão tramando?",
+          "What are you two up to?"
+        ],
+        [
+          "Tramaram um golpe.",
+          "They plotted a coup."
+        ]
+      ]
+    }
+  },
+  "rebelião#rebellion": {
+    "kind": "word",
+    "lemma": "rebelião",
+    "gloss": "rebellion · revolt",
+    "info": "A revolt; today often a prison riot (rebelião no presídio)."
+  },
+  "descobrir#discover": {
+    "kind": "verb",
+    "lemma": "descobrir",
+    "gloss": "to discover · to find out",
+    "verb": {
+      "form": "Irregular in the present eu form (descubro) and past participle (descoberto).",
+      "use": "To find out, discover; also to uncover. Descobri que… = I found out that…",
+      "ex": [
+        [
+          "Descobri que ela mentiu.",
+          "I found out she lied."
+        ],
+        [
+          "O segredo foi descoberto.",
+          "The secret was discovered."
+        ]
+      ]
+    }
+  },
+  "a-tempo#phrase": {
+    "kind": "phrase",
+    "lemma": "a tempo",
+    "gloss": "in time",
+    "info": "Early enough: chegou a tempo (he arrived in time). Em tempo = in time, too."
+  },
+  "expulsar#expel": {
+    "kind": "verb",
+    "lemma": "expulsar",
+    "gloss": "to expel · to throw out",
+    "verb": {
+      "form": "Regular -ar verb with two past participles: expulsado (with ter) and expulso (with ser, estar).",
+      "use": "To throw someone out of a school, a game, a country: foi expulso do jogo (he was sent off).",
+      "ex": [
+        [
+          "O jogador foi expulso.",
+          "The player was sent off."
+        ],
+        [
+          "A escola tinha expulsado o aluno.",
+          "The school had expelled the student."
+        ]
+      ]
+    }
+  },
+  "sem-mais-nada#phrase": {
+    "kind": "phrase",
+    "lemma": "sem mais nada",
+    "gloss": "with nothing more · and that's that",
+    "info": "With nothing else happening: it would have ended there. Assim, sem mais nem menos = just like that, out of the blue."
+  },
+  "haver#have": {
+    "kind": "verb",
+    "lemma": "haver (helper verb)",
+    "gloss": "to have (+ past participle)",
+    "verb": {
+      "form": "Irregular: hei, há, havemos, hão; subjunctive haja, houvesse.",
+      "use": "Haver + past participle = to have done, like ter: houvesse escrito = had written. Today only in formal writing; in speech, ter: tivesse escrito.",
+      "ex": [
+        [
+          "Se ele tivesse estudado, teria passado.",
+          "If he had studied, he'd have passed. (everyday, with ter)"
+        ],
+        [
+          "Embora houvesse chovido, saímos.",
+          "Although it had rained, we went out. (formal, with haver)"
+        ]
+      ]
+    }
+  },
+  "libreto#libretto": {
+    "kind": "word",
+    "lemma": "libreto",
+    "gloss": "libretto · the words of an opera",
+    "info": "The text of an opera, the words that are sung."
+  },
+  "abrir-mão#phrase": {
+    "kind": "phrase",
+    "lemma": "abrir mão de",
+    "gloss": "to give up · to let go of",
+    "info": "To give something up, renounce it. Very common today: não abro mão disso (I won't give that up)."
+  },
+  "gênero#kind": {
+    "kind": "word",
+    "lemma": "gênero",
+    "gloss": "kind · sort · genre",
+    "info": "A kind or sort; a genre (gênero musical); grammatical gender; gender. Portugal spells it género."
+  },
+  "recreio#amusement": {
+    "kind": "word",
+    "lemma": "recreio",
+    "gloss": "amusement · entertainment · break",
+    "info": "Amusement, pastime. Today mostly the school break, playtime: a hora do recreio."
+  },
+  "impróprio#unbecoming": {
+    "kind": "word",
+    "lemma": "impróprio",
+    "gloss": "unbecoming · unfit · improper",
+    "info": "Not suited to, unworthy of: impróprio de = unbecoming to. Impróprio para menores = unsuitable for children; impróprio para banho = not safe for swimming (beach signs)."
+  },
+  "eternidade#eternity": {
+    "kind": "word",
+    "lemma": "eternidade",
+    "gloss": "eternity",
+    "info": "Forever; also, jokingly, a very long time: esperei uma eternidade."
+  },
+  "manuscrito#manuscript": {
+    "kind": "word",
+    "lemma": "manuscrito",
+    "gloss": "manuscript",
+    "info": "A handwritten document; an author's text before printing."
+  },
+  "consigo#with-him": {
+    "kind": "word",
+    "lemma": "consigo",
+    "gloss": "with him · with himself · with her",
+    "info": "Com + si: with oneself, with him/her. Levou consigo = took with him. In Portugal also 'with you' (formal). Not to be confused with consigo = I manage (from conseguir)."
+  },
+  "inferno#hell": {
+    "kind": "word",
+    "lemma": "inferno",
+    "gloss": "hell",
+    "info": "Hell. Vai pro inferno! = go to hell! Que inferno! = what a nightmare!"
+  },
+  "com-o-fim-de#phrase": {
+    "kind": "phrase",
+    "lemma": "com o fim de",
+    "gloss": "in order to · with the aim of",
+    "info": "With the aim of + infinitive. Formal; in speech: para, pra."
+  },
+  "acaso#perhaps": {
+    "kind": "word",
+    "lemma": "acaso",
+    "gloss": "perhaps · by chance · chance",
+    "info": "As an adverb: perhaps, maybe (formal). As a noun: chance, o acaso. Por acaso = by chance; por acaso você tem…? = do you happen to have…?"
+  },
+  "reconciliar#make-peace": {
+    "kind": "verb",
+    "lemma": "reconciliar (reconciliar-se com)",
+    "gloss": "to reconcile · (-se) to make peace",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reconciliar-se com = to make peace with, make up with someone.",
+      "ex": [
+        [
+          "Os dois se reconciliaram.",
+          "The two made up."
+        ],
+        [
+          "Ela se reconciliou com o pai.",
+          "She made peace with her father."
+        ]
+      ]
+    }
+  },
+  "compor#compose": {
+    "kind": "verb",
+    "lemma": "compor",
+    "gloss": "to compose · to make up",
+    "verb": {
+      "form": "Irregular, built on pôr: componho, compõe; pretérito compus, compôs; participle composto.",
+      "use": "To compose music or a poem; to make up a whole (o time é composto de onze jogadores); compor-se = to pull yourself together.",
+      "ex": [
+        [
+          "Ele compôs a música em uma noite.",
+          "He composed the song in one night."
+        ],
+        [
+          "A banda é composta de quatro músicos.",
+          "The band is made up of four musicians."
+        ]
+      ]
+    }
+  },
+  "partitura#score": {
+    "kind": "word",
+    "lemma": "partitura",
+    "gloss": "score (music)",
+    "info": "Written music for all the parts of a piece."
+  },
+  "logo-que#phrase": {
+    "kind": "phrase",
+    "lemma": "logo que",
+    "gloss": "as soon as",
+    "info": "As soon as. Today 'assim que' is more common in speech: assim que chegar, me liga."
+  },
+  "padre-eterno#phrase": {
+    "kind": "phrase",
+    "lemma": "Padre Eterno",
+    "gloss": "the Eternal Father (God)",
+    "info": "God the Father. Padre here = father (old use); today padre means a priest, and pai a father."
+  },
+  "desaprender#unlearn": {
+    "kind": "verb",
+    "lemma": "desaprender",
+    "gloss": "to unlearn · to forget (what you learned)",
+    "verb": {
+      "form": "Regular -er verb: des- + aprender.",
+      "use": "To forget how to do something you once learned.",
+      "ex": [
+        [
+          "Desaprendi a nadar.",
+          "I've forgotten how to swim."
+        ],
+        [
+          "Não se desaprende a andar de bicicleta.",
+          "You don't forget how to ride a bike."
+        ]
+      ]
+    }
+  },
+  "escutar#listen": {
+    "kind": "verb",
+    "lemma": "escutar",
+    "gloss": "to listen (to) · to hear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To listen to, with attention: escutar música. In Brazil also used for 'to hear': não escutei (I didn't hear).",
+      "ex": [
+        [
+          "Escuta o que eu estou dizendo!",
+          "Listen to what I'm saying!"
+        ],
+        [
+          "Gosto de escutar rádio.",
+          "I like listening to the radio."
+        ]
+      ]
+    }
+  },
+  "emendar#correct": {
+    "kind": "verb",
+    "lemma": "emendar",
+    "gloss": "to correct · to amend · to revise",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To correct, amend; also to join two things (emendar um fio). Emendar um feriado = to make a long weekend by taking the day between off.",
+      "ex": [
+        [
+          "Vamos emendar o feriado?",
+          "Shall we make a long weekend of the holiday?"
+        ],
+        [
+          "O editor emendou o texto.",
+          "The editor corrected the text."
+        ]
+      ]
+    }
+  },
+  "executar#perform": {
+    "kind": "verb",
+    "lemma": "executar",
+    "gloss": "to perform · to carry out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To perform (music), carry out (a task, a plan), run (a program); also to execute (a person).",
+      "ex": [
+        [
+          "A orquestra executou a sinfonia.",
+          "The orchestra performed the symphony."
+        ],
+        [
+          "Ele executou o plano à risca.",
+          "He carried out the plan to the letter."
+        ]
+      ]
+    }
+  },
+  "altura#height": {
+    "kind": "word",
+    "lemma": "altura",
+    "gloss": "height · heights",
+    "info": "Height. As alturas = the heights, i.e. heaven. Nessa altura = at that point; à altura de = equal to, worthy of."
+  },
+  "admitir#admit": {
+    "kind": "verb",
+    "lemma": "admitir",
+    "gloss": "to admit · to let in · to accept",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To let in, accept (admitir na escola); to admit, own up (admito que errei).",
+      "ex": [
+        [
+          "Admito que errei.",
+          "I admit I was wrong."
+        ],
+        [
+          "Não admito isso na minha casa!",
+          "I won't put up with that in my house!"
+        ]
+      ]
+    }
+  },
+  "vosso#your": {
+    "kind": "word",
+    "lemma": "vosso",
+    "gloss": "your (vós)",
+    "info": "Your, belonging to vós: vossos pés = your feet. Gone from Brazilian speech; today seu or de vocês."
+  },
+  "retorquir#retort": {
+    "kind": "verb",
+    "lemma": "retorquir",
+    "gloss": "to retort · to answer back",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To answer sharply. Literary; in speech: responder, rebater.",
+      "ex": [
+        [
+          "'Nunca!', retorquiu ela.",
+          "'Never!' she retorted."
+        ],
+        [
+          "Ele retorquiu com ironia.",
+          "He answered back sarcastically."
+        ]
+      ]
+    }
+  },
+  "suplicar#plead": {
+    "kind": "verb",
+    "lemma": "suplicar",
+    "gloss": "to plead · to beg",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (supliquei).",
+      "use": "To beg earnestly. In speech: implorar, pedir pelo amor de Deus.",
+      "ex": [
+        [
+          "Ela suplicou que ele ficasse.",
+          "She begged him to stay."
+        ],
+        [
+          "Suplico perdão.",
+          "I beg forgiveness."
+        ]
+      ]
+    }
+  },
+  "até-que#phrase": {
+    "kind": "phrase",
+    "lemma": "até que",
+    "gloss": "until",
+    "info": "Until: espere até que eu volte. In speech also 'até que enfim!' = at last!"
+  },
+  "cansado#tired": {
+    "kind": "word",
+    "lemma": "cansado",
+    "gloss": "tired · weary",
+    "info": "Tired. Cansado de = tired of, fed up with."
+  },
+  "misericórdia#mercy": {
+    "kind": "word",
+    "lemma": "misericórdia",
+    "gloss": "mercy",
+    "info": "Mercy, compassion. The Santa Casa de Misericórdia hospitals are named after it."
+  },
+  "fora#outside": {
+    "kind": "word",
+    "lemma": "fora",
+    "gloss": "outside · out · away",
+    "info": "Outside: fora de casa. Lá fora = outside. Dar um fora = to dump someone, or to put your foot in it."
+  },
+  "criar#create": {
+    "kind": "verb",
+    "lemma": "criar",
+    "gloss": "to create · to make",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To create, make something new: criar uma conta (make an account), criar coragem (pluck up courage).",
+      "ex": [
+        [
+          "Criei uma conta nova.",
+          "I made a new account."
+        ],
+        [
+          "Cria coragem e fala com ela!",
+          "Pluck up your courage and talk to her!"
+        ]
+      ]
+    }
+  },
+  "especial#special": {
+    "kind": "word",
+    "lemma": "especial",
+    "gloss": "special",
+    "info": "Special; plural especiais."
+  },
+  "planeta#planet": {
+    "kind": "word",
+    "lemma": "planeta",
+    "gloss": "planet",
+    "info": "Masculine despite the -a: o planeta."
+  },
+  "inventar#invent": {
+    "kind": "verb",
+    "lemma": "inventar",
+    "gloss": "to invent · to make up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To invent; also to make up (a story, an excuse): não inventa! = don't make things up / don't get any ideas!",
+      "ex": [
+        [
+          "Quem inventou o avião?",
+          "Who invented the aeroplane?"
+        ],
+        [
+          "Ele inventou uma desculpa.",
+          "He made up an excuse."
+        ]
+      ]
+    }
+  },
+  "primário#leading": {
+    "kind": "word",
+    "lemma": "primário",
+    "gloss": "leading · primary · main",
+    "info": "First, main: partes primárias = leading parts. Also primary (escola primária, cores primárias)."
+  },
+  "bailarino#dancer": {
+    "kind": "word",
+    "lemma": "bailarino",
+    "gloss": "dancer · ballet dancer",
+    "info": "A dancer, especially a ballet dancer; feminine bailarina."
+  },
+  "ensaio#rehearsal": {
+    "kind": "word",
+    "lemma": "ensaio",
+    "gloss": "rehearsal · essay · trial",
+    "info": "A rehearsal; also an essay and a photo shoot (ensaio fotográfico)."
+  },
+  "querer-saber-de#phrase": {
+    "kind": "phrase",
+    "lemma": "não querer saber de",
+    "gloss": "to want nothing to do with",
+    "info": "Não quero saber de… = I won't hear of…, I want nothing to do with. Very common today: não quero saber de desculpa!"
+  },
+  "pronto#ready": {
+    "kind": "word",
+    "lemma": "pronto",
+    "gloss": "ready",
+    "info": "Ready: estou pronto. As an interjection: pronto! = there, done! / right then. Pronto-socorro = emergency room."
+  },
+  "dividir#share": {
+    "kind": "verb",
+    "lemma": "dividir",
+    "gloss": "to share · to divide · to split",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To share, split: dividir a conta (split the bill), dividir apartamento (share a flat).",
+      "ex": [
+        [
+          "Vamos dividir a conta?",
+          "Shall we split the bill?"
+        ],
+        [
+          "Divido apartamento com duas amigas.",
+          "I share a flat with two friends."
+        ]
+      ]
+    }
+  },
+  "contigo#with-you": {
+    "kind": "word",
+    "lemma": "contigo",
+    "gloss": "with you (tu)",
+    "info": "Com + ti: with you, to someone you call tu. In most of Brazil people say 'com você'; contigo is still common in songs and in tu regions."
+  },
+  "direito#right": {
+    "kind": "word",
+    "lemma": "direito",
+    "gloss": "right · law · (adj.) right, straight",
+    "info": "A right: direitos humanos. Direitos de autor / direitos autorais = royalties, copyright. Also law (estudar direito) and properly (faz direito!)."
+  },
+  "mal#harm": {
+    "kind": "word",
+    "lemma": "mal (noun)",
+    "gloss": "harm · a bad thing · evil",
+    "info": "As a noun: an evil, a harm, a mistake. O bem e o mal = good and evil. Foi um mal = it was a bad thing. Não faz mal = never mind."
+  },
+  "recusa#refusal": {
+    "kind": "word",
+    "lemma": "recusa",
+    "gloss": "refusal",
+    "info": "From recusar (to refuse)."
+  },
+  "resultar#result": {
+    "kind": "verb",
+    "lemma": "resultar",
+    "gloss": "to result · to come (from)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Resultar de = to come from; resultar em = to lead to.",
+      "ex": [
+        [
+          "A briga resultou em demissão.",
+          "The fight ended in a dismissal."
+        ],
+        [
+          "Isso resulta de falta de atenção.",
+          "That comes from not paying attention."
+        ]
+      ]
+    }
+  },
+  "desconcerto#discord": {
+    "kind": "word",
+    "lemma": "desconcerto",
+    "gloss": "discord · mismatch · disorder",
+    "info": "Lack of harmony, things that don't fit together; here also a pun on concerto. Rare today."
+  },
+  "prévio#prior": {
+    "kind": "word",
+    "lemma": "prévio",
+    "gloss": "prior · beforehand",
+    "info": "Done in advance: aviso prévio = notice (from a job)."
+  },
+  "colaboração#collaboration": {
+    "kind": "word",
+    "lemma": "colaboração",
+    "gloss": "collaboration · help",
+    "info": "Working together; also a contribution: obrigado pela colaboração."
+  },
+  "amigo#friendly": {
+    "kind": "word",
+    "lemma": "amigo (adj.)",
+    "gloss": "friendly",
+    "info": "As an adjective: friendly, from a friend. Colaboração amiga = friendly cooperation."
+  },
+  "evitar#avoid": {
+    "kind": "verb",
+    "lemma": "evitar",
+    "gloss": "to avoid · to prevent",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To avoid, prevent: evitar problemas. Evito sair à noite = I avoid going out at night.",
+      "ex": [
+        [
+          "Evite o centro na hora do rush.",
+          "Avoid the centre at rush hour."
+        ],
+        [
+          "Isso teria evitado o acidente.",
+          "That would have prevented the accident."
+        ]
+      ]
+    }
+  },
+  "com-efeito#phrase": {
+    "kind": "phrase",
+    "lemma": "com efeito",
+    "gloss": "indeed · in fact",
+    "info": "Indeed, in fact. Formal; in speech: de fato, realmente."
+  },
+  "direita#right": {
+    "kind": "word",
+    "lemma": "direita",
+    "gloss": "right (side)",
+    "info": "The right-hand side: vire à direita = turn right. Also the political right."
+  },
+  "esquerda#left": {
+    "kind": "word",
+    "lemma": "esquerda",
+    "gloss": "left (side)",
+    "info": "The left-hand side: à esquerda = on/to the left. Also the political left."
+  },
+  "nisso#in-that": {
+    "kind": "word",
+    "lemma": "nisso (= em + isso)",
+    "gloss": "in that · at that",
+    "info": "Em + isso: in that, at that point. Nisso mesmo = in that very thing. Nisso, ela chegou = just then, she arrived."
+  },
+  "beleza#beauty": {
+    "kind": "word",
+    "lemma": "beleza",
+    "gloss": "beauty",
+    "info": "Beauty. In Brazil, beleza! = great, OK, cool; beleza? = all right?"
+  },
+  "composição#composition": {
+    "kind": "word",
+    "lemma": "composição",
+    "gloss": "composition · piece",
+    "info": "A piece of music; also what something is made of."
+  },
+  "fugir#escape": {
+    "kind": "verb",
+    "lemma": "fugir",
+    "gloss": "to escape · to run away",
+    "verb": {
+      "form": "Irregular in the present: fujo, foges, foge, fugimos, fogem.",
+      "use": "To run away, escape: fugir de casa. Fugir de / fugir a = to avoid: fugir do assunto (change the subject).",
+      "ex": [
+        [
+          "O cachorro fugiu.",
+          "The dog ran away."
+        ],
+        [
+          "Não foge do assunto!",
+          "Don't change the subject!"
+        ]
+      ]
+    }
+  },
+  "terceto#trio": {
+    "kind": "word",
+    "lemma": "terceto",
+    "gloss": "trio · tercet",
+    "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = Adam, Eve and the serpent."
+  },
+  "éden#eden": {
+    "kind": "name",
+    "lemma": "Éden",
+    "gloss": "Eden",
+    "info": "The Garden of Eden."
+  },
+  "ária#aria": {
+    "kind": "word",
+    "lemma": "ária",
+    "gloss": "aria",
+    "info": "A solo song in an opera."
+  },
+  "abel#abel": {
+    "kind": "name",
+    "lemma": "Abel",
+    "gloss": "Abel",
+    "info": "Abel, killed by his brother Cain in Genesis."
+  },
+  "guilhotina#guillotine": {
+    "kind": "word",
+    "lemma": "guilhotina",
+    "gloss": "guillotine",
+    "info": "The guillotine of the French Revolution."
+  },
+  "escravidão#slavery": {
+    "kind": "word",
+    "lemma": "escravidão",
+    "gloss": "slavery",
+    "info": "Slavery. Brazil abolished it in 1888, ten years before the book was published; the last country in the Americas to do so."
+  },
+  "suficiente#sufficient": {
+    "kind": "word",
+    "lemma": "suficiente",
+    "gloss": "sufficient · enough",
+    "info": "Enough: dinheiro suficiente."
+  },
+  "motivo#motif": {
+    "kind": "word",
+    "lemma": "motivo",
+    "gloss": "motif · theme",
+    "info": "In music or art: a recurring theme. Everyday: reason, motive (por que motivo?)."
+  },
+  "à-força-de#phrase": {
+    "kind": "phrase",
+    "lemma": "à força de",
+    "gloss": "through · by dint of",
+    "info": "By means of much of something: à força de repetição = through being repeated so often. Formal."
+  },
+  "repetição#repetition": {
+    "kind": "word",
+    "lemma": "repetição",
+    "gloss": "repetition",
+    "info": "From repetir. In the gym: a rep."
+  },
+  "obscuridade#obscurity": {
+    "kind": "word",
+    "lemma": "obscuridade",
+    "gloss": "obscurity · unclear passage",
+    "info": "Darkness; something hard to understand; also being unknown."
+  },
+  "massa#mass": {
+    "kind": "word",
+    "lemma": "massa",
+    "gloss": "mass · (massas corais) massed choirs",
+    "info": "A mass of people or things; also dough and pasta. In Brazilian slang, massa! = cool, great (especially in the Northeast)."
+  },
+  "coral#choral": {
+    "kind": "word",
+    "lemma": "coral",
+    "gloss": "choral · choir",
+    "info": "Choral (massas corais = choral masses); as a noun, a choir. Also coral (the sea creature)."
+  },
+  "encobrir#obscure": {
+    "kind": "verb",
+    "lemma": "encobrir",
+    "gloss": "to obscure · to cover up · to hide",
+    "verb": {
+      "form": "Like cobrir: encubro, encobre; participle encoberto.",
+      "use": "To hide, cover, cover up (a crime, the sun).",
+      "ex": [
+        [
+          "As nuvens encobriram o sol.",
+          "The clouds hid the sun."
+        ],
+        [
+          "Ele tentou encobrir o erro.",
+          "He tried to cover up the mistake."
+        ]
+      ]
+    }
+  },
+  "confuso#confused": {
+    "kind": "word",
+    "lemma": "confuso",
+    "gloss": "confused · muddled · confusing",
+    "info": "Muddled, unclear; also feeling confused: estou confuso."
+  },
+  "orquestral#orchestral": {
+    "kind": "word",
+    "lemma": "orquestral",
+    "gloss": "orchestral",
+    "info": "Of the orchestra; plural orquestrais."
+  },
+  "aliás#moreover": {
+    "kind": "word",
+    "lemma": "aliás",
+    "gloss": "on the other hand · moreover · by the way",
+    "info": "In the book: on the other hand, for that matter. In Brazil today mostly: by the way, actually, or rather: aliás, você viu…? / ele chega amanhã, aliás, depois de amanhã."
+  },
+  "perícia#skill": {
+    "kind": "word",
+    "lemma": "perícia",
+    "gloss": "skill · expertise",
+    "info": "Great skill. Today also an expert examination (perícia médica, perícia policial)."
+  },
+  "opinião#opinion": {
+    "kind": "word",
+    "lemma": "opinião",
+    "gloss": "opinion",
+    "info": "Na minha opinião = in my opinion. Plural opiniões."
+  },
+  "imparcial#impartial": {
+    "kind": "word",
+    "lemma": "imparcial",
+    "gloss": "impartial · (os imparciais) neutral people",
+    "info": "Fair, neutral; plural imparciais, here as a noun: the impartial."
+  },
+  "dificilmente#hardly": {
+    "kind": "word",
+    "lemma": "dificilmente",
+    "gloss": "hardly · scarcely · with difficulty",
+    "info": "Hardly, unlikely to: dificilmente ele vem = he's unlikely to come."
+  },
+  "acabado#finished": {
+    "kind": "word",
+    "lemma": "acabado",
+    "gloss": "finished · well made · worn out",
+    "info": "Finished: bem acabado = well finished, well made. Of a person: worn out (ele está acabado)."
+  },
+  "um-ou-outro#phrase": {
+    "kind": "phrase",
+    "lemma": "um ou outro",
+    "gloss": "one or two · the odd one",
+    "info": "A few, one here and there: um ou outro erro = the odd mistake."
+  },
+  "rudeza#roughness": {
+    "kind": "word",
+    "lemma": "rudeza",
+    "gloss": "roughness · crudeness · rudeness",
+    "info": "Something rough or crude; also rudeness."
+  },
+  "tal-ou-qual#phrase": {
+    "kind": "phrase",
+    "lemma": "tal ou qual (tais ou quais)",
+    "gloss": "the odd · a certain · this or that",
+    "info": "Some, the odd, one or other: tais ou quais lacunas = the odd gap here and there. Literary; in speech: um ou outro."
+  },
+  "com-o-andar-de#phrase": {
+    "kind": "phrase",
+    "lemma": "com o andar de",
+    "gloss": "as … goes on · in the course of",
+    "info": "As something goes on: com o andar do tempo = as time goes on. Today: com o passar do tempo, com o tempo."
+  },
+  "provável#likely": {
+    "kind": "word",
+    "lemma": "provável",
+    "gloss": "likely · probable",
+    "info": "É provável que + subjunctive = it is likely that."
+  },
+  "preencher#fill": {
+    "kind": "verb",
+    "lemma": "preencher",
+    "gloss": "to fill (in) · to fill (a gap)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To fill a gap or a space; to fill in a form: preencha o formulário.",
+      "ex": [
+        [
+          "Preencha o formulário, por favor.",
+          "Please fill in the form."
+        ],
+        [
+          "Ela preencheu a vaga.",
+          "She filled the vacancy."
+        ]
+      ]
+    }
+  },
+  "de-todo#phrase": {
+    "kind": "phrase",
+    "lemma": "de todo",
+    "gloss": "fully · entirely · (with não) not quite",
+    "info": "Completely; with não, not entirely: não está de todo errado = it's not entirely wrong."
+  },
+  "pensamento#thought": {
+    "kind": "word",
+    "lemma": "pensamento",
+    "gloss": "thought · thinking · intention",
+    "info": "A thought; someone's mind or intention."
+  },
+  "sublime#sublime": {
+    "kind": "word",
+    "lemma": "sublime",
+    "gloss": "sublime · lofty",
+    "info": "Noble, exalted, of the highest beauty."
+  },
+  "jurar#swear": {
+    "kind": "verb",
+    "lemma": "jurar",
+    "gloss": "to swear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To swear, promise solemnly: juro que não fui eu. Juro por Deus = I swear to God.",
+      "ex": [
+        [
+          "Juro que não fui eu!",
+          "I swear it wasn't me!"
+        ],
+        [
+          "Ele jurou voltar.",
+          "He swore he'd come back."
+        ]
+      ]
+    }
+  },
+  "sacrificar#sacrifice": {
+    "kind": "verb",
+    "lemma": "sacrificar",
+    "gloss": "to sacrifice",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (sacrifiquei).",
+      "use": "To sacrifice; also to put down an animal.",
+      "ex": [
+        [
+          "Ela sacrificou tudo pelos filhos.",
+          "She sacrificed everything for her children."
+        ],
+        [
+          "Não quero sacrificar meu fim de semana.",
+          "I don't want to give up my weekend."
+        ]
+      ]
+    }
+  },
+  "corromper#corrupt": {
+    "kind": "verb",
+    "lemma": "corromper",
+    "gloss": "to corrupt · to spoil",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To corrupt (a person, a text, a file), to bribe.",
+      "ex": [
+        [
+          "O arquivo foi corrompido.",
+          "The file got corrupted."
+        ],
+        [
+          "Tentaram corromper o juiz.",
+          "They tried to bribe the judge."
+        ]
+      ]
+    }
+  },
+  "letra#words": {
+    "kind": "word",
+    "lemma": "letra",
+    "gloss": "words (of a song) · letter · handwriting",
+    "info": "The words of a song (a letra da música = the lyrics); a letter of the alphabet; handwriting (letra bonita)."
+  },
+  "posto#although": {
+    "kind": "word",
+    "lemma": "posto (= posto que)",
+    "gloss": "although",
+    "info": "Posto + subjunctive = although: posto seja bonita = although it may be pretty. Literary.",
+    "modern": {
+      "line": "…e, embora seja bonita em alguns lugares…",
+      "how": "Embora + subjunctive = although: embora chova. In speech also 'mesmo que' or simply 'mas'.",
+      "ex": [
+        [
+          "Embora esteja cansada, vou sair.",
+          "Although I'm tired, I'm going out."
+        ],
+        [
+          "Mesmo que chova, a gente vai.",
+          "Even if it rains, we're going."
+        ]
+      ],
+      "left": "Posto que survives in formal writing, where dictionaries give it two senses: 'although' and 'since, because'."
+    }
+  },
+  "arte#art": {
+    "kind": "word",
+    "lemma": "arte",
+    "gloss": "art · skill",
+    "info": "Art; skill. Com arte = skilfully. In Brazil, fazer arte = (of children) to get up to mischief."
+  },
+  "absolutamente#absolutely": {
+    "kind": "word",
+    "lemma": "absolutamente",
+    "gloss": "absolutely · utterly",
+    "info": "Completely. With a negative, 'not at all': absolutamente nada."
+  },
+  "diverso#different": {
+    "kind": "word",
+    "lemma": "diverso",
+    "gloss": "different · various",
+    "info": "Before a noun, various (diversas vezes = several times); after or alone, different (diverso de = different from)."
+  },
+  "contrário#contrary": {
+    "kind": "word",
+    "lemma": "contrário",
+    "gloss": "contrary · opposite",
+    "info": "Contrary, opposed: contrário a. Ao contrário = on the contrary, the other way round."
+  },
+  "drama#drama": {
+    "kind": "word",
+    "lemma": "drama",
+    "gloss": "drama · play",
+    "info": "A play, the story on stage; also fuss: fazer drama = to make a fuss."
+  },
+  "grotesco#grotesque": {
+    "kind": "word",
+    "lemma": "grotesco",
+    "gloss": "grotesque",
+    "info": "Absurd and ugly; o grotesco = the grotesque, comic distortion in art."
+  },
+  "por-exemplo#phrase": {
+    "kind": "phrase",
+    "lemma": "por exemplo",
+    "gloss": "for example",
+    "info": "For example; written p. ex."
+  },
+  "texto#text": {
+    "kind": "word",
+    "lemma": "texto",
+    "gloss": "text",
+    "info": "A text; a piece of writing. Today also a long message: mandou um textão."
+  },
+  "excrescência#excrescence": {
+    "kind": "word",
+    "lemma": "excrescência",
+    "gloss": "excrescence · superfluous addition",
+    "info": "Something growing out where it doesn't belong; an unnecessary addition."
+  },
+  "imitar#imitate": {
+    "kind": "verb",
+    "lemma": "imitar",
+    "gloss": "to imitate · to copy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To imitate someone or something; to do an impression of.",
+      "ex": [
+        [
+          "Ele imita a voz do professor.",
+          "He does an impression of the teacher's voice."
+        ],
+        [
+          "As crianças imitam os pais.",
+          "Children copy their parents."
+        ]
+      ]
+    }
+  },
+  "mulheres-patuscas-de-windsor#phrase": {
+    "kind": "phrase",
+    "lemma": "As Mulheres Patuscas de Windsor",
+    "gloss": "The Merry Wives of Windsor",
+    "info": "Shakespeare's comedy The Merry Wives of Windsor. Patusco = jolly, fond of fun (an old word). Brazilian editions today usually call it 'As Alegres Comadres de Windsor'."
+  },
+  "ponto#point": {
+    "kind": "word",
+    "lemma": "ponto",
+    "gloss": "point · full stop · stop",
+    "info": "A point (in an argument); a full stop; a bus stop (ponto de ônibus); a stitch."
+  },
+  "contestar#dispute": {
+    "kind": "verb",
+    "lemma": "contestar",
+    "gloss": "to dispute · to challenge",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To challenge, call into question (a claim, a result).",
+      "ex": [
+        [
+          "O time contestou o resultado.",
+          "The team challenged the result."
+        ],
+        [
+          "Ninguém contesta isso.",
+          "Nobody disputes that."
+        ]
+      ]
+    }
+  },
+  "satanista#satanist": {
+    "kind": "word",
+    "lemma": "satanista",
+    "gloss": "Satanist · Satan's supporter",
+    "info": "Here: a partisan of Satan, the composer, in the argument over the opera."
+  },
+  "aparência#appearance": {
+    "kind": "word",
+    "lemma": "aparência",
+    "gloss": "appearance · show",
+    "info": "The look of something. Com alguma aparência de razão = with some show of reason. As aparências enganam = looks can be deceiving."
+  },
+  "ao-tempo-em-que#phrase": {
+    "kind": "phrase",
+    "lemma": "ao tempo em que",
+    "gloss": "at the time when",
+    "info": "At the time when. Today: na época em que, quando."
+  },
+  "farsa#farce": {
+    "kind": "word",
+    "lemma": "farsa",
+    "gloss": "farce · sham",
+    "info": "A comic play; also a sham, a fraud: a eleição foi uma farsa."
+  },
+  "shakespeare#shakespeare": {
+    "kind": "name",
+    "lemma": "Shakespeare",
+    "gloss": "Shakespeare",
+    "info": "William Shakespeare (1564–1616), the English playwright."
+  },
+  "afirmar#claim": {
+    "kind": "verb",
+    "lemma": "afirmar",
+    "gloss": "to claim · to state · to say",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To state firmly, claim: ele afirma que é inocente.",
+      "ex": [
+        [
+          "Ele afirma que é inocente.",
+          "He claims he's innocent."
+        ],
+        [
+          "A polícia afirmou que…",
+          "The police said that…"
+        ]
+      ]
+    }
+  },
+  "inglês#english": {
+    "kind": "word",
+    "lemma": "inglês",
+    "gloss": "English",
+    "info": "English; feminine inglesa. Para inglês ver = for show (just to impress)."
+  },
+  "transcrever#transcribe": {
+    "kind": "verb",
+    "lemma": "transcrever",
+    "gloss": "to transcribe · to copy out",
+    "verb": {
+      "form": "Like escrever; participle transcrito.",
+      "use": "To copy out, write down exactly.",
+      "ex": [
+        [
+          "Ela transcreveu a entrevista.",
+          "She transcribed the interview."
+        ],
+        [
+          "Transcrevi o poema à mão.",
+          "I copied the poem out by hand."
+        ]
+      ]
+    }
+  },
+  "fidelidade#faithfulness": {
+    "kind": "word",
+    "lemma": "fidelidade",
+    "gloss": "faithfulness · fidelity · accuracy",
+    "info": "Faithfulness, loyalty; accuracy of a copy. Cartão fidelidade = loyalty card."
+  },
+  "evidentemente#evidently": {
+    "kind": "word",
+    "lemma": "evidentemente",
+    "gloss": "evidently · obviously",
+    "info": "Obviously, of course."
+  },
+  "plagiário#plagiarist": {
+    "kind": "word",
+    "lemma": "plagiário",
+    "gloss": "plagiarist",
+    "info": "Someone who copies another's work as their own. Plágio = plagiarism."
+  },
+  "peça#piece": {
+    "kind": "word",
+    "lemma": "peça",
+    "gloss": "piece · play",
+    "info": "A piece (of music, of a machine); a play (peça de teatro); a room (in Portugal). Pregar uma peça = to play a trick."
+  },
+  "demolir#demolish": {
+    "kind": "verb",
+    "lemma": "demolir",
+    "gloss": "to demolish · to knock down",
+    "verb": {
+      "form": "-ir verb: demole, demolem; pretérito demoliu.",
+      "use": "To knock down a building.",
+      "ex": [
+        [
+          "Vão demolir o prédio antigo.",
+          "They're going to knock down the old building."
+        ],
+        [
+          "A casa foi demolida.",
+          "The house was demolished."
+        ]
+      ]
+    }
+  },
+  "utilidade#use": {
+    "kind": "word",
+    "lemma": "utilidade",
+    "gloss": "use · usefulness · purpose",
+    "info": "Usefulness, use: por utilidade astronômica = for some astronomical purpose."
+  },
+  "astronômico#astronomical": {
+    "kind": "word",
+    "lemma": "astronômico",
+    "gloss": "astronomical",
+    "info": "Of astronomy; today also huge: um preço astronômico. Portugal spells it astronómico."
+  },
+  "êxito#success": {
+    "kind": "word",
+    "lemma": "êxito",
+    "gloss": "success · hit",
+    "info": "Success; a hit. Not 'exit' (that is saída). Portugal spells it the same."
+  },
+  "crescente#growing": {
+    "kind": "word",
+    "lemma": "crescente",
+    "gloss": "growing · increasing",
+    "info": "From crescer (to grow). Lua crescente = waxing moon."
+  },
+  "músico#musician": {
+    "kind": "word",
+    "lemma": "músico",
+    "gloss": "musician · composer",
+    "info": "A musician. Here: the composer of the score."
+  },
+  "pontualmente#punctually": {
+    "kind": "word",
+    "lemma": "pontualmente",
+    "gloss": "punctually · on time",
+    "info": "On time, without delay."
+  },
+  "autoral#authors": {
+    "kind": "word",
+    "lemma": "autoral",
+    "gloss": "author's · (direitos autorais) royalties",
+    "info": "Of the author: direitos autorais = copyright, royalties. Still the usual Brazilian term."
+  },
+  "regra#rule": {
+    "kind": "word",
+    "lemma": "regra",
+    "gloss": "rule",
+    "info": "A rule. Em regra = as a rule."
+  },
+  "divisão#division": {
+    "kind": "word",
+    "lemma": "divisão",
+    "gloss": "division · sharing out",
+    "info": "Dividing up; also a division in sport, a room partition."
+  },
+  "aquilo#that": {
+    "kind": "word",
+    "lemma": "aquilo",
+    "gloss": "that (thing)",
+    "info": "That, for things, ideas, far away: o que é aquilo? Here: 'that (saying)' of Scripture."
+  },
+  "escritura#scripture": {
+    "kind": "word",
+    "lemma": "Escritura",
+    "gloss": "Scripture · the Bible · deed",
+    "info": "A Escritura / as Escrituras = the Bible. Lower case escritura = a property deed today."
+  },
+  "chamado#called": {
+    "kind": "word",
+    "lemma": "chamado",
+    "gloss": "called · (os chamados) those who are called",
+    "info": "From chamar (to call). 'Muitos são os chamados, poucos os escolhidos' = many are called, but few are chosen (Matthew 22:14). Today also a call-out, a service ticket."
+  },
+  "escolhido#chosen": {
+    "kind": "word",
+    "lemma": "escolhido",
+    "gloss": "chosen",
+    "info": "From escolher (to choose): os escolhidos = the chosen."
+  },
+  "ouro#gold": {
+    "kind": "word",
+    "lemma": "ouro",
+    "gloss": "gold",
+    "info": "Gold. Here payment in gold coin, worth more than paper money."
+  },
+  "graça#wit": {
+    "kind": "word",
+    "lemma": "graça",
+    "gloss": "wit · humour · grace",
+    "info": "Ter graça = to be funny; sem graça = dull, or embarrassed. Also grace (graças a Deus) and de graça = free of charge."
+  },
+  "fúria#fury": {
+    "kind": "word",
+    "lemma": "fúria",
+    "gloss": "fury · rage",
+    "info": "Rage. Com fúria = furiously."
+  },
+  "aquietar#calm-down": {
+    "kind": "verb",
+    "lemma": "aquietar (aquietar-se)",
+    "gloss": "to calm · (-se) to calm down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To quiet, calm; aquietar-se = to calm down. In speech: acalmar-se, se acalmar, sossegar.",
+      "ex": [
+        [
+          "As crianças se aquietaram.",
+          "The children settled down."
+        ],
+        [
+          "Se acalma, vai dar tudo certo.",
+          "Calm down, it'll all work out."
+        ]
+      ]
+    }
+  },
+  "horror#horror": {
+    "kind": "word",
+    "lemma": "horror",
+    "gloss": "horror · dread · (ter horror a) to hate",
+    "info": "Ter horror a = to hate, loathe. Que horror! = how awful! Filme de horror = horror film."
+  },
+  "puro#pure": {
+    "kind": "word",
+    "lemma": "puro",
+    "gloss": "pure · sheer",
+    "info": "Pure, plain: a verdade pura = the plain truth; suco puro = juice with nothing added."
+  },
+  "queimar#burn": {
+    "kind": "verb",
+    "lemma": "queimar",
+    "gloss": "to burn",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To burn; queimar-se = to burn yourself, get sunburnt.",
+      "ex": [
+        [
+          "Queimei a mão no fogão.",
+          "I burned my hand on the stove."
+        ],
+        [
+          "A lâmpada queimou.",
+          "The bulb blew."
+        ]
+      ]
+    }
+  },
+  "inútil#useless": {
+    "kind": "word",
+    "lemma": "inútil",
+    "gloss": "useless",
+    "info": "Useless, pointless; plural inúteis. Por inúteis = as useless."
+  },
+  "ensinar#teach": {
+    "kind": "verb",
+    "lemma": "ensinar",
+    "gloss": "to teach · to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To teach something to someone: ensinar português a alguém; ensinar a + infinitive = to teach how to.",
+      "ex": [
+        [
+          "Ela me ensinou a dirigir.",
+          "She taught me to drive."
+        ],
+        [
+          "Ele ensina matemática.",
+          "He teaches maths."
+        ]
+      ]
+    }
+  },
+  "dó#do-note": {
+    "kind": "word",
+    "lemma": "dó",
+    "gloss": "do · C (the note)",
+    "info": "The first note of the scale (do-re-mi). Brazil names notes dó, ré, mi, fá, sol, lá, si. Also pity: dar dó = to make you feel sorry."
+  },
+  "ré#re-note": {
+    "kind": "word",
+    "lemma": "ré",
+    "gloss": "re · D (the note)",
+    "info": "The second note of the scale. Also a female defendant, and reverse gear (dar ré = to reverse)."
+  },
+  "etc#etc": {
+    "kind": "word",
+    "lemma": "etc.",
+    "gloss": "etc.",
+    "info": "Et cetera; said 'etcétera'."
+  },
+  "encher#fill": {
+    "kind": "verb",
+    "lemma": "encher",
+    "gloss": "to fill",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To fill (a glass, a tank). In Brazilian slang, encher o saco = to annoy someone.",
+      "ex": [
+        [
+          "Enche o copo, por favor.",
+          "Fill the glass, please."
+        ],
+        [
+          "Para de encher o saco!",
+          "Stop bugging me!"
+        ]
+      ]
+    }
+  },
+  "novamente#again": {
+    "kind": "word",
+    "lemma": "novamente",
+    "gloss": "again",
+    "info": "Again. In speech: de novo, outra vez."
+  },
+  "breve#brief": {
+    "kind": "word",
+    "lemma": "breve",
+    "gloss": "brief · short",
+    "info": "Short. Em breve = soon (em breve nos cinemas = coming soon)."
+  },
+  "estribilho#refrain": {
+    "kind": "word",
+    "lemma": "estribilho",
+    "gloss": "refrain · chorus (of a song)",
+    "info": "The repeated part of a song. Today usually refrão."
+  },
+  "pau#wood": {
+    "kind": "word",
+    "lemma": "pau",
+    "gloss": "wood · stick",
+    "info": "A piece of wood, a stick. Pau-brasil = brazilwood, the tree the country is named after. In slang 'pau' is vulgar."
+  },
+  "pedra#stone": {
+    "kind": "word",
+    "lemma": "pedra",
+    "gloss": "stone · rock",
+    "info": "A stone. Pedra no sapato = a nuisance (stone in your shoe)."
+  },
+  "caber#fit": {
+    "kind": "verb",
+    "lemma": "caber",
+    "gloss": "to fit · to have room",
+    "verb": {
+      "form": "Irregular: caibo, cabe; pretérito coube; subjunctive caiba.",
+      "use": "To fit into a space: não cabe = it doesn't fit. Cabe a você = it's up to you.",
+      "ex": [
+        [
+          "A mala não cabe no carro.",
+          "The suitcase doesn't fit in the car."
+        ],
+        [
+          "Cabe a você decidir.",
+          "It's up to you to decide."
+        ]
+      ]
+    }
+  },
+  "santiago#santiago": {
+    "kind": "name",
+    "lemma": "Santiago",
+    "gloss": "Santiago",
+    "info": "The narrator's surname: Bento Santiago."
+  },
+  "logo#at-once": {
+    "kind": "word",
+    "lemma": "logo",
+    "gloss": "at once · soon · right away",
+    "info": "Straight away; soon (até logo = see you soon). Logo, logo = any minute now. Also 'therefore': penso, logo existo."
+  },
+  "daqueles#of-those": {
+    "kind": "common",
+    "lemma": "daqueles (= de + aqueles)",
+    "gloss": "of those",
+    "info": "De + aqueles: of those, from those. Also daquele, daquela, daquelas."
+  },
+  "pelos#by-the": {
+    "kind": "common",
+    "lemma": "pelos (= por + os)",
+    "gloss": "by the · for the · through the",
+    "info": "Por + os. After a passive verb it means 'by': contestado pelos satanistas = disputed by the Satanists. Also pelo, pela, pelas."
   }
 }

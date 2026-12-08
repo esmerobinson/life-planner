@@ -74,12 +74,33 @@
     "gloss": "José Dias",
     "info": "The agregado: a man who lives with the family as a sort of permanent guest and helper."
   },
+  "jovem#young": {
+    "key": "jovem#young",
+    "kind": "word",
+    "lemma": "jovem",
+    "gloss": "young · young person",
+    "info": "Young; also a noun: os jovens (young people). The same for masculine and feminine."
+  },
   "junto#together": {
     "key": "junto#together",
     "kind": "word",
     "lemma": "junto",
     "gloss": "together · (junto de) next to",
     "info": "Agrees like an adjective: sempre juntos (always together), juntas (two women together)."
+  },
+  "jurar#swear": {
+    "key": "jurar#swear",
+    "kind": "verb",
+    "lemma": "jurar",
+    "gloss": "to swear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To swear, promise solemnly: juro que não fui eu. Juro por Deus = I swear to God.",
+      "ex": [
+        ["Juro que não fui eu!","I swear it wasn't me!"],
+        ["Ele jurou voltar.","He swore he'd come back."]
+      ]
+    }
   },
   "júri#jury": {
     "key": "júri#jury",

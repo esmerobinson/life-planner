@@ -97,6 +97,13 @@
       ]
     }
   },
+  "obscuridade#obscurity": {
+    "key": "obscuridade#obscurity",
+    "kind": "word",
+    "lemma": "obscuridade",
+    "gloss": "obscurity · unclear passage",
+    "info": "Darkness; something hard to understand; also being unknown."
+  },
   "oferecer#offer": {
     "key": "oferecer#offer",
     "kind": "verb",
@@ -174,6 +181,13 @@
       ]
     }
   },
+  "opinião#opinion": {
+    "key": "opinião#opinion",
+    "kind": "word",
+    "lemma": "opinião",
+    "gloss": "opinion",
+    "info": "Na minha opinião = in my opinion. Plural opiniões."
+  },
   "ora-esta#phrase": {
     "key": "ora-esta#phrase",
     "kind": "phrase",
@@ -218,6 +232,20 @@
     "gloss": "original",
     "info": "As a noun: the original (person or thing a copy is made from). Plural originais."
   },
+  "orquestração#orchestration": {
+    "key": "orquestração#orchestration",
+    "kind": "word",
+    "lemma": "orquestração",
+    "gloss": "orchestration",
+    "info": "How music is arranged for an orchestra; also figuratively, the planning behind something."
+  },
+  "orquestral#orchestral": {
+    "key": "orquestral#orchestral",
+    "kind": "word",
+    "lemma": "orquestral",
+    "gloss": "orchestral",
+    "info": "Of the orchestra; plural orquestrais."
+  },
   "os#the": {
     "key": "os#the",
     "kind": "common",
@@ -243,6 +271,13 @@
     "kind": "common",
     "lemma": "ou",
     "gloss": "or"
+  },
+  "ouro#gold": {
+    "key": "ouro#gold",
+    "kind": "word",
+    "lemma": "ouro",
+    "gloss": "gold",
+    "info": "Gold. Here payment in gold coin, worth more than paper money."
   },
   "outra-vez#phrase": {
     "key": "outra-vez#phrase",

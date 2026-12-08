@@ -29,6 +29,13 @@
       "left": "Economia now means economy or savings: fazer economia = to save money."
     }
   },
+  "éden#eden": {
+    "key": "éden#eden",
+    "kind": "name",
+    "lemma": "Éden",
+    "gloss": "Eden",
+    "info": "The Garden of Eden."
+  },
   "efeito#effect": {
     "key": "efeito#effect",
     "kind": "word",
@@ -96,6 +103,13 @@
     "gloss": "on top of · on",
     "info": "Em cima de = on, on top of: em cima da mesa (on the table). Em cima alone = up, upstairs. With the article it joins: em cima do, em cima da."
   },
+  "em-demasia#phrase": {
+    "key": "em-demasia#phrase",
+    "kind": "phrase",
+    "lemma": "em demasia",
+    "gloss": "too · overly · to excess",
+    "info": "Too much, to excess. Formal; in speech: demais (doce demais = too sweet)."
+  },
   "em-pequeno#phrase": {
     "key": "em-pequeno#phrase",
     "kind": "phrase",
@@ -103,6 +117,13 @@
     "gloss": "as a child · when little",
     "info": "Em + a stage of life = when (I) was…: em pequeno = as a little boy.",
     "note": "Today: 'quando eu era pequeno' or 'quando criança'."
+  },
+  "em-presença-de#phrase": {
+    "key": "em-presença-de#phrase",
+    "kind": "phrase",
+    "lemma": "em presença de",
+    "gloss": "in the presence of",
+    "info": "In front of, with someone watching. Today more often 'na presença de'."
   },
   "em-rapaz#phrase": {
     "key": "em-rapaz#phrase",
@@ -155,11 +176,32 @@
     "gloss": "below · underneath · downstairs",
     "info": "Lá embaixo = down there. Embaixo de = under: embaixo da mesa (under the table)."
   },
+  "emendar#correct": {
+    "key": "emendar#correct",
+    "kind": "verb",
+    "lemma": "emendar",
+    "gloss": "to correct · to amend · to revise",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To correct, amend; also to join two things (emendar um fio). Emendar um feriado = to make a long weekend by taking the day between off.",
+      "ex": [
+        ["Vamos emendar o feriado?","Shall we make a long weekend of the holiday?"],
+        ["O editor emendou o texto.","The editor corrected the text."]
+      ]
+    }
+  },
   "emoção#emotion": {
     "key": "emoção#emotion",
     "kind": "word",
     "lemma": "emoção",
     "gloss": "emotion · feeling"
+  },
+  "empresário#impresario": {
+    "key": "empresário#impresario",
+    "kind": "word",
+    "lemma": "empresário",
+    "gloss": "impresario · manager",
+    "info": "In the book: the manager of an opera company. Today: a businessman, or an artist's manager."
   },
   "encaixilhar#frame": {
     "key": "encaixilhar#frame",
@@ -194,6 +236,34 @@
     "kind": "word",
     "lemma": "enchente",
     "gloss": "flood"
+  },
+  "encher#fill": {
+    "key": "encher#fill",
+    "kind": "verb",
+    "lemma": "encher",
+    "gloss": "to fill",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To fill (a glass, a tank). In Brazilian slang, encher o saco = to annoy someone.",
+      "ex": [
+        ["Enche o copo, por favor.","Fill the glass, please."],
+        ["Para de encher o saco!","Stop bugging me!"]
+      ]
+    }
+  },
+  "encobrir#obscure": {
+    "key": "encobrir#obscure",
+    "kind": "verb",
+    "lemma": "encobrir",
+    "gloss": "to obscure · to cover up · to hide",
+    "verb": {
+      "form": "Like cobrir: encubro, encobre; participle encoberto.",
+      "use": "To hide, cover, cover up (a crime, the sun).",
+      "ex": [
+        ["As nuvens encobriram o sol.","The clouds hid the sun."],
+        ["Ele tentou encobrir o erro.","He tried to cover up the mistake."]
+      ]
+    }
   },
   "encontrar#meet": {
     "key": "encontrar#meet",
@@ -297,6 +367,27 @@
       "ex": [
         ["Ele enriqueceu vendendo café.","He got rich selling coffee."],
         ["Ler enriquece o vocabulário.","Reading enriches your vocabulary."]
+      ]
+    }
+  },
+  "ensaio#rehearsal": {
+    "key": "ensaio#rehearsal",
+    "kind": "word",
+    "lemma": "ensaio",
+    "gloss": "rehearsal · essay · trial",
+    "info": "A rehearsal; also an essay and a photo shoot (ensaio fotográfico)."
+  },
+  "ensinar#teach": {
+    "key": "ensinar#teach",
+    "kind": "verb",
+    "lemma": "ensinar",
+    "gloss": "to teach · to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To teach something to someone: ensinar português a alguém; ensinar a + infinitive = to teach how to.",
+      "ex": [
+        ["Ela me ensinou a dirigir.","She taught me to drive."],
+        ["Ele ensina matemática.","He teaches maths."]
       ]
     }
   },
@@ -453,6 +544,13 @@
     "gloss": "school · school of thought",
     "info": "A nova escola = the new school of medicine, homeopathy."
   },
+  "escolhido#chosen": {
+    "key": "escolhido#chosen",
+    "kind": "word",
+    "lemma": "escolhido",
+    "gloss": "chosen",
+    "info": "From escolher (to choose): os escolhidos = the chosen."
+  },
   "esconder#hide": {
     "key": "esconder#hide",
     "kind": "verb",
@@ -488,6 +586,13 @@
     "gloss": "the enslaved people (of a household) · slavery",
     "info": "Here 'a nossa escravatura' = the people the family held in slavery on the estate. Escravatura also means the system of slavery: a abolição da escravatura."
   },
+  "escravidão#slavery": {
+    "key": "escravidão#slavery",
+    "kind": "word",
+    "lemma": "escravidão",
+    "gloss": "slavery",
+    "info": "Slavery. Brazil abolished it in 1888, ten years before the book was published; the last country in the Americas to do so."
+  },
   "escravo#enslaved-person": {
     "key": "escravo#enslaved-person",
     "kind": "word",
@@ -517,6 +622,13 @@
     "gloss": "office",
     "info": "An office: escritório de advocacia (a law firm). Also a study at home."
   },
+  "escritura#scripture": {
+    "key": "escritura#scripture",
+    "kind": "word",
+    "lemma": "Escritura",
+    "gloss": "Scripture · the Bible · deed",
+    "info": "A Escritura / as Escrituras = the Bible. Lower case escritura = a property deed today."
+  },
   "escurecer#darken": {
     "key": "escurecer#darken",
     "kind": "verb",
@@ -538,11 +650,32 @@
     "gloss": "dark",
     "info": "Dark. No escuro = in the dark. Azul-escuro = dark blue."
   },
+  "escutar#listen": {
+    "key": "escutar#listen",
+    "kind": "verb",
+    "lemma": "escutar",
+    "gloss": "to listen (to) · to hear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To listen to, with attention: escutar música. In Brazil also used for 'to hear': não escutei (I didn't hear).",
+      "ex": [
+        ["Escuta o que eu estou dizendo!","Listen to what I'm saying!"],
+        ["Gosto de escutar rádio.","I like listening to the radio."]
+      ]
+    }
+  },
   "esforço#effort": {
     "key": "esforço#effort",
     "kind": "word",
     "lemma": "esforço",
     "gloss": "effort"
+  },
+  "especial#special": {
+    "key": "especial#special",
+    "kind": "word",
+    "lemma": "especial",
+    "gloss": "special",
+    "info": "Special; plural especiais."
   },
   "específico#specific": {
     "key": "específico#specific",
@@ -595,12 +728,26 @@
       "left": "The thing-as-subject pattern (esqueceu-me) survives in Portugal and formal writing: 'esqueceu-me o nome dele' (his name escapes me)."
     }
   },
+  "esquerda#left": {
+    "key": "esquerda#left",
+    "kind": "word",
+    "lemma": "esquerda",
+    "gloss": "left (side)",
+    "info": "The left-hand side: à esquerda = on/to the left. Also the political left."
+  },
   "esse#that": {
     "key": "esse#that",
     "kind": "common",
     "lemma": "esse / essa",
     "gloss": "that (near you) · this",
     "info": "Esse, essa = that (near the person you talk to): essa caverna = that cave of yours. In Brazilian speech esse also does the job of este (this)."
+  },
+  "essencialmente#essentially": {
+    "key": "essencialmente#essentially",
+    "kind": "word",
+    "lemma": "essencialmente",
+    "gloss": "essentially · at heart",
+    "info": "From essencial + -mente (= -ly)."
   },
   "estação#season": {
     "key": "estação#season",
@@ -686,6 +833,13 @@
     "gloss": "stranger · strange",
     "info": "As a noun: a stranger. As an adjective: strange, odd (que estranho! = how strange!)."
   },
+  "estribilho#refrain": {
+    "key": "estribilho#refrain",
+    "kind": "word",
+    "lemma": "estribilho",
+    "gloss": "refrain · chorus (of a song)",
+    "info": "The repeated part of a song. Today usually refrão."
+  },
   "estribo#stirrup": {
     "key": "estribo#stirrup",
     "kind": "word",
@@ -706,6 +860,20 @@
         ["Ele estudou muito para a prova.","He studied hard for the exam."]
       ]
     }
+  },
+  "etc#etc": {
+    "key": "etc#etc",
+    "kind": "word",
+    "lemma": "etc.",
+    "gloss": "etc.",
+    "info": "Et cetera; said 'etcétera'."
+  },
+  "eternidade#eternity": {
+    "key": "eternidade#eternity",
+    "kind": "word",
+    "lemma": "eternidade",
+    "gloss": "eternity",
+    "info": "Forever; also, jokingly, a very long time: esperei uma eternidade."
   },
   "eterno#eternal": {
     "key": "eterno#eternal",
@@ -731,6 +899,27 @@
     "kind": "word",
     "lemma": "evidente",
     "gloss": "obvious · evident"
+  },
+  "evidentemente#evidently": {
+    "key": "evidentemente#evidently",
+    "kind": "word",
+    "lemma": "evidentemente",
+    "gloss": "evidently · obviously",
+    "info": "Obviously, of course."
+  },
+  "evitar#avoid": {
+    "key": "evitar#avoid",
+    "kind": "verb",
+    "lemma": "evitar",
+    "gloss": "to avoid · to prevent",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To avoid, prevent: evitar problemas. Evito sair à noite = I avoid going out at night.",
+      "ex": [
+        ["Evite o centro na hora do rush.","Avoid the centre at rush hour."],
+        ["Isso teria evitado o acidente.","That would have prevented the accident."]
+      ]
+    }
   },
   "evocação#evocation": {
     "key": "evocação#evocation",
@@ -782,6 +971,34 @@
       ]
     }
   },
+  "excelente#excellent": {
+    "key": "excelente#excellent",
+    "kind": "word",
+    "lemma": "excelente",
+    "gloss": "excellent",
+    "info": "Excellent; the same for masculine and feminine."
+  },
+  "excrescência#excrescence": {
+    "key": "excrescência#excrescence",
+    "kind": "word",
+    "lemma": "excrescência",
+    "gloss": "excrescence · superfluous addition",
+    "info": "Something growing out where it doesn't belong; an unnecessary addition."
+  },
+  "executar#perform": {
+    "key": "executar#perform",
+    "kind": "verb",
+    "lemma": "executar",
+    "gloss": "to perform · to carry out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To perform (music), carry out (a task, a plan), run (a program); also to execute (a person).",
+      "ex": [
+        ["A orquestra executou a sinfonia.","The orchestra performed the symphony."],
+        ["Ele executou o plano à risca.","He carried out the plan to the letter."]
+      ]
+    }
+  },
   "exigir#require": {
     "key": "exigir#require",
     "kind": "verb",
@@ -795,6 +1012,13 @@
         ["Ele exigiu uma explicação.","He demanded an explanation."]
       ]
     }
+  },
+  "êxito#success": {
+    "key": "êxito#success",
+    "kind": "word",
+    "lemma": "êxito",
+    "gloss": "success · hit",
+    "info": "Success; a hit. Not 'exit' (that is saída). Portugal spells it the same."
   },
   "exortar#urge": {
     "key": "exortar#urge",
@@ -824,12 +1048,40 @@
       ]
     }
   },
+  "expor#set-out": {
+    "key": "expor#set-out",
+    "kind": "verb",
+    "lemma": "expor",
+    "gloss": "to set out · to lay before · to explain",
+    "verb": {
+      "form": "Irregular, built on pôr: exponho, expõe; pretérito expus, expôs; imperfeito expunha.",
+      "use": "To lay out (facts, an argument) for someone; to exhibit (art); to expose (to risk): expor a ideia, expor quadros.",
+      "ex": [
+        ["Ela expôs o problema ao chefe.","She laid out the problem for her boss."],
+        ["Ele vai expor os quadros no museu.","He is going to exhibit his paintings at the museum."]
+      ]
+    }
+  },
   "expressão#expression": {
     "key": "expressão#expression",
     "kind": "word",
     "lemma": "expressão",
     "gloss": "expression",
     "info": "A look on the face, or a phrase: uma expressão popular (a popular saying)."
+  },
+  "expulsar#expel": {
+    "key": "expulsar#expel",
+    "kind": "verb",
+    "lemma": "expulsar",
+    "gloss": "to expel · to throw out",
+    "verb": {
+      "form": "Regular -ar verb with two past participles: expulsado (with ter) and expulso (with ser, estar).",
+      "use": "To throw someone out of a school, a game, a country: foi expulso do jogo (he was sent off).",
+      "ex": [
+        ["O jogador foi expulso.","The player was sent off."],
+        ["A escola tinha expulsado o aluno.","The school had expelled the student."]
+      ]
+    }
   },
   "exterior#outer": {
     "key": "exterior#outer",
