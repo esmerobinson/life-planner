@@ -19,6 +19,12 @@
     "gloss": "as soon as possible",
     "info": "O quanto antes = as soon as possible. Still used, especially in writing."
   },
+  "quarenta#forty": {
+    "key": "quarenta#forty",
+    "kind": "common",
+    "lemma": "quarenta",
+    "gloss": "forty"
+  },
   "quarto#room": {
     "key": "quarto#room",
     "kind": "word",
@@ -100,6 +106,20 @@
     "lemma": "querer dizer",
     "gloss": "to mean",
     "info": "Literally 'to want to say'. O que quer dizer isso? = What does that mean? Very common today."
+  },
+  "querer#love": {
+    "key": "querer#love",
+    "kind": "verb",
+    "lemma": "querer (querer alguém)",
+    "gloss": "to love · to be fond of",
+    "verb": {
+      "form": "Irregular: quero, quer, queremos, querem; past quis, quis.",
+      "use": "Querer + a person = to love, care for: como esta moça me quer = how this girl loves me. Querer bem a alguém = to be fond of someone. 'Te quero' is said in love songs; in everyday speech 'te amo' (I love you) is more usual.",
+      "ex": [
+        ["Eu te quero bem.","I'm very fond of you."],
+        ["Te amo.","I love you (everyday)."]
+      ]
+    }
   },
   "querer#want": {
     "key": "querer#want",

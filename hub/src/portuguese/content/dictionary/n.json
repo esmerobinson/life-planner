@@ -269,12 +269,26 @@
     "lemma": "novo",
     "gloss": "new · young"
   },
+  "nuca#nape": {
+    "key": "nuca#nape",
+    "kind": "word",
+    "lemma": "nuca",
+    "gloss": "nape (of the neck)",
+    "info": "The back of the neck."
+  },
   "num#in-a": {
     "key": "num#in-a",
     "kind": "common",
     "lemma": "num = em + um",
     "gloss": "in a · on a",
     "info": "Em + um joined: num trem = on a train. Also numa (em + uma)."
+  },
+  "número#number": {
+    "key": "número#number",
+    "kind": "word",
+    "lemma": "número",
+    "gloss": "number",
+    "info": "Number; also a shoe or clothes size: que número você calça? (what size shoe are you?)."
   },
   "nunca#never": {
     "key": "nunca#never",

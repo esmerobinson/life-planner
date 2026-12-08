@@ -23,6 +23,13 @@
     "gloss": "fine · so be it",
     "info": "A form of ir (go), used alone to let something pass: 'that would be fine, never mind'. The same idea as 'vá lá'."
   },
+  "vagamente#vaguely": {
+    "key": "vagamente#vaguely",
+    "kind": "word",
+    "lemma": "vagamente",
+    "gloss": "vaguely",
+    "info": "From vago (vague) + -mente (= -ly)."
+  },
   "vagar#slowness": {
     "key": "vagar#slowness",
     "kind": "word",
@@ -37,6 +44,21 @@
     "lemma": "vagaroso",
     "gloss": "slow · unhurried",
     "note": "Today in speech: 'devagar' (slowly) or 'lento'."
+  },
+  "valer#be-worth": {
+    "key": "valer#be-worth",
+    "kind": "verb",
+    "lemma": "valer",
+    "gloss": "to be worth · (valer por) to be as good as",
+    "verb": {
+      "form": "Irregular in the eu form: valho (presente), valha (subjunctive).",
+      "use": "Valer = to be worth: quanto vale? (how much is it worth?). Valer a pena = to be worth it. Valer por = to count as, be as good as. Vale! = OK, deal! Valeu! = thanks! (slang).",
+      "ex": [
+        ["Vale a pena ver esse filme.","This film is worth seeing."],
+        ["Valeu pela ajuda!","Thanks for the help!"],
+        ["Esse vale por dois.","This one counts for two."]
+      ]
+    }
   },
   "varanda#veranda": {
     "key": "varanda#veranda",
@@ -82,6 +104,20 @@
       "ex": [
         ["Vendo meu carro.","I'm selling my car."],
         ["Ele se passava por médico.","He passed himself off as a doctor (today)."]
+      ]
+    }
+  },
+  "vender#sell": {
+    "key": "vender#sell",
+    "kind": "verb",
+    "lemma": "vender",
+    "gloss": "to sell",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Vender = to sell: vender a casa. Vende-se = for sale. Vender-se por = to pass yourself off as.",
+      "ex": [
+        ["Vendi meu carro.","I sold my car."],
+        ["Vende-se apartamento.","Flat for sale."]
       ]
     }
   },
@@ -285,6 +321,13 @@
     "lemma": "você",
     "gloss": "you",
     "info": "The everyday 'you' in Brazil, with the 3rd person verb: você vai. In 1899 it was friendly and familiar; to be polite you said o senhor / a senhora."
+  },
+  "volta#turn": {
+    "key": "volta#turn",
+    "kind": "word",
+    "lemma": "volta",
+    "gloss": "turn · loop · return",
+    "info": "A turn, loop or wrap (uma gravata de muitas voltas = a cravat wound round many times); also a return (a volta pra casa), and a stroll: dar uma volta (go for a walk)."
   },
   "voltar#come-back": {
     "key": "voltar#come-back",

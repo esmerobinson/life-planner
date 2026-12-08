@@ -170,6 +170,14 @@
       ]
     }
   },
+  "guapo#dashing": {
+    "key": "guapo#dashing",
+    "kind": "word",
+    "lemma": "guapo",
+    "gloss": "dashing · handsome",
+    "info": "Handsome, gallant.",
+    "note": "Rare in Brazil today (it is the everyday Spanish for 'good-looking'). Brazilians say 'bonito', 'lindo', 'gato' (slang)."
+  },
   "guardar-rancor#phrase": {
     "key": "guardar-rancor#phrase",
     "kind": "phrase",
@@ -188,6 +196,20 @@
       "ex": [
         ["Guarda isso na gaveta.","Put this away in the drawer."],
         ["Sabe guardar segredo?","Can you keep a secret?"]
+      ]
+    }
+  },
+  "guiar#direct": {
+    "key": "guiar#direct",
+    "kind": "verb",
+    "lemma": "guiar",
+    "gloss": "to direct · to guide · to drive",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Guiar = to guide, lead, direct. In older Brazilian speech guiar also means to drive a car (today: dirigir).",
+      "ex": [
+        ["Ele nos guiou pela cidade.","He showed us round the city."],
+        ["Quem vai dirigir?","Who's going to drive? (everyday)"]
       ]
     }
   }

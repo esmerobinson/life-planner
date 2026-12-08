@@ -38,6 +38,10 @@
     "como#as",
     "como#since"
   ],
+  "contar": [
+    "contar#be-aged",
+    "contar#tell"
+  ],
   "criar": [
     "criar#grow-up",
     "criar#raise"
@@ -144,6 +148,10 @@
     "o-mais#most",
     "o-mais#phrase"
   ],
+  "os": [
+    "os#the",
+    "os#them"
+  ],
   "papel": [
     "papel#paper",
     "papel#role"
@@ -156,6 +164,7 @@
   ],
   "pegar": [
     "pegar#catch-on",
+    "pegar#stick",
     "pegar#take-up"
   ],
   "pequeno": [
@@ -179,6 +188,10 @@
     "que#that",
     "que#what"
   ],
+  "querer": [
+    "querer#love",
+    "querer#want"
+  ],
   "se": [
     "se#if",
     "se#one",
@@ -188,9 +201,17 @@
     "só#alone",
     "só#only"
   ],
+  "tartaruga": [
+    "tartaruga#tortoise",
+    "tartaruga#tortoiseshell"
+  ],
   "tomar": [
     "tomar#hold",
     "tomar#take-on"
+  ],
+  "vender": [
+    "vender#pass-off",
+    "vender#sell"
   ],
   "vir": [
     "vir#come",

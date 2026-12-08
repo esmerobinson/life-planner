@@ -13,6 +13,14 @@
     "gloss": "in certain respects",
     "note": "Today: 'em certos aspectos' or 'de certa forma'."
   },
+  "a-gente#phrase": {
+    "key": "a-gente#phrase",
+    "kind": "phrase",
+    "lemma": "a gente",
+    "gloss": "us · people · (today) we",
+    "info": "In the book, 'olhando para a gente' = looking at people, at us (whoever looks at the portrait).",
+    "note": "Today 'a gente' is the everyday Brazilian 'we', with a 3rd person verb: a gente vai = we're going."
+  },
   "a-não-ser#phrase": {
     "key": "a-não-ser#phrase",
     "kind": "phrase",
@@ -49,6 +57,14 @@
     "lemma": "a trote",
     "gloss": "at a trot",
     "info": "Trote = a trot (a horse's pace between walking and galloping). Trote also means a prank call, and the hazing of new university students in Brazil."
+  },
+  "a-um-lado-e-outro#phrase": {
+    "key": "a-um-lado-e-outro#phrase",
+    "kind": "phrase",
+    "lemma": "a um lado e outro",
+    "gloss": "this way and that · to and fro",
+    "info": "Going from one side to the other.",
+    "note": "Today: 'de um lado pro outro'."
   },
   "a#it": {
     "key": "a#it",
@@ -112,6 +128,34 @@
     "gloss": "below · under · down",
     "info": "Abaixo de = below, under. Abaixo! = down with…!"
   },
+  "abolir#abolish": {
+    "key": "abolir#abolish",
+    "kind": "verb",
+    "lemma": "abolir",
+    "gloss": "to abolish",
+    "verb": {
+      "form": "Regular -ir verb, but with no eu presente form in the norm (abolo is avoided).",
+      "use": "Abolir = to abolish, do away with. A abolição = the abolition of slavery in Brazil (1888).",
+      "ex": [
+        ["A escravidão foi abolida em 1888.","Slavery was abolished in 1888."],
+        ["Querem abolir essa taxa.","They want to scrap this fee."]
+      ]
+    }
+  },
+  "aborrecer#annoy": {
+    "key": "aborrecer#annoy",
+    "kind": "verb",
+    "lemma": "aborrecer",
+    "gloss": "to annoy · to upset · to bore",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (aborreço).",
+      "use": "Aborrecer = to annoy, upset, get someone down, or bore. Aborrecer-se = to get annoyed. Aborrecimento = annoyance. In everyday Brazilian, chatear is more common: isso me chateia.",
+      "ex": [
+        ["Não quero te aborrecer.","I don't want to bother you."],
+        ["Isso me chateia muito.","That really gets me down (everyday)."]
+      ]
+    }
+  },
   "abotoar#button": {
     "key": "abotoar#button",
     "kind": "verb",
@@ -123,6 +167,20 @@
       "ex": [
         ["Abotoa o casaco, está frio.","Button up your coat, it's cold."],
         ["Ele andava sempre abotoado.","He always went about buttoned up."]
+      ]
+    }
+  },
+  "abrochar#fasten": {
+    "key": "abrochar#fasten",
+    "kind": "verb",
+    "lemma": "abrochar",
+    "gloss": "to fasten (with a brooch or clasp)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abrochar = to fasten with a broche (brooch) or clasp. Rare today: prender, fechar.",
+      "ex": [
+        ["Abrochou o xale com um camafeu.","She fastened the shawl with a cameo."],
+        ["Prendeu o xale com um broche.","She pinned the shawl with a brooch (everyday)."]
       ]
     }
   },
@@ -196,6 +254,13 @@
         ["Ela acabava de sair quando eu liguei.","She had just gone out when I called."]
       ]
     }
+  },
+  "ação#action": {
+    "key": "ação#action",
+    "kind": "word",
+    "lemma": "ação",
+    "gloss": "action · effect",
+    "info": "Action, the working of something: a ação do tempo (the work of time). Also a share (on the stock market) and a lawsuit."
   },
   "aceitar#accept": {
     "key": "aceitar#accept",
@@ -283,6 +348,20 @@
       ]
     }
   },
+  "acompanhar#follow": {
+    "key": "acompanhar#follow",
+    "kind": "verb",
+    "lemma": "acompanhar",
+    "gloss": "to follow · to go with · to keep up with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acompanhar = to go with someone, to follow (with your eyes), to keep up with: acompanhar uma série (follow a series), acompanhar o ritmo.",
+      "ex": [
+        ["Te acompanho até a porta.","I'll see you to the door."],
+        ["Você acompanha a novela?","Do you follow the soap?"]
+      ]
+    }
+  },
   "acordar#wake": {
     "key": "acordar#wake",
     "kind": "verb",
@@ -326,11 +405,32 @@
       ]
     }
   },
+  "acusar#accuse": {
+    "key": "acusar#accuse",
+    "kind": "verb",
+    "lemma": "acusar",
+    "gloss": "to accuse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acusar alguém de algo = to accuse someone of something. Acusar o recebimento = to acknowledge receipt.",
+      "ex": [
+        ["Me acusaram de mentir.","They accused me of lying."],
+        ["Ninguém te acusou de nada.","Nobody accused you of anything."]
+      ]
+    }
+  },
   "adolescência#adolescence": {
     "key": "adolescência#adolescence",
     "kind": "word",
     "lemma": "adolescência",
     "gloss": "adolescence · youth"
+  },
+  "adorno#ornament": {
+    "key": "adorno#ornament",
+    "kind": "word",
+    "lemma": "adorno",
+    "gloss": "ornament · decoration",
+    "info": "Something worn or added for decoration."
   },
   "adquirir#acquire": {
     "key": "adquirir#acquire",
@@ -559,6 +659,14 @@
     "gloss": "some · a few · any",
     "info": "Alguns, algumas = some, a few. In a negative sentence it can mean 'none at all': sem dúvida alguma = without any doubt."
   },
+  "alguma-vez#phrase": {
+    "key": "alguma-vez#phrase",
+    "kind": "phrase",
+    "lemma": "alguma vez",
+    "gloss": "sometimes · now and then · (today) ever",
+    "info": "In the book: on some occasions, now and then.",
+    "note": "Today 'alguma vez' mostly means 'ever': você já foi a Paris alguma vez? For 'sometimes': às vezes, de vez em quando."
+  },
   "ali#there": {
     "key": "ali#there",
     "kind": "common",
@@ -586,6 +694,20 @@
     "gloss": "high · tall · loud · deep",
     "info": "Altos destinos = a high destiny. Um alto silêncio = a deep silence. Falar alto = to speak loudly."
   },
+  "alugar#hire-out": {
+    "key": "alugar#hire-out",
+    "kind": "verb",
+    "lemma": "alugar",
+    "gloss": "to hire out · to rent",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (aluguei).",
+      "use": "Alugar = to rent, both ways: to let something out or to rent it from someone. Aluga-se = to let. In 1857 enslaved people were also hired out to others for a fee.",
+      "ex": [
+        ["Aluguei um apartamento em Copacabana.","I rented a flat in Copacabana."],
+        ["Aluga-se casa.","House to let."]
+      ]
+    }
+  },
   "amanhã#tomorrow": {
     "key": "amanhã#tomorrow",
     "kind": "word",
@@ -612,6 +734,13 @@
     "lemma": "amargo",
     "gloss": "bitter",
     "info": "Amaríssimo = most bitter, very bitter: the -íssimo superlative, built on the Latin form amar-."
+  },
+  "ambos#both": {
+    "key": "ambos#both",
+    "kind": "common",
+    "lemma": "ambos / ambas",
+    "gloss": "both",
+    "info": "Ambos = both (a little formal). In speech: os dois, as duas."
   },
   "ameaçar#threaten": {
     "key": "ameaçar#threaten",
@@ -705,6 +834,13 @@
     "gloss": "story · anecdote",
     "info": "A short, often funny story. Today 'anedota' usually means a joke; Brazilians say 'piada' or 'história'."
   },
+  "ano-da-graça#phrase": {
+    "key": "ano-da-graça#phrase",
+    "kind": "phrase",
+    "lemma": "ano da graça",
+    "gloss": "year of grace (year of our Lord)",
+    "info": "A solemn, slightly ironic way to give a year: no ano da graça de 1857 = in the year of our Lord 1857. Used today only as a joke."
+  },
   "ano#year": {
     "key": "ano#year",
     "kind": "word",
@@ -764,6 +900,20 @@
     "lemma": "ao fundo",
     "gloss": "at the back"
   },
+  "ao-ganho#phrase": {
+    "key": "ao-ganho#phrase",
+    "kind": "phrase",
+    "lemma": "ao ganho (pôr ao ganho)",
+    "gloss": "out to earn (for the owner)",
+    "info": "Pôr escravos ao ganho = to send enslaved people out to work in the streets (as porters, sellers, craftsmen) and hand over a fixed sum to the owner each day. They were called escravos de ganho."
+  },
+  "ao-lado-de#phrase": {
+    "key": "ao-lado-de#phrase",
+    "kind": "phrase",
+    "lemma": "ao lado de",
+    "gloss": "beside · next to",
+    "info": "Ao lado de = next to: ao lado da janela. 'Ao lado do do marido' (beside her husband's) has do twice: the first is de + o 'the one' (the portrait), the second de + o 'the'."
+  },
   "ao-menos#phrase": {
     "key": "ao-menos#phrase",
     "kind": "phrase",
@@ -810,6 +960,20 @@
       "ex": [
         ["Apaga a luz!","Turn off the light!"],
         ["A lembrança nunca se apagou.","The memory never faded."]
+      ]
+    }
+  },
+  "apanhar#gather": {
+    "key": "apanhar#gather",
+    "kind": "verb",
+    "lemma": "apanhar",
+    "gloss": "to gather up · to pick up · to catch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apanhar = to pick up, gather, catch: apanhar flores (pick flowers), apanhar o cabelo (put your hair up). In Brazil it very often means to get a beating: apanhar = to be hit; o time apanhou (the team got thrashed).",
+      "ex": [
+        ["Apanhou o cabelo num coque.","She put her hair up in a bun."],
+        ["O menino apanhou do irmão.","The boy got hit by his brother."]
       ]
     }
   },
@@ -1024,6 +1188,20 @@
     "lemma": "assobradado",
     "gloss": "two-storey",
     "info": "From 'sobrado', the two-storey townhouse of colonial Rio."
+  },
+  "assombrar#frighten": {
+    "key": "assombrar#frighten",
+    "kind": "verb",
+    "lemma": "assombrar",
+    "gloss": "to frighten · to haunt · to amaze",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Assombrar = to frighten, haunt (casa assombrada = haunted house), or to amaze. Assombração = a ghost.",
+      "ex": [
+        ["Dizem que a casa é assombrada.","They say the house is haunted."],
+        ["Aquele quadro me assombrava.","That painting used to frighten me."]
+      ]
+    }
   },
   "atalhar#cut-in": {
     "key": "atalhar#cut-in",

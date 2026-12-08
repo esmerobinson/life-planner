@@ -97,6 +97,20 @@
       ]
     }
   },
+  "oferecer#offer": {
+    "key": "oferecer#offer",
+    "kind": "verb",
+    "lemma": "oferecer",
+    "gloss": "to offer",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (ofereço).",
+      "use": "Oferecer = to offer, give: oferecer ajuda. Oferecer-se para = to volunteer to.",
+      "ex": [
+        ["Posso te oferecer um café?","Can I offer you a coffee?"],
+        ["Ele se ofereceu pra ajudar.","He offered to help."]
+      ]
+    }
+  },
   "ofício#profession": {
     "key": "ofício#profession",
     "kind": "word",
@@ -183,11 +197,32 @@
     "gloss": "wage · salary",
     "note": "Today: 'salário'."
   },
+  "orelha#ear": {
+    "key": "orelha#ear",
+    "kind": "word",
+    "lemma": "orelha",
+    "gloss": "ear",
+    "info": "The outer ear. Ouvido = the inner ear, hearing. De orelha em pé = on the alert (ears pricked)."
+  },
+  "original#original": {
+    "key": "original#original",
+    "kind": "word",
+    "lemma": "original",
+    "gloss": "original",
+    "info": "As a noun: the original (person or thing a copy is made from). Plural originais."
+  },
   "os#the": {
     "key": "os#the",
     "kind": "common",
     "lemma": "os",
     "gloss": "the (m. pl.)"
+  },
+  "os#them": {
+    "key": "os#them",
+    "kind": "common",
+    "lemma": "os (pronoun)",
+    "gloss": "them",
+    "info": "The direct object pronoun for 'them' (masculine or mixed): aqui os tenho = here I have them. After some verb endings: -los, -nos. In speech: eles (vi eles)."
   },
   "ótimo#excellent": {
     "key": "ótimo#excellent",

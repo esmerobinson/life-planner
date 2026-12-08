@@ -52,6 +52,13 @@
       ]
     }
   },
+  "imoral#immoral": {
+    "key": "imoral#immoral",
+    "kind": "word",
+    "lemma": "imoral",
+    "gloss": "immoral",
+    "info": "Plural imorais."
+  },
   "impedir#prevent": {
     "key": "impedir#prevent",
     "kind": "verb",
@@ -142,6 +149,13 @@
     "lemma": "inquieto",
     "gloss": "restless · uneasy"
   },
+  "instantâneo#instant": {
+    "key": "instantâneo#instant",
+    "kind": "word",
+    "lemma": "instantâneo",
+    "gloss": "instant · instantaneous",
+    "info": "Fotografia instantânea = a snapshot. Café instantâneo = instant coffee."
+  },
   "instante#moment": {
     "key": "instante#moment",
     "kind": "word",
@@ -154,6 +168,13 @@
     "kind": "word",
     "lemma": "inteiramente",
     "gloss": "entirely · altogether"
+  },
+  "inteiro#whole": {
+    "key": "inteiro#whole",
+    "kind": "word",
+    "lemma": "inteiro",
+    "gloss": "whole · entire",
+    "info": "A casa inteira = the whole house. Por inteiro = completely."
   },
   "interior#inner": {
     "key": "interior#inner",

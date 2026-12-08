@@ -6,6 +6,13 @@
     "gloss": "neighbourhood · district",
     "info": "Aqui do bairro = from round here, a local."
   },
+  "bandó#bandeau": {
+    "key": "bandó#bandeau",
+    "kind": "word",
+    "lemma": "bandó",
+    "gloss": "bandeau (hairstyle)",
+    "info": "A 19th-century women's hairstyle: hair parted down the middle and drawn smoothly over each side of the forehead (from French bandeau)."
+  },
   "barba#beard": {
     "key": "barba#beard",
     "kind": "word",
@@ -42,6 +49,20 @@
         ["Basta apertar o botão.","All you have to do is press the button."]
       ]
     }
+  },
+  "bem-amado#beloved": {
+    "key": "bem-amado#beloved",
+    "kind": "word",
+    "lemma": "bem-amado",
+    "gloss": "beloved · well-beloved",
+    "info": "Bem (well) + amado (loved). Literary; 'O Bem-Amado' is a famous Brazilian soap opera (1973)."
+  },
+  "bem-aventurado#blessed": {
+    "key": "bem-aventurado#blessed",
+    "kind": "word",
+    "lemma": "bem-aventurado",
+    "gloss": "blessed · fortunate",
+    "info": "Blessed, happy in heaven. Bem-aventurados os pobres = blessed are the poor (the Beatitudes)."
   },
   "bem-pensado#phrase": {
     "key": "bem-pensado#phrase",
@@ -101,6 +122,14 @@
     "lemma": "bispo",
     "gloss": "bishop"
   },
+  "boceta#box": {
+    "key": "boceta#box",
+    "kind": "word",
+    "lemma": "boceta",
+    "gloss": "box (small box)",
+    "info": "In 1899, a small box, often for snuff; a boceta de Pandora = Pandora's box.",
+    "note": "Today in Brazil 'boceta' is a vulgar slang word for the female genitals. Always say 'a caixa de Pandora'."
+  },
   "bochecha#cheek": {
     "key": "bochecha#cheek",
     "kind": "word",
@@ -112,6 +141,13 @@
     "kind": "word",
     "lemma": "bolso",
     "gloss": "pocket"
+  },
+  "bom#good": {
+    "key": "bom#good",
+    "kind": "word",
+    "lemma": "bom",
+    "gloss": "good · kind",
+    "info": "Bom, boa, bons, boas. Boa criatura = a good soul, a kind person. Bom dia = good morning; tudo bom? = how's it going?"
   },
   "bonito#lovely": {
     "key": "bonito#lovely",

@@ -1,4 +1,25 @@
 {
+  "tachar#brand": {
+    "key": "tachar#brand",
+    "kind": "verb",
+    "lemma": "tachar",
+    "gloss": "to brand (as) · to label",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tachar alguém de = to brand or label someone as: foi tachado de louco. Careful: taxar (with x) = to tax. In speech: chamar de, rotular.",
+      "ex": [
+        ["Foi tachado de mentiroso.","He was branded a liar."],
+        ["Chamaram ele de louco.","They called him crazy (everyday)."]
+      ]
+    }
+  },
+  "tal-qual#phrase": {
+    "key": "tal-qual#phrase",
+    "kind": "phrase",
+    "lemma": "tal qual (tais quais)",
+    "gloss": "just as · exactly as",
+    "info": "Tal qual = exactly as, just like; plural tais quais: tais quais na outra casa = just as (they were) in the other house. Speech: igualzinho, do mesmo jeito que."
+  },
   "tal#such": {
     "key": "tal#such",
     "kind": "common",
@@ -52,11 +73,32 @@
     "gloss": "the Tortoise (a nickname)",
     "info": "José Dias's mocking nickname for Pádua. Tartaruga = tortoise, turtle."
   },
+  "tartaruga#tortoiseshell": {
+    "key": "tartaruga#tortoiseshell",
+    "kind": "word",
+    "lemma": "tartaruga",
+    "gloss": "tortoiseshell · turtle",
+    "info": "The animal (turtle, tortoise) or the hard shell used for combs and frames: pente de tartaruga = tortoiseshell comb."
+  },
   "teatro#theatre": {
     "key": "teatro#theatre",
     "kind": "word",
     "lemma": "teatro",
     "gloss": "theatre"
+  },
+  "teimar#insist": {
+    "key": "teimar#insist",
+    "kind": "verb",
+    "lemma": "teimar",
+    "gloss": "to insist · to persist stubbornly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Teimar em + infinitive = to insist on doing, stubbornly: teima em não usar casaco. Teimoso = stubborn; teimosia = stubbornness.",
+      "ex": [
+        ["Ele teima em dizer que tem razão.","He insists he's right."],
+        ["Não teima comigo!","Don't argue with me!"]
+      ]
+    }
   },
   "tempo#time": {
     "key": "tempo#time",
@@ -214,6 +256,13 @@
       "left": "'Tomara!' alone is an everyday reply: 'Você vai passar na prova.' 'Tomara!' (= I hope so!). 'Tomara ele que' with a named person is the old pattern."
     }
   },
+  "touca#cap": {
+    "key": "touca#cap",
+    "kind": "word",
+    "lemma": "touca",
+    "gloss": "cap (a woman's indoor cap) · bonnet",
+    "info": "A close-fitting cap. Today: a woollen hat (touca de lã), a swimming cap, a shower cap."
+  },
   "trabalhar#work": {
     "key": "trabalhar#work",
     "kind": "verb",
@@ -271,6 +320,13 @@
       ]
     }
   },
+  "trechozinho#little-patch": {
+    "key": "trechozinho#little-patch",
+    "kind": "word",
+    "lemma": "trechozinho",
+    "gloss": "little patch · little stretch",
+    "info": "Trecho (a stretch, a passage) + -zinho (small): a small stretch, here of beard."
+  },
   "trem#train": {
     "key": "trem#train",
     "kind": "word",
@@ -304,6 +360,19 @@
     "kind": "common",
     "lemma": "três",
     "gloss": "three"
+  },
+  "triângulo#triangle": {
+    "key": "triângulo#triangle",
+    "kind": "word",
+    "lemma": "triângulo",
+    "gloss": "triangle"
+  },
+  "trinta#thirty": {
+    "key": "trinta#thirty",
+    "kind": "common",
+    "lemma": "trinta",
+    "gloss": "thirty",
+    "info": "Trinta e um = thirty-one: the 'e' (and) joins tens and units."
   },
   "trocar#change": {
     "key": "trocar#change",

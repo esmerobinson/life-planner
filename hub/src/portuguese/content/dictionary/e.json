@@ -89,6 +89,14 @@
     "gloss": "on top of · on",
     "info": "Em cima de = on, on top of: em cima da mesa (on the table). Em cima alone = up, upstairs. With the article it joins: em cima do, em cima da."
   },
+  "em-pequeno#phrase": {
+    "key": "em-pequeno#phrase",
+    "kind": "phrase",
+    "lemma": "em pequeno",
+    "gloss": "as a child · when little",
+    "info": "Em + a stage of life = when (I) was…: em pequeno = as a little boy.",
+    "note": "Today: 'quando eu era pequeno' or 'quando criança'."
+  },
   "em-rapaz#phrase": {
     "key": "em-rapaz#phrase",
     "kind": "phrase",
@@ -158,6 +166,13 @@
     "kind": "word",
     "lemma": "encanto",
     "gloss": "charm · delight"
+  },
+  "encardido#grime": {
+    "key": "encardido#grime",
+    "kind": "word",
+    "lemma": "encardido",
+    "gloss": "grime · dinginess",
+    "info": "As a noun, the grime or yellowing that old things get. As an adjective (very common): dingy, grubby: uma camiseta encardida."
   },
   "enchente#flood": {
     "key": "enchente#flood",
@@ -337,6 +352,13 @@
       "left": "Entrar a + infinitive is gone from Brazilian speech. Entrar means 'to go in' (entra!, come in) and, in slang, 'to get into something': entrei numa de correr (I got into running)."
     }
   },
+  "entre#between": {
+    "key": "entre#between",
+    "kind": "common",
+    "lemma": "entre",
+    "gloss": "between · among",
+    "info": "Entre = between, among. Entre! = come in! (from the verb entrar)."
+  },
   "entretanto#however": {
     "key": "entretanto#however",
     "kind": "common",
@@ -480,6 +502,27 @@
     "gloss": "office",
     "info": "An office: escritório de advocacia (a law firm). Also a study at home."
   },
+  "escurecer#darken": {
+    "key": "escurecer#darken",
+    "kind": "verb",
+    "lemma": "escurecer",
+    "gloss": "to darken · to get dark",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (escureço).",
+      "use": "Escurecer = to get dark, to darken: já escureceu (it's already dark). No escurecer = at dusk.",
+      "ex": [
+        ["No inverno escurece cedo.","In winter it gets dark early."],
+        ["A foto escureceu com o tempo.","The photo darkened with time."]
+      ]
+    }
+  },
+  "escuro#dark": {
+    "key": "escuro#dark",
+    "kind": "word",
+    "lemma": "escuro",
+    "gloss": "dark",
+    "info": "Dark. No escuro = in the dark. Azul-escuro = dark blue."
+  },
   "esforço#effort": {
     "key": "esforço#effort",
     "kind": "word",
@@ -492,6 +535,13 @@
     "lemma": "específico",
     "gloss": "specific · (in the book, as a joke) of the species",
     "info": "Specific, particular. In 'idéias públicas e específicas' it plays on 'espécie' (species): ideas to do with carrying on the species, i.e. sex, as against politics."
+  },
+  "esperança#hope": {
+    "key": "esperança#hope",
+    "kind": "word",
+    "lemma": "esperança",
+    "gloss": "hope",
+    "info": "Hope. A esperança é a última que morre = hope is the last thing to die (a common saying)."
   },
   "espinho#thorn": {
     "key": "espinho#thorn",
@@ -573,6 +623,20 @@
     "gloss": "this",
     "info": "Este, esta, estes, estas = this, these (near me). Isto = this (thing). In speech Brazilians mostly use esse / essa for 'this' too."
   },
+  "estender#hold-out": {
+    "key": "estender#hold-out",
+    "kind": "verb",
+    "lemma": "estender",
+    "gloss": "to hold out · to stretch out · to extend",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Estender = to stretch out, hold out (estender a mão = hold out your hand), extend (estender o prazo), hang out (estender a roupa = hang out the washing).",
+      "ex": [
+        ["Estendeu a mão pra mim.","He held out his hand to me."],
+        ["Vou estender a roupa.","I'll hang the washing out."]
+      ]
+    }
+  },
   "esticar#stretch": {
     "key": "esticar#stretch",
     "kind": "verb",
@@ -627,6 +691,13 @@
         ["Ele estudou muito para a prova.","He studied hard for the exam."]
       ]
     }
+  },
+  "eterno#eternal": {
+    "key": "eterno#eternal",
+    "kind": "word",
+    "lemma": "eterno",
+    "gloss": "eternal · everlasting",
+    "info": "Eternal; in speech, endless, always the same: um eterno vestido escuro = the same dark dress, forever."
   },
   "eu#i": {
     "key": "eu#i",
@@ -737,6 +808,13 @@
         ["Me explica de novo?","Can you explain it to me again? (spoken)"]
       ]
     }
+  },
+  "expressão#expression": {
+    "key": "expressão#expression",
+    "kind": "word",
+    "lemma": "expressão",
+    "gloss": "expression",
+    "info": "A look on the face, or a phrase: uma expressão popular (a popular saying)."
   },
   "exterior#outer": {
     "key": "exterior#outer",

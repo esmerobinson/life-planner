@@ -12,6 +12,13 @@
     "lemma": "lacuna",
     "gloss": "gap · something missing"
   },
+  "lado#side": {
+    "key": "lado#side",
+    "kind": "word",
+    "lemma": "lado",
+    "gloss": "side · direction",
+    "info": "Side. Para todos os lados = in every direction. Do lado de = next to. Por outro lado = on the other hand."
+  },
   "lágrima#tear": {
     "key": "lágrima#tear",
     "kind": "word",
@@ -204,12 +211,33 @@
     "gloss": "lesson",
     "info": "A lesson, or homework: fazer a lição (do your homework). Lição de vida = a life lesson. For a class, Brazilians usually say 'aula'."
   },
+  "lidar#bustle": {
+    "key": "lidar#bustle",
+    "kind": "verb",
+    "lemma": "lidar",
+    "gloss": "to bustle about · to toil · (lidar com) to deal with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In the book, lidar = to work hard, bustle about the house. Today it is almost always lidar com = to deal with, cope with: não sei lidar com isso (I don't know how to deal with this).",
+      "ex": [
+        ["Ela sabe lidar com crianças.","She's good with children."],
+        ["Não sei lidar com isso.","I don't know how to deal with this."]
+      ]
+    }
+  },
   "ligeiro#light": {
     "key": "ligeiro#light",
     "kind": "word",
     "lemma": "ligeiro",
     "gloss": "light · swift",
     "note": "Ele é ligeiro = he's quick / sharp; vai ligeiro! = be quick!"
+  },
+  "lindo#beautiful": {
+    "key": "lindo#beautiful",
+    "kind": "word",
+    "lemma": "lindo",
+    "gloss": "beautiful · lovely",
+    "info": "Beautiful, gorgeous. Very common in Brazil, also for things: que lindo! (how lovely!)."
   },
   "língua#language": {
     "key": "língua#language",
@@ -241,6 +269,13 @@
     "kind": "word",
     "lemma": "longo",
     "gloss": "long"
+  },
+  "loteria#lottery": {
+    "key": "loteria#lottery",
+    "kind": "word",
+    "lemma": "loteria",
+    "gloss": "lottery",
+    "info": "A lottery. Casa lotérica = the shop where you play the lottery in Brazil (and pay bills)."
   },
   "louça#china": {
     "key": "louça#china",
