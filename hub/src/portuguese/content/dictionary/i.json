@@ -1,17 +1,50 @@
 {
-  "imprimi-lo#to-print-it": {
-    "key": "imprimi-lo#to-print-it",
+  "igual#the-same": {
+    "key": "igual#the-same",
+    "kind": "word",
+    "lemma": "igual",
+    "gloss": "the same · equal"
+  },
+  "imprimir#print": {
+    "key": "imprimir#print",
     "kind": "verb",
-    "lemma": "imprimir + o",
-    "gloss": "to print it",
-    "note": "Today: 'colocar isso no papel' or 'publicar'. The -lo form survives in formal writing.",
+    "lemma": "imprimir",
+    "gloss": "to print · to put in print",
+    "note": "For 'put into print' Brazilians today say 'publicar' or 'colocar no papel'. The -lo ending after an infinitive (imprimi-lo) survives in formal writing.",
     "verb": {
-      "form": "imprimir + o → imprimi-lo: the final r drops and 'o' becomes 'lo'.",
-      "use": "Imprimir = to print. With o/a, the -r drops: imprimir + o → imprimi-lo.",
-      "ex": [["Preciso imprimir o boleto.","I need to print the payment slip."]]
+      "form": "Regular -ir verb.",
+      "use": "Imprimir = to print. With the pronoun o / a, the final -r drops: imprimir + o → imprimi-lo.",
+      "ex": [
+        ["Preciso imprimir o boleto.","I need to print the payment slip."],
+        ["Você pode imprimir isso pra mim?","Can you print this for me?"]
+      ]
     }
   },
-  "indicações#instructions": {"key":"indicações#instructions","kind":"word","lemma":"indicação","gloss":"instructions · directions"},
-  "igual#the-same": {"key":"igual#the-same","kind":"word","lemma":"igual","gloss":"the same · equal"},
-  "interior#inner": {"key":"interior#inner","kind":"word","lemma":"interior","gloss":"inner · indoor"}
+  "indicação#instruction": {
+    "key": "indicação#instruction",
+    "kind": "word",
+    "lemma": "indicação",
+    "gloss": "instruction · direction"
+  },
+  "interior#inner": {
+    "key": "interior#inner",
+    "kind": "word",
+    "lemma": "interior",
+    "gloss": "inner · indoor"
+  },
+  "ir#go": {
+    "key": "ir#go",
+    "kind": "verb",
+    "lemma": "ir",
+    "gloss": "to go · (here) to move",
+    "verb": {
+      "form": "Irregular: vou, vai, vamos, vão; past fui, foi, fomos, foram (the same as ser).",
+      "use": "Ir and ser share the whole pretérito: fui, foi, fomos, foram, and future subjunctive (for, formos). Look at what follows: a place (para, a) means ir; a description means ser.",
+      "ex": [
+        ["Fomos à praia.","We went to the beach (ir)."],
+        ["Fomos felizes ali.","We were happy there (ser)."],
+        ["Quando formos ao Rio…","When we go to Rio… (future subjunctive)"]
+      ]
+    }
+  }
 }

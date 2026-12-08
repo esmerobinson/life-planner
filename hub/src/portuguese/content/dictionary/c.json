@@ -1,6 +1,88 @@
 {
-  "com#with": {"key":"com#with","kind":"common","lemma":"com","gloss":"with"},
-  "como#as": {"key":"como#as","kind":"common","lemma":"como","gloss":"as · like · how"},
+  "canto#corner": {
+    "key": "canto#corner",
+    "kind": "word",
+    "lemma": "canto",
+    "gloss": "corner",
+    "info": "Canto also means 'song' (from cantar)."
+  },
+  "casa#house": {
+    "key": "casa#house",
+    "kind": "word",
+    "lemma": "casa",
+    "gloss": "house · home"
+  },
+  "casuarina#casuarina-tree": {
+    "key": "casuarina#casuarina-tree",
+    "kind": "word",
+    "lemma": "casuarina",
+    "gloss": "casuarina tree (she-oak)"
+  },
+  "centro#centre": {
+    "key": "centro#centre",
+    "kind": "word",
+    "lemma": "centro",
+    "gloss": "centre · middle"
+  },
+  "césar#julius-caesar": {
+    "key": "césar#julius-caesar",
+    "kind": "name",
+    "lemma": "César",
+    "gloss": "Julius Caesar",
+    "info": "Roman general and dictator."
+  },
+  "chacarinha#little-garden": {
+    "key": "chacarinha#little-garden",
+    "kind": "word",
+    "lemma": "chácara + -inha",
+    "gloss": "a little garden plot",
+    "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
+    "note": "Still used: 'chácara' is a weekend country place."
+  },
+  "clássico#classical": {
+    "key": "clássico#classical",
+    "kind": "word",
+    "lemma": "clássico",
+    "gloss": "classical"
+  },
+  "com#with": {
+    "key": "com#with",
+    "kind": "common",
+    "lemma": "com",
+    "gloss": "with"
+  },
+  "como#as": {
+    "key": "como#as",
+    "kind": "common",
+    "lemma": "como",
+    "gloss": "as · like · how"
+  },
+  "construir#build": {
+    "key": "construir#build",
+    "kind": "verb",
+    "lemma": "construir",
+    "gloss": "to build",
+    "verb": {
+      "form": "-uir verb: construo, constrói, construímos, constroem.",
+      "use": "Construir: a -uir verb, with constrói, constroem in the present.",
+      "ex": [
+        ["Vão construir um prédio aqui.","They're going to build a building here."],
+        ["Construíram uma ponte nova.","They built a new bridge."]
+      ]
+    }
+  },
+  "construtor#builder": {
+    "key": "construtor#builder",
+    "kind": "word",
+    "lemma": "construtor",
+    "gloss": "builder"
+  },
+  "contraste#contrast": {
+    "key": "contraste#contrast",
+    "kind": "word",
+    "lemma": "contraste",
+    "gloss": "contrast"
+  },
   "criado#servant": {
     "key": "criado#servant",
     "kind": "word",
@@ -9,26 +91,14 @@
     "info": "A noun here: a household servant. The word is also the past participle of criar (to raise), so literally 'someone raised in the house'.",
     "note": "A household 'criado' is a 19th-century word; today 'empregado' or 'funcionário'."
   },
-  "casa#house": {"key":"casa#house","kind":"word","lemma":"casa","gloss":"house · home"},
-  "construir#to-build": {
-    "key": "construir#to-build",
-    "kind": "verb",
-    "lemma": "construir",
-    "gloss": "to build",
-    "verb": {
-      "form": "infinitivo",
-      "use": "Construir: a -uir verb, with constrói, constroem in the present.",
-      "ex": [["Vão construir um prédio aqui.","They're going to build a building here."]]
-    }
-  },
-  "criei#grew-up": {
-    "key": "criei#grew-up",
+  "criar#grow-up": {
+    "key": "criar#grow-up",
     "kind": "verb",
     "lemma": "criar",
-    "gloss": "(I) grew up",
+    "gloss": "to grow up (criar-se) · to raise",
     "note": "Today: 'cresci' or 'fui criado'.",
     "verb": {
-      "form": "pretérito perfeito · eu. 'me criei' = I was raised / grew up (reflexive).",
+      "form": "Regular -ar verb. Reflexive criar-se (me criei) = to grow up.",
       "use": "Criar = to create, to raise (children, animals). Criar-se = to grow up. Its participle 'criado' also means 'servant' (someone raised in the house).",
       "ex": [
         ["Fui criada pela minha avó.","I was raised by my grandmother."],
@@ -38,35 +108,11 @@
     "modern": {
       "line": "…a casa em que cresci, na antiga Rua de Mata-cavalos…",
       "how": "Crescer = to grow up (and to grow). Ser criado/criada por = to be raised by.",
-      "ex": [["Cresci no Rio.","I grew up in Rio."],["Fui criada pelos meus avós.","I was raised by my grandparents."]],
+      "ex": [
+        ["Cresci no Rio.","I grew up in Rio."],
+        ["Fui criada pelos meus avós.","I was raised by my grandparents."]
+      ],
       "left": "Me criei is still heard in the South and in the countryside: 'me criei na roça' = I grew up in the countryside."
     }
-  },
-  "construtor#builder": {"key":"construtor#builder","kind":"word","lemma":"construtor","gloss":"builder"},
-  "cantos#corners": {
-    "key": "cantos#corners",
-    "kind": "word",
-    "lemma": "canto",
-    "gloss": "corners",
-    "info": "Canto also means 'song' (from cantar)."
-  },
-  "centro#centre": {"key":"centro#centre","kind":"word","lemma":"centro","gloss":"centre · middle"},
-  "césar#julius-caesar": {
-    "key": "césar#julius-caesar",
-    "kind": "name",
-    "lemma": "César",
-    "gloss": "Julius Caesar",
-    "info": "Roman general and dictator."
-  },
-  "clássico#classical": {"key":"clássico#classical","kind":"word","lemma":"clássico","gloss":"classical"},
-  "chacarinha#a-little-garden": {
-    "key": "chacarinha#a-little-garden",
-    "kind": "word",
-    "lemma": "chácara + -inha",
-    "gloss": "a little garden plot",
-    "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
-    "note": "Still used: 'chácara' is a weekend country place."
-  },
-  "casuarina#casuarina-tree": {"key":"casuarina#casuarina-tree","kind":"word","lemma":"casuarina","gloss":"casuarina tree (she-oak)"},
-  "contraste#contrast": {"key":"contraste#contrast","kind":"word","lemma":"contraste","gloss":"contrast"}
+  }
 }

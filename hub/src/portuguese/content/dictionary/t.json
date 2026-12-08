@@ -1,34 +1,35 @@
 {
-  "tão#so": {"key":"tão#so","kind":"common","lemma":"tão","gloss":"so"},
-  "também#also": {"key":"também#also","kind":"common","lemma":"também","gloss":"also · too"},
-  "três#three": {"key":"três#three","kind":"common","lemma":"três","gloss":"three"},
-  "tais#such": {"key":"tais#such","kind":"common","lemma":"tal (pl.)","gloss":"such"},
-  "tecto#ceiling": {
-    "key": "tecto#ceiling",
+  "tal#such": {
+    "key": "tal#such",
+    "kind": "common",
+    "lemma": "tal",
+    "gloss": "such"
+  },
+  "também#also": {
+    "key": "também#also",
+    "kind": "common",
+    "lemma": "também",
+    "gloss": "also · too"
+  },
+  "tão#so": {
+    "key": "tão#so",
+    "kind": "common",
+    "lemma": "tão",
+    "gloss": "so"
+  },
+  "tempo#time": {
+    "key": "tempo#time",
     "kind": "word",
-    "lemma": "teto",
-    "gloss": "ceiling",
-    "note": "Old spelling. Silent letters like this c were dropped from Brazilian spelling in 1943: today 'teto'."
+    "lemma": "tempo",
+    "gloss": "time · era"
   },
-  "tomam#hold": {
-    "key": "tomam#hold",
-    "kind": "verb",
-    "lemma": "tomar",
-    "gloss": "(they) hold · take",
-    "verb": {
-      "form": "presente · eles. Here the birds hold the garlands in their beaks.",
-      "use": "Tomar = to take, hold, drink. Very common: tomar café, tomar banho (shower), tomar cuidado (be careful).",
-      "ex": [["Vou tomar um café.","I'm going to have a coffee."],["Toma cuidado!","Be careful!"]]
-    }
-  },
-  "tempo#time": {"key":"tempo#time","kind":"word","lemma":"tempo","gloss":"time · era"},
-  "tenho#i-have": {
-    "key": "tenho#i-have",
+  "ter#have": {
+    "key": "ter#have",
     "kind": "verb",
     "lemma": "ter",
-    "gloss": "I have",
+    "gloss": "to have",
     "verb": {
-      "form": "presente · eu",
+      "form": "Irregular: tenho, tem, temos, têm; past tive, teve.",
       "use": "Ter is irregular: tenho, tem, temos, têm; past tive, teve; future subjunctive tiver. 'Tem' also means 'there is' in Brazilian speech: tem um bar ali.",
       "ex": [
         ["Tenho dois irmãos.","I have two brothers."],
@@ -36,5 +37,38 @@
         ["Se tiver tempo, eu vou.","If I have time, I'll go (tiver: future subjunctive)."]
       ]
     }
+  },
+  "teto#ceiling": {
+    "key": "teto#ceiling",
+    "kind": "word",
+    "lemma": "teto",
+    "gloss": "ceiling",
+    "note": "Old spelling. Silent letters like this c were dropped from Brazilian spelling in 1943: today 'teto'."
+  },
+  "título#title": {
+    "key": "título#title",
+    "kind": "word",
+    "lemma": "título",
+    "gloss": "title"
+  },
+  "tomar#hold": {
+    "key": "tomar#hold",
+    "kind": "verb",
+    "lemma": "tomar",
+    "gloss": "to hold · to take",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tomar = to take, hold, drink. Very common: tomar café, tomar banho (shower), tomar cuidado (be careful).",
+      "ex": [
+        ["Vou tomar um café.","I'm going to have a coffee."],
+        ["Toma cuidado!","Be careful!"]
+      ]
+    }
+  },
+  "três#three": {
+    "key": "três#three",
+    "kind": "common",
+    "lemma": "três",
+    "gloss": "three"
   }
 }

@@ -1,11 +1,21 @@
 {
-  "grinaldas#garlands": {"key":"grinaldas#garlands","kind":"word","lemma":"grinalda","gloss":"garlands"},
-  "grandes#large": {"key":"grandes#large","kind":"word","lemma":"grande","gloss":"large · big"},
   "gosto#taste": {
     "key": "gosto#taste",
     "kind": "word",
     "lemma": "gosto",
     "gloss": "taste · fashion",
     "info": "'era gosto do tempo' = it was the fashion of the time."
+  },
+  "grande#large": {
+    "key": "grande#large",
+    "kind": "word",
+    "lemma": "grande",
+    "gloss": "large · big"
+  },
+  "grinalda#garland": {
+    "key": "grinalda#garland",
+    "kind": "word",
+    "lemma": "grinalda",
+    "gloss": "garland"
   }
 }

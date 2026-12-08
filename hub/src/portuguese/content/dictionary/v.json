@@ -1,23 +1,41 @@
 {
-  "vivo#i-live": {
-    "key": "vivo#i-live",
-    "kind": "verb",
-    "lemma": "viver",
-    "gloss": "I live",
-    "verb": {
-      "form": "presente · eu. Viver = to live (be alive, live a life); morar = to live somewhere.",
-      "use": "Viver = to live (be alive, live a life, live somewhere in a broad sense). Morar = to live at an address. Both appear in this paragraph: 'vivo só' and 'a casa em que moro'.",
-      "ex": [["Vivo bem.","I live well."],["Ela vive viajando.","She's always travelling (lit. lives travelling)."]]
+  "vá-lá#phrase": {
+    "key": "vá-lá#phrase",
+    "kind": "phrase",
+    "lemma": "vá lá",
+    "gloss": "but there it is · never mind",
+    "info": "Literally 'let it go there' (vá = subjunctive of ir).",
+    "note": "Brazilians now say 'mas tudo bem' or 'mas enfim'. 'Vá lá' sounds old-fashioned or European.",
+    "modern": {
+      "line": "…um desejo tão particular que me dá vergonha contar, mas enfim.",
+      "how": "Mas enfim = but anyway / but there it is: very common, to wave something off. Tudo bem = it's fine. Fazer o quê? = what can you do?",
+      "ex": [
+        ["Perdi o ônibus, mas enfim.","I missed the bus, but anyway."],
+        ["Choveu o dia todo. Fazer o quê?","It rained all day. What can you do?"]
+      ],
+      "left": "Vá lá is still used for 'fine, go on then': 'Vá lá, eu te ajudo' (okay, fine, I'll help you), with a slightly old or European feel."
     }
   },
-  "vexa#embarrasses": {
-    "key": "vexa#embarrasses",
+  "varanda#veranda": {
+    "key": "varanda#veranda",
+    "kind": "word",
+    "lemma": "varanda",
+    "gloss": "veranda · balcony"
+  },
+  "velho#old": {
+    "key": "velho#old",
+    "kind": "word",
+    "lemma": "velho",
+    "gloss": "old"
+  },
+  "vexar#embarrass": {
+    "key": "vexar#embarrass",
     "kind": "verb",
     "lemma": "vexar",
-    "gloss": "embarrasses",
+    "gloss": "to embarrass",
     "note": "Rare today. People say 'me dá vergonha' or 'tenho vergonha de…'.",
     "verb": {
-      "form": "presente · ele. 'me vexa' = it embarrasses me.",
+      "form": "Regular -ar verb.",
       "use": "Vexar = to embarrass, shame. Survives mostly in 'vexame' (an embarrassing scene): que vexame!",
       "ex": [
         ["Que vexame!","How embarrassing!"],
@@ -36,14 +54,19 @@
       "left": "Vexar itself is gone from speech, but its family lives on: vexame (an embarrassing scene) is everyday Brazilian, especially 'passar vexame' = to embarrass yourself ('Passei o maior vexame na festa'). In the Northeast, 'vexado' means 'in a hurry'."
     }
   },
-  "varanda#veranda": {"key":"varanda#veranda","kind":"word","lemma":"varanda","gloss":"veranda · balcony"},
-  "vinha#came": {
-    "key": "vinha#came",
+  "vida#life": {
+    "key": "vida#life",
+    "kind": "word",
+    "lemma": "vida",
+    "gloss": "life"
+  },
+  "vir#come": {
+    "key": "vir#come",
     "kind": "verb",
     "lemma": "vir",
-    "gloss": "(it) came · dated",
+    "gloss": "to come · (here) to date from",
     "verb": {
-      "form": "imperfeito · ela. 'vinha do decênio anterior' = it dated from the decade before.",
+      "form": "Irregular: venho, vem, vimos, vêm; past vim, veio.",
       "use": "Vir is irregular: venho, vem, vimos, vêm; past vim, veio; imperfect vinha; future subjunctive vier ('quando você vier' = when you come).",
       "ex": [
         ["Ele vinha todo domingo.","He used to come every Sunday."],
@@ -51,23 +74,18 @@
       ]
     }
   },
-  "velha#old": {"key":"velha#old","kind":"word","lemma":"velho","gloss":"old"},
-  "vida#life": {"key":"vida#life","kind":"word","lemma":"vida","gloss":"life"},
-  "vá-lá#phrase": {
-    "key": "vá-lá#phrase",
-    "kind": "phrase",
-    "lemma": "vá lá",
-    "gloss": "but there it is · never mind",
-    "info": "Literally 'let it go there' (vá = subjunctive of ir).",
-    "note": "Brazilians now say 'mas tudo bem' or 'mas enfim'. 'Vá lá' sounds old-fashioned or European.",
-    "modern": {
-      "line": "…um desejo tão particular que me dá vergonha contar, mas enfim.",
-      "how": "Mas enfim = but anyway / but there it is: very common, to wave something off. Tudo bem = it's fine. Fazer o quê? = what can you do?",
+  "viver#live": {
+    "key": "viver#live",
+    "kind": "verb",
+    "lemma": "viver",
+    "gloss": "to live",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Viver = to live (be alive, live a life, live somewhere in a broad sense). Morar = to live at an address: vivo só (I live alone), but a casa em que moro (the house I live in).",
       "ex": [
-        ["Perdi o ônibus, mas enfim.","I missed the bus, but anyway."],
-        ["Choveu o dia todo. Fazer o quê?","It rained all day. What can you do?"]
-      ],
-      "left": "Vá lá is still used for 'fine, go on then': 'Vá lá, eu te ajudo' (okay, fine, I'll help you), with a slightly old or European feel."
+        ["Vivo bem.","I live well."],
+        ["Ela vive viajando.","She's always travelling (lit. lives travelling)."]
+      ]
     }
   }
 }

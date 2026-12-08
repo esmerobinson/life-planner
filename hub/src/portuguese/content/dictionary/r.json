@@ -1,22 +1,35 @@
 {
-  "reproduzir#to-reproduce": {
-    "key": "reproduzir#to-reproduce",
+  "razão#reason": {
+    "key": "razão#reason",
+    "kind": "word",
+    "lemma": "razão",
+    "gloss": "reason"
+  },
+  "reproduzir#reproduce": {
+    "key": "reproduzir#reproduce",
     "kind": "verb",
     "lemma": "reproduzir",
     "gloss": "to reproduce",
     "verb": {
-      "form": "infinitivo",
+      "form": "-uzir verb: reproduzo, reproduz, reproduzimos, reproduzem.",
       "use": "Like produzir, traduzir: reproduz (no final -e) in the present, 3rd person.",
-      "ex": [["Ele reproduziu a casa antiga.","He reproduced the old house."]]
+      "ex": [
+        ["Ele reproduziu a casa antiga.","He reproduced the old house."],
+        ["É difícil reproduzir esse som.","It's hard to reproduce that sound."]
+      ]
     }
   },
-  "razão#reason": {"key":"razão#reason","kind":"word","lemma":"razão","gloss":"reason"},
-  "ruidosa#noisy": {"key":"ruidosa#noisy","kind":"word","lemma":"ruidoso","gloss":"noisy"},
   "rua-de-mata-cavalos#phrase": {
     "key": "rua-de-mata-cavalos#phrase",
     "kind": "phrase",
     "lemma": "Rua de Mata-cavalos",
     "gloss": "Mata-cavalos Street",
     "info": "Literally 'Kill-horses Street', in central Rio. It's now Rua do Riachuelo, in Lapa / Centro: you can walk it."
+  },
+  "ruidoso#noisy": {
+    "key": "ruidoso#noisy",
+    "kind": "word",
+    "lemma": "ruidoso",
+    "gloss": "noisy"
   }
 }

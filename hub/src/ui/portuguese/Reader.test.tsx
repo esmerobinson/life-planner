@@ -53,7 +53,10 @@ const setup = (over: Partial<React.ComponentProps<typeof Reader>> = {}) => {
 
 describe("<Reader>", () => {
   it("renders entry tokens as buttons named by their text, others as plain text", () => {
-    const { container } = setup();
+    const plain = structuredClone(chapter);
+    const t = plain.paragraphs[0].tokens;
+    t[t.findIndex((x) => x[0] === "título")] = ["título", null];
+    const { container } = setup({ chapter: plain });
     expect(screen.getAllByRole("button", { name: "Agora" }).length).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: "título" })).toBeNull();
     expect(container.textContent).toContain("título");
@@ -69,7 +72,7 @@ describe("<Reader>", () => {
   it("clicking a word reports its entry key and 0-based paragraph", () => {
     const { onPick } = setup();
     fireEvent.click(screen.getByRole("button", { name: "fi-la" }));
-    expect(onPick).toHaveBeenCalledWith({ key: "fi-la#i-had-it", phrase: false, text: "fi-la", para: 1, why: "fi-la" });
+    expect(onPick).toHaveBeenCalledWith({ key: "fazer#have-done", phrase: false, text: "fi-la", para: 1, why: "fi-la" });
   });
 
   it("clicking a phrase reports the phrase key and phrase true", () => {
@@ -79,7 +82,7 @@ describe("<Reader>", () => {
   });
 
   it("marks the selected entry", () => {
-    setup({ selected: "fi-la#i-had-it" });
+    setup({ selected: "fazer#have-done" });
     expect(screen.getByRole("button", { name: "fi-la" })).toHaveClass("sel");
     expect(screen.getByRole("button", { name: "fi-la" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByRole("button", { name: "Agora" })[0]).toHaveAttribute("aria-pressed", "false");
@@ -97,7 +100,7 @@ describe("<Reader>", () => {
 
   it("header shows page and progress", () => {
     setup();
-    expect(screen.getByText(/of 308 · this chapter: pages 5–7/)).toBeInTheDocument();
+    expect(screen.getByText(/of 310 · this chapter: pages 5–7/)).toBeInTheDocument();
     expect(screen.getByText("Page 5")).toBeInTheDocument();
     expect(screen.getByText(/Paragraph 1 of 5 · about 2 min left/)).toBeInTheDocument();
     const bar = screen.getByRole("progressbar");

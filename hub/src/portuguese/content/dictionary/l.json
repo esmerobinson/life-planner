@@ -1,34 +1,28 @@
 {
-  "lhes#to-them": {
-    "key": "lhes#to-them",
-    "kind": "common",
-    "lemma": "lhes",
-    "gloss": "to them",
-    "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
-    "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
+  "lavadouro#wash-house": {
+    "key": "lavadouro#wash-house",
+    "kind": "word",
+    "lemma": "lavadouro",
+    "gloss": "wash-house · washing place",
+    "info": "Where clothes were washed by hand.",
+    "note": "Today: 'tanque' or 'área de serviço'."
   },
-  "levado#driven": {
-    "key": "levado#driven",
-    "kind": "verb",
-    "lemma": "levar",
-    "gloss": "driven · carried",
-    "verb": {
-      "form": "particípio (past participle), agreeing with 'I' (masc.).",
-      "use": "Levar = to take, carry, lead. Levado por = driven by. Levar is also 'to take (time)': levou duas horas.",
-      "ex": [
-        ["Levado pela curiosidade, abri a porta.","Driven by curiosity, I opened the door."],
-        ["Leva um guarda-chuva!","Take an umbrella!"]
-      ]
-    }
+  "legume#vegetables": {
+    "key": "legume#vegetables",
+    "kind": "word",
+    "lemma": "legume",
+    "gloss": "vegetables",
+    "info": "Singular used for 'vegetables' in general.",
+    "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
   },
-  "lembrou-me#it-occurred-to": {
-    "key": "lembrou-me#it-occurred-to",
+  "lembrar#occur-to": {
+    "key": "lembrar#occur-to",
     "kind": "verb",
     "lemma": "lembrar",
-    "gloss": "it occurred to me",
+    "gloss": "to occur to (someone)",
     "note": "Today: 'tive a ideia de…' or 'resolvi…'.",
     "verb": {
-      "form": "pretérito perfeito · ele + me. Literally 'it reminded me' → 'the idea came to me'.",
+      "form": "Regular -ar verb.",
       "use": "Lembrar has three patterns: lembrar algo (remember something), lembrar-se de algo (remember something, reflexive), and old-style 'lembrou-me + infinitive' (it occurred to me to…). Modern Brazilian: 'me lembrei de…' or 'tive a ideia de…'.",
       "ex": [
         ["Lembrei do seu aniversário.","I remembered your birthday."],
@@ -47,21 +41,38 @@
       "left": "In Portugal people still say 'lembrou-me de…' (it reminded me of / I remembered)."
     }
   },
-  "legume#vegetables": {
-    "key": "legume#vegetables",
-    "kind": "word",
-    "lemma": "legume",
-    "gloss": "vegetables",
-    "info": "Singular used for 'vegetables' in general.",
-    "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
+  "levar#carry": {
+    "key": "levar#carry",
+    "kind": "verb",
+    "lemma": "levar",
+    "gloss": "to carry · to take · (levado de) driven by",
+    "verb": {
+      "form": "Regular -ar verb; participle levado.",
+      "use": "Levar = to take, carry, lead. Levado por = driven by. Levar is also 'to take (time)': levou duas horas.",
+      "ex": [
+        ["Levado pela curiosidade, abri a porta.","Driven by curiosity, I opened the door."],
+        ["Leva um guarda-chuva!","Take an umbrella!"]
+      ]
+    }
   },
-  "lavadouro#wash-house": {
-    "key": "lavadouro#wash-house",
-    "kind": "word",
-    "lemma": "lavadouro",
-    "gloss": "wash-house · washing place",
-    "info": "Where clothes were washed by hand.",
-    "note": "Today: 'tanque' or 'área de serviço'."
+  "lhes#to-them": {
+    "key": "lhes#to-them",
+    "kind": "common",
+    "lemma": "lhes",
+    "gloss": "to them",
+    "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
+    "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
   },
-  "louça#china": {"key":"louça#china","kind":"word","lemma":"louça","gloss":"china · crockery"}
+  "livro#book": {
+    "key": "livro#book",
+    "kind": "word",
+    "lemma": "livro",
+    "gloss": "book"
+  },
+  "louça#china": {
+    "key": "louça#china",
+    "kind": "word",
+    "lemma": "louça",
+    "gloss": "china · crockery"
+  }
 }
