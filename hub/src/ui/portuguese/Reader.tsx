@@ -42,7 +42,8 @@ function phraseText(tokens: Token[], i: number): string {
   return tokens
     .slice(a, b + 1)
     .map((t) => t[0])
-    .join("");
+    .join("")
+    .trim();
 }
 
 /**

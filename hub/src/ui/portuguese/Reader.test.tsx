@@ -215,6 +215,43 @@ describe("<Reader> words inside a turn of phrase", () => {
     expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ key: "dar-curso#phrase", phrase: true, text: "deram curso" }));
   });
 
+  it("a phrase broken by keyed words opens as the whole phrase from every part", () => {
+    const c = structuredClone(chapter);
+    c.paragraphs[0].tokens = [
+      ["a", "a#x", "p#phrase"],
+      [" ", null, "p#phrase"],
+      ["b", null, "p#phrase"],
+      [" ", null, "p#phrase"],
+      ["c", "c#y", "p#phrase"],
+      [" ", null, "p#phrase"],
+      ["d", null, "p#phrase"],
+    ];
+    const { onPick, container } = setup({ chapter: c });
+    expect(container.querySelector(".pt-text")!.textContent).toBe("a b c d");
+    for (const name of ["b", "d"]) fireEvent.click(screen.getAllByRole("button", { name })[0]);
+    for (const name of ["a", "c"]) fireEvent.click(screen.getAllByRole("button", { name })[0]);
+    expect(onPick.mock.calls.map(([p]) => p.text ?? "")).toEqual(["a b c d", "a b c d", "a", "c"]);
+    expect(onPick.mock.calls.slice(2).map(([p]) => p.inPhrase.text)).toEqual(["a b c d", "a b c d"]);
+  });
+
+  it("the same phrase twice in a paragraph stays two separate phrases", () => {
+    const c = structuredClone(chapter);
+    c.paragraphs[0].tokens = [
+      ["Dom", "dom#dom", "dom-casmurro#phrase"],
+      [" ", null, "dom-casmurro#phrase"],
+      ["Casmurro", "casmurro#withdrawn", "dom-casmurro#phrase"],
+      [", ", null],
+      ["vou", "ir#going-to"],
+      [", ", null],
+      ["Dom", "dom#dom", "dom-casmurro#phrase"],
+      [" ", null, "dom-casmurro#phrase"],
+      ["Casmurro", "casmurro#withdrawn", "dom-casmurro#phrase"],
+    ];
+    const { onPick } = setup({ chapter: c });
+    fireEvent.click(screen.getAllByRole("button", { name: "Dom" })[1]);
+    expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ inPhrase: { key: "dom-casmurro#phrase", text: "Dom Casmurro" } }));
+  });
+
   it("a keyed word inside a phrase tells the panel which phrase it belongs to", () => {
     const { onPick } = setup({ chapter: run() });
     fireEvent.click(screen.getAllByRole("button", { name: "Dom" })[0]);

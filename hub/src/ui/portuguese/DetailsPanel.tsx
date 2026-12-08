@@ -212,6 +212,7 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear, onPick }: DetailsPa
       )}
       {pick.inPhrase && onPick && (
         <button
+          type="button"
           className="pt-link pt-muted"
           onClick={() => onPick({ key: pick.inPhrase!.key, phrase: true, text: pick.inPhrase!.text, para: pick.para })}
         >
