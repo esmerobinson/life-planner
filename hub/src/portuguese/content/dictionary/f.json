@@ -82,12 +82,40 @@
       ]
     }
   },
+  "fechar#close": {
+    "key": "fechar#close",
+    "kind": "verb",
+    "lemma": "fechar",
+    "gloss": "to close · to shut",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fechar = to close. Fechar os olhos = to close your eyes. Fechado = closed; a person who is 'fechado' is reserved.",
+      "ex": [
+        ["Fecha a porta, por favor.","Close the door, please."],
+        ["A loja fecha às seis.","The shop closes at six."]
+      ]
+    }
+  },
+  "feio#ugly": {
+    "key": "feio#ugly",
+    "kind": "word",
+    "lemma": "feio",
+    "gloss": "ugly · rude",
+    "info": "Nome feio = a rude name, a swear word. 'Que feio!' = how rude! (to a child)."
+  },
   "feiticeiro#enchanting": {
     "key": "feiticeiro#enchanting",
     "kind": "word",
     "lemma": "feiticeiro",
     "gloss": "enchanting · bewitching",
     "info": "From feitiço (a spell). As an adjective it is literary: bewitching. As a noun it means sorcerer, witch."
+  },
+  "ficar-sabendo#phrase": {
+    "key": "ficar-sabendo#phrase",
+    "kind": "phrase",
+    "lemma": "ficar sabendo",
+    "gloss": "to find out · to learn",
+    "info": "Ficar sabendo (de) = to come to know, to hear about. Very common: Fiquei sabendo que você casou! = I heard you got married!"
   },
   "ficar#become": {
     "key": "ficar#become",
@@ -123,6 +151,13 @@
     "gloss": "aim · end",
     "info": "Fim = end (o fim do livro), and also aim, purpose: o meu fim = my aim. 'A fim de' = in order to."
   },
+  "fim#end": {
+    "key": "fim#end",
+    "kind": "word",
+    "lemma": "fim",
+    "gloss": "end",
+    "info": "O fim do livro = the end of the book. Fim de semana = weekend. Por fim = finally."
+  },
   "fisionomia#expression": {
     "key": "fisionomia#expression",
     "kind": "word",
@@ -150,5 +185,13 @@
     "gloss": "frequency · how often",
     "info": "Written freqüência in the book (1899 spelling). 'Com frequência' = often.",
     "note": "Spelled 'frequência' since 2009 (no ¨)."
+  },
+  "fumos-de-fidalgo#phrase": {
+    "key": "fumos-de-fidalgo#phrase",
+    "kind": "phrase",
+    "lemma": "fumos de fidalgo",
+    "gloss": "airs of a nobleman · pretensions to rank",
+    "info": "Fumos = smoke, so 'pretensions'; fidalgo = a nobleman (from 'filho de algo', son of someone).",
+    "note": "Today: 'ares de nobre' or 'pose de rico'."
   }
 }

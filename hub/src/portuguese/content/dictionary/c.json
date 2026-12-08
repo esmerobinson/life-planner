@@ -6,6 +6,26 @@
     "gloss": "hair (on the head)",
     "info": "Brazilians use the singular for a head of hair: meu cabelo. The book's plural 'os cabelos' is more literary."
   },
+  "calado#quiet": {
+    "key": "calado#quiet",
+    "kind": "word",
+    "lemma": "calado",
+    "gloss": "quiet · silent",
+    "info": "From calar, to fall silent. Ficar calado = to keep quiet. Cala a boca! = shut up!"
+  },
+  "cama#bed": {
+    "key": "cama#bed",
+    "kind": "word",
+    "lemma": "cama",
+    "gloss": "bed"
+  },
+  "camarote#box": {
+    "key": "camarote#box",
+    "kind": "word",
+    "lemma": "camarote",
+    "gloss": "box (in a theatre) · cabin",
+    "info": "A private box at the theatre. Today also a VIP box at Carnival or a stadium, and a cabin on a ship."
+  },
   "campo-santo#cemetery": {
     "key": "campo-santo#cemetery",
     "kind": "word",
@@ -42,11 +62,35 @@
     "gloss": "corner",
     "info": "Canto also means 'song' (from cantar)."
   },
+  "caro#dear": {
+    "key": "caro#dear",
+    "kind": "word",
+    "lemma": "caro",
+    "gloss": "dear · expensive",
+    "info": "Meu caro = my dear (in a letter). Usually caro means expensive: tá caro!"
+  },
   "casa#house": {
     "key": "casa#house",
     "kind": "word",
     "lemma": "casa",
     "gloss": "house · home"
+  },
+  "casmurro#withdrawn": {
+    "key": "casmurro#withdrawn",
+    "kind": "word",
+    "lemma": "casmurro",
+    "gloss": "withdrawn, sullen (man) · stubborn",
+    "info": "Two meanings. The dictionaries of the time gave 'stubborn, obstinate' first. The everyday meaning the neighbours mean is 'a quiet, withdrawn, sullen man'.",
+    "modern": {
+      "line": "Casmurro aqui não tem o sentido do dicionário, mas o que o povo deu: o de um homem calado e fechado.",
+      "how": "To describe someone like this today: fechado (reserved, closed off), na dele (keeps to himself), ranzinza (grumpy), carrancudo (scowling).",
+      "ex": [
+        ["Ele é muito fechado.","He's very reserved."],
+        ["Ela fica na dela.","She keeps to herself."],
+        ["Meu avô é meio ranzinza.","My grandpa is a bit grumpy."]
+      ],
+      "left": "Casmurro lives on mostly through this book: 'Dom Casmurro' is the name for any withdrawn, gloomy man. Dictionaries keep both senses: teimoso (stubborn) and retraído (withdrawn)."
+    }
   },
   "casuarina#casuarina-tree": {
     "key": "casuarina#casuarina-tree",
@@ -54,11 +98,24 @@
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
   },
+  "caverna#cave": {
+    "key": "caverna#cave",
+    "kind": "word",
+    "lemma": "caverna",
+    "gloss": "cave · den"
+  },
   "célebre#famous": {
     "key": "célebre#famous",
     "kind": "word",
     "lemma": "célebre",
     "gloss": "famous · memorable"
+  },
+  "central#central-railway": {
+    "key": "central#central-railway",
+    "kind": "name",
+    "lemma": "Central",
+    "gloss": "the Central (railway line)",
+    "info": "The Estrada de Ferro Central do Brasil, the railway from the centre of Rio through the northern suburbs, such as Engenho Novo. It took this name in 1889. Rio people still call the main station 'a Central'."
   },
   "centro#centre": {
     "key": "centro#centre",
@@ -80,6 +137,13 @@
     "gloss": "Julius Caesar",
     "info": "Roman general and dictator."
   },
+  "chá#tea": {
+    "key": "chá#tea",
+    "kind": "word",
+    "lemma": "chá",
+    "gloss": "tea · light evening meal",
+    "info": "In 1899 Rio, 'tomar chá' was also a light evening meal with tea, bread and cakes."
+  },
   "chacarinha#little-garden": {
     "key": "chacarinha#little-garden",
     "kind": "word",
@@ -87,6 +151,21 @@
     "gloss": "a little garden plot",
     "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
     "note": "Still used: 'chácara' is a weekend country place."
+  },
+  "chamar#call": {
+    "key": "chamar#call",
+    "kind": "verb",
+    "lemma": "chamar",
+    "gloss": "to call",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Chamar = to call (someone, a name, a taxi). Chamar alguém de… = to call someone something: me chamam de Dom Casmurro. Como você se chama? = What's your name?",
+      "ex": [
+        ["Como você se chama?","What's your name?"],
+        ["Me chamam de Bia.","They call me Bia."],
+        ["Chama um táxi.","Call a taxi."]
+      ]
+    }
   },
   "cidade#city": {
     "key": "cidade#city",
@@ -100,6 +179,21 @@
     "kind": "word",
     "lemma": "clássico",
     "gloss": "classical"
+  },
+  "cochilar#doze": {
+    "key": "cochilar#doze",
+    "kind": "verb",
+    "lemma": "cochilar",
+    "gloss": "to doze · to nod off",
+    "note": "Still everyday in Brazil.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cochilar = to doze, nod off. Everyday Brazilian, from Kimbundu (an Angolan language). Tirar um cochilo = to take a nap.",
+      "ex": [
+        ["Cochilei no sofá.","I dozed off on the sofa."],
+        ["Vou tirar um cochilo.","I'm going to take a nap."]
+      ]
+    }
   },
   "coisa#thing": {
     "key": "coisa#thing",
@@ -151,6 +245,13 @@
       ]
     }
   },
+  "comigo#with-me": {
+    "key": "comigo#with-me",
+    "kind": "common",
+    "lemma": "comigo",
+    "gloss": "with me",
+    "info": "Com + mim joined. Also contigo (with you, tu), conosco (with us), consigo (with himself)."
+  },
   "como#as": {
     "key": "como#as",
     "kind": "common",
@@ -163,6 +264,21 @@
     "lemma": "como (at the start)",
     "gloss": "since · as · because",
     "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
+  },
+  "conhecer#know": {
+    "key": "conhecer#know",
+    "kind": "verb",
+    "lemma": "conhecer",
+    "gloss": "to know (a person, a place)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (conheço, conheça).",
+      "use": "Conhecer = to know a person or place, be acquainted with. Saber = to know a fact or how to do something. Conhecer de vista = to know by sight. Prazer em conhecer = nice to meet you.",
+      "ex": [
+        ["Você conhece o Rio?","Have you been to Rio?"],
+        ["Conheço ele de vista.","I know him by sight."],
+        ["Prazer em conhecer!","Nice to meet you!"]
+      ]
+    }
   },
   "conseguir#manage": {
     "key": "conseguir#manage",
@@ -262,6 +378,20 @@
       ]
     }
   },
+  "continuar#go-on": {
+    "key": "continuar#go-on",
+    "kind": "verb",
+    "lemma": "continuar",
+    "gloss": "to go on · to continue",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Continuar = to go on, carry on. Continue! = go on! (to você). Continuar + gerúndio = to keep doing: continua chovendo.",
+      "ex": [
+        ["Continue, por favor.","Please go on."],
+        ["Continua chovendo.","It's still raining."]
+      ]
+    }
+  },
   "contraste#contrast": {
     "key": "contraste#contrast",
     "kind": "word",
@@ -315,5 +445,49 @@
       ],
       "left": "Me criei is still heard in the South and in the countryside: 'me criei na roça' = I grew up in the countryside."
     }
+  },
+  "cuidar#suppose": {
+    "key": "cuidar#suppose",
+    "kind": "verb",
+    "lemma": "cuidar (cuidar que)",
+    "gloss": "to think · to suppose",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899, cuidar que = to think, suppose: não cuide que… = don't think that… Today cuidar means to take care of: cuidar de alguém.",
+      "ex": [
+        ["Não cuide que me esqueci.","Don't think I've forgotten (1899 style)."],
+        ["Cuida bem dela.","Take good care of her (today)."]
+      ]
+    },
+    "modern": {
+      "line": "Meu caro Dom Casmurro, não pense que vou te liberar do teatro amanhã…",
+      "how": "Pensar que / achar que = to think that. Não pense que… / Nem pense que… = don't think that… Cuidar today: cuidar de = to look after; cuidado! = careful!",
+      "ex": [
+        ["Não pense que eu esqueci.","Don't think I've forgotten."],
+        ["Nem pensa em faltar!","Don't even think of missing it!"],
+        ["Eu cuido das crianças.","I look after the children."]
+      ],
+      "left": "The 'think' sense survives in 'cuidar' only in old books. The verb is very much alive as 'to take care of': cuida de você! (take care of yourself!), and in 'cuidado' (care, careful)."
+    }
+  },
+  "cumprimentar#greet": {
+    "key": "cumprimentar#greet",
+    "kind": "verb",
+    "lemma": "cumprimentar",
+    "gloss": "to greet",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cumprimentar = to greet, say hello to, shake hands with. Cumprimento = a greeting.",
+      "ex": [
+        ["Ele cumprimentou todo mundo.","He said hello to everyone."],
+        ["Cumprimenta sua mãe por mim.","Say hello to your mother for me."]
+      ]
+    }
+  },
+  "curto#short": {
+    "key": "curto#short",
+    "kind": "word",
+    "lemma": "curto",
+    "gloss": "short"
   }
 }

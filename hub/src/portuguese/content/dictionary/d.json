@@ -12,6 +12,21 @@
     "gloss": "of that (one)",
     "info": "'daquela outra' = of that other one (the old house)."
   },
+  "daqui#from-here": {
+    "key": "daqui#from-here",
+    "kind": "common",
+    "lemma": "daqui = de + aqui",
+    "gloss": "from here · from now",
+    "info": "Daqui até ao fim = from now until the end. Daqui a três meses = three months from now."
+  },
+  "dar-curso#phrase": {
+    "key": "dar-curso#phrase",
+    "kind": "phrase",
+    "lemma": "dar curso a",
+    "gloss": "to spread · to pass on",
+    "info": "Dar curso à alcunha = to spread the nickname around, to keep it going.",
+    "note": "Today: 'espalhar' (to spread)."
+  },
   "dar#give": {
     "key": "dar#give",
     "kind": "verb",
@@ -88,6 +103,13 @@
     "gloss": "specially · deliberately",
     "info": "Here: he had the house built specially, as a deliberate plan to copy the house he grew up in (a purpose-built house). The everyday meaning is 'on purpose': Fiz de propósito = I did it on purpose; Não foi de propósito = It wasn't on purpose.",
     "note": "Both meanings are alive today. For this sense Brazilians might also say 'especialmente' or 'sob medida' (made to measure)."
+  },
+  "de-vista-e-de-chapéu#phrase": {
+    "key": "de-vista-e-de-chapéu#phrase",
+    "kind": "phrase",
+    "lemma": "de vista e de chapéu",
+    "gloss": "by sight and to tip my hat to",
+    "info": "Conhecer de vista = to know by sight. 'E de chapéu' adds: enough to raise my hat to him in the street, but no more."
   },
   "de#by": {
     "key": "de#by",
@@ -166,6 +188,21 @@
       "left": "'Deitar' as 'throw, put' lives on in Portugal (deitar fora = throw away) and in Brazilian 'deitar e rolar' = to do as you please (lit. lie down and roll)."
     }
   },
+  "deixar#leave": {
+    "key": "deixar#leave",
+    "kind": "verb",
+    "lemma": "deixar",
+    "gloss": "to leave · to let",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Deixar has two jobs: to leave (a place or thing: deixa a chave aqui) and to let, allow (deixa eu ver = let me see). Deixar de + infinitive = to stop doing.",
+      "ex": [
+        ["Deixei o celular em casa.","I left my phone at home."],
+        ["Deixa eu ver!","Let me see!"],
+        ["Deixei de fumar.","I stopped smoking."]
+      ]
+    }
+  },
   "depois#then": {
     "key": "depois#then",
     "kind": "common",
@@ -239,6 +276,20 @@
     "lemma": "diferente",
     "gloss": "different"
   },
+  "dispensar#excuse": {
+    "key": "dispensar#excuse",
+    "kind": "verb",
+    "lemma": "dispensar",
+    "gloss": "to excuse (from) · to do without · to let go",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispensar alguém de algo = to excuse someone from: não o dispenso do teatro = I won't let you off the theatre. Also to do without (dispenso a ajuda) and to dismiss (an employee).",
+      "ex": [
+        ["O professor dispensou a turma mais cedo.","The teacher let the class go early."],
+        ["Dispenso comentários.","I can do without the comments."]
+      ]
+    }
+  },
   "disso#of-that": {
     "key": "disso#of-that",
     "kind": "common",
@@ -293,6 +344,20 @@
     "gloss": "two",
     "info": "Dois for masculine nouns, duas for feminine: dois anos, duas semanas. The book also uses the old form 'dous'.",
     "note": "'Dous' is an old form; today always 'dois'."
+  },
+  "dom#dom": {
+    "key": "dom#dom",
+    "kind": "word",
+    "lemma": "Dom",
+    "gloss": "Dom (a title for nobles and clergy)",
+    "info": "A title of honour, like 'Lord' or 'Sir', for kings, nobles and bishops: Dom Pedro II. Its feminine is Dona (D.), which is still the everyday polite title for a woman."
+  },
+  "domingo#sunday": {
+    "key": "domingo#sunday",
+    "kind": "word",
+    "lemma": "domingo",
+    "gloss": "Sunday",
+    "info": "Domingo vou jantar = I'll come to dinner on Sunday: no word for 'on' is needed."
   },
   "dormir#sleep": {
     "key": "dormir#sleep",

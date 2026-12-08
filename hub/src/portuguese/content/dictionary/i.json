@@ -66,6 +66,12 @@
     "lemma": "inquieto",
     "gloss": "restless · uneasy"
   },
+  "inteiramente#entirely": {
+    "key": "inteiramente#entirely",
+    "kind": "word",
+    "lemma": "inteiramente",
+    "gloss": "entirely · altogether"
+  },
   "interior#inner": {
     "key": "interior#inner",
     "kind": "word",
@@ -78,6 +84,20 @@
     "lemma": "interno",
     "gloss": "internal · (o interno) the inside",
     "info": "'O interno' = what is inside, the inner part."
+  },
+  "interromper#interrupt": {
+    "key": "interromper#interrupt",
+    "kind": "verb",
+    "lemma": "interromper",
+    "gloss": "to interrupt · to break off",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Interromper = to interrupt, to stop something halfway. Desculpa interromper = sorry to interrupt.",
+      "ex": [
+        ["Desculpa interromper.","Sorry to interrupt."],
+        ["Ele interrompeu a leitura.","He broke off his reading."]
+      ]
+    }
   },
   "ir#go": {
     "key": "ir#go",
@@ -93,5 +113,18 @@
         ["Quando formos ao Rio…","When we go to Rio… (future subjunctive)"]
       ]
     }
+  },
+  "ironia#irony": {
+    "key": "ironia#irony",
+    "kind": "word",
+    "lemma": "ironia",
+    "gloss": "irony"
+  },
+  "isso#that": {
+    "key": "isso#that",
+    "kind": "common",
+    "lemma": "isso",
+    "gloss": "that (thing)",
+    "info": "Isso = that (near you, or just mentioned). Por isso = so, that's why. Isso! = That's it!"
   }
 }

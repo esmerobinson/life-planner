@@ -19,6 +19,27 @@
     "lemma": "geologia",
     "gloss": "geology"
   },
+  "gesto#gesture": {
+    "key": "gesto#gesture",
+    "kind": "word",
+    "lemma": "gesto",
+    "gloss": "gesture · move"
+  },
+  "gostar#like": {
+    "key": "gostar#like",
+    "kind": "verb",
+    "lemma": "gostar (de)",
+    "gloss": "to like",
+    "verb": {
+      "form": "Regular -ar verb. Always with de: gostar de algo.",
+      "use": "Gostar de = to like. The de joins the article: gostar do livro, dos hábitos. Gostar de + infinitive = to like doing.",
+      "ex": [
+        ["Gosto de café.","I like coffee."],
+        ["Ela não gosta dos vizinhos.","She doesn't like the neighbours."],
+        ["Você gostou do filme?","Did you like the film?"]
+      ]
+    }
+  },
   "gosto#taste": {
     "key": "gosto#taste",
     "kind": "word",
@@ -44,5 +65,26 @@
     "kind": "word",
     "lemma": "grinalda",
     "gloss": "garland"
+  },
+  "guardar-rancor#phrase": {
+    "key": "guardar-rancor#phrase",
+    "kind": "phrase",
+    "lemma": "guardar rancor",
+    "gloss": "to bear a grudge",
+    "info": "Rancor = resentment. Não guardo rancor = I don't hold a grudge. Still everyday."
+  },
+  "guardar#keep": {
+    "key": "guardar#keep",
+    "kind": "verb",
+    "lemma": "guardar",
+    "gloss": "to keep · to put away",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Guardar = to keep, put away, save: guarda isso pra mim (keep this for me), guardar segredo (keep a secret), guardar rancor (bear a grudge).",
+      "ex": [
+        ["Guarda isso na gaveta.","Put this away in the drawer."],
+        ["Sabe guardar segredo?","Can you keep a secret?"]
+      ]
+    }
   }
 }

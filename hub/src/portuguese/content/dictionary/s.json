@@ -1,4 +1,19 @@
 {
+  "saber#know": {
+    "key": "saber#know",
+    "kind": "verb",
+    "lemma": "saber",
+    "gloss": "to know (a fact) · to know how",
+    "verb": {
+      "form": "Irregular: sei, sabe, sabemos, sabem; past soube; subjunctive saiba; soubesse.",
+      "use": "Saber = to know a fact, to know how to (sei nadar = I can swim). Ficar sabendo = to find out. Conhecer is for people and places.",
+      "ex": [
+        ["Não sei.","I don't know."],
+        ["Você sabe dirigir?","Can you drive?"],
+        ["Fiquei sabendo ontem.","I found out yesterday."]
+      ]
+    }
+  },
   "sabor#flavour": {
     "key": "sabor#flavour",
     "kind": "word",
@@ -59,6 +74,27 @@
     "info": "Senhor = sir, gentleman, and the polite 'you' to a man: o senhor está enganado = you are mistaken (sir). Sr. is its short form.",
     "note": "Still the polite 'you' in Brazil, especially to older people: O senhor quer um café?"
   },
+  "sentar#sit": {
+    "key": "sentar#sit",
+    "kind": "verb",
+    "lemma": "sentar",
+    "gloss": "to sit (down)",
+    "verb": {
+      "form": "Regular -ar verb. Often reflexive: sentar-se.",
+      "use": "Sentar(-se) = to sit down. Senta aí! = sit down! In Brazilian speech the se is often dropped: sentei do lado dele.",
+      "ex": [
+        ["Senta aqui do meu lado.","Sit here next to me."],
+        ["Ele se sentou perto da janela.","He sat down near the window."]
+      ]
+    }
+  },
+  "sentido#sense": {
+    "key": "sentido#sense",
+    "kind": "word",
+    "lemma": "sentido",
+    "gloss": "sense · meaning",
+    "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
+  },
   "ser#be": {
     "key": "ser#be",
     "kind": "verb",
@@ -73,6 +109,13 @@
         ["Foi um dia ótimo.","It was a great day (one event, over: perfeito)."]
       ]
     }
+  },
+  "seu#his": {
+    "key": "seu#his",
+    "kind": "common",
+    "lemma": "seu / sua",
+    "gloss": "his · her · its · their · your",
+    "info": "Seu agrees with the thing owned, not the owner: sua obra = his work. In Brazilian speech seu usually means 'your', and 'dele / dela' is used for his / her."
   },
   "sim#yes": {
     "key": "sim#yes",
@@ -102,5 +145,20 @@
     "lemma": "sombra",
     "gloss": "shade · shadow · ghost",
     "info": "Sombra = shadow, shade (from the sun), and in poetry a ghost, a shade of the dead."
+  },
+  "suceder#happen": {
+    "key": "suceder#happen",
+    "kind": "verb",
+    "lemma": "suceder",
+    "gloss": "to happen · to follow",
+    "note": "For 'happen', everyday Brazilian uses 'acontecer'. Suceder survives as 'to succeed (someone)' and in 'sucesso' (success).",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Suceder = to happen (literary), and to follow, succeed someone: o filho sucedeu o pai. Sucedeu que… = it so happened that… Today 'acontecer' is the everyday verb.",
+      "ex": [
+        ["Sucedeu que o trem atrasou.","It so happened that the train was late (literary)."],
+        ["O que aconteceu?","What happened? (everyday)"]
+      ]
+    }
   }
 }

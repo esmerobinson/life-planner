@@ -3529,5 +3529,1090 @@
         ]
       ]
     }
+  },
+  "num#in-a": {
+    "kind": "common",
+    "lemma": "num = em + um",
+    "gloss": "in a · on a",
+    "info": "Em + um joined: num trem = on a train. Also numa (em + uma)."
+  },
+  "ele#he": {
+    "kind": "common",
+    "lemma": "ele",
+    "gloss": "he · him · it (m.)",
+    "info": "In speech Brazilians also use ele as an object: vi ele = I saw him (written: eu o vi)."
+  },
+  "tanto#so-much": {
+    "kind": "common",
+    "lemma": "tanto",
+    "gloss": "so much · that much",
+    "info": "Tanto bastou = that much was enough. Tanto… como… = both… and… Nem tanto = not even that much."
+  },
+  "você#you": {
+    "kind": "common",
+    "lemma": "você",
+    "gloss": "you",
+    "info": "The everyday 'you' in Brazil, with the 3rd person verb: você vai. In 1899 it was friendly and familiar; to be polite you said o senhor / a senhora."
+  },
+  "esse#that": {
+    "kind": "common",
+    "lemma": "esse / essa",
+    "gloss": "that (near you) · this",
+    "info": "Esse, essa = that (near the person you talk to): essa caverna = that cave of yours. In Brazilian speech esse also does the job of este (this)."
+  },
+  "lá#there": {
+    "kind": "common",
+    "lemma": "lá",
+    "gloss": "there (over there)",
+    "info": "Lá = there, away from both of us. Vai lá = go on, go there."
+  },
+  "uns#some": {
+    "kind": "common",
+    "lemma": "uns",
+    "gloss": "some · about",
+    "info": "Before a number, uns / umas = about: uns quinze dias = about a fortnight."
+  },
+  "comigo#with-me": {
+    "kind": "common",
+    "lemma": "comigo",
+    "gloss": "with me",
+    "info": "Com + mim joined. Also contigo (with you, tu), conosco (with us), consigo (with himself)."
+  },
+  "o#him": {
+    "kind": "common",
+    "lemma": "o (pronoun)",
+    "gloss": "him · it · you (formal)",
+    "info": "An object pronoun: him, it, and 'you' when speaking politely to a man. After some verb endings it is written -lo or -no."
+  },
+  "daqui#from-here": {
+    "kind": "common",
+    "lemma": "daqui = de + aqui",
+    "gloss": "from here · from now",
+    "info": "Daqui até ao fim = from now until the end. Daqui a três meses = three months from now."
+  },
+  "até#until": {
+    "kind": "common",
+    "lemma": "até",
+    "gloss": "until · up to · even",
+    "info": "Até = until, as far as: até amanhã (see you tomorrow). Até ao fim is the 1899 and Portugal form; Brazil says até o fim."
+  },
+  "seu#his": {
+    "kind": "common",
+    "lemma": "seu / sua",
+    "gloss": "his · her · its · their · your",
+    "info": "Seu agrees with the thing owned, not the owner: sua obra = his work. In Brazilian speech seu usually means 'your', and 'dele / dela' is used for his / her."
+  },
+  "isso#that": {
+    "kind": "common",
+    "lemma": "isso",
+    "gloss": "that (thing)",
+    "info": "Isso = that (near you, or just mentioned). Por isso = so, that's why. Isso! = That's it!"
+  },
+  "pequeno#small": {
+    "kind": "common",
+    "lemma": "pequeno",
+    "gloss": "small · little",
+    "info": "'Com pequeno esforço' = with little effort."
+  },
+  "noite#night": {
+    "kind": "word",
+    "lemma": "noite",
+    "gloss": "night · evening"
+  },
+  "rapaz#young-man": {
+    "kind": "word",
+    "lemma": "rapaz",
+    "gloss": "young man · lad"
+  },
+  "bairro#neighbourhood": {
+    "kind": "word",
+    "lemma": "bairro",
+    "gloss": "neighbourhood · district",
+    "info": "Aqui do bairro = from round here, a local."
+  },
+  "lua#moon": {
+    "kind": "word",
+    "lemma": "lua",
+    "gloss": "moon"
+  },
+  "ministro#minister": {
+    "kind": "word",
+    "lemma": "ministro",
+    "gloss": "minister (of government)",
+    "info": "Talking about 'a lua e os ministros' = the moon and the politicians: small talk."
+  },
+  "verso#verse": {
+    "kind": "word",
+    "lemma": "verso",
+    "gloss": "line of poetry · (os versos) poems",
+    "info": "Versos = verses, poetry. Also 'o verso' = the back of a page."
+  },
+  "viagem#journey": {
+    "kind": "word",
+    "lemma": "viagem",
+    "gloss": "journey · trip",
+    "info": "Boa viagem! = Have a good trip!"
+  },
+  "curto#short": {
+    "kind": "word",
+    "lemma": "curto",
+    "gloss": "short"
+  },
+  "inteiramente#entirely": {
+    "kind": "word",
+    "lemma": "inteiramente",
+    "gloss": "entirely · altogether"
+  },
+  "mau#bad": {
+    "kind": "word",
+    "lemma": "mau / má",
+    "gloss": "bad",
+    "info": "Mau, má, maus, más = bad. Opposite of bom. In speech 'ruim' is more common: um filme ruim."
+  },
+  "olho#eye": {
+    "kind": "word",
+    "lemma": "olho",
+    "gloss": "eye",
+    "info": "Olho! / Olho vivo! = Watch out!"
+  },
+  "vez#time": {
+    "kind": "word",
+    "lemma": "vez",
+    "gloss": "time (occasion)",
+    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes."
+  },
+  "leitura#reading": {
+    "kind": "word",
+    "lemma": "leitura",
+    "gloss": "reading"
+  },
+  "bolso#pocket": {
+    "kind": "word",
+    "lemma": "bolso",
+    "gloss": "pocket"
+  },
+  "bonito#lovely": {
+    "kind": "word",
+    "lemma": "bonito",
+    "gloss": "lovely · beautiful · fine",
+    "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
+  },
+  "gesto#gesture": {
+    "kind": "word",
+    "lemma": "gesto",
+    "gloss": "gesture · move"
+  },
+  "amuado#sulky": {
+    "kind": "word",
+    "lemma": "amuado",
+    "gloss": "sulky · in a huff",
+    "info": "From amuar, to sulk.",
+    "note": "Rare in speech today: Brazilians say 'emburrado' or 'de cara amarrada'."
+  },
+  "feio#ugly": {
+    "kind": "word",
+    "lemma": "feio",
+    "gloss": "ugly · rude",
+    "info": "Nome feio = a rude name, a swear word. 'Que feio!' = how rude! (to a child)."
+  },
+  "dom#dom": {
+    "kind": "word",
+    "lemma": "Dom",
+    "gloss": "Dom (a title for nobles and clergy)",
+    "info": "A title of honour, like 'Lord' or 'Sir', for kings, nobles and bishops: Dom Pedro II. Its feminine is Dona (D.), which is still the everyday polite title for a woman."
+  },
+  "casmurro#withdrawn": {
+    "kind": "word",
+    "lemma": "casmurro",
+    "gloss": "withdrawn, sullen (man) · stubborn",
+    "info": "Two meanings. The dictionaries of the time gave 'stubborn, obstinate' first. The everyday meaning the neighbours mean is 'a quiet, withdrawn, sullen man'.",
+    "modern": {
+      "line": "Casmurro aqui não tem o sentido do dicionário, mas o que o povo deu: o de um homem calado e fechado.",
+      "how": "To describe someone like this today: fechado (reserved, closed off), na dele (keeps to himself), ranzinza (grumpy), carrancudo (scowling).",
+      "ex": [
+        [
+          "Ele é muito fechado.",
+          "He's very reserved."
+        ],
+        [
+          "Ela fica na dela.",
+          "She keeps to herself."
+        ],
+        [
+          "Meu avô é meio ranzinza.",
+          "My grandpa is a bit grumpy."
+        ]
+      ],
+      "left": "Casmurro lives on mostly through this book: 'Dom Casmurro' is the name for any withdrawn, gloomy man. Dictionaries keep both senses: teimoso (stubborn) and retraído (withdrawn)."
+    }
+  },
+  "vizinho#neighbour": {
+    "kind": "word",
+    "lemma": "vizinho",
+    "gloss": "neighbour"
+  },
+  "recluso#reclusive": {
+    "kind": "word",
+    "lemma": "recluso",
+    "gloss": "reclusive · shut away",
+    "info": "Also a noun: a recluse, and in law a prisoner."
+  },
+  "calado#quiet": {
+    "kind": "word",
+    "lemma": "calado",
+    "gloss": "quiet · silent",
+    "info": "From calar, to fall silent. Ficar calado = to keep quiet. Cala a boca! = shut up!"
+  },
+  "alcunha#nickname": {
+    "kind": "word",
+    "lemma": "alcunha",
+    "gloss": "nickname",
+    "note": "Today: 'apelido' (nickname). Alcunha sounds old or legal."
+  },
+  "afinal#in-the-end": {
+    "kind": "word",
+    "lemma": "afinal",
+    "gloss": "in the end · after all",
+    "info": "Afinal = in the end, finally. Afinal, o que você quer? = So what do you actually want?"
+  },
+  "anedota#story": {
+    "kind": "word",
+    "lemma": "anedota",
+    "gloss": "story · anecdote",
+    "info": "A short, often funny story. Today 'anedota' usually means a joke; Brazilians say 'piada' or 'história'."
+  },
+  "bilhete#note": {
+    "kind": "word",
+    "lemma": "bilhete",
+    "gloss": "note (a short letter) · ticket",
+    "info": "In 1899 a bilhete was a short note sent by hand. Today it is mostly a ticket (bilhete de metrô) or a note left for someone."
+  },
+  "domingo#sunday": {
+    "kind": "word",
+    "lemma": "domingo",
+    "gloss": "Sunday",
+    "info": "Domingo vou jantar = I'll come to dinner on Sunday: no word for 'on' is needed."
+  },
+  "caverna#cave": {
+    "kind": "word",
+    "lemma": "caverna",
+    "gloss": "cave · den"
+  },
+  "caro#dear": {
+    "kind": "word",
+    "lemma": "caro",
+    "gloss": "dear · expensive",
+    "info": "Meu caro = my dear (in a letter). Usually caro means expensive: tá caro!"
+  },
+  "teatro#theatre": {
+    "kind": "word",
+    "lemma": "teatro",
+    "gloss": "theatre"
+  },
+  "amanhã#tomorrow": {
+    "kind": "word",
+    "lemma": "amanhã",
+    "gloss": "tomorrow"
+  },
+  "camarote#box": {
+    "kind": "word",
+    "lemma": "camarote",
+    "gloss": "box (in a theatre) · cabin",
+    "info": "A private box at the theatre. Today also a VIP box at Carnival or a stadium, and a cabin on a ship."
+  },
+  "chá#tea": {
+    "kind": "word",
+    "lemma": "chá",
+    "gloss": "tea · light evening meal",
+    "info": "In 1899 Rio, 'tomar chá' was also a light evening meal with tea, bread and cakes."
+  },
+  "cama#bed": {
+    "kind": "word",
+    "lemma": "cama",
+    "gloss": "bed"
+  },
+  "moça#girl": {
+    "kind": "word",
+    "lemma": "moça",
+    "gloss": "girl · young woman",
+    "info": "Moça = a young woman; moço = a young man. Still common, a bit old-fashioned in big cities. The joke: he offers everything but female company."
+  },
+  "sentido#sense": {
+    "kind": "word",
+    "lemma": "sentido",
+    "gloss": "sense · meaning",
+    "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
+  },
+  "vulgo#common-people": {
+    "kind": "word",
+    "lemma": "vulgo",
+    "gloss": "the common people · ordinary folk",
+    "info": "O vulgo = ordinary people, as opposed to the learned.",
+    "modern": {
+      "line": "…mas no sentido que o povo deu: de homem calado e fechado.",
+      "how": "O povo / as pessoas = people in general. Popularmente = popularly, in everyday use: popularmente conhecido como… (popularly known as…).",
+      "ex": [
+        [
+          "O povo chama ele de Zé.",
+          "People call him Zé."
+        ],
+        [
+          "É popularmente conhecido como Dom Casmurro.",
+          "He's popularly known as Dom Casmurro."
+        ]
+      ],
+      "left": "Today 'vulgo' survives as 'also known as' before a nickname, especially in the news: José da Silva, vulgo Zé Pequeno. The adjective 'vulgar' means 'common' or 'crude'."
+    }
+  },
+  "ironia#irony": {
+    "kind": "word",
+    "lemma": "ironia",
+    "gloss": "irony"
+  },
+  "fim#end": {
+    "kind": "word",
+    "lemma": "fim",
+    "gloss": "end",
+    "info": "O fim do livro = the end of the book. Fim de semana = weekend. Por fim = finally."
+  },
+  "esforço#effort": {
+    "kind": "word",
+    "lemma": "esforço",
+    "gloss": "effort"
+  },
+  "autor#author": {
+    "kind": "word",
+    "lemma": "autor",
+    "gloss": "author"
+  },
+  "central#central-railway": {
+    "kind": "name",
+    "lemma": "Central",
+    "gloss": "the Central (railway line)",
+    "info": "The Estrada de Ferro Central do Brasil, the railway from the centre of Rio through the northern suburbs, such as Engenho Novo. It took this name in 1889. Rio people still call the main station 'a Central'."
+  },
+  "petrópolis#petropolis": {
+    "kind": "name",
+    "lemma": "Petrópolis",
+    "gloss": "Petrópolis",
+    "info": "A mountain town near Rio, the emperor's summer residence. Rich families spent the hot months there."
+  },
+  "renânia#renania": {
+    "kind": "name",
+    "lemma": "Renania",
+    "gloss": "Renania (a district of Petrópolis)",
+    "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
+  },
+  "uma-noite-destas#phrase": {
+    "kind": "phrase",
+    "lemma": "uma noite destas",
+    "gloss": "the other night · one night recently",
+    "info": "Destas = of these (days): a recent night.",
+    "note": "Still said: 'um dia desses' = the other day."
+  },
+  "de-vista-e-de-chapéu#phrase": {
+    "kind": "phrase",
+    "lemma": "de vista e de chapéu",
+    "gloss": "by sight and to tip my hat to",
+    "info": "Conhecer de vista = to know by sight. 'E de chapéu' adds: enough to raise my hat to him in the street, but no more."
+  },
+  "ao-pé-de#phrase": {
+    "kind": "phrase",
+    "lemma": "ao pé de",
+    "gloss": "next to · at the foot of",
+    "info": "Literally 'at the foot of': close beside.",
+    "note": "Today: 'do lado de' or 'perto de'. 'Ao pé da letra' (literally) is still common."
+  },
+  "pode-ser-que#phrase": {
+    "kind": "phrase",
+    "lemma": "pode ser que",
+    "gloss": "it may be that · maybe",
+    "info": "Pode ser que + subjunctive: pode ser que chova = it might rain. Pode ser! alone = maybe! / sure, why not."
+  },
+  "para-que#phrase": {
+    "kind": "phrase",
+    "lemma": "para que",
+    "gloss": "so that · for (someone) to",
+    "info": "Para que + subjunctive = so that: falei devagar para que ele entendesse."
+  },
+  "no-dia-seguinte#phrase": {
+    "kind": "phrase",
+    "lemma": "no dia seguinte",
+    "gloss": "the next day"
+  },
+  "dar-curso#phrase": {
+    "kind": "phrase",
+    "lemma": "dar curso a",
+    "gloss": "to spread · to pass on",
+    "info": "Dar curso à alcunha = to spread the nickname around, to keep it going.",
+    "note": "Today: 'espalhar' (to spread)."
+  },
+  "nem-por-isso#phrase": {
+    "kind": "phrase",
+    "lemma": "nem por isso",
+    "gloss": "still · that doesn't mean · not for that reason",
+    "info": "Nem por isso me zanguei = that didn't make me angry, though. Still common today."
+  },
+  "por-graça#phrase": {
+    "kind": "phrase",
+    "lemma": "por graça",
+    "gloss": "for fun · as a joke",
+    "note": "Today: 'de brincadeira' or 'pra zoar' (slang)."
+  },
+  "metido-consigo#phrase": {
+    "kind": "phrase",
+    "lemma": "metido consigo",
+    "gloss": "withdrawn · kept to himself",
+    "info": "Literally 'put away with himself'.",
+    "note": "Today: 'fechado' or 'na dele'. Careful: 'metido' alone today means stuck-up, snobbish."
+  },
+  "fumos-de-fidalgo#phrase": {
+    "kind": "phrase",
+    "lemma": "fumos de fidalgo",
+    "gloss": "airs of a nobleman · pretensions to rank",
+    "info": "Fumos = smoke, so 'pretensions'; fidalgo = a nobleman (from 'filho de algo', son of someone).",
+    "note": "Today: 'ares de nobre' or 'pose de rico'."
+  },
+  "ficar-sabendo#phrase": {
+    "kind": "phrase",
+    "lemma": "ficar sabendo",
+    "gloss": "to find out · to learn",
+    "info": "Ficar sabendo (de) = to come to know, to hear about. Very common: Fiquei sabendo que você casou! = I heard you got married!"
+  },
+  "guardar-rancor#phrase": {
+    "kind": "phrase",
+    "lemma": "guardar rancor",
+    "gloss": "to bear a grudge",
+    "info": "Rancor = resentment. Não guardo rancor = I don't hold a grudge. Still everyday."
+  },
+  "nem-tanto#phrase": {
+    "kind": "phrase",
+    "lemma": "nem tanto",
+    "gloss": "not even that (much) · not so much",
+    "info": "Nem tanto = not even that much. Also a common reply: 'Você é rico?' 'Nem tanto.' = 'Not really.'"
+  },
+  "encontrar#meet": {
+    "kind": "verb",
+    "lemma": "encontrar",
+    "gloss": "to meet · to find",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encontrar = to meet (by chance or by plan) and to find. Encontrar-se com = to meet up with. A gente se encontra lá = we'll meet there.",
+      "ex": [
+        [
+          "Encontrei um amigo no metrô.",
+          "I ran into a friend on the metro."
+        ],
+        [
+          "Não encontro meus óculos.",
+          "I can't find my glasses."
+        ],
+        [
+          "A gente se encontra às oito?",
+          "Shall we meet at eight?"
+        ]
+      ]
+    }
+  },
+  "conhecer#know": {
+    "kind": "verb",
+    "lemma": "conhecer",
+    "gloss": "to know (a person, a place)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (conheço, conheça).",
+      "use": "Conhecer = to know a person or place, be acquainted with. Saber = to know a fact or how to do something. Conhecer de vista = to know by sight. Prazer em conhecer = nice to meet you.",
+      "ex": [
+        [
+          "Você conhece o Rio?",
+          "Have you been to Rio?"
+        ],
+        [
+          "Conheço ele de vista.",
+          "I know him by sight."
+        ],
+        [
+          "Prazer em conhecer!",
+          "Nice to meet you!"
+        ]
+      ]
+    }
+  },
+  "cumprimentar#greet": {
+    "kind": "verb",
+    "lemma": "cumprimentar",
+    "gloss": "to greet",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cumprimentar = to greet, say hello to, shake hands with. Cumprimento = a greeting.",
+      "ex": [
+        [
+          "Ele cumprimentou todo mundo.",
+          "He said hello to everyone."
+        ],
+        [
+          "Cumprimenta sua mãe por mim.",
+          "Say hello to your mother for me."
+        ]
+      ]
+    }
+  },
+  "sentar#sit": {
+    "kind": "verb",
+    "lemma": "sentar",
+    "gloss": "to sit (down)",
+    "verb": {
+      "form": "Regular -ar verb. Often reflexive: sentar-se.",
+      "use": "Sentar(-se) = to sit down. Senta aí! = sit down! In Brazilian speech the se is often dropped: sentei do lado dele.",
+      "ex": [
+        [
+          "Senta aqui do meu lado.",
+          "Sit here next to me."
+        ],
+        [
+          "Ele se sentou perto da janela.",
+          "He sat down near the window."
+        ]
+      ]
+    }
+  },
+  "recitar#recite": {
+    "kind": "verb",
+    "lemma": "recitar",
+    "gloss": "to recite",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recitar = to recite (a poem, from memory or reading). Recitar versos = to recite poetry.",
+      "ex": [
+        [
+          "Ela recitou um poema.",
+          "She recited a poem."
+        ],
+        [
+          "Ele adora recitar versos.",
+          "He loves reciting poetry."
+        ]
+      ]
+    }
+  },
+  "suceder#happen": {
+    "kind": "verb",
+    "lemma": "suceder",
+    "gloss": "to happen · to follow",
+    "note": "For 'happen', everyday Brazilian uses 'acontecer'. Suceder survives as 'to succeed (someone)' and in 'sucesso' (success).",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Suceder = to happen (literary), and to follow, succeed someone: o filho sucedeu o pai. Sucedeu que… = it so happened that… Today 'acontecer' is the everyday verb.",
+      "ex": [
+        [
+          "Sucedeu que o trem atrasou.",
+          "It so happened that the train was late (literary)."
+        ],
+        [
+          "O que aconteceu?",
+          "What happened? (everyday)"
+        ]
+      ]
+    }
+  },
+  "fechar#close": {
+    "kind": "verb",
+    "lemma": "fechar",
+    "gloss": "to close · to shut",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fechar = to close. Fechar os olhos = to close your eyes. Fechado = closed; a person who is 'fechado' is reserved.",
+      "ex": [
+        [
+          "Fecha a porta, por favor.",
+          "Close the door, please."
+        ],
+        [
+          "A loja fecha às seis.",
+          "The shop closes at six."
+        ]
+      ]
+    }
+  },
+  "bastar#be-enough": {
+    "kind": "verb",
+    "lemma": "bastar",
+    "gloss": "to be enough",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Bastar = to be enough. Basta! = That's enough! Basta + infinitive = all you have to do is…: basta clicar aqui.",
+      "ex": [
+        [
+          "Basta! Chega!",
+          "Enough! That's enough!"
+        ],
+        [
+          "Basta apertar o botão.",
+          "All you have to do is press the button."
+        ]
+      ]
+    }
+  },
+  "interromper#interrupt": {
+    "kind": "verb",
+    "lemma": "interromper",
+    "gloss": "to interrupt · to break off",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Interromper = to interrupt, to stop something halfway. Desculpa interromper = sorry to interrupt.",
+      "ex": [
+        [
+          "Desculpa interromper.",
+          "Sorry to interrupt."
+        ],
+        [
+          "Ele interrompeu a leitura.",
+          "He broke off his reading."
+        ]
+      ]
+    }
+  },
+  "continuar#go-on": {
+    "kind": "verb",
+    "lemma": "continuar",
+    "gloss": "to go on · to continue",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Continuar = to go on, carry on. Continue! = go on! (to você). Continuar + gerúndio = to keep doing: continua chovendo.",
+      "ex": [
+        [
+          "Continue, por favor.",
+          "Please go on."
+        ],
+        [
+          "Continua chovendo.",
+          "It's still raining."
+        ]
+      ]
+    }
+  },
+  "acordar#wake": {
+    "kind": "verb",
+    "lemma": "acordar",
+    "gloss": "to wake up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acordar = to wake up (yourself) or to wake someone: me acorda às sete = wake me at seven. Acordado = awake.",
+      "ex": [
+        [
+          "Acordei cedo.",
+          "I woke up early."
+        ],
+        [
+          "Me acorda às sete?",
+          "Will you wake me at seven?"
+        ]
+      ]
+    }
+  },
+  "acabar#finish": {
+    "kind": "verb",
+    "lemma": "acabar",
+    "gloss": "to finish · to end",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! For 'to have just done', see acabar de.",
+      "ex": [
+        [
+          "Já acabei.",
+          "I've finished."
+        ],
+        [
+          "Acabou o café.",
+          "We're out of coffee."
+        ],
+        [
+          "A festa acabou tarde.",
+          "The party ended late."
+        ]
+      ]
+    }
+  },
+  "murmurar#murmur": {
+    "kind": "verb",
+    "lemma": "murmurar",
+    "gloss": "to murmur",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Murmurar = to murmur, say quietly. In speech: 'falar baixinho'.",
+      "ex": [
+        [
+          "Ele murmurou um obrigado.",
+          "He murmured a thank-you."
+        ],
+        [
+          "Fala baixinho, o bebê está dormindo.",
+          "Speak quietly, the baby is asleep (everyday)."
+        ]
+      ]
+    }
+  },
+  "ver#see": {
+    "kind": "verb",
+    "lemma": "ver",
+    "gloss": "to see",
+    "verb": {
+      "form": "Irregular: vejo, vê, vemos, veem; past vi, viu; participle visto; subjunctive veja.",
+      "use": "Ver = to see, watch. Vê se… = see if you can…, try to… (a friendly push). Ver + person + infinitive = to see someone do something: vi ele sair.",
+      "ex": [
+        [
+          "Vi o filme ontem.",
+          "I watched the film yesterday."
+        ],
+        [
+          "Vê se chega cedo!",
+          "Try to get here early!"
+        ],
+        [
+          "Vi ela sair.",
+          "I saw her leave."
+        ]
+      ]
+    }
+  },
+  "tirar#take-out": {
+    "kind": "verb",
+    "lemma": "tirar",
+    "gloss": "to take out · to take off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tirar = to take out, take off, remove: tirar do bolso (take out of your pocket), tirar o casaco (take off your coat), tirar uma foto (take a photo), tirar férias (take a holiday).",
+      "ex": [
+        [
+          "Tira o sapato.",
+          "Take your shoes off."
+        ],
+        [
+          "Posso tirar uma foto?",
+          "Can I take a photo?"
+        ]
+      ]
+    }
+  },
+  "passar#go-beyond": {
+    "kind": "verb",
+    "lemma": "passar (passar de)",
+    "gloss": "to go beyond · to get past",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar de = to go beyond, get past: não passou do gesto = it went no further than the gesture. Já passou das dez = it's gone ten.",
+      "ex": [
+        [
+          "Não passou de um susto.",
+          "It was nothing more than a scare."
+        ],
+        [
+          "Já passa da meia-noite.",
+          "It's past midnight."
+        ]
+      ]
+    }
+  },
+  "passar#spend": {
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to spend (time)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar + time = to spend it: passar uns dias = to spend a few days. Passar as férias = to spend the holidays.",
+      "ex": [
+        [
+          "Passei uma semana na praia.",
+          "I spent a week at the beach."
+        ],
+        [
+          "Vem passar o fim de semana aqui!",
+          "Come and spend the weekend here!"
+        ]
+      ]
+    }
+  },
+  "alcunhar#nickname": {
+    "kind": "verb",
+    "lemma": "alcunhar",
+    "gloss": "to nickname",
+    "note": "Today: 'apelidar' (apelidar alguém de…).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Alcunhar = to give someone a nickname. Rare today: Brazilians say 'apelidar' or 'chamar de'.",
+      "ex": [
+        [
+          "Alcunharam-no de Dom Casmurro.",
+          "They nicknamed him Dom Casmurro (1899 style)."
+        ],
+        [
+          "Apelidaram ele de Baixinho.",
+          "They nicknamed him Shorty (today)."
+        ]
+      ]
+    }
+  },
+  "gostar#like": {
+    "kind": "verb",
+    "lemma": "gostar (de)",
+    "gloss": "to like",
+    "verb": {
+      "form": "Regular -ar verb. Always with de: gostar de algo.",
+      "use": "Gostar de = to like. The de joins the article: gostar do livro, dos hábitos. Gostar de + infinitive = to like doing.",
+      "ex": [
+        [
+          "Gosto de café.",
+          "I like coffee."
+        ],
+        [
+          "Ela não gosta dos vizinhos.",
+          "She doesn't like the neighbours."
+        ],
+        [
+          "Você gostou do filme?",
+          "Did you like the film?"
+        ]
+      ]
+    }
+  },
+  "pegar#catch-on": {
+    "kind": "verb",
+    "lemma": "pegar",
+    "gloss": "to catch on · to stick",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (pegou, peguei).",
+      "use": "Of a name, a fashion or an idea: pegar = to catch on, to stick. A moda pegou = the fashion caught on. Also of plants (to take root) and engines (to start): o carro não pegou.",
+      "ex": [
+        [
+          "O apelido pegou.",
+          "The nickname stuck."
+        ],
+        [
+          "O carro não pegou.",
+          "The car wouldn't start."
+        ]
+      ]
+    }
+  },
+  "zangar#get-angry": {
+    "kind": "verb",
+    "lemma": "zangar",
+    "gloss": "to get angry (zangar-se)",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (zanguei). Usually reflexive: zangar-se.",
+      "use": "Zangar-se = to get cross. Zangado = cross, angry. In Brazil it sounds a bit old or gentle; everyday words are 'ficar bravo' or 'ficar com raiva'.",
+      "ex": [
+        [
+          "Não se zangue!",
+          "Don't get cross!"
+        ],
+        [
+          "Ele ficou bravo comigo.",
+          "He got angry with me (everyday)."
+        ]
+      ]
+    }
+  },
+  "chamar#call": {
+    "kind": "verb",
+    "lemma": "chamar",
+    "gloss": "to call",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Chamar = to call (someone, a name, a taxi). Chamar alguém de… = to call someone something: me chamam de Dom Casmurro. Como você se chama? = What's your name?",
+      "ex": [
+        [
+          "Como você se chama?",
+          "What's your name?"
+        ],
+        [
+          "Me chamam de Bia.",
+          "They call me Bia."
+        ],
+        [
+          "Chama um táxi.",
+          "Call a taxi."
+        ]
+      ]
+    }
+  },
+  "jantar#dine": {
+    "kind": "verb",
+    "lemma": "jantar",
+    "gloss": "to dine · to have dinner",
+    "verb": {
+      "form": "Regular -ar verb. O jantar = dinner.",
+      "use": "Jantar = to have dinner. Jantar fora = to eat out. O jantar está pronto = dinner's ready.",
+      "ex": [
+        [
+          "Vamos jantar fora?",
+          "Shall we go out for dinner?"
+        ],
+        [
+          "Jantei tarde ontem.",
+          "I had dinner late yesterday."
+        ]
+      ]
+    }
+  },
+  "deixar#leave": {
+    "kind": "verb",
+    "lemma": "deixar",
+    "gloss": "to leave · to let",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Deixar has two jobs: to leave (a place or thing: deixa a chave aqui) and to let, allow (deixa eu ver = let me see). Deixar de + infinitive = to stop doing.",
+      "ex": [
+        [
+          "Deixei o celular em casa.",
+          "I left my phone at home."
+        ],
+        [
+          "Deixa eu ver!",
+          "Let me see!"
+        ],
+        [
+          "Deixei de fumar.",
+          "I stopped smoking."
+        ]
+      ]
+    }
+  },
+  "cuidar#suppose": {
+    "kind": "verb",
+    "lemma": "cuidar (cuidar que)",
+    "gloss": "to think · to suppose",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899, cuidar que = to think, suppose: não cuide que… = don't think that… Today cuidar means to take care of: cuidar de alguém.",
+      "ex": [
+        [
+          "Não cuide que me esqueci.",
+          "Don't think I've forgotten (1899 style)."
+        ],
+        [
+          "Cuida bem dela.",
+          "Take good care of her (today)."
+        ]
+      ]
+    },
+    "modern": {
+      "line": "Meu caro Dom Casmurro, não pense que vou te liberar do teatro amanhã…",
+      "how": "Pensar que / achar que = to think that. Não pense que… / Nem pense que… = don't think that… Cuidar today: cuidar de = to look after; cuidado! = careful!",
+      "ex": [
+        [
+          "Não pense que eu esqueci.",
+          "Don't think I've forgotten."
+        ],
+        [
+          "Nem pensa em faltar!",
+          "Don't even think of missing it!"
+        ],
+        [
+          "Eu cuido das crianças.",
+          "I look after the children."
+        ]
+      ],
+      "left": "The 'think' sense survives in 'cuidar' only in old books. The verb is very much alive as 'to take care of': cuida de você! (take care of yourself!), and in 'cuidado' (care, careful)."
+    }
+  },
+  "dispensar#excuse": {
+    "kind": "verb",
+    "lemma": "dispensar",
+    "gloss": "to excuse (from) · to do without · to let go",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispensar alguém de algo = to excuse someone from: não o dispenso do teatro = I won't let you off the theatre. Also to do without (dispenso a ajuda) and to dismiss (an employee).",
+      "ex": [
+        [
+          "O professor dispensou a turma mais cedo.",
+          "The teacher let the class go early."
+        ],
+        [
+          "Dispenso comentários.",
+          "I can do without the comments."
+        ]
+      ]
+    }
+  },
+  "atribuir#attribute": {
+    "kind": "verb",
+    "lemma": "atribuir",
+    "gloss": "to attribute · to credit with",
+    "verb": {
+      "form": "Like other -uir verbs: atribuo, atribui, atribuímos, atribuem.",
+      "use": "Atribuir algo a alguém = to attribute, credit someone with something. Atribuir-me fumos de fidalgo = to give me airs of nobility.",
+      "ex": [
+        [
+          "Atribuem o quadro a um pintor famoso.",
+          "The painting is attributed to a famous painter."
+        ],
+        [
+          "Ela atribuiu o erro ao cansaço.",
+          "She put the mistake down to tiredness."
+        ]
+      ]
+    }
+  },
+  "cochilar#doze": {
+    "kind": "verb",
+    "lemma": "cochilar",
+    "gloss": "to doze · to nod off",
+    "note": "Still everyday in Brazil.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cochilar = to doze, nod off. Everyday Brazilian, from Kimbundu (an Angolan language). Tirar um cochilo = to take a nap.",
+      "ex": [
+        [
+          "Cochilei no sofá.",
+          "I dozed off on the sofa."
+        ],
+        [
+          "Vou tirar um cochilo.",
+          "I'm going to take a nap."
+        ]
+      ]
+    }
+  },
+  "saber#know": {
+    "kind": "verb",
+    "lemma": "saber",
+    "gloss": "to know (a fact) · to know how",
+    "verb": {
+      "form": "Irregular: sei, sabe, sabemos, sabem; past soube; subjunctive saiba; soubesse.",
+      "use": "Saber = to know a fact, to know how to (sei nadar = I can swim). Ficar sabendo = to find out. Conhecer is for people and places.",
+      "ex": [
+        [
+          "Não sei.",
+          "I don't know."
+        ],
+        [
+          "Você sabe dirigir?",
+          "Can you drive?"
+        ],
+        [
+          "Fiquei sabendo ontem.",
+          "I found out yesterday."
+        ]
+      ]
+    }
+  },
+  "guardar#keep": {
+    "kind": "verb",
+    "lemma": "guardar",
+    "gloss": "to keep · to put away",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Guardar = to keep, put away, save: guarda isso pra mim (keep this for me), guardar segredo (keep a secret), guardar rancor (bear a grudge).",
+      "ex": [
+        [
+          "Guarda isso na gaveta.",
+          "Put this away in the drawer."
+        ],
+        [
+          "Sabe guardar segredo?",
+          "Can you keep a secret?"
+        ]
+      ]
+    }
   }
 }

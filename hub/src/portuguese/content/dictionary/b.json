@@ -1,4 +1,11 @@
 {
+  "bairro#neighbourhood": {
+    "key": "bairro#neighbourhood",
+    "kind": "word",
+    "lemma": "bairro",
+    "gloss": "neighbourhood · district",
+    "info": "Aqui do bairro = from round here, a local."
+  },
   "barba#beard": {
     "key": "barba#beard",
     "kind": "word",
@@ -22,6 +29,20 @@
       "left": "Plural bastantes is still correct in formal writing, just rare in speech."
     }
   },
+  "bastar#be-enough": {
+    "key": "bastar#be-enough",
+    "kind": "verb",
+    "lemma": "bastar",
+    "gloss": "to be enough",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Bastar = to be enough. Basta! = That's enough! Basta + infinitive = all you have to do is…: basta clicar aqui.",
+      "ex": [
+        ["Basta! Chega!","Enough! That's enough!"],
+        ["Basta apertar o botão.","All you have to do is press the button."]
+      ]
+    }
+  },
   "bem#well": {
     "key": "bem#well",
     "kind": "common",
@@ -33,6 +54,26 @@
     "kind": "word",
     "lemma": "bico",
     "gloss": "beak"
+  },
+  "bilhete#note": {
+    "key": "bilhete#note",
+    "kind": "word",
+    "lemma": "bilhete",
+    "gloss": "note (a short letter) · ticket",
+    "info": "In 1899 a bilhete was a short note sent by hand. Today it is mostly a ticket (bilhete de metrô) or a note left for someone."
+  },
+  "bolso#pocket": {
+    "key": "bolso#pocket",
+    "kind": "word",
+    "lemma": "bolso",
+    "gloss": "pocket"
+  },
+  "bonito#lovely": {
+    "key": "bonito#lovely",
+    "kind": "word",
+    "lemma": "bonito",
+    "gloss": "lovely · beautiful · fine",
+    "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
   },
   "busto#bust": {
     "key": "busto#bust",

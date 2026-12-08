@@ -5,6 +5,14 @@
     "lemma": "um",
     "gloss": "a · one (m.)"
   },
+  "uma-noite-destas#phrase": {
+    "key": "uma-noite-destas#phrase",
+    "kind": "phrase",
+    "lemma": "uma noite destas",
+    "gloss": "the other night · one night recently",
+    "info": "Destas = of these (days): a recent night.",
+    "note": "Still said: 'um dia desses' = the other day."
+  },
   "uma-vez-que#phrase": {
     "key": "uma-vez-que#phrase",
     "kind": "phrase",
@@ -23,6 +31,13 @@
     "kind": "common",
     "lemma": "um (f. pl.)",
     "gloss": "some"
+  },
+  "uns#some": {
+    "key": "uns#some",
+    "kind": "common",
+    "lemma": "uns",
+    "gloss": "some · about",
+    "info": "Before a number, uns / umas = about: uns quinze dias = about a fortnight."
   },
   "usar#use": {
     "key": "usar#use",

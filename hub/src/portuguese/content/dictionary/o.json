@@ -13,6 +13,13 @@
     "gloss": "the rest",
     "note": "Today: 'o resto'."
   },
+  "o#him": {
+    "key": "o#him",
+    "kind": "common",
+    "lemma": "o (pronoun)",
+    "gloss": "him · it · you (formal)",
+    "info": "An object pronoun: him, it, and 'you' when speaking politely to a man. After some verb endings it is written -lo or -no."
+  },
   "o#that-which": {
     "key": "o#that-which",
     "kind": "common",
@@ -46,6 +53,13 @@
         ["A chuva nos obrigou a ficar.","The rain forced us to stay."]
       ]
     }
+  },
+  "olho#eye": {
+    "key": "olho#eye",
+    "kind": "word",
+    "lemma": "olho",
+    "gloss": "eye",
+    "info": "Olho! / Olho vivo! = Watch out!"
   },
   "ora#well": {
     "key": "ora#well",

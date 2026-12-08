@@ -43,6 +43,20 @@
     "lemma": "nela = em + ela",
     "gloss": "in her · in it (f.)"
   },
+  "nem-por-isso#phrase": {
+    "key": "nem-por-isso#phrase",
+    "kind": "phrase",
+    "lemma": "nem por isso",
+    "gloss": "still · that doesn't mean · not for that reason",
+    "info": "Nem por isso me zanguei = that didn't make me angry, though. Still common today."
+  },
+  "nem-tanto#phrase": {
+    "key": "nem-tanto#phrase",
+    "kind": "phrase",
+    "lemma": "nem tanto",
+    "gloss": "not even that (much) · not so much",
+    "info": "Nem tanto = not even that much. Also a common reply: 'Você é rico?' 'Nem tanto.' = 'Not really.'"
+  },
   "nem#nor": {
     "key": "nem#nor",
     "kind": "common",
@@ -57,11 +71,23 @@
     "gloss": "Nero",
     "info": "Roman emperor."
   },
+  "no-dia-seguinte#phrase": {
+    "key": "no-dia-seguinte#phrase",
+    "kind": "phrase",
+    "lemma": "no dia seguinte",
+    "gloss": "the next day"
+  },
   "no#in-the": {
     "key": "no#in-the",
     "kind": "common",
     "lemma": "no = em + o",
     "gloss": "in the (m.)"
+  },
+  "noite#night": {
+    "key": "noite#night",
+    "kind": "word",
+    "lemma": "noite",
+    "gloss": "night · evening"
   },
   "nome#name": {
     "key": "nome#name",
@@ -82,6 +108,13 @@
     "lemma": "novembro",
     "gloss": "November",
     "info": "Months are written with a small letter in Portuguese."
+  },
+  "num#in-a": {
+    "key": "num#in-a",
+    "kind": "common",
+    "lemma": "num = em + um",
+    "gloss": "in a · on a",
+    "info": "Em + um joined: num trem = on a train. Also numa (em + uma)."
   },
   "nunca#never": {
     "key": "nunca#never",

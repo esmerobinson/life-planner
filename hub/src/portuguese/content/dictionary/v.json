@@ -55,6 +55,28 @@
     "lemma": "velho",
     "gloss": "old"
   },
+  "ver#see": {
+    "key": "ver#see",
+    "kind": "verb",
+    "lemma": "ver",
+    "gloss": "to see",
+    "verb": {
+      "form": "Irregular: vejo, vê, vemos, veem; past vi, viu; participle visto; subjunctive veja.",
+      "use": "Ver = to see, watch. Vê se… = see if you can…, try to… (a friendly push). Ver + person + infinitive = to see someone do something: vi ele sair.",
+      "ex": [
+        ["Vi o filme ontem.","I watched the film yesterday."],
+        ["Vê se chega cedo!","Try to get here early!"],
+        ["Vi ela sair.","I saw her leave."]
+      ]
+    }
+  },
+  "verso#verse": {
+    "key": "verso#verse",
+    "kind": "word",
+    "lemma": "verso",
+    "gloss": "line of poetry · (os versos) poems",
+    "info": "Versos = verses, poetry. Also 'o verso' = the back of a page."
+  },
   "vexar#embarrass": {
     "key": "vexar#embarrass",
     "kind": "verb",
@@ -80,6 +102,20 @@
       ],
       "left": "Vexar itself is gone from speech, but its family lives on: vexame (an embarrassing scene) is everyday Brazilian, especially 'passar vexame' = to embarrass yourself ('Passei o maior vexame na festa'). In the Northeast, 'vexado' means 'in a hurry'."
     }
+  },
+  "vez#time": {
+    "key": "vez#time",
+    "kind": "word",
+    "lemma": "vez",
+    "gloss": "time (occasion)",
+    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes."
+  },
+  "viagem#journey": {
+    "key": "viagem#journey",
+    "kind": "word",
+    "lemma": "viagem",
+    "gloss": "journey · trip",
+    "info": "Boa viagem! = Have a good trip!"
   },
   "vida#life": {
     "key": "vida#life",
@@ -121,11 +157,40 @@
       ]
     }
   },
+  "vizinho#neighbour": {
+    "key": "vizinho#neighbour",
+    "kind": "word",
+    "lemma": "vizinho",
+    "gloss": "neighbour"
+  },
+  "você#you": {
+    "key": "você#you",
+    "kind": "common",
+    "lemma": "você",
+    "gloss": "you",
+    "info": "The everyday 'you' in Brazil, with the 3rd person verb: você vai. In 1899 it was friendly and familiar; to be polite you said o senhor / a senhora."
+  },
   "vos#you-all": {
     "key": "vos#you-all",
     "kind": "common",
     "lemma": "vos",
     "gloss": "you · to you (plural, vós)",
     "info": "The object form of vós, the old plural 'you': agradeço-vos = I thank you (all). Brazil has dropped vós; today: 'agradeço a vocês'."
+  },
+  "vulgo#common-people": {
+    "key": "vulgo#common-people",
+    "kind": "word",
+    "lemma": "vulgo",
+    "gloss": "the common people · ordinary folk",
+    "info": "O vulgo = ordinary people, as opposed to the learned.",
+    "modern": {
+      "line": "…mas no sentido que o povo deu: de homem calado e fechado.",
+      "how": "O povo / as pessoas = people in general. Popularmente = popularly, in everyday use: popularmente conhecido como… (popularly known as…).",
+      "ex": [
+        ["O povo chama ele de Zé.","People call him Zé."],
+        ["É popularmente conhecido como Dom Casmurro.","He's popularly known as Dom Casmurro."]
+      ],
+      "left": "Today 'vulgo' survives as 'also known as' before a nickname, especially in the news: José da Silva, vulgo Zé Pequeno. The adjective 'vulgar' means 'common' or 'crude'."
+    }
   }
 }

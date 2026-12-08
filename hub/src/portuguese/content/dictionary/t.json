@@ -18,6 +18,13 @@
     "lemma": "também",
     "gloss": "also · too"
   },
+  "tanto#so-much": {
+    "key": "tanto#so-much",
+    "kind": "common",
+    "lemma": "tanto",
+    "gloss": "so much · that much",
+    "info": "Tanto bastou = that much was enough. Tanto… como… = both… and… Nem tanto = not even that much."
+  },
   "tão#so": {
     "key": "tão#so",
     "kind": "common",
@@ -30,6 +37,12 @@
     "lemma": "tarde",
     "gloss": "afternoon · late",
     "info": "A tarde = the afternoon. As an adverb, tarde = late: cheguei tarde."
+  },
+  "teatro#theatre": {
+    "key": "teatro#theatre",
+    "kind": "word",
+    "lemma": "teatro",
+    "gloss": "theatre"
   },
   "tempo#time": {
     "key": "tempo#time",
@@ -65,6 +78,20 @@
     "lemma": "tinta",
     "gloss": "dye · paint · ink",
     "info": "Tinta = paint, ink, hair dye. Tinta de cabelo = hair dye."
+  },
+  "tirar#take-out": {
+    "key": "tirar#take-out",
+    "kind": "verb",
+    "lemma": "tirar",
+    "gloss": "to take out · to take off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tirar = to take out, take off, remove: tirar do bolso (take out of your pocket), tirar o casaco (take off your coat), tirar uma foto (take a photo), tirar férias (take a holiday).",
+      "ex": [
+        ["Tira o sapato.","Take your shoes off."],
+        ["Posso tirar uma foto?","Can I take a photo?"]
+      ]
+    }
   },
   "título#title": {
     "key": "título#title",

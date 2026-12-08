@@ -62,6 +62,21 @@
       ]
     }
   },
+  "acabar#finish": {
+    "key": "acabar#finish",
+    "kind": "verb",
+    "lemma": "acabar",
+    "gloss": "to finish · to end",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! For 'to have just done', see acabar de.",
+      "ex": [
+        ["Já acabei.","I've finished."],
+        ["Acabou o café.","We're out of coffee."],
+        ["A festa acabou tarde.","The party ended late."]
+      ]
+    }
+  },
   "achar#find": {
     "key": "achar#find",
     "kind": "verb",
@@ -74,6 +89,20 @@
         ["Achei minha carteira!","I found my wallet!"],
         ["Acho que vai chover.","I think it's going to rain."],
         ["Você que acha?","What do you think? (1899 word order)"]
+      ]
+    }
+  },
+  "acordar#wake": {
+    "key": "acordar#wake",
+    "kind": "verb",
+    "lemma": "acordar",
+    "gloss": "to wake up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acordar = to wake up (yourself) or to wake someone: me acorda às sete = wake me at seven. Acordado = awake.",
+      "ex": [
+        ["Acordei cedo.","I woke up early."],
+        ["Me acorda às sete?","Will you wake me at seven?"]
       ]
     }
   },
@@ -97,6 +126,13 @@
     "kind": "word",
     "lemma": "adolescência",
     "gloss": "adolescence · youth"
+  },
+  "afinal#in-the-end": {
+    "key": "afinal#in-the-end",
+    "kind": "word",
+    "lemma": "afinal",
+    "gloss": "in the end · after all",
+    "info": "Afinal = in the end, finally. Afinal, o que você quer? = So what do you actually want?"
   },
   "agora#now": {
     "key": "agora#now",
@@ -194,6 +230,28 @@
     "gloss": "alcove (a small windowless bedroom)",
     "info": "Typical of old Rio houses."
   },
+  "alcunha#nickname": {
+    "key": "alcunha#nickname",
+    "kind": "word",
+    "lemma": "alcunha",
+    "gloss": "nickname",
+    "note": "Today: 'apelido' (nickname). Alcunha sounds old or legal."
+  },
+  "alcunhar#nickname": {
+    "key": "alcunhar#nickname",
+    "kind": "verb",
+    "lemma": "alcunhar",
+    "gloss": "to nickname",
+    "note": "Today: 'apelidar' (apelidar alguém de…).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Alcunhar = to give someone a nickname. Rare today: Brazilians say 'apelidar' or 'chamar de'.",
+      "ex": [
+        ["Alcunharam-no de Dom Casmurro.","They nicknamed him Dom Casmurro (1899 style)."],
+        ["Apelidaram ele de Baixinho.","They nicknamed him Shorty (today)."]
+      ]
+    }
+  },
   "alegre#happy": {
     "key": "alegre#happy",
     "kind": "word",
@@ -206,6 +264,12 @@
     "lemma": "algum / alguma",
     "gloss": "some · a few · any",
     "info": "Alguns, algumas = some, a few. In a negative sentence it can mean 'none at all': sem dúvida alguma = without any doubt."
+  },
+  "amanhã#tomorrow": {
+    "key": "amanhã#tomorrow",
+    "kind": "word",
+    "lemma": "amanhã",
+    "gloss": "tomorrow"
   },
   "americano#american": {
     "key": "americano#american",
@@ -221,11 +285,26 @@
     "gloss": "friend",
     "info": "Amiga = a female friend. 'Os amigos' can be all friends, or the men only when set against 'as amigas'."
   },
+  "amuado#sulky": {
+    "key": "amuado#sulky",
+    "kind": "word",
+    "lemma": "amuado",
+    "gloss": "sulky · in a huff",
+    "info": "From amuar, to sulk.",
+    "note": "Rare in speech today: Brazilians say 'emburrado' or 'de cara amarrada'."
+  },
   "análogo#analogous": {
     "key": "análogo#analogous",
     "kind": "word",
     "lemma": "análogo",
     "gloss": "analogous · similar"
+  },
+  "anedota#story": {
+    "key": "anedota#story",
+    "kind": "word",
+    "lemma": "anedota",
+    "gloss": "story · anecdote",
+    "info": "A short, often funny story. Today 'anedota' usually means a joke; Brazilians say 'piada' or 'história'."
   },
   "ano#year": {
     "key": "ano#year",
@@ -263,6 +342,14 @@
     "kind": "phrase",
     "lemma": "ao fundo",
     "gloss": "at the back"
+  },
+  "ao-pé-de#phrase": {
+    "key": "ao-pé-de#phrase",
+    "kind": "phrase",
+    "lemma": "ao pé de",
+    "gloss": "next to · at the foot of",
+    "info": "Literally 'at the foot of': close beside.",
+    "note": "Today: 'do lado de' or 'perto de'. 'Ao pé da letra' (literally) is still common."
   },
   "ao#to-the": {
     "key": "ao#to-the",
@@ -399,6 +486,27 @@
       ]
     }
   },
+  "até#until": {
+    "key": "até#until",
+    "kind": "common",
+    "lemma": "até",
+    "gloss": "until · up to · even",
+    "info": "Até = until, as far as: até amanhã (see you tomorrow). Até ao fim is the 1899 and Portugal form; Brazil says até o fim."
+  },
+  "atribuir#attribute": {
+    "key": "atribuir#attribute",
+    "kind": "verb",
+    "lemma": "atribuir",
+    "gloss": "to attribute · to credit with",
+    "verb": {
+      "form": "Like other -uir verbs: atribuo, atribui, atribuímos, atribuem.",
+      "use": "Atribuir algo a alguém = to attribute, credit someone with something. Atribuir-me fumos de fidalgo = to give me airs of nobility.",
+      "ex": [
+        ["Atribuem o quadro a um pintor famoso.","The painting is attributed to a famous painter."],
+        ["Ela atribuiu o erro ao cansaço.","She put the mistake down to tiredness."]
+      ]
+    }
+  },
   "augusto#augustus": {
     "key": "augusto#augustus",
     "kind": "name",
@@ -411,5 +519,11 @@
     "kind": "word",
     "lemma": "autópsia",
     "gloss": "autopsy"
+  },
+  "autor#author": {
+    "key": "autor#author",
+    "kind": "word",
+    "lemma": "autor",
+    "gloss": "author"
   }
 }
