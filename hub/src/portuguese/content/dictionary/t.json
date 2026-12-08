@@ -13,6 +13,13 @@
       ]
     }
   },
+  "tal-ou-qual#phrase": {
+    "key": "tal-ou-qual#phrase",
+    "kind": "phrase",
+    "lemma": "tal ou qual (tais ou quais)",
+    "gloss": "the odd · a certain · this or that",
+    "info": "Some, the odd, one or other: tais ou quais lacunas = the odd gap here and there. Literary; in speech: um ou outro."
+  },
   "tal-qual#phrase": {
     "key": "tal-qual#phrase",
     "kind": "phrase",
@@ -142,6 +149,13 @@
       ]
     }
   },
+  "terceto#trio": {
+    "key": "terceto#trio",
+    "kind": "word",
+    "lemma": "terceto",
+    "gloss": "trio · tercet",
+    "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = Adam, Eve and the serpent."
+  },
   "terra#ground": {
     "key": "terra#ground",
     "kind": "word",
@@ -161,6 +175,13 @@
     "lemma": "teto",
     "gloss": "ceiling",
     "note": "Old spelling. Silent letters like this c were dropped from Brazilian spelling in 1943: today 'teto'."
+  },
+  "texto#text": {
+    "key": "texto#text",
+    "kind": "word",
+    "lemma": "texto",
+    "gloss": "text",
+    "info": "A text; a piece of writing. Today also a long message: mandou um textão."
   },
   "tinta#dye": {
     "key": "tinta#dye",
@@ -216,6 +237,20 @@
     "lemma": "toga",
     "gloss": "gown (of a lawyer or judge) · toga",
     "info": "The black gown worn by lawyers and judges in court, or a Roman toga."
+  },
+  "tolerar#tolerate": {
+    "key": "tolerar#tolerate",
+    "kind": "verb",
+    "lemma": "tolerar",
+    "gloss": "to tolerate · to put up with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To put up with, bear. In speech often aguentar or suportar: não aguento mais.",
+      "ex": [
+        ["Não tolero mentira.","I can't stand lies."],
+        ["Ela não tolera lactose.","She's lactose intolerant."]
+      ]
+    }
   },
   "tomar#hold": {
     "key": "tomar#hold",
@@ -320,6 +355,41 @@
       "ex": [
         ["Pode traduzir isso pra mim?","Can you translate this for me?"],
         ["O livro foi traduzido para o inglês.","The book was translated into English."]
+      ]
+    }
+  },
+  "trágico#tragic": {
+    "key": "trágico#tragic",
+    "kind": "word",
+    "lemma": "trágico",
+    "gloss": "tragic",
+    "info": "Tragic; also a tragic actor or writer."
+  },
+  "tramar#plot": {
+    "key": "tramar#plot",
+    "kind": "verb",
+    "lemma": "tramar",
+    "gloss": "to plot · to scheme",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To plot something secretly. O que você está tramando? = what are you up to?",
+      "ex": [
+        ["O que vocês estão tramando?","What are you two up to?"],
+        ["Tramaram um golpe.","They plotted a coup."]
+      ]
+    }
+  },
+  "transcrever#transcribe": {
+    "key": "transcrever#transcribe",
+    "kind": "verb",
+    "lemma": "transcrever",
+    "gloss": "to transcribe · to copy out",
+    "verb": {
+      "form": "Like escrever; participle transcrito.",
+      "use": "To copy out, write down exactly.",
+      "ex": [
+        ["Ela transcreveu a entrevista.","She transcribed the interview."],
+        ["Transcrevi o poema à mão.","I copied the poem out by hand."]
       ]
     }
   },

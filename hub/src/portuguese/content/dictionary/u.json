@@ -6,6 +6,13 @@
     "gloss": "last · latest",
     "info": "Dos últimos que… = one of the last who… A última vez = the last time."
   },
+  "um-ou-outro#phrase": {
+    "key": "um-ou-outro#phrase",
+    "kind": "phrase",
+    "lemma": "um ou outro",
+    "gloss": "one or two · the odd one",
+    "info": "A few, one here and there: um ou outro erro = the odd mistake."
+  },
   "um-tanto#phrase": {
     "key": "um-tanto#phrase",
     "kind": "phrase",
@@ -73,5 +80,12 @@
         ["Você usa o metrô?","Do you take the metro?"]
       ]
     }
+  },
+  "utilidade#use": {
+    "key": "utilidade#use",
+    "kind": "word",
+    "lemma": "utilidade",
+    "gloss": "use · usefulness · purpose",
+    "info": "Usefulness, use: por utilidade astronômica = for some astronomical purpose."
   }
 }

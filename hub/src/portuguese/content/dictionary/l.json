@@ -154,6 +154,13 @@
       ]
     }
   },
+  "letra#words": {
+    "key": "letra#words",
+    "kind": "word",
+    "lemma": "letra",
+    "gloss": "words (of a song) · letter · handwriting",
+    "info": "The words of a song (a letra da música = the lyrics); a letter of the alphabet; handwriting (letra bonita)."
+  },
   "levantar#get-up": {
     "key": "levantar#get-up",
     "kind": "verb",
@@ -204,12 +211,26 @@
     "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
     "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
   },
+  "libreto#libretto": {
+    "key": "libreto#libretto",
+    "kind": "word",
+    "lemma": "libreto",
+    "gloss": "libretto · the words of an opera",
+    "info": "The text of an opera, the words that are sung."
+  },
   "lição#lesson": {
     "key": "lição#lesson",
     "kind": "word",
     "lemma": "lição",
     "gloss": "lesson",
     "info": "A lesson, or homework: fazer a lição (do your homework). Lição de vida = a life lesson. For a class, Brazilians usually say 'aula'."
+  },
+  "licor#liqueur": {
+    "key": "licor#liqueur",
+    "kind": "word",
+    "lemma": "licor",
+    "gloss": "liqueur",
+    "info": "A sweet alcoholic drink, often fruit-based: licor de jabuticaba."
   },
   "lidar#bustle": {
     "key": "lidar#bustle",
@@ -263,6 +284,20 @@
     "kind": "word",
     "lemma": "livro",
     "gloss": "book"
+  },
+  "logo-que#phrase": {
+    "key": "logo-que#phrase",
+    "kind": "phrase",
+    "lemma": "logo que",
+    "gloss": "as soon as",
+    "info": "As soon as. Today 'assim que' is more common in speech: assim que chegar, me liga."
+  },
+  "logo#at-once": {
+    "key": "logo#at-once",
+    "kind": "word",
+    "lemma": "logo",
+    "gloss": "at once · soon · right away",
+    "info": "Straight away; soon (até logo = see you soon). Logo, logo = any minute now. Also 'therefore': penso, logo existo."
   },
   "longo#long": {
     "key": "longo#long",

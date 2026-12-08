@@ -13,6 +13,13 @@
     "gloss": "in certain respects",
     "note": "Today: 'em certos aspectos' or 'de certa forma'."
   },
+  "à-força-de#phrase": {
+    "key": "à-força-de#phrase",
+    "kind": "phrase",
+    "lemma": "à força de",
+    "gloss": "through · by dint of",
+    "info": "By means of much of something: à força de repetição = through being repeated so often. Formal."
+  },
   "a-gente#phrase": {
     "key": "a-gente#phrase",
     "kind": "phrase",
@@ -50,6 +57,13 @@
     "lemma": "a tal ponto (que)",
     "gloss": "so much (that) · to such a point (that)",
     "info": "A tal ponto que = so much that. Here the 'que' is left out, as 1899 writing sometimes did."
+  },
+  "a-tempo#phrase": {
+    "key": "a-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "a tempo",
+    "gloss": "in time",
+    "info": "Early enough: chegou a tempo (he arrived in time). Em tempo = in time, too."
   },
   "a-trote#phrase": {
     "key": "a-trote#phrase",
@@ -128,6 +142,27 @@
     "gloss": "below · under · down",
     "info": "Abaixo de = below, under. Abaixo! = down with…!"
   },
+  "abanar#shake": {
+    "key": "abanar#shake",
+    "kind": "verb",
+    "lemma": "abanar",
+    "gloss": "to shake (the head) · to fan",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself.",
+      "ex": [
+        ["O cachorro abanou o rabo.","The dog wagged its tail."],
+        ["Ela se abanava com o leque.","She fanned herself with her fan."]
+      ]
+    }
+  },
+  "abel#abel": {
+    "key": "abel#abel",
+    "kind": "name",
+    "lemma": "Abel",
+    "gloss": "Abel",
+    "info": "Abel, killed by his brother Cain in Genesis."
+  },
   "abolir#abolish": {
     "key": "abolir#abolish",
     "kind": "verb",
@@ -156,6 +191,14 @@
       ]
     }
   },
+  "aborrecível#tiresome": {
+    "key": "aborrecível#tiresome",
+    "kind": "word",
+    "lemma": "aborrecível",
+    "gloss": "tiresome · irksome",
+    "info": "Annoying, boring: from aborrecer (to bore, annoy).",
+    "note": "Rare today; Brazilians say chato (boring, annoying)."
+  },
   "abotoar#button": {
     "key": "abotoar#button",
     "kind": "verb",
@@ -167,6 +210,27 @@
       "ex": [
         ["Abotoa o casaco, está frio.","Button up your coat, it's cold."],
         ["Ele andava sempre abotoado.","He always went about buttoned up."]
+      ]
+    }
+  },
+  "abrir-mão#phrase": {
+    "key": "abrir-mão#phrase",
+    "kind": "phrase",
+    "lemma": "abrir mão de",
+    "gloss": "to give up · to let go of",
+    "info": "To give something up, renounce it. Very common today: não abro mão disso (I won't give that up)."
+  },
+  "abrir#open": {
+    "key": "abrir#open",
+    "kind": "verb",
+    "lemma": "abrir",
+    "gloss": "to open",
+    "verb": {
+      "form": "Regular -ir verb; irregular past participle aberto.",
+      "use": "To open: abrir a porta, abrir a boca. Abrir mão de = to give up.",
+      "ex": [
+        ["Abre a janela, por favor.","Open the window, please."],
+        ["A loja abre às nove.","The shop opens at nine."]
       ]
     }
   },
@@ -184,6 +248,13 @@
       ]
     }
   },
+  "absolutamente#absolutely": {
+    "key": "absolutamente#absolutely",
+    "kind": "word",
+    "lemma": "absolutamente",
+    "gloss": "absolutely · utterly",
+    "info": "Completely. With a negative, 'not at all': absolutamente nada."
+  },
   "abusar#take-advantage": {
     "key": "abusar#take-advantage",
     "kind": "verb",
@@ -197,6 +268,13 @@
         ["Ele abusa da paciência dela.","He tries her patience."]
       ]
     }
+  },
+  "acabado#finished": {
+    "key": "acabado#finished",
+    "kind": "word",
+    "lemma": "acabado",
+    "gloss": "finished · well made · worn out",
+    "info": "Finished: bem acabado = well finished, well made. Of a person: worn out (ele está acabado)."
   },
   "acabar-de#have-just": {
     "key": "acabar-de#have-just",
@@ -261,6 +339,13 @@
     "lemma": "ação",
     "gloss": "action · effect",
     "info": "Action, the working of something: a ação do tempo (the work of time). Also a share (on the stock market) and a lawsuit."
+  },
+  "acaso#perhaps": {
+    "key": "acaso#perhaps",
+    "kind": "word",
+    "lemma": "acaso",
+    "gloss": "perhaps · by chance · chance",
+    "info": "As an adverb: perhaps, maybe (formal). As a noun: chance, o acaso. Por acaso = by chance; por acaso você tem…? = do you happen to have…?"
   },
   "aceitar#accept": {
     "key": "aceitar#accept",
@@ -404,6 +489,20 @@
       ]
     }
   },
+  "acrescentar#add": {
+    "key": "acrescentar#add",
+    "kind": "verb",
+    "lemma": "acrescentar",
+    "gloss": "to add",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To add something to what was said or to a thing: acrescentou que… (he added that…). Acrescentar sal = to add salt.",
+      "ex": [
+        ["Ela acrescentou que estava cansada.","She added that she was tired."],
+        ["Acrescenta um pouco de sal.","Add a bit of salt."]
+      ]
+    }
+  },
   "acudir#come-to-mind": {
     "key": "acudir#come-to-mind",
     "kind": "verb",
@@ -430,6 +529,20 @@
       "ex": [
         ["Me acusaram de mentir.","They accused me of lying."],
         ["Ninguém te acusou de nada.","Nobody accused you of anything."]
+      ]
+    }
+  },
+  "admitir#admit": {
+    "key": "admitir#admit",
+    "kind": "verb",
+    "lemma": "admitir",
+    "gloss": "to admit · to let in · to accept",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To let in, accept (admitir na escola); to admit, own up (admito que errei).",
+      "ex": [
+        ["Admito que errei.","I admit I was wrong."],
+        ["Não admito isso na minha casa!","I won't put up with that in my house!"]
       ]
     }
   },
@@ -492,6 +605,20 @@
     "lemma": "afinal",
     "gloss": "in the end · after all",
     "info": "Afinal = in the end, finally. Afinal, o que você quer? = So what do you actually want?"
+  },
+  "afirmar#claim": {
+    "key": "afirmar#claim",
+    "kind": "verb",
+    "lemma": "afirmar",
+    "gloss": "to claim · to state · to say",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To state firmly, claim: ele afirma que é inocente.",
+      "ex": [
+        ["Ele afirma que é inocente.","He claims he's innocent."],
+        ["A polícia afirmou que…","The police said that…"]
+      ]
+    }
   },
   "agora#now": {
     "key": "agora#now",
@@ -688,6 +815,13 @@
     "gloss": "there",
     "info": "Ali = there (a place you can point to). Aí = there near you; lá = over there, far."
   },
+  "aliás#moreover": {
+    "key": "aliás#moreover",
+    "kind": "word",
+    "lemma": "aliás",
+    "gloss": "on the other hand · moreover · by the way",
+    "info": "In the book: on the other hand, for that matter. In Brazil today mostly: by the way, actually, or rather: aliás, você viu…? / ele chega amanhã, aliás, depois de amanhã."
+  },
   "aljube#aljube": {
     "key": "aljube#aljube",
     "kind": "name",
@@ -707,6 +841,13 @@
     "lemma": "alto",
     "gloss": "high · tall · loud · deep",
     "info": "Altos destinos = a high destiny. Um alto silêncio = a deep silence. Falar alto = to speak loudly."
+  },
+  "altura#height": {
+    "key": "altura#height",
+    "kind": "word",
+    "lemma": "altura",
+    "gloss": "height · heights",
+    "info": "Height. As alturas = the heights, i.e. heaven. Nessa altura = at that point; à altura de = equal to, worthy of."
   },
   "alugar#hire-out": {
     "key": "alugar#hire-out",
@@ -783,6 +924,13 @@
     "lemma": "amigo / amiga",
     "gloss": "friend",
     "info": "Amiga = a female friend. 'Os amigos' can be all friends, or the men only when set against 'as amigas'."
+  },
+  "amigo#friendly": {
+    "key": "amigo#friendly",
+    "kind": "word",
+    "lemma": "amigo (adj.)",
+    "gloss": "friendly",
+    "info": "As an adjective: friendly, from a friend. Colaboração amiga = friendly cooperation."
   },
   "amor#love": {
     "key": "amor#love",
@@ -943,6 +1091,13 @@
     "info": "Literally 'at the foot (of)': close beside. Ao pé de mim = next to me. A casa ao pé = the house next door.",
     "note": "Today: 'do lado (de)', 'perto (de)', 'a casa vizinha'. 'Ao pé da letra' (literally) is still common."
   },
+  "ao-tempo-em-que#phrase": {
+    "key": "ao-tempo-em-que#phrase",
+    "kind": "phrase",
+    "lemma": "ao tempo em que",
+    "gloss": "at the time when",
+    "info": "At the time when. Today: na época em que, quando."
+  },
   "ao#to-the": {
     "key": "ao#to-the",
     "kind": "common",
@@ -1004,6 +1159,13 @@
         ["Aparece lá em casa!","Come round to my place sometime!"]
       ]
     }
+  },
+  "aparência#appearance": {
+    "key": "aparência#appearance",
+    "kind": "word",
+    "lemma": "aparência",
+    "gloss": "appearance · show",
+    "info": "The look of something. Com alguma aparência de razão = with some show of reason. As aparências enganam = looks can be deceiving."
   },
   "apear#lift-down": {
     "key": "apear#lift-down",
@@ -1102,6 +1264,27 @@
     "lemma": "aqui",
     "gloss": "here"
   },
+  "aquietar#calm-down": {
+    "key": "aquietar#calm-down",
+    "kind": "verb",
+    "lemma": "aquietar (aquietar-se)",
+    "gloss": "to calm · (-se) to calm down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To quiet, calm; aquietar-se = to calm down. In speech: acalmar-se, se acalmar, sossegar.",
+      "ex": [
+        ["As crianças se aquietaram.","The children settled down."],
+        ["Se acalma, vai dar tudo certo.","Calm down, it'll all work out."]
+      ]
+    }
+  },
+  "aquilo#that": {
+    "key": "aquilo#that",
+    "kind": "word",
+    "lemma": "aquilo",
+    "gloss": "that (thing)",
+    "info": "That, for things, ideas, far away: o que é aquilo? Here: 'that (saying)' of Scripture."
+  },
   "arco#hoop": {
     "key": "arco#hoop",
     "kind": "word",
@@ -1114,6 +1297,13 @@
     "lemma": "ardor",
     "gloss": "ardour · passion · burning",
     "info": "Passion, eagerness; also a burning feeling (from arder, to burn)."
+  },
+  "ária#aria": {
+    "key": "ária#aria",
+    "kind": "word",
+    "lemma": "ária",
+    "gloss": "aria",
+    "info": "A solo song in an opera."
   },
   "árido#arid": {
     "key": "árido#arid",
@@ -1134,6 +1324,20 @@
         ["Ele fala arrastado.","He drawls (speaks in a drawn-out way)."]
       ]
     }
+  },
+  "arte#art": {
+    "key": "arte#art",
+    "kind": "word",
+    "lemma": "arte",
+    "gloss": "art · skill",
+    "info": "Art; skill. Com arte = skilfully. In Brazil, fazer arte = (of children) to get up to mischief."
+  },
+  "às-vezes#phrase": {
+    "key": "às-vezes#phrase",
+    "kind": "phrase",
+    "lemma": "às vezes",
+    "gloss": "sometimes",
+    "info": "Sometimes. Very common: às vezes eu esqueço. Note the accent: às = a + as."
   },
   "as#the": {
     "key": "as#the",
@@ -1224,6 +1428,13 @@
       ]
     }
   },
+  "astronômico#astronomical": {
+    "key": "astronômico#astronomical",
+    "kind": "word",
+    "lemma": "astronômico",
+    "gloss": "astronomical",
+    "info": "Of astronomy; today also huge: um preço astronômico. Portugal spells it astronómico."
+  },
   "atalhar#cut-in": {
     "key": "atalhar#cut-in",
     "kind": "verb",
@@ -1252,6 +1463,13 @@
         ["Amarra o cadarço!","Tie your shoelace! (everyday verb)"]
       ]
     }
+  },
+  "até-que#phrase": {
+    "key": "até-que#phrase",
+    "kind": "phrase",
+    "lemma": "até que",
+    "gloss": "until",
+    "info": "Until: espere até que eu volte. In speech also 'até que enfim!' = at last!"
   },
   "até#until": {
     "key": "até#until",
@@ -1320,6 +1538,13 @@
     "kind": "word",
     "lemma": "autor",
     "gloss": "author"
+  },
+  "autoral#authors": {
+    "key": "autoral#authors",
+    "kind": "word",
+    "lemma": "autoral",
+    "gloss": "author's · (direitos autorais) royalties",
+    "info": "Of the author: direitos autorais = copyright, royalties. Still the usual Brazilian term."
   },
   "autoridade#authority": {
     "key": "autoridade#authority",

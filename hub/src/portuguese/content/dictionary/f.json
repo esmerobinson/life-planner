@@ -41,6 +41,13 @@
     "lemma": "família",
     "gloss": "family"
   },
+  "farsa#farce": {
+    "key": "farsa#farce",
+    "kind": "word",
+    "lemma": "farsa",
+    "gloss": "farce · sham",
+    "info": "A comic play; also a sham, a fraud: a eleição foi uma farsa."
+  },
   "fatídico#fateful": {
     "key": "fatídico#fateful",
     "kind": "word",
@@ -68,6 +75,13 @@
     "lemma": "fazendola",
     "gloss": "small estate · little farm",
     "info": "Fazenda (estate, farm) + -ola (small)."
+  },
+  "fazer-mal#phrase": {
+    "key": "fazer-mal#phrase",
+    "kind": "phrase",
+    "lemma": "fazer mal (a)",
+    "gloss": "to do harm · to be bad for",
+    "info": "Fazer mal = to be bad for you, to hurt: açúcar faz mal (sugar is bad for you). Não faz mal! = it doesn't matter, never mind."
   },
   "fazer-que#phrase": {
     "key": "fazer-que#phrase",
@@ -258,6 +272,13 @@
       ]
     }
   },
+  "fidelidade#faithfulness": {
+    "key": "fidelidade#faithfulness",
+    "kind": "word",
+    "lemma": "fidelidade",
+    "gloss": "faithfulness · fidelity · accuracy",
+    "info": "Faithfulness, loyalty; accuracy of a copy. Cartão fidelidade = loyalty card."
+  },
   "figura#figure": {
     "key": "figura#figure",
     "kind": "word",
@@ -333,6 +354,13 @@
     "gloss": "frill · ruffle",
     "info": "A gathered strip of cloth sewn on as trimming. Pronounced fôlho; plural fólhos.",
     "note": "Today Brazilians say 'babado': saia de babados."
+  },
+  "fora#outside": {
+    "key": "fora#outside",
+    "kind": "word",
+    "lemma": "fora",
+    "gloss": "outside · out · away",
+    "info": "Outside: fora de casa. Lá fora = outside. Dar um fora = to dump someone, or to put your foot in it."
   },
   "força#strength": {
     "key": "força#strength",
@@ -413,6 +441,20 @@
     "gloss": "cold",
     "info": "Estou com frio = I'm cold."
   },
+  "fugir#escape": {
+    "key": "fugir#escape",
+    "kind": "verb",
+    "lemma": "fugir",
+    "gloss": "to escape · to run away",
+    "verb": {
+      "form": "Irregular in the present: fujo, foges, foge, fugimos, fogem.",
+      "use": "To run away, escape: fugir de casa. Fugir de / fugir a = to avoid: fugir do assunto (change the subject).",
+      "ex": [
+        ["O cachorro fugiu.","The dog ran away."],
+        ["Não foge do assunto!","Don't change the subject!"]
+      ]
+    }
+  },
   "fumos-de-fidalgo#phrase": {
     "key": "fumos-de-fidalgo#phrase",
     "kind": "phrase",
@@ -434,5 +476,19 @@
     "lemma": "fundo",
     "gloss": "bottom · back · depth",
     "info": "The bottom (no fundo = at the bottom; deep down), or the back of something (ao fundo = at the back). As an adjective: deep."
+  },
+  "fúria#fury": {
+    "key": "fúria#fury",
+    "kind": "word",
+    "lemma": "fúria",
+    "gloss": "fury · rage",
+    "info": "Rage. Com fúria = furiously."
+  },
+  "futuro#future": {
+    "key": "futuro#future",
+    "kind": "word",
+    "lemma": "futuro",
+    "gloss": "future",
+    "info": "The future. De muito futuro = very promising. Also the future tense."
   }
 }

@@ -34,6 +34,20 @@
     "gloss": "for (… now)",
     "info": "Há + time with a present verb = for, up to now: há algum tempo estou para lhe dizer = I've been meaning to tell you for some time. Today also 'faz': faz tempo que…"
   },
+  "haver#have": {
+    "key": "haver#have",
+    "kind": "verb",
+    "lemma": "haver (helper verb)",
+    "gloss": "to have (+ past participle)",
+    "verb": {
+      "form": "Irregular: hei, há, havemos, hão; subjunctive haja, houvesse.",
+      "use": "Haver + past participle = to have done, like ter: houvesse escrito = had written. Today only in formal writing; in speech, ter: tivesse escrito.",
+      "ex": [
+        ["Se ele tivesse estudado, teria passado.","If he had studied, he'd have passed. (everyday, with ter)"],
+        ["Embora houvesse chovido, saímos.","Although it had rained, we went out. (formal, with haver)"]
+      ]
+    }
+  },
   "haver#there-is": {
     "key": "haver#there-is",
     "kind": "common",
@@ -104,6 +118,13 @@
     "lemma": "hora",
     "gloss": "hour · time",
     "info": "Hour, or the time of day: que horas são? (what time is it?). Horas de lazer = leisure hours."
+  },
+  "horror#horror": {
+    "key": "horror#horror",
+    "kind": "word",
+    "lemma": "horror",
+    "gloss": "horror · dread · (ter horror a) to hate",
+    "info": "Ter horror a = to hate, loathe. Que horror! = how awful! Filme de horror = horror film."
   },
   "hortar#tend-vegetables": {
     "key": "hortar#tend-vegetables",

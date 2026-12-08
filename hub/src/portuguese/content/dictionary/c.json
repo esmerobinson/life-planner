@@ -1,4 +1,11 @@
 {
+  "cabeça#head": {
+    "key": "cabeça#head",
+    "kind": "word",
+    "lemma": "cabeça",
+    "gloss": "head",
+    "info": "Head. Perder a cabeça = to lose your head; de cabeça para baixo = upside down."
+  },
   "cabeleira#head-of-hair": {
     "key": "cabeleira#head-of-hair",
     "kind": "word",
@@ -12,6 +19,20 @@
     "lemma": "cabelo",
     "gloss": "hair (on the head)",
     "info": "Brazilians use the singular for a head of hair: meu cabelo. The book's plural 'os cabelos' is more literary."
+  },
+  "caber#fit": {
+    "key": "caber#fit",
+    "kind": "verb",
+    "lemma": "caber",
+    "gloss": "to fit · to have room",
+    "verb": {
+      "form": "Irregular: caibo, cabe; pretérito coube; subjunctive caiba.",
+      "use": "To fit into a space: não cabe = it doesn't fit. Cabe a você = it's up to you.",
+      "ex": [
+        ["A mala não cabe no carro.","The suitcase doesn't fit in the car."],
+        ["Cabe a você decidir.","It's up to you to decide."]
+      ]
+    }
   },
   "cada-um#phrase": {
     "key": "cada-um#phrase",
@@ -77,6 +98,14 @@
     "gloss": "calculation · scheme · ulterior motive",
     "info": "Cálculo = a calculation, and a scheming motive: he does things por cálculo (out of calculation). Also maths: calculus, and a (kidney) stone."
   },
+  "cálice#glass": {
+    "key": "cálice#glass",
+    "kind": "word",
+    "lemma": "cálice (1899: cálix)",
+    "gloss": "small wine glass · chalice",
+    "info": "A small stemmed glass for wine or liqueur; also the chalice at Mass. The book spells it cálix, an older form.",
+    "note": "Today written cálice. Chico Buarque's song 'Cálice' (1973) plays on 'cale-se' (shut up)."
+  },
   "calor#heat": {
     "key": "calor#heat",
     "kind": "word",
@@ -127,6 +156,13 @@
     "gloss": "innocent · pure",
     "info": "Printed 'candida' in this text; spelled cândida today. From the Latin for 'white'."
   },
+  "cansado#tired": {
+    "key": "cansado#tired",
+    "kind": "word",
+    "lemma": "cansado",
+    "gloss": "tired · weary",
+    "info": "Tired. Cansado de = tired of, fed up with."
+  },
   "cansar#tire": {
     "key": "cansar#tire",
     "kind": "verb",
@@ -147,6 +183,20 @@
     "kind": "word",
     "lemma": "cansativo",
     "gloss": "tiring · tiresome"
+  },
+  "cantarolar#hum": {
+    "key": "cantarolar#hum",
+    "kind": "verb",
+    "lemma": "cantarolar",
+    "gloss": "to hum · to sing softly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To hum or sing quietly to yourself, half under your breath.",
+      "ex": [
+        ["Ela cantarolava enquanto cozinhava.","She hummed while she cooked."],
+        ["Ele sempre cantarola no banho.","He always sings to himself in the shower."]
+      ]
+    }
   },
   "canto#corner": {
     "key": "canto#corner",
@@ -371,6 +421,13 @@
     "lemma": "cetim",
     "gloss": "satin"
   },
+  "céu#heaven": {
+    "key": "céu#heaven",
+    "kind": "word",
+    "lemma": "céu",
+    "gloss": "heaven · sky",
+    "info": "The sky, and Heaven. Céu azul = blue sky. In the book, heaven as the home of God and the angels."
+  },
   "chá#tea": {
     "key": "chá#tea",
     "kind": "word",
@@ -392,6 +449,13 @@
     "gloss": "a little garden plot",
     "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
     "note": "Still used: 'chácara' is a weekend country place."
+  },
+  "chamado#called": {
+    "key": "chamado#called",
+    "kind": "word",
+    "lemma": "chamado",
+    "gloss": "called · (os chamados) those who are called",
+    "info": "From chamar (to call). 'Muitos são os chamados, poucos os escolhidos' = many are called, but few are chosen (Matthew 22:14). Today also a call-out, a service ticket."
   },
   "chamar#call": {
     "key": "chamar#call",
@@ -421,12 +485,54 @@
     "lemma": "charlatão",
     "gloss": "charlatan · quack"
   },
+  "chegar-a#go-so-far": {
+    "key": "chegar-a#go-so-far",
+    "kind": "common",
+    "lemma": "chegar a + infinitive",
+    "gloss": "to go so far as to · to even (do)",
+    "info": "Chegar a + infinitive = to go as far as doing something: chegaram a dizer = they even said."
+  },
+  "chegar#arrive": {
+    "key": "chegar#arrive",
+    "kind": "verb",
+    "lemma": "chegar",
+    "gloss": "to arrive · to come",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (cheguei).",
+      "use": "To arrive: chegar a / em um lugar (Brazilians mostly say 'chegar em'). Chega! = that's enough!",
+      "ex": [
+        ["Cheguei em casa tarde.","I got home late."],
+        ["Chega! Não aguento mais.","Enough! I can't take any more."]
+      ]
+    }
+  },
+  "chegar#go-so-far": {
+    "key": "chegar#go-so-far",
+    "kind": "verb",
+    "lemma": "chegar (chegar a)",
+    "gloss": "to go so far as (to)",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (cheguei).",
+      "use": "Chegar a + infinitive = to go so far as to, to even do: chegou a chorar (he even cried).",
+      "ex": [
+        ["Ele chegou a pedir desculpas.","He even apologised."],
+        ["Cheguei a pensar que você não vinha.","I actually started to think you weren't coming."]
+      ]
+    }
+  },
   "cheio#full": {
     "key": "cheio#full",
     "kind": "word",
     "lemma": "cheio",
     "gloss": "full",
     "info": "Cheio de = full of. In slang 'estar cheio' = to be fed up: tô cheio disso!"
+  },
+  "chianti#chianti": {
+    "key": "chianti#chianti",
+    "kind": "name",
+    "lemma": "Chianti",
+    "gloss": "Chianti (Italian red wine)",
+    "info": "A red wine from Tuscany, in Italy."
   },
   "chita#chintz": {
     "key": "chita#chintz",
@@ -549,6 +655,34 @@
     "info": "Written 'cousa' in the book, a common form in the 1800s. 'Outra cousa' = something else.",
     "note": "Today: 'coisa'. 'Cousa' has dropped out of Brazilian Portuguese."
   },
+  "colaboração#collaboration": {
+    "key": "colaboração#collaboration",
+    "kind": "word",
+    "lemma": "colaboração",
+    "gloss": "collaboration · help",
+    "info": "Working together; also a contribution: obrigado pela colaboração."
+  },
+  "com-efeito#phrase": {
+    "key": "com-efeito#phrase",
+    "kind": "phrase",
+    "lemma": "com efeito",
+    "gloss": "indeed · in fact",
+    "info": "Indeed, in fact. Formal; in speech: de fato, realmente."
+  },
+  "com-o-andar-de#phrase": {
+    "key": "com-o-andar-de#phrase",
+    "kind": "phrase",
+    "lemma": "com o andar de",
+    "gloss": "as … goes on · in the course of",
+    "info": "As something goes on: com o andar do tempo = as time goes on. Today: com o passar do tempo, com o tempo."
+  },
+  "com-o-fim-de#phrase": {
+    "key": "com-o-fim-de#phrase",
+    "kind": "phrase",
+    "lemma": "com o fim de",
+    "gloss": "in order to · with the aim of",
+    "info": "With the aim of + infinitive. Formal; in speech: para, pra."
+  },
   "com-o-tempo#phrase": {
     "key": "com-o-tempo#phrase",
     "kind": "phrase",
@@ -604,6 +738,20 @@
       ]
     }
   },
+  "cometer#commit": {
+    "key": "cometer#commit",
+    "kind": "verb",
+    "lemma": "cometer",
+    "gloss": "to commit · to make (a mistake)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To commit (a crime, an injustice) or make (a mistake): cometer um erro.",
+      "ex": [
+        ["Todo mundo comete erros.","Everyone makes mistakes."],
+        ["Ele cometeu um crime.","He committed a crime."]
+      ]
+    }
+  },
   "comida#food": {
     "key": "comida#food",
     "kind": "word",
@@ -639,6 +787,13 @@
     "gloss": "since · as · because",
     "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
   },
+  "companhia#company": {
+    "key": "companhia#company",
+    "kind": "word",
+    "lemma": "companhia",
+    "gloss": "company · troupe",
+    "info": "A company of actors or singers; a business (companhia aérea = airline); someone's company: obrigada pela companhia."
+  },
   "comparar#compare": {
     "key": "comparar#compare",
     "kind": "verb",
@@ -658,6 +813,27 @@
     "kind": "word",
     "lemma": "completo",
     "gloss": "complete · full"
+  },
+  "compor#compose": {
+    "key": "compor#compose",
+    "kind": "verb",
+    "lemma": "compor",
+    "gloss": "to compose · to make up",
+    "verb": {
+      "form": "Irregular, built on pôr: componho, compõe; pretérito compus, compôs; participle composto.",
+      "use": "To compose music or a poem; to make up a whole (o time é composto de onze jogadores); compor-se = to pull yourself together.",
+      "ex": [
+        ["Ele compôs a música em uma noite.","He composed the song in one night."],
+        ["A banda é composta de quatro músicos.","The band is made up of four musicians."]
+      ]
+    }
+  },
+  "composição#composition": {
+    "key": "composição#composition",
+    "kind": "word",
+    "lemma": "composição",
+    "gloss": "composition · piece",
+    "info": "A piece of music; also what something is made of."
   },
   "comprar#buy": {
     "key": "comprar#buy",
@@ -686,6 +862,13 @@
         ["Ela foi muito compreensiva.","She was very understanding."]
       ]
     }
+  },
+  "comprimário#supporting-singer": {
+    "key": "comprimário#supporting-singer",
+    "kind": "word",
+    "lemma": "comprimário",
+    "gloss": "supporting singer · minor role",
+    "info": "In opera: a singer of small supporting parts (from Italian comprimario). As an adjective: secondary (partes comprimárias)."
   },
   "comunicativo#infectious": {
     "key": "comunicativo#infectious",
@@ -720,6 +903,13 @@
     "lemma": "conclusão",
     "gloss": "conclusion"
   },
+  "condiscípulo#fellow-student": {
+    "key": "condiscípulo#fellow-student",
+    "kind": "word",
+    "lemma": "condiscípulo",
+    "gloss": "fellow student · schoolfellow",
+    "info": "Someone who studied with you. Formal; today: colega (de classe, de turma)."
+  },
   "confessar#confess": {
     "key": "confessar#confess",
     "kind": "verb",
@@ -747,6 +937,13 @@
         ["Ele me confiou a chave.","He entrusted me with the key."]
       ]
     }
+  },
+  "confuso#confused": {
+    "key": "confuso#confused",
+    "kind": "word",
+    "lemma": "confuso",
+    "gloss": "confused · muddled · confusing",
+    "info": "Muddled, unclear; also feeling confused: estou confuso."
   },
   "conhecer#know": {
     "key": "conhecer#know",
@@ -840,6 +1037,20 @@
       ]
     }
   },
+  "conservatório#conservatory": {
+    "key": "conservatório#conservatory",
+    "kind": "word",
+    "lemma": "conservatório",
+    "gloss": "conservatory · music school",
+    "info": "A school of music."
+  },
+  "consigo#with-him": {
+    "key": "consigo#with-him",
+    "kind": "word",
+    "lemma": "consigo",
+    "gloss": "with him · with himself · with her",
+    "info": "Com + si: with oneself, with him/her. Levou consigo = took with him. In Portugal also 'with you' (formal). Not to be confused with consigo = I manage (from conseguir)."
+  },
   "consolar#console": {
     "key": "consolar#console",
     "kind": "verb",
@@ -925,6 +1136,27 @@
       ]
     }
   },
+  "contestar#dispute": {
+    "key": "contestar#dispute",
+    "kind": "verb",
+    "lemma": "contestar",
+    "gloss": "to dispute · to challenge",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To challenge, call into question (a claim, a result).",
+      "ex": [
+        ["O time contestou o resultado.","The team challenged the result."],
+        ["Ninguém contesta isso.","Nobody disputes that."]
+      ]
+    }
+  },
+  "contigo#with-you": {
+    "key": "contigo#with-you",
+    "kind": "word",
+    "lemma": "contigo",
+    "gloss": "with you (tu)",
+    "info": "Com + ti: with you, to someone you call tu. In most of Brazil people say 'com você'; contigo is still common in songs and in tu regions."
+  },
   "continuar#go-on": {
     "key": "continuar#go-on",
     "kind": "verb",
@@ -938,6 +1170,27 @@
         ["Continua chovendo.","It's still raining."]
       ]
     }
+  },
+  "contra#against": {
+    "key": "contra#against",
+    "kind": "word",
+    "lemma": "contra",
+    "gloss": "against",
+    "info": "Against: contra a parede. Ser contra = to be against. Os prós e os contras = the pros and cons."
+  },
+  "contralto#contralto": {
+    "key": "contralto#contralto",
+    "kind": "word",
+    "lemma": "contralto",
+    "gloss": "contralto",
+    "info": "The lowest female voice."
+  },
+  "contrário#contrary": {
+    "key": "contrário#contrary",
+    "kind": "word",
+    "lemma": "contrário",
+    "gloss": "contrary · opposite",
+    "info": "Contrary, opposed: contrário a. Ao contrário = on the contrary, the other way round."
   },
   "contraste#contrast": {
     "key": "contraste#contrast",
@@ -973,12 +1226,26 @@
       ]
     }
   },
+  "coral#choral": {
+    "key": "coral#choral",
+    "kind": "word",
+    "lemma": "coral",
+    "gloss": "choral · choir",
+    "info": "Choral (massas corais = choral masses); as a noun, a choir. Also coral (the sea creature)."
+  },
   "cordovão#cordovan": {
     "key": "cordovão#cordovan",
     "kind": "word",
     "lemma": "cordovão",
     "gloss": "cordovan (fine goat leather)",
     "info": "Fine leather, originally from Córdoba in Spain."
+  },
+  "coro#chorus": {
+    "key": "coro#chorus",
+    "kind": "word",
+    "lemma": "coro",
+    "gloss": "chorus · choir",
+    "info": "A choir, or a chorus in an opera. Em coro = all together, in unison."
   },
   "corpo#body": {
     "key": "corpo#body",
@@ -1004,6 +1271,34 @@
       "ex": [
         ["Como correu a prova?","How did the exam go?"],
         ["Ele corre todo dia.","He runs every day."]
+      ]
+    }
+  },
+  "corromper#corrupt": {
+    "key": "corromper#corrupt",
+    "kind": "verb",
+    "lemma": "corromper",
+    "gloss": "to corrupt · to spoil",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To corrupt (a person, a text, a file), to bribe.",
+      "ex": [
+        ["O arquivo foi corrompido.","The file got corrupted."],
+        ["Tentaram corromper o juiz.","They tried to bribe the judge."]
+      ]
+    }
+  },
+  "cortejar#court": {
+    "key": "cortejar#court",
+    "kind": "verb",
+    "lemma": "cortejar",
+    "gloss": "to court · to woo",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To court someone, pay court to them; also to flatter (cortejar o poder). Formal; in speech: paquerar (flirt), dar em cima.",
+      "ex": [
+        ["Ele cortejou a moça por meses.","He courted the girl for months."],
+        ["Os políticos cortejam os eleitores.","Politicians court the voters."]
       ]
     }
   },
@@ -1059,6 +1354,20 @@
       ]
     }
   },
+  "crescente#growing": {
+    "key": "crescente#growing",
+    "kind": "word",
+    "lemma": "crescente",
+    "gloss": "growing · increasing",
+    "info": "From crescer (to grow). Lua crescente = waxing moon."
+  },
+  "criação#creation": {
+    "key": "criação#creation",
+    "kind": "word",
+    "lemma": "criação",
+    "gloss": "creation · upbringing",
+    "info": "Creation (of the world, of art); also upbringing (uma boa criação) and the raising of animals (criação de gado)."
+  },
   "criado#servant": {
     "key": "criado#servant",
     "kind": "word",
@@ -1081,6 +1390,20 @@
     "gloss": "overgrown child · big kid",
     "info": "From criança (child) + -ola, a playful ending: a pair of big kids, harmless.",
     "note": "Rare today. Brazilians say 'duas crianças' or 'dois pirralhos' (two brats, fond)."
+  },
+  "criar#create": {
+    "key": "criar#create",
+    "kind": "verb",
+    "lemma": "criar",
+    "gloss": "to create · to make",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To create, make something new: criar uma conta (make an account), criar coragem (pluck up courage).",
+      "ex": [
+        ["Criei uma conta nova.","I made a new account."],
+        ["Cria coragem e fala com ela!","Pluck up your courage and talk to her!"]
+      ]
+    }
   },
   "criar#grow-up": {
     "key": "criar#grow-up",

@@ -20,6 +20,13 @@
       ]
     }
   },
+  "padre-eterno#phrase": {
+    "key": "padre-eterno#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Eterno",
+    "gloss": "the Eternal Father (God)",
+    "info": "God the Father. Padre here = father (old use); today padre means a priest, and pai a father."
+  },
   "padre-feijó#phrase": {
     "key": "padre-feijó#phrase",
     "kind": "phrase",
@@ -173,6 +180,13 @@
       ]
     }
   },
+  "partitura#score": {
+    "key": "partitura#score",
+    "kind": "word",
+    "lemma": "partitura",
+    "gloss": "score (music)",
+    "info": "Written music for all the parts of a piece."
+  },
   "passado#last": {
     "key": "passado#last",
     "kind": "word",
@@ -257,6 +271,13 @@
     "gloss": "step · pace · walk",
     "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
   },
+  "pau#wood": {
+    "key": "pau#wood",
+    "kind": "word",
+    "lemma": "pau",
+    "gloss": "wood · stick",
+    "info": "A piece of wood, a stick. Pau-brasil = brazilwood, the tree the country is named after. In slang 'pau' is vulgar."
+  },
   "paulista#from-sao-paulo": {
     "key": "paulista#from-sao-paulo",
     "kind": "word",
@@ -270,6 +291,13 @@
     "lemma": "pé",
     "gloss": "foot",
     "info": "Foot. A pé = on foot. De pé / em pé = standing. Ao pé de = at the foot of, next to."
+  },
+  "peça#piece": {
+    "key": "peça#piece",
+    "kind": "word",
+    "lemma": "peça",
+    "gloss": "piece · play",
+    "info": "A piece (of music, of a machine); a play (peça de teatro); a room (in Portugal). Pregar uma peça = to play a trick."
   },
   "pedir#ask": {
     "key": "pedir#ask",
@@ -285,6 +313,13 @@
         ["Ela pediu para sair.","She asked to leave."]
       ]
     }
+  },
+  "pedra#stone": {
+    "key": "pedra#stone",
+    "kind": "word",
+    "lemma": "pedra",
+    "gloss": "stone · rock",
+    "info": "A stone. Pedra no sapato = a nuisance (stone in your shoe)."
   },
   "pedro-de-albuquerque-santiago#phrase": {
     "key": "pedro-de-albuquerque-santiago#phrase",
@@ -365,6 +400,13 @@
     "gloss": "for the · by the · through the · out of",
     "info": "Por + o joined. Pelo afeto = out of affection. Pelo menos = at least."
   },
+  "pelos#by-the": {
+    "key": "pelos#by-the",
+    "kind": "common",
+    "lemma": "pelos (= por + os)",
+    "gloss": "by the · for the · through the",
+    "info": "Por + os. After a passive verb it means 'by': contestado pelos satanistas = disputed by the Satanists. Also pelo, pela, pelas."
+  },
   "pena#pen": {
     "key": "pena#pen",
     "kind": "word",
@@ -385,6 +427,13 @@
         ["Pendurei o quadro na sala.","I hung the picture in the living room."]
       ]
     }
+  },
+  "pensamento#thought": {
+    "key": "pensamento#thought",
+    "kind": "word",
+    "lemma": "pensamento",
+    "gloss": "thought · thinking · intention",
+    "info": "A thought; someone's mind or intention."
   },
   "pensar-em#think-of": {
     "key": "pensar-em#think-of",
@@ -478,6 +527,13 @@
         ["Ele perguntou o seu nome.","He asked your name."]
       ]
     }
+  },
+  "perícia#skill": {
+    "key": "perícia#skill",
+    "kind": "word",
+    "lemma": "perícia",
+    "gloss": "skill · expertise",
+    "info": "Great skill. Today also an expert examination (perícia médica, perícia policial)."
   },
   "permitir#allow": {
     "key": "permitir#allow",
@@ -616,6 +672,20 @@
     "gloss": "worse · worst",
     "info": "The irregular comparative of mau / ruim (bad). O pior = the worst."
   },
+  "plagiário#plagiarist": {
+    "key": "plagiário#plagiarist",
+    "kind": "word",
+    "lemma": "plagiário",
+    "gloss": "plagiarist",
+    "info": "Someone who copies another's work as their own. Plágio = plagiarism."
+  },
+  "planeta#planet": {
+    "key": "planeta#planet",
+    "kind": "word",
+    "lemma": "planeta",
+    "gloss": "planet",
+    "info": "Masculine despite the -a: o planeta."
+  },
   "pobre#poor": {
     "key": "pobre#poor",
     "kind": "word",
@@ -699,6 +769,20 @@
     "gloss": "end · tip · point",
     "info": "'Atar as duas pontas' = tie the two ends together, like the two ends of a rope. Ponta also = tip (a ponta do dedo, fingertip)."
   },
+  "ponto#point": {
+    "key": "ponto#point",
+    "kind": "word",
+    "lemma": "ponto",
+    "gloss": "point · full stop · stop",
+    "info": "A point (in an argument); a full stop; a bus stop (ponto de ônibus); a stitch."
+  },
+  "pontualmente#punctually": {
+    "key": "pontualmente#punctually",
+    "kind": "word",
+    "lemma": "pontualmente",
+    "gloss": "punctually · on time",
+    "info": "On time, without delay."
+  },
   "por-baixo#phrase": {
     "key": "por-baixo#phrase",
     "kind": "phrase",
@@ -718,6 +802,13 @@
     "lemma": "por dentro",
     "gloss": "inside · on the inside",
     "info": "Por dentro = on the inside. Estar por dentro = to be in the know (slang)."
+  },
+  "por-exemplo#phrase": {
+    "key": "por-exemplo#phrase",
+    "kind": "phrase",
+    "lemma": "por exemplo",
+    "gloss": "for example",
+    "info": "For example; written p. ex."
   },
   "por-gosto#phrase": {
     "key": "por-gosto#phrase",
@@ -782,6 +873,13 @@
     "lemma": "porta",
     "gloss": "door"
   },
+  "possível#possible": {
+    "key": "possível#possible",
+    "kind": "word",
+    "lemma": "possível",
+    "gloss": "possible",
+    "info": "O mais rápido possível = as fast as possible. Plural possíveis."
+  },
   "posto-que#phrase": {
     "key": "posto-que#phrase",
     "kind": "phrase",
@@ -789,6 +887,22 @@
     "gloss": "though · although",
     "info": "In 1899 and in good writing, posto que = although.",
     "note": "Today: 'embora'. Many Brazilians, especially in legal writing, now use 'posto que' for 'because'; traditional grammars call that a mistake."
+  },
+  "posto#although": {
+    "key": "posto#although",
+    "kind": "word",
+    "lemma": "posto (= posto que)",
+    "gloss": "although",
+    "info": "Posto + subjunctive = although: posto seja bonita = although it may be pretty. Literary.",
+    "modern": {
+      "line": "…e, embora seja bonita em alguns lugares…",
+      "how": "Embora + subjunctive = although: embora chova. In speech also 'mesmo que' or simply 'mas'.",
+      "ex": [
+        ["Embora esteja cansada, vou sair.","Although I'm tired, I'm going out."],
+        ["Mesmo que chova, a gente vai.","Even if it rains, we're going."]
+      ],
+      "left": "Posto que survives in formal writing, where dictionaries give it two senses: 'although' and 'since, because'."
+    }
   },
   "pouco#little": {
     "key": "pouco#little",
@@ -811,6 +925,13 @@
       ]
     }
   },
+  "precedência#precedence": {
+    "key": "precedência#precedence",
+    "kind": "word",
+    "lemma": "precedência",
+    "gloss": "precedence · priority",
+    "info": "The right to come first."
+  },
   "preciso#necessary": {
     "key": "preciso#necessary",
     "kind": "word",
@@ -824,6 +945,20 @@
     "lemma": "prédio",
     "gloss": "building",
     "note": "Today 'prédio' almost always means a block of flats."
+  },
+  "preencher#fill": {
+    "key": "preencher#fill",
+    "kind": "verb",
+    "lemma": "preencher",
+    "gloss": "to fill (in) · to fill (a gap)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To fill a gap or a space; to fill in a form: preencha o formulário.",
+      "ex": [
+        ["Preencha o formulário, por favor.","Please fill in the form."],
+        ["Ela preencheu a vaga.","She filled the vacancy."]
+      ]
+    }
   },
   "preferir#prefer": {
     "key": "preferir#prefer",
@@ -858,6 +993,13 @@
     "lemma": "premiado",
     "gloss": "prize-winner · prize-winning",
     "info": "Someone who has won a prize; as an adjective, prize-winning: um filme premiado."
+  },
+  "prêmio#prize": {
+    "key": "prêmio#prize",
+    "kind": "word",
+    "lemma": "prêmio",
+    "gloss": "prize · award",
+    "info": "A prize; also an insurance premium. Portugal spells it prémio."
   },
   "premissa#premise": {
     "key": "premissa#premise",
@@ -921,6 +1063,13 @@
     "info": "In the book 'o preto' is a Black man; in a Rio household of 1857 he would almost always have been enslaved (slavery in Brazil lasted until 1888).",
     "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery."
   },
+  "prévio#prior": {
+    "key": "prévio#prior",
+    "kind": "word",
+    "lemma": "prévio",
+    "gloss": "prior · beforehand",
+    "info": "Done in advance: aviso prévio = notice (from a job)."
+  },
   "prima#cousin": {
     "key": "prima#cousin",
     "kind": "word",
@@ -928,12 +1077,26 @@
     "gloss": "cousin",
     "info": "Prima Justina = Cousin Justina. Older people were called by their family link: prima, mana, tio."
   },
+  "primário#leading": {
+    "key": "primário#leading",
+    "kind": "word",
+    "lemma": "primário",
+    "gloss": "leading · primary · main",
+    "info": "First, main: partes primárias = leading parts. Also primary (escola primária, cores primárias)."
+  },
   "primeiro#first": {
     "key": "primeiro#first",
     "kind": "word",
     "lemma": "primeiro",
     "gloss": "first",
     "info": "O primeiro = the first one. As an adverb: primeiro = first (primeiro, vamos comer)."
+  },
+  "princesa#princess": {
+    "key": "princesa#princess",
+    "kind": "word",
+    "lemma": "princesa",
+    "gloss": "princess",
+    "info": "A princess. Brazil had princesses until 1889: Princesa Isabel signed the law ending slavery in 1888."
   },
   "principal#main": {
     "key": "principal#main",
@@ -990,6 +1153,13 @@
     "gloss": "vow · promise",
     "info": "Here a religious vow: a promise made to God or a saint in return for a favour. 'Fazer promessa' is still common in Brazil."
   },
+  "pronto#ready": {
+    "key": "pronto#ready",
+    "kind": "word",
+    "lemma": "pronto",
+    "gloss": "ready",
+    "info": "Ready: estou pronto. As an interjection: pronto! = there, done! / right then. Pronto-socorro = emergency room."
+  },
   "propaganda#promotion": {
     "key": "propaganda#promotion",
     "kind": "word",
@@ -1019,6 +1189,13 @@
     "info": "'é própria' = it is my own (I own it, not rented).",
     "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
   },
+  "provável#likely": {
+    "key": "provável#likely",
+    "kind": "word",
+    "lemma": "provável",
+    "gloss": "likely · probable",
+    "info": "É provável que + subjunctive = it is likely that."
+  },
   "provavelmente#probably": {
     "key": "provavelmente#probably",
     "kind": "word",
@@ -1047,5 +1224,12 @@
         ["Uma cena pungente.","A poignant scene."]
       ]
     }
+  },
+  "puro#pure": {
+    "key": "puro#pure",
+    "kind": "word",
+    "lemma": "puro",
+    "gloss": "pure · sheer",
+    "info": "Pure, plain: a verdade pura = the plain truth; suco puro = juice with nothing added."
   }
 }

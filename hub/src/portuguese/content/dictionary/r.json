@@ -7,6 +7,13 @@
     "info": "An old word for the violin.",
     "note": "Today a violin is a 'violino'; the rabeca is a folk fiddle played in Northeastern music."
   },
+  "rafael#raphael": {
+    "key": "rafael#raphael",
+    "kind": "name",
+    "lemma": "Rafael",
+    "gloss": "Raphael (the archangel)",
+    "info": "The archangel Raphael; also a common name."
+  },
   "rancor#grudge": {
     "key": "rancor#grudge",
     "kind": "word",
@@ -65,11 +72,25 @@
     "lemma": "razão",
     "gloss": "reason"
   },
+  "ré#re-note": {
+    "key": "ré#re-note",
+    "kind": "word",
+    "lemma": "ré",
+    "gloss": "re · D (the note)",
+    "info": "The second note of the scale. Also a female defendant, and reverse gear (dar ré = to reverse)."
+  },
   "realmente#really": {
     "key": "realmente#really",
     "kind": "word",
     "lemma": "realmente",
     "gloss": "really · truly"
+  },
+  "rebelião#rebellion": {
+    "key": "rebelião#rebellion",
+    "kind": "word",
+    "lemma": "rebelião",
+    "gloss": "rebellion · revolt",
+    "info": "A revolt; today often a prison riot (rebelião no presídio)."
   },
   "receber#receive": {
     "key": "receber#receive",
@@ -126,6 +147,20 @@
       ]
     }
   },
+  "reconciliar#make-peace": {
+    "key": "reconciliar#make-peace",
+    "kind": "verb",
+    "lemma": "reconciliar (reconciliar-se com)",
+    "gloss": "to reconcile · (-se) to make peace",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reconciliar-se com = to make peace with, make up with someone.",
+      "ex": [
+        ["Os dois se reconciliaram.","The two made up."],
+        ["Ela se reconciliou com o pai.","She made peace with her father."]
+      ]
+    }
+  },
   "reconstituir#rebuild": {
     "key": "reconstituir#rebuild",
     "kind": "verb",
@@ -146,6 +181,20 @@
     "lemma": "recordação",
     "gloss": "memory · keepsake",
     "info": "A memory of something, or an object kept to remember it (a souvenir)."
+  },
+  "recreio#amusement": {
+    "key": "recreio#amusement",
+    "kind": "word",
+    "lemma": "recreio",
+    "gloss": "amusement · entertainment · break",
+    "info": "Amusement, pastime. Today mostly the school break, playtime: a hora do recreio."
+  },
+  "recusa#refusal": {
+    "key": "recusa#refusal",
+    "kind": "word",
+    "lemma": "recusa",
+    "gloss": "refusal",
+    "info": "From recusar (to refuse)."
   },
   "recusar#refuse": {
     "key": "recusar#refuse",
@@ -189,6 +238,13 @@
     "lemma": "reflexão",
     "gloss": "reflection · thought",
     "info": "Thinking something over. The verb is refletir."
+  },
+  "regra#rule": {
+    "key": "regra#rule",
+    "kind": "word",
+    "lemma": "regra",
+    "gloss": "rule",
+    "info": "A rule. Em regra = as a rule."
   },
   "reinar#rage": {
     "key": "reinar#rage",
@@ -257,6 +313,13 @@
     "gloss": "Renania (a district of Petrópolis)",
     "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
   },
+  "repetição#repetition": {
+    "key": "repetição#repetition",
+    "kind": "word",
+    "lemma": "repetição",
+    "gloss": "repetition",
+    "info": "From repetir. In the gym: a rep."
+  },
   "repetir#repeat": {
     "key": "repetir#repeat",
     "kind": "verb",
@@ -268,6 +331,20 @@
       "ex": [
         ["Pode repetir?","Could you say that again?"],
         ["Vou repetir o feijão.","I'm going back for more beans."]
+      ]
+    }
+  },
+  "replicar#reply": {
+    "key": "replicar#reply",
+    "kind": "verb",
+    "lemma": "replicar",
+    "gloss": "to reply · to retort",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (repliquei).",
+      "use": "To answer back, reply to an argument. Formal; in speech: responder.",
+      "ex": [
+        ["Ele replicou com calma.","He replied calmly."],
+        ["Ela não replicou nada.","She made no reply."]
       ]
     }
   },
@@ -355,6 +432,48 @@
     "gloss": "rest · remainder",
     "info": "What is left: o resto = the rest. Os restos = leftovers."
   },
+  "resultar#result": {
+    "key": "resultar#result",
+    "kind": "verb",
+    "lemma": "resultar",
+    "gloss": "to result · to come (from)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Resultar de = to come from; resultar em = to lead to.",
+      "ex": [
+        ["A briga resultou em demissão.","The fight ended in a dismissal."],
+        ["Isso resulta de falta de atenção.","That comes from not paying attention."]
+      ]
+    }
+  },
+  "resumir#sum-up": {
+    "key": "resumir#sum-up",
+    "kind": "verb",
+    "lemma": "resumir",
+    "gloss": "to sum up · to summarise",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To summarise, cut short: resumindo… (in short…). Not 'to resume' (that is retomar).",
+      "ex": [
+        ["Resumindo: não deu certo.","In short: it didn't work."],
+        ["Ela resumiu o livro em duas frases.","She summed up the book in two sentences."]
+      ]
+    }
+  },
+  "retorquir#retort": {
+    "key": "retorquir#retort",
+    "kind": "verb",
+    "lemma": "retorquir",
+    "gloss": "to retort · to answer back",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To answer sharply. Literary; in speech: responder, rebater.",
+      "ex": [
+        ["'Nunca!', retorquiu ela.","'Never!' she retorted."],
+        ["Ele retorquiu com ironia.","He answered back sarcastically."]
+      ]
+    }
+  },
   "retrato#portrait": {
     "key": "retrato#portrait",
     "kind": "word",
@@ -396,6 +515,13 @@
     "lemma": "riso",
     "gloss": "laugh · laughter",
     "info": "From rir. Today also 'risada': dar risada = to laugh."
+  },
+  "rival#rival": {
+    "key": "rival#rival",
+    "kind": "word",
+    "lemma": "rival",
+    "gloss": "rival",
+    "info": "A rival; plural rivais."
   },
   "robespierre#robespierre": {
     "key": "robespierre#robespierre",
@@ -452,6 +578,13 @@
     "lemma": "rua",
     "gloss": "street",
     "info": "A street. Na rua = in the street, out (estou na rua = I'm out). Rua! = get out!"
+  },
+  "rudeza#roughness": {
+    "key": "rudeza#roughness",
+    "kind": "word",
+    "lemma": "rudeza",
+    "gloss": "roughness · crudeness · rudeness",
+    "info": "Something rough or crude; also rudeness."
   },
   "ruidoso#noisy": {
     "key": "ruidoso#noisy",
