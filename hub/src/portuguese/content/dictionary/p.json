@@ -478,6 +478,13 @@
     "gloss": "small · little",
     "info": "'Com pequeno esforço' = with little effort."
   },
+  "perda#loss": {
+    "key": "perda#loss",
+    "kind": "word",
+    "lemma": "perda",
+    "gloss": "loss",
+    "info": "From perder (to lose). Perda de tempo = a waste of time."
+  },
   "perdão#sorry": {
     "key": "perdão#sorry",
     "kind": "word",
@@ -1103,6 +1110,13 @@
     "kind": "word",
     "lemma": "principal",
     "gloss": "main"
+  },
+  "principalmente#mainly": {
+    "key": "principalmente#mainly",
+    "kind": "word",
+    "lemma": "principalmente",
+    "gloss": "mainly · chiefly · above all",
+    "info": "Mostly, above all."
   },
   "princípio#beginning": {
     "key": "princípio#beginning",

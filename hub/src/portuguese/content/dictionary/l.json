@@ -77,6 +77,13 @@
     "info": "Singular used for 'vegetables' in general.",
     "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
   },
+  "leitor#reader": {
+    "key": "leitor#reader",
+    "kind": "word",
+    "lemma": "leitor",
+    "gloss": "reader",
+    "info": "A reader; feminine leitora. Leitor amigo / caro leitor = dear reader, the narrator speaking to you."
+  },
   "leitura#reading": {
     "key": "leitura#reading",
     "kind": "word",

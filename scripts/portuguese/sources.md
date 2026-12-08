@@ -122,3 +122,6 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `chamado#called` | "Muitos são os chamados, poucos os escolhidos" = Matthew 22:14. | General knowledge †; not re-checked. |
 | `past-unreal-if` card † | *Se tivesse…, tinha…* in speech for *teria*. | Not checked in a grammar; current usage. |
 | `aliás#moreover`, `estribilho#refrain`, `recreio#amusement`, `emendar#correct` † | Modern senses (by the way; refrão; school break; emendar um feriado). | Not checked; current usage. |
+| `quatuor#quartet` | *Quatuor* = "o mesmo que quarteto"; *quatuor de cordas* = *quarteto de cordas*. | Aulete Digital, *quatuor*. |
+| `terno#tender` | [Brasil] *terno* = a complete outfit, a man's suit. | Priberam Dicionário, *terno*. |
+| `cantar#sing` (slang), `adiantar#get-ahead` (*não adianta*), `denúncia#report` (*disque-denúncia*) † | Modern Brazilian senses. | Not checked; current usage. |

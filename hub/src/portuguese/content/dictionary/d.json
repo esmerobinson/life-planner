@@ -398,6 +398,13 @@
     "gloss": "of him · his",
     "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
   },
+  "demasiado#too-much": {
+    "key": "demasiado#too-much",
+    "kind": "word",
+    "lemma": "demasiado",
+    "gloss": "too much · excessive",
+    "info": "Too much, more than enough: demasiada metafísica. In speech Brazilians say demais after the noun: metafísica demais."
+  },
   "demolir#demolish": {
     "key": "demolir#demolish",
     "kind": "verb",
@@ -417,6 +424,27 @@
     "kind": "word",
     "lemma": "dente",
     "gloss": "tooth"
+  },
+  "denúncia#report": {
+    "key": "denúncia#report",
+    "kind": "word",
+    "lemma": "denúncia",
+    "gloss": "denunciation · report · accusation",
+    "info": "Telling on someone, accusing them; today also a report to the police (fazer uma denúncia) or a tip-off (disque-denúncia)."
+  },
+  "denunciar#denounce": {
+    "key": "denunciar#denounce",
+    "kind": "verb",
+    "lemma": "denunciar",
+    "gloss": "to denounce · to tell on · to report",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To report or accuse someone; to give something away: o sorriso a denunciou (her smile gave her away).",
+      "ex": [
+        ["Os vizinhos denunciaram o barulho.","The neighbours reported the noise."],
+        ["O sorriso a denunciou.","Her smile gave her away."]
+      ]
+    }
   },
   "depois#then": {
     "key": "depois#then",
@@ -569,6 +597,13 @@
     "kind": "word",
     "lemma": "desejo",
     "gloss": "wish · desire"
+  },
+  "desempregado#out-of-work": {
+    "key": "desempregado#out-of-work",
+    "kind": "word",
+    "lemma": "desempregado",
+    "gloss": "out of work · unemployed",
+    "info": "Without a job; also a noun: os desempregados (the unemployed)."
   },
   "desesperadamente#desperately": {
     "key": "desesperadamente#desperately",
@@ -1066,6 +1101,13 @@
     "lemma": "drama",
     "gloss": "drama · play",
     "info": "A play, the story on stage; also fuss: fazer drama = to make a fuss."
+  },
+  "duo#duet": {
+    "key": "duo#duet",
+    "kind": "word",
+    "lemma": "duo",
+    "gloss": "duet · duo",
+    "info": "A piece for two singers or players; a pair of performers. For a sung duet Brazilians also say dueto."
   },
   "durante#during": {
     "key": "durante#during",

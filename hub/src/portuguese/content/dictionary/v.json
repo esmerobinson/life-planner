@@ -171,6 +171,13 @@
     "gloss": "shame · embarrassment",
     "info": "Ter vergonha de = to be embarrassed to, ashamed of. Que vergonha! = how embarrassing! Vergonha de dizer = shame at saying."
   },
+  "verossimilhança#plausibility": {
+    "key": "verossimilhança#plausibility",
+    "kind": "word",
+    "lemma": "verossimilhança",
+    "gloss": "plausibility · likelihood",
+    "info": "Seeming true; from verossímil (likely, believable): vero (true) + símil (like)."
+  },
   "verso#verse": {
     "key": "verso#verse",
     "kind": "word",

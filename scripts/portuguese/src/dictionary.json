@@ -13327,5 +13327,198 @@
     "lemma": "pelos (= por + os)",
     "gloss": "by the · for the · through the",
     "info": "Por + os. After a passive verb it means 'by': contestado pelos satanistas = disputed by the Satanists. Also pelo, pela, pelas."
+  },
+  "demasiado#too-much": {
+    "kind": "word",
+    "lemma": "demasiado",
+    "gloss": "too much · excessive",
+    "info": "Too much, more than enough: demasiada metafísica. In speech Brazilians say demais after the noun: metafísica demais."
+  },
+  "metafísica#metaphysics": {
+    "kind": "word",
+    "lemma": "metafísica",
+    "gloss": "metaphysics",
+    "info": "The branch of philosophy about the nature of reality; loosely, abstract, high-flown theorising."
+  },
+  "não-há-dúvida#phrase": {
+    "kind": "phrase",
+    "lemma": "não há dúvida",
+    "gloss": "there is no doubt",
+    "info": "There's no doubt (that). In speech also: sem dúvida, com certeza."
+  },
+  "perda#loss": {
+    "kind": "word",
+    "lemma": "perda",
+    "gloss": "loss",
+    "info": "From perder (to lose). Perda de tempo = a waste of time."
+  },
+  "filósofo#philosopher": {
+    "kind": "word",
+    "lemma": "filósofo",
+    "gloss": "philosopher",
+    "info": "A philosopher; feminine filósofa."
+  },
+  "em-resumo#phrase": {
+    "kind": "phrase",
+    "lemma": "em resumo",
+    "gloss": "in short · to sum up",
+    "info": "In short. In speech also: resumindo."
+  },
+  "desempregado#out-of-work": {
+    "kind": "word",
+    "lemma": "desempregado",
+    "gloss": "out of work · unemployed",
+    "info": "Without a job; also a noun: os desempregados (the unemployed)."
+  },
+  "leitor#reader": {
+    "kind": "word",
+    "lemma": "leitor",
+    "gloss": "reader",
+    "info": "A reader; feminine leitora. Leitor amigo / caro leitor = dear reader, the narrator speaking to you."
+  },
+  "teoria#theory": {
+    "kind": "word",
+    "lemma": "teoria",
+    "gloss": "theory",
+    "info": "Em teoria = in theory."
+  },
+  "não-só#phrase": {
+    "kind": "phrase",
+    "lemma": "não só… mas (também)",
+    "gloss": "not only… but (also)",
+    "info": "Não só pela verossimilhança, mas porque… = not only for its plausibility, but because…"
+  },
+  "verossimilhança#plausibility": {
+    "kind": "word",
+    "lemma": "verossimilhança",
+    "gloss": "plausibility · likelihood",
+    "info": "Seeming true; from verossímil (likely, believable): vero (true) + símil (like)."
+  },
+  "casar#match": {
+    "kind": "verb",
+    "lemma": "casar (casar-se com / a)",
+    "gloss": "to match · to go well with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Of things: to fit together, go well: as cores casam bem (the colours go well together). Of people: to marry.",
+      "ex": [
+        [
+          "Essas cores casam bem.",
+          "These colours go well together."
+        ],
+        [
+          "O vinho casa com o prato.",
+          "The wine goes with the dish."
+        ]
+      ]
+    }
+  },
+  "cantar#sing": {
+    "kind": "verb",
+    "lemma": "cantar",
+    "gloss": "to sing",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To sing. In Brazilian slang, cantar alguém = to chat someone up.",
+      "ex": [
+        [
+          "Ela canta muito bem.",
+          "She sings really well."
+        ],
+        [
+          "Ele tentou me cantar na festa.",
+          "He tried to chat me up at the party."
+        ]
+      ]
+    }
+  },
+  "duo#duet": {
+    "kind": "word",
+    "lemma": "duo",
+    "gloss": "duet · duo",
+    "info": "A piece for two singers or players; a pair of performers. For a sung duet Brazilians also say dueto."
+  },
+  "terno#tender": {
+    "kind": "word",
+    "lemma": "terno",
+    "gloss": "tender · gentle",
+    "info": "Tender, loving: um olhar terno. Superlative terníssimo = most tender. In Brazil, as a noun, terno is also a man's suit (terno e gravata)."
+  },
+  "trio#trio": {
+    "kind": "word",
+    "lemma": "trio",
+    "gloss": "trio",
+    "info": "A group of three. In Brazilian Carnival, a trio elétrico is a truck-stage with a band on top."
+  },
+  "quatuor#quartet": {
+    "kind": "word",
+    "lemma": "quatuor",
+    "gloss": "quartet",
+    "info": "A piece for four voices or players (from Latin / French quatuor).",
+    "modern": {
+      "line": "Cantei um dueto terníssimo, depois um trio, depois um quarteto…",
+      "how": "A group or piece of four is a quarteto today: quarteto de cordas (string quartet).",
+      "ex": [
+        [
+          "Ela toca num quarteto de cordas.",
+          "She plays in a string quartet."
+        ],
+        [
+          "Os Beatles eram um quarteto.",
+          "The Beatles were a foursome."
+        ]
+      ],
+      "left": "Quatuor survives only as a learned musical term."
+    }
+  },
+  "adiantar#get-ahead": {
+    "kind": "verb",
+    "lemma": "adiantar (adiantar-se)",
+    "gloss": "to get ahead · to bring forward",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To move forward in time or get ahead: adiantar o relógio, adiantar o trabalho. Não adianta = it's no use.",
+      "ex": [
+        [
+          "Não adianta chorar.",
+          "It's no use crying."
+        ],
+        [
+          "Vou adiantar o trabalho hoje.",
+          "I'm going to get ahead with the work today."
+        ]
+      ]
+    }
+  },
+  "denúncia#report": {
+    "kind": "word",
+    "lemma": "denúncia",
+    "gloss": "denunciation · report · accusation",
+    "info": "Telling on someone, accusing them; today also a report to the police (fazer uma denúncia) or a tip-off (disque-denúncia)."
+  },
+  "principalmente#mainly": {
+    "kind": "word",
+    "lemma": "principalmente",
+    "gloss": "mainly · chiefly · above all",
+    "info": "Mostly, above all."
+  },
+  "denunciar#denounce": {
+    "kind": "verb",
+    "lemma": "denunciar",
+    "gloss": "to denounce · to tell on · to report",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To report or accuse someone; to give something away: o sorriso a denunciou (her smile gave her away).",
+      "ex": [
+        [
+          "Os vizinhos denunciaram o barulho.",
+          "The neighbours reported the noise."
+        ],
+        [
+          "O sorriso a denunciou.",
+          "Her smile gave her away."
+        ]
+      ]
+    }
   }
 }

@@ -133,6 +133,13 @@
     "info": "Em + a stage of life = when he was…: em rapaz (as a young man), em pequeno (as a child).",
     "note": "Today: 'quando era jovem', 'quando ele era moço'."
   },
+  "em-resumo#phrase": {
+    "key": "em-resumo#phrase",
+    "kind": "phrase",
+    "lemma": "em resumo",
+    "gloss": "in short · to sum up",
+    "info": "In short. In speech also: resumindo."
+  },
   "em-segredinhos#phrase": {
     "key": "em-segredinhos#phrase",
     "kind": "phrase",

@@ -120,6 +120,13 @@
     "gloss": "tenor",
     "info": "The high male singing voice, or a singer with that voice."
   },
+  "teoria#theory": {
+    "key": "teoria#theory",
+    "kind": "word",
+    "lemma": "teoria",
+    "gloss": "theory",
+    "info": "Em teoria = in theory."
+  },
   "ter-que#have-to": {
     "key": "ter-que#have-to",
     "kind": "common",
@@ -155,6 +162,13 @@
     "lemma": "terceto",
     "gloss": "trio · tercet",
     "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = Adam, Eve and the serpent."
+  },
+  "terno#tender": {
+    "key": "terno#tender",
+    "kind": "word",
+    "lemma": "terno",
+    "gloss": "tender · gentle",
+    "info": "Tender, loving: um olhar terno. Superlative terníssimo = most tender. In Brazil, as a noun, terno is also a man's suit (terno e gravata)."
   },
   "terra#ground": {
     "key": "terra#ground",
@@ -482,6 +496,13 @@
     "lemma": "trinta",
     "gloss": "thirty",
     "info": "Trinta e um = thirty-one: the 'e' (and) joins tens and units."
+  },
+  "trio#trio": {
+    "key": "trio#trio",
+    "kind": "word",
+    "lemma": "trio",
+    "gloss": "trio",
+    "info": "A group of three. In Brazilian Carnival, a trio elétrico is a truck-stage with a band on top."
   },
   "trocar#change": {
     "key": "trocar#change",
