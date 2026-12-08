@@ -1,4 +1,17 @@
 {
+  "hábito#appearance": {
+    "key": "hábito#appearance",
+    "kind": "word",
+    "lemma": "hábito",
+    "gloss": "outward appearance · (also) habit",
+    "info": "An old medical term: o hábito externo = the outward appearance of a body, as written in an autopsy report. The everyday meaning is 'habit'."
+  },
+  "hábito#habit": {
+    "key": "hábito#habit",
+    "kind": "word",
+    "lemma": "hábito",
+    "gloss": "habit · way of life"
+  },
   "haver#ago": {
     "key": "haver#ago",
     "kind": "common",
@@ -12,5 +25,33 @@
     "kind": "common",
     "lemma": "haver",
     "gloss": "there is · there are"
+  },
+  "história-dos-subúrbios#phrase": {
+    "key": "história-dos-subúrbios#phrase",
+    "kind": "phrase",
+    "lemma": "História dos Subúrbios",
+    "gloss": "History of the Suburbs",
+    "info": "An imaginary book title: a history of Rio's outer districts, such as Engenho Novo, where the narrator lives."
+  },
+  "homem#man": {
+    "key": "homem#man",
+    "kind": "word",
+    "lemma": "homem",
+    "gloss": "man"
+  },
+  "hortar#tend-vegetables": {
+    "key": "hortar#tend-vegetables",
+    "kind": "verb",
+    "lemma": "hortar",
+    "gloss": "to tend a vegetable garden",
+    "note": "Very rare today. Say 'cuidar da horta'.",
+    "verb": {
+      "form": "Regular -ar verb (from horta, a vegetable garden).",
+      "use": "A rare verb made from horta (vegetable garden), set beside jardinar (to garden). Today: 'cuidar da horta' or 'mexer na horta'.",
+      "ex": [
+        ["Passo as manhãs a hortar.","I spend my mornings in the vegetable patch (1899 style)."],
+        ["Gosto de cuidar da horta.","I like looking after the vegetable garden (today)."]
+      ]
+    }
   }
 }

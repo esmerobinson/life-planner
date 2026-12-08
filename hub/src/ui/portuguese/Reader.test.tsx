@@ -64,7 +64,7 @@ describe("<Reader>", () => {
 
   it("phrases are pt-phrase buttons, common words pt-common", () => {
     setup();
-    expect(screen.getByRole("button", { name: "a pena na mão" })).toHaveClass("pt-phrase");
+    expect(screen.getAllByRole("button", { name: "a pena na mão" })[0]).toHaveClass("pt-phrase");
     expect(screen.getAllByRole("button", { name: "o" })[0]).toHaveClass("pt-common");
     expect(screen.getAllByRole("button", { name: "Agora" })[0]).not.toHaveClass("pt-common");
   });
@@ -77,7 +77,7 @@ describe("<Reader>", () => {
 
   it("clicking a phrase reports the phrase key and phrase true", () => {
     const { onPick } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "a pena na mão" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "a pena na mão" })[0]);
     expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ key: "a-pena-na-mão#phrase", phrase: true, text: "a pena na mão" }));
   });
 
@@ -102,17 +102,17 @@ describe("<Reader>", () => {
     setup();
     expect(screen.getByText(/of 310 · this chapter: pages 5–7/)).toBeInTheDocument();
     expect(screen.getByText("Page 5")).toBeInTheDocument();
-    expect(screen.getByText(/Paragraph 1 of 5 · about 2 min left/)).toBeInTheDocument();
+    expect(screen.getByText(/Paragraph 1 of 9 · about 6 min left/)).toBeInTheDocument();
     const bar = screen.getByRole("progressbar");
     expect(bar).toHaveAttribute("aria-valuemin", "0");
     expect(bar).toHaveAttribute("aria-valuemax", "100");
-    expect(bar).toHaveAttribute("aria-valuenow", "20");
+    expect(bar).toHaveAttribute("aria-valuenow", "11");
   });
 
   it("follows the topmost paragraph in view", () => {
     const { container } = setup();
     view(container, [2, 3]);
-    expect(screen.getByText(/Paragraph 3 of 5/)).toBeInTheDocument();
+    expect(screen.getByText(/Paragraph 3 of 9/)).toBeInTheDocument();
   });
 
   it("shows a page marker only where the page changes", () => {
@@ -123,14 +123,14 @@ describe("<Reader>", () => {
   it("offers Finished chapter once the last paragraph is in view", () => {
     const { container, onFinished } = setup();
     expect(screen.queryByRole("button", { name: "Finished chapter" })).toBeNull();
-    view(container, [4]);
+    view(container, [8]);
     fireEvent.click(screen.getByRole("button", { name: "Finished chapter" }));
     expect(onFinished).toHaveBeenCalledTimes(1);
   });
 
   it("reads Finished ✓ when finished", () => {
     const { container } = setup({ finished: true });
-    view(container, [4]);
+    view(container, [8]);
     expect(screen.getByRole("button", { name: "Finished ✓" })).toBeInTheDocument();
   });
 
@@ -140,7 +140,7 @@ describe("<Reader>", () => {
     expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
     unmount();
     setup();
-    expect(screen.getByText(/Paragraph 4 of 5/)).toBeInTheDocument();
+    expect(screen.getByText(/Paragraph 4 of 9/)).toBeInTheDocument();
   });
 
   it("never overwrites the saved position with 0 while restoring", () => {
@@ -148,7 +148,7 @@ describe("<Reader>", () => {
     const setItem = vi.spyOn(Storage.prototype, "setItem");
     const { container } = setup();
     view(container, [0]);
-    expect(screen.getByText(/Paragraph 4 of 5/)).toBeInTheDocument();
+    expect(screen.getByText(/Paragraph 4 of 9/)).toBeInTheDocument();
     view(container, [3]);
     expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
     expect(setItem.mock.calls.filter(([k]) => k === "esmeworld.pt.pos.2").every(([, v]) => v === "3")).toBe(true);

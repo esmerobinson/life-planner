@@ -1,4 +1,47 @@
 {
+  "falar#speak": {
+    "key": "falar#speak",
+    "kind": "verb",
+    "lemma": "falar",
+    "gloss": "to speak · to talk",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Falar = to speak, talk. Falar de / sobre = to talk about. Falar com = to talk to. 'Falar' for 'say' is common in Brazil: ele falou que vem.",
+      "ex": [
+        ["Ela fala três línguas.","She speaks three languages."],
+        ["Falei com ele ontem.","I talked to him yesterday."],
+        ["Ele falou que não vem.","He said he isn't coming."]
+      ]
+    }
+  },
+  "falso#false": {
+    "key": "falso#false",
+    "kind": "word",
+    "lemma": "falso",
+    "gloss": "false · forged · fake"
+  },
+  "faltar#be-missing": {
+    "key": "faltar#be-missing",
+    "kind": "verb",
+    "lemma": "faltar",
+    "gloss": "to be missing · to lack",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Faltar works backwards from English: the missing thing is the subject. Me falta tempo = I lack time (lit. time is missing to me). Falta açúcar = there's no sugar. Faltam dois dias = two days to go.",
+      "ex": [
+        ["Falta sal.","It needs salt (lit. salt is missing)."],
+        ["Me faltam palavras.","I'm lost for words."],
+        ["Faltou luz ontem.","The power went out yesterday."]
+      ]
+    }
+  },
+  "fausto#faust": {
+    "key": "fausto#faust",
+    "kind": "name",
+    "lemma": "Fausto",
+    "gloss": "Faust",
+    "info": "Faust (1808), the play by the German poet Goethe. 'Aí vindes outra vez, inquietas sombras?' is from its opening poem, where the poet sees the figures of his youth come back."
+  },
   "fazer#have-done": {
     "key": "fazer#have-done",
     "kind": "verb",
@@ -39,16 +82,73 @@
       ]
     }
   },
+  "feiticeiro#enchanting": {
+    "key": "feiticeiro#enchanting",
+    "kind": "word",
+    "lemma": "feiticeiro",
+    "gloss": "enchanting · bewitching",
+    "info": "From feitiço (a spell). As an adjective it is literary: bewitching. As a noun it means sorcerer, witch."
+  },
+  "ficar#become": {
+    "key": "ficar#become",
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to become · to get · to stay",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei).",
+      "use": "Ficar has two big jobs: 'to stay' (fique aqui = stay here) and 'to become, get' + adjective (fiquei feliz = I got happy, I was delighted). Ficar + gerúndio = to keep on doing.",
+      "ex": [
+        ["Fiquei tão feliz!","I was so happy!"],
+        ["Ela ficou com raiva.","She got angry."],
+        ["Fica mais um pouco!","Stay a bit longer!"]
+      ]
+    }
+  },
   "figura#figure": {
     "key": "figura#figure",
     "kind": "word",
     "lemma": "figura",
     "gloss": "figure"
   },
+  "filosofia#philosophy": {
+    "key": "filosofia#philosophy",
+    "kind": "word",
+    "lemma": "filosofia",
+    "gloss": "philosophy"
+  },
+  "fim#aim": {
+    "key": "fim#aim",
+    "kind": "word",
+    "lemma": "fim",
+    "gloss": "aim · end",
+    "info": "Fim = end (o fim do livro), and also aim, purpose: o meu fim = my aim. 'A fim de' = in order to."
+  },
+  "fisionomia#expression": {
+    "key": "fisionomia#expression",
+    "kind": "word",
+    "lemma": "fisionomia",
+    "gloss": "expression · look (of a face)",
+    "info": "The look a face has, the character it shows, rather than its shape."
+  },
   "flor#flower": {
     "key": "flor#flower",
     "kind": "word",
     "lemma": "flor",
     "gloss": "flower"
+  },
+  "força#strength": {
+    "key": "força#strength",
+    "kind": "word",
+    "lemma": "força",
+    "gloss": "strength · force",
+    "info": "As forças = your strength, energy. 'Força!' = Come on, you can do it!"
+  },
+  "frequência#frequency": {
+    "key": "frequência#frequency",
+    "kind": "word",
+    "lemma": "frequência",
+    "gloss": "frequency · how often",
+    "info": "Written freqüência in the book (1899 spelling). 'Com frequência' = often.",
+    "note": "Spelled 'frequência' since 2009 (no ¨)."
   }
 }

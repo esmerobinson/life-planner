@@ -47,8 +47,8 @@ describe("readerDoneDays", () => {
 describe("minutesLeft", () => {
   it("rounds words / 120, minimum 1", async () => {
     const ch = (await loadChapter(2))!;
-    expect(minutesLeft(ch, 0)).toBe(2);
-    expect(minutesLeft(ch, 4)).toBe(1);
+    expect(minutesLeft(ch, 0)).toBe(6);
+    expect(minutesLeft(ch, 4)).toBe(4);
     expect(minutesLeft(ch, 99)).toBe(1);
   });
 });

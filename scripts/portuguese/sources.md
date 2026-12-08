@@ -31,6 +31,12 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `lets-subjunctive` | "Let's…" is the nós form of the present subjunctive used as an imperative (*digamos*, *comecemos*); everyday Brazilian uses *vamos* + infinitive. | Cunha & Cintra, chapter "Verbo" (Imperativo: formas do subjuntivo); Castilho 2010 (vamos + infinitive as the spoken exhortative). |
 | `fomos-ir-ser` | Ir and ser share the pretérito perfeito (fui, foi, fomos, foram) and the subjunctive forms built on it (for, formos, forem; fosse). | Cunha & Cintra, chapter "Verbo" (conjugation tables of *ser* and *ir*). |
 | `fomos-ir-ser` † | *A gente* + 3rd person singular often replaces *nós* in speech (*a gente foi*). | Castilho 2010; Bagno 2012 (pronome *a gente*). |
+| `past-subjunctive` | The imperfeito do subjuntivo is built on the 3rd person plural pretérito perfeito minus *-ram* (+ *-sse*); used after *se* for hypotheses, after *que* when the main verb is past or conditional (wish, request, doubt), and after *talvez*. | Cunha & Cintra, chapter "Verbo" (formação do imperfeito do subjuntivo; emprego do subjuntivo). |
+| `past-subjunctive` † | Spoken Brazilian often uses the imperfeito do indicativo for the conditional (*se eu tivesse dinheiro, eu comprava*). | Bagno 2012 (futuro do pretérito e imperfeito); Castilho 2010. |
+| `future-subjunctive` | The futuro do subjuntivo is built on the 3rd person plural pretérito perfeito minus *-ram* (+ *-r*); used after *se*, *quando*, *assim que*, relative *que / onde / como* for possible future events; with *espero que* the present subjunctive is used instead. | Cunha & Cintra, chapter "Verbo" (futuro do subjuntivo: formação e emprego). |
+| `future-subjunctive` † | Spanish has the future subjunctive only in legal and set phrases; Portuguese uses it in everyday speech. | Cunha & Cintra, chapter "Verbo" (note on the future subjunctive in the Romance languages). |
+| `se-passive` | *se* with a 3rd person verb and no expressed agent = the passive / indeterminate *se* (*vende-se*, *diz-se*); normative grammar makes the verb agree with a plural subject (*vendem-se casas*). | Cunha & Cintra, chapter "Pronomes" (pronome *se*: apassivador and indeterminador); Bechara 2015. |
+| `tu-vos` † | *Tu* is used in the South (Rio Grande do Sul), parts of the North and Northeast and in Rio speech, often with the 3rd person verb (*tu vai*); *vós* is gone from speech, kept in liturgy and formal rhetoric. | Bagno 2012 (pronomes de 2ª pessoa); Castilho 2010 (tu / você in Brazilian Portuguese). |
 
 ## Then-and-now claims in entries
 
@@ -39,4 +45,10 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `vexar#embarrass` † | *Vexame* is everyday Brazilian (*passar vexame*); in the Northeast *vexado* also means "in a hurry". | Houaiss, *vexado* (regionalismo: Nordeste, "apressado"); Aulete Digital, *vexado*. |
 | `teto#ceiling` | *tecto* → *teto* in Brazil in 1943. | Formulário 1943. |
 | `rua-de-mata-cavalos#phrase` † | Rua de Mata-cavalos is today's Rua do Riachuelo, in central Rio. | Wikipedia (pt), "Rua do Riachuelo (Rio de Janeiro)". |
+| `hábito#appearance` | *Hábito externo* is the medical term for a body's outward appearance (as in autopsy reports). | Aulete Digital, *hábito*, sense 4 (Biol.: "o conjunto das características físicas de um organismo, sua aparência"); "exame do hábito externo" is the heading used in Brazilian autopsy (necropsia) reports. |
+| `padre-luís-gonçalves-dos-santos#phrase` | Luís Gonçalves dos Santos (1767–1844), *Memórias para servir à história do Reino do Brasil*, 2 vols., Lisbon, Impressão Régia, 1825. | Open Library, work OL5927842W; P. S. Gonçalves, dissertation, UFRRJ 2013 (catalogue data). |
+| `fausto#faust` | "Aí vindes outra vez, inquietas sombras?" renders the first line of the *Zueignung* (Dedication) of Goethe's *Faust*: "Ihr naht euch wieder, schwankende Gestalten". | Goethe, *Faust I* (1808), "Zueignung", line 1. |
+| `deitar#put-down` † | *Deitar fora* = throw away (Portugal); *deitar e rolar* = do as you please (Brazil, informal). | Aulete Digital, *deitar* (locuções); Michaelis, *deitar*. |
+| `ligeiro#light` | In Brazil *ligeiro* is mainly "quick, nimble". | Aulete Digital, *ligeiro*. |
+| `campo-santo#cemetery`, `mocidade#youth`, `eia#come-on`, `molesto#irksome` | Marked as literary / dated in today's Brazilian usage. | Aulete Digital and Michaelis, each headword. |
 | `de#by` | Passive "by" was often *de* in 19th-century Portuguese (*levado de*); today *por*; *de* survives with feelings and states (*cheio de*, *cercado de*). | Cunha & Cintra, chapter "Preposição" (Preposições: *de* and *por* with the agente da passiva). |

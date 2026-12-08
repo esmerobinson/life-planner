@@ -32,6 +32,27 @@
     "lemma": "das = de + as",
     "gloss": "of the (f. pl.)"
   },
+  "data#date": {
+    "key": "data#date",
+    "kind": "word",
+    "lemma": "data",
+    "gloss": "date",
+    "info": "A calendar date. 'De data recente' = of recent date, recent."
+  },
+  "datar#date-from": {
+    "key": "datar#date-from",
+    "kind": "verb",
+    "lemma": "datar",
+    "gloss": "to date (from)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Datar de = to date from, go back to: a igreja data do século XVIII. Here 'algumas datam de quinze anos' = some go back fifteen years.",
+      "ex": [
+        ["A casa data de 1850.","The house dates from 1850."],
+        ["Nossa amizade data da escola.","Our friendship goes back to school."]
+      ]
+    }
+  },
   "de-espaço-a-espaço#phrase": {
     "key": "de-espaço-a-espaço#phrase",
     "kind": "phrase",
@@ -44,6 +65,21 @@
     "kind": "phrase",
     "lemma": "de frente",
     "gloss": "at the front · facing the street"
+  },
+  "de-maior-tomo#phrase": {
+    "key": "de-maior-tomo#phrase",
+    "kind": "phrase",
+    "lemma": "de maior tomo",
+    "gloss": "of greater weight · more important",
+    "info": "Tomo = a volume of a book, and figuratively weight, importance.",
+    "note": "Literary today. Brazilians say 'mais importante' or 'de mais peso'."
+  },
+  "de-memória#phrase": {
+    "key": "de-memória#phrase",
+    "kind": "phrase",
+    "lemma": "de memória",
+    "gloss": "in memory · from memory",
+    "info": "De memória = in my memory. Today it usually means 'by heart': saber de memória."
   },
   "de-propósito#phrase": {
     "key": "de-propósito#phrase",
@@ -106,6 +142,37 @@
       ]
     }
   },
+  "deitar#put-down": {
+    "key": "deitar#put-down",
+    "kind": "verb",
+    "lemma": "deitar",
+    "gloss": "to put down · to lay",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899 deitar could mean 'to put, to throw': deitar ao papel = to put down on paper. In Brazil today deitar means to lie down (vou deitar = I'm going to bed) or to lay down: deita o bebê.",
+      "ex": [
+        ["Vou deitar ao papel as memórias.","I'll set my memories down on paper (1899 style)."],
+        ["Vou me deitar cedo.","I'm going to bed early (today)."]
+      ]
+    },
+    "modern": {
+      "line": "…e vou colocar no papel as lembranças que forem vindo.",
+      "how": "Colocar / pôr no papel = to write down. Anotar = to note down. Deitar today: deitar(-se) = to lie down, go to bed; deitar alguém = to put someone to bed.",
+      "ex": [
+        ["Coloca tudo no papel.","Write it all down."],
+        ["Vou deitar um pouco.","I'm going to lie down for a bit."],
+        ["Já deitei as crianças.","I've already put the children to bed."]
+      ],
+      "left": "'Deitar' as 'throw, put' lives on in Portugal (deitar fora = throw away) and in Brazilian 'deitar e rolar' = to do as you please (lit. lie down and roll)."
+    }
+  },
+  "depois#then": {
+    "key": "depois#then",
+    "kind": "common",
+    "lemma": "depois",
+    "gloss": "then · afterwards · later",
+    "info": "Depois = afterwards, then. Depois de = after: depois da missa (after the mass)."
+  },
   "desaparecer#disappear": {
     "key": "desaparecer#disappear",
     "kind": "verb",
@@ -126,6 +193,20 @@
     "lemma": "desejo",
     "gloss": "wish · desire"
   },
+  "despir#strip": {
+    "key": "despir#strip",
+    "kind": "verb",
+    "lemma": "despir",
+    "gloss": "to strip · to undress",
+    "verb": {
+      "form": "Irregular in the eu form: dispo, despe; participle despido.",
+      "use": "Despir = to undress, strip. Despido de = stripped of, without. Formal; in speech 'tirar a roupa'.",
+      "ex": [
+        ["Ele despiu o casaco.","He took off his coat (formal)."],
+        ["Um quarto despido de móveis.","A room stripped of furniture."]
+      ]
+    }
+  },
   "destas#of-these": {
     "key": "destas#of-these",
     "kind": "common",
@@ -133,11 +214,30 @@
     "gloss": "of these",
     "info": "'na principal destas' = in the main one of these (rooms)."
   },
+  "deste#of-this": {
+    "key": "deste#of-this",
+    "kind": "common",
+    "lemma": "deste = de + este",
+    "gloss": "of this · from this",
+    "info": "'Deste modo' = in this way. Also desta, destes, destas."
+  },
   "dia#day": {
     "key": "dia#day",
     "kind": "word",
     "lemma": "dia",
     "gloss": "day"
+  },
+  "dicionário#dictionary": {
+    "key": "dicionário#dictionary",
+    "kind": "word",
+    "lemma": "dicionário",
+    "gloss": "dictionary"
+  },
+  "diferente#different": {
+    "key": "diferente#different",
+    "kind": "word",
+    "lemma": "diferente",
+    "gloss": "different"
   },
   "disso#of-that": {
     "key": "disso#of-that",
@@ -145,6 +245,12 @@
     "lemma": "disso = de + isso",
     "gloss": "of that",
     "info": "'antes disso' = before that."
+  },
+  "distração#amusement": {
+    "key": "distração#amusement",
+    "kind": "word",
+    "lemma": "distração",
+    "gloss": "amusement · pastime · distraction"
   },
   "dizer#say": {
     "key": "dizer#say",
@@ -167,5 +273,45 @@
     "kind": "common",
     "lemma": "do = de + o",
     "gloss": "of the (m.)"
+  },
+  "doce#sweet": {
+    "key": "doce#sweet",
+    "kind": "word",
+    "lemma": "doce",
+    "gloss": "sweet · (as a noun) a sweet"
+  },
+  "documento#document": {
+    "key": "documento#document",
+    "kind": "word",
+    "lemma": "documento",
+    "gloss": "document"
+  },
+  "dois#two": {
+    "key": "dois#two",
+    "kind": "common",
+    "lemma": "dois / duas",
+    "gloss": "two",
+    "info": "Dois for masculine nouns, duas for feminine: dois anos, duas semanas. The book also uses the old form 'dous'.",
+    "note": "'Dous' is an old form; today always 'dois'."
+  },
+  "dormir#sleep": {
+    "key": "dormir#sleep",
+    "kind": "verb",
+    "lemma": "dormir",
+    "gloss": "to sleep",
+    "verb": {
+      "form": "Irregular in the eu form: durmo, dorme, dormimos, dormem.",
+      "use": "Dormir = to sleep. Dormir fora = to stay the night elsewhere. Dormir no ponto = to miss your chance (lit. fall asleep at the stop).",
+      "ex": [
+        ["Não durmo bem.","I don't sleep well."],
+        ["Dorme aqui hoje.","Stay the night here tonight."]
+      ]
+    }
+  },
+  "dos#of-the": {
+    "key": "dos#of-the",
+    "kind": "common",
+    "lemma": "dos = de + os",
+    "gloss": "of the (m. pl.) · from the"
   }
 }

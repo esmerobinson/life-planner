@@ -182,5 +182,146 @@
       ["Some accents stayed because they change the meaning:"," pôr (to put) vs por (by, for)."],
       ["Also:"," pôde (could, past) vs pode (can)."]
     ]
+  },
+  "past-subjunctive": {
+    "id": "past-subjunctive",
+    "title": "Imperfeito do subjuntivo: if… / that… in the past",
+    "short": [
+      ["-sse"," endings (faltassem, desse, viessem) = the imperfeito do subjuntivo (past subjunctive)."],
+      ["Used for"," things imagined, wished, doubted or aimed at, told in the past."]
+    ],
+    "what": [
+      ["Subjunctive:"," the verb mood for what is not a plain fact: wishes, doubts, aims, 'if' worlds."],
+      ["Imperfeito do subjuntivo:"," the past version. It follows a past or conditional verb, or 'se' for an imagined 'if'."]
+    ],
+    "build": {
+      "intro": "Take the eles form of the pretérito perfeito, drop -ram, add the ending:",
+      "rows": [
+        ["falaram → fala-","falasse, falasse, falássemos, falassem"],
+        ["deram → de-","desse, desse, déssemos, dessem"],
+        ["vieram → vie-","viesse, viessem"],
+        ["fizeram → fize-","fizesse, fizessem"],
+        ["after se","se eu tivesse = if I had (imagined)"],
+        ["after que","pedi que ele viesse = I asked him to come"]
+      ]
+    },
+    "today": [
+      ["Alive and everyday:"," Se eu fosse você… (if I were you…), Queria que você viesse (I wish you'd come)."],
+      ["Speech shortcut:"," the conditional is often replaced by the imperfeito: se eu tivesse dinheiro, eu comprava."]
+    ],
+    "ex": [
+      ["Se eu tivesse tempo, viajaria.","If I had time, I'd travel."],
+      ["Ela pediu que eu esperasse.","She asked me to wait."],
+      ["Talvez ele viesse.","Maybe he would come."]
+    ],
+    "watch": [
+      ["Not the same as the -ra form:"," fizera (had done) is the simple mais-que-perfeito, not a subjunctive."],
+      ["English often uses 'to':"," disse-lhe que fosse ver = told him to go and see."]
+    ]
+  },
+  "future-subjunctive": {
+    "id": "future-subjunctive",
+    "title": "Futuro do subjuntivo: quando vier, se tiver",
+    "short": [
+      ["Forms like"," tiver, quiser, vierem, puser = the futuro do subjuntivo (future subjunctive)."],
+      ["Used after"," se, quando, assim que, onde, como, que, for something that may happen."]
+    ],
+    "what": [
+      ["A future 'maybe':"," an event that hasn't happened yet and may or may not happen."],
+      ["English uses the present:"," when you come = quando você vier."]
+    ],
+    "build": {
+      "intro": "Take the eles form of the pretérito perfeito, drop -ram, add the ending:",
+      "rows": [
+        ["tiveram → tive-","tiver, tiver, tivermos, tiverem"],
+        ["quiseram → quise-","quiser, quisermos, quiserem"],
+        ["vieram → vie-","vier, vierem"],
+        ["falaram → fala-","falar, falarmos, falarem (looks like the infinitive)"],
+        ["foram → fo-","for, formos, forem (ser and ir)"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," Se der, eu vou (if it works out, I'll go). Quando você puder, me liga (when you can, call me)."],
+      ["Very much alive:"," Spanish has almost lost it and English never had it; Portuguese uses it every day."]
+    ],
+    "ex": [
+      ["Se tiver tempo, eu passo aí.","If I have time, I'll drop by."],
+      ["Quando você chegar, me avisa.","When you arrive, let me know."],
+      ["Faça como quiser.","Do as you like."]
+    ],
+    "watch": [
+      ["Regular -ar verbs:"," the future subjunctive looks like the infinitive: quando eu chegar."],
+      ["Not after 'espero que':"," espero que você venha (present subjunctive), never 'vier'."]
+    ]
+  },
+  "se-passive": {
+    "id": "se-passive",
+    "title": "se = 'one' / 'it is done' (passive se)",
+    "short": [
+      ["Verb + se"," with no person doing it = 'it is done', 'one does', 'they say'."],
+      ["como se diz"," = as one says, as they say."]
+    ],
+    "what": [
+      ["Hidden doer:"," the se hides who does the action, like English 'one' or 'is done'."],
+      ["Different from 'himself':"," in consola-se the man consoles himself; in se diz nobody in particular says it."]
+    ],
+    "build": {
+      "intro": "Verb in the 3rd person + se:",
+      "rows": [
+        ["diz-se / se diz","it is said, they say"],
+        ["vende-se","for sale (lit. sells itself)"],
+        ["que se põe","that is put on, that people put on"],
+        ["aluga-se","to let, for rent"]
+      ]
+    },
+    "today": [
+      ["Signs and writing:"," Vende-se, Aluga-se, Precisa-se de vendedor."],
+      ["Speech:"," people say 'a gente' or 'você': como a gente diz (as we say), você põe na barba (you put it on your beard)."]
+    ],
+    "ex": [
+      ["Como se diz 'window' em português?","How do you say 'window' in Portuguese?"],
+      ["Aqui se fala inglês.","English spoken here."],
+      ["Vende-se casa.","House for sale."]
+    ],
+    "watch": [
+      ["Ask 'who does it?'"," If the answer is 'nobody in particular', it is this se."],
+      ["Plural thing, plural verb (in writing):"," vendem-se casas = houses for sale."]
+    ]
+  },
+  "tu-vos": {
+    "id": "tu-vos",
+    "title": "tu and vós: the 'you' forms of the book",
+    "short": [
+      ["tu"," = informal 'you' (one person), with its own verb ending in -s: tu vais, tu incitas."],
+      ["vós"," = old plural 'you', ending in -is / -des: vós vindes. Object form: vos."]
+    ],
+    "what": [
+      ["tu in the book:"," the narrator speaks to the reader as a friend (vais entender, não consultes), and to Caesar (tu, grande César)."],
+      ["vós in the book:"," a grand, poetic plural: to the painted figures (agradeço-vos) and to the shades in Faust (vindes)."]
+    ],
+    "build": {
+      "intro": "The same verbs with each 'you':",
+      "rows": [
+        ["você (Brazil today)","você vai, você vem, você entende"],
+        ["tu","tu vais, tu vens, tu entendes"],
+        ["vocês (Brazil today)","vocês vão, vocês vêm"],
+        ["vós","vós ides, vós vindes, vós entendeis"],
+        ["tu command, negative","não consultes = don't look up"]
+      ]
+    },
+    "today": [
+      ["Most of Brazil:"," você, with the 3rd person verb: você vai."],
+      ["tu in Brazil:"," everyday in the South (Rio Grande do Sul), parts of the North and Northeast, and in Rio speech, very often with the você verb: tu vai, tu quer."],
+      ["vós:"," gone from speech; only in prayers, the Bible and grand speeches."]
+    ],
+    "ex": [
+      ["Tu vais à praia hoje?","Are you going to the beach today? (tu with its own ending)"],
+      ["Tu vai na festa?","You going to the party? (Rio / South speech)"],
+      ["Você vai entender.","You'll understand (most of Brazil)."]
+    ],
+    "watch": [
+      ["-s at the end of a verb"," in the book often means tu: incitas, deixas, vais."],
+      ["vos is not vós:"," vos = you / to you (object), vós = you (subject)."]
+    ]
   }
 }

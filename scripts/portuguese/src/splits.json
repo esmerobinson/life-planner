@@ -1,4 +1,13 @@
 {
+  "a": [
+    "a#it",
+    "a#the",
+    "a#to"
+  ],
+  "alcançar": [
+    "alcançar#grasp",
+    "alcançar#manage"
+  ],
   "antigo": [
     "antigo#ancient",
     "antigo#former"
@@ -6,6 +15,10 @@
   "as": [
     "as#the",
     "as#them"
+  ],
+  "como": [
+    "como#as",
+    "como#since"
   ],
   "de": [
     "de#by",
@@ -15,8 +28,45 @@
     "fazer#have-done",
     "fazer#make"
   ],
+  "grande": [
+    "grande#great",
+    "grande#large"
+  ],
   "haver": [
     "haver#ago",
     "haver#there-is"
+  ],
+  "hábito": [
+    "hábito#appearance",
+    "hábito#habit"
+  ],
+  "mesmo": [
+    "mesmo#same",
+    "mesmo#self"
+  ],
+  "muito": [
+    "muito#many",
+    "muito#very"
+  ],
+  "o": [
+    "o#that-which",
+    "o#the"
+  ],
+  "pintura": [
+    "pintura#paint",
+    "pintura#painting"
+  ],
+  "que": [
+    "que#than",
+    "que#that"
+  ],
+  "se": [
+    "se#if",
+    "se#one",
+    "se#self"
+  ],
+  "só": [
+    "só#alone",
+    "só#only"
   ]
 }

@@ -11,6 +11,54 @@
     "lemma": "sala",
     "gloss": "room · living room"
   },
+  "se#if": {
+    "key": "se#if",
+    "kind": "common",
+    "lemma": "se",
+    "gloss": "if",
+    "info": "Se + Imperfeito do subjuntivo = 'if' for something imagined: se eu tivesse = if I had. Se + Futuro do subjuntivo = 'if' for something that may happen: se eu tiver = if I have."
+  },
+  "se#one": {
+    "key": "se#one",
+    "kind": "common",
+    "lemma": "se",
+    "gloss": "one · (it) is done",
+    "info": "A 'se' that hides who does the action: como se diz = as one says, as they say; vende-se = for sale (lit. 'sells itself'). Grammar books call it the passive se."
+  },
+  "se#self": {
+    "key": "se#self",
+    "kind": "common",
+    "lemma": "se",
+    "gloss": "himself · herself · itself · themselves",
+    "info": "The pronoun of verbs that act on their own subject (reflexive) or that always take it: consolar-se (to console yourself), levantar-se (to get up), esquecer-se (to forget)."
+  },
+  "seco#dry": {
+    "key": "seco#dry",
+    "kind": "word",
+    "lemma": "seco",
+    "gloss": "dry"
+  },
+  "sem#without": {
+    "key": "sem#without",
+    "kind": "common",
+    "lemma": "sem",
+    "gloss": "without"
+  },
+  "semelhante#similar": {
+    "key": "semelhante#similar",
+    "kind": "word",
+    "lemma": "semelhante",
+    "gloss": "similar · like",
+    "info": "Semelhante a = similar to. Formal; in speech 'parecido com'."
+  },
+  "senhor#sir": {
+    "key": "senhor#sir",
+    "kind": "word",
+    "lemma": "senhor",
+    "gloss": "sir · (o senhor) you · gentleman",
+    "info": "Senhor = sir, gentleman, and the polite 'you' to a man: o senhor está enganado = you are mistaken (sir). Sr. is its short form.",
+    "note": "Still the polite 'you' in Brazil, especially to older people: O senhor quer um café?"
+  },
   "ser#be": {
     "key": "ser#be",
     "kind": "verb",
@@ -26,6 +74,13 @@
       ]
     }
   },
+  "sim#yes": {
+    "key": "sim#yes",
+    "kind": "common",
+    "lemma": "sim",
+    "gloss": "yes · indeed",
+    "info": "'Eles, sim' = they indeed, THEY did: sim after a word stresses it."
+  },
   "só#alone": {
     "key": "só#alone",
     "kind": "word",
@@ -33,5 +88,19 @@
     "gloss": "alone · only",
     "info": "Here 'alone' (= sozinho). Elsewhere it often means 'only'.",
     "note": "Today: 'Moro sozinho'."
+  },
+  "só#only": {
+    "key": "só#only",
+    "kind": "word",
+    "lemma": "só",
+    "gloss": "only · just",
+    "info": "Só = only, just: só não lhe dou moça = the only thing I won't give you is a girl. Before a verb or noun it means 'only'; after 'estar' or 'viver' it means 'alone'."
+  },
+  "sombra#shade": {
+    "key": "sombra#shade",
+    "kind": "word",
+    "lemma": "sombra",
+    "gloss": "shade · shadow · ghost",
+    "info": "Sombra = shadow, shade (from the sun), and in poetry a ghost, a shade of the dead."
   }
 }

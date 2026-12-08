@@ -22,6 +22,13 @@
       "left": "Economia now means economy or savings: fazer economia = to save money."
     }
   },
+  "eia#come-on": {
+    "key": "eia#come-on",
+    "kind": "word",
+    "lemma": "eia",
+    "gloss": "come on! · up!",
+    "note": "Literary and old. Today: 'Vamos!' or 'Bora!' (slang)."
+  },
   "ela#she": {
     "key": "ela#she",
     "kind": "common",
@@ -29,11 +36,30 @@
     "gloss": "she · it (f.)",
     "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
   },
+  "eles#they": {
+    "key": "eles#they",
+    "kind": "common",
+    "lemma": "eles / elas",
+    "gloss": "they · them"
+  },
+  "em-verdade#phrase": {
+    "key": "em-verdade#phrase",
+    "kind": "phrase",
+    "lemma": "em verdade",
+    "gloss": "in truth · truly",
+    "note": "Today: 'na verdade' (actually, in fact)."
+  },
   "em#in": {
     "key": "em#in",
     "kind": "common",
     "lemma": "em",
     "gloss": "in · on · at"
+  },
+  "encanto#charm": {
+    "key": "encanto#charm",
+    "kind": "word",
+    "lemma": "encanto",
+    "gloss": "charm · delight"
   },
   "enfim#in-short": {
     "key": "enfim#in-short",
@@ -42,12 +68,33 @@
     "gloss": "in short · anyway",
     "note": "Very common today too, especially 'mas enfim…'."
   },
+  "enganar#deceive": {
+    "key": "enganar#deceive",
+    "kind": "verb",
+    "lemma": "enganar",
+    "gloss": "to deceive · to fool",
+    "verb": {
+      "form": "Regular -ar verb. Enganar-se = to be mistaken.",
+      "use": "Enganar = to fool, trick. Enganar-se / estar enganado = to be wrong: você está enganado = you're mistaken. Me enganei = I made a mistake.",
+      "ex": [
+        ["Ele enganou todo mundo.","He fooled everyone."],
+        ["Desculpa, me enganei.","Sorry, my mistake."]
+      ]
+    }
+  },
   "engenho-novo#phrase": {
     "key": "engenho-novo#phrase",
     "kind": "phrase",
     "lemma": "Engenho Novo",
     "gloss": "Engenho Novo (a neighbourhood)",
     "info": "A neighbourhood in Rio's North Zone. 'Engenho' = sugar mill: the area grew up around one."
+  },
+  "então#then": {
+    "key": "então#then",
+    "kind": "common",
+    "lemma": "então",
+    "gloss": "then · at that time · so",
+    "info": "Then (at that time) or so (as a result). In speech 'então' is everywhere: Então, o que você acha? = So, what do you think?"
   },
   "entender#understand": {
     "key": "entender#understand",
@@ -63,6 +110,46 @@
       ]
     }
   },
+  "entrar-a#start": {
+    "key": "entrar-a#start",
+    "kind": "common",
+    "lemma": "entrar a",
+    "gloss": "to start (doing)",
+    "info": "Entrar a + infinitive = to start doing. Today Brazilians say 'começar a': começou a falar."
+  },
+  "entrar#start": {
+    "key": "entrar#start",
+    "kind": "verb",
+    "lemma": "entrar (entrar a)",
+    "gloss": "to start (doing)",
+    "note": "Today: 'começar a'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Entrar usually means 'to go in'. In 1899 Portuguese, entrar a + infinitive meant 'to start doing': entrou a dizer = he started saying. Today: começar a.",
+      "ex": [
+        ["Os bustos entraram a falar.","The busts began to speak (1899 style)."],
+        ["Começou a chover.","It started to rain (today)."]
+      ]
+    },
+    "modern": {
+      "line": "Foi então que os bustos pintados nas paredes começaram a falar comigo…",
+      "how": "Começar a + infinitive = to start doing. Pôr-se a + infinitive (formal) = to set about. Desatar a + infinitive = to burst out: desatou a chorar.",
+      "ex": [
+        ["Ele começou a rir.","He started laughing."],
+        ["Ela se pôs a cantar.","She began to sing."],
+        ["Desatou a chorar.","She burst into tears."]
+      ],
+      "left": "Entrar a + infinitive is gone from Brazilian speech. Entrar means 'to go in' (entra!, come in) and, in slang, 'to get into something': entrei numa de correr (I got into running)."
+    }
+  },
+  "entretanto#however": {
+    "key": "entretanto#however",
+    "kind": "common",
+    "lemma": "entretanto",
+    "gloss": "however · still",
+    "info": "Entretanto = however, nevertheless. In Portugal it also means 'meanwhile'.",
+    "note": "Today in speech: 'mas' or 'só que'."
+  },
   "escrever#write": {
     "key": "escrever#write",
     "kind": "verb",
@@ -75,6 +162,43 @@
         ["Gosto de escrever.","I like writing."],
         ["Ela escreveu uma carta.","She wrote a letter."]
       ]
+    }
+  },
+  "espinho#thorn": {
+    "key": "espinho#thorn",
+    "kind": "word",
+    "lemma": "espinho",
+    "gloss": "thorn"
+  },
+  "espírito#mind": {
+    "key": "espírito#mind",
+    "kind": "word",
+    "lemma": "espírito",
+    "gloss": "mind · spirit"
+  },
+  "esquecer#forget": {
+    "key": "esquecer#forget",
+    "kind": "verb",
+    "lemma": "esquecer",
+    "gloss": "to forget",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (esqueço, esqueça).",
+      "use": "Three patterns: esquecer algo (esqueci a chave), esquecer-se de algo (me esqueci da chave), and the old pattern where the thing forgotten is the subject: esqueceu-me = it slipped my mind. Nunca me esqueceu = I never forgot it.",
+      "ex": [
+        ["Esqueci seu nome.","I forgot your name."],
+        ["Não se esqueça de ligar!","Don't forget to call!"],
+        ["Nunca esqueci aquele dia.","I never forgot that day."]
+      ]
+    },
+    "modern": {
+      "line": "…uma tarde de novembro que eu nunca esqueci.",
+      "how": "Today the person forgets: eu esqueci + noun, or eu me esqueci de + noun (a bit more formal). Esquecer de + infinitive is everyday: esqueci de ligar.",
+      "ex": [
+        ["Nunca esqueci aquela tarde.","I never forgot that afternoon."],
+        ["Esqueci de trancar a porta.","I forgot to lock the door."],
+        ["Me esqueci do aniversário dela.","I forgot her birthday."]
+      ],
+      "left": "The thing-as-subject pattern (esqueceu-me) survives in Portugal and formal writing: 'esqueceu-me o nome dele' (his name escapes me)."
     }
   },
   "estação#season": {
@@ -98,6 +222,89 @@
       ]
     }
   },
+  "este#this": {
+    "key": "este#this",
+    "kind": "common",
+    "lemma": "este / esta",
+    "gloss": "this",
+    "info": "Este, esta, estes, estas = this, these (near me). Isto = this (thing). In speech Brazilians mostly use esse / essa for 'this' too."
+  },
+  "estranho#stranger": {
+    "key": "estranho#stranger",
+    "kind": "word",
+    "lemma": "estranho",
+    "gloss": "stranger · strange",
+    "info": "As a noun: a stranger. As an adjective: strange, odd (que estranho! = how strange!)."
+  },
+  "estudar#study": {
+    "key": "estudar#study",
+    "kind": "verb",
+    "lemma": "estudar",
+    "gloss": "to study",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Estudar = to study. 'Foram estudar a geologia dos campos-santos' is a joke for 'they died': they went off to study the soil of the cemeteries.",
+      "ex": [
+        ["Estudo português todo dia.","I study Portuguese every day."],
+        ["Ele estudou muito para a prova.","He studied hard for the exam."]
+      ]
+    }
+  },
+  "eu#i": {
+    "key": "eu#i",
+    "kind": "common",
+    "lemma": "eu",
+    "gloss": "I"
+  },
+  "evidente#obvious": {
+    "key": "evidente#obvious",
+    "kind": "word",
+    "lemma": "evidente",
+    "gloss": "obvious · evident"
+  },
+  "evocação#evocation": {
+    "key": "evocação#evocation",
+    "kind": "word",
+    "lemma": "evocação",
+    "gloss": "evocation · calling up (the past)",
+    "info": "From evocar, to call up a memory or a spirit."
+  },
+  "exato#true": {
+    "key": "exato#true",
+    "kind": "word",
+    "lemma": "exato",
+    "gloss": "true · exact",
+    "info": "'É exato que…' = it's true that… Today 'exato' mostly means 'exact', and 'Exato!' = Exactly!",
+    "note": "Today: 'é verdade que…'."
+  },
+  "exaurir#exhaust": {
+    "key": "exaurir#exhaust",
+    "kind": "verb",
+    "lemma": "exaurir",
+    "gloss": "to exhaust · to wear out",
+    "verb": {
+      "form": "Regular -ir verb, but some forms are missing (no eu form in the present).",
+      "use": "Exaurir = to drain, exhaust. Formal; in speech 'esgotar' or 'cansar': estou esgotado (I'm worn out).",
+      "ex": [
+        ["O calor exauriu os soldados.","The heat exhausted the soldiers."],
+        ["Estou esgotada.","I'm worn out (everyday)."]
+      ]
+    }
+  },
+  "exigir#require": {
+    "key": "exigir#require",
+    "kind": "verb",
+    "lemma": "exigir",
+    "gloss": "to require · to demand",
+    "verb": {
+      "form": "Regular -ir verb; g → j before a / o (exijo, exija).",
+      "use": "Exigir = to demand, require: o trabalho exige atenção (the job demands attention). Exigente = demanding.",
+      "ex": [
+        ["Esse trabalho exige paciência.","This job requires patience."],
+        ["Ele exigiu uma explicação.","He demanded an explanation."]
+      ]
+    }
+  },
   "explicar#explain": {
     "key": "explicar#explain",
     "kind": "verb",
@@ -117,5 +324,11 @@
     "kind": "word",
     "lemma": "exterior",
     "gloss": "outer"
+  },
+  "externo#external": {
+    "key": "externo#external",
+    "kind": "word",
+    "lemma": "externo",
+    "gloss": "external · outward"
   }
 }

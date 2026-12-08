@@ -1,4 +1,10 @@
 {
+  "barba#beard": {
+    "key": "barba#beard",
+    "kind": "word",
+    "lemma": "barba",
+    "gloss": "beard"
+  },
   "bastante#quite-a-few": {
     "key": "bastante#quite-a-few",
     "kind": "word",
@@ -27,5 +33,11 @@
     "kind": "word",
     "lemma": "bico",
     "gloss": "beak"
+  },
+  "busto#bust": {
+    "key": "busto#bust",
+    "kind": "word",
+    "lemma": "busto",
+    "gloss": "bust (a portrait of head and shoulders)"
   }
 }

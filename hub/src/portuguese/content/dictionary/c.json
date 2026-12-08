@@ -1,4 +1,40 @@
 {
+  "cabelo#hair": {
+    "key": "cabelo#hair",
+    "kind": "word",
+    "lemma": "cabelo",
+    "gloss": "hair (on the head)",
+    "info": "Brazilians use the singular for a head of hair: meu cabelo. The book's plural 'os cabelos' is more literary."
+  },
+  "campo-santo#cemetery": {
+    "key": "campo-santo#cemetery",
+    "kind": "word",
+    "lemma": "campo-santo",
+    "gloss": "cemetery",
+    "info": "Literally 'holy field'. 'Foram estudar a geologia dos campos-santos' is a joke: they are dead and buried.",
+    "note": "Literary today; the everyday word is 'cemitério'."
+  },
+  "cansar#tire": {
+    "key": "cansar#tire",
+    "kind": "verb",
+    "lemma": "cansar",
+    "gloss": "to tire · to grow tiresome",
+    "verb": {
+      "form": "Regular -ar verb; participle cansado.",
+      "use": "Cansar = to tire, to wear out. Tudo cansa = everything gets tiring. Estar cansado = to be tired. Cansar de = to get tired of: cansei de esperar.",
+      "ex": [
+        ["Esse trabalho cansa.","This work is tiring."],
+        ["Cansei de esperar.","I got tired of waiting."],
+        ["Estou cansada.","I'm tired."]
+      ]
+    }
+  },
+  "cansativo#tiring": {
+    "key": "cansativo#tiring",
+    "kind": "word",
+    "lemma": "cansativo",
+    "gloss": "tiring · tiresome"
+  },
   "canto#corner": {
     "key": "canto#corner",
     "kind": "word",
@@ -18,11 +54,24 @@
     "lemma": "casuarina",
     "gloss": "casuarina tree (she-oak)"
   },
+  "célebre#famous": {
+    "key": "célebre#famous",
+    "kind": "word",
+    "lemma": "célebre",
+    "gloss": "famous · memorable"
+  },
   "centro#centre": {
     "key": "centro#centre",
     "kind": "word",
     "lemma": "centro",
     "gloss": "centre · middle"
+  },
+  "certidão#certificate": {
+    "key": "certidão#certificate",
+    "kind": "word",
+    "lemma": "certidão",
+    "gloss": "certificate",
+    "info": "An official certificate: certidão de nascimento = birth certificate."
   },
   "césar#julius-caesar": {
     "key": "césar#julius-caesar",
@@ -39,11 +88,26 @@
     "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
     "note": "Still used: 'chácara' is a weekend country place."
   },
+  "cidade#city": {
+    "key": "cidade#city",
+    "kind": "word",
+    "lemma": "cidade",
+    "gloss": "city · town · (here) the centre of Rio",
+    "info": "In the book 'a cidade' often means the centre of Rio, as opposed to the suburbs."
+  },
   "clássico#classical": {
     "key": "clássico#classical",
     "kind": "word",
     "lemma": "clássico",
     "gloss": "classical"
+  },
+  "coisa#thing": {
+    "key": "coisa#thing",
+    "kind": "word",
+    "lemma": "coisa",
+    "gloss": "thing",
+    "info": "Written 'cousa' in the book, a common form in the 1800s. 'Outra cousa' = something else.",
+    "note": "Today: 'coisa'. 'Cousa' has dropped out of Brazilian Portuguese."
   },
   "com#with": {
     "key": "com#with",
@@ -51,11 +115,103 @@
     "lemma": "com",
     "gloss": "with"
   },
+  "começar#begin": {
+    "key": "começar#begin",
+    "kind": "verb",
+    "lemma": "começar",
+    "gloss": "to begin · to start",
+    "verb": {
+      "form": "Regular -ar verb; ç before a / o (começo), c before e (comecei, comece, comecemos).",
+      "use": "Começar = to start. Começar a + infinitive = to start doing. Começar por = to begin with. Comecemos = let's begin (formal); today 'vamos começar'.",
+      "ex": [
+        ["Vamos começar?","Shall we start?"],
+        ["Comecei a estudar português.","I started learning Portuguese."],
+        ["Comecemos pelo início.","Let's begin at the beginning (formal)."]
+      ]
+    }
+  },
+  "comentário#commentary": {
+    "key": "comentário#commentary",
+    "kind": "word",
+    "lemma": "comentário",
+    "gloss": "commentary · comment",
+    "info": "Os Comentários is also the name of Julius Caesar's own account of his wars, so 'fazer os meus comentários' is a joke: write my own Commentaries."
+  },
+  "comer#eat": {
+    "key": "comer#eat",
+    "kind": "verb",
+    "lemma": "comer",
+    "gloss": "to eat",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Comer = to eat. Careful: 'como' is both 'I eat' and 'as / like / how'.",
+      "ex": [
+        ["Como bem e durmo bem.","I eat well and sleep well."],
+        ["Vamos comer fora?","Shall we eat out?"]
+      ]
+    }
+  },
   "como#as": {
     "key": "como#as",
     "kind": "common",
     "lemma": "como",
     "gloss": "as · like · how"
+  },
+  "como#since": {
+    "key": "como#since",
+    "kind": "common",
+    "lemma": "como (at the start)",
+    "gloss": "since · as · because",
+    "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
+  },
+  "conseguir#manage": {
+    "key": "conseguir#manage",
+    "kind": "verb",
+    "lemma": "conseguir",
+    "gloss": "to manage (to) · to get",
+    "verb": {
+      "form": "Irregular in the eu form: consigo, consegue, conseguimos, conseguem; past consegui, conseguiu.",
+      "use": "Conseguir + infinitive = to manage to, to be able to: não consegui dormir = I couldn't sleep. Conseguir + noun = to get: consegui um emprego (I got a job). One of the most useful verbs in Brazilian Portuguese.",
+      "ex": [
+        ["Não consegui terminar.","I couldn't finish."],
+        ["Você conseguiu o ingresso?","Did you get the ticket?"],
+        ["Consigo te ver amanhã.","I can see you tomorrow."]
+      ]
+    }
+  },
+  "conselho#advice": {
+    "key": "conselho#advice",
+    "kind": "word",
+    "lemma": "conselho",
+    "gloss": "advice · council"
+  },
+  "conservar#keep": {
+    "key": "conservar#keep",
+    "kind": "verb",
+    "lemma": "conservar",
+    "gloss": "to keep · to preserve",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Conservar = to keep, preserve. Today in speech 'guardar' or 'manter' are more usual for 'keep': guardo boas lembranças.",
+      "ex": [
+        ["Conserve na geladeira.","Keep refrigerated."],
+        ["Guardo boas lembranças dela.","I have good memories of her (everyday)."]
+      ]
+    }
+  },
+  "consolar#console": {
+    "key": "consolar#console",
+    "kind": "verb",
+    "lemma": "consolar",
+    "gloss": "to console · (consolar-se) to get over",
+    "verb": {
+      "form": "Regular -ar verb. Consolar-se de = to console yourself for, get over.",
+      "use": "Consolar alguém = to comfort someone. Consolar-se de algo = to get over a loss. Today 'superar' (get over) is more common in speech.",
+      "ex": [
+        ["Ela consolou a amiga.","She comforted her friend."],
+        ["Ele nunca se consolou da perda.","He never got over the loss."]
+      ]
+    }
   },
   "construir#build": {
     "key": "construir#build",
@@ -77,11 +233,56 @@
     "lemma": "construtor",
     "gloss": "builder"
   },
+  "consultar#consult": {
+    "key": "consultar#consult",
+    "kind": "verb",
+    "lemma": "consultar",
+    "gloss": "to consult · to look up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Consultar = to consult, look up (a dictionary, a doctor). Consulta = a doctor's appointment.",
+      "ex": [
+        ["Consulte um médico.","See a doctor."],
+        ["Consultei o dicionário.","I looked it up in the dictionary."]
+      ]
+    }
+  },
+  "contar#tell": {
+    "key": "contar#tell",
+    "kind": "verb",
+    "lemma": "contar",
+    "gloss": "to tell · to count",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Contar = to tell (a story) and to count. Contar com = to count on. Me conta! = tell me!",
+      "ex": [
+        ["Me conta tudo!","Tell me everything!"],
+        ["Conte até dez.","Count to ten."],
+        ["Conto com você.","I'm counting on you."]
+      ]
+    }
+  },
   "contraste#contrast": {
     "key": "contraste#contrast",
     "kind": "word",
     "lemma": "contraste",
     "gloss": "contrast"
+  },
+  "crer#believe": {
+    "key": "crer#believe",
+    "kind": "verb",
+    "lemma": "crer",
+    "gloss": "to believe",
+    "note": "'Creio que' sounds formal today; everyday: 'acho que' or 'acredito que'.",
+    "verb": {
+      "form": "Irregular: creio, crê, cremos, creem (crêem in 1899); past cri, creu; subjunctive creia.",
+      "use": "Crer = to believe, formal or religious: creio em Deus. Creio que… = I believe that… In speech Brazilians say 'acreditar' (acredito em você) and 'achar' (acho que sim).",
+      "ex": [
+        ["Creio em Deus.","I believe in God."],
+        ["Acredito em você.","I believe you / I believe in you (everyday)."],
+        ["Acho que sim.","I think so."]
+      ]
+    }
   },
   "criado#servant": {
     "key": "criado#servant",

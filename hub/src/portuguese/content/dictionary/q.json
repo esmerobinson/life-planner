@@ -5,11 +5,31 @@
     "lemma": "quando",
     "gloss": "when"
   },
+  "quanto-a#phrase": {
+    "key": "quanto-a#phrase",
+    "kind": "phrase",
+    "lemma": "quanto a",
+    "gloss": "as for · as to",
+    "info": "Quanto a + noun: quanto ao pequeno = as for the boy. Joins up with the article: quanto ao, quanto à, quanto às."
+  },
+  "quase#almost": {
+    "key": "quase#almost",
+    "kind": "common",
+    "lemma": "quase",
+    "gloss": "almost · nearly"
+  },
   "quatro#four": {
     "key": "quatro#four",
     "kind": "common",
     "lemma": "quatro",
     "gloss": "four"
+  },
+  "que#than": {
+    "key": "que#than",
+    "kind": "common",
+    "lemma": "que (comparing)",
+    "gloss": "than",
+    "info": "After mais / menos, que means 'than': menos seca que = less dry than. Also 'do que': mais alto do que eu."
   },
   "que#that": {
     "key": "que#that",
@@ -17,5 +37,34 @@
     "lemma": "que",
     "gloss": "that · which · who",
     "info": "The all-purpose linking word. Here it joins a clause: 'now that…', 'the house that…'."
+  },
+  "querer-dizer#phrase": {
+    "key": "querer-dizer#phrase",
+    "kind": "phrase",
+    "lemma": "querer dizer",
+    "gloss": "to mean",
+    "info": "Literally 'to want to say'. O que quer dizer isso? = What does that mean? Very common today."
+  },
+  "querer#want": {
+    "key": "querer#want",
+    "kind": "verb",
+    "lemma": "querer",
+    "gloss": "to want · (quis) to decide",
+    "verb": {
+      "form": "Irregular: quero, quer, queremos, querem; past quis, quis, quisemos, quiseram; subjunctive queira; quisesse; quiser.",
+      "use": "Querer = to want. In the pretérito perfeito it often means 'decided to / tried to': quis variar = I decided I wanted a change. Não quis = refused. Quiser (future subjunctive): como quiser = as you like.",
+      "ex": [
+        ["Quero um café.","I'd like a coffee."],
+        ["Ele não quis vir.","He refused to come."],
+        ["Faça como quiser.","Do as you like."]
+      ]
+    }
+  },
+  "quinze#fifteen": {
+    "key": "quinze#fifteen",
+    "kind": "common",
+    "lemma": "quinze",
+    "gloss": "fifteen",
+    "info": "'Quinze dias' (fifteen days) is the usual way to say 'two weeks' or 'a fortnight'."
   }
 }
