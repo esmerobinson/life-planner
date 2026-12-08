@@ -111,6 +111,20 @@
     "gloss": "occasion · how (something) came about · opportunity",
     "info": "The moment or circumstance in which something happens; also an opportunity: aproveitar a ocasião = to seize the moment. Plural ocasiões."
   },
+  "ocorrer#occur": {
+    "key": "ocorrer#occur",
+    "kind": "verb",
+    "lemma": "ocorrer",
+    "gloss": "to occur (to) · to come to mind · to happen",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ocorrer = to happen (formal: o acidente ocorreu às dez). Ocorrer a alguém = to occur to someone, come to mind: não me ocorreu = it didn't occur to me. In speech: acontecer, passar pela cabeça.",
+      "ex": [
+        ["Não me ocorreu perguntar.","It didn't occur to me to ask."],
+        ["Isso nem passou pela minha cabeça.","That didn't even cross my mind. (everyday)"]
+      ]
+    }
+  },
   "oferecer#offer": {
     "key": "oferecer#offer",
     "kind": "verb",
@@ -252,6 +266,13 @@
     "lemma": "orquestral",
     "gloss": "orchestral",
     "info": "Of the orchestra; plural orquestrais."
+  },
+  "os#that-which": {
+    "key": "os#that-which",
+    "kind": "common",
+    "lemma": "os",
+    "gloss": "the ones · those",
+    "info": "Before 'que' or 'de', os / as mean 'the ones': os dela = hers (her ones); os que eu tinha = the ones I had."
   },
   "os#the": {
     "key": "os#the",

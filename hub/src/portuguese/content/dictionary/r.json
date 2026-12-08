@@ -182,6 +182,20 @@
     "gloss": "memory · keepsake",
     "info": "A memory of something, or an object kept to remember it (a souvenir)."
   },
+  "recordar#recall": {
+    "key": "recordar#recall",
+    "kind": "verb",
+    "lemma": "recordar",
+    "gloss": "to recall · to remember",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recordar = to remember, bring back to mind: recordar a infância. A bit literary; in speech: lembrar (de). Recordar é viver = to remember is to live (a saying).",
+      "ex": [
+        ["Recordar é viver.","To remember is to live. (saying)"],
+        ["Lembro muito da minha infância.","I often remember my childhood. (everyday)"]
+      ]
+    }
+  },
   "recreio#amusement": {
     "key": "recreio#amusement",
     "kind": "word",
@@ -348,6 +362,20 @@
       ]
     }
   },
+  "repisar#tread-again": {
+    "key": "repisar#tread-again",
+    "kind": "verb",
+    "lemma": "repisar",
+    "gloss": "to tread again · to go over and over",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Repisar = to tread again, pace over the same ground; also to keep going over a subject: repisar o assunto. Re- = again.",
+      "ex": [
+        ["Pisei e repisei aquele chão.","I trod that floor over and over."],
+        ["Não adianta repisar o assunto.","There's no point going over and over it."]
+      ]
+    }
+  },
   "replicar#reply": {
     "key": "replicar#reply",
     "kind": "verb",
@@ -396,6 +424,13 @@
         ["Responde minha mensagem!","Reply to my message!"]
       ]
     }
+  },
+  "resposta#answer": {
+    "key": "resposta#answer",
+    "kind": "word",
+    "lemma": "resposta",
+    "gloss": "answer · reply",
+    "info": "From responder (to answer)."
   },
   "restabelecer#restore": {
     "key": "restabelecer#restore",
@@ -494,6 +529,13 @@
     "lemma": "retrato",
     "gloss": "portrait · picture",
     "info": "A portrait or photograph of a person. Retrato falado = a police sketch."
+  },
+  "revelação#revelation": {
+    "key": "revelação#revelation",
+    "kind": "word",
+    "lemma": "revelação",
+    "gloss": "revelation",
+    "info": "Plural revelações. Also a newcomer who impresses: a revelação do ano."
   },
   "rígido#stiff": {
     "key": "rígido#stiff",

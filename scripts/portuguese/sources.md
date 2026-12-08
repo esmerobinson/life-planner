@@ -137,3 +137,12 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `são-josé#phrase` † | The Seminário de São José is Rio de Janeiro's archdiocesan seminary (founded 1739, Rio Comprido). | Search results only (revistaft.com.br article on the seminary's history; Wikipedia, "Rio Comprido"); not opened. |
 | `dominus-non-sum-dignus#phrase` † | "Domine, non sum dignus…" is said three times before communion in the Latin mass; from Matthew 8:8. | General knowledge; not re-checked. |
 | `ficar-a#keep-doing` † | *Ficar a* + infinitive is the European pattern; Brazil uses *ficar* + gerúndio. | As for the `gerund-helpers` card (Cunha & Cintra; Bagno 2012); not re-checked. |
+| `pronoun-possessive` card † | Unstressed object pronouns (me, te, lhe, nos) with possessive value before body parts and personal things (*tomou-lhe o pulso*); speech prefers a possessive. | Cunha & Cintra, chapter "Pronomes" (pronomes oblíquos átonos com valor possessivo); not re-opened. |
+| `diminutive-inho` card † | Diminutive suffixes *-inho* / *-zinho*, their affective value, and loss of the written accent (*café → cafezinho*). | Cunha & Cintra, chapter "Derivação" (sufixos diminutivos) and "Ortografia"; not re-opened. |
+| `gozo#joy` | *Gozo* = "sensação ou emoção agradável"; [Brasil, Informal] "prazer sexual", "orgasmo". | Priberam Dicionário, *gozo* (senses 2, 6, 7). |
+| `advertir#notice` | *Advertir* (intr.) = "reparar, dar fé, notar"; (tr.) = to warn. | Priberam Dicionário, *advertir* (senses 1–2). |
+| `estacar#stop-short` | *Estacar* = "deixar ou ficar imóvel" (*o cavalo estacou*). | Priberam Dicionário, *estacar* (sense 3). |
+| `mocetão#fine-young-man` | *Mocetão* = "rapagão"; "rapaz forte e bem-parecido". | Priberam Dicionário, *mocetão*. |
+| `crente#believing` † | *Crente* = who believes; Priberam's religious sense has no Brazil label. The Brazilian everyday use for an evangelical Protestant is current usage, not checked in a dictionary. | Priberam Dicionário, *crente* (senses 1–4). |
+| `corcovado#corcovado` † | The Christ the Redeemer statue was inaugurated in 1931. | General knowledge; not re-checked. |
+| `desandar#walk-back`, `palpitar#throb`, `a-fim-de#phrase`, `dançar#dance` † | Modern Brazilian senses (*a maionese desandou*; *palpitar* = give an opinion; *estar a fim de*; *dançar* = lose out). | Not checked; current usage. |

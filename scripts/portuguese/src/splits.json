@@ -80,6 +80,10 @@
     "deixar#leave",
     "deixar#stop-doing"
   ],
+  "descobrir": [
+    "descobrir#discover",
+    "descobrir#reveal"
+  ],
   "despedir": [
     "despedir#dismiss",
     "despedir#say-goodbye"
@@ -117,6 +121,7 @@
     "esperar#wait"
   ],
   "fazer": [
+    "fazer#become",
     "fazer#have-done",
     "fazer#make",
     "fazer#make-do",
@@ -129,6 +134,10 @@
   "fim": [
     "fim#aim",
     "fim#end"
+  ],
+  "gosto": [
+    "gosto#pleasure",
+    "gosto#taste"
   ],
   "grande": [
     "grande#great",
@@ -193,6 +202,7 @@
     "o-mais#phrase"
   ],
   "os": [
+    "os#that-which",
     "os#the",
     "os#them"
   ],
@@ -207,6 +217,7 @@
   "passar": [
     "passar#go-beyond",
     "passar#go-by",
+    "passar#go-over",
     "passar#happen",
     "passar#move-on",
     "passar#spend"
@@ -233,6 +244,10 @@
     "preto#black",
     "preto#black-man"
   ],
+  "próprio": [
+    "próprio#own",
+    "próprio#self"
+  ],
   "que": [
     "que#than",
     "que#that",
@@ -246,6 +261,10 @@
     "se#if",
     "se#one",
     "se#self"
+  ],
+  "segundo": [
+    "segundo#as",
+    "segundo#second"
   ],
   "senhora": [
     "senhora#lady",

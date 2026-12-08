@@ -59,6 +59,13 @@
     "gloss": "there is no doubt",
     "info": "There's no doubt (that). In speech also: sem dúvida, com certeza."
   },
+  "não-sei-que#phrase": {
+    "key": "não-sei-que#phrase",
+    "kind": "phrase",
+    "lemma": "não sei que",
+    "gloss": "some… or other · a certain",
+    "info": "'I don't know what…' before a noun: não sei que bálsamo = some balm or other, a balm I can't name. As a noun, um não sei quê = a certain something."
+  },
   "não-só#phrase": {
     "key": "não-só#phrase",
     "kind": "phrase",
@@ -299,6 +306,20 @@
     "gloss": "our · ours",
     "info": "O nosso Bentinho = our Bentinho: a fond way of talking about someone in the family."
   },
+  "notar#notice": {
+    "key": "notar#notice",
+    "kind": "verb",
+    "lemma": "notar",
+    "gloss": "to notice",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Notar = to notice, become aware of: você notou? (did you notice?). Nota-se que… = you can tell that… Very common in speech.",
+      "ex": [
+        ["Você notou que ele cortou o cabelo?","Did you notice he's cut his hair?"],
+        ["Nota-se que ela está feliz.","You can tell she's happy."]
+      ]
+    }
+  },
   "novamente#again": {
     "key": "novamente#again",
     "kind": "word",
@@ -352,6 +373,13 @@
     "lemma": "numeroso",
     "gloss": "numerous · many · large",
     "info": "Many; also large in number: uma família numerosa (a big family)."
+  },
+  "nunca-mais#phrase": {
+    "key": "nunca-mais#phrase",
+    "kind": "phrase",
+    "lemma": "nunca mais",
+    "gloss": "never again · never since",
+    "info": "Nunca mais = never again, never since then: nunca mais o vi = I never saw him again. Very common: nunca mais faço isso!"
   },
   "nunca#never": {
     "key": "nunca#never",

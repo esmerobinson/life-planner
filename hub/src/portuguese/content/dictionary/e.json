@@ -399,6 +399,20 @@
       ]
     }
   },
+  "ensaiar#rehearse": {
+    "key": "ensaiar#rehearse",
+    "kind": "verb",
+    "lemma": "ensaiar",
+    "gloss": "to rehearse · to practise · to try out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ensaiar = to rehearse (a play, a song): a banda ensaia toda sexta. Ensaio = rehearsal, and also a photo shoot (ensaio fotográfico).",
+      "ex": [
+        ["A gente ensaia toda sexta.","We rehearse every Friday."],
+        ["Ensaiei o discurso em casa.","I practised the speech at home."]
+      ]
+    }
+  },
   "ensaio#rehearsal": {
     "key": "ensaio#rehearsal",
     "kind": "word",
@@ -521,6 +535,20 @@
       "ex": [
         ["Minha avó enviuvou aos quarenta anos.","My grandmother was widowed at forty."],
         ["Ele ficou viúvo muito cedo.","He was widowed very young (everyday)."]
+      ]
+    }
+  },
+  "envolver#wrap": {
+    "key": "envolver#wrap",
+    "kind": "verb",
+    "lemma": "envolver",
+    "gloss": "to wrap (up) · to envelop · to involve",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Envolver = to wrap, surround; and to involve: o projeto envolve muita gente. Envolver-se com alguém = to get involved with someone.",
+      "ex": [
+        ["Envolveu o bebê no cobertor.","She wrapped the baby in the blanket."],
+        ["Não quero me envolver nisso.","I don't want to get involved in that."]
       ]
     }
   },
@@ -714,12 +742,33 @@
     "lemma": "esforço",
     "gloss": "effort"
   },
+  "espantar#astonish": {
+    "key": "espantar#astonish",
+    "kind": "verb",
+    "lemma": "espantar",
+    "gloss": "to astonish · to frighten off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Espantar = to astonish, amaze; also to scare away: espantar as moscas. De espantar = astonishing, to be wondered at. Espantar-se = to be amazed.",
+      "ex": [
+        ["Não é de espantar.","It's not surprising."],
+        ["O cachorro espantou os pássaros.","The dog scared the birds away."]
+      ]
+    }
+  },
   "especial#special": {
     "key": "especial#special",
     "kind": "word",
     "lemma": "especial",
     "gloss": "special",
     "info": "Special; plural especiais."
+  },
+  "espécie#kind": {
+    "key": "espécie#kind",
+    "kind": "word",
+    "lemma": "espécie",
+    "gloss": "kind · sort · species",
+    "info": "Da mesma espécie = of the same kind. Uma espécie de = a sort of."
   },
   "específico#specific": {
     "key": "específico#specific",
@@ -829,6 +878,21 @@
     "gloss": "season",
     "info": "Also 'stations' (de trem, de rádio)."
   },
+  "estacar#stop-short": {
+    "key": "estacar#stop-short",
+    "kind": "verb",
+    "lemma": "estacar",
+    "gloss": "to stop short · to stop dead",
+    "note": "Literary today. In speech: 'parar de repente' or 'travar'.",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (estaquei).",
+      "use": "Estacar = to stop dead, stand still all of a sudden, as a horse does: o cavalo estacou. From estaca (a stake). In speech: parar de repente, travar (to freeze).",
+      "ex": [
+        ["O cavalo estacou diante do muro.","The horse stopped dead in front of the wall."],
+        ["Travei na frente de todo mundo.","I froze in front of everyone. (everyday)"]
+      ]
+    }
+  },
   "estar-para#phrase": {
     "key": "estar-para#phrase",
     "kind": "phrase",
@@ -892,6 +956,14 @@
     "lemma": "estima",
     "gloss": "esteem · regard"
   },
+  "estio#summer": {
+    "key": "estio#summer",
+    "kind": "word",
+    "lemma": "estio",
+    "gloss": "summer (the hot season)",
+    "info": "An old, poetic word for summer. Today: verão.",
+    "note": "Today: 'verão'."
+  },
   "estipêndio#pay": {
     "key": "estipêndio#pay",
     "kind": "word",
@@ -905,6 +977,20 @@
     "lemma": "estranho",
     "gloss": "stranger · strange",
     "info": "As a noun: a stranger. As an adjective: strange, odd (que estranho! = how strange!)."
+  },
+  "estremecer#tremble": {
+    "key": "estremecer#tremble",
+    "kind": "verb",
+    "lemma": "estremecer",
+    "gloss": "to tremble · to shudder · to start",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (estremeço).",
+      "use": "Estremecer = to shake, shudder, jump (with fear or emotion). Also of a relationship, to be shaken: a amizade estremeceu.",
+      "ex": [
+        ["Estremeci quando ouvi meu nome.","I started when I heard my name."],
+        ["A casa estremeceu com o trovão.","The house shook with the thunder."]
+      ]
+    }
   },
   "estribilho#refrain": {
     "key": "estribilho#refrain",
@@ -1051,6 +1137,13 @@
     "gloss": "excellent",
     "info": "Excellent; the same for masculine and feminine."
   },
+  "exclusivismo#exclusiveness": {
+    "key": "exclusivismo#exclusiveness",
+    "kind": "word",
+    "lemma": "exclusivismo",
+    "gloss": "exclusiveness · single-mindedness",
+    "info": "Shutting everything else out. Com exclusivismo = to the exclusion of everything else."
+  },
   "excrescência#excrescence": {
     "key": "excrescência#excrescence",
     "kind": "word",
@@ -1174,5 +1267,12 @@
     "lemma": "extinto",
     "gloss": "defunct · no longer existing · extinct",
     "info": "Something that no longer exists: o extinto Aljube = the Aljube, which is gone now. Also extinct (animals) and put out (a fire)."
+  },
+  "extraordinário#extraordinary": {
+    "key": "extraordinário#extraordinary",
+    "kind": "word",
+    "lemma": "extraordinário",
+    "gloss": "extraordinary",
+    "info": "Out of the ordinary. Plural extraordinários."
   }
 }

@@ -53,6 +53,13 @@
     "lemma": "também",
     "gloss": "also · too"
   },
+  "tanto-mais#phrase": {
+    "key": "tanto-mais#phrase",
+    "kind": "phrase",
+    "lemma": "tanto mais",
+    "gloss": "all the more",
+    "info": "Tanto mais… quanto (que)… = all the more… because…: tanto mais de espantar quanto que… = all the more surprising since… Literary; in speech: 'ainda mais porque…'."
+  },
   "tanto#so-much": {
     "key": "tanto#so-much",
     "kind": "common",
@@ -236,6 +243,13 @@
     "gloss": "text",
     "info": "A text; a piece of writing. Today also a long message: mandou um textão."
   },
+  "tijolo#brick": {
+    "key": "tijolo#brick",
+    "kind": "word",
+    "lemma": "tijolo",
+    "gloss": "brick · brick tile",
+    "info": "A brick. In old Rio houses, verandas were often floored with brick tiles."
+  },
   "tinta#dye": {
     "key": "tinta#dye",
     "kind": "word",
@@ -351,6 +365,13 @@
       "left": "'Tomara!' alone is an everyday reply: 'Você vai passar na prova.' 'Tomara!' (= I hope so!). 'Tomara ele que' with a named person is the old pattern."
     }
   },
+  "tonto#dizzy": {
+    "key": "tonto#dizzy",
+    "kind": "word",
+    "lemma": "tonto",
+    "gloss": "dizzy · giddy · (also) silly",
+    "info": "Dizzy, light-headed: fiquei tonto = I felt dizzy. Also 'silly, foolish': deixa de ser tonto!"
+  },
   "tornar#return": {
     "key": "tornar#return",
     "kind": "verb",
@@ -459,6 +480,13 @@
         ["Trate de chegar cedo!","Make sure you get here early!"]
       ]
     }
+  },
+  "travessura#prank": {
+    "key": "travessura#prank",
+    "kind": "word",
+    "lemma": "travessura",
+    "gloss": "prank · mischief",
+    "info": "Naughty fun, what a travesso (mischievous) child does. Companheiros de travessuras = partners in mischief."
   },
   "trazer#wear": {
     "key": "trazer#wear",

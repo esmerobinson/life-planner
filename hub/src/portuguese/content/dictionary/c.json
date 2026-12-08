@@ -605,6 +605,20 @@
     "gloss": "city · town · (here) the centre of Rio",
     "info": "In the book 'a cidade' often means the centre of Rio, as opposed to the suburbs."
   },
+  "cigarra#cicada": {
+    "key": "cigarra#cicada",
+    "kind": "word",
+    "lemma": "cigarra",
+    "gloss": "cicada",
+    "info": "The insect whose loud singing marks the hot season in Brazil."
+  },
+  "cima#top": {
+    "key": "cima#top",
+    "kind": "common",
+    "lemma": "cima",
+    "gloss": "top · (de cima) from above · (em cima) on top",
+    "info": "Used only in phrases: em cima = on top, upstairs; de cima = from above; para cima = upwards; lá em cima = up there. De cima de si = from its own top, from up high."
+  },
   "cinco#five": {
     "key": "cinco#five",
     "kind": "common",
@@ -697,6 +711,20 @@
     "gloss": "collaboration · help",
     "info": "Working together; also a contribution: obrigado pela colaboração."
   },
+  "colégio#school": {
+    "key": "colégio#school",
+    "kind": "word",
+    "lemma": "colégio",
+    "gloss": "school (often a private secondary school)",
+    "info": "In Brazil a colégio is a school, especially a private one; in 1899 girls were often sent to a convent school. Not 'college' (= faculdade)."
+  },
+  "coluna#column": {
+    "key": "coluna#column",
+    "kind": "word",
+    "lemma": "coluna",
+    "gloss": "column · pillar",
+    "info": "A pillar; also a newspaper column, and the spine (coluna vertebral)."
+  },
   "com-efeito#phrase": {
     "key": "com-efeito#phrase",
     "kind": "phrase",
@@ -723,6 +751,14 @@
     "kind": "phrase",
     "lemma": "com o tempo",
     "gloss": "in time · over time"
+  },
+  "com-que-então#phrase": {
+    "key": "com-que-então#phrase",
+    "kind": "phrase",
+    "lemma": "com que então",
+    "gloss": "so · so then",
+    "info": "Opens a surprised question or conclusion: com que então você casou? = so you got married, did you? Today mostly 'então' alone or 'quer dizer que…'.",
+    "note": "Today: 'Quer dizer que eu amava Capitu…?'"
   },
   "com#with": {
     "key": "com#with",
@@ -822,6 +858,13 @@
     "gloss": "since · as · because",
     "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
   },
+  "companheiro#companion": {
+    "key": "companheiro#companion",
+    "kind": "word",
+    "lemma": "companheiro",
+    "gloss": "companion · partner · mate",
+    "info": "Someone you share things with; today also a partner (in a couple): meu companheiro."
+  },
   "companhia#company": {
     "key": "companhia#company",
     "kind": "word",
@@ -842,6 +885,13 @@
         ["Comparou o Rio a Lisboa.","He compared Rio to Lisbon."]
       ]
     }
+  },
+  "comparável#comparable": {
+    "key": "comparável#comparable",
+    "kind": "word",
+    "lemma": "comparável",
+    "gloss": "comparable",
+    "info": "Plural comparáveis. Comparável a = comparable to."
   },
   "completo#complete": {
     "key": "completo#complete",
@@ -993,6 +1043,13 @@
         ["Ele me confiou a chave.","He entrusted me with the key."]
       ]
     }
+  },
+  "confidência#confidence": {
+    "key": "confidência#confidence",
+    "kind": "word",
+    "lemma": "confidência",
+    "gloss": "confidence · secret shared",
+    "info": "Something told in secret: fazer uma confidência = to confide something."
   },
   "confuso#confused": {
     "key": "confuso#confused",
@@ -1319,12 +1376,40 @@
       ]
     }
   },
+  "coqueiro#coconut-palm": {
+    "key": "coqueiro#coconut-palm",
+    "kind": "word",
+    "lemma": "coqueiro",
+    "gloss": "coconut palm",
+    "info": "The tree that gives coco (coconut). A symbol of the Brazilian coast."
+  },
+  "cor-de-pitanga#phrase": {
+    "key": "cor-de-pitanga#phrase",
+    "kind": "phrase",
+    "lemma": "cor de pitanga",
+    "gloss": "the colour of a pitanga (bright red)",
+    "info": "The pitanga (Surinam cherry) is a small, ribbed, bright red Brazilian fruit. Fazer-se cor de pitanga = to blush bright red. Today: 'ficar vermelha como um pimentão' (red as a pepper)."
+  },
+  "coração#heart": {
+    "key": "coração#heart",
+    "kind": "word",
+    "lemma": "coração",
+    "gloss": "heart",
+    "info": "Plural corações. De coração = sincerely. Brazilians also say 'coração' to someone they love: tudo bem, coração?"
+  },
   "coral#choral": {
     "key": "coral#choral",
     "kind": "word",
     "lemma": "coral",
     "gloss": "choral · choir",
     "info": "Choral (massas corais = choral masses); as a noun, a choir. Also coral (the sea creature)."
+  },
+  "corcovado#corcovado": {
+    "key": "corcovado#corcovado",
+    "kind": "name",
+    "lemma": "Corcovado",
+    "gloss": "Corcovado (mountain in Rio)",
+    "info": "The steep granite peak over Rio de Janeiro. The famous Christ statue on top was built later, in 1931."
   },
   "cordovão#cordovan": {
     "key": "cordovão#cordovan",
@@ -1432,6 +1517,14 @@
       ]
     }
   },
+  "cosido-às-saias#phrase": {
+    "key": "cosido-às-saias#phrase",
+    "kind": "phrase",
+    "lemma": "cosido às saias (de alguém)",
+    "gloss": "tied to (someone's) apron strings · always at (someone's) side",
+    "info": "Literally 'sewn to her skirts': always beside her, never leaving her. Today: 'grudado nela', 'colado nela', 'agarrado à saia dela'.",
+    "note": "Today: 'vivia grudado nela'."
+  },
   "cosme#cosme": {
     "key": "cosme#cosme",
     "kind": "name",
@@ -1445,6 +1538,13 @@
     "lemma": "costume",
     "gloss": "custom · habit",
     "info": "A custom or habit: os costumes do tempo (the customs of the time). De costume = usual: como de costume (as usual). Careful: a costume to wear is 'fantasia'."
+  },
+  "crente#believing": {
+    "key": "crente#believing",
+    "kind": "word",
+    "lemma": "crente",
+    "gloss": "believing · (as a noun) believer",
+    "info": "From crer (to believe). Crente de que… = believing that, sure that. In Brazil today 'um crente' is an everyday word for an evangelical Protestant."
   },
   "crer#believe": {
     "key": "crer#believe",
@@ -1565,6 +1665,27 @@
     "gloss": "crime · (no crime) criminal law",
     "info": "A crime. For a lawyer, 'trabalhar no crime' = to work in criminal law (today: 'na área criminal')."
   },
+  "crise#crisis": {
+    "key": "crise#crisis",
+    "kind": "word",
+    "lemma": "crise",
+    "gloss": "crisis",
+    "info": "Plural crises. Also 'crise de riso' = a fit of laughter, 'crise de choro' = a fit of crying."
+  },
+  "crítica#criticism": {
+    "key": "crítica#criticism",
+    "kind": "word",
+    "lemma": "crítica",
+    "gloss": "criticism · review",
+    "info": "Fault-finding, and a review of a book or film."
+  },
+  "cuidado#care": {
+    "key": "cuidado#care",
+    "kind": "word",
+    "lemma": "cuidado",
+    "gloss": "care · attention · (pl.) attentions",
+    "info": "Care, attention: os cuidados = the little attentions you give someone. Cuidado! = watch out! Tomar cuidado = to be careful."
+  },
   "cuidar#suppose": {
     "key": "cuidar#suppose",
     "kind": "verb",
@@ -1637,6 +1758,13 @@
         ["Ela já se curou.","She's better now."]
       ]
     }
+  },
+  "curioso#curious": {
+    "key": "curioso#curious",
+    "kind": "word",
+    "lemma": "curioso",
+    "gloss": "curious · inquisitive · odd",
+    "info": "Wanting to know (estou curiosa!), or strange, interesting (que curioso!)."
   },
   "curto#short": {
     "key": "curto#short",

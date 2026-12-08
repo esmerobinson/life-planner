@@ -91,6 +91,13 @@
     "gloss": "harm · a bad thing · evil",
     "info": "As a noun: an evil, a harm, a mistake. O bem e o mal = good and evil. Foi um mal = it was a bad thing. Não faz mal = never mind."
   },
+  "maluco#crazy": {
+    "key": "maluco#crazy",
+    "kind": "word",
+    "lemma": "maluco",
+    "gloss": "crazy · mad · silly",
+    "info": "Very common in Brazil, often affectionate: você é maluca! = you're crazy!"
+  },
   "mamãe#mummy": {
     "key": "mamãe#mummy",
     "kind": "word",
@@ -216,6 +223,13 @@
       ]
     }
   },
+  "matéria#subject": {
+    "key": "matéria#subject",
+    "kind": "word",
+    "lemma": "matéria",
+    "gloss": "subject (matter) · topic",
+    "info": "What something is about; also a school subject (qual a sua matéria favorita?) and a newspaper article (uma matéria no jornal)."
+  },
   "mau#bad": {
     "key": "mau#bad",
     "kind": "word",
@@ -249,6 +263,20 @@
     "info": "Ter medo de = to be afraid of: tenho medo de altura (I'm afraid of heights). The book also has 'medo a' (medo ao cavalo), which Brazilians no longer say.",
     "note": "Today: 'ter medo de'. 'Medo a' is old-fashioned."
   },
+  "meias-palavras#phrase": {
+    "key": "meias-palavras#phrase",
+    "kind": "phrase",
+    "lemma": "meias palavras",
+    "gloss": "hints · half-said things",
+    "info": "Things half said, hinted at. Falar por meias palavras = to speak in hints. A saying: a bom entendedor, meia palavra basta = a word to the wise is enough."
+  },
+  "melancolia#melancholy": {
+    "key": "melancolia#melancholy",
+    "kind": "word",
+    "lemma": "melancolia",
+    "gloss": "melancholy · sadness",
+    "info": "A quiet, lasting sadness."
+  },
   "melhor#better": {
     "key": "melhor#better",
     "kind": "word",
@@ -268,6 +296,13 @@
     "lemma": "menina",
     "gloss": "girl",
     "info": "Menina = girl; menino = boy; os meninos = the children, or the boys. Brazilians also say 'menina!' to a friend, as 'girl!'."
+  },
+  "menino#boy": {
+    "key": "menino#boy",
+    "kind": "word",
+    "lemma": "menino",
+    "gloss": "boy · child",
+    "info": "Menino = boy; menina = girl. Os meninos = the boys, or the children in general."
   },
   "menos#less": {
     "key": "menos#less",
@@ -444,6 +479,14 @@
     "lemma": "moça",
     "gloss": "girl · young woman",
     "info": "Moça = a young woman; moço = a young man. Still common, a bit old-fashioned in big cities. The joke: he offers everything but female company."
+  },
+  "mocetão#fine-young-man": {
+    "key": "mocetão#fine-young-man",
+    "kind": "word",
+    "lemma": "mocetão",
+    "gloss": "fine young fellow · strapping lad",
+    "info": "A strong, good-looking young man: moço (young man) + -ão (big). Old-fashioned; today: 'um rapagão', 'um gato' (slang: a hunk).",
+    "note": "Today: 'gato' or 'rapagão'."
   },
   "mocidade#youth": {
     "key": "mocidade#youth",

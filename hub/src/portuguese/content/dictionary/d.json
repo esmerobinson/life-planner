@@ -26,12 +26,41 @@
     "gloss": "lady",
     "info": "A lady (a little formal). Also the queen in cards, and draughts: jogar damas (to play draughts). Dama de honra = bridesmaid."
   },
+  "dançar#dance": {
+    "key": "dançar#dance",
+    "kind": "verb",
+    "lemma": "dançar",
+    "gloss": "to dance",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (dancei, dance).",
+      "use": "Dançar = to dance. In Brazilian slang, dançar also means to lose out, to get caught: ele dançou (he blew it).",
+      "ex": [
+        ["Vamos dançar?","Shall we dance?"],
+        ["Se a polícia chegar, a gente dança.","If the police turn up, we're done for. (slang)"]
+      ]
+    }
+  },
+  "dantes#before": {
+    "key": "dantes#before",
+    "kind": "common",
+    "lemma": "dantes",
+    "gloss": "before · formerly",
+    "info": "De + antes joined: in former times, before. Old; survives in 'como dantes' (as before).",
+    "note": "Today: 'antes'."
+  },
   "daquela#of-that": {
     "key": "daquela#of-that",
     "kind": "common",
     "lemma": "daquela = de + aquela",
     "gloss": "of that (one)",
     "info": "'daquela outra' = of that other one (the old house)."
+  },
+  "daquele#of-that": {
+    "key": "daquele#of-that",
+    "kind": "common",
+    "lemma": "daquele",
+    "gloss": "of that · from that",
+    "info": "De + aquele joined: daquele mês = of that month. Also daquela, daqueles, daquelas."
   },
   "daqueles#of-those": {
     "key": "daqueles#of-those",
@@ -76,6 +105,14 @@
     "lemma": "dar por falta de",
     "gloss": "to miss · to notice something is missing",
     "info": "Dava-se por falta dele = people missed him (noticed he wasn't there). Still used: dei por falta da carteira = I noticed my wallet was gone."
+  },
+  "dar-por-si#phrase": {
+    "key": "dar-por-si#phrase",
+    "kind": "phrase",
+    "lemma": "dar por si (dar por mim)",
+    "gloss": "to catch yourself (doing) · to find yourself",
+    "info": "Dar por mim / por si = to suddenly notice what you are doing: dava por mim sorrindo = I caught myself smiling. Today: 'quando vi, eu estava sorrindo' or 'me peguei sorrindo'.",
+    "note": "Today: 'me peguei sorrindo'."
   },
   "dar-por#phrase": {
     "key": "dar-por#phrase",
@@ -191,6 +228,13 @@
     "gloss": "now and then",
     "info": "Today also 'de vez em quando'."
   },
+  "de-sempre#phrase": {
+    "key": "de-sempre#phrase",
+    "kind": "phrase",
+    "lemma": "de sempre",
+    "gloss": "as usual · the same as ever",
+    "info": "After a noun: the usual, the same as always: o lugar de sempre = the usual place. 'A de sempre' = the same one as ever."
+  },
   "de-sociedade#phrase": {
     "key": "de-sociedade#phrase",
     "kind": "phrase",
@@ -205,6 +249,13 @@
     "lemma": "de todo",
     "gloss": "fully · entirely · (with não) not quite",
     "info": "Completely; with não, not entirely: não está de todo errado = it's not entirely wrong."
+  },
+  "de-um-lado-para-outro#phrase": {
+    "key": "de-um-lado-para-outro#phrase",
+    "kind": "phrase",
+    "lemma": "de um lado para outro",
+    "gloss": "up and down · back and forth",
+    "info": "From one side to the other: andar de um lado para outro = to pace up and down. Today often 'de um lado pro outro'."
   },
   "de-vista-e-de-chapéu#phrase": {
     "key": "de-vista-e-de-chapéu#phrase",
@@ -405,6 +456,13 @@
     "gloss": "of him · his",
     "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
   },
+  "demais#the-rest": {
+    "key": "demais#the-rest",
+    "kind": "common",
+    "lemma": "demais",
+    "gloss": "(os / as demais) the other · the rest",
+    "info": "With os / as before it: the others, the rest: as demais virtudes = the other virtues. On its own after a verb or adjective, demais means 'too much, too': é caro demais. In speech 'demais!' = great, awesome."
+  },
   "demasiado#too-much": {
     "key": "demasiado#too-much",
     "kind": "word",
@@ -473,12 +531,40 @@
     "lemma": "deputado",
     "gloss": "deputy (member of parliament)"
   },
+  "derramar#pour": {
+    "key": "derramar#pour",
+    "kind": "verb",
+    "lemma": "derramar",
+    "gloss": "to pour (out) · to spill · to shed",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Derramar = to pour out, spill: derramei café na blusa. Derramar lágrimas = to shed tears. Figuratively: to pour (a feeling) into someone.",
+      "ex": [
+        ["Derramei suco na mesa.","I spilled juice on the table."],
+        ["Ela derramou muitas lágrimas.","She shed many tears."]
+      ]
+    }
+  },
   "desamparado#helpless": {
     "key": "desamparado#helpless",
     "kind": "word",
     "lemma": "desamparado",
     "gloss": "helpless · abandoned",
     "info": "Without help or protection (amparo = support)."
+  },
+  "desandar#walk-back": {
+    "key": "desandar#walk-back",
+    "kind": "verb",
+    "lemma": "desandar",
+    "gloss": "to walk back · to go backwards · (today) to go wrong",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desandar (old) = to walk back, retrace your steps: andar = walk, des- = un-. Today in Brazil it mostly means to go wrong, fall apart: a maionese desandou (the mayonnaise split), a conversa desandou.",
+      "ex": [
+        ["Andou e desandou o mesmo caminho.","He walked the same path back and forth. (literary)"],
+        ["O bolo desandou.","The cake mixture went wrong."]
+      ]
+    }
   },
   "desaparecer#disappear": {
     "key": "desaparecer#disappear",
@@ -522,6 +608,20 @@
     "gloss": "descendant · descended",
     "info": "Descendente de = descended from: descendente de italianos (of Italian descent)."
   },
+  "descer#go-down": {
+    "key": "descer#go-down",
+    "kind": "verb",
+    "lemma": "descer",
+    "gloss": "to go down · to come down · to get off",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (desço, desça).",
+      "use": "Descer = to go or come down: descer a escada (go down the stairs). Also to get off a bus: vou descer no próximo ponto. Descer can take an object: desceu os degraus = went down the steps.",
+      "ex": [
+        ["Desce daí!","Get down from there!"],
+        ["Vou descer no próximo ponto.","I'll get off at the next stop."]
+      ]
+    }
+  },
   "descobrir#discover": {
     "key": "descobrir#discover",
     "kind": "verb",
@@ -533,6 +633,20 @@
       "ex": [
         ["Descobri que ela mentiu.","I found out she lied."],
         ["O segredo foi descoberto.","The secret was discovered."]
+      ]
+    }
+  },
+  "descobrir#reveal": {
+    "key": "descobrir#reveal",
+    "kind": "verb",
+    "lemma": "descobrir",
+    "gloss": "to reveal · to uncover · to disclose",
+    "verb": {
+      "form": "Irregular in the eu form: descubro, descobre, descobrimos, descobrem; past participle descoberto.",
+      "use": "Descobrir = to uncover, take the cover off (descobrir a panela); in older writing, to reveal, let someone see (não me descobriam nada = they revealed nothing to me). Today its everyday meaning is 'to find out, discover'.",
+      "ex": [
+        ["Descobre a panela pra esfriar.","Take the lid off the pan so it cools."],
+        ["Ela não descobriu o segredo a ninguém.","She revealed the secret to no one. (old)"]
       ]
     }
   },
@@ -612,6 +726,13 @@
     "gloss": "out of work · unemployed",
     "info": "Without a job; also a noun: os desempregados (the unemployed)."
   },
+  "desengano#disillusion": {
+    "key": "desengano#disillusion",
+    "kind": "word",
+    "lemma": "desengano",
+    "gloss": "disillusion · disappointment",
+    "info": "Losing a hope or a mistaken belief. From desenganar (to undeceive)."
+  },
   "desesperadamente#desperately": {
     "key": "desesperadamente#desperately",
     "kind": "word",
@@ -625,6 +746,20 @@
     "lemma": "desgosto",
     "gloss": "sorrow · grief · disappointment",
     "info": "Sadness, grief, a heartbreak: dar desgosto aos pais (to break your parents' hearts). Not 'disgust' (= nojo)."
+  },
+  "desmentir#belie": {
+    "key": "desmentir#belie",
+    "kind": "verb",
+    "lemma": "desmentir",
+    "gloss": "to belie · to give the lie to · to deny",
+    "verb": {
+      "form": "Irregular in the eu form, like sentir: desminto, desmente, desmentimos, desmentem.",
+      "use": "Desmentir = to show something is false, or to deny it officially: o ministro desmentiu a notícia. From mentir (to lie).",
+      "ex": [
+        ["Ele desmentiu o boato.","He denied the rumour."],
+        ["Os fatos desmentem essa versão.","The facts give the lie to that version."]
+      ]
+    }
   },
   "desmiolado#scatterbrain": {
     "key": "desmiolado#scatterbrain",
@@ -811,6 +946,13 @@
     "lemma": "dicionário",
     "gloss": "dictionary"
   },
+  "diferença#difference": {
+    "key": "diferença#difference",
+    "kind": "word",
+    "lemma": "diferença",
+    "gloss": "difference",
+    "info": "Fazer diferença = to make a difference. Não faz diferença = it doesn't matter."
+  },
   "diferente#different": {
     "key": "diferente#different",
     "kind": "word",
@@ -850,6 +992,13 @@
     "gloss": "right · law · (adj.) right, straight",
     "info": "A right: direitos humanos. Direitos de autor / direitos autorais = royalties, copyright. Also law (estudar direito) and properly (faz direito!)."
   },
+  "discurso#speech": {
+    "key": "discurso#speech",
+    "kind": "word",
+    "lemma": "discurso",
+    "gloss": "speech · words · discourse",
+    "info": "A speech, or what someone said: o discurso do presidente. Fazer um discurso = to give a speech."
+  },
   "dispensar#do-without": {
     "key": "dispensar#do-without",
     "kind": "verb",
@@ -875,6 +1024,20 @@
       "ex": [
         ["O professor dispensou a turma mais cedo.","The teacher let the class go early."],
         ["Me dispensaram do plantão.","They let me off the shift."]
+      ]
+    }
+  },
+  "dispersar#scatter": {
+    "key": "dispersar#scatter",
+    "kind": "verb",
+    "lemma": "dispersar",
+    "gloss": "to scatter · to disperse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispersar = to scatter, break up (a crowd, thoughts). Dispersar-se = to lose focus: me disperso fácil (I get distracted easily).",
+      "ex": [
+        ["A polícia dispersou a multidão.","The police dispersed the crowd."],
+        ["Me disperso muito fácil.","I get distracted very easily."]
       ]
     }
   },

@@ -79,6 +79,13 @@
       "left": "Haver de lives on in set phrases and regional speech: 'Hei de vencer' (I shall overcome), 'há de ser' (it must be), and in Minas Gerais and the Northeast 'há de' is still heard for 'will'."
     }
   },
+  "hesitação#hesitation": {
+    "key": "hesitação#hesitation",
+    "kind": "word",
+    "lemma": "hesitação",
+    "gloss": "hesitation",
+    "info": "From hesitar (to hesitate)."
+  },
   "história-dos-subúrbios#phrase": {
     "key": "história-dos-subúrbios#phrase",
     "kind": "phrase",

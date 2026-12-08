@@ -1,4 +1,11 @@
 {
+  "qualquer#any": {
+    "key": "qualquer#any",
+    "kind": "common",
+    "lemma": "qualquer",
+    "gloss": "any · any… at all",
+    "info": "Plural quaisquer. Qualquer coisa = anything. Qualquer um = anyone. In a negative sentence: no… at all."
+  },
   "quando#when": {
     "key": "quando#when",
     "kind": "common",
@@ -18,6 +25,13 @@
     "lemma": "quanto antes",
     "gloss": "as soon as possible",
     "info": "O quanto antes = as soon as possible. Still used, especially in writing."
+  },
+  "quanto#as": {
+    "key": "quanto#as",
+    "kind": "common",
+    "lemma": "quanto",
+    "gloss": "as · (quanto que) since",
+    "info": "In comparisons: tanto… quanto = as much… as. After 'tanto mais', quanto (que) gives the reason: all the more… since. On its own, quanto? = how much?"
   },
   "quarenta#forty": {
     "key": "quarenta#forty",
@@ -179,6 +193,13 @@
         ["Faça como quiser.","Do as you like."]
       ]
     }
+  },
+  "quintal#yard": {
+    "key": "quintal#yard",
+    "kind": "word",
+    "lemma": "quintal",
+    "gloss": "back yard · garden (behind a house)",
+    "info": "The yard or garden behind a house, often with fruit trees and washing lines. Plural quintais."
   },
   "quinze#fifteen": {
     "key": "quinze#fifteen",

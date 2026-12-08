@@ -55,6 +55,13 @@
     "gloss": "member of the household · family member · (adj.) familiar",
     "info": "As a noun: a member of the family or of the household. Os familiares = the family. As an adjective: of the family, or familiar (um rosto familiar = a familiar face)."
   },
+  "familiaridade#familiarity": {
+    "key": "familiaridade#familiarity",
+    "kind": "word",
+    "lemma": "familiaridade",
+    "gloss": "familiarity · ease (with someone)",
+    "info": "Being at ease with someone or something: tenho familiaridade com o assunto = I know the subject well."
+  },
   "farsa#farce": {
     "key": "farsa#farce",
     "kind": "word",
@@ -104,6 +111,20 @@
     "gloss": "to pretend",
     "info": "Faz que não vê = pretends not to see.",
     "note": "Today: 'finge que não vê' or 'faz de conta que não vê'."
+  },
+  "fazer#become": {
+    "key": "fazer#become",
+    "kind": "verb",
+    "lemma": "fazer (fazer-se)",
+    "gloss": "(fazer-se) to become · to turn (a colour)",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez.",
+      "use": "Fazer-se = to become, to turn into, often with a colour or a role: fez-se vermelha = she turned red. Also 'to pretend to be': fazer-se de bobo = to play dumb (very common).",
+      "ex": [
+        ["Ele se fez de bobo.","He played dumb."],
+        ["Ela ficou vermelha.","She went red. (everyday for a colour)"]
+      ]
+    }
   },
   "fazer#have-done": {
     "key": "fazer#have-done",
@@ -449,6 +470,13 @@
     "lemma": "fotografia",
     "gloss": "photograph · photography",
     "info": "A photograph; in speech usually 'foto'."
+  },
+  "francamente#frankly": {
+    "key": "francamente#frankly",
+    "kind": "word",
+    "lemma": "francamente",
+    "gloss": "frankly · honestly",
+    "info": "From franco (frank) + -mente. On its own, 'Francamente!' shows annoyance: honestly!"
   },
   "frase#sentence": {
     "key": "frase#sentence",

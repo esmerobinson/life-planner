@@ -14364,5 +14364,1153 @@
         ]
       ]
     }
+  },
+  "parar#stop": {
+    "kind": "verb",
+    "lemma": "parar",
+    "gloss": "to stop",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Parar = to stop (moving, or doing something): parar de + infinitive = to stop doing: parei de fumar. Para! = stop it! Ponto de ônibus: where the bus stops.",
+      "ex": [
+        [
+          "Para com isso!",
+          "Stop that!"
+        ],
+        [
+          "O ônibus parou no ponto.",
+          "The bus stopped at the stop."
+        ],
+        [
+          "Parei de beber café.",
+          "I've stopped drinking coffee."
+        ]
+      ]
+    }
+  },
+  "tonto#dizzy": {
+    "kind": "word",
+    "lemma": "tonto",
+    "gloss": "dizzy · giddy · (also) silly",
+    "info": "Dizzy, light-headed: fiquei tonto = I felt dizzy. Also 'silly, foolish': deixa de ser tonto!"
+  },
+  "atordoado#dazed": {
+    "kind": "word",
+    "lemma": "atordoado",
+    "gloss": "dazed · stunned",
+    "info": "From atordoar (to stun). Fiquei atordoado com a notícia = I was stunned by the news."
+  },
+  "perna#leg": {
+    "kind": "word",
+    "lemma": "perna",
+    "gloss": "leg",
+    "info": "Pernas bambas = weak, wobbly legs. Bater perna = to walk around a lot (Brazil, informal)."
+  },
+  "bambo#weak": {
+    "kind": "word",
+    "lemma": "bambo",
+    "gloss": "weak · wobbly · slack",
+    "info": "Not firm: pernas bambas (legs like jelly), uma corda bamba (a slack rope). Andar na corda bamba = to walk a tightrope, be in a shaky situation."
+  },
+  "coração#heart": {
+    "kind": "word",
+    "lemma": "coração",
+    "gloss": "heart",
+    "info": "Plural corações. De coração = sincerely. Brazilians also say 'coração' to someone they love: tudo bem, coração?"
+  },
+  "pela-boca-fora#phrase": {
+    "kind": "phrase",
+    "lemma": "pela boca fora",
+    "gloss": "out through (my) mouth",
+    "info": "Por + a boca + fora = out of the mouth. 'O coração queria sair pela boca fora' = my heart wanted to leap out of my mouth, from fear or excitement.",
+    "note": "Today: 'o coração saindo pela boca'."
+  },
+  "descer#go-down": {
+    "kind": "verb",
+    "lemma": "descer",
+    "gloss": "to go down · to come down · to get off",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (desço, desça).",
+      "use": "Descer = to go or come down: descer a escada (go down the stairs). Also to get off a bus: vou descer no próximo ponto. Descer can take an object: desceu os degraus = went down the steps.",
+      "ex": [
+        [
+          "Desce daí!",
+          "Get down from there!"
+        ],
+        [
+          "Vou descer no próximo ponto.",
+          "I'll get off at the next stop."
+        ]
+      ]
+    }
+  },
+  "passar#go-over": {
+    "kind": "verb",
+    "lemma": "passar (passar a / para)",
+    "gloss": "to go over (into) · to cross (into)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar a / para + place = to go over into, to move across: passar para a sala ao lado (go into the next room). Passa pra cá! = come over here!",
+      "ex": [
+        [
+          "Passa pra cá, tem lugar.",
+          "Come over here, there's room."
+        ],
+        [
+          "Passamos para a outra sala.",
+          "We went through into the other room."
+        ]
+      ]
+    }
+  },
+  "quintal#yard": {
+    "kind": "word",
+    "lemma": "quintal",
+    "gloss": "back yard · garden (behind a house)",
+    "info": "The yard or garden behind a house, often with fruit trees and washing lines. Plural quintais."
+  },
+  "de-um-lado-para-outro#phrase": {
+    "kind": "phrase",
+    "lemma": "de um lado para outro",
+    "gloss": "up and down · back and forth",
+    "info": "From one side to the other: andar de um lado para outro = to pace up and down. Today often 'de um lado pro outro'."
+  },
+  "estacar#stop-short": {
+    "kind": "verb",
+    "lemma": "estacar",
+    "gloss": "to stop short · to stop dead",
+    "note": "Literary today. In speech: 'parar de repente' or 'travar'.",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (estaquei).",
+      "use": "Estacar = to stop dead, stand still all of a sudden, as a horse does: o cavalo estacou. From estaca (a stake). In speech: parar de repente, travar (to freeze).",
+      "ex": [
+        [
+          "O cavalo estacou diante do muro.",
+          "The horse stopped dead in front of the wall."
+        ],
+        [
+          "Travei na frente de todo mundo.",
+          "I froze in front of everyone. (everyday)"
+        ]
+      ]
+    }
+  },
+  "amparar#steady": {
+    "kind": "verb",
+    "lemma": "amparar",
+    "gloss": "to steady · to support · to hold up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amparar = to hold up, support (a person who might fall), and to protect, help: amparar os pobres. Amparar-se = to steady yourself, lean on something: amparou-se na parede.",
+      "ex": [
+        [
+          "Ela me amparou quando eu tropecei.",
+          "She held me up when I tripped."
+        ],
+        [
+          "Ele se amparou no corrimão.",
+          "He steadied himself on the banister."
+        ]
+      ]
+    }
+  },
+  "discurso#speech": {
+    "kind": "word",
+    "lemma": "discurso",
+    "gloss": "speech · words · discourse",
+    "info": "A speech, or what someone said: o discurso do presidente. Fazer um discurso = to give a speech."
+  },
+  "tijolo#brick": {
+    "kind": "word",
+    "lemma": "tijolo",
+    "gloss": "brick · brick tile",
+    "info": "A brick. In old Rio houses, verandas were often floored with brick tiles."
+  },
+  "pisar#tread": {
+    "kind": "verb",
+    "lemma": "pisar",
+    "gloss": "to tread · to step on",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pisar = to step, tread (on): não pise na grama (keep off the grass). Pisar na bola = to mess up (Brazil, informal: 'step on the ball').",
+      "ex": [
+        [
+          "Desculpa, pisei no seu pé.",
+          "Sorry, I stepped on your foot."
+        ],
+        [
+          "Ele pisou na bola de novo.",
+          "He messed up again."
+        ]
+      ]
+    }
+  },
+  "repisar#tread-again": {
+    "kind": "verb",
+    "lemma": "repisar",
+    "gloss": "to tread again · to go over and over",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Repisar = to tread again, pace over the same ground; also to keep going over a subject: repisar o assunto. Re- = again.",
+      "ex": [
+        [
+          "Pisei e repisei aquele chão.",
+          "I trod that floor over and over."
+        ],
+        [
+          "Não adianta repisar o assunto.",
+          "There's no point going over and over it."
+        ]
+      ]
+    }
+  },
+  "coluna#column": {
+    "kind": "word",
+    "lemma": "coluna",
+    "gloss": "column · pillar",
+    "info": "A pillar; also a newspaper column, and the spine (coluna vertebral)."
+  },
+  "amarelado#yellowed": {
+    "kind": "word",
+    "lemma": "amarelado",
+    "gloss": "yellowed · yellowish",
+    "info": "From amarelo (yellow): gone yellow with age, or a bit yellow. -ado / -ada here = 'gone…, -ish'."
+  },
+  "segundo#as": {
+    "kind": "common",
+    "lemma": "segundo",
+    "gloss": "as · depending on (whether) · according to",
+    "info": "As a link word, segundo = according as, depending on: segundo eu ia ou vinha = as I went or came. Before a noun: according to (segundo ele = according to him). Segundo is also the number 'second'."
+  },
+  "vós#you-all": {
+    "kind": "common",
+    "lemma": "vós",
+    "gloss": "you (plural, old)",
+    "info": "The old plural 'you'. Brazil has dropped it from speech; it is kept in prayers, the Bible and solemn speeches. Today: vocês. Its verb forms end in -is or -stes: passastes = you passed."
+  },
+  "crise#crisis": {
+    "kind": "word",
+    "lemma": "crise",
+    "gloss": "crisis",
+    "info": "Plural crises. Also 'crise de riso' = a fit of laughter, 'crise de choro' = a fit of crying."
+  },
+  "sensação#sensation": {
+    "kind": "word",
+    "lemma": "sensação",
+    "gloss": "sensation · feeling",
+    "info": "A feeling in the body or mind. Fazer sensação = to cause a stir. Plural sensações."
+  },
+  "gozo#joy": {
+    "kind": "word",
+    "lemma": "gozo",
+    "gloss": "joy · delight · pleasure",
+    "info": "A pleasant feeling, enjoyment. Today in Brazil this sense is literary: in everyday speech gozo means sexual climax, and gozação means teasing.",
+    "note": "In Brazil today say 'prazer' or 'alegria' for this: 'a sensação de uma alegria nova'."
+  },
+  "envolver#wrap": {
+    "kind": "verb",
+    "lemma": "envolver",
+    "gloss": "to wrap (up) · to envelop · to involve",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Envolver = to wrap, surround; and to involve: o projeto envolve muita gente. Envolver-se com alguém = to get involved with someone.",
+      "ex": [
+        [
+          "Envolveu o bebê no cobertor.",
+          "She wrapped the baby in the blanket."
+        ],
+        [
+          "Não quero me envolver nisso.",
+          "I don't want to get involved in that."
+        ]
+      ]
+    }
+  },
+  "dispersar#scatter": {
+    "kind": "verb",
+    "lemma": "dispersar",
+    "gloss": "to scatter · to disperse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispersar = to scatter, break up (a crowd, thoughts). Dispersar-se = to lose focus: me disperso fácil (I get distracted easily).",
+      "ex": [
+        [
+          "A polícia dispersou a multidão.",
+          "The police dispersed the crowd."
+        ],
+        [
+          "Me disperso muito fácil.",
+          "I get distracted very easily."
+        ]
+      ]
+    }
+  },
+  "arrepio#shiver": {
+    "kind": "word",
+    "lemma": "arrepio",
+    "gloss": "shiver · goosebumps",
+    "info": "A shiver of cold, fear or emotion. Me deu arrepio = it gave me goosebumps. Very common in speech."
+  },
+  "derramar#pour": {
+    "kind": "verb",
+    "lemma": "derramar",
+    "gloss": "to pour (out) · to spill · to shed",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Derramar = to pour out, spill: derramei café na blusa. Derramar lágrimas = to shed tears. Figuratively: to pour (a feeling) into someone.",
+      "ex": [
+        [
+          "Derramei suco na mesa.",
+          "I spilled juice on the table."
+        ],
+        [
+          "Ela derramou muitas lágrimas.",
+          "She shed many tears."
+        ]
+      ]
+    }
+  },
+  "não-sei-que#phrase": {
+    "kind": "phrase",
+    "lemma": "não sei que",
+    "gloss": "some… or other · a certain",
+    "info": "'I don't know what…' before a noun: não sei que bálsamo = some balm or other, a balm I can't name. As a noun, um não sei quê = a certain something."
+  },
+  "bálsamo#balm": {
+    "kind": "word",
+    "lemma": "bálsamo",
+    "gloss": "balm",
+    "info": "A soothing ointment; figuratively, anything that soothes: suas palavras foram um bálsamo."
+  },
+  "dar-por-si#phrase": {
+    "kind": "phrase",
+    "lemma": "dar por si (dar por mim)",
+    "gloss": "to catch yourself (doing) · to find yourself",
+    "info": "Dar por mim / por si = to suddenly notice what you are doing: dava por mim sorrindo = I caught myself smiling. Today: 'quando vi, eu estava sorrindo' or 'me peguei sorrindo'.",
+    "note": "Today: 'me peguei sorrindo'."
+  },
+  "ar#air": {
+    "kind": "word",
+    "lemma": "ar",
+    "gloss": "air · (an air) a look",
+    "info": "The air we breathe (ao ar livre = in the open air), and the look on someone's face: um ar de riso = a look of laughter, an air of laughing. Ar-condicionado = air conditioning."
+  },
+  "satisfação#satisfaction": {
+    "kind": "word",
+    "lemma": "satisfação",
+    "gloss": "satisfaction · pleasure",
+    "info": "Plural satisfações. 'Muito prazer' or 'É uma satisfação' = pleased to meet you. Dar satisfação = to explain yourself."
+  },
+  "desmentir#belie": {
+    "kind": "verb",
+    "lemma": "desmentir",
+    "gloss": "to belie · to give the lie to · to deny",
+    "verb": {
+      "form": "Irregular in the eu form, like sentir: desminto, desmente, desmentimos, desmentem.",
+      "use": "Desmentir = to show something is false, or to deny it officially: o ministro desmentiu a notícia. From mentir (to lie).",
+      "ex": [
+        [
+          "Ele desmentiu o boato.",
+          "He denied the rumour."
+        ],
+        [
+          "Os fatos desmentem essa versão.",
+          "The facts give the lie to that version."
+        ]
+      ]
+    }
+  },
+  "abominação#abomination": {
+    "kind": "word",
+    "lemma": "abominação",
+    "gloss": "abomination · horror",
+    "info": "Something hateful, especially in religious language."
+  },
+  "pecado#sin": {
+    "kind": "word",
+    "lemma": "pecado",
+    "gloss": "sin",
+    "info": "Pecado mortal = mortal sin. In speech: que pecado! = what a shame!"
+  },
+  "coqueiro#coconut-palm": {
+    "kind": "word",
+    "lemma": "coqueiro",
+    "gloss": "coconut palm",
+    "info": "The tree that gives coco (coconut). A symbol of the Brazilian coast."
+  },
+  "adivinhar#guess": {
+    "kind": "verb",
+    "lemma": "adivinhar",
+    "gloss": "to guess · to divine",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Adivinhar = to guess, work out something not said: adivinha quem chegou! (guess who's here!). Adivinho = fortune-teller.",
+      "ex": [
+        [
+          "Adivinha!",
+          "Guess!"
+        ],
+        [
+          "Como você adivinhou?",
+          "How did you guess?"
+        ]
+      ]
+    }
+  },
+  "cima#top": {
+    "kind": "common",
+    "lemma": "cima",
+    "gloss": "top · (de cima) from above · (em cima) on top",
+    "info": "Used only in phrases: em cima = on top, upstairs; de cima = from above; para cima = upwards; lá em cima = up there. De cima de si = from its own top, from up high."
+  },
+  "menino#boy": {
+    "kind": "word",
+    "lemma": "menino",
+    "gloss": "boy · child",
+    "info": "Menino = boy; menina = girl. Os meninos = the boys, or the children in general."
+  },
+  "adolescente#adolescent": {
+    "kind": "word",
+    "lemma": "adolescente",
+    "gloss": "adolescent · teenager",
+    "info": "The same for a boy or a girl: o / a adolescente. Brazilians joke that teenagers are 'aborrecentes' (aborrecer = to annoy)."
+  },
+  "borboleta#butterfly": {
+    "kind": "word",
+    "lemma": "borboleta",
+    "gloss": "butterfly",
+    "info": "Also the turnstile on a Brazilian bus (a borboleta)."
+  },
+  "cigarra#cicada": {
+    "kind": "word",
+    "lemma": "cigarra",
+    "gloss": "cicada",
+    "info": "The insect whose loud singing marks the hot season in Brazil."
+  },
+  "ensaiar#rehearse": {
+    "kind": "verb",
+    "lemma": "ensaiar",
+    "gloss": "to rehearse · to practise · to try out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ensaiar = to rehearse (a play, a song): a banda ensaia toda sexta. Ensaio = rehearsal, and also a photo shoot (ensaio fotográfico).",
+      "ex": [
+        [
+          "A gente ensaia toda sexta.",
+          "We rehearse every Friday."
+        ],
+        [
+          "Ensaiei o discurso em casa.",
+          "I practised the speech at home."
+        ]
+      ]
+    }
+  },
+  "estio#summer": {
+    "kind": "word",
+    "lemma": "estio",
+    "gloss": "summer (the hot season)",
+    "info": "An old, poetic word for summer. Today: verão.",
+    "note": "Today: 'verão'."
+  },
+  "vivo#living": {
+    "kind": "word",
+    "lemma": "vivo",
+    "gloss": "living · alive · lively · bright",
+    "info": "Alive (está vivo), lively, bright (cores vivas). Ao vivo = live (on TV)."
+  },
+  "com-que-então#phrase": {
+    "kind": "phrase",
+    "lemma": "com que então",
+    "gloss": "so · so then",
+    "info": "Opens a surprised question or conclusion: com que então você casou? = so you got married, did you? Today mostly 'então' alone or 'quer dizer que…'.",
+    "note": "Today: 'Quer dizer que eu amava Capitu…?'"
+  },
+  "cosido-às-saias#phrase": {
+    "kind": "phrase",
+    "lemma": "cosido às saias (de alguém)",
+    "gloss": "tied to (someone's) apron strings · always at (someone's) side",
+    "info": "Literally 'sewn to her skirts': always beside her, never leaving her. Today: 'grudado nela', 'colado nela', 'agarrado à saia dela'.",
+    "note": "Today: 'vivia grudado nela'."
+  },
+  "ocorrer#occur": {
+    "kind": "verb",
+    "lemma": "ocorrer",
+    "gloss": "to occur (to) · to come to mind · to happen",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ocorrer = to happen (formal: o acidente ocorreu às dez). Ocorrer a alguém = to occur to someone, come to mind: não me ocorreu = it didn't occur to me. In speech: acontecer, passar pela cabeça.",
+      "ex": [
+        [
+          "Não me ocorreu perguntar.",
+          "It didn't occur to me to ask."
+        ],
+        [
+          "Isso nem passou pela minha cabeça.",
+          "That didn't even cross my mind. (everyday)"
+        ]
+      ]
+    }
+  },
+  "secreto#secret": {
+    "kind": "word",
+    "lemma": "secreto",
+    "gloss": "secret",
+    "info": "The adjective; the noun is segredo (a secret). Amigo secreto = Secret Santa."
+  },
+  "colégio#school": {
+    "kind": "word",
+    "lemma": "colégio",
+    "gloss": "school (often a private secondary school)",
+    "info": "In Brazil a colégio is a school, especially a private one; in 1899 girls were often sent to a convent school. Not 'college' (= faculdade)."
+  },
+  "travessura#prank": {
+    "kind": "word",
+    "lemma": "travessura",
+    "gloss": "prank · mischief",
+    "info": "Naughty fun, what a travesso (mischievous) child does. Companheiros de travessuras = partners in mischief."
+  },
+  "intimidade#closeness": {
+    "kind": "word",
+    "lemma": "intimidade",
+    "gloss": "closeness · intimacy · familiarity",
+    "info": "A close, familiar relationship. Ter intimidade com alguém = to be close to someone. Na intimidade = in private."
+  },
+  "pouco-a-pouco#phrase": {
+    "kind": "phrase",
+    "lemma": "pouco a pouco",
+    "gloss": "little by little · gradually",
+    "info": "Still common. Also 'aos poucos': aos poucos fui entendendo."
+  },
+  "matéria#subject": {
+    "kind": "word",
+    "lemma": "matéria",
+    "gloss": "subject (matter) · topic",
+    "info": "What something is about; also a school subject (qual a sua matéria favorita?) and a newspaper article (uma matéria no jornal)."
+  },
+  "de-sempre#phrase": {
+    "kind": "phrase",
+    "lemma": "de sempre",
+    "gloss": "as usual · the same as ever",
+    "info": "After a noun: the usual, the same as always: o lugar de sempre = the usual place. 'A de sempre' = the same one as ever."
+  },
+  "mocetão#fine-young-man": {
+    "kind": "word",
+    "lemma": "mocetão",
+    "gloss": "fine young fellow · strapping lad",
+    "info": "A strong, good-looking young man: moço (young man) + -ão (big). Old-fashioned; today: 'um rapagão', 'um gato' (slang: a hunk).",
+    "note": "Today: 'gato' or 'rapagão'."
+  },
+  "recordar#recall": {
+    "kind": "verb",
+    "lemma": "recordar",
+    "gloss": "to recall · to remember",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recordar = to remember, bring back to mind: recordar a infância. A bit literary; in speech: lembrar (de). Recordar é viver = to remember is to live (a saying).",
+      "ex": [
+        [
+          "Recordar é viver.",
+          "To remember is to live. (saying)"
+        ],
+        [
+          "Lembro muito da minha infância.",
+          "I often remember my childhood. (everyday)"
+        ]
+      ]
+    }
+  },
+  "prazer#pleasure": {
+    "kind": "word",
+    "lemma": "prazer",
+    "gloss": "pleasure",
+    "info": "Muito prazer! = pleased to meet you. Com prazer = with pleasure. Plural prazeres."
+  },
+  "os#that-which": {
+    "kind": "common",
+    "lemma": "os",
+    "gloss": "the ones · those",
+    "info": "Before 'que' or 'de', os / as mean 'the ones': os dela = hers (her ones); os que eu tinha = the ones I had."
+  },
+  "desengano#disillusion": {
+    "kind": "word",
+    "lemma": "desengano",
+    "gloss": "disillusion · disappointment",
+    "info": "Losing a hope or a mistaken belief. From desenganar (to undeceive)."
+  },
+  "melancolia#melancholy": {
+    "kind": "word",
+    "lemma": "melancolia",
+    "gloss": "melancholy · sadness",
+    "info": "A quiet, lasting sadness."
+  },
+  "tanto-mais#phrase": {
+    "kind": "phrase",
+    "lemma": "tanto mais",
+    "gloss": "all the more",
+    "info": "Tanto mais… quanto (que)… = all the more… because…: tanto mais de espantar quanto que… = all the more surprising since… Literary; in speech: 'ainda mais porque…'."
+  },
+  "espantar#astonish": {
+    "kind": "verb",
+    "lemma": "espantar",
+    "gloss": "to astonish · to frighten off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Espantar = to astonish, amaze; also to scare away: espantar as moscas. De espantar = astonishing, to be wondered at. Espantar-se = to be amazed.",
+      "ex": [
+        [
+          "Não é de espantar.",
+          "It's not surprising."
+        ],
+        [
+          "O cachorro espantou os pássaros.",
+          "The dog scared the birds away."
+        ]
+      ]
+    }
+  },
+  "quanto#as": {
+    "kind": "common",
+    "lemma": "quanto",
+    "gloss": "as · (quanto que) since",
+    "info": "In comparisons: tanto… quanto = as much… as. After 'tanto mais', quanto (que) gives the reason: all the more… since. On its own, quanto? = how much?"
+  },
+  "admirável#admirable": {
+    "kind": "word",
+    "lemma": "admirável",
+    "gloss": "admirable · wonderful",
+    "info": "Worth admiring. Plural admiráveis."
+  },
+  "maluco#crazy": {
+    "kind": "word",
+    "lemma": "maluco",
+    "gloss": "crazy · mad · silly",
+    "info": "Very common in Brazil, often affectionate: você é maluca! = you're crazy!"
+  },
+  "sonhar#dream": {
+    "kind": "verb",
+    "lemma": "sonhar",
+    "gloss": "to dream",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sonhar com = to dream about (in sleep): sonhei com você. Sonhar em + infinitive = to dream of doing: sonho em morar no Rio.",
+      "ex": [
+        [
+          "Sonhei com você ontem.",
+          "I dreamed about you last night."
+        ],
+        [
+          "Ela sonha em ser médica.",
+          "She dreams of being a doctor."
+        ]
+      ]
+    }
+  },
+  "véspera#day-before": {
+    "kind": "word",
+    "lemma": "véspera",
+    "gloss": "the day (or night) before · eve",
+    "info": "Na véspera = the day before. Véspera de Natal = Christmas Eve. Às vésperas de = on the eve of."
+  },
+  "aventura#adventure": {
+    "kind": "word",
+    "lemma": "aventura",
+    "gloss": "adventure",
+    "info": "Also a short love affair: uma aventura."
+  },
+  "extraordinário#extraordinary": {
+    "kind": "word",
+    "lemma": "extraordinário",
+    "gloss": "extraordinary",
+    "info": "Out of the ordinary. Plural extraordinários."
+  },
+  "corcovado#corcovado": {
+    "kind": "name",
+    "lemma": "Corcovado",
+    "gloss": "Corcovado (mountain in Rio)",
+    "info": "The steep granite peak over Rio de Janeiro. The famous Christ statue on top was built later, in 1931."
+  },
+  "dançar#dance": {
+    "kind": "verb",
+    "lemma": "dançar",
+    "gloss": "to dance",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (dancei, dance).",
+      "use": "Dançar = to dance. In Brazilian slang, dançar also means to lose out, to get caught: ele dançou (he blew it).",
+      "ex": [
+        [
+          "Vamos dançar?",
+          "Shall we dance?"
+        ],
+        [
+          "Se a polícia chegar, a gente dança.",
+          "If the police turn up, we're done for. (slang)"
+        ]
+      ]
+    }
+  },
+  "anjo#angel": {
+    "kind": "word",
+    "lemma": "anjo",
+    "gloss": "angel",
+    "info": "Also a term of endearment: meu anjo = my angel, darling."
+  },
+  "a-fim-de#phrase": {
+    "kind": "phrase",
+    "lemma": "a fim de",
+    "gloss": "in order to · so as to",
+    "info": "A fim de + infinitive = in order to. Formal; in speech: pra. In Brazilian slang 'estar a fim de' means to feel like (tô a fim de sair) or to fancy someone (ele tá a fim de você)."
+  },
+  "unido#close-together": {
+    "kind": "word",
+    "lemma": "unido",
+    "gloss": "close together · united",
+    "info": "Unido = joined, close. Unidinhos = unidos + -inho: snugly close, inseparable. A família é muito unida = the family is very close."
+  },
+  "familiaridade#familiarity": {
+    "kind": "word",
+    "lemma": "familiaridade",
+    "gloss": "familiarity · ease (with someone)",
+    "info": "Being at ease with someone or something: tenho familiaridade com o assunto = I know the subject well."
+  },
+  "simples#simple": {
+    "kind": "word",
+    "lemma": "simples",
+    "gloss": "simple · mere",
+    "info": "The same in the singular and plural. Before a noun it often means 'mere': uma simples repetição = a mere repetition."
+  },
+  "notar#notice": {
+    "kind": "verb",
+    "lemma": "notar",
+    "gloss": "to notice",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Notar = to notice, become aware of: você notou? (did you notice?). Nota-se que… = you can tell that… Very common in speech.",
+      "ex": [
+        [
+          "Você notou que ele cortou o cabelo?",
+          "Did you notice he's cut his hair?"
+        ],
+        [
+          "Nota-se que ela está feliz.",
+          "You can tell she's happy."
+        ]
+      ]
+    }
+  },
+  "diferença#difference": {
+    "kind": "word",
+    "lemma": "diferença",
+    "gloss": "difference",
+    "info": "Fazer diferença = to make a difference. Não faz diferença = it doesn't matter."
+  },
+  "hesitação#hesitation": {
+    "kind": "word",
+    "lemma": "hesitação",
+    "gloss": "hesitation",
+    "info": "From hesitar (to hesitate)."
+  },
+  "fazer#become": {
+    "kind": "verb",
+    "lemma": "fazer (fazer-se)",
+    "gloss": "(fazer-se) to become · to turn (a colour)",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez.",
+      "use": "Fazer-se = to become, to turn into, often with a colour or a role: fez-se vermelha = she turned red. Also 'to pretend to be': fazer-se de bobo = to play dumb (very common).",
+      "ex": [
+        [
+          "Ele se fez de bobo.",
+          "He played dumb."
+        ],
+        [
+          "Ela ficou vermelha.",
+          "She went red. (everyday for a colour)"
+        ]
+      ]
+    }
+  },
+  "cor-de-pitanga#phrase": {
+    "kind": "phrase",
+    "lemma": "cor de pitanga",
+    "gloss": "the colour of a pitanga (bright red)",
+    "info": "The pitanga (Surinam cherry) is a small, ribbed, bright red Brazilian fruit. Fazer-se cor de pitanga = to blush bright red. Today: 'ficar vermelha como um pimentão' (red as a pepper)."
+  },
+  "francamente#frankly": {
+    "kind": "word",
+    "lemma": "francamente",
+    "gloss": "frankly · honestly",
+    "info": "From franco (frank) + -mente. On its own, 'Francamente!' shows annoyance: honestly!"
+  },
+  "confidência#confidence": {
+    "kind": "word",
+    "lemma": "confidência",
+    "gloss": "confidence · secret shared",
+    "info": "Something told in secret: fazer uma confidência = to confide something."
+  },
+  "suspeitar#suspect": {
+    "kind": "verb",
+    "lemma": "suspeitar",
+    "gloss": "to suspect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Suspeitar = to suspect: suspeitar de alguém (to suspect someone), suspeitar algo / que… (to suspect something). In speech also desconfiar.",
+      "ex": [
+        [
+          "A polícia suspeita do vizinho.",
+          "The police suspect the neighbour."
+        ],
+        [
+          "Eu já suspeitava.",
+          "I already suspected it."
+        ]
+      ]
+    }
+  },
+  "descobrir#reveal": {
+    "kind": "verb",
+    "lemma": "descobrir",
+    "gloss": "to reveal · to uncover · to disclose",
+    "verb": {
+      "form": "Irregular in the eu form: descubro, descobre, descobrimos, descobrem; past participle descoberto.",
+      "use": "Descobrir = to uncover, take the cover off (descobrir a panela); in older writing, to reveal, let someone see (não me descobriam nada = they revealed nothing to me). Today its everyday meaning is 'to find out, discover'.",
+      "ex": [
+        [
+          "Descobre a panela pra esfriar.",
+          "Take the lid off the pan so it cools."
+        ],
+        [
+          "Ela não descobriu o segredo a ninguém.",
+          "She revealed the secret to no one. (old)"
+        ]
+      ]
+    }
+  },
+  "sinal#sign": {
+    "kind": "word",
+    "lemma": "sinal",
+    "gloss": "sign · signal",
+    "info": "Plural sinais. Also a traffic light (o sinal fechou), a deposit (dar um sinal) and a mole on the skin."
+  },
+  "meias-palavras#phrase": {
+    "kind": "phrase",
+    "lemma": "meias palavras",
+    "gloss": "hints · half-said things",
+    "info": "Things half said, hinted at. Falar por meias palavras = to speak in hints. A saying: a bom entendedor, meia palavra basta = a word to the wise is enough."
+  },
+  "pergunta#question": {
+    "kind": "word",
+    "lemma": "pergunta",
+    "gloss": "question",
+    "info": "Fazer uma pergunta = to ask a question."
+  },
+  "curioso#curious": {
+    "kind": "word",
+    "lemma": "curioso",
+    "gloss": "curious · inquisitive · odd",
+    "info": "Wanting to know (estou curiosa!), or strange, interesting (que curioso!)."
+  },
+  "resposta#answer": {
+    "kind": "word",
+    "lemma": "resposta",
+    "gloss": "answer · reply",
+    "info": "From responder (to answer)."
+  },
+  "vago#vague": {
+    "kind": "word",
+    "lemma": "vago",
+    "gloss": "vague · (also) vacant, free",
+    "info": "Unclear: uma resposta vaga. Also empty, free: o lugar está vago? = is this seat free?"
+  },
+  "cuidado#care": {
+    "kind": "word",
+    "lemma": "cuidado",
+    "gloss": "care · attention · (pl.) attentions",
+    "info": "Care, attention: os cuidados = the little attentions you give someone. Cuidado! = watch out! Tomar cuidado = to be careful."
+  },
+  "gosto#pleasure": {
+    "kind": "word",
+    "lemma": "gosto",
+    "gloss": "pleasure · liking",
+    "info": "The pleasure of doing something: o gosto de recordar = the pleasure of remembering. Com gosto = gladly. Gosto ou desgosto = pleasure or pain."
+  },
+  "infância#childhood": {
+    "kind": "word",
+    "lemma": "infância",
+    "gloss": "childhood",
+    "info": "Amigo de infância = childhood friend."
+  },
+  "advertir#notice": {
+    "kind": "verb",
+    "lemma": "advertir",
+    "gloss": "to notice · (today) to warn",
+    "note": "Today 'advertir' means to warn. For noticing: 'perceber' or 'notar'.",
+    "verb": {
+      "form": "Irregular in the eu form, like sentir: advirto, adverte, advertimos, advertem.",
+      "use": "Advertir (old) = to notice, become aware. Today advertir = to warn, give a formal warning: o professor advertiu o aluno. Advertência = a warning, a caution.",
+      "ex": [
+        [
+          "Adverti que estava só.",
+          "I noticed I was alone. (old)"
+        ],
+        [
+          "O juiz advertiu o jogador.",
+          "The referee cautioned the player. (today)"
+        ]
+      ]
+    }
+  },
+  "estremecer#tremble": {
+    "kind": "verb",
+    "lemma": "estremecer",
+    "gloss": "to tremble · to shudder · to start",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (estremeço).",
+      "use": "Estremecer = to shake, shudder, jump (with fear or emotion). Also of a relationship, to be shaken: a amizade estremeceu.",
+      "ex": [
+        [
+          "Estremeci quando ouvi meu nome.",
+          "I started when I heard my name."
+        ],
+        [
+          "A casa estremeceu com o trovão.",
+          "The house shook with the thunder."
+        ]
+      ]
+    }
+  },
+  "prestar#pay": {
+    "kind": "verb",
+    "lemma": "prestar",
+    "gloss": "(prestar atenção) to pay (attention) · to be any good",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Prestar atenção = to pay attention: presta atenção! Prestar is also 'to be any good' in Brazil: isso não presta (this is no good), ele não presta (he's a bad lot). Prestar contas = to account for.",
+      "ex": [
+        [
+          "Presta atenção!",
+          "Pay attention!"
+        ],
+        [
+          "Essa faca não presta.",
+          "This knife is useless."
+        ]
+      ]
+    }
+  },
+  "atenção#attention": {
+    "kind": "word",
+    "lemma": "atenção",
+    "gloss": "attention",
+    "info": "Atenção! = look out! Chamar a atenção = to attract attention, or to tell someone off."
+  },
+  "dantes#before": {
+    "kind": "common",
+    "lemma": "dantes",
+    "gloss": "before · formerly",
+    "info": "De + antes joined: in former times, before. Old; survives in 'como dantes' (as before).",
+    "note": "Today: 'antes'."
+  },
+  "crítica#criticism": {
+    "kind": "word",
+    "lemma": "crítica",
+    "gloss": "criticism · review",
+    "info": "Fault-finding, and a review of a book or film."
+  },
+  "intenso#intense": {
+    "kind": "word",
+    "lemma": "intenso",
+    "gloss": "intense · strong",
+    "info": "Strong, powerful. In speech 'intenso' also describes a passionate person: ela é muito intensa."
+  },
+  "somente#only": {
+    "kind": "word",
+    "lemma": "somente",
+    "gloss": "only · merely",
+    "info": "A bit formal; in speech: só, apenas."
+  },
+  "companheiro#companion": {
+    "kind": "word",
+    "lemma": "companheiro",
+    "gloss": "companion · partner · mate",
+    "info": "Someone you share things with; today also a partner (in a couple): meu companheiro."
+  },
+  "daquele#of-that": {
+    "kind": "common",
+    "lemma": "daquele",
+    "gloss": "of that · from that",
+    "info": "De + aquele joined: daquele mês = of that month. Also daquela, daqueles, daquelas."
+  },
+  "intervalo#interval": {
+    "kind": "word",
+    "lemma": "intervalo",
+    "gloss": "interval · break",
+    "info": "A gap in time; the interval at a show; the break at school or work."
+  },
+  "exclusivismo#exclusiveness": {
+    "kind": "word",
+    "lemma": "exclusivismo",
+    "gloss": "exclusiveness · single-mindedness",
+    "info": "Shutting everything else out. Com exclusivismo = to the exclusion of everything else."
+  },
+  "apresentar#present": {
+    "kind": "verb",
+    "lemma": "apresentar",
+    "gloss": "to present · to introduce · to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apresentar = to present, show; and to introduce people: deixa eu te apresentar a Ana. Apresentar-se = to introduce yourself, or to perform.",
+      "ex": [
+        [
+          "Quero te apresentar minha irmã.",
+          "I want to introduce you to my sister."
+        ],
+        [
+          "A banda se apresenta hoje.",
+          "The band is playing today."
+        ]
+      ]
+    }
+  },
+  "perdoar#forgive": {
+    "kind": "verb",
+    "lemma": "perdoar",
+    "gloss": "to forgive",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perdoar = to forgive: perdoar alguém, perdoar algo a alguém. Me perdoa? = will you forgive me? Perdão! = sorry! / pardon?",
+      "ex": [
+        [
+          "Você me perdoa?",
+          "Do you forgive me?"
+        ],
+        [
+          "Perdoei tudo a ele.",
+          "I forgave him everything."
+        ]
+      ]
+    }
+  },
+  "bondade#goodness": {
+    "kind": "word",
+    "lemma": "bondade",
+    "gloss": "goodness · kindness",
+    "info": "From bom (good). Tenha a bondade = please, be so kind (formal)."
+  },
+  "demais#the-rest": {
+    "kind": "common",
+    "lemma": "demais",
+    "gloss": "(os / as demais) the other · the rest",
+    "info": "With os / as before it: the others, the rest: as demais virtudes = the other virtues. On its own after a verb or adjective, demais means 'too much, too': é caro demais. In speech 'demais!' = great, awesome."
+  },
+  "virtude#virtue": {
+    "kind": "word",
+    "lemma": "virtude",
+    "gloss": "virtue",
+    "info": "Em virtude de = because of (formal)."
+  },
+  "desandar#walk-back": {
+    "kind": "verb",
+    "lemma": "desandar",
+    "gloss": "to walk back · to go backwards · (today) to go wrong",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desandar (old) = to walk back, retrace your steps: andar = walk, des- = un-. Today in Brazil it mostly means to go wrong, fall apart: a maionese desandou (the mayonnaise split), a conversa desandou.",
+      "ex": [
+        [
+          "Andou e desandou o mesmo caminho.",
+          "He walked the same path back and forth. (literary)"
+        ],
+        [
+          "O bolo desandou.",
+          "The cake mixture went wrong."
+        ]
+      ]
+    }
+  },
+  "crente#believing": {
+    "kind": "word",
+    "lemma": "crente",
+    "gloss": "believing · (as a noun) believer",
+    "info": "From crer (to believe). Crente de que… = believing that, sure that. In Brazil today 'um crente' is an everyday word for an evangelical Protestant."
+  },
+  "abarcar#embrace": {
+    "kind": "verb",
+    "lemma": "abarcar",
+    "gloss": "to embrace · to take in · to encompass",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (abarquei).",
+      "use": "Abarcar = to put your arms around, to take in, to cover (a whole area or subject): o livro abarca dois séculos.",
+      "ex": [
+        [
+          "O projeto abarca toda a cidade.",
+          "The project covers the whole city."
+        ],
+        [
+          "Não dá pra abarcar tudo.",
+          "You can't take everything on."
+        ]
+      ]
+    }
+  },
+  "palpitar#throb": {
+    "kind": "verb",
+    "lemma": "palpitar",
+    "gloss": "to throb · to beat (the heart) · (Brazil) to give an opinion",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Palpitar = to throb, beat fast (the heart). In Brazil palpitar also means to give your opinion uninvited (dar palpite): ninguém pediu pra você palpitar.",
+      "ex": [
+        [
+          "Meu coração palpitava.",
+          "My heart was pounding."
+        ],
+        [
+          "Ele adora palpitar na vida dos outros.",
+          "He loves giving his opinion on other people's lives."
+        ]
+      ]
+    }
+  },
+  "seiva#sap": {
+    "kind": "word",
+    "lemma": "seiva",
+    "gloss": "sap · life force",
+    "info": "The juice that runs in plants; figuratively, energy, the force of life."
+  },
+  "revelação#revelation": {
+    "kind": "word",
+    "lemma": "revelação",
+    "gloss": "revelation",
+    "info": "Plural revelações. Also a newcomer who impresses: a revelação do ano."
+  },
+  "próprio#self": {
+    "kind": "word",
+    "lemma": "próprio",
+    "gloss": "(after a pronoun) -self · the very · itself",
+    "info": "After a pronoun, próprio stresses it like mesmo: a si próprio = to himself, ela própria = she herself. Before a noun: the very, itself (no próprio quintal = in the yard itself)."
+  },
+  "comparável#comparable": {
+    "kind": "word",
+    "lemma": "comparável",
+    "gloss": "comparable",
+    "info": "Plural comparáveis. Comparável a = comparable to."
+  },
+  "qualquer#any": {
+    "kind": "common",
+    "lemma": "qualquer",
+    "gloss": "any · any… at all",
+    "info": "Plural quaisquer. Qualquer coisa = anything. Qualquer um = anyone. In a negative sentence: no… at all."
+  },
+  "espécie#kind": {
+    "kind": "word",
+    "lemma": "espécie",
+    "gloss": "kind · sort · species",
+    "info": "Da mesma espécie = of the same kind. Uma espécie de = a sort of."
+  },
+  "nunca-mais#phrase": {
+    "kind": "phrase",
+    "lemma": "nunca mais",
+    "gloss": "never again · never since",
+    "info": "Nunca mais = never again, never since then: nunca mais o vi = I never saw him again. Very common: nunca mais faço isso!"
   }
 }
