@@ -596,6 +596,21 @@
     "gloss": "prank · mischief",
     "info": "Naughty fun, what a travesso (mischievous) child does. Companheiros de travessuras = partners in mischief."
   },
+  "trazer#bring": {
+    "key": "trazer#bring",
+    "kind": "verb",
+    "lemma": "trazer",
+    "gloss": "to bring · to carry · to keep (in a state)",
+    "verb": {
+      "form": "Irregular: trago, traz, trazemos, trazem; past trouxe; future trarei; subjunctive traga, trouxesse.",
+      "use": "Trazer = to bring (towards the speaker) or to carry: traz um café! (bring a coffee!). It can also mean to bring about (a chuva trouxe frio) or to keep something in a state: trazer a casa limpa. Levar is the opposite: to take away.",
+      "ex": [
+        ["Traz o guarda-chuva!","Bring the umbrella!"],
+        ["A notícia trouxe alegria.","The news brought joy."],
+        ["Ela traz as unhas sempre feitas.","She always keeps her nails done."]
+      ]
+    }
+  },
   "trazer#wear": {
     "key": "trazer#wear",
     "kind": "verb",

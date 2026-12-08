@@ -350,6 +350,20 @@
       ]
     }
   },
+  "passar#run-hand": {
+    "key": "passar#run-hand",
+    "kind": "verb",
+    "lemma": "passar (passar a mão)",
+    "gloss": "(passar a mão por / em) to run your hand over · through",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar a mão por / em = to run your hand over or through, to stroke: passou a mão no cabelo dela. Passar a mão na cabeça de alguém = to let someone off lightly (Brazil).",
+      "ex": [
+        ["Ela passou a mão no meu cabelo.","She ran her hand through my hair."],
+        ["Não passa a mão na cabeça dele!","Don't let him off the hook!"]
+      ]
+    }
+  },
   "passar#spend": {
     "key": "passar#spend",
     "kind": "verb",
@@ -1026,6 +1040,13 @@
     "lemma": "ponto",
     "gloss": "point · full stop · stop",
     "info": "A point (in an argument); a full stop; a bus stop (ponto de ônibus); a stitch."
+  },
+  "ponto#stitch": {
+    "key": "ponto#stitch",
+    "kind": "word",
+    "lemma": "ponto",
+    "gloss": "stitch",
+    "info": "A stitch in sewing; also a stitch in a wound: levar pontos = to have stitches. Dar uns pontos = to put in a few stitches."
   },
   "pontualmente#punctually": {
     "key": "pontualmente#punctually",

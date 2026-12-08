@@ -141,6 +141,20 @@
       ]
     }
   },
+  "fazer#do": {
+    "key": "fazer#do",
+    "kind": "verb",
+    "lemma": "fazer",
+    "gloss": "to do",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram; participle feito.",
+      "use": "Fazer covers both 'make' and 'do'. As 'do': fazer o mesmo (do the same), fazer o mal (do harm), fazê-lo (do it). O que você está fazendo? = what are you doing?",
+      "ex": [
+        ["O que você vai fazer hoje?","What are you going to do today?"],
+        ["Fiz tudo sozinha.","I did it all on my own."]
+      ]
+    }
+  },
   "fazer#have-done": {
     "key": "fazer#have-done",
     "kind": "verb",
@@ -242,6 +256,13 @@
     "lemma": "feio",
     "gloss": "ugly · rude",
     "info": "Nome feio = a rude name, a swear word. 'Que feio!' = how rude! (to a child)."
+  },
+  "feio#wrong": {
+    "key": "feio#wrong",
+    "kind": "word",
+    "lemma": "feio",
+    "gloss": "(ser feio) wrong · not nice (to do)",
+    "info": "Ser feio + infinitive / que = to be wrong, not the done thing: é feio mentir = it's wrong to lie. Said to children: que feio! = that's not nice!"
   },
   "feiticeiro#enchanting": {
     "key": "feiticeiro#enchanting",

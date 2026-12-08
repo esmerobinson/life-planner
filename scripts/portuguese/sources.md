@@ -149,10 +149,12 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `duraque#duraque` | *Duraque* = "espécie de sarja forte que se empregava sobretudo em calçado de senhora". | Priberam Dicionário, *duraque*. |
 | `taramela#latch` | *Taramela* = "peça de madeira que gira em torno de um prego para fechar portas". | Priberam Dicionário, *taramela* (senses 1–2). |
 | `curar#tend` | *Curar* = "ter atenção ou cuidados com" (= cuidar, tratar). | Priberam Dicionário, *curar* (sense 4). |
-| `gesto#face`, `rumor#noise` † | Old senses *gesto* = face, expression; *rumor* = low noise. | Not checked in a dictionary; meaning from context and older usage. |
+| `gesto#face` | *Gesto*: "Esgar, trejeito"; fig. "Aspecto, aparência"; older sense "Semblante". | Priberam Dicionário, *gesto* (senses 3, 4); Aulete, *gesto* (old entry, "Semblante"). |
+| `rumor#noise` | *Rumor* = "Ruído surdo e confuso"; "Ruído confuso de muitas vozes". | Priberam Dicionário, *rumor*. |
 | `curial#proper` | *Curial* = "da cúria"; fig. "próprio, conveniente, conforme ao uso forense". | Priberam Dicionário, *curial* (senses 1, 3). |
 | `missa-nova#phrase` | *Missa nova* = "a primeira que o padre celebra". | Priberam Dicionário, *missa* (locução *missa nova*). |
-| `face#cheek`, `católico#catholic`, `epístola#epistle` † | *Face* = cheek in older usage; *católico* = universal (Greek *katholikos*); Epistle and Gospel read on opposite sides of the altar in the old Roman rite. | General knowledge; not checked in a dictionary. |
+| `face#cheek` | *Face* = "Cada uma das partes laterais da cara (ex.: face direita; levou uma bofetada e ofereceu a outra face)". | Priberam Dicionário, *face* (sense 1). |
+| `católico#catholic`, `epístola#epistle` † | *Católico* = universal (Greek *katholikos*); Epistle and Gospel read on opposite sides of the altar in the old Roman rite. | General knowledge; not checked in a dictionary. |
 | `jogar-o-siso#phrase` † | *Siso* = "bom senso, prudência, juízo"; no dictionary lists the game. Rules (straight face, first to laugh loses) inferred from the chapter itself. | Aulete and Priberam, *siso* (checked: no game sense); game † Dom Casmurro ch. XV. |
 | `gaturamo#euphonia` | "Designação dada a diversas aves passeriformes … frequentes no Brasil"; syn. *tem-tem*. English "euphonia" and cage-bird use †. | Priberam Dicionário, *gaturamo*. |
 | `abaulado#rounded` | "Que tem forma arredondada … como a tampa de um baú". | Priberam Dicionário, *abaulado*. |

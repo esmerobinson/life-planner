@@ -119,6 +119,14 @@
     "gloss": "calculation · scheme · ulterior motive",
     "info": "Cálculo = a calculation, and a scheming motive: he does things por cálculo (out of calculation). Also maths: calculus, and a (kidney) stone."
   },
+  "cálice#chalice": {
+    "key": "cálice#chalice",
+    "kind": "word",
+    "lemma": "cálice (1899: cálix)",
+    "gloss": "chalice (at mass)",
+    "info": "The cup that holds the wine at mass. The book spells it cálix, an older form; today cálice.",
+    "note": "Today written cálice."
+  },
   "cálice#glass": {
     "key": "cálice#glass",
     "kind": "word",
@@ -863,7 +871,7 @@
     "kind": "word",
     "lemma": "colégio",
     "gloss": "school (often a private secondary school)",
-    "info": "In Brazil a colégio is a school, especially a private one; in 1899 girls were often sent to a convent school. Not 'college' (= faculdade)."
+    "info": "In Brazil a colégio is a school, especially a private one; in the 1800s girls were often sent to a convent school. Not 'college' (= faculdade)."
   },
   "cólera#anger": {
     "key": "cólera#anger",
