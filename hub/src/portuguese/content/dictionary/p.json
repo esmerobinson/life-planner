@@ -865,6 +865,13 @@
     "lemma": "premissa",
     "gloss": "premise"
   },
+  "preparo#preparation": {
+    "key": "preparo#preparation",
+    "kind": "word",
+    "lemma": "preparo",
+    "gloss": "preparation · tuning",
+    "info": "Getting something ready: o preparo das rabecas = the tuning-up of the fiddles. Also training, fitness: preparo físico."
+  },
   "preservar#preserve": {
     "key": "preservar#preserve",
     "kind": "verb",

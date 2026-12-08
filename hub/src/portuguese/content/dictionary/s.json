@@ -371,6 +371,13 @@
     "gloss": "yes · indeed",
     "info": "'Eles, sim' = they indeed, THEY did: sim after a word stresses it."
   },
+  "sinfonia#overture": {
+    "key": "sinfonia#overture",
+    "kind": "word",
+    "lemma": "sinfonia",
+    "gloss": "overture · symphony",
+    "info": "In opera, the sinfonia is the overture, the music played before the curtain rises. Today mostly a symphony."
+  },
   "só#alone": {
     "key": "só#alone",
     "kind": "word",
@@ -433,6 +440,13 @@
     "lemma": "a sorte grande",
     "gloss": "the jackpot · the first prize",
     "info": "The top prize in a lottery. Tirar a sorte grande = to win the jackpot, also figuratively: to be very lucky."
+  },
+  "sossegado#quiet": {
+    "key": "sossegado#quiet",
+    "kind": "word",
+    "lemma": "sossegado",
+    "gloss": "quiet · peaceful · calm",
+    "info": "Peaceful, undisturbed. Fica sossegado! = don't worry, relax!"
   },
   "sozinho#alone": {
     "key": "sozinho#alone",

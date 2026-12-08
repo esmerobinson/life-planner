@@ -82,6 +82,13 @@
     "lemma": "eles / elas",
     "gloss": "they · them"
   },
+  "em-cena#phrase": {
+    "key": "em-cena#phrase",
+    "kind": "phrase",
+    "lemma": "em cena",
+    "gloss": "on stage",
+    "info": "Entrar em cena = to come on stage, to enter the scene; also figuratively, to appear and take part."
+  },
   "em-cima-de#phrase": {
     "key": "em-cima-de#phrase",
     "kind": "phrase",
@@ -112,6 +119,14 @@
     "gloss": "whispering secrets",
     "info": "Segredo = secret; -inho makes it small and cosy: little secrets, whispering together.",
     "note": "Today: 'cheios de segredinhos' or 'de cochicho' (whispering)."
+  },
+  "em-tal-maneira#phrase": {
+    "key": "em-tal-maneira#phrase",
+    "kind": "phrase",
+    "lemma": "em tal maneira (que)",
+    "gloss": "in such a way (that)",
+    "info": "In such a way that, so much that.",
+    "note": "Today: 'de tal maneira que' or 'de um jeito que'."
   },
   "em-todo-caso#phrase": {
     "key": "em-todo-caso#phrase",

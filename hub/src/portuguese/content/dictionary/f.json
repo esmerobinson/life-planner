@@ -399,6 +399,13 @@
     "info": "Written freqüência in the book (1899 spelling). 'Com frequência' = often.",
     "note": "Spelled 'frequência' since 2009 (no ¨)."
   },
+  "fresco#cool": {
+    "key": "fresco#cool",
+    "kind": "word",
+    "lemma": "fresco",
+    "gloss": "cool · fresh",
+    "info": "Cool (weather), fresh (food). In Brazilian slang 'fresco' also means fussy, finicky: deixa de ser fresco! (stop being so fussy!)."
+  },
   "frio#cold": {
     "key": "frio#cold",
     "kind": "word",

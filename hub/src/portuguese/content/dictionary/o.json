@@ -153,6 +153,13 @@
     "lemma": "onde",
     "gloss": "where"
   },
+  "ópera#opera": {
+    "key": "ópera#opera",
+    "kind": "word",
+    "lemma": "ópera",
+    "gloss": "opera",
+    "info": "An opera, or an opera house."
+  },
   "opinar#give-opinion": {
     "key": "opinar#give-opinion",
     "kind": "verb",

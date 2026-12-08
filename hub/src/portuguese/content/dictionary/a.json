@@ -276,6 +276,20 @@
       ]
     }
   },
+  "acender#light": {
+    "key": "acender#light",
+    "kind": "verb",
+    "lemma": "acender",
+    "gloss": "to light · to switch on",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Acender = to light (a fire, a candle) or switch on (a light): acende a luz! The opposite is apagar.",
+      "ex": [
+        ["Acende a luz, por favor.","Switch the light on, please."],
+        ["Acendeu uma vela.","She lit a candle."]
+      ]
+    }
+  },
   "acertado#right": {
     "key": "acertado#right",
     "kind": "word",
@@ -1060,6 +1074,13 @@
         ["Fui aprovada no exame!","I passed the exam!"]
       ]
     }
+  },
+  "àquela#to-that": {
+    "key": "àquela#to-that",
+    "kind": "common",
+    "lemma": "àquela (= a + aquela)",
+    "gloss": "to that (f.)",
+    "info": "The preposition a + aquela (that) joined; the grave accent (`) marks the join. Also àquele, àqueles, àquilo."
   },
   "aquele#that": {
     "key": "aquele#that",

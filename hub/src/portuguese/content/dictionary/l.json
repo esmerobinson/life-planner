@@ -314,5 +314,12 @@
         ["Ele luta judô.","He does judo."]
       ]
     }
+  },
+  "luz#light": {
+    "key": "luz#light",
+    "kind": "word",
+    "lemma": "luz",
+    "gloss": "light · lamp",
+    "info": "Light; plural luzes. Dar à luz = to give birth. In Brazil 'a luz' also means the electricity: acabou a luz (there's a power cut)."
   }
 }
