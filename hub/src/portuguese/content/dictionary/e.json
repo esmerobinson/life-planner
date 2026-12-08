@@ -254,6 +254,13 @@
     "gloss": "instead of",
     "info": "Instead of: em vez da parede = instead of the wall. Em vez de + infinitive = instead of doing. Also 'ao invés de'."
   },
+  "em-voz-alta#phrase": {
+    "key": "em-voz-alta#phrase",
+    "kind": "phrase",
+    "lemma": "em voz alta",
+    "gloss": "out loud · aloud",
+    "info": "Aloud: ler em voz alta = to read aloud. Em voz baixa = quietly, under your breath."
+  },
   "em#in": {
     "key": "em#in",
     "kind": "common",

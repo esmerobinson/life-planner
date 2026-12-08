@@ -53,6 +53,13 @@
       ]
     }
   },
+  "jeitoso#handy": {
+    "key": "jeitoso#handy",
+    "kind": "word",
+    "lemma": "jeitoso",
+    "gloss": "handy · deft · tactful",
+    "info": "Good at handling things and people, from jeito (knack, way). Very Brazilian: dar um jeito = to find a way round, sort something out."
+  },
   "jó#job": {
     "key": "jó#job",
     "kind": "name",

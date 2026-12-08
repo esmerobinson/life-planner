@@ -217,6 +217,13 @@
     "lemma": "bem",
     "gloss": "well"
   },
+  "benévolo#kindly": {
+    "key": "benévolo#kindly",
+    "kind": "word",
+    "lemma": "benévolo",
+    "gloss": "kindly · benevolent · well-meaning",
+    "info": "Kind, well-disposed. Formal; speech: gentil, simpático."
+  },
   "bengalão#big-cane": {
     "key": "bengalão#big-cane",
     "kind": "word",

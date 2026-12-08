@@ -20489,5 +20489,226 @@
     "lemma": "em vez de",
     "gloss": "instead of",
     "info": "Instead of: em vez da parede = instead of the wall. Em vez de + infinitive = instead of doing. Also 'ao invés de'."
+  },
+  "formular#frame": {
+    "kind": "verb",
+    "lemma": "formular",
+    "gloss": "to frame · to word · to formulate",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Formular = to put into words, frame (formular uma pergunta, um pedido), or to work out (formular um plano). A bit formal; speech: montar, pensar em como dizer.",
+      "ex": [
+        [
+          "Formule a pergunta com calma.",
+          "Word the question calmly."
+        ],
+        [
+          "Ela formulou um plano.",
+          "She worked out a plan."
+        ]
+      ]
+    }
+  },
+  "pedido#request": {
+    "kind": "word",
+    "lemma": "pedido",
+    "gloss": "request · order",
+    "info": "A request; in a shop or restaurant, an order: fazer o pedido. Pedido de casamento = a marriage proposal. From pedir."
+  },
+  "benévolo#kindly": {
+    "kind": "word",
+    "lemma": "benévolo",
+    "gloss": "kindly · benevolent · well-meaning",
+    "info": "Kind, well-disposed. Formal; speech: gentil, simpático."
+  },
+  "em-voz-alta#phrase": {
+    "kind": "phrase",
+    "lemma": "em voz alta",
+    "gloss": "out loud · aloud",
+    "info": "Aloud: ler em voz alta = to read aloud. Em voz baixa = quietly, under your breath."
+  },
+  "adequado#suitable": {
+    "kind": "word",
+    "lemma": "adequado",
+    "gloss": "suitable · appropriate · right",
+    "info": "Fit for the purpose or the occasion: roupa adequada. Inadequado = unsuitable."
+  },
+  "recomendação#instruction": {
+    "kind": "word",
+    "lemma": "recomendação",
+    "gloss": "instruction · piece of advice · recommendation",
+    "info": "Advice on how to do something; a recommendation. Carta de recomendação = a reference letter. Plural recomendações."
+  },
+  "precisar#need": {
+    "kind": "verb",
+    "lemma": "precisar",
+    "gloss": "to need",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Precisar + infinitive = to need to: preciso ir. Precisar de + noun = to need something: preciso de ajuda. Não precisa! = there's no need!",
+      "ex": [
+        [
+          "Preciso falar com você.",
+          "I need to talk to you."
+        ],
+        [
+          "Você precisa de alguma coisa?",
+          "Do you need anything?"
+        ]
+      ]
+    }
+  },
+  "sem-falta#phrase": {
+    "kind": "phrase",
+    "lemma": "sem falta",
+    "gloss": "without fail",
+    "info": "Without fail, for sure: amanhã, sem falta! Still everyday."
+  },
+  "lentamente#slowly": {
+    "kind": "word",
+    "lemma": "lentamente",
+    "gloss": "slowly",
+    "info": "Lento + -mente (= -ly). Speech: devagar."
+  },
+  "sublinhar#underline": {
+    "kind": "verb",
+    "lemma": "sublinhar",
+    "gloss": "to underline · to stress",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sublinhar = to underline (on paper) and to emphasise: ela sublinhou a importância do tema.",
+      "ex": [
+        [
+          "Sublinhe as palavras novas.",
+          "Underline the new words."
+        ],
+        [
+          "O professor sublinhou esse ponto.",
+          "The teacher stressed that point."
+        ]
+      ]
+    }
+  },
+  "ríspido#curt": {
+    "kind": "word",
+    "lemma": "ríspido",
+    "gloss": "curt · harsh · brusque",
+    "info": "Rough and abrupt in manner or tone. Rispidez = harshness."
+  },
+  "maduro#mature": {
+    "kind": "word",
+    "lemma": "maduro",
+    "gloss": "mature · grown-up · ripe",
+    "info": "Grown-up, mature; of fruit, ripe: banana madura. Homem maduro = a grown man, a man of mature years."
+  },
+  "ofender#offend": {
+    "kind": "verb",
+    "lemma": "ofender",
+    "gloss": "to offend · to hurt",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ofender = to offend, insult. Ofender-se = to take offence: ela se ofendeu. Não quis ofender = I didn't mean to offend.",
+      "ex": [
+        [
+          "Desculpa, não quis te ofender.",
+          "Sorry, I didn't mean to offend you."
+        ],
+        [
+          "Ele se ofende à toa.",
+          "He takes offence at nothing."
+        ]
+      ]
+    }
+  },
+  "prova#proof": {
+    "kind": "word",
+    "lemma": "prova",
+    "gloss": "proof · evidence · test",
+    "info": "Proof, evidence: a prova é que… = the proof is that… Also an exam (fazer prova) and a fitting or tasting: à prova d'água = waterproof."
+  },
+  "súplice#pleading": {
+    "kind": "word",
+    "lemma": "súplice",
+    "gloss": "pleading · imploring · begging",
+    "info": "Begging humbly, as in a prayer. Literary. From the same root as suplicar (to plead)."
+  },
+  "carregar#lay-on": {
+    "kind": "verb",
+    "lemma": "carregar",
+    "gloss": "to lay it on (thick) · to load · to carry",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (carreguei).",
+      "use": "Carregar = to carry, load: carregar as malas; to charge (a phone): carregar o celular. Carregar (em / no) = to overdo, lay it on: carregar no sal (put in too much salt), carregar no sotaque (lay on the accent).",
+      "ex": [
+        [
+          "Não carrega no sal!",
+          "Don't overdo the salt!"
+        ],
+        [
+          "Preciso carregar o celular.",
+          "I need to charge my phone."
+        ],
+        [
+          "Ele carregou as malas.",
+          "He carried the suitcases."
+        ]
+      ]
+    }
+  },
+  "adoçar#sweeten": {
+    "kind": "verb",
+    "lemma": "adoçar",
+    "gloss": "to sweeten · to soften",
+    "verb": {
+      "form": "Regular -ar verb; ç before a / o, c before e (adocei).",
+      "use": "Adoçar = to sweeten (adoçar o café) and to soften (words, a tone). From doce (sweet). Adoçante = sweetener.",
+      "ex": [
+        [
+          "Você adoça o café?",
+          "Do you take sugar in your coffee?"
+        ],
+        [
+          "Ela tentou adoçar a notícia.",
+          "She tried to soften the news."
+        ]
+      ]
+    }
+  },
+  "meio-termo#happy-medium": {
+    "kind": "word",
+    "lemma": "meio-termo",
+    "gloss": "happy medium · middle way",
+    "info": "A middle point between two extremes, a compromise: achar um meio-termo. Still everyday. Plural meios-termos."
+  },
+  "jeitoso#handy": {
+    "kind": "word",
+    "lemma": "jeitoso",
+    "gloss": "handy · deft · tactful",
+    "info": "Good at handling things and people, from jeito (knack, way). Very Brazilian: dar um jeito = to find a way round, sort something out."
+  },
+  "desfazer#undo": {
+    "kind": "verb",
+    "lemma": "desfazer",
+    "gloss": "to undo · to unmake · to cancel",
+    "verb": {
+      "form": "Irregular like fazer: desfaço, desfaz; past desfiz, desfez; participle desfeito.",
+      "use": "Desfazer = to undo: desfazer a mala (unpack), desfazer um nó (untie a knot), desfazer um plano. Desfazer-se de = to get rid of. Desfazer o namoro = to break up.",
+      "ex": [
+        [
+          "Ainda não desfiz a mala.",
+          "I haven't unpacked yet."
+        ],
+        [
+          "Ela se desfez dos móveis velhos.",
+          "She got rid of the old furniture."
+        ]
+      ]
+    }
+  },
+  "plano#plan": {
+    "kind": "word",
+    "lemma": "plano",
+    "gloss": "plan · scheme",
+    "info": "A plan: fazer planos. Plano de saúde = health plan (private health insurance in Brazil). As an adjective: flat."
   }
 }

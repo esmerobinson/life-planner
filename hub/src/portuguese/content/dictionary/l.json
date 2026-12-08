@@ -224,6 +224,13 @@
       "left": "'Não me lembra' survives in Portugal and in very formal writing. In Brazil it sounds 1800s."
     }
   },
+  "lentamente#slowly": {
+    "key": "lentamente#slowly",
+    "kind": "word",
+    "lemma": "lentamente",
+    "gloss": "slowly",
+    "info": "Lento + -mente (= -ly). Speech: devagar."
+  },
   "lento#slow": {
     "key": "lento#slow",
     "kind": "word",

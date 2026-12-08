@@ -375,6 +375,21 @@
     "gloss": "bigot · over-devout churchgoer",
     "info": "Someone who is excessively devout and always at church (= beato). Still used in Brazil, mostly with scorn: ela é muito carola."
   },
+  "carregar#lay-on": {
+    "key": "carregar#lay-on",
+    "kind": "verb",
+    "lemma": "carregar",
+    "gloss": "to lay it on (thick) · to load · to carry",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (carreguei).",
+      "use": "Carregar = to carry, load: carregar as malas; to charge (a phone): carregar o celular. Carregar (em / no) = to overdo, lay it on: carregar no sal (put in too much salt), carregar no sotaque (lay on the accent).",
+      "ex": [
+        ["Não carrega no sal!","Don't overdo the salt!"],
+        ["Preciso carregar o celular.","I need to charge my phone."],
+        ["Ele carregou as malas.","He carried the suitcases."]
+      ]
+    }
+  },
   "casa-de-sapé#phrase": {
     "key": "casa-de-sapé#phrase",
     "kind": "phrase",

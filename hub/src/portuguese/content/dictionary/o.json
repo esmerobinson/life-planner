@@ -139,6 +139,20 @@
       ]
     }
   },
+  "ofender#offend": {
+    "key": "ofender#offend",
+    "kind": "verb",
+    "lemma": "ofender",
+    "gloss": "to offend · to hurt",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ofender = to offend, insult. Ofender-se = to take offence: ela se ofendeu. Não quis ofender = I didn't mean to offend.",
+      "ex": [
+        ["Desculpa, não quis te ofender.","Sorry, I didn't mean to offend you."],
+        ["Ele se ofende à toa.","He takes offence at nothing."]
+      ]
+    }
+  },
   "oferecer#offer": {
     "key": "oferecer#offer",
     "kind": "verb",

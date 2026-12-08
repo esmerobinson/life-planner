@@ -695,6 +695,13 @@
       ]
     }
   },
+  "adequado#suitable": {
+    "key": "adequado#suitable",
+    "kind": "word",
+    "lemma": "adequado",
+    "gloss": "suitable · appropriate · right",
+    "info": "Fit for the purpose or the occasion: roupa adequada. Inadequado = unsuitable."
+  },
   "adereço#jewellery-set": {
     "key": "adereço#jewellery-set",
     "kind": "word",
@@ -797,6 +804,20 @@
       "ex": [
         ["Admito que errei.","I admit I was wrong."],
         ["Não admito isso na minha casa!","I won't put up with that in my house!"]
+      ]
+    }
+  },
+  "adoçar#sweeten": {
+    "key": "adoçar#sweeten",
+    "kind": "verb",
+    "lemma": "adoçar",
+    "gloss": "to sweeten · to soften",
+    "verb": {
+      "form": "Regular -ar verb; ç before a / o, c before e (adocei).",
+      "use": "Adoçar = to sweeten (adoçar o café) and to soften (words, a tone). From doce (sweet). Adoçante = sweetener.",
+      "ex": [
+        ["Você adoça o café?","Do you take sugar in your coffee?"],
+        ["Ela tentou adoçar a notícia.","She tried to soften the news."]
       ]
     }
   },
