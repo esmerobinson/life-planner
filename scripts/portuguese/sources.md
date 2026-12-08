@@ -155,7 +155,7 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `missa-nova#phrase` | *Missa nova* = "a primeira que o padre celebra". | Priberam Dicionário, *missa* (locução *missa nova*). |
 | `face#cheek` | *Face* = "Cada uma das partes laterais da cara (ex.: face direita; levou uma bofetada e ofereceu a outra face)". | Priberam Dicionário, *face* (sense 1). |
 | `católico#catholic`, `epístola#epistle` † | *Católico* = universal (Greek *katholikos*); Epistle and Gospel read on opposite sides of the altar in the old Roman rite. | General knowledge; not checked in a dictionary. |
-| `jogar-o-siso#phrase` † | *Siso* = "bom senso, prudência, juízo"; no dictionary lists the game. Rules (straight face, first to laugh loses) inferred from the chapter itself. | Aulete and Priberam, *siso* (checked: no game sense); game † Dom Casmurro ch. XV. |
+| `jogar-o-siso#phrase` † | *Siso* = "bom senso, prudência, juízo"; no dictionary lists the game. Rules (straight face, first to laugh loses) inferred from the chapter itself. Modern equivalent 'brincar de sério' / 'jogo do sério' †: current Brazilian usage, not checked in a dictionary. | Aulete and Priberam, *siso* (checked: no game sense); game † Dom Casmurro ch. XV. |
 | `gaturamo#euphonia` | "Designação dada a diversas aves passeriformes … frequentes no Brasil"; syn. *tem-tem*. English "euphonia" and cage-bird use †. | Priberam Dicionário, *gaturamo*. |
 | `abaulado#rounded` | "Que tem forma arredondada … como a tampa de um baú". | Priberam Dicionário, *abaulado*. |
 | `sabugueiro#elder` | "Arbusto da família das caprifoliáceas." | Priberam Dicionário, *sabugueiro*. |
