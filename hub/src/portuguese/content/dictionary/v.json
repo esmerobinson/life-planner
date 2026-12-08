@@ -23,6 +23,21 @@
     "gloss": "fine · so be it",
     "info": "A form of ir (go), used alone to let something pass: 'that would be fine, never mind'. The same idea as 'vá lá'."
   },
+  "vagar#slowness": {
+    "key": "vagar#slowness",
+    "kind": "word",
+    "lemma": "vagar",
+    "gloss": "slowness · leisure",
+    "info": "A noun here: unhurried slowness. Com vagar = slowly, at leisure.",
+    "note": "Literary. Today: 'lentidão', or 'com calma'."
+  },
+  "vagaroso#slow": {
+    "key": "vagaroso#slow",
+    "kind": "word",
+    "lemma": "vagaroso",
+    "gloss": "slow · unhurried",
+    "note": "Today in speech: 'devagar' (slowly) or 'lento'."
+  },
   "varanda#veranda": {
     "key": "varanda#veranda",
     "kind": "word",
@@ -90,6 +105,13 @@
     "lemma": "verso",
     "gloss": "line of poetry · (os versos) poems",
     "info": "Versos = verses, poetry. Also 'o verso' = the back of a page."
+  },
+  "veste#garment": {
+    "key": "veste#garment",
+    "kind": "word",
+    "lemma": "veste",
+    "gloss": "garment · clothing",
+    "info": "Formal or literary. Everyday: roupa."
   },
   "vexar#embarrass": {
     "key": "vexar#embarrass",

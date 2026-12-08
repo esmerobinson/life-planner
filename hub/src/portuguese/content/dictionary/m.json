@@ -5,6 +5,12 @@
     "lemma": "mãe",
     "gloss": "mother"
   },
+  "magro#thin": {
+    "key": "magro#thin",
+    "kind": "word",
+    "lemma": "magro",
+    "gloss": "thin · slim"
+  },
   "maior#greater": {
     "key": "maior#greater",
     "kind": "word",
@@ -241,6 +247,13 @@
     "gloss": "youth",
     "note": "Old-fashioned today; Brazilians say 'juventude'. It comes from moço / moça (young man, young woman)."
   },
+  "moda#fashion": {
+    "key": "moda#fashion",
+    "kind": "word",
+    "lemma": "moda",
+    "gloss": "fashion",
+    "info": "Era moda = it was the fashion. Estar na moda = to be in fashion."
+  },
   "modesto#modest": {
     "key": "modesto#modest",
     "kind": "word",
@@ -273,6 +286,12 @@
     "kind": "word",
     "lemma": "monotonia",
     "gloss": "monotony"
+  },
+  "monumental#monumental": {
+    "key": "monumental#monumental",
+    "kind": "word",
+    "lemma": "monumental",
+    "gloss": "monumental · grand"
   },
   "morar#live": {
     "key": "morar#live",
@@ -314,6 +333,13 @@
     "lemma": "muito (adverb)",
     "gloss": "very · a lot",
     "info": "Before an adjective or after a verb it never changes: muito bonitos (very pretty), estudou muito (he studied a lot)."
+  },
+  "mundo#world": {
+    "key": "mundo#world",
+    "kind": "word",
+    "lemma": "mundo",
+    "gloss": "world",
+    "info": "Todo o mundo = the whole world. 'Todo mundo' (no 'o') = everybody."
   },
   "murmurar#murmur": {
     "key": "murmurar#murmur",

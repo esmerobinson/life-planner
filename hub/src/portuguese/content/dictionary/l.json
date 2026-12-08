@@ -110,6 +110,12 @@
       ]
     }
   },
+  "leve#light": {
+    "key": "leve#light",
+    "kind": "word",
+    "lemma": "leve",
+    "gloss": "light (not heavy)"
+  },
   "lhe#to-him": {
     "key": "lhe#to-him",
     "kind": "common",

@@ -95,6 +95,12 @@
     "gloss": "lovely · beautiful · fine",
     "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
   },
+  "branco#white": {
+    "key": "branco#white",
+    "kind": "word",
+    "lemma": "branco",
+    "gloss": "white"
+  },
   "brasil#brazil": {
     "key": "brasil#brazil",
     "kind": "name",

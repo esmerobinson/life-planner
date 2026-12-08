@@ -12,6 +12,14 @@
     "gloss": "nothing · anything",
     "info": "With não it means 'anything': nunca vi nada = I've never seen anything. De nada = you're welcome."
   },
+  "não-as-havendo#phrase": {
+    "key": "não-as-havendo#phrase",
+    "kind": "phrase",
+    "lemma": "não as havendo",
+    "gloss": "when there are none",
+    "info": "Havendo = gerúndio of haver (there being); as = them (the ideas). 'There being none of them': when he had no ideas.",
+    "note": "Today: 'quando não tinha ideias'."
+  },
   "não#not": {
     "key": "não#not",
     "kind": "common",
@@ -56,6 +64,13 @@
     "lemma": "nela = em + ela",
     "gloss": "in her · in it (f.)"
   },
+  "nele#on-him": {
+    "key": "nele#on-him",
+    "kind": "common",
+    "lemma": "nele = em + ele",
+    "gloss": "in him · on him · in it",
+    "info": "Parecia nele = it looked, on him, like… Also nela (em + ela)."
+  },
   "nem-por-isso#phrase": {
     "key": "nem-por-isso#phrase",
     "kind": "phrase",
@@ -83,6 +98,13 @@
     "lemma": "Nero",
     "gloss": "Nero",
     "info": "Roman emperor."
+  },
+  "neste#in-this": {
+    "key": "neste#in-this",
+    "kind": "common",
+    "lemma": "neste = em + este",
+    "gloss": "in this · on this",
+    "info": "Neste mundo = in this world. Also nesta, nestes, nestas."
   },
   "ninguém#nobody": {
     "key": "ninguém#nobody",

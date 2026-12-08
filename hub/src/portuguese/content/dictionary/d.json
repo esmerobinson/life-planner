@@ -186,6 +186,20 @@
       ]
     }
   },
+  "deduzir#deduce": {
+    "key": "deduzir#deduce",
+    "kind": "verb",
+    "lemma": "deduzir",
+    "gloss": "to deduce · to work out",
+    "verb": {
+      "form": "Irregular in the 3rd person: deduzo, deduz, deduzimos, deduzem.",
+      "use": "Deduzir = to deduce, infer, and (money) to deduct. Deduzido = deduced, worked out step by step.",
+      "ex": [
+        ["Deduzi que ele não vinha.","I worked out that he wasn't coming."],
+        ["Pode deduzir do imposto.","You can deduct it from your tax."]
+      ]
+    }
+  },
   "defender#defend": {
     "key": "defender#defend",
     "kind": "verb",
@@ -443,6 +457,13 @@
         ["Diga-me uma coisa.","Tell me something (formal / old)."]
       ]
     }
+  },
+  "do-costume#phrase": {
+    "key": "do-costume#phrase",
+    "kind": "phrase",
+    "lemma": "do costume",
+    "gloss": "usual · his usual",
+    "info": "O passo do costume = his usual walk. Costume = habit, custom. Como de costume = as usual (still common)."
   },
   "do#of-the": {
     "key": "do#of-the",

@@ -208,6 +208,21 @@
       ]
     }
   },
+  "servir#serve": {
+    "key": "servir#serve",
+    "kind": "verb",
+    "lemma": "servir",
+    "gloss": "to serve · to be used (for)",
+    "verb": {
+      "form": "Irregular in the eu form: sirvo, serve, servimos, servem.",
+      "use": "Servir = to serve (food, a person, a cause). Servir para / a + infinitive = to be useful for: isso serve para quê? (what's this for?). Não serve = it's no good, it doesn't fit.",
+      "ex": [
+        ["Isso serve pra quê?","What's this for?"],
+        ["Essa calça não me serve mais.","These trousers don't fit me any more."],
+        ["Pode servir o jantar.","You can serve dinner."]
+      ]
+    }
+  },
   "seu#his": {
     "key": "seu#his",
     "kind": "common",
@@ -227,6 +242,13 @@
     "kind": "word",
     "lemma": "silêncio",
     "gloss": "silence"
+  },
+  "silogismo#syllogism": {
+    "key": "silogismo#syllogism",
+    "kind": "word",
+    "lemma": "silogismo",
+    "gloss": "syllogism",
+    "info": "A piece of logic in three steps: a premise, another premise, a conclusion. The joke: even José Dias's walk is a step-by-step argument."
   },
   "sim#yes": {
     "key": "sim#yes",
@@ -271,5 +293,12 @@
         ["O que aconteceu?","What happened? (everyday)"]
       ]
     }
+  },
+  "superlativo#superlative": {
+    "key": "superlativo#superlative",
+    "kind": "word",
+    "lemma": "superlativo",
+    "gloss": "superlative",
+    "info": "A word for the highest degree: gravíssimo (extremely serious), amaríssimo (most bitter)."
   }
 }

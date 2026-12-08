@@ -145,6 +145,20 @@
     "gloss": "Engenho Novo (a neighbourhood)",
     "info": "A neighbourhood in Rio's North Zone. 'Engenho' = sugar mill: the area grew up around one."
   },
+  "engomar#starch": {
+    "key": "engomar#starch",
+    "kind": "verb",
+    "lemma": "engomar",
+    "gloss": "to starch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Engomar = to starch (and iron) clothes. Engomado = starched, stiff. Today in Brazil people mostly just 'passar' (iron) clothes.",
+      "ex": [
+        ["Ela engomava as camisas.","She used to starch the shirts."],
+        ["Preciso passar essa camisa.","I need to iron this shirt."]
+      ]
+    }
+  },
   "então#then": {
     "key": "então#then",
     "kind": "common",
@@ -333,6 +347,20 @@
     "lemma": "este / esta",
     "gloss": "this",
     "info": "Este, esta, estes, estas = this, these (near me). Isto = this (thing). In speech Brazilians mostly use esse / essa for 'this' too."
+  },
+  "esticar#stretch": {
+    "key": "esticar#stretch",
+    "kind": "verb",
+    "lemma": "esticar",
+    "gloss": "to stretch · to pull tight",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (estiquei).",
+      "use": "Esticar = to stretch, pull taut. Esticado = taut, stretched. Esticar as pernas = to stretch your legs. Slang: 'esticar' = to go on somewhere after a party.",
+      "ex": [
+        ["Estica o lençol.","Pull the sheet tight."],
+        ["Vamos esticar num bar?","Shall we carry on at a bar? (slang)"]
+      ]
+    }
   },
   "estima#esteem": {
     "key": "estima#esteem",
