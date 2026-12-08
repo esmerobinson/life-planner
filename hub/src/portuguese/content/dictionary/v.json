@@ -1,0 +1,73 @@
+{
+  "vivo#i-live": {
+    "key": "vivo#i-live",
+    "kind": "verb",
+    "lemma": "viver",
+    "gloss": "I live",
+    "verb": {
+      "form": "presente · eu. Viver = to live (be alive, live a life); morar = to live somewhere.",
+      "use": "Viver = to live (be alive, live a life, live somewhere in a broad sense). Morar = to live at an address. Both appear in this paragraph: 'vivo só' and 'a casa em que moro'.",
+      "ex": [["Vivo bem.","I live well."],["Ela vive viajando.","She's always travelling (lit. lives travelling)."]]
+    }
+  },
+  "vexa#embarrasses": {
+    "key": "vexa#embarrasses",
+    "kind": "verb",
+    "lemma": "vexar",
+    "gloss": "embarrasses",
+    "note": "Rare today. People say 'me dá vergonha' or 'tenho vergonha de…'.",
+    "verb": {
+      "form": "presente · ele. 'me vexa' = it embarrasses me.",
+      "use": "Vexar = to embarrass, shame. Survives mostly in 'vexame' (an embarrassing scene): que vexame!",
+      "ex": [
+        ["Que vexame!","How embarrassing!"],
+        ["Me dá vergonha falar disso.","It embarrasses me to talk about it (modern)."]
+      ]
+    },
+    "modern": {
+      "line": "…um desejo tão particular que tenho vergonha de colocar isso no papel. (or: …que me dá vergonha contar.)",
+      "how": "Today you use the noun vergonha (embarrassment, shame) in fixed patterns: ter vergonha de + verb/noun = to be embarrassed to / ashamed of. Me dá vergonha + verb = it embarrasses me to… (lit. 'it gives me shame'). Ficar com vergonha = to get embarrassed. Que vergonha! = how embarrassing! / shame on you! The verb envergonhar (me envergonha) exists but sounds formal.",
+      "ex": [
+        ["Tenho vergonha de cantar.","I'm embarrassed to sing."],
+        ["Me dá vergonha falar em público.","Speaking in public embarrasses me."],
+        ["Ela ficou com vergonha.","She got embarrassed."],
+        ["Não tenha vergonha!","Don't be shy!"]
+      ],
+      "left": "Vexar itself is gone from speech, but its family lives on: vexame (an embarrassing scene) is everyday Brazilian, especially 'passar vexame' = to embarrass yourself ('Passei o maior vexame na festa'). In the Northeast, 'vexado' means 'in a hurry'."
+    }
+  },
+  "varanda#veranda": {"key":"varanda#veranda","kind":"word","lemma":"varanda","gloss":"veranda · balcony"},
+  "vinha#came": {
+    "key": "vinha#came",
+    "kind": "verb",
+    "lemma": "vir",
+    "gloss": "(it) came · dated",
+    "verb": {
+      "form": "imperfeito · ela. 'vinha do decênio anterior' = it dated from the decade before.",
+      "use": "Vir is irregular: venho, vem, vimos, vêm; past vim, veio; imperfect vinha; future subjunctive vier ('quando você vier' = when you come).",
+      "ex": [
+        ["Ele vinha todo domingo.","He used to come every Sunday."],
+        ["Quando você vier, me liga.","When you come, call me."]
+      ]
+    }
+  },
+  "velha#old": {"key":"velha#old","kind":"word","lemma":"velho","gloss":"old"},
+  "vida#life": {"key":"vida#life","kind":"word","lemma":"vida","gloss":"life"},
+  "vá-lá#phrase": {
+    "key": "vá-lá#phrase",
+    "kind": "phrase",
+    "lemma": "vá lá",
+    "gloss": "but there it is · never mind",
+    "info": "Literally 'let it go there' (vá = subjunctive of ir).",
+    "note": "Brazilians now say 'mas tudo bem' or 'mas enfim'. 'Vá lá' sounds old-fashioned or European.",
+    "modern": {
+      "line": "…um desejo tão particular que me dá vergonha contar, mas enfim.",
+      "how": "Mas enfim = but anyway / but there it is: very common, to wave something off. Tudo bem = it's fine. Fazer o quê? = what can you do?",
+      "ex": [
+        ["Perdi o ônibus, mas enfim.","I missed the bus, but anyway."],
+        ["Choveu o dia todo. Fazer o quê?","It rained all day. What can you do?"]
+      ],
+      "left": "Vá lá is still used for 'fine, go on then': 'Vá lá, eu te ajudo' (okay, fine, I'll help you), with a slightly old or European feel."
+    }
+  }
+}

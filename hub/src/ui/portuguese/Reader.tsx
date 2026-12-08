@@ -1,0 +1,164 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { BOOK, type Chapter, type EntryKind, type Token } from "../../portuguese/content";
+import { minutesLeft } from "../../portuguese/daily";
+
+export interface Pick {
+  key: string;
+  phrase: boolean;
+  text: string;
+  para: number;
+  why?: string;
+}
+
+export interface ReaderProps {
+  chapter: Chapter;
+  selected: string | null;
+  onPick: (sel: Pick) => void;
+  onFinished: () => void;
+  finished: boolean;
+  /** entry key -> kind; tokens alone can't say a word is "common", so the page passes what it knows */
+  kinds?: Record<string, EntryKind>;
+}
+
+type Piece = { text: string; key: string | null; phrase: boolean; why?: string };
+
+/** Consecutive tokens of one turn of phrase (same phrase key, spaces included) become one piece. */
+function pieces(tokens: Token[]): Piece[] {
+  const out: Piece[] = [];
+  let i = 0;
+  while (i < tokens.length) {
+    const [text, entry, phrase, why] = tokens[i];
+    if (phrase && !entry) {
+      let joined = text;
+      let j = i + 1;
+      while (j < tokens.length && tokens[j][2] === phrase && !tokens[j][1]) joined += tokens[j++][0];
+      out.push({ text: joined, key: phrase, phrase: true });
+      i = j;
+    } else {
+      out.push({ text, key: entry, phrase: false, why });
+      i++;
+    }
+  }
+  return out;
+}
+
+const posKey = (n: number) => `esmeworld.pt.pos.${n}`;
+
+function savedPos(chapter: Chapter): number {
+  try {
+    const v = Number(localStorage.getItem(posKey(chapter.n)));
+    return Number.isInteger(v) && v >= 0 && v < chapter.paragraphs.length ? v : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function Reader({ chapter, selected, onPick, onFinished, finished, kinds }: ReaderProps) {
+  const paras = chapter.paragraphs;
+  const [open, setOpen] = useState<Record<number, boolean>>({});
+  const [current, setCurrent] = useState(() => savedPos(chapter));
+  const [lastInView, setLastInView] = useState(false);
+  const visible = useRef(new Set<number>());
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  // true until the restore scroll has landed: early observer reports (paragraph 0) must not overwrite the saved spot
+  const settling = useRef(savedPos(chapter) > 0);
+  const noObserver = typeof IntersectionObserver === "undefined";
+
+  const built = useMemo(() => paras.map((p) => pieces(p.tokens)), [paras]);
+
+  // restore the saved paragraph once
+  useEffect(() => {
+    const start = savedPos(chapter);
+    if (start > 0) refs.current[start]?.scrollIntoView?.();
+    // if the saved paragraph never reports, stop waiting
+    const t = setTimeout(() => (settling.current = false), 1500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapter.n]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    visible.current = new Set();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const i = Number((e.target as HTMLElement).dataset.para);
+        if (e.isIntersecting) visible.current.add(i);
+        else visible.current.delete(i);
+      }
+      if (settling.current) {
+        if (!visible.current.has(savedPos(chapter))) return;
+        settling.current = false;
+      }
+      if (visible.current.size > 0) setCurrent(Math.min(...visible.current));
+      setLastInView(visible.current.has(paras.length - 1));
+    });
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [paras.length, chapter.n]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(posKey(chapter.n), String(current));
+    } catch {
+      /* storage unavailable: position just isn't kept */
+    }
+  }, [chapter.n, current]);
+
+  const page = paras[current]?.page ?? chapter.pages[0];
+  const pctNum = paras.length ? Math.round(((current + 1) / paras.length) * 100) : 0;
+  const pct = `${pctNum}%`;
+  const showFinish = finished || noObserver || lastInView;
+
+  return (
+    <article className="pt-reader">
+      <div className="pt-kicker">{chapter.label.toUpperCase()}</div>
+      <h1 className="pt-title">
+        {chapter.title} <span className="pt-title-en">· {chapter.titleEn}</span>
+      </h1>
+      <div className="pt-progress">
+        <span>
+          <b className="pt-page">Page {page}</b> of {BOOK.pages} · this chapter: pages {chapter.pages[0]}–{chapter.pages[1]}
+        </span>
+        <span className="pt-bar" role="progressbar" aria-label="Chapter progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pctNum}>
+          <span className="pt-bar-fill" style={{ width: pct }} />
+        </span>
+        <span>
+          Paragraph {current + 1} of {paras.length} · about {minutesLeft(chapter, current)} min left
+        </span>
+      </div>
+      {paras.map((p, i) => (
+        <div className="pt-para" key={i} data-para={i} ref={(el) => (refs.current[i] = el)}>
+          {(i === 0 || p.page !== paras[i - 1].page) && <div className="pt-pagemark">— p. {p.page} —</div>}
+          <p className="pt-text">
+            {built[i].map((pc, k) => {
+              if (!pc.key) return <span key={k}>{pc.text}</span>;
+              const cls = pc.phrase ? "pt-phrase" : kinds?.[pc.key] === "common" ? "pt-common" : "pt-word";
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  className={`${cls}${selected === pc.key ? " sel" : ""}`}
+                  aria-pressed={selected === pc.key}
+                  onClick={() =>
+                    onPick({ key: pc.key!, phrase: pc.phrase, text: pc.text, para: i, ...(pc.why ? { why: pc.why } : {}) })
+                  }
+                >
+                  {pc.text}
+                </button>
+              );
+            })}
+          </p>
+          <button type="button" className="pt-en-toggle" onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}>
+            {open[i] ? "Hide English" : "English for this paragraph ▾"}
+          </button>
+          {open[i] && <p className="pt-en">{p.en}</p>}
+        </div>
+      ))}
+      {showFinish && (
+        <button type="button" className="pt-finish" disabled={finished} onClick={onFinished}>
+          {finished ? "Finished ✓" : "Finished chapter"}
+        </button>
+      )}
+    </article>
+  );
+}

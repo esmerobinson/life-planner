@@ -1,0 +1,17 @@
+{
+  "imprimi-lo#to-print-it": {
+    "key": "imprimi-lo#to-print-it",
+    "kind": "verb",
+    "lemma": "imprimir + o",
+    "gloss": "to print it",
+    "note": "Today: 'colocar isso no papel' or 'publicar'. The -lo form survives in formal writing.",
+    "verb": {
+      "form": "imprimir + o → imprimi-lo: the final r drops and 'o' becomes 'lo'.",
+      "use": "Imprimir = to print. With o/a, the -r drops: imprimir + o → imprimi-lo.",
+      "ex": [["Preciso imprimir o boleto.","I need to print the payment slip."]]
+    }
+  },
+  "indicações#instructions": {"key":"indicações#instructions","kind":"word","lemma":"indicação","gloss":"instructions · directions"},
+  "igual#the-same": {"key":"igual#the-same","kind":"word","lemma":"igual","gloss":"the same · equal"},
+  "interior#inner": {"key":"interior#inner","kind":"word","lemma":"interior","gloss":"inner · indoor"}
+}

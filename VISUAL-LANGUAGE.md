@@ -69,6 +69,15 @@ The source for art direction, per `CLAUDE.md`. Status of each line: **said** = E
 - **Tick celebration (said, Esme, 2026-11-17: option C · Pixel sparkles, mockup `esmeworld-notes/design/celebration-2026-11-17/celebration-options.html`)**: "a celebration animation instead of weird purple block when i tick something off". Ticking a to-do or habit done (Home's Today, area pages, goal panels, Needs a look) flashes the farm's own pixel sparkle (`hub/src/assets/farm/fx-sparkle.png`, 3 frames of 30×30, drawn at 2× with `image-rendering: pixelated`) three times round the tick box: bursts at (−6, −4) px from the box's centre at 0 ms, (4, −26) at 100 ms and (−18, −20) at 200 ms; each shows frames 0, 1, 2 for 100 ms each, stepped, no easing; 0.5 s in all. Reduced motion (the device's setting, or Rio's own Settings choice): one still frame 0 for 0.3 s, then gone, no flicker. A layer over the page: it never takes a click, never moves the list, and plays where the box was if the strip leaves the list. Unticking plays nothing. Replaces the magenta celebration box (which now stands only in Sort one by one's "All sorted", still undecided).
 - Round-2 mockup file (for reference, not in repo): option IDs 1A–1C, 2A–2D, 3A–3C, 4A–4B.
 
+## Said (2026-12-03, Portuguese reader)
+- **Layout B** of the Portuguese page (mockup `Sample.dc.html`): a folder column, then the streak strip, the steps row, the reader and the details panel.
+- **The folder is collapsible**: « collapses it to a narrow strip, » opens it again.
+- **A streak strip** sits at the top of the page.
+- **Accent: ipê pink `#d9a6d9`**, chosen by Claude at her request (she asked Claude to pick it; not picked from a mockup by her).
+- **Page numbers match her PDF.**
+- **The ipê flower icon is pending**: magenta placeholder until she supplies or approves it.
+- **Grammar cards are bullets with bold leads.**
+
 ## Extracted palette (from reference screenshots, 2026-10-27)
 **NookPhone tile colours** (sampled from the Nookipedia NookPhone page):
 Camera purple `#b693ec`, Nook Miles blue `#9eb4e6`, Critterpedia gold `#ecca7d`, DIY terracotta `#d59770`, Nook Shopping yellow `#e8dd6e`, Island Designer brown `#90825b`, Custom Designs pink `#e6aeaf`, Map mint `#a3d5c2`, Happy Home red `#bf6564`, Room Sketch yellow `#e2cd5b`, Chat Log lime `#cedb6e`, Passport green `#98c293`, Best Friends orange `#e39876`, Call Resident sky `#a6ced6`, Rescue coral `#df7e6f`, Island Life 101 violet `#9285c5`.

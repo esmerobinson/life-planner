@@ -1,0 +1,21 @@
+{
+  "na#in-the": {"key":"na#in-the","kind":"common","lemma":"na = em + a","gloss":"in the (f.)"},
+  "no#in-the": {"key":"no#in-the","kind":"common","lemma":"no = em + o","gloss":"in the (m.)"},
+  "nos#in-the": {
+    "key": "nos#in-the",
+    "kind": "common",
+    "lemma": "nos = em + os",
+    "gloss": "in the (m. pl.)",
+    "info": "Careful: 'nos' can also mean 'us'."
+  },
+  "não#not": {"key":"não#not","kind":"common","lemma":"não","gloss":"not · no"},
+  "nero#nero": {"key":"nero#nero","kind":"name","lemma":"Nero","gloss":"Nero","info":"Roman emperor."},
+  "nomes#names": {"key":"nomes#names","kind":"word","lemma":"nome","gloss":"names"},
+  "naturalmente#no-doubt": {
+    "key": "naturalmente#no-doubt",
+    "kind": "word",
+    "lemma": "naturalmente",
+    "gloss": "no doubt · presumably",
+    "info": "Here it means 'as you'd expect', not 'in a natural way'."
+  }
+}

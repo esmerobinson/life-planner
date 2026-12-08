@@ -1,0 +1,110 @@
+/* Portuguese reader. Colours: the ipê pink / navy / red / dune / muted values from the approved mock
+   (VISUAL-LANGUAGE.md); everything else from tokens.css. System font, no animation. */
+.pt-reader { background: var(--panel); border-radius: 16px; padding: 28px 36px; color: var(--text); }
+.pt-kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5a6389; }
+.pt-title { margin: 4px 0 10px; font-size: 24px; }
+.pt-title-en { font-size: 15px; font-weight: 400; color: #5a6389; }
+.pt-progress { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; color: #5a6389; margin-bottom: 18px; }
+.pt-page { color: var(--text); }
+.pt-bar { flex: 1 1 160px; height: 8px; border-radius: 4px; background: #e4cfa4; min-width: 120px; }
+.pt-bar-fill { display: block; height: 8px; border-radius: 4px; background: #d9a6d9; }
+.pt-para { margin: 0 0 18px; }
+.pt-pagemark { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5a6389; margin: 0 0 6px; }
+.pt-text { font-size: 18px; line-height: 1.85; margin: 0; }
+/* Word buttons carry aria-pressed, so the app-wide button[aria-pressed] pill (0,1,1)
+   would win (and its [aria-pressed="true"] fill ties it); the prefix lifts these to (0,3,1). */
+.pt-reader .pt-text button.pt-word, .pt-reader .pt-text button.pt-common, .pt-reader .pt-text button.pt-phrase { all: unset; cursor: pointer; border-radius: 4px; }
+.pt-reader .pt-text button.pt-word { border-bottom: 1px dotted #8a93b8; }
+.pt-reader .pt-text button.pt-phrase { text-decoration: underline; text-decoration-color: #bf6564; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.pt-reader .pt-text button.pt-word:hover, .pt-reader .pt-text button.pt-common:hover { background: var(--row); }
+.pt-reader .pt-text button.pt-word:focus-visible, .pt-reader .pt-text button.pt-common:focus-visible, .pt-reader .pt-text button.pt-phrase:focus-visible { outline: 2px solid var(--placeholder); }
+.pt-reader .pt-text button.sel, .pt-reader .pt-text button.sel:hover { background: #d9a6d9; color: #2d3f83; border-radius: 4px; }
+.pt-en-toggle { all: unset; cursor: pointer; font-size: 13px; color: #5a6389; margin-top: 4px; }
+.pt-en { margin: 6px 0 0; font-size: 15px; line-height: 1.6; background: var(--row); border-radius: 10px; padding: 10px 14px; }
+.pt-finish { background: #d9a6d9; color: #2d3f83; }
+
+/* details panel: values copied from Sample.dc.html */
+.pt-details { flex: 1 1 300px; max-width: 380px; background: #ffffff; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 20px rgba(45,63,131,.18); }
+.pt-label { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5a6389; }
+.pt-details > .pt-label { margin-top: 0; }
+.pt-d-word { font-size: 24px; font-weight: 700; }
+.pt-d-lemma { font-size: 14px; color: #5a6389; }
+.pt-d-gloss { font-size: 17px; }
+.pt-d-sub { font-size: 14px; font-weight: 700; }
+.pt-d-head { font-size: 16px; font-weight: 700; }
+.pt-box { border-radius: 10px; padding: 10px; font-size: 14px; line-height: 1.5; }
+.pt-box-a { background: #e6fdfe; }
+.pt-box-b { background: #f4e6c4; }
+.pt-col { display: flex; flex-direction: column; gap: 8px; }
+.pt-gap { margin-top: 4px; }
+.pt-ex { background: #fff4d8; border-radius: 10px; padding: 8px 10px; font-size: 14px; line-height: 1.45; }
+.pt-ex-sm { margin-top: 4px; border-radius: 8px; padding: 6px 8px; }
+.pt-muted { color: #5a6389; }
+.pt-small { font-size: 13px; }
+.pt-appears { border-top: 1px solid #e4cfa4; padding-top: 8px; font-size: 13px; line-height: 1.5; }
+.pt-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-pill { border: 0; border-radius: 999px; padding: 8px 14px; color: #2d3f83; font-size: 13px; cursor: pointer; }
+.pt-pill-save { background: #98c293; }
+.pt-pill-flag { background: #e4cfa4; }
+.pt-link { all: unset; cursor: pointer; font-size: 13px; }
+.pt-link:focus-visible { outline: 2px solid var(--placeholder); }
+.pt-gcard { background: #f4e6c4; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-start; }
+.pt-gcard > .pt-link { margin-top: 6px; font-weight: 700; }
+.pt-gcard > .pt-pill { margin-top: 8px; padding: 7px 12px; }
+.pt-bullets { margin: 4px 0 0; padding-left: 18px; }
+.pt-bullets li { margin: 2px 0; }
+.pt-table { align-self: stretch; margin-top: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #e4cfa4; border-radius: 8px; overflow: hidden; }
+.pt-cell { background: #fff4d8; padding: 6px 8px; }
+.pt-cell-b { font-weight: 600; }
+.pt-here { margin-top: 4px; }
+.pt-gcard .pt-ex { align-self: stretch; }
+.pt-italic { font-style: italic; }
+.pt-row { display: contents; }
+
+/* The page, layout B of Sample.dc.html: folder column | main (strip, steps, reader + panel).
+   Values copied from the mock; the page sits inside .app-content's own padding. */
+.pt-page { display: flex; flex-wrap: wrap; align-items: stretch; }
+.pt-main { flex: 999 1 560px; min-width: 0; padding: 26px 34px; display: flex; flex-direction: column; gap: 16px; }
+
+/* folder column */
+.pt-folder { flex: 1 1 190px; max-width: 220px; background: #fff4d8; padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; }
+.pt-folder-closed { flex: 0 0 64px; padding: 22px 8px; align-items: center; gap: 8px; }
+.pt-f-head { display: flex; align-items: center; gap: 10px; padding: 0 6px 14px; }
+.pt-f-tile { width: 32px; height: 32px; border-radius: 9px; background: #d9a6d9; flex: none; }
+.app-content .pt-f-title { margin: 0; font-size: 17px; font-weight: 700; flex: 1; }
+.pt-f-toggle { border: 0; border-radius: 8px; width: 44px; height: 44px; padding: 0; background: #f4e6c4; color: #2d3f83; font-size: 16px; cursor: pointer; }
+.app-content a.pt-f-link { padding: 10px 12px; border-radius: 10px; background: #f4e6c4; text-decoration: none; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+.app-content a.pt-f-sub { padding-left: 26px; font-size: 13px; }
+.app-content a.pt-f-letter { width: 44px; height: 44px; border-radius: 10px; background: #f4e6c4; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.app-content a.pt-f-link.is-on, .app-content a.pt-f-letter.is-on { background: #d9a6d9; color: #2d3f83; font-weight: 700; }
+.pt-f-toggle:focus-visible, .pt-f-link:focus-visible, .pt-f-letter:focus-visible { outline: 2px solid var(--placeholder); }
+
+/* top strip */
+.pt-strip { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #fff4d8; border-radius: 16px; padding: 14px 18px; }
+.pt-strip-main { flex: 1 1 220px; }
+.pt-strip-title { font-size: 15px; font-weight: 700; }
+.pt-strip .progress-bar { margin-top: 6px; height: 8px; border-radius: 4px; background: #e4cfa4; max-width: 360px; }
+.pt-strip .progress-fill { border-radius: 4px; background: #98c293; }
+.pt-strip-pick { margin-top: 6px; }
+
+/* steps row */
+.pt-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pt-step { padding: 7px 14px; border-radius: 999px; background: #f4e6c4; font-size: 13px; }
+.pt-step-now { background: #d9a6d9; color: #2d3f83; font-weight: 700; }
+.pt-steps-n { margin-left: auto; font-size: 13px; color: #5a6389; }
+
+/* reader + panel row; under the reader, Go on (the global button) one --gap-stack down */
+.pt-body { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.pt-reading { flex: 3 1 440px; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-stack); align-items: flex-start; }
+.pt-reading > .pt-reader { align-self: stretch; }
+
+/* a saved list (folder tab): the reader's panel values, the details panel's 10px gap */
+.pt-saved { background: #fff4d8; border-radius: 16px; padding: 28px 36px; display: flex; flex-direction: column; gap: 10px; }
+.pt-saved > .pt-title, .pt-saved > .pt-muted { margin: 0; }
+
+/* phone: the strip on top, the folder as a row of tabs (the folder's own link values), the
+   details in a JournalSheet. .app-content already pads the phone page, so main adds none. */
+.is-phone-pt .pt-main { padding: 0; }
+.pt-tabs { display: flex; gap: 6px; overflow-x: auto; }
+.app-content .pt-tabs a.pt-f-link { flex: none; }
+.pt-sheet .pt-details { max-width: none; box-shadow: none; }

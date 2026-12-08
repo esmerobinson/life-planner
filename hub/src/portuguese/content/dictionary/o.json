@@ -1,0 +1,22 @@
+{
+  "o#the": {"key":"o#the","kind":"common","lemma":"o","gloss":"the (m.) · it / him"},
+  "os#the": {"key":"os#the","kind":"common","lemma":"os","gloss":"the (m. pl.)"},
+  "outra#other": {"key":"outra#other","kind":"common","lemma":"outro / outra","gloss":"other · another"},
+  "outrora#formerly": {
+    "key": "outrora#formerly",
+    "kind": "word",
+    "lemma": "outrora",
+    "gloss": "formerly · in the past",
+    "note": "Literary. Today: 'antigamente'.",
+    "modern": {
+      "line": "Enfim, hoje, como antigamente…",
+      "how": "Antigamente = in the old days / back then. Hoje em dia = nowadays.",
+      "ex": [
+        ["Antigamente era diferente.","Back then it was different."],
+        ["Hoje em dia todo mundo tem celular.","Nowadays everyone has a phone."]
+      ],
+      "left": "Outrora appears in poetry and formal writing."
+    }
+  },
+  "o-mais#phrase": {"key":"o-mais#phrase","kind":"phrase","lemma":"o mais","gloss":"the rest","note":"Today: 'o resto'."}
+}
