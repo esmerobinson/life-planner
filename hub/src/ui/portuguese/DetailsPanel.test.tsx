@@ -154,6 +154,22 @@ describe("<DetailsPanel> word", () => {
   });
 });
 
+describe("<DetailsPanel> a word inside a turn of phrase", () => {
+  it("links to the phrase, and the link opens the phrase", async () => {
+    const onPick = vi.fn();
+    const p = pick({ key: "dom#dom", text: "Dom", why: undefined, inPhrase: { key: "dom-casmurro#phrase", text: "Dom Casmurro" } });
+    render(<DetailsPanel pick={p} chapter={chapter} unlockedUpTo={2} cards={[]} onClear={() => {}} onPick={onPick} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Part of the phrase “Dom Casmurro”/ }));
+    expect(onPick).toHaveBeenCalledWith({ key: "dom-casmurro#phrase", phrase: true, text: "Dom Casmurro", para: 0 });
+  });
+
+  it("shows no phrase link for a word that is not in a phrase", async () => {
+    setup(pick());
+    await screen.findByText("How it's used");
+    expect(screen.queryByRole("button", { name: /Part of the phrase/ })).toBeNull();
+  });
+});
+
 describe("<DetailsPanel> grammar cards", () => {
   it("shows one card per chapter grammar point with one-line bullets", async () => {
     setup(null);

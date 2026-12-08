@@ -121,7 +121,14 @@ export function PortuguesePage() {
     translation ? (
       <TranslationCard result={translation} chapter={chapter.n} cards={cards} onClear={backToGrammar} />
     ) : (
-      <DetailsPanel pick={pick} chapter={chapter} unlockedUpTo={nextChapter(pt?.progress)} cards={cards} onClear={backToGrammar} />
+      <DetailsPanel
+        pick={pick}
+        chapter={chapter}
+        unlockedUpTo={nextChapter(pt?.progress)}
+        cards={cards}
+        onClear={backToGrammar}
+        onPick={setPick}
+      />
     )
   );
 

@@ -8,6 +8,8 @@ export interface Pick {
   text: string;
   para: number;
   why?: string;
+  /** A word with its own entry inside a turn of phrase: the phrase it belongs to, so the panel can open it. */
+  inPhrase?: { key: string; text: string };
 }
 
 export interface ReaderProps {
@@ -20,9 +22,26 @@ export interface ReaderProps {
   kinds?: Record<string, EntryKind>;
 }
 
-type Piece = { text: string; key: string | null; phrase: boolean; why?: string };
+type Piece = { text: string; key: string | null; phrase: boolean; why?: string; inPhrase?: { key: string; text: string } };
 
-/** Consecutive tokens of one turn of phrase (same phrase key, spaces included) become one piece. */
+/** The whole text of the phrase run token i belongs to (consecutive tokens with the same phrase key). */
+function phraseText(tokens: Token[], i: number): string {
+  const key = tokens[i][2];
+  let a = i;
+  let b = i;
+  while (a > 0 && tokens[a - 1][2] === key) a--;
+  while (b < tokens.length - 1 && tokens[b + 1][2] === key) b++;
+  return tokens
+    .slice(a, b + 1)
+    .map((t) => t[0])
+    .join("");
+}
+
+/**
+ * Consecutive tokens of one turn of phrase (same phrase key, spaces included) become one piece.
+ * A word with its own entry inside a phrase stays its own piece and remembers the phrase.
+ * Spaces at either end of a phrase run are plain text (a button hides its leading and trailing spaces).
+ */
 function pieces(tokens: Token[]): Piece[] {
   const out: Piece[] = [];
   let i = 0;
@@ -32,10 +51,15 @@ function pieces(tokens: Token[]): Piece[] {
       let joined = text;
       let j = i + 1;
       while (j < tokens.length && tokens[j][2] === phrase && !tokens[j][1]) joined += tokens[j++][0];
-      out.push({ text: joined, key: phrase, phrase: true });
+      // spaces at either end of a button would not show: keep them as plain text around it
+      const [, lead, core, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(joined)!;
+      if (lead) out.push({ text: lead, key: null, phrase: false });
+      if (core) out.push({ text: core, key: phrase, phrase: true });
+      if (trail) out.push({ text: trail, key: null, phrase: false });
       i = j;
     } else {
-      out.push({ text, key: entry, phrase: false, why });
+      const inPhrase = entry && phrase ? { key: phrase, text: phraseText(tokens, i) } : undefined;
+      out.push({ text, key: entry, phrase: false, why, ...(inPhrase ? { inPhrase } : {}) });
       i++;
     }
   }
@@ -140,7 +164,14 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
                   className={`${cls}${selected === pc.key ? " sel" : ""}`}
                   aria-pressed={selected === pc.key}
                   onClick={() =>
-                    onPick({ key: pc.key!, phrase: pc.phrase, text: pc.text, para: i, ...(pc.why ? { why: pc.why } : {}) })
+                    onPick({
+                      key: pc.key!,
+                      phrase: pc.phrase,
+                      text: pc.text,
+                      para: i,
+                      ...(pc.why ? { why: pc.why } : {}),
+                      ...(pc.inPhrase ? { inPhrase: pc.inPhrase } : {}),
+                    })
                   }
                 >
                   {pc.text}
