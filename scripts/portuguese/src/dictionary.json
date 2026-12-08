@@ -11099,5 +11099,179 @@
     "lemma": "instantâneo",
     "gloss": "instant · instantaneous",
     "info": "Fotografia instantânea = a snapshot. Café instantâneo = instant coffee."
+  },
+  "tornar#return": {
+    "kind": "verb",
+    "lemma": "tornar (tornar a)",
+    "gloss": "to go back · to return",
+    "note": "Today: 'voltar'. Tornar now means 'to make, turn into' (tornar-se = to become).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899, tornar a + a place or time = to go back to it: tornar àquela tarde. Today Brazilians say voltar. Tornar is alive in other uses: tornar-se = to become (ela se tornou médica); tornar fácil = to make easy.",
+      "ex": [
+        [
+          "Ela se tornou médica.",
+          "She became a doctor."
+        ],
+        [
+          "Isso torna tudo mais fácil.",
+          "That makes everything easier."
+        ]
+      ]
+    },
+    "modern": {
+      "line": "Mas é hora de voltar àquela tarde de novembro…",
+      "how": "Voltar a + a place or time = to go back to: voltar à infância. Voltar a + infinitive = to do again: voltei a estudar (I went back to studying). Tornar-se = to become.",
+      "ex": [
+        [
+          "Vamos voltar ao assunto.",
+          "Let's get back to the subject."
+        ],
+        [
+          "Voltei a correr.",
+          "I've started running again."
+        ],
+        [
+          "Ele se tornou famoso.",
+          "He became famous."
+        ]
+      ],
+      "left": "'Tornar a + infinitive' = to do again survives in careful writing: tornou a perguntar (he asked again). 'Torna-viagem' is an old word for someone back from a voyage."
+    }
+  },
+  "àquela#to-that": {
+    "kind": "common",
+    "lemma": "àquela (= a + aquela)",
+    "gloss": "to that (f.)",
+    "info": "The preposition a + aquela (that) joined; the grave accent (`) marks the join. Also àquele, àqueles, àquilo."
+  },
+  "claro#bright": {
+    "kind": "word",
+    "lemma": "claro",
+    "gloss": "bright · clear · light",
+    "info": "Bright, clear, light in colour (azul-claro). Claro! = of course!"
+  },
+  "fresco#cool": {
+    "kind": "word",
+    "lemma": "fresco",
+    "gloss": "cool · fresh",
+    "info": "Cool (weather), fresh (food). In Brazilian slang 'fresco' also means fussy, finicky: deixa de ser fresco! (stop being so fussy!)."
+  },
+  "sossegado#quiet": {
+    "kind": "word",
+    "lemma": "sossegado",
+    "gloss": "quiet · peaceful · calm",
+    "info": "Peaceful, undisturbed. Fica sossegado! = don't worry, relax!"
+  },
+  "trecho#stretch": {
+    "kind": "word",
+    "lemma": "trecho",
+    "gloss": "stretch · passage · bit",
+    "info": "A stretch of road or street, or a passage of music or text: um trecho do livro."
+  },
+  "rua#street": {
+    "kind": "word",
+    "lemma": "rua",
+    "gloss": "street",
+    "info": "A street. Na rua = in the street, out (estou na rua = I'm out). Rua! = get out!"
+  },
+  "verdadeiramente#truly": {
+    "kind": "word",
+    "lemma": "verdadeiramente",
+    "gloss": "truly · really",
+    "info": "From verdadeiro (true) + -mente (= -ly). In speech: de verdade, realmente."
+  },
+  "em-cena#phrase": {
+    "kind": "phrase",
+    "lemma": "em cena",
+    "gloss": "on stage",
+    "info": "Entrar em cena = to come on stage, to enter the scene; also figuratively, to appear and take part."
+  },
+  "acender#light": {
+    "kind": "verb",
+    "lemma": "acender",
+    "gloss": "to light · to switch on",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Acender = to light (a fire, a candle) or switch on (a light): acende a luz! The opposite is apagar.",
+      "ex": [
+        [
+          "Acende a luz, por favor.",
+          "Switch the light on, please."
+        ],
+        [
+          "Acendeu uma vela.",
+          "She lit a candle."
+        ]
+      ]
+    }
+  },
+  "luz#light": {
+    "kind": "word",
+    "lemma": "luz",
+    "gloss": "light · lamp",
+    "info": "Light; plural luzes. Dar à luz = to give birth. In Brazil 'a luz' also means the electricity: acabou a luz (there's a power cut)."
+  },
+  "preparo#preparation": {
+    "kind": "word",
+    "lemma": "preparo",
+    "gloss": "preparation · tuning",
+    "info": "Getting something ready: o preparo das rabecas = the tuning-up of the fiddles. Also training, fitness: preparo físico."
+  },
+  "rabeca#fiddle": {
+    "kind": "word",
+    "lemma": "rabeca",
+    "gloss": "fiddle · violin",
+    "info": "An old word for the violin.",
+    "note": "Today a violin is a 'violino'; the rabeca is a folk fiddle played in Northeastern music."
+  },
+  "sinfonia#overture": {
+    "kind": "word",
+    "lemma": "sinfonia",
+    "gloss": "overture · symphony",
+    "info": "In opera, the sinfonia is the overture, the music played before the curtain rises. Today mostly a symphony."
+  },
+  "ópera#opera": {
+    "kind": "word",
+    "lemma": "ópera",
+    "gloss": "opera",
+    "info": "An opera, or an opera house."
+  },
+  "tenor#tenor": {
+    "kind": "word",
+    "lemma": "tenor",
+    "gloss": "tenor",
+    "info": "The high male singing voice, or a singer with that voice."
+  },
+  "italiano#italian": {
+    "kind": "word",
+    "lemma": "italiano",
+    "gloss": "Italian",
+    "info": "Italian (person, language). Many Italians emigrated to Brazil, especially to São Paulo."
+  },
+  "definição#definition": {
+    "kind": "word",
+    "lemma": "definição",
+    "gloss": "definition",
+    "info": "Also screen or image quality: alta definição (high definition)."
+  },
+  "em-tal-maneira#phrase": {
+    "kind": "phrase",
+    "lemma": "em tal maneira (que)",
+    "gloss": "in such a way (that)",
+    "info": "In such a way that, so much that.",
+    "note": "Today: 'de tal maneira que' or 'de um jeito que'."
+  },
+  "valer-a-pena#phrase": {
+    "kind": "phrase",
+    "lemma": "valer a pena",
+    "gloss": "to be worth it · to be worthwhile",
+    "info": "Valer a pena + infinitive = to be worth doing: vale a pena ver (it's worth seeing). Here pena = trouble, effort. Very common: vale a pena? (is it worth it?)."
+  },
+  "capítulo#chapter": {
+    "kind": "word",
+    "lemma": "capítulo",
+    "gloss": "chapter · episode",
+    "info": "A chapter of a book; also an episode of a telenovela: o capítulo de hoje."
   }
 }

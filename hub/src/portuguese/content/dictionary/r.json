@@ -1,4 +1,12 @@
 {
+  "rabeca#fiddle": {
+    "key": "rabeca#fiddle",
+    "kind": "word",
+    "lemma": "rabeca",
+    "gloss": "fiddle · violin",
+    "info": "An old word for the violin.",
+    "note": "Today a violin is a 'violino'; the rabeca is a folk fiddle played in Northeastern music."
+  },
   "rancor#grudge": {
     "key": "rancor#grudge",
     "kind": "word",
@@ -437,6 +445,13 @@
     "lemma": "Rua de Mata-cavalos",
     "gloss": "Mata-cavalos Street",
     "info": "Literally 'Kill-horses Street', in central Rio. It's now Rua do Riachuelo, in Lapa / Centro: you can walk it."
+  },
+  "rua#street": {
+    "key": "rua#street",
+    "kind": "word",
+    "lemma": "rua",
+    "gloss": "street",
+    "info": "A street. Na rua = in the street, out (estou na rua = I'm out). Rua! = get out!"
   },
   "ruidoso#noisy": {
     "key": "ruidoso#noisy",

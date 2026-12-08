@@ -281,5 +281,12 @@
     "lemma": "Itaguaí",
     "gloss": "Itaguaí",
     "info": "A town in Rio de Janeiro state, west of the city, then an area of large estates."
+  },
+  "italiano#italian": {
+    "key": "italiano#italian",
+    "kind": "word",
+    "lemma": "italiano",
+    "gloss": "Italian",
+    "info": "Italian (person, language). Many Italians emigrated to Brazil, especially to São Paulo."
   }
 }

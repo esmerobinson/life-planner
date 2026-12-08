@@ -45,6 +45,13 @@
     "gloss": "slow · unhurried",
     "note": "Today in speech: 'devagar' (slowly) or 'lento'."
   },
+  "valer-a-pena#phrase": {
+    "key": "valer-a-pena#phrase",
+    "kind": "phrase",
+    "lemma": "valer a pena",
+    "gloss": "to be worth it · to be worthwhile",
+    "info": "Valer a pena + infinitive = to be worth doing: vale a pena ver (it's worth seeing). Here pena = trouble, effort. Very common: vale a pena? (is it worth it?)."
+  },
   "valer#be-worth": {
     "key": "valer#be-worth",
     "kind": "verb",
@@ -149,6 +156,13 @@
     "lemma": "verdade",
     "gloss": "truth",
     "info": "Verdade é que… = the truth is that… É verdade = it's true. Na verdade = actually."
+  },
+  "verdadeiramente#truly": {
+    "key": "verdadeiramente#truly",
+    "kind": "word",
+    "lemma": "verdadeiramente",
+    "gloss": "truly · really",
+    "info": "From verdadeiro (true) + -mente (= -ly). In speech: de verdade, realmente."
   },
   "vergonha#shame": {
     "key": "vergonha#shame",

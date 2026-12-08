@@ -106,6 +106,13 @@
     "lemma": "tempo",
     "gloss": "time · era"
   },
+  "tenor#tenor": {
+    "key": "tenor#tenor",
+    "kind": "word",
+    "lemma": "tenor",
+    "gloss": "tenor",
+    "info": "The high male singing voice, or a singer with that voice."
+  },
   "ter-que#have-to": {
     "key": "ter-que#have-to",
     "kind": "common",
@@ -256,6 +263,31 @@
       "left": "'Tomara!' alone is an everyday reply: 'Você vai passar na prova.' 'Tomara!' (= I hope so!). 'Tomara ele que' with a named person is the old pattern."
     }
   },
+  "tornar#return": {
+    "key": "tornar#return",
+    "kind": "verb",
+    "lemma": "tornar (tornar a)",
+    "gloss": "to go back · to return",
+    "note": "Today: 'voltar'. Tornar now means 'to make, turn into' (tornar-se = to become).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899, tornar a + a place or time = to go back to it: tornar àquela tarde. Today Brazilians say voltar. Tornar is alive in other uses: tornar-se = to become (ela se tornou médica); tornar fácil = to make easy.",
+      "ex": [
+        ["Ela se tornou médica.","She became a doctor."],
+        ["Isso torna tudo mais fácil.","That makes everything easier."]
+      ]
+    },
+    "modern": {
+      "line": "Mas é hora de voltar àquela tarde de novembro…",
+      "how": "Voltar a + a place or time = to go back to: voltar à infância. Voltar a + infinitive = to do again: voltei a estudar (I went back to studying). Tornar-se = to become.",
+      "ex": [
+        ["Vamos voltar ao assunto.","Let's get back to the subject."],
+        ["Voltei a correr.","I've started running again."],
+        ["Ele se tornou famoso.","He became famous."]
+      ],
+      "left": "'Tornar a + infinitive' = to do again survives in careful writing: tornou a perguntar (he asked again). 'Torna-viagem' is an old word for someone back from a voyage."
+    }
+  },
   "touca#cap": {
     "key": "touca#cap",
     "kind": "word",
@@ -319,6 +351,13 @@
         ["Ele usa calça curta.","He wears his trousers short (today)."]
       ]
     }
+  },
+  "trecho#stretch": {
+    "key": "trecho#stretch",
+    "kind": "word",
+    "lemma": "trecho",
+    "gloss": "stretch · passage · bit",
+    "info": "A stretch of road or street, or a passage of music or text: um trecho do livro."
   },
   "trechozinho#little-patch": {
     "key": "trechozinho#little-patch",

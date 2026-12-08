@@ -169,6 +169,13 @@
     "gloss": "Capitu",
     "info": "Short for Capitolina, the girl next door, Pádua's daughter."
   },
+  "capítulo#chapter": {
+    "key": "capítulo#chapter",
+    "kind": "word",
+    "lemma": "capítulo",
+    "gloss": "chapter · episode",
+    "info": "A chapter of a book; also an episode of a telenovela: o capítulo de hoje."
+  },
   "capote#thrashing": {
     "key": "capote#thrashing",
     "kind": "word",
@@ -484,6 +491,13 @@
         ["Ela nem citou meu nome.","She didn't even mention my name."]
       ]
     }
+  },
+  "claro#bright": {
+    "key": "claro#bright",
+    "kind": "word",
+    "lemma": "claro",
+    "gloss": "bright · clear · light",
+    "info": "Bright, clear, light in colour (azul-claro). Claro! = of course!"
   },
   "clássico#classical": {
     "key": "clássico#classical",
