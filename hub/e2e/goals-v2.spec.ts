@@ -152,12 +152,30 @@ test.describe("Goals v2 at 1280", () => {
     const cards = page.locator("article.gv2-card");
     await expect(cards).toHaveCount(4);
     await expect(cards.first()).toHaveAttribute("aria-label", /Pretend goal number 1/);
-    await expect(cards.first().getByText("Part of: A pretend dream")).toBeVisible();
+    // Four full focus cards with long titles at 1280×800 run out of height: the chips row (By, Part
+    // of) is design 5.1's third part to go, after the if-then and the checkpoint shrink (publish-1204:
+    // hidden here in every real-browser run). So Part of shows exactly while the card keeps its chips;
+    // the roomy case is checked in the next test.
+    const first = cards.first();
+    const dream = first.getByText("Part of: A pretend dream");
+    await expect(dream).toHaveCount(1);
+    if (Number(await first.getAttribute("data-drop")) < 3) await expect(dream).toBeVisible();
+    else await expect(dream).toBeHidden();
     await expect(cards.first().getByText(/On track|A bit behind/)).toBeVisible();
     await expect(page.getByRole("region").first()).toHaveAttribute("aria-label", "Mind");
     await expect(page.getByRole("button", { name: "Inactive goals (1)" })).toBeVisible();
     await expect(page.getByRole("button", { name: "+ New goal" })).toBeVisible();
     await expect(page.locator("body")).not.toContainText(/in a row/);
+    await expectNoScroll(page);
+  });
+
+  test("one focus goal (room to spare): its chips show, By and Part of", async ({ page }) => {
+    await seedWorld(page, 1, 0);
+    await page.goto("/goals");
+    const card = page.locator("article.gv2-card");
+    await expect(card).toHaveCount(1);
+    await expect(card.getByText("Part of: A pretend dream")).toBeVisible();
+    await expect(card.locator(".goal-chip", { hasText: /^By / })).toBeVisible();
     await expectNoScroll(page);
   });
 
