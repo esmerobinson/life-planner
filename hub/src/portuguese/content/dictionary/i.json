@@ -108,12 +108,33 @@
       ]
     }
   },
+  "imperfeição#imperfection": {
+    "key": "imperfeição#imperfection",
+    "kind": "word",
+    "lemma": "imperfeição",
+    "gloss": "imperfection · flaw",
+    "info": "A flaw, a fault. Plural imperfeições."
+  },
   "império#empire": {
     "key": "império#empire",
     "kind": "word",
     "lemma": "Império",
     "gloss": "the Empire (of Brazil) · empire",
     "info": "Brazil was an empire from 1822 to 1889, ruled by Pedro I and Pedro II."
+  },
+  "importar#matter": {
+    "key": "importar#matter",
+    "kind": "verb",
+    "lemma": "importar",
+    "gloss": "to matter · to import",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Importar = to matter: não importa (it doesn't matter), o que importa é… (what matters is…). Importar-se com = to care about: não me importo (I don't mind). Also to import goods.",
+      "ex": [
+        ["Não importa o preço.","The price doesn't matter."],
+        ["Você se importa se eu abrir a janela?","Do you mind if I open the window?"]
+      ]
+    }
   },
   "impressão#impression": {
     "key": "impressão#impression",
@@ -136,6 +157,13 @@
         ["Você pode imprimir isso pra mim?","Can you print this for me?"]
       ]
     }
+  },
+  "impropério#insult": {
+    "key": "impropério#insult",
+    "kind": "word",
+    "lemma": "impropério",
+    "gloss": "insult · term of abuse",
+    "info": "An insulting word, abuse. Usually plural: dizer impropérios. Speech: xingamento, palavrão (swear word)."
   },
   "impróprio#unbecoming": {
     "key": "impróprio#unbecoming",
@@ -234,12 +262,26 @@
     "gloss": "English",
     "info": "English; feminine inglesa. Para inglês ver = for show (just to impress)."
   },
+  "inicial#starting": {
+    "key": "inicial#starting",
+    "kind": "word",
+    "lemma": "inicial",
+    "gloss": "starting · initial · first",
+    "info": "First, at the beginning: o ponto inicial = the starting point. As a noun: an initial (letter); a página inicial = a home page."
+  },
   "iniquidade#iniquity": {
     "key": "iniquidade#iniquity",
     "kind": "word",
     "lemma": "iniquidade (1899: iniqüidade)",
     "gloss": "iniquity · great injustice",
     "info": "Great wickedness or injustice; formal. 1899 spelling iniqüidade, with the ü that marked a spoken u; dropped in 2009."
+  },
+  "injúria#insult": {
+    "key": "injúria#insult",
+    "kind": "word",
+    "lemma": "injúria",
+    "gloss": "insult · offence · abuse",
+    "info": "Careful: not 'injury'. Injúria = an insult, offensive words; in law, an insult to someone's honour. An injury is 'ferimento' or 'lesão'."
   },
   "injustiça#injustice": {
     "key": "injustiça#injustice",
@@ -253,6 +295,20 @@
     "kind": "word",
     "lemma": "inquieto",
     "gloss": "restless · uneasy"
+  },
+  "inquirir#question": {
+    "key": "inquirir#question",
+    "kind": "verb",
+    "lemma": "inquirir",
+    "gloss": "to question · to quiz · to inquire",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Inquirir = to question someone closely, interrogate (formal; also in law, of witnesses). Inquérito = an official inquiry. Speech: perguntar, interrogar.",
+      "ex": [
+        ["O juiz inquiriu as testemunhas.","The judge questioned the witnesses."],
+        ["Ela me encheu de perguntas.","She bombarded me with questions. (speech)"]
+      ]
+    }
   },
   "insistir#insist": {
     "key": "insistir#insist",
@@ -329,6 +385,13 @@
         ["Isso não me interessa.","That doesn't interest me."]
       ]
     }
+  },
+  "interesse#interest": {
+    "key": "interesse#interest",
+    "kind": "word",
+    "lemma": "interesse",
+    "gloss": "interest · motive",
+    "info": "Interest, curiosity, or a personal motive, a gain: que interesse ele tem? = what's in it for him? Interesseiro = self-seeking."
   },
   "interinidade#acting-post": {
     "key": "interinidade#acting-post",
@@ -427,6 +490,13 @@
       ]
     }
   },
+  "ir-embora#phrase": {
+    "key": "ir-embora#phrase",
+    "kind": "phrase",
+    "lemma": "ir(-se) embora",
+    "gloss": "to go away · to leave",
+    "info": "To go away, leave: vou embora = I'm off. In 1899 with se: vá-se embora; Brazil today drops the se: vai embora!, vou embora."
+  },
   "ir-ter-com#phrase": {
     "key": "ir-ter-com#phrase",
     "kind": "phrase",
@@ -477,6 +547,13 @@
     "kind": "word",
     "lemma": "ironia",
     "gloss": "irony"
+  },
+  "irritado#angry": {
+    "key": "irritado#angry",
+    "kind": "word",
+    "lemma": "irritado",
+    "gloss": "angry · irritated · cross",
+    "info": "Annoyed, angry. From irritar. Ficar irritado com = to get annoyed with. Also of skin: irritated, sore."
   },
   "israelita#israelite": {
     "key": "israelita#israelite",

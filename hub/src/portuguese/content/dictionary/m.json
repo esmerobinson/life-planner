@@ -6,6 +6,13 @@
     "gloss": "stain · blemish",
     "info": "Literary. Sem mácula = spotless, without a stain (also morally: pure)."
   },
+  "madureza#maturity": {
+    "key": "madureza#maturity",
+    "kind": "word",
+    "lemma": "madureza",
+    "gloss": "maturity · middle age · ripeness",
+    "info": "The mature years, between youth and old age. Old; today: maturidade, meia-idade (middle age)."
+  },
   "mãe#mother": {
     "key": "mãe#mother",
     "kind": "word",
@@ -130,6 +137,20 @@
       "ex": [
         ["Mandei consertar o carro.","I had the car repaired."],
         ["Me manda uma mensagem.","Send me a message."]
+      ]
+    }
+  },
+  "mandar#send": {
+    "key": "mandar#send",
+    "kind": "verb",
+    "lemma": "mandar",
+    "gloss": "to send",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mandar = to send: mandar uma mensagem, mandar alguém para a escola. Very common: me manda o endereço (send me the address). Mandar beijos = to send love.",
+      "ex": [
+        ["Me manda uma mensagem quando chegar.","Send me a message when you arrive. (chegar: future subjunctive)"],
+        ["Mandaram o filho estudar fora.","They sent their son to study abroad."]
       ]
     }
   },
@@ -305,6 +326,13 @@
     "info": "Ter medo de = to be afraid of: tenho medo de altura (I'm afraid of heights). The book also has 'medo a' (medo ao cavalo), which Brazilians no longer say.",
     "note": "Today: 'ter medo de'. 'Medo a' is old-fashioned."
   },
+  "medroso#fearful": {
+    "key": "medroso#fearful",
+    "kind": "word",
+    "lemma": "medroso",
+    "gloss": "fearful · timid · scared",
+    "info": "Easily frightened, from medo (fear). Still everyday: não seja medroso! = don't be a scaredy-cat!"
+  },
   "meias-palavras#phrase": {
     "key": "meias-palavras#phrase",
     "kind": "phrase",
@@ -325,6 +353,13 @@
     "lemma": "meio",
     "gloss": "half · rather · somewhat",
     "info": "Before an adjective, meio = rather, a bit: meio desbotado = half faded. Very common in speech: tô meio cansada (I'm kind of tired). As a noun: the middle (no meio)."
+  },
+  "meio#means": {
+    "key": "meio#means",
+    "kind": "word",
+    "lemma": "meio",
+    "gloss": "means · way",
+    "info": "Meio (usually plural, meios) = the means, the way to do something: por meios pequenos = by small means. Meios de transporte = means of transport. Meio ambiente = the environment."
   },
   "melancolia#melancholy": {
     "key": "melancolia#melancholy",
@@ -509,6 +544,13 @@
     "gloss": "minister (of government)",
     "info": "Talking about 'a lua e os ministros' = the moon and the politicians: small talk."
   },
+  "minúcia#detail": {
+    "key": "minúcia#detail",
+    "kind": "word",
+    "lemma": "minúcia",
+    "gloss": "small detail · minor point",
+    "info": "A tiny detail. Usually plural: as minúcias. Minucioso = meticulous."
+  },
   "minuto#minute": {
     "key": "minuto#minute",
     "kind": "word",
@@ -637,6 +679,13 @@
     "gloss": "irksome · troublesome",
     "note": "Rare today. Brazilians say 'chato' (annoying, a pain) or 'incômodo'."
   },
+  "momento#moment": {
+    "key": "momento#moment",
+    "kind": "word",
+    "lemma": "momento",
+    "gloss": "moment",
+    "info": "A moment: um momento! = just a moment! No momento = at the moment."
+  },
   "monotonia#monotony": {
     "key": "monotonia#monotony",
     "kind": "word",
@@ -746,6 +795,13 @@
     "kind": "word",
     "lemma": "motivo",
     "gloss": "reason · motive"
+  },
+  "movediço#moving": {
+    "key": "movediço#moving",
+    "kind": "word",
+    "lemma": "movediço",
+    "gloss": "moving · unsteady · floating",
+    "info": "That moves easily, not fixed. Areia movediça = quicksand. Ponte movediça here = a bridge that floats and moves (the line of canoes)."
   },
   "mover#move": {
     "key": "mover#move",

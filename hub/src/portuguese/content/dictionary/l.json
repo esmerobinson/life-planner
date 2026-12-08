@@ -133,6 +133,13 @@
     "info": "Singular used for 'vegetables' in general.",
     "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
   },
+  "lei#law": {
+    "key": "lei#law",
+    "kind": "word",
+    "lemma": "lei",
+    "gloss": "law",
+    "info": "A law. Estudar leis (old) = to study law; today 'estudar direito' or 'fazer direito'. São Paulo's law school (1827) trained much of Brazil's elite."
+  },
   "leitão#suckling-pig": {
     "key": "leitão#suckling-pig",
     "kind": "word",
@@ -152,6 +159,20 @@
     "kind": "word",
     "lemma": "leitura",
     "gloss": "reading"
+  },
+  "lembrar#bring-up": {
+    "key": "lembrar#bring-up",
+    "kind": "verb",
+    "lemma": "lembrar",
+    "gloss": "to bring up · to remind (people) of",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Lembrar algo (a alguém) = to bring something up, remind someone of it: lembrou o caso = he brought the matter up. Me lembra amanhã? = remind me tomorrow? The same verb also means 'to remember'.",
+      "ex": [
+        ["Ela lembrou que a reunião era às três.","She pointed out that the meeting was at three."],
+        ["Me lembra de ligar pra ele.","Remind me to call him."]
+      ]
+    }
   },
   "lembrar#occur-to": {
     "key": "lembrar#occur-to",
@@ -202,6 +223,13 @@
       ],
       "left": "'Não me lembra' survives in Portugal and in very formal writing. In Brazil it sounds 1800s."
     }
+  },
+  "lento#slow": {
+    "key": "lento#slow",
+    "kind": "word",
+    "lemma": "lento",
+    "gloss": "slow",
+    "info": "Slow. Devagar is the adverb (slowly); lento is the adjective: a internet está lenta."
   },
   "lépido#nimble": {
     "key": "lépido#nimble",
@@ -356,6 +384,20 @@
     "gloss": "smooth · plain · straight (hair)",
     "info": "Cabelo liso = straight hair. In slang 'estar liso' = to be broke."
   },
+  "lívido#livid": {
+    "key": "lívido#livid",
+    "kind": "word",
+    "lemma": "lívido",
+    "gloss": "livid · deathly pale",
+    "info": "Of the face: pale, drained of colour (with anger, fear or illness). Literary."
+  },
+  "livro-de-horas#phrase": {
+    "key": "livro-de-horas#phrase",
+    "kind": "phrase",
+    "lemma": "livro de Horas",
+    "gloss": "book of Hours",
+    "info": "A prayer book with the prayers for each hour of the day (the Hours), used by lay Catholics."
+  },
   "livro#book": {
     "key": "livro#book",
     "kind": "word",
@@ -406,6 +448,13 @@
     "kind": "word",
     "lemma": "lua",
     "gloss": "moon"
+  },
+  "lúcido#clear-headed": {
+    "key": "lúcido#clear-headed",
+    "kind": "word",
+    "lemma": "lúcido",
+    "gloss": "clear-headed · lucid",
+    "info": "Thinking clearly; fully conscious. Ele está lúcido = he's in his right mind."
   },
   "lugar#place": {
     "key": "lugar#place",

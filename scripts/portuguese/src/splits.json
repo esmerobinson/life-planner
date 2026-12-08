@@ -20,7 +20,8 @@
   ],
   "acudir": [
     "acudir#come-running",
-    "acudir#come-to-mind"
+    "acudir#come-to-mind",
+    "acudir#reply"
   ],
   "alcançar": [
     "alcançar#grasp",
@@ -50,6 +51,10 @@
   "baixo": [
     "baixo#bass",
     "baixo#short"
+  ],
+  "bastante": [
+    "bastante#enough",
+    "bastante#quite-a-few"
   ],
   "bilhete": [
     "bilhete#note",
@@ -121,7 +126,8 @@
   ],
   "demais": [
     "demais#besides",
-    "demais#the-rest"
+    "demais#the-rest",
+    "demais#too-much"
   ],
   "descobrir": [
     "descobrir#discover",
@@ -236,6 +242,7 @@
     "largo#long"
   ],
   "lembrar": [
+    "lembrar#bring-up",
     "lembrar#occur-to",
     "lembrar#remember"
   ],
@@ -243,6 +250,14 @@
     "mal#badly",
     "mal#hardly",
     "mal#harm"
+  ],
+  "mandar": [
+    "mandar#have-done",
+    "mandar#send"
+  ],
+  "meio": [
+    "meio#half",
+    "meio#means"
   ],
   "mesmo": [
     "mesmo#really",
@@ -273,6 +288,10 @@
   "o-mais": [
     "o-mais#most",
     "o-mais#phrase"
+  ],
+  "ora": [
+    "ora#at-times",
+    "ora#well"
   ],
   "os": [
     "os#that-which",
@@ -341,6 +360,10 @@
     "querer#love",
     "querer#want"
   ],
+  "reparar": [
+    "reparar#make-amends",
+    "reparar#notice"
+  ],
   "sair": [
     "sair#come-up",
     "sair#leave"
@@ -370,6 +393,10 @@
     "só#alone",
     "só#only"
   ],
+  "tamanho": [
+    "tamanho#size",
+    "tamanho#such-great"
+  ],
   "tartaruga": [
     "tartaruga#tortoise",
     "tartaruga#tortoiseshell"
@@ -386,6 +413,10 @@
   "trazer": [
     "trazer#bring",
     "trazer#wear"
+  ],
+  "usar": [
+    "usar#be-used-to",
+    "usar#use"
   ],
   "vagar": [
     "vagar#slowness",

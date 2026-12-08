@@ -69,6 +69,20 @@
     "gloss": "sacristan · altar server",
     "info": "The man who looks after the sacristy (the room for the priest's robes and vessels) and helps the priest at mass."
   },
+  "sacudir#shake": {
+    "key": "sacudir#shake",
+    "kind": "verb",
+    "lemma": "sacudir",
+    "gloss": "to shake",
+    "verb": {
+      "form": "Irregular like subir: sacudo, sacode, sacudimos, sacodem.",
+      "use": "Sacudir = to shake: sacudir o tapete (shake the rug), sacudir alguém (shake someone). Sacudir a poeira = to dust yourself off, get over something.",
+      "ex": [
+        ["Sacode o tapete lá fora.","Shake the rug outside."],
+        ["Ela me sacudiu pra eu acordar.","She shook me to wake me up."]
+      ]
+    }
+  },
   "sair#come-up": {
     "key": "sair#come-up",
     "kind": "verb",
@@ -120,6 +134,27 @@
     "gloss": "remains · balance · what is left",
     "info": "The balance of an account (o saldo da conta), what is left over. 'Os saldos da juventude' = what was left of her youth. Saldo positivo = a good outcome."
   },
+  "saltar#jump": {
+    "key": "saltar#jump",
+    "kind": "verb",
+    "lemma": "saltar",
+    "gloss": "to jump · to leap",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Saltar = to jump, leap. Brazilians mostly say 'pular' for jumping; saltar is used for sports (salto em altura = high jump) and for getting off: saltar do ônibus.",
+      "ex": [
+        ["Ele saltou o muro.","He jumped over the wall."],
+        ["Vou saltar no próximo ponto.","I'm getting off at the next stop."]
+      ]
+    }
+  },
+  "saltinho#little-hop": {
+    "key": "saltinho#little-hop",
+    "kind": "word",
+    "lemma": "saltinho",
+    "gloss": "little hop · little jump",
+    "info": "Salto + -inho: a small jump. Aos saltinhos = in little hops, bit by bit."
+  },
   "salvar#save": {
     "key": "salvar#save",
     "kind": "verb",
@@ -168,6 +203,13 @@
     "lemma": "S. José",
     "gloss": "St Joseph's (the seminary)",
     "info": "S. is short for São (Saint). 'O (seminário) de S. José' = the Seminário de São José, Rio de Janeiro's seminary for training priests."
+  },
+  "são-paulo#phrase": {
+    "key": "são-paulo#phrase",
+    "kind": "phrase",
+    "lemma": "São Paulo",
+    "gloss": "São Paulo",
+    "info": "The city of São Paulo. In the 1850s, a small town known for its law school (Faculdade de Direito, 1827); S. is short for São (Saint)."
   },
   "sapato#shoe": {
     "key": "sapato#shoe",
@@ -225,6 +267,13 @@
       ]
     }
   },
+  "satisfeito#pleased": {
+    "key": "satisfeito#pleased",
+    "kind": "word",
+    "lemma": "satisfeito",
+    "gloss": "pleased · satisfied · full",
+    "info": "Pleased, content: satisfeito com / de. After a meal: estou satisfeito = I'm full (polite)."
+  },
   "saudade#longing": {
     "key": "saudade#longing",
     "kind": "word",
@@ -272,6 +321,13 @@
     "lemma": "secreto",
     "gloss": "secret",
     "info": "The adjective; the noun is segredo (a secret). Amigo secreto = Secret Santa."
+  },
+  "sege#chaise": {
+    "key": "sege#chaise",
+    "kind": "word",
+    "lemma": "sege",
+    "gloss": "chaise · old carriage",
+    "info": "An old two-wheeled carriage with a single seat; loosely, any carriage. Gone from use."
   },
   "seguinte#following": {
     "key": "seguinte#following",
@@ -462,6 +518,13 @@
     "gloss": "sense · meaning",
     "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
   },
+  "sentimento#feeling": {
+    "key": "sentimento#feeling",
+    "kind": "word",
+    "lemma": "sentimento",
+    "gloss": "feeling",
+    "info": "A feeling, an emotion. Meus sentimentos = my condolences."
+  },
   "sentir-falta-de#phrase": {
     "key": "sentir-falta-de#phrase",
     "kind": "phrase",
@@ -483,6 +546,13 @@
         ["Ela se sentiu sozinha.","She felt lonely."]
       ]
     }
+  },
+  "separação#separation": {
+    "key": "separação#separation",
+    "kind": "word",
+    "lemma": "separação",
+    "gloss": "separation · parting",
+    "info": "Being parted; today also a couple's separation. Plural separações."
   },
   "separar#separate": {
     "key": "separar#separate",
@@ -518,6 +588,13 @@
     "lemma": "sepultura",
     "gloss": "grave · tomb",
     "info": "A grave. From sepultar (to bury). Everyday speech also says 'túmulo' or 'cova'."
+  },
+  "sequer#even": {
+    "key": "sequer#even",
+    "kind": "common",
+    "lemma": "sequer",
+    "gloss": "(not) even",
+    "info": "With a negative: not even. Não disse sequer obrigado = he didn't even say thank you. Speech often says 'nem': nem disse obrigado."
   },
   "ser-mister#phrase": {
     "key": "ser-mister#phrase",
@@ -607,6 +684,13 @@
       ]
     }
   },
+  "sete#seven": {
+    "key": "sete#seven",
+    "kind": "common",
+    "lemma": "sete",
+    "gloss": "seven",
+    "info": "Seven. Pintar o sete = to get up to mischief, paint the town red."
+  },
   "sétimo#seventh": {
     "key": "sétimo#seventh",
     "kind": "word",
@@ -641,6 +725,13 @@
     "lemma": "si",
     "gloss": "himself · herself · oneself (after a preposition)",
     "info": "Cada um sabe de si = everyone knows about himself. Com + si = consigo."
+  },
+  "significação#meaning": {
+    "key": "significação#meaning",
+    "kind": "word",
+    "lemma": "significação",
+    "gloss": "meaning · significance",
+    "info": "Meaning, importance. Today usually 'significado'."
   },
   "silêncio#silence": {
     "key": "silêncio#silence",
@@ -682,6 +773,21 @@
     "lemma": "sinfonia",
     "gloss": "overture · symphony",
     "info": "In opera, the sinfonia is the overture, the music played before the curtain rises. Today mostly a symphony."
+  },
+  "sinhazinha#missy": {
+    "key": "sinhazinha#missy",
+    "kind": "word",
+    "lemma": "sinhazinha",
+    "gloss": "missy · little mistress",
+    "info": "Sinhá (from senhora) + -zinha: the word enslaved people used for the master's young daughter, or any young lady. The language of slavery.",
+    "note": "Gone from everyday speech; met today in history, novels and soap operas set in the slavery era."
+  },
+  "sinuoso#winding": {
+    "key": "sinuoso#winding",
+    "kind": "word",
+    "lemma": "sinuoso",
+    "gloss": "winding · roundabout · devious",
+    "info": "Full of curves: uma estrada sinuosa. Of a plan or a person: indirect, roundabout."
   },
   "só#alone": {
     "key": "só#alone",
@@ -935,12 +1041,26 @@
       ]
     }
   },
+  "sucessivamente#one-after-another": {
+    "key": "sucessivamente#one-after-another",
+    "kind": "word",
+    "lemma": "sucessivamente",
+    "gloss": "one after another · in succession",
+    "info": "Sucessivo + -mente (= -ly). E assim sucessivamente = and so on."
+  },
   "suficiente#sufficient": {
     "key": "suficiente#sufficient",
     "kind": "word",
     "lemma": "suficiente",
     "gloss": "sufficient · enough",
     "info": "Enough: dinheiro suficiente."
+  },
+  "sujeito#fellow": {
+    "key": "sujeito#fellow",
+    "kind": "word",
+    "lemma": "sujeito",
+    "gloss": "fellow · guy · character",
+    "info": "A person, a man, often with a hint of scorn: um sujeito estranho. Also the subject of a sentence. Everyday in Brazil, like 'cara'."
   },
   "supérfluo#unnecessary": {
     "key": "supérfluo#unnecessary",
@@ -1024,6 +1144,20 @@
       "ex": [
         ["A polícia suspeita do vizinho.","The police suspect the neighbour."],
         ["Eu já suspeitava.","I already suspected it."]
+      ]
+    }
+  },
+  "suspender#stop": {
+    "key": "suspender#stop",
+    "kind": "verb",
+    "lemma": "suspender",
+    "gloss": "to stop · to call off · to suspend",
+    "verb": {
+      "form": "Regular -er verb; participles suspendido and suspenso.",
+      "use": "Suspender = to stop, call off for now (suspender a aula), to suspend (a student, a payment), or to lift up. Suspense = suspense.",
+      "ex": [
+        ["Suspenderam o jogo por causa da chuva.","They called off the match because of the rain."],
+        ["Ele foi suspenso da escola.","He was suspended from school."]
       ]
     }
   },

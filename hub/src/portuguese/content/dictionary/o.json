@@ -231,6 +231,13 @@
     "info": "An exclamation of surprise or mild annoyance.",
     "note": "Today: 'Ué!' or 'Que isso!'."
   },
+  "ora#at-times": {
+    "key": "ora#at-times",
+    "kind": "common",
+    "lemma": "ora… ora",
+    "gloss": "now… now · sometimes… sometimes",
+    "info": "Ora… ora = at one moment… at the next: ora ri, ora chora = now she laughs, now she cries. Written style; speech: às vezes… às vezes, uma hora… outra hora."
+  },
   "ora#well": {
     "key": "ora#well",
     "kind": "common",
@@ -259,6 +266,13 @@
     "lemma": "ordem",
     "gloss": "order · command",
     "info": "An order, a command (por ordem de = by order of); also order, tidiness (em ordem). Ordem e Progresso = the motto on Brazil's flag. Plural ordens."
+  },
+  "ordenação#ordination": {
+    "key": "ordenação#ordination",
+    "kind": "word",
+    "lemma": "ordenação",
+    "gloss": "ordination",
+    "info": "The ceremony that makes someone a priest. From ordenar (to ordain; also to order, arrange)."
   },
   "ordenado#wage": {
     "key": "ordenado#wage",

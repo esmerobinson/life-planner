@@ -77,6 +77,20 @@
     "gloss": "quiet · silent",
     "info": "From calar, to fall silent. Ficar calado = to keep quiet. Cala a boca! = shut up!"
   },
+  "calar#fall-silent": {
+    "key": "calar#fall-silent",
+    "kind": "verb",
+    "lemma": "calar",
+    "gloss": "(calar-se) to fall silent · to keep quiet",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Calar-se = to go quiet: ela se calou. Cala a boca! = shut up! (rude). Quem cala consente = silence means consent.",
+      "ex": [
+        ["Ele se calou de repente.","He suddenly went quiet."],
+        ["Cala a boca!","Shut up!"]
+      ]
+    }
+  },
   "calça#trousers": {
     "key": "calça#trousers",
     "kind": "word",
@@ -206,6 +220,13 @@
     "gloss": "innocent · pure",
     "info": "Printed 'candida' in this text; spelled cândida today. From the Latin for 'white'."
   },
+  "canoa#canoe": {
+    "key": "canoa#canoe",
+    "kind": "word",
+    "lemma": "canoa",
+    "gloss": "canoe · small boat",
+    "info": "A canoe, a small open boat; a word from the Taíno language of the Caribbean."
+  },
   "cansado#tired": {
     "key": "cansado#tired",
     "kind": "word",
@@ -326,6 +347,13 @@
     "gloss": "face",
     "info": "A cara = the face. In Brazilian slang 'o cara' = the guy, and 'cara!' = man!, dude!"
   },
+  "caráter#character": {
+    "key": "caráter#character",
+    "kind": "word",
+    "lemma": "caráter",
+    "gloss": "character · nature",
+    "info": "A person's character, moral nature. Plural caracteres. Sem caráter = unprincipled, dishonest."
+  },
   "carne#flesh": {
     "key": "carne#flesh",
     "kind": "word",
@@ -339,6 +367,13 @@
     "lemma": "caro",
     "gloss": "dear · expensive",
     "info": "Meu caro = my dear (in a letter). Usually caro means expensive: tá caro!"
+  },
+  "carola#holy-joe": {
+    "key": "carola#holy-joe",
+    "kind": "word",
+    "lemma": "carola",
+    "gloss": "bigot · over-devout churchgoer",
+    "info": "Someone who is excessively devout and always at church (= beato). Still used in Brazil, mostly with scorn: ela é muito carola."
   },
   "casa-de-sapé#phrase": {
     "key": "casa-de-sapé#phrase",
@@ -515,6 +550,13 @@
     "lemma": "centro",
     "gloss": "centre · middle"
   },
+  "cera#wax": {
+    "key": "cera#wax",
+    "kind": "word",
+    "lemma": "cera",
+    "gloss": "wax",
+    "info": "Wax (of candles, bees, polish). Cor de cera = the yellowish-white of a candle: deathly pale. Fazer cera = to dawdle, waste time on purpose (in football: to slow the game)."
+  },
   "cercar#surround": {
     "key": "cercar#surround",
     "kind": "verb",
@@ -535,6 +577,27 @@
     "lemma": "cerimônia",
     "gloss": "ceremony · formality",
     "info": "De cerimônia = formal. 'Sem cerimônia' = without fuss, make yourself at home."
+  },
+  "cerrar#clench": {
+    "key": "cerrar#clench",
+    "kind": "verb",
+    "lemma": "cerrar",
+    "gloss": "to clench · to close tightly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cerrar = to close tightly: cerrar os dentes / os punhos (clench your teeth / fists). Literary; speech: fechar, apertar. Cerrado (closed, dense) is also the name of Brazil's central savanna.",
+      "ex": [
+        ["Ele cerrou os punhos.","He clenched his fists."],
+        ["Ela fechou a boca e apertou os dentes.","She shut her mouth and clenched her teeth. (speech)"]
+      ]
+    }
+  },
+  "certamente#certainly": {
+    "key": "certamente#certainly",
+    "kind": "word",
+    "lemma": "certamente",
+    "gloss": "certainly · surely",
+    "info": "Certo + -mente (= -ly): surely, without doubt. Also 'certainly!' as an answer. Speech: com certeza."
   },
   "certidão#certificate": {
     "key": "certidão#certificate",
@@ -746,6 +809,13 @@
       ]
     }
   },
+  "choro#crying": {
+    "key": "choro#crying",
+    "kind": "word",
+    "lemma": "choro",
+    "gloss": "crying · weeping",
+    "info": "Crying, tears. Cousa de choro = something to cry about. Also choro (chorinho), the instrumental music born in Rio in the late 1800s."
+  },
   "chupado#hollow-cheeked": {
     "key": "chupado#hollow-cheeked",
     "kind": "word",
@@ -788,6 +858,13 @@
     "gloss": "fifty",
     "info": "Written cinqüenta in the book (1899 spelling).",
     "note": "Spelled 'cinquenta' since 2009 (no ¨)."
+  },
+  "circunstância#detail": {
+    "key": "circunstância#detail",
+    "kind": "word",
+    "lemma": "circunstância",
+    "gloss": "detail · circumstance",
+    "info": "A circumstance; the details of how something happened. Nas circunstâncias = in the circumstances."
   },
   "citar#quote": {
     "key": "citar#quote",
@@ -850,6 +927,20 @@
         ["Você me cobre amanhã?","Will you cover for me tomorrow?"]
       ]
     }
+  },
+  "cocada#coconut-sweet": {
+    "key": "cocada#coconut-sweet",
+    "kind": "word",
+    "lemma": "cocada",
+    "gloss": "cocada · coconut sweet",
+    "info": "A Brazilian sweet of grated coconut cooked with sugar, white or brown (cocada preta). Still sold by street vendors and on beaches."
+  },
+  "cocadinha#little-coconut-sweet": {
+    "key": "cocadinha#little-coconut-sweet",
+    "kind": "word",
+    "lemma": "cocadinha",
+    "gloss": "little coconut sweet",
+    "info": "Cocada + -inha: a small cocada, said fondly by the seller to make it tempting."
   },
   "coçar#scratch": {
     "key": "coçar#scratch",
@@ -977,6 +1068,20 @@
     "kind": "common",
     "lemma": "com",
     "gloss": "with"
+  },
+  "combater#fight-against": {
+    "key": "combater#fight-against",
+    "kind": "verb",
+    "lemma": "combater",
+    "gloss": "to fight (against) · to oppose",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Combater = to fight against, combat: combater a dengue, combater a fome. O combate = the fight.",
+      "ex": [
+        ["É preciso combater a desigualdade.","We need to fight inequality."],
+        ["Combatiam a ideia com argumentos.","They opposed the idea with arguments."]
+      ]
+    }
   },
   "começar-por#begin-by": {
     "key": "começar-por#begin-by",
@@ -1221,6 +1326,13 @@
     "kind": "word",
     "lemma": "concentração",
     "gloss": "concentration · deep thought"
+  },
+  "concepção#conception": {
+    "key": "concepção#conception",
+    "kind": "word",
+    "lemma": "concepção",
+    "gloss": "conception · design · idea",
+    "info": "An idea or plan as it is conceived; also the conception of a child."
   },
   "concluir#conclude": {
     "key": "concluir#conclude",
@@ -1632,6 +1744,13 @@
       ]
     }
   },
+  "conversa#conversation": {
+    "key": "conversa#conversation",
+    "kind": "word",
+    "lemma": "conversa",
+    "gloss": "conversation · talk · chat",
+    "info": "A conversation, a chat: bater um papo / ter uma conversa. In speech 'conversa!' or 'conversa fiada' = nonsense, empty talk."
+  },
   "conversação#conversation": {
     "key": "conversação#conversation",
     "kind": "word",
@@ -1695,6 +1814,13 @@
         ["Não copia a minha prova!","Don't copy my test!"]
       ]
     }
+  },
+  "copo#glass": {
+    "key": "copo#glass",
+    "kind": "word",
+    "lemma": "copo",
+    "gloss": "glass (for drinking)",
+    "info": "A drinking glass, without a stem: um copo d'água = a glass of water. A stemmed glass is a taça."
   },
   "coqueiro#coconut-palm": {
     "key": "coqueiro#coconut-palm",
@@ -1932,6 +2058,20 @@
     "gloss": "growing · increasing",
     "info": "From crescer (to grow). Lua crescente = waxing moon."
   },
+  "crescer#grow": {
+    "key": "crescer#grow",
+    "kind": "verb",
+    "lemma": "crescer",
+    "gloss": "to grow",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (cresço, cresça).",
+      "use": "Crescer = to grow (people, plants, numbers). Quando eu crescer… = when I grow up… Cresce e aparece! = grow up! (to someone acting like a child).",
+      "ex": [
+        ["Como você cresceu!","How you've grown!"],
+        ["Quando crescer, quero ser médica.","When I grow up, I want to be a doctor. (crescer: future subjunctive)"]
+      ]
+    }
+  },
   "criação#creation": {
     "key": "criação#creation",
     "kind": "word",
@@ -2041,6 +2181,13 @@
     "lemma": "crítica",
     "gloss": "criticism · review",
     "info": "Fault-finding, and a review of a book or film."
+  },
+  "cruz#cross": {
+    "key": "cruz#cross",
+    "kind": "word",
+    "lemma": "cruz",
+    "gloss": "cross",
+    "info": "A cross; the Christian cross. Plural cruzes. Cruz-credo! / Credo! = good grief!, heaven forbid!"
   },
   "cuidado#care": {
     "key": "cuidado#care",

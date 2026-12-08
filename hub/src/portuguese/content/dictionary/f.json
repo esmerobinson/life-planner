@@ -98,6 +98,13 @@
     "gloss": "Faust",
     "info": "Faust (1808), the play by the German poet Goethe. 'Aí vindes outra vez, inquietas sombras?' is from its opening poem, where the poet sees the figures of his youth come back."
   },
+  "favor#favour": {
+    "key": "favor#favour",
+    "kind": "word",
+    "lemma": "favor",
+    "gloss": "favour",
+    "info": "A favour: fazer um favor. Por favor = please. Não é favor = it's no favour, it's your due. A favor de = in favour of."
+  },
   "fazenda#estate": {
     "key": "fazenda#estate",
     "kind": "word",
@@ -406,6 +413,13 @@
     "lemma": "figura",
     "gloss": "figure"
   },
+  "fila#line": {
+    "key": "fila#line",
+    "kind": "word",
+    "lemma": "fila",
+    "gloss": "line · row · queue",
+    "info": "A line of things or people; in Brazil, a queue: fazer fila, furar a fila (jump the queue)."
+  },
   "filha#daughter": {
     "key": "filha#daughter",
     "kind": "word",
@@ -571,6 +585,13 @@
     "gloss": "the courts · the bar",
     "info": "The law courts, where justice is done. No foro = at the bar, practising law. Foro íntimo = your own conscience."
   },
+  "fortaleza-da-laje#phrase": {
+    "key": "fortaleza-da-laje#phrase",
+    "kind": "phrase",
+    "lemma": "fortaleza da Laje",
+    "gloss": "the Laje fortress",
+    "info": "A small fort built on a rock (laje = a flat slab of rock) at the mouth of Guanabara Bay, Rio de Janeiro, a short way from the shore."
+  },
   "forte#strong": {
     "key": "forte#strong",
     "kind": "word",
@@ -599,12 +620,26 @@
     "gloss": "photograph · photography",
     "info": "A photograph; in speech usually 'foto'."
   },
+  "frágil#flimsy": {
+    "key": "frágil#flimsy",
+    "kind": "word",
+    "lemma": "frágil",
+    "gloss": "flimsy · fragile · frail",
+    "info": "Easily broken. Plural frágeis. Cuidado, frágil! = careful, fragile!"
+  },
   "francamente#frankly": {
     "key": "francamente#frankly",
     "kind": "word",
     "lemma": "francamente",
     "gloss": "frankly · honestly",
     "info": "From franco (frank) + -mente. On its own, 'Francamente!' shows annoyance: honestly!"
+  },
+  "franco#open": {
+    "key": "franco#open",
+    "kind": "word",
+    "lemma": "franco",
+    "gloss": "open · frank · outright",
+    "info": "Open, sincere, direct. Resistência franca = open resistance. Para ser franca = to be frank. Also the French franc."
   },
   "frase#sentence": {
     "key": "frase#sentence",
@@ -704,6 +739,13 @@
     "lemma": "fúria",
     "gloss": "fury · rage",
     "info": "Rage. Com fúria = furiously."
+  },
+  "furioso#furious": {
+    "key": "furioso#furious",
+    "kind": "word",
+    "lemma": "furioso",
+    "gloss": "furious",
+    "info": "Full of fury (fúria). Ficar furioso = to get furious."
   },
   "futuro#future": {
     "key": "futuro#future",
