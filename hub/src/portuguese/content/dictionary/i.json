@@ -185,6 +185,13 @@
     "gloss": "nature · character",
     "info": "Your natural character: uma pessoa de boa índole = a good-natured person."
   },
+  "infância#childhood": {
+    "key": "infância#childhood",
+    "kind": "word",
+    "lemma": "infância",
+    "gloss": "childhood",
+    "info": "Amigo de infância = childhood friend."
+  },
   "inferno#hell": {
     "key": "inferno#hell",
     "kind": "word",
@@ -253,6 +260,13 @@
     "gloss": "whole · entire",
     "info": "A casa inteira = the whole house. Por inteiro = completely."
   },
+  "intenso#intense": {
+    "key": "intenso#intense",
+    "kind": "word",
+    "lemma": "intenso",
+    "gloss": "intense · strong",
+    "info": "Strong, powerful. In speech 'intenso' also describes a passionate person: ela é muito intensa."
+  },
   "interior#inner": {
     "key": "interior#inner",
     "kind": "word",
@@ -286,6 +300,20 @@
         ["Ele interrompeu a leitura.","He broke off his reading."]
       ]
     }
+  },
+  "intervalo#interval": {
+    "key": "intervalo#interval",
+    "kind": "word",
+    "lemma": "intervalo",
+    "gloss": "interval · break",
+    "info": "A gap in time; the interval at a show; the break at school or work."
+  },
+  "intimidade#closeness": {
+    "key": "intimidade#closeness",
+    "kind": "word",
+    "lemma": "intimidade",
+    "gloss": "closeness · intimacy · familiarity",
+    "info": "A close, familiar relationship. Ter intimidade com alguém = to be close to someone. Na intimidade = in private."
   },
   "inútil#useless": {
     "key": "inútil#useless",

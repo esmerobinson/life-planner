@@ -74,6 +74,13 @@
     "gloss": "only · solely",
     "info": "From único (only, sole) + -mente (= -ly). At the start of a sentence it adds a limit: 'only, she did one thing…'. In speech: só, apenas."
   },
+  "unido#close-together": {
+    "key": "unido#close-together",
+    "kind": "word",
+    "lemma": "unido",
+    "gloss": "close together · united",
+    "info": "Unido = joined, close. Unidinhos = unidos + -inho: snugly close, inseparable. A família é muito unida = the family is very close."
+  },
   "uns#some": {
     "key": "uns#some",
     "kind": "common",

@@ -34,6 +34,20 @@
     "gloss": "bass (voice) · low · short",
     "info": "In music: the lowest male voice, or a bass guitar. Everyday: low, short (ele é baixo = he's short), quiet (fala baixo = speak quietly)."
   },
+  "bálsamo#balm": {
+    "key": "bálsamo#balm",
+    "kind": "word",
+    "lemma": "bálsamo",
+    "gloss": "balm",
+    "info": "A soothing ointment; figuratively, anything that soothes: suas palavras foram um bálsamo."
+  },
+  "bambo#weak": {
+    "key": "bambo#weak",
+    "kind": "word",
+    "lemma": "bambo",
+    "gloss": "weak · wobbly · slack",
+    "info": "Not firm: pernas bambas (legs like jelly), uma corda bamba (a slack rope). Andar na corda bamba = to walk a tightrope, be in a shaky situation."
+  },
   "bandó#bandeau": {
     "key": "bandó#bandeau",
     "kind": "word",
@@ -234,12 +248,26 @@
     "gloss": "good · kind",
     "info": "Bom, boa, bons, boas. Boa criatura = a good soul, a kind person. Bom dia = good morning; tudo bom? = how's it going?"
   },
+  "bondade#goodness": {
+    "key": "bondade#goodness",
+    "kind": "word",
+    "lemma": "bondade",
+    "gloss": "goodness · kindness",
+    "info": "From bom (good). Tenha a bondade = please, be so kind (formal)."
+  },
   "bonito#lovely": {
     "key": "bonito#lovely",
     "kind": "word",
     "lemma": "bonito",
     "gloss": "lovely · beautiful · fine",
     "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
+  },
+  "borboleta#butterfly": {
+    "key": "borboleta#butterfly",
+    "kind": "word",
+    "lemma": "borboleta",
+    "gloss": "butterfly",
+    "info": "Also the turnstile on a Brazilian bus (a borboleta)."
   },
   "botica#medicine-chest": {
     "key": "botica#medicine-chest",

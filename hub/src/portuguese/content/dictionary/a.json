@@ -13,6 +13,13 @@
     "gloss": "in certain respects",
     "note": "Today: 'em certos aspectos' or 'de certa forma'."
   },
+  "a-fim-de#phrase": {
+    "key": "a-fim-de#phrase",
+    "kind": "phrase",
+    "lemma": "a fim de",
+    "gloss": "in order to · so as to",
+    "info": "A fim de + infinitive = in order to. Formal; in speech: pra. In Brazilian slang 'estar a fim de' means to feel like (tô a fim de sair) or to fancy someone (ele tá a fim de você)."
+  },
   "à-força-de#phrase": {
     "key": "à-força-de#phrase",
     "kind": "phrase",
@@ -163,6 +170,20 @@
       ]
     }
   },
+  "abarcar#embrace": {
+    "key": "abarcar#embrace",
+    "kind": "verb",
+    "lemma": "abarcar",
+    "gloss": "to embrace · to take in · to encompass",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (abarquei).",
+      "use": "Abarcar = to put your arms around, to take in, to cover (a whole area or subject): o livro abarca dois séculos.",
+      "ex": [
+        ["O projeto abarca toda a cidade.","The project covers the whole city."],
+        ["Não dá pra abarcar tudo.","You can't take everything on."]
+      ]
+    }
+  },
   "abel#abel": {
     "key": "abel#abel",
     "kind": "name",
@@ -183,6 +204,13 @@
         ["Querem abolir essa taxa.","They want to scrap this fee."]
       ]
     }
+  },
+  "abominação#abomination": {
+    "key": "abominação#abomination",
+    "kind": "word",
+    "lemma": "abominação",
+    "gloss": "abomination · horror",
+    "info": "Something hateful, especially in religious language."
   },
   "aborrecer#annoy": {
     "key": "aborrecer#annoy",
@@ -567,6 +595,27 @@
       ]
     }
   },
+  "adivinhar#guess": {
+    "key": "adivinhar#guess",
+    "kind": "verb",
+    "lemma": "adivinhar",
+    "gloss": "to guess · to divine",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Adivinhar = to guess, work out something not said: adivinha quem chegou! (guess who's here!). Adivinho = fortune-teller.",
+      "ex": [
+        ["Adivinha!","Guess!"],
+        ["Como você adivinhou?","How did you guess?"]
+      ]
+    }
+  },
+  "admirável#admirable": {
+    "key": "admirável#admirable",
+    "kind": "word",
+    "lemma": "admirável",
+    "gloss": "admirable · wonderful",
+    "info": "Worth admiring. Plural admiráveis."
+  },
   "admitir#admit": {
     "key": "admitir#admit",
     "kind": "verb",
@@ -587,6 +636,13 @@
     "lemma": "adolescência",
     "gloss": "adolescence · youth"
   },
+  "adolescente#adolescent": {
+    "key": "adolescente#adolescent",
+    "kind": "word",
+    "lemma": "adolescente",
+    "gloss": "adolescent · teenager",
+    "info": "The same for a boy or a girl: o / a adolescente. Brazilians joke that teenagers are 'aborrecentes' (aborrecer = to annoy)."
+  },
   "adorno#ornament": {
     "key": "adorno#ornament",
     "kind": "word",
@@ -605,6 +661,21 @@
       "ex": [
         ["Adquiri experiência.","I gained experience."],
         ["Ele adquiriu um apartamento.","He bought an apartment."]
+      ]
+    }
+  },
+  "advertir#notice": {
+    "key": "advertir#notice",
+    "kind": "verb",
+    "lemma": "advertir",
+    "gloss": "to notice · (today) to warn",
+    "note": "Today 'advertir' means to warn. For noticing: 'perceber' or 'notar'.",
+    "verb": {
+      "form": "Irregular in the eu form, like sentir: advirto, adverte, advertimos, advertem.",
+      "use": "Advertir (old) = to notice, become aware. Today advertir = to warn, give a formal warning: o professor advertiu o aluno. Advertência = a warning, a caution.",
+      "ex": [
+        ["Adverti que estava só.","I noticed I was alone. (old)"],
+        ["O juiz advertiu o jogador.","The referee cautioned the player. (today)"]
       ]
     }
   },
@@ -968,6 +1039,13 @@
       ]
     }
   },
+  "amarelado#yellowed": {
+    "key": "amarelado#yellowed",
+    "kind": "word",
+    "lemma": "amarelado",
+    "gloss": "yellowed · yellowish",
+    "info": "From amarelo (yellow): gone yellow with age, or a bit yellow. -ado / -ada here = 'gone…, -ish'."
+  },
   "amargo#bitter": {
     "key": "amargo#bitter",
     "kind": "word",
@@ -1023,6 +1101,20 @@
     "lemma": "amor",
     "gloss": "love",
     "info": "Love. Also an endearment: meu amor (my love), amor! (darling!)."
+  },
+  "amparar#steady": {
+    "key": "amparar#steady",
+    "kind": "verb",
+    "lemma": "amparar",
+    "gloss": "to steady · to support · to hold up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amparar = to hold up, support (a person who might fall), and to protect, help: amparar os pobres. Amparar-se = to steady yourself, lean on something: amparou-se na parede.",
+      "ex": [
+        ["Ela me amparou quando eu tropecei.","She held me up when I tripped."],
+        ["Ele se amparou no corrimão.","He steadied himself on the banister."]
+      ]
+    }
   },
   "amuado#sulky": {
     "key": "amuado#sulky",
@@ -1080,6 +1172,13 @@
     "lemma": "anedota",
     "gloss": "story · anecdote",
     "info": "A short, often funny story. Today 'anedota' usually means a joke; Brazilians say 'piada' or 'história'."
+  },
+  "anjo#angel": {
+    "key": "anjo#angel",
+    "kind": "word",
+    "lemma": "anjo",
+    "gloss": "angel",
+    "info": "Also a term of endearment: meu anjo = my angel, darling."
   },
   "ano-da-graça#phrase": {
     "key": "ano-da-graça#phrase",
@@ -1322,6 +1421,20 @@
       ]
     }
   },
+  "apresentar#present": {
+    "key": "apresentar#present",
+    "kind": "verb",
+    "lemma": "apresentar",
+    "gloss": "to present · to introduce · to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apresentar = to present, show; and to introduce people: deixa eu te apresentar a Ana. Apresentar-se = to introduce yourself, or to perform.",
+      "ex": [
+        ["Quero te apresentar minha irmã.","I want to introduce you to my sister."],
+        ["A banda se apresenta hoje.","The band is playing today."]
+      ]
+    }
+  },
   "aprovar#approve": {
     "key": "aprovar#approve",
     "kind": "verb",
@@ -1384,6 +1497,13 @@
     "gloss": "that (thing)",
     "info": "That, for things, ideas, far away: o que é aquilo? Here: 'that (saying)' of Scripture."
   },
+  "ar#air": {
+    "key": "ar#air",
+    "kind": "word",
+    "lemma": "ar",
+    "gloss": "air · (an air) a look",
+    "info": "The air we breathe (ao ar livre = in the open air), and the look on someone's face: um ar de riso = a look of laughter, an air of laughing. Ar-condicionado = air conditioning."
+  },
   "arco#hoop": {
     "key": "arco#hoop",
     "kind": "word",
@@ -1437,6 +1557,13 @@
         ["Ele fala arrastado.","He drawls (speaks in a drawn-out way)."]
       ]
     }
+  },
+  "arrepio#shiver": {
+    "key": "arrepio#shiver",
+    "kind": "word",
+    "lemma": "arrepio",
+    "gloss": "shiver · goosebumps",
+    "info": "A shiver of cold, fear or emotion. Me deu arrepio = it gave me goosebumps. Very common in speech."
   },
   "arte#art": {
     "key": "arte#art",
@@ -1598,6 +1725,20 @@
     "gloss": "until · up to · even",
     "info": "Até = until, as far as: até amanhã (see you tomorrow). Até ao fim is the 1899 and Portugal form; Brazil says até o fim."
   },
+  "atenção#attention": {
+    "key": "atenção#attention",
+    "kind": "word",
+    "lemma": "atenção",
+    "gloss": "attention",
+    "info": "Atenção! = look out! Chamar a atenção = to attract attention, or to tell someone off."
+  },
+  "atordoado#dazed": {
+    "key": "atordoado#dazed",
+    "kind": "word",
+    "lemma": "atordoado",
+    "gloss": "dazed · stunned",
+    "info": "From atordoar (to stun). Fiquei atordoado com a notícia = I was stunned by the news."
+  },
   "atrás#behind": {
     "key": "atrás#behind",
     "kind": "common",
@@ -1678,5 +1819,12 @@
     "lemma": "autos",
     "gloss": "court records · case files",
     "info": "Os autos = the papers of a court case. Also autos = cars (short for automóveis), a later meaning."
+  },
+  "aventura#adventure": {
+    "key": "aventura#adventure",
+    "kind": "word",
+    "lemma": "aventura",
+    "gloss": "adventure",
+    "info": "Also a short love affair: uma aventura."
   }
 }

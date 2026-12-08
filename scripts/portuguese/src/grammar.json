@@ -1532,5 +1532,175 @@
         " it needs se (or another trigger) before it."
       ]
     ]
+  },
+  "pronoun-possessive": {
+    "id": "pronoun-possessive",
+    "title": "me, lhe for 'my', 'her': lhe ouvia os passos",
+    "short": [
+      [
+        "me / lhe + 'o / a' + body part",
+        " = my / her (his) + body part: lhe ouvia os passos = I heard her footsteps."
+      ],
+      [
+        "English uses 'my, her';",
+        " 1899 Portuguese often uses the object pronoun and 'the'."
+      ]
+    ],
+    "what": [
+      [
+        "Possessive pronoun:",
+        " a 'whose' word such as my, her (meu, dela)."
+      ],
+      [
+        "The idea:",
+        " instead of 'her steps', Portuguese can say 'the steps to her': the pronoun says whose, the noun takes o / a (the)."
+      ],
+      [
+        "Mostly with",
+        " parts of the body, clothes and things very close to a person: hair, hand, mouth, steps."
+      ]
+    ],
+    "build": {
+      "intro": "Pronoun with the verb + the noun with o / a:",
+      "rows": [
+        [
+          "me … o / a",
+          "my: o coração parecia sair-me pela boca = my heart seemed to leap out of my mouth"
+        ],
+        [
+          "lhe … o / a",
+          "his / her: ouvia-lhe os passos = I heard her footsteps"
+        ],
+        [
+          "te … o / a",
+          "your: vou te cortar o cabelo = I'll cut your hair"
+        ],
+        [
+          "nos … o / a",
+          "our: roubaram-nos a casa = they robbed our house"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Everyday Brazilian:",
+        " a possessive or dela / dele: ouvia os passos dela, passava a mão no meu cabelo."
+      ],
+      [
+        "Still alive with body parts,",
+        " in speech too: me dói a cabeça, ele me pegou pela mão, vou te cortar o cabelo."
+      ]
+    ],
+    "ex": [
+      [
+        "Ela me passou a mão no cabelo.",
+        "She ran her hand through my hair."
+      ],
+      [
+        "Ela passou a mão no meu cabelo.",
+        "She ran her hand through my hair. (everyday)"
+      ],
+      [
+        "O médico lhe tomou o pulso.",
+        "The doctor took her pulse. (formal)"
+      ]
+    ],
+    "watch": [
+      [
+        "Don't add a possessive as well:",
+        " 'lhe ouvia os passos', not 'lhe ouvia os seus passos'."
+      ],
+      [
+        "Ask 'whose?'",
+        " If the pronoun answers 'whose (body part)?', translate it as my, his, her."
+      ]
+    ]
+  },
+  "diminutive-inho": {
+    "id": "diminutive-inho",
+    "title": "-inho, -zinho: small, dear, cosy",
+    "short": [
+      [
+        "-inho / -inha",
+        " makes a word small, dear or cosy: segredo → segredinho, unidos → unidinhos."
+      ],
+      [
+        "It can also tease,",
+        " or just soften what you say."
+      ]
+    ],
+    "what": [
+      [
+        "Diminutive:",
+        " an ending that makes a word smaller or more affectionate."
+      ],
+      [
+        "Feelings, not just size:",
+        " Bentinho = dear little Bento; segredinhos = little secrets, cosy and a bit suspicious."
+      ],
+      [
+        "Works on nouns, adjectives, even adverbs:",
+        " cafezinho, bonitinho, agorinha (right now)."
+      ]
+    ],
+    "build": {
+      "intro": "Drop the last vowel and add -inho / -inha; after a stressed vowel, a nasal or some consonants use -zinho:",
+      "rows": [
+        [
+          "segredo → segredinho",
+          "little secret"
+        ],
+        [
+          "unido → unidinho",
+          "snugly together"
+        ],
+        [
+          "pássaro → passarinho",
+          "little bird (the accent goes)"
+        ],
+        [
+          "café → cafezinho",
+          "a small coffee"
+        ],
+        [
+          "pão → pãozinho",
+          "a bread roll"
+        ]
+      ]
+    },
+    "today": [
+      [
+        "Everywhere in Brazilian speech:",
+        " um minutinho (just a minute), obrigadinho, devagarinho (nice and slowly)."
+      ],
+      [
+        "Names:",
+        " Bento → Bentinho, Ana → Aninha, Paulo → Paulinho."
+      ]
+    ],
+    "ex": [
+      [
+        "Espera um minutinho!",
+        "Wait just a minute!"
+      ],
+      [
+        "Que casinha bonitinha!",
+        "What a cute little house!"
+      ],
+      [
+        "Vamos tomar um cafezinho?",
+        "Shall we have a coffee?"
+      ]
+    ],
+    "watch": [
+      [
+        "Not always small:",
+        " 'um cafezinho' is just a coffee; 'agorinha' means 'just now'."
+      ],
+      [
+        "Spelling:",
+        " the written accent of the base word drops: pássaro → passarinho, café → cafezinho, vovó → vovozinha."
+      ]
+    ]
   }
 }

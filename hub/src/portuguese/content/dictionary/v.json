@@ -45,6 +45,13 @@
     "gloss": "slow · unhurried",
     "note": "Today in speech: 'devagar' (slowly) or 'lento'."
   },
+  "vago#vague": {
+    "key": "vago#vague",
+    "kind": "word",
+    "lemma": "vago",
+    "gloss": "vague · (also) vacant, free",
+    "info": "Unclear: uma resposta vaga. Also empty, free: o lugar está vago? = is this seat free?"
+  },
   "valer-a-pena#phrase": {
     "key": "valer-a-pena#phrase",
     "kind": "phrase",
@@ -208,6 +215,13 @@
       ]
     }
   },
+  "véspera#day-before": {
+    "key": "véspera#day-before",
+    "kind": "word",
+    "lemma": "véspera",
+    "gloss": "the day (or night) before · eve",
+    "info": "Na véspera = the day before. Véspera de Natal = Christmas Eve. Às vésperas de = on the eve of."
+  },
   "veste#garment": {
     "key": "veste#garment",
     "kind": "word",
@@ -362,6 +376,13 @@
       ]
     }
   },
+  "virtude#virtue": {
+    "key": "virtude#virtue",
+    "kind": "word",
+    "lemma": "virtude",
+    "gloss": "virtue",
+    "info": "Em virtude de = because of (formal)."
+  },
   "viúvo#widower": {
     "key": "viúvo#widower",
     "kind": "word",
@@ -382,6 +403,13 @@
         ["Ela vive viajando.","She's always travelling (lit. lives travelling)."]
       ]
     }
+  },
+  "vivo#living": {
+    "key": "vivo#living",
+    "kind": "word",
+    "lemma": "vivo",
+    "gloss": "living · alive · lively · bright",
+    "info": "Alive (está vivo), lively, bright (cores vivas). Ao vivo = live (on TV)."
   },
   "vizinho#neighbour": {
     "key": "vizinho#neighbour",
@@ -438,6 +466,13 @@
     "lemma": "vos",
     "gloss": "you · to you (plural, vós)",
     "info": "The object form of vós, the old plural 'you': agradeço-vos = I thank you (all). Brazil has dropped vós; today: 'agradeço a vocês'."
+  },
+  "vós#you-all": {
+    "key": "vós#you-all",
+    "kind": "common",
+    "lemma": "vós",
+    "gloss": "you (plural, old)",
+    "info": "The old plural 'you'. Brazil has dropped it from speech; it is kept in prayers, the Bible and solemn speeches. Today: vocês. Its verb forms end in -is or -stes: passastes = you passed."
   },
   "vosso#your": {
     "key": "vosso#your",

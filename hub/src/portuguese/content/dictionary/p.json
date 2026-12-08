@@ -89,6 +89,20 @@
     "gloss": "pale",
     "info": "Pale. Ficar pálido = to go pale."
   },
+  "palpitar#throb": {
+    "key": "palpitar#throb",
+    "kind": "verb",
+    "lemma": "palpitar",
+    "gloss": "to throb · to beat (the heart) · (Brazil) to give an opinion",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Palpitar = to throb, beat fast (the heart). In Brazil palpitar also means to give your opinion uninvited (dar palpite): ninguém pediu pra você palpitar.",
+      "ex": [
+        ["Meu coração palpitava.","My heart was pounding."],
+        ["Ele adora palpitar na vida dos outros.","He loves giving his opinion on other people's lives."]
+      ]
+    }
+  },
   "pandora#pandora": {
     "key": "pandora#pandora",
     "kind": "name",
@@ -124,6 +138,21 @@
     "gloss": "to · for",
     "info": "'fomos para a casa' = we went (moved) to the house.",
     "note": "Spoken Brazilian shortens it to 'pra'."
+  },
+  "parar#stop": {
+    "key": "parar#stop",
+    "kind": "verb",
+    "lemma": "parar",
+    "gloss": "to stop",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Parar = to stop (moving, or doing something): parar de + infinitive = to stop doing: parei de fumar. Para! = stop it! Ponto de ônibus: where the bus stops.",
+      "ex": [
+        ["Para com isso!","Stop that!"],
+        ["O ônibus parou no ponto.","The bus stopped at the stop."],
+        ["Parei de beber café.","I've stopped drinking coffee."]
+      ]
+    }
   },
   "parecer#seem": {
     "key": "parecer#seem",
@@ -250,6 +279,20 @@
       ]
     }
   },
+  "passar#go-over": {
+    "key": "passar#go-over",
+    "kind": "verb",
+    "lemma": "passar (passar a / para)",
+    "gloss": "to go over (into) · to cross (into)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar a / para + place = to go over into, to move across: passar para a sala ao lado (go into the next room). Passa pra cá! = come over here!",
+      "ex": [
+        ["Passa pra cá, tem lugar.","Come over here, there's room."],
+        ["Passamos para a outra sala.","We went through into the other room."]
+      ]
+    }
+  },
   "passar#happen": {
     "key": "passar#happen",
     "kind": "verb",
@@ -333,6 +376,13 @@
     "lemma": "peça",
     "gloss": "piece · play",
     "info": "A piece (of music, of a machine); a play (peça de teatro); a room (in Portugal). Pregar uma peça = to play a trick."
+  },
+  "pecado#sin": {
+    "key": "pecado#sin",
+    "kind": "word",
+    "lemma": "pecado",
+    "gloss": "sin",
+    "info": "Pecado mortal = mortal sin. In speech: que pecado! = what a shame!"
   },
   "pedir#ask": {
     "key": "pedir#ask",
@@ -445,6 +495,14 @@
     "lemma": "peito",
     "gloss": "chest · breast",
     "info": "The chest or breast. Ao peito = at the breast. De peito aberto = openly, wholeheartedly."
+  },
+  "pela-boca-fora#phrase": {
+    "key": "pela-boca-fora#phrase",
+    "kind": "phrase",
+    "lemma": "pela boca fora",
+    "gloss": "out through (my) mouth",
+    "info": "Por + a boca + fora = out of the mouth. 'O coração queria sair pela boca fora' = my heart wanted to leap out of my mouth, from fear or excitement.",
+    "note": "Today: 'o coração saindo pela boca'."
   },
   "pela#for-the": {
     "key": "pela#for-the",
@@ -588,6 +646,27 @@
     "gloss": "lost",
     "info": "The past participle of perder (to lose) used as an adjective. Alma perdida = lost soul. Estou perdido = I'm lost."
   },
+  "perdoar#forgive": {
+    "key": "perdoar#forgive",
+    "kind": "verb",
+    "lemma": "perdoar",
+    "gloss": "to forgive",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perdoar = to forgive: perdoar alguém, perdoar algo a alguém. Me perdoa? = will you forgive me? Perdão! = sorry! / pardon?",
+      "ex": [
+        ["Você me perdoa?","Do you forgive me?"],
+        ["Perdoei tudo a ele.","I forgave him everything."]
+      ]
+    }
+  },
+  "pergunta#question": {
+    "key": "pergunta#question",
+    "kind": "word",
+    "lemma": "pergunta",
+    "gloss": "question",
+    "info": "Fazer uma pergunta = to ask a question."
+  },
   "perguntar#ask": {
     "key": "perguntar#ask",
     "kind": "verb",
@@ -622,6 +701,13 @@
         ["Meus pais não me deixam sair.","My parents don't let me go out (everyday)."]
       ]
     }
+  },
+  "perna#leg": {
+    "key": "perna#leg",
+    "kind": "word",
+    "lemma": "perna",
+    "gloss": "leg",
+    "info": "Pernas bambas = weak, wobbly legs. Bater perna = to walk around a lot (Brazil, informal)."
   },
   "perpassar#glide-past": {
     "key": "perpassar#glide-past",
@@ -745,6 +831,20 @@
     "lemma": "pior",
     "gloss": "worse · worst",
     "info": "The irregular comparative of mau / ruim (bad). O pior = the worst."
+  },
+  "pisar#tread": {
+    "key": "pisar#tread",
+    "kind": "verb",
+    "lemma": "pisar",
+    "gloss": "to tread · to step on",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pisar = to step, tread (on): não pise na grama (keep off the grass). Pisar na bola = to mess up (Brazil, informal: 'step on the ball').",
+      "ex": [
+        ["Desculpa, pisei no seu pé.","Sorry, I stepped on your foot."],
+        ["Ele pisou na bola de novo.","He messed up again."]
+      ]
+    }
   },
   "plagiário#plagiarist": {
     "key": "plagiário#plagiarist",
@@ -978,6 +1078,13 @@
       "left": "Posto que survives in formal writing, where dictionaries give it two senses: 'although' and 'since, because'."
     }
   },
+  "pouco-a-pouco#phrase": {
+    "key": "pouco-a-pouco#phrase",
+    "kind": "phrase",
+    "lemma": "pouco a pouco",
+    "gloss": "little by little · gradually",
+    "info": "Still common. Also 'aos poucos': aos poucos fui entendendo."
+  },
   "pouco#little": {
     "key": "pouco#little",
     "kind": "common",
@@ -998,6 +1105,13 @@
         ["Pousou o copo na mesa.","He set the glass down on the table."]
       ]
     }
+  },
+  "prazer#pleasure": {
+    "key": "prazer#pleasure",
+    "kind": "word",
+    "lemma": "prazer",
+    "gloss": "pleasure",
+    "info": "Muito prazer! = pleased to meet you. Com prazer = with pleasure. Plural prazeres."
   },
   "prazo#term": {
     "key": "prazo#term",
@@ -1143,6 +1257,20 @@
     "lemma": "presilha",
     "gloss": "trouser strap · loop · clip",
     "info": "A strap or loop that holds something taut. Here, straps under the shoe that kept trousers stretched tight, a fashion of the early 1800s. Today a presilha is a hair clip or a belt loop."
+  },
+  "prestar#pay": {
+    "key": "prestar#pay",
+    "kind": "verb",
+    "lemma": "prestar",
+    "gloss": "(prestar atenção) to pay (attention) · to be any good",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Prestar atenção = to pay attention: presta atenção! Prestar is also 'to be any good' in Brazil: isso não presta (this is no good), ele não presta (he's a bad lot). Prestar contas = to account for.",
+      "ex": [
+        ["Presta atenção!","Pay attention!"],
+        ["Essa faca não presta.","This knife is useless."]
+      ]
+    }
   },
   "preto#black": {
     "key": "preto#black",
@@ -1318,6 +1446,13 @@
     "gloss": "(my) own",
     "info": "'é própria' = it is my own (I own it, not rented).",
     "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  },
+  "próprio#self": {
+    "key": "próprio#self",
+    "kind": "word",
+    "lemma": "próprio",
+    "gloss": "(after a pronoun) -self · the very · itself",
+    "info": "After a pronoun, próprio stresses it like mesmo: a si próprio = to himself, ela própria = she herself. Before a noun: the very, itself (no próprio quintal = in the yard itself)."
   },
   "provável#likely": {
     "key": "provável#likely",

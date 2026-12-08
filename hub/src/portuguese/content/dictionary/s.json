@@ -132,6 +132,13 @@
     "gloss": "Satanist · Satan's supporter",
     "info": "Here: a partisan of Satan, the composer, in the argument over the opera."
   },
+  "satisfação#satisfaction": {
+    "key": "satisfação#satisfaction",
+    "kind": "word",
+    "lemma": "satisfação",
+    "gloss": "satisfaction · pleasure",
+    "info": "Plural satisfações. 'Muito prazer' or 'É uma satisfação' = pleased to meet you. Dar satisfação = to explain yourself."
+  },
   "satisfazer#satisfy": {
     "key": "satisfazer#satisfy",
     "kind": "verb",
@@ -180,6 +187,13 @@
     "lemma": "seco",
     "gloss": "dry"
   },
+  "secreto#secret": {
+    "key": "secreto#secret",
+    "kind": "word",
+    "lemma": "secreto",
+    "gloss": "secret",
+    "info": "The adjective; the noun is segredo (a secret). Amigo secreto = Secret Santa."
+  },
   "seguir#follow": {
     "key": "seguir#follow",
     "kind": "verb",
@@ -193,6 +207,13 @@
         ["Ela me segue no Instagram.","She follows me on Instagram."]
       ]
     }
+  },
+  "segundo#as": {
+    "key": "segundo#as",
+    "kind": "common",
+    "lemma": "segundo",
+    "gloss": "as · depending on (whether) · according to",
+    "info": "As a link word, segundo = according as, depending on: segundo eu ia ou vinha = as I went or came. Before a noun: according to (segundo ele = according to him). Segundo is also the number 'second'."
   },
   "segundo#second": {
     "key": "segundo#second",
@@ -214,6 +235,13 @@
         ["Ela segurava o freio do cavalo.","She was holding the horse's bridle."]
       ]
     }
+  },
+  "seiva#sap": {
+    "key": "seiva#sap",
+    "kind": "word",
+    "lemma": "seiva",
+    "gloss": "sap · life force",
+    "info": "The juice that runs in plants; figuratively, energy, the force of life."
   },
   "selim#saddle": {
     "key": "selim#saddle",
@@ -305,6 +333,13 @@
     "gloss": "madam · (a senhora) you · lady",
     "info": "A senhora = the polite 'you' to a woman: a senhora persiste? = are you still set on…? Minha senhora = madam, ma'am.",
     "note": "Still the polite 'you' to an older woman in Brazil."
+  },
+  "sensação#sensation": {
+    "key": "sensação#sensation",
+    "kind": "word",
+    "lemma": "sensação",
+    "gloss": "sensation · feeling",
+    "info": "A feeling in the body or mind. Fazer sensação = to cause a stir. Plural sensações."
   },
   "sentar#sit": {
     "key": "sentar#sit",
@@ -484,6 +519,20 @@
     "gloss": "yes · indeed",
     "info": "'Eles, sim' = they indeed, THEY did: sim after a word stresses it."
   },
+  "simples#simple": {
+    "key": "simples#simple",
+    "kind": "word",
+    "lemma": "simples",
+    "gloss": "simple · mere",
+    "info": "The same in the singular and plural. Before a noun it often means 'mere': uma simples repetição = a mere repetition."
+  },
+  "sinal#sign": {
+    "key": "sinal#sign",
+    "kind": "word",
+    "lemma": "sinal",
+    "gloss": "sign · signal",
+    "info": "Plural sinais. Also a traffic light (o sinal fechou), a deposit (dar um sinal) and a mole on the skin."
+  },
   "sinfonia#overture": {
     "key": "sinfonia#overture",
     "kind": "word",
@@ -525,6 +574,27 @@
     "lemma": "sombra",
     "gloss": "shade · shadow · ghost",
     "info": "Sombra = shadow, shade (from the sun), and in poetry a ghost, a shade of the dead."
+  },
+  "somente#only": {
+    "key": "somente#only",
+    "kind": "word",
+    "lemma": "somente",
+    "gloss": "only · merely",
+    "info": "A bit formal; in speech: só, apenas."
+  },
+  "sonhar#dream": {
+    "key": "sonhar#dream",
+    "kind": "verb",
+    "lemma": "sonhar",
+    "gloss": "to dream",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sonhar com = to dream about (in sleep): sonhei com você. Sonhar em + infinitive = to dream of doing: sonho em morar no Rio.",
+      "ex": [
+        ["Sonhei com você ontem.","I dreamed about you last night."],
+        ["Ela sonha em ser médica.","She dreams of being a doctor."]
+      ]
+    }
   },
   "sonho#dream": {
     "key": "sonho#dream",
@@ -689,6 +759,20 @@
     "gloss": "leap · upward surge",
     "info": "Originally a flight upwards, a leap, a surge.",
     "note": "Today 'surto' means an outbreak (surto de dengue) or a fit, a breakdown (ele teve um surto)."
+  },
+  "suspeitar#suspect": {
+    "key": "suspeitar#suspect",
+    "kind": "verb",
+    "lemma": "suspeitar",
+    "gloss": "to suspect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Suspeitar = to suspect: suspeitar de alguém (to suspect someone), suspeitar algo / que… (to suspect something). In speech also desconfiar.",
+      "ex": [
+        ["A polícia suspeita do vizinho.","The police suspect the neighbour."],
+        ["Eu já suspeitava.","I already suspected it."]
+      ]
+    }
   },
   "suspirar#sigh": {
     "key": "suspirar#sigh",

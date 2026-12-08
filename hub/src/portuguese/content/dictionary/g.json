@@ -117,6 +117,13 @@
       ]
     }
   },
+  "gosto#pleasure": {
+    "key": "gosto#pleasure",
+    "kind": "word",
+    "lemma": "gosto",
+    "gloss": "pleasure · liking",
+    "info": "The pleasure of doing something: o gosto de recordar = the pleasure of remembering. Com gosto = gladly. Gosto ou desgosto = pleasure or pain."
+  },
   "gosto#taste": {
     "key": "gosto#taste",
     "kind": "word",
@@ -137,6 +144,14 @@
         ["Pedro II governou por quase cinquenta anos.","Pedro II ruled for almost fifty years."]
       ]
     }
+  },
+  "gozo#joy": {
+    "key": "gozo#joy",
+    "kind": "word",
+    "lemma": "gozo",
+    "gloss": "joy · delight · pleasure",
+    "info": "A pleasant feeling, enjoyment. Today in Brazil this sense is literary: in everyday speech gozo means sexual climax, and gozação means teasing.",
+    "note": "In Brazil today say 'prazer' or 'alegria' for this: 'a sensação de uma alegria nova'."
   },
   "graça#wit": {
     "key": "graça#wit",
