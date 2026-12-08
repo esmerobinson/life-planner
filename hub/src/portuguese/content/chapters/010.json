@@ -238,7 +238,7 @@
     "é-verdade": "Presente, 3rd person singular, of ser: the subject is 'que' (plausibility): 'is often the whole truth'.",
     "casa": "Presente, 3rd person singular, of casar, with se: the subject is 'a minha vida': 'casar-se com / a' = to match, go well with.",
     "cantei": "Pretérito perfeito, eu, of cantar: 'I sang (a duet)', finished parts of his life.",
-    "adiantemos": "Imperativo, nós, of adiantar, with não: 'let's not get ahead'. A 'let's' command, borrowing the presente do subjuntivo form.",
+    "adiantemos": "Presente do subjuntivo, nós, of adiantar, with não: 'let's not get ahead'. Portuguese uses the subjunctive for 'let's…'.",
     "vamos": "Presente, nós, of ir: 'vamos a…' = let's go to. Vamos is the everyday 'let's': here, back to that afternoon in the story.",
     "vim-a": "Pretérito perfeito, eu, of vir: 'vim a saber' = I came to learn. Vir a + infinitive = to come to, end up (doing).",
     "saber": "Infinitive, after 'vim a': 'learn, find out'.",
@@ -251,7 +251,7 @@
     {
       "id": "superlative-issimo",
       "here": [
-        ["um duo terníssimo","um dueto ternurento / muito terno","terno → terníssimo: very tender."]
+        ["um duo terníssimo","um dueto muito terno / bem carinhoso","terno → terníssimo: very tender."]
       ]
     },
     {

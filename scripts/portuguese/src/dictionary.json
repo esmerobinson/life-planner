@@ -8986,7 +8986,7 @@
     "lemma": "preto",
     "gloss": "Black man (in 1899, often an enslaved man)",
     "info": "In the book 'o preto' is a Black man; in a Rio household of 1857 he would almost always have been enslaved (slavery in Brazil lasted until 1888).",
-    "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery."
+    "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery. In news and formal writing the usual respectful phrase is 'pessoa negra' / 'homem negro'. Officially, 'negro' covers both pretos and pardos (IBGE; Estatuto da Igualdade Racial, 2010)."
   },
   "cocheira#stable": {
     "kind": "word",
@@ -9160,7 +9160,7 @@
     "info": "Second (in order), and a second of time: só um segundo! Segundo also means 'according to': segundo ele = according to him."
   },
   "enfim#at-last": {
-    "kind": "common",
+    "kind": "word",
     "lemma": "enfim",
     "gloss": "at last · finally",
     "info": "Enfim = at last, finally, after a long wait: enfim sós! (alone at last!). It can also mean 'in short, anyway', summing up."
@@ -10290,7 +10290,7 @@
     "kind": "word",
     "lemma": "xale",
     "gloss": "shawl",
-    "info": "A shawl. Also spelled chale (the 1899 spelling)."
+    "info": "A shawl. An older spelling is chale; Portugal says xaile."
   },
   "dobrar#fold": {
     "kind": "verb",
@@ -10507,7 +10507,7 @@
     "kind": "phrase",
     "lemma": "ao lado de",
     "gloss": "beside · next to",
-    "info": "Ao lado de = next to: ao lado da janela. 'Ao lado do do marido' (beside her husband's) has do twice: the first is de + o 'the one' (the portrait), the second de + o 'the'."
+    "info": "Ao lado de = next to: ao lado da janela."
   },
   "tal-qual#phrase": {
     "kind": "phrase",
@@ -10643,18 +10643,18 @@
   "pegar#stick": {
     "kind": "verb",
     "lemma": "pegar (pegado a)",
-    "gloss": "to stick · (pegado a) right next to",
+    "gloss": "(pegado a) attached to · right next to",
     "verb": {
       "form": "Regular -ar verb; participles pegado and, in speech, pego.",
-      "use": "Pegar can mean to stick, to catch on: a cola não pegou (the glue didn't stick). Pegado a = stuck to, right next to: a casa pegada à nossa (the house right next to ours).",
+      "use": "Pegado a = joined on to, right next to: a casa pegada à nossa (the house right next to ours). In speech: colado em, grudado em, do lado de.",
       "ex": [
         [
           "A casa dele é pegada à minha.",
           "His house is right next to mine."
         ],
         [
-          "Esse apelido pegou.",
-          "That nickname stuck."
+          "A padaria fica colada no mercado.",
+          "The bakery is right next to the market. (everyday)"
         ]
       ]
     }
@@ -10986,7 +10986,7 @@
     "lemma": "guapo",
     "gloss": "dashing · handsome",
     "info": "Handsome, gallant.",
-    "note": "Rare in Brazil today (it is the everyday Spanish for 'good-looking'). Brazilians say 'bonito', 'lindo', 'gato' (slang)."
+    "note": "Rare in Brazil today (it is the everyday Spanish for 'good-looking'). Brazilians say 'bonito', 'lindo', 'gato' (slang). In Rio Grande do Sul speech, guapo means brave, bold."
   },
   "cavalheiro#gentleman": {
     "kind": "word",
@@ -11309,7 +11309,7 @@
     "kind": "phrase",
     "lemma": "sempre que",
     "gloss": "whenever · every time",
-    "info": "Sempre que + verb = every time that: sempre que chove, alago a rua. For the future it takes the subjunctive: sempre que puder (whenever you can)."
+    "info": "Sempre que + verb = every time that: sempre que chove, a rua alaga (every time it rains, the street floods). For the future it takes the subjunctive: sempre que puder (whenever you can)."
   },
   "companhia#company": {
     "kind": "word",
@@ -11571,7 +11571,7 @@
     "gloss": "to shake (the head) · to fan",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself.",
+      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself. For shaking your head, Brazil usually says 'balançar a cabeça'.",
       "ex": [
         [
           "O cachorro abanou o rabo.",
@@ -11723,7 +11723,7 @@
     "lemma": "cálice (1899: cálix)",
     "gloss": "small wine glass · chalice",
     "info": "A small stemmed glass for wine or liqueur; also the chalice at Mass. The book spells it cálix, an older form.",
-    "note": "Today written cálice. Chico Buarque's song 'Cálice' (1973) plays on 'cale-se' (shut up)."
+    "note": "Today written cálice. Chico Buarque and Gilberto Gil's song 'Cálice' (written 1973, censored, released 1978) plays on 'cale-se' (shut up)."
   },
   "criação#creation": {
     "kind": "word",
@@ -12534,7 +12534,7 @@
     "kind": "word",
     "lemma": "terceto",
     "gloss": "trio · tercet",
-    "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = Adam, Eve and the serpent."
+    "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = probably Adam, Eve and the serpent."
   },
   "éden#eden": {
     "kind": "name",
@@ -12564,7 +12564,7 @@
     "kind": "word",
     "lemma": "escravidão",
     "gloss": "slavery",
-    "info": "Slavery. Brazil abolished it in 1888, ten years before the book was published; the last country in the Americas to do so."
+    "info": "Slavery. Brazil abolished it in 1888, eleven years before the book came out (1899); the last country in the Americas to do so."
   },
   "suficiente#sufficient": {
     "kind": "word",
@@ -12639,7 +12639,7 @@
     "gloss": "orchestral",
     "info": "Of the orchestra; plural orquestrais."
   },
-  "aliás#moreover": {
+  "aliás#on-the-other-hand": {
     "kind": "word",
     "lemma": "aliás",
     "gloss": "on the other hand · moreover · by the way",
@@ -13051,7 +13051,7 @@
     "kind": "word",
     "lemma": "utilidade",
     "gloss": "use · usefulness · purpose",
-    "info": "Usefulness, use: por utilidade astronômica = for some astronomical purpose."
+    "info": "Usefulness, use: por utilidade astronômica = for some astronomical purpose. Probably a joke on 'desapropriação por utilidade pública' (compulsory purchase for public use), the legal formula used to pull down buildings in Rio: here the 'theatre' (the Earth) is pulled down for astronomy."
   },
   "astronômico#astronomical": {
     "kind": "word",
@@ -13517,6 +13517,69 @@
         [
           "O sorriso a denunciou.",
           "Her smile gave her away."
+        ]
+      ]
+    }
+  },
+  "bilhete#ticket": {
+    "kind": "word",
+    "lemma": "bilhete",
+    "gloss": "ticket",
+    "info": "A ticket: bilhete de loteria = a lottery ticket. Bilhete branco = a blank, a ticket that wins nothing.",
+    "note": "Still 'bilhete' for lottery tickets; for travel Brazilians usually say 'passagem', for shows 'ingresso'."
+  },
+  "parte#part": {
+    "kind": "word",
+    "lemma": "parte",
+    "gloss": "part · (music, theatre) part, role",
+    "info": "A part of a whole; in music or theatre, a part or role: as partes orquestrais = the orchestral parts. Fazer a sua parte = to do your bit."
+  },
+  "vestido#dress": {
+    "kind": "word",
+    "lemma": "vestido",
+    "gloss": "dress",
+    "info": "A woman's dress: um vestido escuro = a dark dress."
+  },
+  "acudir#come-running": {
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to come running (to help)",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "Acudir = to rush to help: acudam! (help!). Literary today; in speech: socorrer, correr pra ajudar.",
+      "ex": [
+        [
+          "Os vizinhos acudiram.",
+          "The neighbours came running to help."
+        ],
+        [
+          "Corri pra ajudar.",
+          "I ran to help. (everyday)"
+        ]
+      ]
+    }
+  },
+  "senhora#lady": {
+    "kind": "word",
+    "lemma": "senhora",
+    "gloss": "lady · woman",
+    "info": "A woman, politely: uma senhora de idade = an elderly lady."
+  },
+  "passar#happen": {
+    "kind": "verb",
+    "lemma": "passar (passar-se)",
+    "gloss": "(passar-se) to happen · to take place",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar-se = to happen, take place: o que se passou? (what happened?). A história se passa no Rio = the story is set in Rio. In speech, for 'happen': acontecer.",
+      "ex": [
+        [
+          "O que se passou aqui?",
+          "What happened here?"
+        ],
+        [
+          "O filme se passa em Salvador.",
+          "The film is set in Salvador."
         ]
       ]
     }

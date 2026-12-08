@@ -149,7 +149,7 @@
     "gloss": "to shake (the head) · to fan",
     "verb": {
       "form": "Regular -ar verb.",
-      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself.",
+      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself. For shaking your head, Brazil usually says 'balançar a cabeça'.",
       "ex": [
         ["O cachorro abanou o rabo.","The dog wagged its tail."],
         ["Ela se abanava com o leque.","She fanned herself with her fan."]
@@ -503,6 +503,20 @@
       ]
     }
   },
+  "acudir#come-running": {
+    "key": "acudir#come-running",
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to come running (to help)",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "Acudir = to rush to help: acudam! (help!). Literary today; in speech: socorrer, correr pra ajudar.",
+      "ex": [
+        ["Os vizinhos acudiram.","The neighbours came running to help."],
+        ["Corri pra ajudar.","I ran to help. (everyday)"]
+      ]
+    }
+  },
   "acudir#come-to-mind": {
     "key": "acudir#come-to-mind",
     "kind": "verb",
@@ -829,8 +843,8 @@
     "gloss": "there",
     "info": "Ali = there (a place you can point to). Aí = there near you; lá = over there, far."
   },
-  "aliás#moreover": {
-    "key": "aliás#moreover",
+  "aliás#on-the-other-hand": {
+    "key": "aliás#on-the-other-hand",
     "kind": "word",
     "lemma": "aliás",
     "gloss": "on the other hand · moreover · by the way",
@@ -1088,7 +1102,7 @@
     "kind": "phrase",
     "lemma": "ao lado de",
     "gloss": "beside · next to",
-    "info": "Ao lado de = next to: ao lado da janela. 'Ao lado do do marido' (beside her husband's) has do twice: the first is de + o 'the one' (the portrait), the second de + o 'the'."
+    "info": "Ao lado de = next to: ao lado da janela."
   },
   "ao-menos#phrase": {
     "key": "ao-menos#phrase",

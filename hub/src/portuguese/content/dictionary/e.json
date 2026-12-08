@@ -303,7 +303,7 @@
   },
   "enfim#at-last": {
     "key": "enfim#at-last",
-    "kind": "common",
+    "kind": "word",
     "lemma": "enfim",
     "gloss": "at last · finally",
     "info": "Enfim = at last, finally, after a long wait: enfim sós! (alone at last!). It can also mean 'in short, anyway', summing up."
@@ -598,7 +598,7 @@
     "kind": "word",
     "lemma": "escravidão",
     "gloss": "slavery",
-    "info": "Slavery. Brazil abolished it in 1888, ten years before the book was published; the last country in the Americas to do so."
+    "info": "Slavery. Brazil abolished it in 1888, eleven years before the book came out (1899); the last country in the Americas to do so."
   },
   "escravo#enslaved-person": {
     "key": "escravo#enslaved-person",

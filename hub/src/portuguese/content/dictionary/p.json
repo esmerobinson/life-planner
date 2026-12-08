@@ -145,6 +145,13 @@
     "lemma": "parede",
     "gloss": "wall"
   },
+  "parte#part": {
+    "key": "parte#part",
+    "kind": "word",
+    "lemma": "parte",
+    "gloss": "part · (music, theatre) part, role",
+    "info": "A part of a whole; in music or theatre, a part or role: as partes orquestrais = the orchestral parts. Fazer a sua parte = to do your bit."
+  },
   "parte#place": {
     "key": "parte#place",
     "kind": "word",
@@ -226,6 +233,20 @@
       "ex": [
         ["Vi o ônibus passar.","I saw the bus go by."],
         ["Passo aí mais tarde.","I'll drop by later."]
+      ]
+    }
+  },
+  "passar#happen": {
+    "key": "passar#happen",
+    "kind": "verb",
+    "lemma": "passar (passar-se)",
+    "gloss": "(passar-se) to happen · to take place",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar-se = to happen, take place: o que se passou? (what happened?). A história se passa no Rio = the story is set in Rio. In speech, for 'happen': acontecer.",
+      "ex": [
+        ["O que se passou aqui?","What happened here?"],
+        ["O filme se passa em Salvador.","The film is set in Salvador."]
       ]
     }
   },
@@ -354,13 +375,13 @@
     "key": "pegar#stick",
     "kind": "verb",
     "lemma": "pegar (pegado a)",
-    "gloss": "to stick · (pegado a) right next to",
+    "gloss": "(pegado a) attached to · right next to",
     "verb": {
       "form": "Regular -ar verb; participles pegado and, in speech, pego.",
-      "use": "Pegar can mean to stick, to catch on: a cola não pegou (the glue didn't stick). Pegado a = stuck to, right next to: a casa pegada à nossa (the house right next to ours).",
+      "use": "Pegado a = joined on to, right next to: a casa pegada à nossa (the house right next to ours). In speech: colado em, grudado em, do lado de.",
       "ex": [
         ["A casa dele é pegada à minha.","His house is right next to mine."],
-        ["Esse apelido pegou.","That nickname stuck."]
+        ["A padaria fica colada no mercado.","The bakery is right next to the market. (everyday)"]
       ]
     }
   },
@@ -1068,7 +1089,7 @@
     "lemma": "preto",
     "gloss": "Black man (in 1899, often an enslaved man)",
     "info": "In the book 'o preto' is a Black man; in a Rio household of 1857 he would almost always have been enslaved (slavery in Brazil lasted until 1888).",
-    "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery."
+    "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery. In news and formal writing the usual respectful phrase is 'pessoa negra' / 'homem negro'. Officially, 'negro' covers both pretos and pardos (IBGE; Estatuto da Igualdade Racial, 2010)."
   },
   "prévio#prior": {
     "key": "prévio#prior",

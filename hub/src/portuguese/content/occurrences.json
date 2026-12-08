@@ -263,9 +263,11 @@
   "acrescentar#add": [
     [9,0]
   ],
-  "acudir#come-to-mind": [
-    [2,7],
+  "acudir#come-running": [
     [6,4]
+  ],
+  "acudir#come-to-mind": [
+    [2,7]
   ],
   "acusar#accuse": [
     [7,3]
@@ -390,7 +392,7 @@
     [5,1],
     [7,2]
   ],
-  "aliás#moreover": [
+  "aliás#on-the-other-hand": [
     [9,16]
   ],
   "aljube#aljube": [
@@ -837,7 +839,9 @@
     [9,2]
   ],
   "bilhete#note": [
-    [1,4],
+    [1,4]
+  ],
+  "bilhete#ticket": [
     [7,2],
     [7,3]
   ],
@@ -4560,11 +4564,13 @@
     [4,1],
     [7,2]
   ],
-  "parte#place": [
-    [5,3],
-    [7,3],
+  "parte#part": [
     [9,13],
     [9,16]
+  ],
+  "parte#place": [
+    [5,3],
+    [7,3]
   ],
   "particular#personal": [
     [2,1]
@@ -4590,7 +4596,9 @@
     [1,4]
   ],
   "passar#go-by": [
-    [4,1],
+    [4,1]
+  ],
+  "passar#happen": [
     [9,8]
   ],
   "passar#move-on": [
@@ -5578,13 +5586,15 @@
     [9,10],
     [9,11]
   ],
+  "senhora#lady": [
+    [7,0]
+  ],
   "senhora#madam": [
     [3,1],
     [3,6],
     [3,8],
     [3,12],
-    [5,10],
-    [7,0]
+    [5,10]
   ],
   "sentar#sit": [
     [1,0]
@@ -6272,7 +6282,9 @@
     [4,2]
   ],
   "vestido#clothes": [
-    [5,11],
+    [5,11]
+  ],
+  "vestido#dress": [
     [7,1]
   ],
   "vestir#put-on": [

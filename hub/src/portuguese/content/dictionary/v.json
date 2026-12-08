@@ -200,6 +200,13 @@
     "info": "In 1899 'vestido' could mean any garment or a man's suit.",
     "note": "Today 'vestido' means a woman's dress. For clothes in general: 'roupa'."
   },
+  "vestido#dress": {
+    "key": "vestido#dress",
+    "kind": "word",
+    "lemma": "vestido",
+    "gloss": "dress",
+    "info": "A woman's dress: um vestido escuro = a dark dress."
+  },
   "vestir#put-on": {
     "key": "vestir#put-on",
     "kind": "verb",
