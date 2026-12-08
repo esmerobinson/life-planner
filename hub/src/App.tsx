@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { useShellToday } from "./ui/shellContext";
 import { AppShell } from "./ui/AppShell";
