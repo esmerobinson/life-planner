@@ -166,3 +166,49 @@ describe("<Reader>", () => {
     expect(screen.getByRole("button", { name: "Finished chapter" })).toBeInTheDocument();
   });
 });
+
+describe("<Reader> words inside a turn of phrase", () => {
+  // "Dom Casmurro": both words have their own entry, the phrase has one too
+  const run = (): Chapter => {
+    const c = structuredClone(chapter);
+    c.paragraphs[0].tokens = [
+      ["Dom", "dom#dom", "dom-casmurro#phrase"],
+      [" ", null, "dom-casmurro#phrase"],
+      ["Casmurro", "casmurro#withdrawn", "dom-casmurro#phrase"],
+      [".", null],
+    ];
+    return c;
+  };
+
+  it("keeps the space between two keyed words as visible text, not an empty button", () => {
+    const { container } = setup({ chapter: run() });
+    const p = container.querySelector(".pt-text")!;
+    expect(p.textContent).toBe("Dom Casmurro.");
+    for (const b of p.querySelectorAll("button")) expect(b.textContent!.trim()).not.toBe("");
+  });
+
+  it("keeps the space before the rest of a phrase that starts with a keyed word ('deram curso')", () => {
+    const c = structuredClone(chapter);
+    c.paragraphs[0].tokens = [
+      ["deram", "dar#give", "dar-curso#phrase"],
+      [" ", null, "dar-curso#phrase"],
+      ["curso", null, "dar-curso#phrase"],
+      [" ", null],
+      ["à", "a#to"],
+    ];
+    const { container } = setup({ chapter: c });
+    expect(container.querySelector(".pt-text")!.textContent).toBe("deram curso à");
+    const phrase = screen.getAllByRole("button", { name: "curso" })[0];
+    expect(phrase.textContent).toBe("curso");
+    expect(phrase).toHaveClass("pt-phrase");
+  });
+
+  it("a keyed word inside a phrase tells the panel which phrase it belongs to", () => {
+    const { onPick } = setup({ chapter: run() });
+    fireEvent.click(screen.getAllByRole("button", { name: "Dom" })[0]);
+    expect(onPick).toHaveBeenCalledWith(
+      expect.objectContaining({ key: "dom#dom", phrase: false, inPhrase: { key: "dom-casmurro#phrase", text: "Dom Casmurro" } }),
+    );
+  });
+});
+

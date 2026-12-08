@@ -20,6 +20,8 @@ export interface DetailsPanelProps {
   unlockedUpTo: number;
   cards: PtCardRow[];
   onClear: () => void;
+  /** Open another pick in the panel (the turn of phrase a word belongs to). */
+  onPick?: (pick: Pick) => void;
 }
 
 /** Live cards of this kind for this key, including any saved under an old key (aliases.json). */
@@ -44,7 +46,7 @@ function Examples({ items }: { items: [string, string][] }) {
 
 type Loaded = { state: "loading" } | { state: "failed" } | { state: "ok"; entry: Entry; occ: [number, number][] };
 
-function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps & { pick: Pick }) {
+function Word({ pick, chapter, unlockedUpTo, cards, onClear, onPick }: DetailsPanelProps & { pick: Pick }) {
   const [loaded, setLoaded] = useState<Loaded>({ state: "loading" });
   const [flagging, setFlagging] = useState(false);
   const [note, setNote] = useState("");
@@ -207,6 +209,14 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
             </button>
           </div>
         </div>
+      )}
+      {pick.inPhrase && onPick && (
+        <button
+          className="pt-link pt-muted"
+          onClick={() => onPick({ key: pick.inPhrase!.key, phrase: true, text: pick.inPhrase!.text, para: pick.para })}
+        >
+          Part of the phrase “{pick.inPhrase.text}” →
+        </button>
       )}
       {back}
     </>
