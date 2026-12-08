@@ -203,6 +203,18 @@ describe("<Reader> words inside a turn of phrase", () => {
     expect(phrase).toHaveClass("pt-phrase");
   });
 
+  it("tapping part of a phrase opens the whole phrase by name", () => {
+    const c = structuredClone(chapter);
+    c.paragraphs[0].tokens = [
+      ["deram", "dar#give", "dar-curso#phrase"],
+      [" ", null, "dar-curso#phrase"],
+      ["curso", null, "dar-curso#phrase"],
+    ];
+    const { onPick } = setup({ chapter: c });
+    fireEvent.click(screen.getAllByRole("button", { name: "curso" })[0]);
+    expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ key: "dar-curso#phrase", phrase: true, text: "deram curso" }));
+  });
+
   it("a keyed word inside a phrase tells the panel which phrase it belongs to", () => {
     const { onPick } = setup({ chapter: run() });
     fireEvent.click(screen.getAllByRole("button", { name: "Dom" })[0]);

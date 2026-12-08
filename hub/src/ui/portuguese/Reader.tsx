@@ -22,7 +22,15 @@ export interface ReaderProps {
   kinds?: Record<string, EntryKind>;
 }
 
-type Piece = { text: string; key: string | null; phrase: boolean; why?: string; inPhrase?: { key: string; text: string } };
+type Piece = {
+  text: string;
+  key: string | null;
+  phrase: boolean;
+  why?: string;
+  inPhrase?: { key: string; text: string };
+  /** What the panel shows when this is picked (the whole phrase), if not the button's text */
+  pickText?: string;
+};
 
 /** The whole text of the phrase run token i belongs to (consecutive tokens with the same phrase key). */
 function phraseText(tokens: Token[], i: number): string {
@@ -54,7 +62,8 @@ function pieces(tokens: Token[]): Piece[] {
       // spaces at either end of a button would not show: keep them as plain text around it
       const [, lead, core, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(joined)!;
       if (lead) out.push({ text: lead, key: null, phrase: false });
-      if (core) out.push({ text: core, key: phrase, phrase: true });
+      // the panel names the whole phrase, even when only part of it is this button
+      if (core) out.push({ text: core, key: phrase, phrase: true, pickText: phraseText(tokens, i) });
       if (trail) out.push({ text: trail, key: null, phrase: false });
       i = j;
     } else {
@@ -167,7 +176,7 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
                     onPick({
                       key: pc.key!,
                       phrase: pc.phrase,
-                      text: pc.text,
+                      text: pc.pickText ?? pc.text,
                       para: i,
                       ...(pc.why ? { why: pc.why } : {}),
                       ...(pc.inPhrase ? { inPhrase: pc.inPhrase } : {}),
