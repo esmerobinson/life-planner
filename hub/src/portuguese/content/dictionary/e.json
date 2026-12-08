@@ -1,4 +1,11 @@
 {
+  "é-que#phrase": {
+    "key": "é-que#phrase",
+    "kind": "phrase",
+    "lemma": "é que",
+    "gloss": "(it) is… that · it's… who",
+    "info": "'É que' after a word puts the stress on it: o ano é que é remoto = it's the YEAR that is remote; Deus é que sabe = only GOD knows. Still very common in speech."
+  },
   "e#and": {
     "key": "e#and",
     "kind": "common",
@@ -49,6 +56,21 @@
     "lemma": "eles / elas",
     "gloss": "they · them"
   },
+  "em-segredinhos#phrase": {
+    "key": "em-segredinhos#phrase",
+    "kind": "phrase",
+    "lemma": "em segredinhos",
+    "gloss": "whispering secrets",
+    "info": "Segredo = secret; -inho makes it small and cosy: little secrets, whispering together.",
+    "note": "Today: 'cheios de segredinhos' or 'de cochicho' (whispering)."
+  },
+  "em-todo-caso#phrase": {
+    "key": "em-todo-caso#phrase",
+    "kind": "phrase",
+    "lemma": "em todo caso",
+    "gloss": "in any case",
+    "info": "Still used; also 'de qualquer forma' or 'de todo jeito'."
+  },
   "em-verdade#phrase": {
     "key": "em-verdade#phrase",
     "kind": "phrase",
@@ -62,11 +84,23 @@
     "lemma": "em",
     "gloss": "in · on · at"
   },
+  "emoção#emotion": {
+    "key": "emoção#emotion",
+    "kind": "word",
+    "lemma": "emoção",
+    "gloss": "emotion · feeling"
+  },
   "encanto#charm": {
     "key": "encanto#charm",
     "kind": "word",
     "lemma": "encanto",
     "gloss": "charm · delight"
+  },
+  "enchente#flood": {
+    "key": "enchente#flood",
+    "kind": "word",
+    "lemma": "enchente",
+    "gloss": "flood"
   },
   "encontrar#meet": {
     "key": "encontrar#meet",
@@ -139,6 +173,20 @@
     "gloss": "to start (doing)",
     "info": "Entrar a + infinitive = to start doing. Today Brazilians say 'começar a': começou a falar."
   },
+  "entrar#enter": {
+    "key": "entrar#enter",
+    "kind": "verb",
+    "lemma": "entrar",
+    "gloss": "to go in · to enter",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Entrar em = to go into: entrar na sala (go into the room). Entra! = come in! Brazilians also say 'entrar no ônibus' (get on the bus).",
+      "ex": [
+        ["Pode entrar!","Come in!"],
+        ["Ele entrou na sala.","He went into the room."]
+      ]
+    }
+  },
   "entrar#start": {
     "key": "entrar#start",
     "kind": "verb",
@@ -171,6 +219,20 @@
     "gloss": "however · still",
     "info": "Entretanto = however, nevertheless. In Portugal it also means 'meanwhile'.",
     "note": "Today in speech: 'mas' or 'só que'."
+  },
+  "esconder#hide": {
+    "key": "esconder#hide",
+    "kind": "verb",
+    "lemma": "esconder",
+    "gloss": "to hide",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Esconder = to hide (something); esconder-se = to hide yourself. Esconde-esconde = hide-and-seek.",
+      "ex": [
+        ["Ele se escondeu atrás da porta.","He hid behind the door."],
+        ["Onde você escondeu o presente?","Where did you hide the present?"]
+      ]
+    }
   },
   "escrever#write": {
     "key": "escrever#write",
@@ -243,6 +305,14 @@
     "gloss": "season",
     "info": "Also 'stations' (de trem, de rádio)."
   },
+  "estar-para#phrase": {
+    "key": "estar-para#phrase",
+    "kind": "phrase",
+    "lemma": "estar para",
+    "gloss": "to be meaning to · to be about to",
+    "info": "Há algum tempo estou para lhe dizer = I've been meaning to tell you for some time.",
+    "note": "Today: 'faz tempo que eu quero te dizer'."
+  },
   "estar#be": {
     "key": "estar#be",
     "kind": "verb",
@@ -263,6 +333,12 @@
     "lemma": "este / esta",
     "gloss": "this",
     "info": "Este, esta, estes, estas = this, these (near me). Isto = this (thing). In speech Brazilians mostly use esse / essa for 'this' too."
+  },
+  "estima#esteem": {
+    "key": "estima#esteem",
+    "kind": "word",
+    "lemma": "estima",
+    "gloss": "esteem · regard"
   },
   "estranho#stranger": {
     "key": "estranho#stranger",
@@ -304,6 +380,20 @@
     "gloss": "evocation · calling up (the past)",
     "info": "From evocar, to call up a memory or a spirit."
   },
+  "examinar#examine": {
+    "key": "examinar#examine",
+    "kind": "verb",
+    "lemma": "examinar",
+    "gloss": "to examine · to look into",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Examinar = to examine, look into carefully. Exame = exam, medical test.",
+      "ex": [
+        ["O médico examinou o paciente.","The doctor examined the patient."],
+        ["Examinei tudo com cuidado.","I looked into everything carefully."]
+      ]
+    }
+  },
   "exato#true": {
     "key": "exato#true",
     "kind": "word",
@@ -337,6 +427,20 @@
       "ex": [
         ["Esse trabalho exige paciência.","This job requires patience."],
         ["Ele exigiu uma explicação.","He demanded an explanation."]
+      ]
+    }
+  },
+  "exortar#urge": {
+    "key": "exortar#urge",
+    "kind": "verb",
+    "lemma": "exortar",
+    "gloss": "to urge · to plead",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Exortar = to urge, exhort. Formal; in speech 'pedir', 'insistir'.",
+      "ex": [
+        ["O padre exortou os fiéis.","The priest exhorted the faithful."],
+        ["Ela insistiu para eu ficar.","She urged me to stay (everyday)."]
       ]
     }
   },

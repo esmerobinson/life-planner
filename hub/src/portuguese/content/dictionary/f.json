@@ -35,12 +35,26 @@
       ]
     }
   },
+  "família#family": {
+    "key": "família#family",
+    "kind": "word",
+    "lemma": "família",
+    "gloss": "family"
+  },
   "fausto#faust": {
     "key": "fausto#faust",
     "kind": "name",
     "lemma": "Fausto",
     "gloss": "Faust",
     "info": "Faust (1808), the play by the German poet Goethe. 'Aí vindes outra vez, inquietas sombras?' is from its opening poem, where the poet sees the figures of his youth come back."
+  },
+  "fazer-que#phrase": {
+    "key": "fazer-que#phrase",
+    "kind": "phrase",
+    "lemma": "fazer que",
+    "gloss": "to pretend",
+    "info": "Faz que não vê = pretends not to see.",
+    "note": "Today: 'finge que não vê' or 'faz de conta que não vê'."
   },
   "fazer#have-done": {
     "key": "fazer#have-done",
@@ -79,6 +93,20 @@
       "ex": [
         ["Fiz uma pergunta.","I asked a question."],
         ["O que você fez ontem?","What did you do yesterday?"]
+      ]
+    }
+  },
+  "fazer#turn": {
+    "key": "fazer#turn",
+    "kind": "verb",
+    "lemma": "fazer (fazer + age)",
+    "gloss": "to turn (an age)",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram.",
+      "use": "Fazer + number = to turn (an age): fez quatorze = she turned fourteen. Faço trinta anos amanhã = I turn thirty tomorrow. Also with time: faz dois anos = it's been two years.",
+      "ex": [
+        ["Faço trinta anos amanhã.","I'm turning thirty tomorrow."],
+        ["Quantos anos você vai fazer?","How old are you going to be?"]
       ]
     }
   },
@@ -137,6 +165,13 @@
     "kind": "word",
     "lemma": "figura",
     "gloss": "figure"
+  },
+  "filha#daughter": {
+    "key": "filha#daughter",
+    "kind": "word",
+    "lemma": "filha",
+    "gloss": "daughter",
+    "info": "Filho = son, filhos = children (sons and daughters)."
   },
   "filosofia#philosophy": {
     "key": "filosofia#philosophy",

@@ -5,6 +5,7 @@ import { db } from "../../data/db";
 import { addDays, todayISO } from "../../domain/dates";
 import { sessions } from "../../domain/habits";
 import type { Item } from "../../domain/types";
+import { BOOK } from "../../portuguese/content";
 import { cardId, type PtCardRow } from "../../portuguese/rows";
 import { PortuguesePage } from "./PortuguesePage";
 
@@ -161,17 +162,18 @@ describe("<PortuguesePage> reading", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Finished chapter" }));
     await waitFor(async () => expect(await db.prefs.get("pt:done:2")).toMatchObject({ n: 2, date: TODAY }));
     fireEvent.click(await screen.findByRole("button", { name: "Go on to chapter 3 →" }));
-    expect(await screen.findByText("Chapter 3 is on its way. It'll be ready soon.")).toBeTruthy();
-    expect(screen.queryByRole("article")).toBeNull();
+    expect(await screen.findByText("Chapter 3 of 148")).toBeTruthy();
+    expect(await screen.findByRole("article")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Read · ch 3" })).toBeTruthy();
   });
 
   it("Review Focus 3: a next chapter not annotated yet says it is on its way, with no reader", async () => {
-    await db.prefs.bulkPut([done(1), done(2)]);
+    const last = Math.max(...BOOK.annotated);
+    await db.prefs.bulkPut(BOOK.annotated.map((n) => done(n)));
     renderAt();
-    expect(await screen.findByText("Chapter 3 is on its way. It'll be ready soon.")).toBeTruthy();
+    expect(await screen.findByText(`Chapter ${last + 1} is on its way. It'll be ready soon.`)).toBeTruthy();
     expect(screen.queryByRole("article")).toBeNull();
-    expect(screen.getByText("Chapter 3 of 148")).toBeTruthy();
+    expect(screen.getByText(`Chapter ${last + 1} of 148`)).toBeTruthy();
   });
 });
 

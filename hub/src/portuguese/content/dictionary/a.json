@@ -14,12 +14,27 @@
     "info": "'os motivos que me põem a pena na mão' = the reasons that make me take up the pen. Pena = quill pen (also 'pity': que pena!).",
     "note": "Today: 'o que me levou a escrever'."
   },
+  "a-pique-de#phrase": {
+    "key": "a-pique-de#phrase",
+    "kind": "phrase",
+    "lemma": "a pique de",
+    "gloss": "on the point of · about to",
+    "info": "Estive a pique de entrar = I was on the point of going in.",
+    "note": "Today: 'estive a ponto de' or 'quase entrei'."
+  },
   "a#it": {
     "key": "a#it",
     "kind": "common",
     "lemma": "a (pronoun)",
     "gloss": "it · her",
     "info": "An object pronoun: it or her, for a feminine thing or person. After some verb endings it is written -la or -na."
+  },
+  "a#that-which": {
+    "key": "a#that-which",
+    "kind": "common",
+    "lemma": "a (a de, a que)",
+    "gloss": "the one · what",
+    "info": "Before 'de' or 'que', a means 'the one' (feminine): a casa era a da Rua de Mata-cavalos = the house was the one on Rua de Mata-cavalos."
   },
   "a#the": {
     "key": "a#the",
@@ -40,6 +55,20 @@
     "lemma": "à = a + a",
     "gloss": "to the (f.) · at the",
     "info": "The preposition a (to) + the article a (the) joined; the grave accent (`) shows the join. À noite = at night; vou à praia = I'm going to the beach."
+  },
+  "abafar#muffle": {
+    "key": "abafar#muffle",
+    "kind": "verb",
+    "lemma": "abafar",
+    "gloss": "to muffle · to stifle",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abafar = to muffle, smother, hush up: abafar a voz (lower your voice), abafar um escândalo (hush up a scandal). Abafado = stuffy, muggy (of weather).",
+      "ex": [
+        ["Ele abafou a voz.","He lowered his voice."],
+        ["Hoje está abafado.","It's muggy today."]
+      ]
+    }
   },
   "acabar-por#end-up": {
     "key": "acabar-por#end-up",
@@ -92,6 +121,21 @@
       ]
     }
   },
+  "achar#think": {
+    "key": "achar#think",
+    "kind": "verb",
+    "lemma": "achar",
+    "gloss": "to think · to reckon",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Achar que = to think that, reckon: acho que sim (I think so), acho que não (I don't think so). O que você acha? = What do you think? The most common way to give an opinion in Brazil.",
+      "ex": [
+        ["Acho que sim.","I think so."],
+        ["Não acho.","I don't think so."],
+        ["O que você acha?","What do you think?"]
+      ]
+    }
+  },
   "acordar#wake": {
     "key": "acordar#wake",
     "kind": "verb",
@@ -127,6 +171,12 @@
     "lemma": "adolescência",
     "gloss": "adolescence · youth"
   },
+  "afeto#affection": {
+    "key": "afeto#affection",
+    "kind": "word",
+    "lemma": "afeto",
+    "gloss": "affection"
+  },
   "afinal#in-the-end": {
     "key": "afinal#in-the-end",
     "kind": "word",
@@ -139,6 +189,20 @@
     "kind": "common",
     "lemma": "agora",
     "gloss": "now"
+  },
+  "agradar#please": {
+    "key": "agradar#please",
+    "kind": "verb",
+    "lemma": "agradar",
+    "gloss": "to please",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Agradar (a) alguém = to please someone. Agradável = pleasant. Today in speech 'agradar alguém' without 'a' is normal.",
+      "ex": [
+        ["É difícil agradar todo mundo.","It's hard to please everyone."],
+        ["O presente agradou.","The present went down well."]
+      ]
+    }
   },
   "agradecer#thank": {
     "key": "agradecer#thank",
@@ -258,6 +322,12 @@
     "lemma": "alegre",
     "gloss": "happy · cheerful"
   },
+  "alguém#someone": {
+    "key": "alguém#someone",
+    "kind": "common",
+    "lemma": "alguém",
+    "gloss": "someone · anyone"
+  },
   "algum#some": {
     "key": "algum#some",
     "kind": "common",
@@ -265,11 +335,45 @@
     "gloss": "some · a few · any",
     "info": "Alguns, algumas = some, a few. In a negative sentence it can mean 'none at all': sem dúvida alguma = without any doubt."
   },
+  "alma#soul": {
+    "key": "alma#soul",
+    "kind": "word",
+    "lemma": "alma",
+    "gloss": "soul"
+  },
+  "alto#high": {
+    "key": "alto#high",
+    "kind": "word",
+    "lemma": "alto",
+    "gloss": "high · tall · loud · deep",
+    "info": "Altos destinos = a high destiny. Um alto silêncio = a deep silence. Falar alto = to speak loudly."
+  },
   "amanhã#tomorrow": {
     "key": "amanhã#tomorrow",
     "kind": "word",
     "lemma": "amanhã",
     "gloss": "tomorrow"
+  },
+  "amar#love": {
+    "key": "amar#love",
+    "kind": "verb",
+    "lemma": "amar",
+    "gloss": "to love",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amar = to love (people, deeply), and to love things: amo chocolate. 'Te amo' is for strong love; for friends Brazilians say 'adoro você'.",
+      "ex": [
+        ["Te amo.","I love you."],
+        ["Ela ama histórias antigas.","She loves old stories."]
+      ]
+    }
+  },
+  "amargo#bitter": {
+    "key": "amargo#bitter",
+    "kind": "word",
+    "lemma": "amargo",
+    "gloss": "bitter",
+    "info": "Amaríssimo = most bitter, very bitter: the -íssimo superlative, built on the Latin form amar-."
   },
   "americano#american": {
     "key": "americano#american",
@@ -298,6 +402,34 @@
     "kind": "word",
     "lemma": "análogo",
     "gloss": "analogous · similar"
+  },
+  "andar#get-going": {
+    "key": "andar#get-going",
+    "kind": "verb",
+    "lemma": "andar (ande! anda!)",
+    "gloss": "come on! · get going!",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "The command ande! / anda! = come on, hurry up! Still very common: anda logo! = hurry up!",
+      "ex": [
+        ["Anda logo, vamos chegar atrasados!","Hurry up, we'll be late!"],
+        ["Ande, vá buscar o gamão.","Go on, go and fetch the backgammon (1899)."]
+      ]
+    }
+  },
+  "andar#go-about": {
+    "key": "andar#go-about",
+    "kind": "verb",
+    "lemma": "andar",
+    "gloss": "to go about · to be (always) · to walk",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Andar = to walk, and also 'to be (going around)': ando cansada (I've been tired lately), anda metido nos cantos (he's always off in corners). Andar com alguém = to hang out with someone.",
+      "ex": [
+        ["Ando muito cansada.","I've been really tired lately."],
+        ["Ele anda com uns amigos estranhos.","He's been hanging out with some strange friends."]
+      ]
+    }
   },
   "anedota#story": {
     "key": "anedota#story",
@@ -350,6 +482,14 @@
     "gloss": "next to · at the foot of",
     "info": "Literally 'at the foot of': close beside.",
     "note": "Today: 'do lado de' or 'perto de'. 'Ao pé da letra' (literally) is still common."
+  },
+  "ao-pé#phrase": {
+    "key": "ao-pé#phrase",
+    "kind": "phrase",
+    "lemma": "ao pé",
+    "gloss": "next door · close by",
+    "info": "A casa ao pé = the house next door. With 'de': ao pé de mim = next to me.",
+    "note": "Today: 'a casa do lado' or 'a casa vizinha'."
   },
   "ao#to-the": {
     "key": "ao#to-the",
@@ -431,6 +571,13 @@
     "gloss": "them (f. pl.)",
     "info": "An object pronoun: them, for feminine things or people (here, the garlands). After 'que' it comes BEFORE the verb: 'que as tomam'. Even the book's formal 1899 Portuguese does this."
   },
+  "às#to-the": {
+    "key": "às#to-the",
+    "kind": "common",
+    "lemma": "às = a + as",
+    "gloss": "to the (f. pl.) · at the",
+    "info": "A + as joined. Às pessoas = to the people. Às oito = at eight o'clock."
+  },
   "aspecto#look": {
     "key": "aspecto#look",
     "kind": "word",
@@ -465,12 +612,41 @@
     "lemma": "assim",
     "gloss": "like this · like that · so"
   },
+  "assoar#blow-nose": {
+    "key": "assoar#blow-nose",
+    "kind": "verb",
+    "lemma": "assoar (assoar-se)",
+    "gloss": "to blow (your nose)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Assoar o nariz = to blow your nose. Assoar-se alone (1899) = to blow your nose.",
+      "ex": [
+        ["Assoa o nariz!","Blow your nose!"],
+        ["Ela assoou-se sem responder.","She blew her nose without answering (1899)."]
+      ]
+    }
+  },
   "assobradado#two-storey": {
     "key": "assobradado#two-storey",
     "kind": "word",
     "lemma": "assobradado",
     "gloss": "two-storey",
     "info": "From 'sobrado', the two-storey townhouse of colonial Rio."
+  },
+  "atalhar#cut-in": {
+    "key": "atalhar#cut-in",
+    "kind": "verb",
+    "lemma": "atalhar",
+    "gloss": "to cut in · to interrupt",
+    "note": "Literary as 'cut in'. Today: 'cortar' (ele me cortou) or 'interromper'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atalhar = to cut short, cut in (in a conversation). Atalho = a short cut. In speech: 'cortar' or 'interromper'.",
+      "ex": [
+        ["'Mentira!', atalhou ele.","'Lies!' he cut in."],
+        ["Peguei um atalho.","I took a short cut."]
+      ]
+    }
   },
   "atar#tie": {
     "key": "atar#tie",
@@ -492,6 +668,27 @@
     "lemma": "até",
     "gloss": "until · up to · even",
     "info": "Até = until, as far as: até amanhã (see you tomorrow). Até ao fim is the 1899 and Portugal form; Brazil says até o fim."
+  },
+  "atrás#behind": {
+    "key": "atrás#behind",
+    "kind": "common",
+    "lemma": "atrás",
+    "gloss": "behind",
+    "info": "Atrás de = behind: atrás da porta (behind the door)."
+  },
+  "atrever#dare": {
+    "key": "atrever#dare",
+    "kind": "verb",
+    "lemma": "atrever-se",
+    "gloss": "to dare",
+    "verb": {
+      "form": "Regular -er verb, used with se: atrever-se a.",
+      "use": "Atrever-se a + infinitive = to dare to. Atrevido = cheeky, bold. In speech 'ter coragem de': não tive coragem de dizer.",
+      "ex": [
+        ["Não me atrevi a perguntar.","I didn't dare ask."],
+        ["Não tive coragem de falar.","I didn't have the nerve to say it (everyday)."]
+      ]
+    }
   },
   "atribuir#attribute": {
     "key": "atribuir#attribute",

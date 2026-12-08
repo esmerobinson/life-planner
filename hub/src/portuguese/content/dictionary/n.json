@@ -5,6 +5,13 @@
     "lemma": "na = em + a",
     "gloss": "in the (f.)"
   },
+  "nada#nothing": {
+    "key": "nada#nothing",
+    "kind": "common",
+    "lemma": "nada",
+    "gloss": "nothing · anything",
+    "info": "With não it means 'anything': nunca vi nada = I've never seen anything. De nada = you're welcome."
+  },
   "não#not": {
     "key": "não#not",
     "kind": "common",
@@ -36,6 +43,12 @@
     "lemma": "necessário",
     "gloss": "necessary · needed",
     "info": "'Se fazer necessário' = to make yourself needed."
+  },
+  "necessidade#need": {
+    "key": "necessidade#need",
+    "kind": "word",
+    "lemma": "necessidade",
+    "gloss": "need · necessity"
   },
   "nela#in-her": {
     "key": "nela#in-her",
@@ -71,6 +84,13 @@
     "gloss": "Nero",
     "info": "Roman emperor."
   },
+  "ninguém#nobody": {
+    "key": "ninguém#nobody",
+    "kind": "common",
+    "lemma": "ninguém",
+    "gloss": "nobody · anybody",
+    "info": "Não estou defendendo ninguém = I'm not defending anybody. Two negatives are normal in Portuguese."
+  },
   "no-dia-seguinte#phrase": {
     "key": "no-dia-seguinte#phrase",
     "kind": "phrase",
@@ -101,6 +121,13 @@
     "lemma": "nos = em + os",
     "gloss": "in the (m. pl.)",
     "info": "Careful: 'nos' can also mean 'us'."
+  },
+  "nosso#our": {
+    "key": "nosso#our",
+    "kind": "common",
+    "lemma": "nosso / nossa",
+    "gloss": "our · ours",
+    "info": "O nosso Bentinho = our Bentinho: a fond way of talking about someone in the family."
   },
   "novembro#november": {
     "key": "novembro#november",

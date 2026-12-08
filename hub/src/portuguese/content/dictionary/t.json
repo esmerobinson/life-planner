@@ -38,6 +38,13 @@
     "gloss": "afternoon · late",
     "info": "A tarde = the afternoon. As an adverb, tarde = late: cheguei tarde."
   },
+  "tartaruga#tortoise": {
+    "key": "tartaruga#tortoise",
+    "kind": "name",
+    "lemma": "Tartaruga",
+    "gloss": "the Tortoise (a nickname)",
+    "info": "José Dias's mocking nickname for Pádua. Tartaruga = tortoise, turtle."
+  },
   "teatro#theatre": {
     "key": "teatro#theatre",
     "kind": "word",
@@ -49,6 +56,20 @@
     "kind": "word",
     "lemma": "tempo",
     "gloss": "time · era"
+  },
+  "ter-que#have-to": {
+    "key": "ter-que#have-to",
+    "kind": "common",
+    "lemma": "ter que / ter de",
+    "gloss": "to have to",
+    "info": "Ter que / ter de + infinitive = to have to: tenho que ir. 'Ter muito que lutar' = to have a lot of fighting to do. Brazilians mostly say 'ter que'."
+  },
+  "ter-razão#phrase": {
+    "key": "ter-razão#phrase",
+    "kind": "phrase",
+    "lemma": "ter razão",
+    "gloss": "to be right",
+    "info": "Você tem razão = you're right. Not 'to have a reason'. Still everyday."
   },
   "ter#have": {
     "key": "ter#have",
@@ -78,6 +99,13 @@
     "lemma": "tinta",
     "gloss": "dye · paint · ink",
     "info": "Tinta = paint, ink, hair dye. Tinta de cabelo = hair dye."
+  },
+  "tio#uncle": {
+    "key": "tio#uncle",
+    "kind": "word",
+    "lemma": "tio",
+    "gloss": "uncle",
+    "info": "Tio Cosme = Uncle Cosme. Children in Brazil also call any adult friend of the family 'tio' or 'tia'."
   },
   "tirar#take-out": {
     "key": "tirar#take-out",
@@ -120,6 +148,52 @@
       ]
     }
   },
+  "tomara#if-only": {
+    "key": "tomara#if-only",
+    "kind": "word",
+    "lemma": "tomara",
+    "gloss": "if only · I hope",
+    "info": "An old form of tomar used as a wish. 'Tomara ele que…' = he'd love it if…, he'd be only too glad if…",
+    "note": "Very much alive: 'Tomara que…' + subjunctive = I hope that… Tomara que chova! = I hope it rains!",
+    "modern": {
+      "line": "…ele bem que queria que as coisas acontecessem de um jeito que…",
+      "how": "Tomara que + present subjunctive = I hope that: tomara que dê certo. Bem que queria / adoraria que… = would love it if…",
+      "ex": [
+        ["Tomara que dê certo!","I hope it works out!"],
+        ["Tomara que não chova amanhã.","I hope it doesn't rain tomorrow."],
+        ["Ele bem que queria que ela ficasse.","He'd have loved her to stay."]
+      ],
+      "left": "'Tomara!' alone is an everyday reply: 'Você vai passar na prova.' 'Tomara!' (= I hope so!). 'Tomara ele que' with a named person is the old pattern."
+    }
+  },
+  "traduzir#translate": {
+    "key": "traduzir#translate",
+    "kind": "verb",
+    "lemma": "traduzir",
+    "gloss": "to translate",
+    "verb": {
+      "form": "Irregular in the 3rd person: traduzo, traduz, traduzimos, traduzem; past traduzi, traduziu.",
+      "use": "Traduzir = to translate. Traduzido em vulgar = translated into plain speech. Tradução = translation.",
+      "ex": [
+        ["Pode traduzir isso pra mim?","Can you translate this for me?"],
+        ["O livro foi traduzido para o inglês.","The book was translated into English."]
+      ]
+    }
+  },
+  "tratar#see-to": {
+    "key": "tratar#see-to",
+    "kind": "verb",
+    "lemma": "tratar (tratar de)",
+    "gloss": "to see about · to deal with · to treat",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tratar de + infinitive = to see about doing, to set about: vou tratar de metê-lo no seminário = I'll see about putting him in the seminary. Tratar alguém bem = to treat someone well. Trata-se de = it's about.",
+      "ex": [
+        ["Vou tratar disso amanhã.","I'll deal with that tomorrow."],
+        ["Trate de chegar cedo!","Make sure you get here early!"]
+      ]
+    }
+  },
   "trem#train": {
     "key": "trem#train",
     "kind": "word",
@@ -146,6 +220,20 @@
     "kind": "common",
     "lemma": "três",
     "gloss": "three"
+  },
+  "trocar#change": {
+    "key": "trocar#change",
+    "kind": "verb",
+    "lemma": "trocar",
+    "gloss": "to change · to swap",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (troquei).",
+      "use": "Trocar = to change, exchange, swap: trocar de roupa (change clothes), trocar dinheiro (change money). Trocar as datas = to change, falsify the dates.",
+      "ex": [
+        ["Vou trocar de roupa.","I'm going to get changed."],
+        ["Troquei o vestido por outro.","I swapped the dress for another one."]
+      ]
+    }
   },
   "tu#you": {
     "key": "tu#you",

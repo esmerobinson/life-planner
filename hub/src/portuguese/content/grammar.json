@@ -393,5 +393,110 @@
       ["Not a promise:"," 'terão isso' here is 'probably have', not 'will have'."],
       ["teria"," is also the plain conditional: eu teria ido = I would have gone."]
     ]
+  },
+  "haver-de": {
+    "id": "haver-de",
+    "title": "haver de + infinitive: hei de, há de (will, must)",
+    "short": [
+      ["hei de / há de + infinitive"," = will, must, am determined to."],
+      ["Stronger than a plain future:"," a resolve, a duty, or a certainty."]
+    ],
+    "what": [
+      ["A future with weight:"," not just 'I will', but 'I'm bound to / I'm determined to'."],
+      ["In a question:"," doubt or protest: hei de crer? = am I really supposed to believe that?"]
+    ],
+    "build": {
+      "intro": "Present of haver + de + infinitive:",
+      "rows": [
+        ["eu","hei de crer"],
+        ["você / ele / ela","há de cumprir"],
+        ["nós","havemos de ver"],
+        ["vocês / eles / elas","hão de voltar"],
+        ["past","havia de = was bound to, would"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," vou + infinitive (vou cumprir) or tem que (tem que cumprir)."],
+      ["Still heard:"," in set phrases ('hei de vencer'), in Minas Gerais and the Northeast, and in Portugal."]
+    ],
+    "ex": [
+      ["Hei de conseguir!","I will manage it!"],
+      ["Ele há de voltar.","He's bound to come back."],
+      ["Vou conseguir, você vai ver.","I'll manage, you'll see (today)."]
+    ],
+    "watch": [
+      ["Not 'there is':"," há de + infinitive is a future; há + noun is 'there is'; há + time is 'ago' or 'for'."],
+      ["Spelling:"," Brazil writes hei de with no hyphen; Portugal wrote hei-de until the spelling agreement."]
+    ]
+  },
+  "ter-participle": {
+    "id": "ter-participle",
+    "title": "tenho visto: 'have been doing', not 'have done'",
+    "short": [
+      ["Presente of ter + past participle"," (tenho visto) = something repeated from the past up to now."],
+      ["For one finished action"," Portuguese uses the pretérito perfeito (vi), even where English says 'have seen'."]
+    ],
+    "what": [
+      ["Repeated or ongoing:"," tenho visto os pequenos = I've been seeing the children (again and again, lately)."],
+      ["Different from English:"," 'I have seen that film' = já vi esse filme, not tenho visto."]
+    ],
+    "build": {
+      "intro": "ter (presente) + past participle (-ado, -ido, or irregular):",
+      "rows": [
+        ["tenho visto","I've been seeing, I've seen (lately, again and again)"],
+        ["tem estudado","he's been studying"],
+        ["temos falado","we've been talking"],
+        ["tem-se ganho (1899)","has been gained (with se)"],
+        ["já vi","I've seen it (once, done): pretérito perfeito"]
+      ]
+    },
+    "today": [
+      ["Same today:"," Tenho trabalhado muito = I've been working a lot."],
+      ["Speech also uses:"," ando / venho + -ndo: venho pensando nisso = I've been thinking about it."]
+    ],
+    "ex": [
+      ["Tenho dormido mal.","I've been sleeping badly."],
+      ["Você tem visto a Ana?","Have you been seeing Ana (lately)?"],
+      ["Já li esse livro.","I've read that book (once, done)."]
+    ],
+    "watch": [
+      ["Don't translate 'I have done' with tenho feito:"," 'I've done it' = já fiz."],
+      ["Participle doesn't change"," after ter: ela tem visto, eles têm visto."]
+    ]
+  },
+  "superlative-issimo": {
+    "id": "superlative-issimo",
+    "title": "-íssimo: very, extremely (amaríssimo, gravíssimo)",
+    "short": [
+      ["-íssimo / -íssima"," = very, extremely: grave → gravíssimo (extremely serious)."],
+      ["Some take an old Latin stem:"," amargo → amaríssimo (very bitter)."]
+    ],
+    "what": [
+      ["Absolute superlative:"," the top degree of a quality, without comparing to anything (not 'the most of all')."],
+      ["Same as muito + adjective,"," but stronger and more emphatic."]
+    ],
+    "build": {
+      "intro": "Drop the final vowel and add -íssimo:",
+      "rows": [
+        ["grave","gravíssimo"],
+        ["lindo","lindíssimo"],
+        ["rico","riquíssimo (c → qu)"],
+        ["amargo","amaríssimo (Latin stem), or amarguíssimo"],
+        ["fácil","facílimo / facilíssimo"]
+      ]
+    },
+    "today": [
+      ["Very common in speech,"," for emphasis: lindíssimo! caríssimo! chiquérrimo! (slang)."],
+      ["Learned forms"," like amaríssimo sound bookish; speech says amarguíssimo or muito amargo."]
+    ],
+    "ex": [
+      ["O jantar estava ótimo, gostosíssimo!","Dinner was great, absolutely delicious!"],
+      ["É caríssimo.","It's extremely expensive."],
+      ["Um dever amaríssimo.","A most bitter duty (1899, bookish)."]
+    ],
+    "watch": [
+      ["Agrees like any adjective:"," gravíssima, gravíssimos."],
+      ["Some are irregular:"," ótimo (best, very good), péssimo (very bad), máximo, mínimo."]
+    ]
   }
 }

@@ -55,6 +55,13 @@
     "lemma": "velho",
     "gloss": "old"
   },
+  "veneração#veneration": {
+    "key": "veneração#veneration",
+    "kind": "word",
+    "lemma": "veneração",
+    "gloss": "veneration · deep respect",
+    "info": "Deep respect, almost religious. Cheio de veneração = full of reverence."
+  },
   "ver#see": {
     "key": "ver#see",
     "kind": "verb",
@@ -69,6 +76,13 @@
         ["Vi ela sair.","I saw her leave."]
       ]
     }
+  },
+  "verdade#truth": {
+    "key": "verdade#truth",
+    "kind": "word",
+    "lemma": "verdade",
+    "gloss": "truth",
+    "info": "Verdade é que… = the truth is that… É verdade = it's true. Na verdade = actually."
   },
   "verso#verse": {
     "key": "verso#verse",
@@ -170,12 +184,41 @@
     "gloss": "you",
     "info": "The everyday 'you' in Brazil, with the 3rd person verb: você vai. In 1899 it was friendly and familiar; to be polite you said o senhor / a senhora."
   },
+  "voltar#come-back": {
+    "key": "voltar#come-back",
+    "kind": "verb",
+    "lemma": "voltar",
+    "gloss": "to come back · to go back",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Voltar = to come or go back. Voltar a + infinitive = to do again: voltou a chover. Já volto! = I'll be right back.",
+      "ex": [
+        ["Já volto!","Be right back!"],
+        ["Ele voltou para casa.","He went back home."],
+        ["Voltou a chover.","It started raining again."]
+      ]
+    }
+  },
   "vos#you-all": {
     "key": "vos#you-all",
     "kind": "common",
     "lemma": "vos",
     "gloss": "you · to you (plural, vós)",
     "info": "The object form of vós, the old plural 'you': agradeço-vos = I thank you (all). Brazil has dropped vós; today: 'agradeço a vocês'."
+  },
+  "voz#voice": {
+    "key": "voz#voice",
+    "kind": "word",
+    "lemma": "voz",
+    "gloss": "voice",
+    "info": "Em voz baixa = in a low voice. Abafar a voz = to lower, muffle your voice."
+  },
+  "vulgar#plain-speech": {
+    "key": "vulgar#plain-speech",
+    "kind": "word",
+    "lemma": "vulgar",
+    "gloss": "everyday speech · common · vulgar",
+    "info": "Traduzido em vulgar = translated into plain, everyday language. Today vulgar mostly means crude or vulgar."
   },
   "vulgo#common-people": {
     "key": "vulgo#common-people",

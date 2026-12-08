@@ -20,11 +20,47 @@
     "lemma": "sabor",
     "gloss": "flavour"
   },
+  "sair#leave": {
+    "key": "sair#leave",
+    "kind": "verb",
+    "lemma": "sair",
+    "gloss": "to leave · to go out",
+    "verb": {
+      "form": "Irregular: saio, sai, saímos, saem; past saí, saiu.",
+      "use": "Sair = to go out, leave. Sair de = to leave a place: não sai de lá = he never leaves the place. Sair com alguém = to go out with someone.",
+      "ex": [
+        ["Vou sair hoje à noite.","I'm going out tonight."],
+        ["Ele saiu de casa cedo.","He left home early."]
+      ]
+    }
+  },
+  "sala-de-visitas#phrase": {
+    "key": "sala-de-visitas#phrase",
+    "kind": "phrase",
+    "lemma": "sala de visitas",
+    "gloss": "drawing room · front parlour",
+    "info": "The best room of the house, where visitors were received.",
+    "note": "Today: 'sala de estar' (living room) or just 'sala'."
+  },
   "sala#room": {
     "key": "sala#room",
     "kind": "word",
     "lemma": "sala",
     "gloss": "room · living room"
+  },
+  "satisfazer#satisfy": {
+    "key": "satisfazer#satisfy",
+    "kind": "verb",
+    "lemma": "satisfazer",
+    "gloss": "to satisfy · to fulfil",
+    "verb": {
+      "form": "Irregular, like fazer: satisfaço, satisfaz; past satisfiz, satisfez.",
+      "use": "Satisfazer = to satisfy, fulfil (wishes, needs). Satisfeito = satisfied, full (after eating).",
+      "ex": [
+        ["Estou satisfeito, obrigado.","I'm full, thanks."],
+        ["Ele satisfez os desejos da mãe.","He fulfilled his mother's wishes."]
+      ]
+    }
   },
   "se#if": {
     "key": "se#if",
@@ -53,11 +89,31 @@
     "lemma": "seco",
     "gloss": "dry"
   },
+  "seguir#follow": {
+    "key": "seguir#follow",
+    "kind": "verb",
+    "lemma": "seguir",
+    "gloss": "to follow · to go on",
+    "verb": {
+      "form": "Irregular in the eu form: sigo, segue, seguimos, seguem.",
+      "use": "Seguir = to follow, go on: siga em frente (go straight on). Seguir-se = to follow, come next: seguiu-se um silêncio = a silence followed.",
+      "ex": [
+        ["Siga em frente.","Go straight on."],
+        ["Ela me segue no Instagram.","She follows me on Instagram."]
+      ]
+    }
+  },
   "sem#without": {
     "key": "sem#without",
     "kind": "common",
     "lemma": "sem",
     "gloss": "without"
+  },
+  "semana#week": {
+    "key": "semana#week",
+    "kind": "word",
+    "lemma": "semana",
+    "gloss": "week"
   },
   "semelhante#similar": {
     "key": "semelhante#similar",
@@ -66,6 +122,26 @@
     "gloss": "similar · like",
     "info": "Semelhante a = similar to. Formal; in speech 'parecido com'."
   },
+  "seminário#seminary": {
+    "key": "seminário#seminary",
+    "kind": "word",
+    "lemma": "seminário",
+    "gloss": "seminary (school for priests) · seminar",
+    "info": "A school where boys and young men trained to be Catholic priests."
+  },
+  "sempre#always": {
+    "key": "sempre#always",
+    "kind": "common",
+    "lemma": "sempre",
+    "gloss": "always"
+  },
+  "senão#except": {
+    "key": "senão#except",
+    "kind": "common",
+    "lemma": "senão",
+    "gloss": "except · only · otherwise",
+    "info": "Não… senão… = only: não falei senão depois de… = I only spoke after… On its own, senão = otherwise, or else: corre, senão você perde o trem."
+  },
   "senhor#sir": {
     "key": "senhor#sir",
     "kind": "word",
@@ -73,6 +149,14 @@
     "gloss": "sir · (o senhor) you · gentleman",
     "info": "Senhor = sir, gentleman, and the polite 'you' to a man: o senhor está enganado = you are mistaken (sir). Sr. is its short form.",
     "note": "Still the polite 'you' in Brazil, especially to older people: O senhor quer um café?"
+  },
+  "senhora#madam": {
+    "key": "senhora#madam",
+    "kind": "word",
+    "lemma": "senhora",
+    "gloss": "madam · (a senhora) you · lady",
+    "info": "A senhora = the polite 'you' to a woman: a senhora persiste? = are you still set on…? Minha senhora = madam, ma'am.",
+    "note": "Still the polite 'you' to an older woman in Brazil."
   },
   "sentar#sit": {
     "key": "sentar#sit",
@@ -95,6 +179,20 @@
     "gloss": "sense · meaning",
     "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
   },
+  "separar#separate": {
+    "key": "separar#separate",
+    "kind": "verb",
+    "lemma": "separar",
+    "gloss": "to separate · to split up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Separar = to separate, to set aside. Separar-se = to split up, divorce: eles se separaram.",
+      "ex": [
+        ["Eles se separaram.","They split up."],
+        ["Separa as roupas brancas.","Sort out the white clothes."]
+      ]
+    }
+  },
   "ser#be": {
     "key": "ser#be",
     "kind": "verb",
@@ -116,6 +214,19 @@
     "lemma": "seu / sua",
     "gloss": "his · her · its · their · your",
     "info": "Seu agrees with the thing owned, not the owner: sua obra = his work. In Brazilian speech seu usually means 'your', and 'dele / dela' is used for his / her."
+  },
+  "si#himself": {
+    "key": "si#himself",
+    "kind": "common",
+    "lemma": "si",
+    "gloss": "himself · herself · oneself (after a preposition)",
+    "info": "Cada um sabe de si = everyone knows about himself. Com + si = consigo."
+  },
+  "silêncio#silence": {
+    "key": "silêncio#silence",
+    "kind": "word",
+    "lemma": "silêncio",
+    "gloss": "silence"
   },
   "sim#yes": {
     "key": "sim#yes",

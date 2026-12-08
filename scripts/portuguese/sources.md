@@ -39,6 +39,10 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `imperative` | Commands to *você / o senhor* use the present subjunctive form (*continue, venha*); the affirmative *tu* command is the *tu* present minus -s (*vê, vai*); the negative *tu* command is *não* + present subjunctive (*não consultes*). | Cunha & Cintra, chapter "Verbo" (Imperativo: formação). |
 | `imperative` † | Spoken Brazilian uses the *tu*-derived form (*vem, fala, olha*) as the everyday command even with *você*. | Bagno 2012 (imperativo no português brasileiro); Castilho 2010. |
 | `futuro-probability` | The futuro do presente and futuro do pretérito express supposition or probability in the present and past (*terão*, *teria uns cinquenta anos*); speech prefers *dever* + infinitive. | Cunha & Cintra, chapter "Verbo" (emprego do futuro: "para exprimir incerteza, probabilidade"); Bagno 2012. |
+| `haver-de` | *Haver de* + infinitive expresses intention, obligation or certainty in the future; in a question, doubt or protest. | Cunha & Cintra, chapter "Verbo" (conjugações perifrásticas: *haver de* + infinitivo); Bechara 2015. |
+| `haver-de` † | Brazil writes *hei de* without a hyphen (Formulário 1943); Portugal wrote *hei-de* until the Acordo (Base XVII removed the hyphen). | Formulário 1943; Acordo 1990, Base XVII. |
+| `ter-participle` | The pretérito perfeito composto (*tenho visto*) expresses an action repeated or continuing from the past up to the present, unlike the English present perfect; a single finished action takes the pretérito perfeito simples. | Cunha & Cintra, chapter "Verbo" (pretérito perfeito composto: emprego). |
+| `superlative-issimo` | The absolute synthetic superlative in *-íssimo*; learned forms on the Latin stem (*amaríssimo*, *facílimo*); irregular *ótimo*, *péssimo*, *máximo*, *mínimo*; popular *amarguíssimo*. | Cunha & Cintra, chapter "Adjetivo" (superlativo absoluto sintético). |
 | `tu-vos` † | *Tu* is used in the South (Rio Grande do Sul), parts of the North and Northeast and in Rio speech, often with the 3rd person verb (*tu vai*); *vós* is gone from speech, kept in liturgy and formal rhetoric. | Bagno 2012 (pronomes de 2ª pessoa); Castilho 2010 (tu / você in Brazilian Portuguese). |
 
 ## Then-and-now claims in entries
@@ -60,4 +64,11 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `central#central-railway` † | The Estrada de Ferro Dom Pedro II was renamed Estrada de Ferro Central do Brasil in 1889; Engenho Novo is a station on the line. | Wikipedia (pt), "Estrada de Ferro Central do Brasil". |
 | `renânia#renania` | Petrópolis's districts (quarteirões) were named by Major Koeler after the colonists' German regions: Mosela, Renânia, Westfália… | Correio da Manhã, "Petrópolis homenageia Major Koeler em solenidade" (2025), correiodamanha.com.br. |
 | `cochilar#doze` † | *Cochilar* comes from Kimbundu. | Houaiss, *cochilar* (etimologia: quimbundo *kukoxila*). |
+| `capote#thrashing` | *Capote* (games): a win by a large margin; *dar capote*, *levar capote*. | Aulete Digital, *capote³*. |
+| `constituinte#constituent-assembly` † | The 1823 Constituent Assembly was presided over by José Caetano da Silva Coutinho, bishop of Rio de Janeiro. | Wikipedia (pt), "Assembleia Geral Constituinte e Legislativa do Império do Brasil". |
+| `padre-feijó#phrase` † | Diogo Antônio Feijó (1784–1843), sole regent of the Empire 1835–1837. | Wikipedia (pt), "Diogo Antônio Feijó". |
+| `oxalá#if-only` † | From Arabic *in šā' Allāh* (God willing). | Houaiss, *oxalá* (etimologia). |
+| `tomara#if-only` † | *Tomara que* + subjunctive = I hope that (everyday Brazilian); *tomara* is the mais-que-perfeito of *tomar* fixed as an interjection. | Aulete Digital, *tomara* (interj.). |
+| `doutor#doctor`, `mano#brother` † | *Doutor* as a courtesy title for graduates, esp. lawyers; *mano* = "bro" in São Paulo slang. | Aulete Digital, *doutor*, *mano* (gír.). |
+| `como-a-cara-dele#phrase` | Reading as an insult ("no better than his face"): no dictionary entry found for this exact phrase; meaning inferred from *é a cara dele* (typical of him) and the context of Cosme's old political grudges. | Context; Aulete Digital, *cara* (locuções). Flagged for the reviewer. |
 | `de#by` | Passive "by" was often *de* in 19th-century Portuguese (*levado de*); today *por*; *de* survives with feelings and states (*cheio de*, *cercado de*). | Cunha & Cintra, chapter "Preposição" (Preposições: *de* and *por* with the agente da passiva). |

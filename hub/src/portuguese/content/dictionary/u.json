@@ -1,4 +1,11 @@
 {
+  "um-tanto#phrase": {
+    "key": "um-tanto#phrase",
+    "kind": "phrase",
+    "lemma": "um tanto",
+    "gloss": "somewhat · rather",
+    "info": "Um tanto remoto = rather remote. Today 'meio' is more usual: meio longe."
+  },
   "um#a": {
     "key": "um#a",
     "kind": "common",

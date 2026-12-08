@@ -1,4 +1,11 @@
 {
+  "já-agora#phrase": {
+    "key": "já-agora#phrase",
+    "kind": "phrase",
+    "lemma": "já agora",
+    "gloss": "by now · at this point",
+    "note": "Today: 'a essa altura'. In Portugal 'já agora' means 'while we're at it'."
+  },
   "já#already": {
     "key": "já#already",
     "kind": "common",
@@ -39,11 +46,32 @@
       ]
     }
   },
+  "josé-dias#phrase": {
+    "key": "josé-dias#phrase",
+    "kind": "phrase",
+    "lemma": "José Dias",
+    "gloss": "José Dias",
+    "info": "The agregado: a man who lives with the family as a sort of permanent guest and helper."
+  },
+  "junto#together": {
+    "key": "junto#together",
+    "kind": "word",
+    "lemma": "junto",
+    "gloss": "together · (junto de) next to",
+    "info": "Agrees like an adjective: sempre juntos (always together), juntas (two women together)."
+  },
   "jurisprudência#law": {
     "key": "jurisprudência#law",
     "kind": "word",
     "lemma": "jurisprudência",
     "gloss": "jurisprudence · law",
     "info": "The study of law. Today it also means 'case law' (past court decisions)."
+  },
+  "justina#justina": {
+    "key": "justina#justina",
+    "kind": "name",
+    "lemma": "Justina",
+    "gloss": "Justina (Cousin Justina)",
+    "info": "A widowed cousin who lives with the family."
   }
 }
