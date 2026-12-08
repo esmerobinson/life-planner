@@ -197,6 +197,13 @@
       ]
     }
   },
+  "recomendação#instruction": {
+    "key": "recomendação#instruction",
+    "kind": "word",
+    "lemma": "recomendação",
+    "gloss": "instruction · piece of advice · recommendation",
+    "info": "Advice on how to do something; a recommendation. Carta de recomendação = a reference letter. Plural recomendações."
+  },
   "recompor#rebuild": {
     "key": "recompor#rebuild",
     "kind": "verb",
@@ -852,6 +859,13 @@
     "lemma": "rispidez",
     "gloss": "sharpness · harshness · curtness",
     "info": "A harsh, curt manner. From ríspido (harsh)."
+  },
+  "ríspido#curt": {
+    "key": "ríspido#curt",
+    "kind": "word",
+    "lemma": "ríspido",
+    "gloss": "curt · harsh · brusque",
+    "info": "Rough and abrupt in manner or tone. Rispidez = harshness."
   },
   "ritual#ritual": {
     "key": "ritual#ritual",

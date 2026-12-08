@@ -991,6 +991,20 @@
     "gloss": "desperately",
     "info": "From desesperado (desperate) + -mente (= -ly)."
   },
+  "desfazer#undo": {
+    "key": "desfazer#undo",
+    "kind": "verb",
+    "lemma": "desfazer",
+    "gloss": "to undo · to unmake · to cancel",
+    "verb": {
+      "form": "Irregular like fazer: desfaço, desfaz; past desfiz, desfez; participle desfeito.",
+      "use": "Desfazer = to undo: desfazer a mala (unpack), desfazer um nó (untie a knot), desfazer um plano. Desfazer-se de = to get rid of. Desfazer o namoro = to break up.",
+      "ex": [
+        ["Ainda não desfiz a mala.","I haven't unpacked yet."],
+        ["Ela se desfez dos móveis velhos.","She got rid of the old furniture."]
+      ]
+    }
+  },
   "desfitar#look-away": {
     "key": "desfitar#look-away",
     "kind": "verb",

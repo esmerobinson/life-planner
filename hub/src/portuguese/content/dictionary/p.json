@@ -525,6 +525,13 @@
     "gloss": "sin",
     "info": "Pecado mortal = mortal sin. In speech: que pecado! = what a shame!"
   },
+  "pedido#request": {
+    "key": "pedido#request",
+    "kind": "word",
+    "lemma": "pedido",
+    "gloss": "request · order",
+    "info": "A request; in a shop or restaurant, an order: fazer o pedido. Pedido de casamento = a marriage proposal. From pedir."
+  },
   "pedir#ask": {
     "key": "pedir#ask",
     "kind": "verb",
@@ -1071,6 +1078,13 @@
     "gloss": "planet",
     "info": "Masculine despite the -a: o planeta."
   },
+  "plano#plan": {
+    "key": "plano#plan",
+    "kind": "word",
+    "lemma": "plano",
+    "gloss": "plan · scheme",
+    "info": "A plan: fazer planos. Plano de saúde = health plan (private health insurance in Brazil). As an adjective: flat."
+  },
   "pobre#poor": {
     "key": "pobre#poor",
     "kind": "word",
@@ -1429,6 +1443,20 @@
       ]
     }
   },
+  "precisar#need": {
+    "key": "precisar#need",
+    "kind": "verb",
+    "lemma": "precisar",
+    "gloss": "to need",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Precisar + infinitive = to need to: preciso ir. Precisar de + noun = to need something: preciso de ajuda. Não precisa! = there's no need!",
+      "ex": [
+        ["Preciso falar com você.","I need to talk to you."],
+        ["Você precisa de alguma coisa?","Do you need anything?"]
+      ]
+    }
+  },
   "preciso#necessary": {
     "key": "preciso#necessary",
     "kind": "word",
@@ -1783,6 +1811,13 @@
     "lemma": "prostrado",
     "gloss": "prostrate · laid low · crushed",
     "info": "Knocked flat by illness or grief, without strength. From prostrar (to lay low)."
+  },
+  "prova#proof": {
+    "key": "prova#proof",
+    "kind": "word",
+    "lemma": "prova",
+    "gloss": "proof · evidence · test",
+    "info": "Proof, evidence: a prova é que… = the proof is that… Also an exam (fazer prova) and a fitting or tasting: à prova d'água = waterproof."
   },
   "provável#likely": {
     "key": "provável#likely",

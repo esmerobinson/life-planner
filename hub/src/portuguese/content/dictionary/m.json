@@ -13,6 +13,13 @@
     "gloss": "maturity · middle age · ripeness",
     "info": "The mature years, between youth and old age. Old; today: maturidade, meia-idade (middle age)."
   },
+  "maduro#mature": {
+    "key": "maduro#mature",
+    "kind": "word",
+    "lemma": "maduro",
+    "gloss": "mature · grown-up · ripe",
+    "info": "Grown-up, mature; of fruit, ripe: banana madura. Homem maduro = a grown man, a man of mature years."
+  },
   "mãe#mother": {
     "key": "mãe#mother",
     "kind": "word",
@@ -346,6 +353,13 @@
     "lemma": "meigo",
     "gloss": "gentle · sweet · tender",
     "info": "Gentle and affectionate: um gato meigo, uma voz meiga."
+  },
+  "meio-termo#happy-medium": {
+    "key": "meio-termo#happy-medium",
+    "kind": "word",
+    "lemma": "meio-termo",
+    "gloss": "happy medium · middle way",
+    "info": "A middle point between two extremes, a compromise: achar um meio-termo. Still everyday. Plural meios-termos."
   },
   "meio#half": {
     "key": "meio#half",

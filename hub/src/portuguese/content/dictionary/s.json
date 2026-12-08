@@ -400,6 +400,13 @@
     "info": "A small, flat riding saddle.",
     "note": "Today 'selim' is a bicycle or motorbike seat; a horse's saddle is 'sela'."
   },
+  "sem-falta#phrase": {
+    "key": "sem-falta#phrase",
+    "kind": "phrase",
+    "lemma": "sem falta",
+    "gloss": "without fail",
+    "info": "Without fail, for sure: amanhã, sem falta! Still everyday."
+  },
   "sem-mais-nada#phrase": {
     "key": "sem-mais-nada#phrase",
     "kind": "phrase",
@@ -997,6 +1004,20 @@
     "gloss": "sublime · lofty",
     "info": "Noble, exalted, of the highest beauty."
   },
+  "sublinhar#underline": {
+    "key": "sublinhar#underline",
+    "kind": "verb",
+    "lemma": "sublinhar",
+    "gloss": "to underline · to stress",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sublinhar = to underline (on paper) and to emphasise: ela sublinhou a importância do tema.",
+      "ex": [
+        ["Sublinhe as palavras novas.","Underline the new words."],
+        ["O professor sublinhou esse ponto.","The teacher stressed that point."]
+      ]
+    }
+  },
   "subscrever#sign": {
     "key": "subscrever#sign",
     "kind": "verb",
@@ -1089,6 +1110,13 @@
         ["Suplico perdão.","I beg forgiveness."]
       ]
     }
+  },
+  "súplice#pleading": {
+    "key": "súplice#pleading",
+    "kind": "word",
+    "lemma": "súplice",
+    "gloss": "pleading · imploring · begging",
+    "info": "Begging humbly, as in a prayer. Literary. From the same root as suplicar (to plead)."
   },
   "supor#suppose": {
     "key": "supor#suppose",

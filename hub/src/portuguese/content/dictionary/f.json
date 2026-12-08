@@ -578,6 +578,20 @@
       ]
     }
   },
+  "formular#frame": {
+    "key": "formular#frame",
+    "kind": "verb",
+    "lemma": "formular",
+    "gloss": "to frame · to word · to formulate",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Formular = to put into words, frame (formular uma pergunta, um pedido), or to work out (formular um plano). A bit formal; speech: montar, pensar em como dizer.",
+      "ex": [
+        ["Formule a pergunta com calma.","Word the question calmly."],
+        ["Ela formulou um plano.","She worked out a plan."]
+      ]
+    }
+  },
   "foro#courts": {
     "key": "foro#courts",
     "kind": "word",
