@@ -128,6 +128,16 @@ split a sentence. "para" numbers are the paragraph position in the EPUB-derived 
 | XIII | 2 | restore | (missing) | `--Capitu!` (own paragraph, after "…da casa ao pé:") | https://www.gutenberg.org/ebooks/55752 (line 795) ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIII |
 | XIV | 5 | punct | `leitora minha devota a limpeza` | `leitora minha devota; a limpeza` | https://www.gutenberg.org/ebooks/55752 ; https://pt.wikisource.org/wiki/Dom_Casmurro/XIV |
 | XV | 13 | punct | `tarde é mister` | `tarde; é mister` | https://www.gutenberg.org/ebooks/55752 ; https://pt.wikisource.org/wiki/Dom_Casmurro/XV |
+| I | 2 | punct | `-- Continue` | `--Continue` | https://www.gutenberg.org/ebooks/55752 |
+| I | 3 | punct | `-- Já` | `--Já` | https://www.gutenberg.org/ebooks/55752 |
+| I | 4 | punct | `-- São` | `--São` | https://www.gutenberg.org/ebooks/55752 |
+| III | 16 | punct | `-- Governou` | `--Governou` | https://www.gutenberg.org/ebooks/55752 |
+| III | 19 | punct | `-- É` | `--É` | https://www.gutenberg.org/ebooks/55752 |
+| III | 21 | punct | `-- Eu?` | `--Eu?` | https://www.gutenberg.org/ebooks/55752 |
+| XV | 4 | punct | `-- Capitu!` | `--Capitu!` | https://www.gutenberg.org/ebooks/55752 |
+| XVIII | 39 | punct | `-- Então` | `--Então` | https://www.gutenberg.org/ebooks/55752 |
+| XVIII | 40 | punct | `-- Isso` | `--Isso` | https://www.gutenberg.org/ebooks/55752 |
+| XVIII | 41 | punct | `-- Mas` | `--Mas` | https://www.gutenberg.org/ebooks/55752 |
 
 - XI–XX second pass (2026-12-08): a word-by-word comparison with Gutenberg found the slips above. Punctuation-only differences (comma vs semicolon) and paragraphing differences that do not split a sentence were left as the EPUB has them; the list is in the controller notes (proofread-XI-XX).
 Notes on specific rows:

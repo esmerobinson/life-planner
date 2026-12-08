@@ -954,7 +954,7 @@
     {
       "tokens": [
         ["--",null],
-        ["Acho","achar#find",null,"acho"],
+        ["Acho","achar#think",null,"acho"],
         [" ",null],
         ["que","que#that"],
         [" ",null],
@@ -2242,7 +2242,7 @@
         [", ",null],
         ["e","e#and"],
         [" ",null],
-        ["alcançavam","alcançar#manage",null,"alcançavam"],
+        ["alcançavam","alcançar#reach",null,"alcançavam"],
         [" ",null],
         ["o","o#the"],
         [" ",null],
@@ -2915,7 +2915,7 @@
     },
     {
       "tokens": [
-        ["-- ",null],
+        ["--",null],
         ["Então","então#then"],
         [" ",null],
         ["vá","ir#go",null,"vá-seminário"],
@@ -2933,7 +2933,7 @@
     },
     {
       "tokens": [
-        ["-- ",null],
+        ["--",null],
         ["Isso","isso#that"],
         [" ",null],
         ["não","não#not"],
@@ -2945,7 +2945,7 @@
     },
     {
       "tokens": [
-        ["-- ",null],
+        ["--",null],
         ["Mas","mas#but"],
         [" ",null],
         ["que","que#what"],
@@ -3152,7 +3152,7 @@
         [", ",null],
         ["peça","pedir#ask",null,"peça"],
         [", ",null],
-        ["mande","mandar#have-done",null,"mande"],
+        ["mande","mandar#command",null,"mande"],
         [". ",null],
         ["Olhe","olhar#look",null,"olhe"],
         [", ",null],
@@ -3179,7 +3179,7 @@
         ["Paulo",null,"são-paulo#phrase"],
         [".",null]
       ],
-      "en": "\"Exactly; he talked so much that your mother ended up agreeing, and paid for both your tickets... Go on, ask, insist. Look, tell him you're ready to go and study law in São Paulo.\"",
+      "en": "\"Exactly; he talked so much that your mother ended up agreeing, and paid for the two of you to get in... Go on, ask, give orders. Look, tell him you're ready to go and study law in São Paulo.\"",
       "page": 46,
       "words": 29
     },
@@ -3772,7 +3772,7 @@
     "pagou": "Pretérito perfeito, 3rd person singular, of pagar: 'she paid (for both tickets)'.",
     "ande": "Imperativo, 3rd person singular (você form), of andar: 'ande!' = go on!, an urging word.",
     "peça": "Imperativo, 3rd person singular (você form), of pedir: 'peça' = ask. Irregular: peço, peça.",
-    "mande": "Imperativo, 3rd person singular (você form), of mandar: 'mande' = give orders, insist, as the master.",
+    "mande": "Imperativo, 3rd person singular (você form), of mandar: 'mande' = give orders, as the master of the house.",
     "olhe": "Imperativo, 3rd person singular (você form), of olhar: 'olhe' = look, listen. Speech today: 'olha'.",
     "diga-lhe": "Imperativo, 3rd person singular (você form), of dizer, + lhe: 'diga-lhe que' = tell him that.",
     "está-pronto": "Presente, 3rd person singular, of estar: 'que está pronto a' = that you're ready to.",

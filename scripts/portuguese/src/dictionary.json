@@ -13543,7 +13543,7 @@
   "acudir#come-running": {
     "kind": "verb",
     "lemma": "acudir",
-    "gloss": "to come running (to help)",
+    "gloss": "to come running (to help) · to help, provide for",
     "verb": {
       "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
       "use": "Acudir = to rush to help: acudam! (help!). Literary today; in speech: socorrer, correr pra ajudar.",
@@ -18404,7 +18404,7 @@
   "cuidar#look-after": {
     "kind": "verb",
     "lemma": "cuidar",
-    "gloss": "(cuidar de) to look after · to take care of",
+    "gloss": "(cuidar de) to look after · to take care of · (+ infinitive) to see about (doing)",
     "verb": {
       "form": "Regular -ar verb.",
       "use": "Cuidar de = to look after, take care of: cuidar das crianças, cuidar da casa. Cuide-se! / Se cuida! = take care! Cuidado! = careful!",
@@ -19486,7 +19486,7 @@
     "kind": "word",
     "lemma": "ridículo",
     "gloss": "ridiculous",
-    "info": "Laughable, absurd. Que ridículo! = how ridiculous! Passar ridículo = to make a fool of yourself."
+    "info": "Laughable, absurd. Que ridículo! = how ridiculous! Fazer papel de ridículo = to make a fool of yourself; in slang, pagar mico. (Passar ridículo is European Portuguese.)"
   },
   "privilégio#privilege": {
     "kind": "word",
@@ -21208,6 +21208,44 @@
         [
           "Empenhou o relógio para pagar a dívida.",
           "He pawned his watch to pay the debt."
+        ]
+      ]
+    }
+  },
+  "mandar#command": {
+    "kind": "verb",
+    "lemma": "mandar",
+    "gloss": "to give orders · to be in charge",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mandar alone = to give the orders, be the boss: quem manda aqui sou eu (I'm the one in charge here). Mandar em alguém = to boss someone about. Also everyday: mandar = to send, and mandar + infinitive = to have something done.",
+      "ex": [
+        [
+          "Quem manda aqui?",
+          "Who's in charge here?"
+        ],
+        [
+          "Ela manda e desmanda na casa.",
+          "She rules the roost at home."
+        ]
+      ]
+    }
+  },
+  "alcançar#reach": {
+    "kind": "verb",
+    "lemma": "alcançar",
+    "gloss": "to reach · to achieve · to attain",
+    "verb": {
+      "form": "Regular -ar verb. ç before a / o (alcanço), c before e (alcancei).",
+      "use": "Alcançar = to reach (a place, a level, someone ahead of you) or to achieve an aim: alcançar a meta, alcançar o objetivo. Still everyday in Brazil, a little formal in speech, where people also say chegar a or conseguir.",
+      "ex": [
+        [
+          "Ela alcançou a meta do mês.",
+          "She reached her target for the month."
+        ],
+        [
+          "Não consigo alcançar a prateleira.",
+          "I can't reach the shelf."
         ]
       ]
     }

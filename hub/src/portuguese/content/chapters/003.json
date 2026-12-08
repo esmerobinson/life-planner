@@ -990,7 +990,7 @@
     },
     {
       "tokens": [
-        ["-- ",null],
+        ["--",null],
         ["Governou","governar#govern",null,"governou-cara"],
         [" ",null],
         ["como",null,"como-a-cara-dele#phrase"],
@@ -1172,7 +1172,7 @@
     },
     {
       "tokens": [
-        ["-- ",null],
+        ["--",null],
         ["É","ser#be",null,"é-promessa"],
         [" ",null],
         ["promessa","promessa#vow"],
@@ -1238,7 +1238,7 @@
     },
     {
       "tokens": [
-        ["-- ",null],
+        ["--",null],
         ["Eu","eu#i"],
         ["?",null]
       ],
