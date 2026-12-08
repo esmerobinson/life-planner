@@ -1,4 +1,11 @@
 {
+  "lá-em-casa#phrase": {
+    "key": "lá-em-casa#phrase",
+    "kind": "phrase",
+    "lemma": "lá em casa",
+    "gloss": "at our house · at home",
+    "info": "Very common in Brazil for 'at my (our) home': lá em casa a gente almoça cedo."
+  },
   "lá#there": {
     "key": "lá#there",
     "kind": "common",
@@ -96,6 +103,20 @@
     "kind": "word",
     "lemma": "legado",
     "gloss": "legacy · bequest"
+  },
+  "legitimar#justify": {
+    "key": "legitimar#justify",
+    "kind": "verb",
+    "lemma": "legitimar",
+    "gloss": "to make legitimate · to bear out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Legitimar = to make lawful or legitimate, to justify. Formal; here, to make Capitu's answer look true.",
+      "ex": [
+        ["O voto legitima o governo.","The vote makes the government legitimate."],
+        ["Nada legitima a violência.","Nothing justifies violence."]
+      ]
+    }
   },
   "legume#vegetables": {
     "key": "legume#vegetables",

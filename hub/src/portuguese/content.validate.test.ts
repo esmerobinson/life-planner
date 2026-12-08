@@ -33,7 +33,7 @@ const SRC = resolve(ROOT, "scripts/portuguese");
  */
 const PARTIAL_OK: number[] = [];
 /** What book.json says is annotated. Each batch task extends it; after Task 6 it is [1..20]. */
-const EXPECTED_ANNOTATED: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const EXPECTED_ANNOTATED: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
 const readJson = <T,>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
 const words = (tokens: Token[]) => tokens.map((t) => t[0]).join("");

@@ -14,6 +14,13 @@
     "gloss": "easy",
     "info": "Plural fáceis. Fácil de + infinitive = easy to: fácil de entender = easy to understand."
   },
+  "facilmente#easily": {
+    "key": "facilmente#easily",
+    "kind": "word",
+    "lemma": "facilmente",
+    "gloss": "easily",
+    "info": "Fácil + -mente (= -ly). In speech also 'fácil': dá pra ver fácil."
+  },
   "falar#speak": {
     "key": "falar#speak",
     "kind": "verb",
@@ -292,6 +299,20 @@
     "lemma": "ficar sabendo",
     "gloss": "to find out · to learn",
     "info": "Ficar sabendo (de) = to come to know, to hear about. Very common: Fiquei sabendo que você casou! = I heard you got married!"
+  },
+  "ficar#be-located": {
+    "key": "ficar#be-located",
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to be (located) · to stand",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei, fique).",
+      "use": "Ficar = to be, for where a place or thing is: onde fica a estação? (where is the station?). Very common in Brazil for directions and addresses.",
+      "ex": [
+        ["Onde fica o banheiro?","Where's the bathroom?"],
+        ["A praia fica a dez minutos daqui.","The beach is ten minutes from here."]
+      ]
+    }
   },
   "ficar#become": {
     "key": "ficar#become",

@@ -184,6 +184,13 @@
     "info": "Literally 'holy field'. 'Foram estudar a geologia dos campos-santos' is a joke: they are dead and buried.",
     "note": "Literary today; the everyday word is 'cemitério'."
   },
+  "canário#canary": {
+    "key": "canário#canary",
+    "kind": "word",
+    "lemma": "canário",
+    "gloss": "canary",
+    "info": "A small yellow songbird kept in cages."
+  },
   "cândido#innocent": {
     "key": "cândido#innocent",
     "kind": "word",
@@ -253,6 +260,13 @@
     "lemma": "canto",
     "gloss": "corner",
     "info": "Canto also means 'song' (from cantar)."
+  },
+  "capaz#able": {
+    "key": "capaz#able",
+    "kind": "word",
+    "lemma": "capaz",
+    "gloss": "able · capable",
+    "info": "Capaz de = able to. In Brazilian speech also 'likely': é capaz de chover = it might rain. Plural capazes."
   },
   "capitalismo#capitalism": {
     "key": "capitalismo#capitalism",
@@ -438,6 +452,13 @@
       ]
     }
   },
+  "cedo#early": {
+    "key": "cedo#early",
+    "kind": "word",
+    "lemma": "cedo",
+    "gloss": "early · soon",
+    "info": "Early: acordar cedo (wake up early). Mais cedo ou mais tarde = sooner or later."
+  },
   "célebre#famous": {
     "key": "célebre#famous",
     "kind": "word",
@@ -456,6 +477,20 @@
     "kind": "word",
     "lemma": "centro",
     "gloss": "centre · middle"
+  },
+  "cercar#surround": {
+    "key": "cercar#surround",
+    "kind": "verb",
+    "lemma": "cercar",
+    "gloss": "to surround · to fence in",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (cerquei).",
+      "use": "Cercar = to surround, enclose, fence in. Cercado de = surrounded by: cercado de amigos.",
+      "ex": [
+        ["A casa é cercada de árvores.","The house is surrounded by trees."],
+        ["Os fãs cercaram o carro.","The fans surrounded the car."]
+      ]
+    }
   },
   "cerimônia#ceremony": {
     "key": "cerimônia#ceremony",
@@ -829,6 +864,13 @@
     "lemma": "colégio",
     "gloss": "school (often a private secondary school)",
     "info": "In Brazil a colégio is a school, especially a private one; in 1899 girls were often sent to a convent school. Not 'college' (= faculdade)."
+  },
+  "cólera#anger": {
+    "key": "cólera#anger",
+    "kind": "word",
+    "lemma": "cólera",
+    "gloss": "anger · rage",
+    "info": "Anger, rage (literary). In speech: raiva. Cólera is also the disease cholera."
   },
   "coluna#column": {
     "key": "coluna#column",
@@ -1516,6 +1558,20 @@
     "info": "Plural conversações. A talk between people.",
     "note": "Today in speech: 'conversa' (as conversas de casa). 'Conversação' is used for language classes: aula de conversação."
   },
+  "convidar#invite": {
+    "key": "convidar#invite",
+    "kind": "verb",
+    "lemma": "convidar",
+    "gloss": "to invite",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Convidar alguém para / a = to invite someone to: me convidou pro aniversário. Convite = an invitation.",
+      "ex": [
+        ["Ela me convidou pra festa.","She invited me to the party."],
+        ["Vou convidar todo mundo.","I'm going to invite everyone."]
+      ]
+    }
+  },
   "cópia#copying": {
     "key": "cópia#copying",
     "kind": "word",
@@ -1550,6 +1606,13 @@
     "lemma": "cor de pitanga",
     "gloss": "the colour of a pitanga (bright red)",
     "info": "The pitanga (Surinam cherry) is a small, ribbed, bright red Brazilian fruit. Fazer-se cor de pitanga = to blush bright red. Today: 'ficar vermelha como um pimentão' (red as a pepper)."
+  },
+  "cor#colour": {
+    "key": "cor#colour",
+    "kind": "word",
+    "lemma": "cor",
+    "gloss": "colour",
+    "info": "Plural cores. De que cor? = what colour?"
   },
   "coração#heart": {
     "key": "coração#heart",

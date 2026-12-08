@@ -132,6 +132,13 @@
     "lemma": "natural",
     "gloss": "natural"
   },
+  "naturalmente#naturally": {
+    "key": "naturalmente#naturally",
+    "kind": "word",
+    "lemma": "naturalmente",
+    "gloss": "naturally · by nature · in a natural way",
+    "info": "Natural + -mente (= -ly): by its nature, without effort. Also 'of course': naturalmente!"
+  },
   "naturalmente#no-doubt": {
     "key": "naturalmente#no-doubt",
     "kind": "word",
@@ -192,6 +199,13 @@
     "lemma": "nele = em + ele",
     "gloss": "in him · on him · in it",
     "info": "Parecia nele = it looked, on him, like… Also nela (em + ela)."
+  },
+  "nem-assim#phrase": {
+    "key": "nem-assim#phrase",
+    "kind": "phrase",
+    "lemma": "nem assim",
+    "gloss": "not even then · not even so",
+    "info": "Nem = not even; assim = like that. Mesmo assim = even so."
   },
   "nem-por-isso#phrase": {
     "key": "nem-por-isso#phrase",

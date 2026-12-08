@@ -153,3 +153,11 @@ Each grammar card (by id) and each non-obvious then-and-now claim, with where th
 | `curial#proper` | *Curial* = "da cúria"; fig. "próprio, conveniente, conforme ao uso forense". | Priberam Dicionário, *curial* (senses 1, 3). |
 | `missa-nova#phrase` | *Missa nova* = "a primeira que o padre celebra". | Priberam Dicionário, *missa* (locução *missa nova*). |
 | `face#cheek`, `católico#catholic`, `epístola#epistle` † | *Face* = cheek in older usage; *católico* = universal (Greek *katholikos*); Epistle and Gospel read on opposite sides of the altar in the old Roman rite. | General knowledge; not checked in a dictionary. |
+| `jogar-o-siso#phrase` † | *Siso* = "bom senso, prudência, juízo"; no dictionary lists the game. Rules (straight face, first to laugh loses) inferred from the chapter itself. | Aulete and Priberam, *siso* (checked: no game sense); game † Dom Casmurro ch. XV. |
+| `gaturamo#euphonia` | "Designação dada a diversas aves passeriformes … frequentes no Brasil"; syn. *tem-tem*. English "euphonia" and cage-bird use †. | Priberam Dicionário, *gaturamo*. |
+| `abaulado#rounded` | "Que tem forma arredondada … como a tampa de um baú". | Priberam Dicionário, *abaulado*. |
+| `sabugueiro#elder` | "Arbusto da família das caprifoliáceas." | Priberam Dicionário, *sabugueiro*. |
+| `ser-mister#phrase` | *Ser mister* = to be necessary or indispensable. | Priberam Dicionário, *mister* (locução *ser mister*). |
+| `repartição#department` | "Secção de secretaria ou de uma direcção-geral de Secretaria de Estado." | Priberam Dicionário, *repartição* (sense 3). |
+| `alçapão#bird-trap` | "Armadilha para pássaros"; also a floor hatch. | Priberam Dicionário, *alçapão* (senses 1, 4). |
+| `pé#plant`, `grosso#stocky`, `área#courtyard`, `de-todos-os-diabos#phrase`, `quem-dirá#phrase` † | Brazilian *pé de* + plant; *grosso* = rude in modern speech; old-house *área*; idioms. | General knowledge; not checked in a dictionary. |

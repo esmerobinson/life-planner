@@ -53,6 +53,13 @@
       ]
     }
   },
+  "jogar-o-siso#phrase": {
+    "key": "jogar-o-siso#phrase",
+    "kind": "phrase",
+    "lemma": "jogar o siso",
+    "gloss": "to play the staring game (whoever laughs first loses)",
+    "info": "Siso = good sense, a serious face (also dente do siso = wisdom tooth). From the chapter, the game is to look at each other with a straight face: whoever laughs first loses."
+  },
   "jogar#play": {
     "key": "jogar#play",
     "kind": "verb",
@@ -66,6 +73,13 @@
         ["Joga isso fora!","Throw that away!"]
       ]
     }
+  },
+  "jogo#game": {
+    "key": "jogo#game",
+    "kind": "word",
+    "lemma": "jogo",
+    "gloss": "game · match",
+    "info": "A game; in sport, a match: o jogo do Flamengo. Plural jogos (the o sounds open)."
   },
   "josé-dias#phrase": {
     "key": "josé-dias#phrase",

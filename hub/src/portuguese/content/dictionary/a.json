@@ -191,6 +191,13 @@
       ]
     }
   },
+  "abaulado#rounded": {
+    "key": "abaulado#rounded",
+    "kind": "word",
+    "lemma": "abaulado",
+    "gloss": "rounded · curved",
+    "info": "Curved like the lid of a trunk (baú). Costas abauladas = a rounded, hunched back."
+  },
   "abel#abel": {
     "key": "abel#abel",
     "kind": "name",
@@ -804,6 +811,13 @@
       ]
     }
   },
+  "agora-mesmo#phrase": {
+    "key": "agora-mesmo#phrase",
+    "kind": "phrase",
+    "lemma": "agora mesmo",
+    "gloss": "right now · just now",
+    "info": "Mesmo stresses agora: this very moment. Very common: faço agora mesmo = I'll do it right now."
+  },
   "agora#now": {
     "key": "agora#now",
     "kind": "common",
@@ -943,6 +957,13 @@
       ]
     }
   },
+  "alçapão#bird-trap": {
+    "key": "alçapão#bird-trap",
+    "kind": "word",
+    "lemma": "alçapão",
+    "gloss": "bird trap · trapdoor",
+    "info": "A trap for catching birds; also a trapdoor in a floor. Plural alçapões."
+  },
   "alcova#alcove": {
     "key": "alcova#alcove",
     "kind": "word",
@@ -1081,6 +1102,13 @@
         ["Aluga-se casa.","House to let."]
       ]
     }
+  },
+  "amador#fancier": {
+    "key": "amador#fancier",
+    "kind": "word",
+    "lemma": "amador",
+    "gloss": "enthusiast · fancier · amateur",
+    "info": "From amar (to love): someone who loves a hobby, here a bird fancier. Today mostly 'amateur': teatro amador."
   },
   "amanhã#tomorrow": {
     "key": "amanhã#tomorrow",
@@ -1608,6 +1636,13 @@
     "gloss": "ardour · passion · burning",
     "info": "Passion, eagerness; also a burning feeling (from arder, to burn)."
   },
+  "área#courtyard": {
+    "key": "área#courtyard",
+    "kind": "word",
+    "lemma": "área",
+    "gloss": "courtyard · open space · area",
+    "info": "In an old house, the open courtyard inside. Today área = area; in a Brazilian flat, área de serviço = the laundry area."
+  },
   "ária#aria": {
     "key": "ária#aria",
     "kind": "word",
@@ -1620,6 +1655,20 @@
     "kind": "word",
     "lemma": "árido",
     "gloss": "arid · dry and dull"
+  },
+  "armar#set": {
+    "key": "armar#set",
+    "kind": "verb",
+    "lemma": "armar",
+    "gloss": "to set (a trap) · to set up · to arm",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Armar = to set up: armar uma armadilha (set a trap), armar a barraca (pitch the tent). Brazilian slang: armar um barraco = to make a scene.",
+      "ex": [
+        ["Armamos a barraca perto do rio.","We pitched the tent near the river."],
+        ["Ela armou o maior barraco.","She made a huge scene."]
+      ]
+    }
   },
   "arranjar#set-up": {
     "key": "arranjar#set-up",
@@ -1662,6 +1711,13 @@
     "lemma": "arte",
     "gloss": "art · skill",
     "info": "Art; skill. Com arte = skilfully. In Brazil, fazer arte = (of children) to get up to mischief."
+  },
+  "artificialmente#artificially": {
+    "key": "artificialmente#artificially",
+    "kind": "word",
+    "lemma": "artificialmente",
+    "gloss": "artificially · by effort",
+    "info": "Artificial + -mente (= -ly): not by nature, by art or effort."
   },
   "às-escondidas#phrase": {
     "key": "às-escondidas#phrase",
@@ -1836,6 +1892,13 @@
     "lemma": "atordoado",
     "gloss": "dazed · stunned",
     "info": "From atordoar (to stun). Fiquei atordoado com a notícia = I was stunned by the news."
+  },
+  "atrapalhado#flustered": {
+    "key": "atrapalhado#flustered",
+    "kind": "word",
+    "lemma": "atrapalhado",
+    "gloss": "flustered · in a muddle",
+    "info": "Confused, flustered, caught out. From atrapalhar = to get in the way, mess up: não atrapalha! = don't get in the way!"
   },
   "atrás#behind": {
     "key": "atrás#behind",
