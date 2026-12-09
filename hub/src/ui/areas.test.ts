@@ -55,6 +55,19 @@ describe("areas", () => {
     expect(NAV.filter((n) => n.icon === r.icon)).toHaveLength(1);
   });
 
+  it("Portuguese sits right after Mind in group 2 on ipê pink, with the face-on ipê flower icon (Esme picked A, 2026-12-09; not an area id)", () => {
+    const ids = NAV.map((n) => n.id);
+    expect(ids.indexOf("portuguese")).toBe(ids.indexOf("mind") + 1);
+    const p = NAV.find((n) => n.id === "portuguese")!;
+    expect(p).toMatchObject({ label: "Portuguese", path: "/portuguese", tile: "#d9a6d9", group: 2 });
+    expect((AREA_IDS as readonly string[]).includes("portuguese")).toBe(false);
+    const svg = decodeURIComponent(p.icon);
+    expect(svg).toContain("viewBox='0 0 32 32'");
+    expect(svg).not.toContain("#ff00ff");
+    expect(svg).toContain("#ecca7d"); // gold centre
+    expect(svg.match(/<ellipse/g)).toHaveLength(5); // five petals
+  });
+
   it("Stickers (Esme's Rio shelved 2026-12-03) keeps the Room Sketch yellow tile, with a sticker icon in the area icons' style", () => {
     const st = NAV.find((n) => n.id === "stickers")!;
     expect(st.path).toBe("/stickers");
