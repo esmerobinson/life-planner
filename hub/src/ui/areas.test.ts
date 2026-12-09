@@ -55,7 +55,7 @@ describe("areas", () => {
     expect(NAV.filter((n) => n.icon === r.icon)).toHaveLength(1);
   });
 
-  it("Portuguese sits right after Mind in group 2 on ipê pink, with a magenta placeholder icon (not an area id)", () => {
+  it("Portuguese sits right after Mind in group 2 on ipê pink, with the face-on ipê flower icon (Esme picked A, 2026-12-09; not an area id)", () => {
     const ids = NAV.map((n) => n.id);
     expect(ids.indexOf("portuguese")).toBe(ids.indexOf("mind") + 1);
     const p = NAV.find((n) => n.id === "portuguese")!;
@@ -63,7 +63,9 @@ describe("areas", () => {
     expect((AREA_IDS as readonly string[]).includes("portuguese")).toBe(false);
     const svg = decodeURIComponent(p.icon);
     expect(svg).toContain("viewBox='0 0 32 32'");
-    expect(svg).toContain("#ff00ff");
+    expect(svg).not.toContain("#ff00ff");
+    expect(svg).toContain("#ecca7d"); // gold centre
+    expect(svg.match(/<ellipse/g)).toHaveLength(5); // five petals
   });
 
   it("Esme's Rio (was Esme's Farm, renamed 2026-11-16) is the pixel barn on the Room Sketch yellow tile (Esme, 2026-11-04)", () => {

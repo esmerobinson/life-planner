@@ -74,7 +74,7 @@ The source for art direction, per `CLAUDE.md`. Status of each line: **said** = E
 - **A streak strip** sits at the top of the page.
 - **Accent: ipê pink `#d9a6d9`**, chosen by Claude at her request (she asked Claude to pick it; not picked from a mockup by her).
 - **Page numbers match her PDF.**
-- **The ipê flower icon is pending**: magenta placeholder until she supplies or approves it.
+- **Icon: the face-on ipê flower, option A** ("a", 2026-12-09, from three drawn options: A face on, B trumpet, C flower on a twig): five cream petals with the dark area-icon line and a gold `#ecca7d` centre, in the area-icon style (32 viewBox, `#3a412f` 2.4 stroke, cream `#e9e3d6` fill), `hub/src/assets/icons/portuguese.svg`. Replaces the magenta placeholder.
 - **Grammar cards are bullets with bold leads.**
 
 ## Extracted palette (from reference screenshots, 2026-10-27)
