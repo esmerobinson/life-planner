@@ -173,8 +173,17 @@ describe("<Reader>", () => {
     fireEvent.pointerDown(window); // a tap on a word alone moves nothing
     view(container, [1]);
     expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
+    // a tap, then scrolling something else (the details panel) doesn't count either
+    const panel = document.createElement("div");
+    document.body.appendChild(panel);
+    fireEvent.pointerDown(window);
+    fireEvent.scroll(panel);
+    view(container, [1]);
+    expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
+    panel.remove();
+    // her wheel, then the text moves (here the page: without layout the box doesn't scroll)
     fireEvent.wheel(window);
-    fireEvent.scroll(container.querySelector(".pt-scroll")!);
+    fireEvent.scroll(document);
     view(container, [5]);
     expect(screen.getByText(/Paragraph 6 of 9/)).toBeInTheDocument();
     expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("5");
