@@ -1,0 +1,1225 @@
+/* ---- Content studio: the "Modern relics" look (Esme, 10 Dec 2026: "reel lab looked better in our
+   artifact than in esmeworld"; she chose to bring the claude.ai Reel Lab board's look, sections and
+   navigation to Esmeworld's Content area, CONTENT ONLY). Every value here is the board's own
+   (video-library/build.py + board_extra.html) or her style board's (strategy/style.json): nothing
+   invented. SCOPED: every rule sits under .cs (the Content page) or .content-peek (a content card's
+   side panel), and the tokens are set only there, so nothing leaks into other areas.
+   Fonts: the board's three OFL Google fonts, bundled as local woff2 (assets/fonts/content, licences
+   beside them): no request ever leaves the app. Body text is the system font (the board's Inter
+   stand-in). Contrast (WCAG): ink 15:1, quiet 5.2–6.3:1, oxblood on parchment 10.8:1, parchment on
+   oxblood 11.8:1; dark: ink 15.5:1, quiet 7.3–8.4:1, gold 8.3–9.5:1, dark on gold 9.5:1. The light
+   gold (#B08A2E, 2.7:1) is only ever the decorative ✶. Targets are at least 44px. ---- */
+
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/content/unifrakturmaguntia-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/content/libre-caslon-text-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/content/libre-caslon-text-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/content/libre-caslon-text-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/content/libre-caslon-text-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/content/libre-caslon-text-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/content/libre-caslon-text-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/content/cormorant-sc-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/content/cormorant-sc-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/content/cormorant-sc-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/content/cormorant-sc-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---- Tokens (the board's :root, light and dark), Content only ---- */
+.cs,
+.content-peek {
+  --cs-bg: #efebe0; /* parchment */
+  --cs-card: #f8f5ec;
+  --cs-ink: #29100c;
+  --cs-quiet: #6b564d;
+  --cs-line: #d8cfc0;
+  --cs-film: #29100c;
+  --cs-hole: #efebe0;
+  --cs-accent: #5a1d22; /* oxblood */
+  --cs-onaccent: #f8f5ec;
+  --cs-gold: #b08a2e;
+  --cs-chip: #e6dfd0;
+  --cs-good: #4e6a2a;
+  --cs-black: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --cs-display: "Libre Caslon Text", Georgia, serif;
+  --cs-caps: "Cormorant SC", Georgia, serif;
+  --cs-text: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  /* The app's own tokens, as Content's, so every shared control (strips, fields, menus, the
+     side panel's form) takes the look without a rule of its own. */
+  --text: var(--cs-ink);
+  --row: var(--cs-card);
+  --panel: var(--cs-card);
+  --track: var(--cs-chip);
+  --page: var(--cs-bg);
+  --bar-fill: var(--cs-accent);
+  --late: var(--cs-accent);
+  --control-disabled-text: var(--cs-quiet);
+  color: var(--cs-ink);
+  font-family: var(--cs-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cs,
+  .content-peek {
+    --cs-bg: #1a0c09; /* black fig */
+    --cs-card: #24120e;
+    --cs-ink: #efe7da;
+    --cs-quiet: #b9a99b;
+    --cs-line: #3d2721;
+    --cs-film: #0e0605;
+    --cs-hole: #2a1712;
+    --cs-accent: #d9b25a; /* gold */
+    --cs-onaccent: #1a0c09;
+    --cs-gold: #d9b25a;
+    --cs-chip: #2e1914;
+    --cs-good: #9dbb6a;
+    color-scheme: dark;
+  }
+}
+
+/* ---- The page: a parchment sheet filling the content column ---- */
+.cs {
+  background: var(--cs-bg);
+  margin: -24px -24px calc(-96px - env(safe-area-inset-bottom));
+  padding: 26px 24px calc(96px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.is-phone .cs {
+  margin: 0 -16px calc(-126px - env(safe-area-inset-bottom));
+  padding: 16px 16px calc(126px + env(safe-area-inset-bottom));
+}
+
+.cs h1.cs-title {
+  font: 400 46px/1 var(--cs-black);
+  color: var(--cs-accent);
+  margin: 0 0 6px;
+}
+.cs h2,
+.cs h3,
+.content-peek h2,
+.content-peek h3 {
+  font-family: var(--cs-display);
+  font-weight: 700;
+}
+.cs h2 {
+  font-size: 19px;
+}
+.cs .cs-h3 {
+  font: 700 16px/1.3 var(--cs-display);
+  margin: 18px 0 8px;
+}
+.cs .cs-h4 {
+  font: 700 14px var(--cs-display);
+  margin: 14px 0 4px;
+}
+.cs a,
+.content-peek a {
+  color: var(--cs-accent);
+}
+.cs :focus-visible,
+.content-peek :focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+.cs .cs-quiet,
+.cs .strip-meta,
+.content-peek .strip-meta,
+.content-peek .form-label {
+  color: var(--cs-quiet);
+}
+.cs .cs-quiet {
+  font-size: 13px;
+}
+.cs .cs-empty {
+  padding: 32px 0;
+  text-align: center;
+}
+
+/* ✶ marks: gold, decorative (never read out) */
+.cs .cs-mark::before,
+.cs .cs-spacerow [aria-selected="true"]::before {
+  content: "✶ " / "";
+  color: var(--cs-gold);
+}
+
+/* ---- Navigation: spaces (small caps) over sub-tabs (pills) ---- */
+.cs .cs-spaces {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 16px;
+  border-bottom: 1px solid var(--cs-line);
+  padding-bottom: 10px;
+}
+.cs .cs-spacerow,
+.cs .cs-subrow,
+.cs .cs-viewrow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cs .cs-spacerow button {
+  font: 700 19px var(--cs-caps);
+  letter-spacing: 1.5px;
+  border: 0;
+  background: none;
+  color: var(--cs-quiet);
+  padding: 6px 12px;
+  border-radius: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cs .cs-spacerow button[aria-selected="true"] {
+  color: var(--cs-accent);
+  background: var(--cs-chip);
+}
+.cs .cs-subrow button,
+.cs .cs-pill {
+  font: 600 14px var(--cs-text);
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card);
+  color: var(--cs-ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cs .cs-subrow button[aria-selected="true"],
+.cs .cs-pill[aria-pressed="true"] {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-onaccent);
+}
+.cs .cs-viewrow {
+  margin: 0 0 12px;
+}
+
+/* ---- Buttons, chips, stats, fields (the board's .btn, .chip, .stat) ---- */
+.cs button,
+.content-peek button {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card);
+  color: var(--cs-ink);
+  border-radius: 999px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cs button[type="submit"],
+.content-peek button[type="submit"],
+.cs .cs-pri {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-onaccent);
+}
+.cs button:disabled,
+.content-peek button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.cs .cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 14px var(--cs-text);
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card);
+  color: var(--cs-ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  min-height: 44px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cs .cs-btn.cs-pri {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-onaccent);
+}
+.cs .cs-btn.is-sure,
+.cs .cs-iconbtn.is-sure {
+  border-color: var(--cs-accent);
+  color: var(--cs-accent);
+}
+.cs .cs-small {
+  font-size: 12.5px;
+  padding: 5px 11px;
+}
+.cs .cs-iconbtn {
+  min-width: 44px;
+  padding: 0 8px;
+  background: none;
+  border-color: transparent;
+  color: var(--cs-quiet);
+}
+.cs .cs-iconbtn:hover:not(:disabled) {
+  color: var(--cs-accent);
+}
+.cs .cs-linkbtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  color: var(--cs-accent);
+  text-align: left;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.cs .cs-link {
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.cs .cs-btnrow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cs .cs-grow {
+  flex: 1;
+}
+.cs .cs-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cs .cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cs .cs-field.cs-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.cs .cs-label {
+  font-size: 12.5px;
+  color: var(--cs-quiet);
+}
+.cs input[type="text"],
+.cs input[type="search"],
+.cs input[type="date"],
+.cs input[type="time"],
+.cs input:not([type]),
+.cs select,
+.cs textarea,
+.content-peek input[type="text"],
+.content-peek input[type="date"],
+.content-peek input[type="time"],
+.content-peek select,
+.content-peek textarea {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card);
+  color: var(--cs-ink);
+  min-height: 44px;
+}
+.cs .cs-search {
+  flex: 1;
+  min-width: 180px;
+}
+.cs .cs-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 5px 0 10px;
+}
+.cs .cs-chip {
+  border: 1px solid var(--cs-line);
+  background: var(--cs-chip);
+  color: var(--cs-ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+}
+.cs .cs-chip[aria-pressed="true"] {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-onaccent);
+}
+.cs .cs-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.cs .cs-stat {
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  padding: 9px 14px;
+  min-width: 110px;
+}
+.cs .cs-stat b {
+  display: block;
+  font: 700 21px var(--cs-display);
+}
+.cs .cs-stat span {
+  color: var(--cs-quiet);
+  font-size: 12px;
+}
+.cs .cs-card {
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+}
+.cs .cs-note,
+.cs .content-note {
+  background: var(--cs-chip);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 13.5px;
+}
+.cs .cs-hook {
+  margin: 0;
+  background: var(--cs-chip);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.cs .cs-details {
+  border-top: 1px dashed var(--cs-line);
+  padding-top: 7px;
+  margin-top: 10px;
+}
+.cs .cs-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.cs .cs-pre {
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: var(--cs-quiet);
+}
+.cs .cs-palette {
+  display: flex;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cs .cs-palette i {
+  flex: 1;
+}
+.cs .cs-f-black {
+  font-family: var(--cs-black);
+}
+.cs .cs-f-caslon {
+  font-family: var(--cs-display);
+  font-style: italic;
+}
+.cs .cs-f-caps {
+  font-family: var(--cs-caps);
+}
+
+/* Tables (Results, a breakdown) */
+.cs .cs-tablewrap {
+  overflow-x: auto;
+}
+.cs .cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.cs .cs-table th,
+.cs .cs-table td {
+  border-bottom: 1px solid var(--cs-line);
+  padding: 7px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.cs .cs-table thead th {
+  color: var(--cs-quiet);
+  font-weight: 500;
+}
+
+/* ---- Today ---- */
+.cs .cs-today {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cs .cs-tdhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: baseline;
+}
+.cs .cs-tddate {
+  margin: 0;
+  font: 400 34px/1.05 var(--cs-black);
+  color: var(--cs-accent);
+}
+.cs .cs-tdmotto {
+  margin: 0;
+  font: italic 16px var(--cs-display);
+  color: var(--cs-quiet);
+  max-width: 640px;
+}
+.cs .cs-tdgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.cs .cs-tdcard {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.cs .cs-tdcard h2 {
+  margin: 0;
+  font: 700 15px var(--cs-caps);
+  letter-spacing: 1.5px;
+  color: var(--cs-accent);
+}
+.cs .cs-tdnext {
+  grid-row: span 2;
+  border-color: var(--cs-accent);
+  box-shadow: inset 0 0 0 1px var(--cs-accent);
+}
+.cs .cs-tdtitle {
+  margin: 0;
+  font: 700 22px/1.25 var(--cs-display);
+}
+.cs .cs-tdshots {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cs .cs-tdshots .is-done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.cs .cs-tdslot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-top: 1px dashed var(--cs-line);
+  padding-top: 8px;
+}
+.cs .cs-tdday {
+  font: 700 14px var(--cs-caps);
+  letter-spacing: 1px;
+}
+.cs .cs-post {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--cs-chip);
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+}
+.cs .cs-slot {
+  border: 1px dashed var(--cs-line);
+  border-radius: 9px;
+  padding: 6px 8px;
+  color: var(--cs-quiet);
+  font-size: 12.5px;
+  font-weight: 400;
+  background: none;
+  text-align: left;
+}
+.cs .cs-tdres {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px dashed var(--cs-line);
+  padding-top: 6px;
+  font-size: 14px;
+}
+.cs .cs-tdname {
+  margin: 0;
+  font: 400 30px/1 var(--cs-black);
+  color: var(--cs-accent);
+}
+.cs .cs-tdmood {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.cs .cs-tdmood img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+.cs .cs-tiptext {
+  margin: 0;
+  font: italic 17px/1.4 var(--cs-display);
+}
+
+/* ---- The Board, the Schedule, Reel library (existing views, relics look) ---- */
+.cs .content-col,
+.cs .content-series-group,
+.cs .content-review,
+.cs .content-advice-section,
+.cs .area-page-embedded {
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  padding: 8px;
+}
+.cs .content-col.is-over {
+  border-color: var(--cs-accent);
+  box-shadow: inset 0 0 0 1px var(--cs-accent);
+}
+.cs .content-col-head {
+  font: 600 13px var(--cs-display);
+}
+.cs .strip,
+.content-peek .strip {
+  background: var(--cs-chip);
+  border-radius: 10px;
+}
+.cs .content-from,
+.cs .content-series,
+.cs .content-stage-chip {
+  background: var(--cs-chip);
+  border-radius: 6px;
+  padding: 0 6px;
+}
+.cs .content-day.is-slot {
+  border: 1px dashed var(--cs-accent);
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+.cs .content-import-button {
+  border: 2px solid var(--cs-accent);
+  color: var(--cs-accent);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* The Reel library: each reel a card with a film strip (the board's contact-sheet wall) */
+.cs .content-reel {
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+}
+.cs .content-reel-open {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  font-weight: 400;
+}
+.cs .content-reel-pic {
+  position: relative;
+  background: var(--cs-film);
+  padding: 14px 8px;
+  box-sizing: border-box;
+}
+.cs .content-reel-pic::before,
+.cs .content-reel-pic::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 8px, var(--cs-hole) 8px 16px, transparent 16px 22px);
+  opacity: 0.85;
+}
+.cs .content-reel-pic::before {
+  top: 3px;
+}
+.cs .content-reel-pic::after {
+  bottom: 3px;
+}
+.cs .content-reel-pic img {
+  border-radius: 4px;
+}
+.cs .content-reel-text {
+  padding: 8px 12px;
+}
+.cs .content-reel-title {
+  font: 650 15px/1.3 var(--cs-display);
+}
+.cs .content-reel-star {
+  color: var(--cs-quiet);
+  background: none;
+  border: 0;
+  font-size: 22px;
+  min-width: 44px;
+}
+.cs .content-reel-star[aria-pressed="true"] {
+  color: var(--cs-accent);
+}
+.cs .content-reel-panel {
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+}
+
+/* ---- Projects ---- */
+.cs .cs-proj {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+.cs .cs-eplist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 8px;
+}
+.cs .cs-eplist > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 13.5px;
+}
+.cs .cs-eplist > button[aria-current="true"] {
+  border-color: var(--cs-accent);
+  box-shadow: inset 3px 0 0 var(--cs-accent);
+}
+.cs .cs-eplist .cs-epadd {
+  font-weight: 600;
+  border-style: dashed;
+}
+.cs .cs-namebox {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cs .cs-namebox input {
+  flex: 1;
+  min-width: 140px;
+}
+.cs .cs-eptitle {
+  font: 700 19px var(--cs-display);
+  margin: 0 0 4px;
+}
+.cs .cs-shots {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs .cs-shot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  border-bottom: 1px solid var(--cs-line);
+  padding-bottom: 6px;
+}
+.cs .cs-shot.is-done .cs-shotfields {
+  opacity: 0.6;
+}
+.cs .cs-shotdone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+.cs .cs-shotn {
+  font: 700 14px var(--cs-caps);
+  min-width: 1.5em;
+}
+.cs .cs-shotfields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 70px;
+  gap: 6px;
+  align-items: end;
+}
+.cs .cs-shotcell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cs .cs-shotcell input {
+  width: 100%;
+  font-size: 13px;
+}
+.cs .cs-shotbtns {
+  display: flex;
+}
+.cs .cs-bank {
+  position: sticky;
+  top: 8px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cs .cs-bank .cs-h3 {
+  margin-top: 0;
+}
+.cs .cs-bklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cs .cs-bk {
+  border: 1px solid var(--cs-line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--cs-card);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ---- Creators: covers from the sprite sheets ---- */
+.cs .cs-crgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cs .cs-crt > a,
+.cs .cs-crt > button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--cs-ink);
+  font-size: 12px;
+  font-weight: 400;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.cs .cs-cover {
+  display: block;
+  aspect-ratio: 96 / 170;
+  border-radius: 8px;
+  background-color: var(--cs-film);
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+.cs .cs-cover b {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.cs .cs-cover i {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: var(--cs-accent);
+  color: var(--cs-onaccent);
+  font-style: normal;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.cs .cs-cap {
+  color: var(--cs-quiet);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Dialogs (a creator's breakdown, a picture's words) ---- */
+.cs .cs-dialog-back {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: 16px;
+}
+.cs .cs-dialog {
+  background: var(--cs-card);
+  color: var(--cs-ink);
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+  width: min(860px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 16px 18px;
+}
+.cs .cs-dialog-close {
+  float: right;
+}
+
+/* ---- Visual inspo ---- */
+.cs .cs-drop {
+  border: 2px dashed var(--cs-line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: var(--cs-card);
+}
+.cs .cs-drop.is-over,
+.cs .cs-drop:focus {
+  border-color: var(--cs-accent);
+}
+.cs .cs-droptitle {
+  font: 700 17px var(--cs-display);
+}
+.cs .cs-ingrid {
+  columns: 4 220px;
+  column-gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cs .cs-inc {
+  break-inside: avoid;
+  margin: 0 0 12px;
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.cs .cs-inc img {
+  width: 100%;
+  display: block;
+}
+.cs .cs-incopen {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.cs .cs-heart {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 18px;
+}
+.cs .cs-inc.is-mood .cs-heart {
+  background: var(--cs-accent);
+  color: var(--cs-onaccent);
+}
+.cs .cs-incap {
+  padding: 7px 9px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+}
+.cs .cs-ined {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.cs .cs-ined img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--cs-bg);
+}
+.cs .cs-inf {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.cs .cs-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.cs .cs-moodb {
+  background: var(--cs-chip);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cs .cs-moodhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+.cs .cs-moodname {
+  font: 400 44px/1 var(--cs-black);
+  color: var(--cs-accent);
+}
+.cs .cs-moodline {
+  font: italic 17px var(--cs-display);
+}
+.cs .cs-moodgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-auto-rows: 150px;
+  gap: 8px;
+  grid-auto-flow: dense;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cs .cs-mg {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cs-film);
+}
+.cs .cs-mg.is-big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.cs .cs-mg button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.cs .cs-mg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cs .cs-moodtype {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: baseline;
+  font-size: 26px;
+  color: var(--cs-accent);
+  border-top: 1px solid var(--cs-line);
+  padding-top: 10px;
+}
+
+/* ---- Style (her style board) ---- */
+.cs .content-style .content-style-board > h2 {
+  font: 400 46px/1 var(--cs-black);
+  color: var(--cs-accent);
+  margin: 0 0 6px;
+}
+.cs .content-style-line {
+  font: italic 19px/1.35 var(--cs-display);
+}
+.cs .cs-typesample {
+  display: block;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.cs .content-swatch {
+  border: 1px solid var(--cs-line);
+  border-radius: 10px;
+}
+
+/* ---- Coach ---- */
+.cs .cs-coach {
+  max-width: 900px;
+}
+.cs .cs-quicklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 10px;
+}
+.cs .cs-quick {
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs .cs-asktext {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--cs-quiet);
+}
+
+/* ---- The card's side panel ---- */
+.content-peek {
+  background: var(--cs-card);
+}
+.content-peek .content-results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+.content-peek .content-results-learned {
+  grid-column: 1 / -1;
+}
+.content-peek .content-results summary {
+  font: 700 15px var(--cs-display);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ---- Narrow screens (the board's own break points) ---- */
+@media (max-width: 1000px) {
+  .cs .cs-proj {
+    grid-template-columns: 1fr;
+  }
+  .cs .cs-eplist,
+  .cs .cs-bank {
+    position: static;
+    max-height: none;
+  }
+  .cs .cs-eplist {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .cs .cs-eplist > button {
+    flex: 0 0 auto;
+    max-width: 70vw;
+  }
+}
+@media (max-width: 760px) {
+  .cs .cs-shotfields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs .cs-shotcell-shot {
+    grid-column: 1 / -1;
+  }
+  .cs .cs-ined {
+    grid-template-columns: 1fr;
+  }
+  .cs .cs-moodname {
+    font-size: 38px;
+  }
+  .cs h1.cs-title {
+    font-size: 40px;
+  }
+}

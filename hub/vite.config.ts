@@ -38,9 +38,10 @@ export default defineConfig({
       // placeholders from scripts/make-icons.mjs.
       manifest: false,
       workbox: {
-        // App shell only: html, js, css, icons, manifest. No runtime caching rules,
+        // App shell only: html, js, css, icons, manifest, and the Content area's bundled fonts
+        // (woff2, 10 Dec 2026, so Content looks the same offline). No runtime caching rules,
         // so user data (IndexedDB) and other origins are never touched.
-        globPatterns: ["**/*.{html,js,css,png,svg,webmanifest}"],
+        globPatterns: ["**/*.{html,js,css,png,svg,webmanifest,woff2}"],
         globIgnores: ["**/*.json"],
         navigateFallback: "index.html",
         // Icons and the manifest are files, never answered with the app page.

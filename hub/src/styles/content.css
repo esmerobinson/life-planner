@@ -1,5 +1,7 @@
 /* ---- Content planning (1 Dec 2026): the Content area's tabs, the Board, the Posting schedule,
-   Reel Lab and the content card's side panel.
+   Reel Lab and the content card's side panel. LAYOUT ONLY since 10 Dec 2026: Esme chose the claude.ai
+   Reel Lab board's look ("Modern relics") for Content, in contentStudio.css; the magenta placeholder
+   outlines below are gone. The older notes are kept for history.
    EVERYTHING NEW HERE IS A PLACEHOLDER for the Design session (CLAUDE.md art direction): obviously
    wrong on purpose. Magenta dashed outlines (--placeholder), the system font, no motion. Reused as
    they are: the task strips (strips.css), the two icons and their menus, Home's tab row (.home-tabs),
@@ -13,7 +15,6 @@
 .content-page .content-schedule,
 .content-page .content-reellab,
 .content-peek {
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .content-tabs {
@@ -37,8 +38,6 @@
 }
 
 .content-col {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   padding: var(--space-2);
   min-width: 0;
 }
@@ -83,7 +82,6 @@
 .content-stage-chip,
 .content-slot-chip,
 .content-from {
-  outline: 1px dashed var(--placeholder);
 }
 
 .content-pop-field {
@@ -94,8 +92,6 @@
 
 /* The Posting schedule */
 .content-review {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   margin-bottom: var(--space-4);
 }
 
@@ -133,8 +129,6 @@
 
 /* Her posting days (Tue, Fri): marked, look undecided. */
 .content-day.is-slot {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   padding: var(--space-1) var(--space-2);
 }
 
@@ -146,7 +140,6 @@
 /* Reel Lab */
 .content-import-button {
   cursor: pointer;
-  outline: 2px dashed var(--placeholder);
 }
 
 .content-concept {
@@ -155,7 +148,6 @@
 
 .content-brief,
 .content-pick {
-  outline: 1px dashed var(--placeholder);
 }
 
 /* The card's panel */
@@ -181,8 +173,6 @@
 }
 
 .area-page-embedded {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
 }
 
 /* ---- Reel Lab folded into the Content area (3 Dec 2026; from reel-lab-spec's reelLab.css): series on
@@ -194,7 +184,6 @@
 .content-page .content-library,
 .content-page .content-advice,
 .content-reel-panel {
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
 /* Series on the Board */
@@ -204,7 +193,6 @@
   gap: var(--space-3);
 }
 .content-series {
-  outline: 1px dashed var(--placeholder);
   padding: 0 2px;
 }
 .content-series-groups {
@@ -213,21 +201,17 @@
   gap: var(--space-3);
 }
 .content-series-group {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   padding: var(--space-2);
 }
 
 /* Notes (no pictures here; the Coach) */
 .content-note {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   padding: var(--space-2);
 }
 .content-coach-link {
   display: inline-block;
   padding: var(--space-1) var(--space-2);
-  border: 2px solid var(--placeholder);
+  border: 2px solid var(--cs-accent);
   color: inherit;
   text-decoration: none;
 }
@@ -271,7 +255,6 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  outline: 2px dashed var(--placeholder);
   outline-offset: -2px;
 }
 .content-reel-open {
@@ -292,7 +275,6 @@
   display: block;
   height: 180px;
   flex: none;
-  outline: 1px solid var(--placeholder);
 }
 .content-reel-pic img {
   width: 100%;
@@ -316,7 +298,7 @@
   border: 0;
   font-size: 1.2em;
   cursor: pointer;
-  color: var(--placeholder);
+  color: var(--cs-gold);
 }
 
 /* The open reel: a fixed panel on the right (the whole width on a phone). */
@@ -331,7 +313,6 @@
   padding: var(--space-3);
   z-index: 40;
   box-sizing: border-box;
-  outline: 2px dashed var(--placeholder);
   outline-offset: -2px;
 }
 .content-reel-panel-head {
@@ -374,8 +355,6 @@
 }
 .content-advice-north,
 .content-advice-section {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   padding: var(--space-2);
   margin-top: var(--space-3);
 }
@@ -385,7 +364,7 @@
 }
 .content-advice-table td,
 .content-advice-table th {
-  border: 1px solid var(--placeholder);
+  border-bottom: 1px solid var(--cs-line);
   padding: 4px;
   vertical-align: top;
   text-align: left;
@@ -398,13 +377,10 @@
    (her data, checked to be a hex colour). Not chosen here: colour, type, composition, timing. ---- */
 
 .content-page .content-style {
-  font-family: system-ui, -apple-system, sans-serif;
   min-width: 0;
 }
 .content-style-board,
 .content-moodboard {
-  outline: 2px dashed var(--placeholder);
-  outline-offset: 2px;
   padding: var(--space-2);
   margin-bottom: var(--space-4);
   min-width: 0;
@@ -430,7 +406,6 @@
   flex: none;
   width: 48px;
   height: 48px;
-  outline: 2px dashed var(--placeholder);
 }
 .content-swatch-text {
   display: flex;
@@ -452,7 +427,6 @@
   margin-bottom: var(--space-3);
 }
 .content-pin {
-  outline: 2px dashed var(--placeholder);
   outline-offset: -2px;
   min-width: 0;
 }
@@ -467,5 +441,5 @@
   object-fit: cover;
 }
 .content-pin-broken {
-  background: var(--placeholder);
+  background: var(--cs-chip);
 }
