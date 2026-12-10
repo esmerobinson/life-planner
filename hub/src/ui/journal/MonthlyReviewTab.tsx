@@ -199,16 +199,19 @@ function Stickers({ month, stickers }: { month: string; stickers: string[] }) {
   return (
     <div className="month-stickers">
       <h3>{W.stickersHeading(month)}</h3>
-      <ul className="stickers-grid">
-        {list.map((s) => (
-          <li key={s.key} className="sticker-cell is-earned" data-sticker={s.key}>
-            <div className="sticker-art">
-              <BadgeSticker sticker={s} earned />
-            </div>
-            <p className="sticker-caption">{hintFor(s)}</p>
-          </li>
-        ))}
-      </ul>
+      {/* The Stickers page's own black sheet (stickers-group), so the badges and captions look as they do there. */}
+      <div className="stickers-group">
+        <ul className="stickers-grid">
+          {list.map((s) => (
+            <li key={s.key} className="sticker-cell is-earned" data-sticker={s.key}>
+              <div className="sticker-art">
+                <BadgeSticker sticker={s} earned />
+              </div>
+              <p className="sticker-caption">{hintFor(s)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
