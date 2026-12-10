@@ -66,7 +66,7 @@ for (const width of [1280, 390]) {
     test("the tabs; the Board's six columns; Move to… moves a card; Add idea; nothing scrolls sideways", async ({ page }) => {
       await open(page, width);
       const tabs = page.getByRole("tablist", { name: "Content" });
-      await expect(tabs.getByRole("tab")).toHaveText(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice"]);
+      await expect(tabs.getByRole("tab")).toHaveText(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice", "Style"]);
       await expect(tabs.getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
       for (const s of ["Idea", "Scripted", "Filmed", "Edited", "Scheduled", "Posted"]) await expect(column(page, s)).toBeVisible();
       await expect(column(page, "Filmed").getByText("Pretend lamp build")).toBeVisible();

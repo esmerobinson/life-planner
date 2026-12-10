@@ -4,7 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
    Mac's 1280: the Reel Lab tab's Reel library off the Mac (the synced text, "Open on your Mac for
    pictures"), search, a star and Plan this surviving a reload; on the Mac (a fake esmeworldReelLab
    bridge and a fake reels.json and pictures served by the test) the pictures; Creator advice; the
-   Coach link; an import with the Pretend phone series series' 14 episodes showing together on the Board
+   Coach link; Style (the style board from the import, and the moodboard: off the Mac a note, on it the
+   pictures, 10 Dec 2026); an import with the Pretend phone series series' 14 episodes showing together on the Board
    (Series filter and Show by series); nothing scrolls sideways. The clock is fixed at 10:00 on
    Tuesday 1 December 2026. All data is made up.
    First run 4 Dec 2026 (publish-1204); fixed 8 Dec. Set SHOTS_DIR to save screenshots. */
@@ -33,6 +34,16 @@ const EPISODES = Array.from({ length: 14 }, (_, i) => ({
 const EXPORT = {
   format: "esmeworld-reellab", version: 1, exportedAt: "2026-12-01T09:00:00Z", boardUrl: "https://example.com/pretend-board", briefs: [], picks: [],
   posts: EPISODES, stars: ["FAKEcode02"], series: ["Pretend game series", "Pretend phone series", "Pretend imported series"], library: LIBRARY,
+  // The style board (10 Dec 2026): made up; one colour that isn't a hex colour, never used.
+  style: {
+    updated: "pretend day", name: "Pretend look", line: "Pretend one-line look", why: "Pretend reasons",
+    palette: [{ name: "Pretend wine", hex: "#5a1020", role: "Pretend role" }, { name: "Pretend sky", hex: "#9bc" }, { name: "Pretend broken", hex: "url(x)" }],
+    type: [{ use: "Pretend titles", font: "Pretend Display", css: "'Pretend Display', serif", why: "Pretend type why" }],
+    motifs: ["pretend motif"], materials: ["pretend paper"], light: ["pretend dusk"],
+    apply: [{ where: "Pretend cover", how: "Pretend how" }],
+    creators: [{ handle: "@pretend_creator", take: "Pretend take", leave: "Pretend leave" }],
+    dont: ["pretend don't"], next: ["pretend next"],
+  },
   playbook: {
     updated: "pretend day",
     north: { title: "Pretend north star", text: "Pretend one line" },
@@ -53,6 +64,17 @@ const REELS_JSON = {
   ],
 };
 
+/** The moodboard's list on the Mac (made up): two mood pins, one other, one with no link. */
+const INSPO_JSON = {
+  version: 1, exportedAt: "2026-12-01T09:00:00Z",
+  pins: [
+    { id: "pm1", file: "pin_m1.jpg", board: "Pretend board", link: "https://example.com/pretend-pin/1", mood: true },
+    { id: "pm2", file: "pin_m2.png", board: "Pretend board", link: "https://example.com/pretend-pin/2", mood: true },
+    { id: "po3", file: "pin_o3.webp", board: "Other pretend board", link: "https://example.com/pretend-pin/3", mood: false },
+    { id: "po4", file: "pin_o4.jpg", board: "Other pretend board", mood: false },
+  ],
+};
+
 async function onMac(page: Page) {
   await page.addInitScript(() => {
     (window as unknown as { webkit?: unknown }).webkit = {
@@ -66,6 +88,8 @@ async function onMac(page: Page) {
   });
   await page.route("**/reel-lab-files/reels.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(REELS_JSON) }));
   await page.route("**/reel-lab-files/reels/**", (r) => r.fulfill({ status: 200, contentType: "image/png", body: PNG }));
+  await page.route("**/reel-lab-files/inspo.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(INSPO_JSON) }));
+  await page.route("**/reel-lab-files/inspo/**", (r) => r.fulfill({ status: 200, contentType: "image/png", body: PNG }));
 }
 
 async function open(page: Page, width: number, path: string) {
@@ -159,6 +183,64 @@ for (const width of [390, 1280]) {
       await expect(page.getByRole("link", { name: "Open the Coach" })).toBeVisible();
       await noSideways(page);
       await shoot(page, `content-advice-${width}`);
+    });
+
+    test("Style: the style board from the import (fonts named, never loaded); off the Mac the moodboard says open on your Mac", async ({ page }) => {
+      const fontRequests: string[] = [];
+      page.on("request", (r) => {
+        if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) fontRequests.push(r.url());
+      });
+      await open(page, width, "/area/content?tab=reellab");
+      await importExport(page);
+      await page.getByRole("tab", { name: "Style" }).click();
+      await expect(page).toHaveURL(/tab=style/);
+      const board = page.getByRole("region", { name: "Pretend look" });
+      await expect(board).toContainText("Pretend one-line look");
+      const swatches = board.getByRole("list", { name: "Palette" }).getByRole("listitem");
+      await expect(swatches).toHaveCount(3);
+      await expect(swatches.nth(0).locator(".content-swatch-chip")).toHaveCSS("background-color", "rgb(90, 16, 32)");
+      await expect(swatches.nth(1)).toContainText("#99bbcc");
+      await expect(swatches.nth(2)).toContainText("(no colour)");
+      await expect(swatches.nth(2).locator(".content-swatch-chip")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      const type = board.getByRole("region", { name: "Type" });
+      await expect(type).toContainText("Pretend Display");
+      await expect(type).toContainText("doesn't load fonts");
+      await expect(board.getByRole("table", { name: "Where it goes" })).toContainText("Pretend how");
+      await expect(board.getByRole("table", { name: "Creators" })).toContainText("@pretend_creator");
+      await expect(board.getByRole("list", { name: "Don'ts" })).toContainText("pretend don't");
+      const mood = page.getByRole("region", { name: "Moodboard" });
+      await expect(mood.getByText("Open on your Mac for pictures.")).toBeVisible();
+      await expect(mood.locator("img")).toHaveCount(0);
+      await noSideways(page);
+      await shoot(page, `content-style-${width}`);
+      // It synced into the Reel Lab row: still there after a reload.
+      await page.reload();
+      await expect(page.getByRole("region", { name: "Pretend look" })).toBeVisible();
+      expect(fontRequests).toEqual([]);
+    });
+
+    test("Style on the Mac: a collage of the mood pins, then every pin, each opening its link", async ({ page }) => {
+      await onMac(page);
+      await open(page, width, "/area/content?tab=style");
+      const collage = page.getByRole("list", { name: "Mood pins" });
+      await expect(collage.locator("img")).toHaveCount(2);
+      await expect(collage.locator("img").first()).toHaveAttribute("src", "/reel-lab-files/inspo/pin_m1.jpg");
+      const first = collage.getByRole("link", { name: "Open pin 1 on Pinterest (Pretend board)" });
+      await expect(first).toHaveAttribute("href", "https://example.com/pretend-pin/1");
+      await expect(first).toHaveAttribute("target", "_blank");
+      const all = page.getByRole("list", { name: "All pins" });
+      await expect(all.locator("img")).toHaveCount(4);
+      await expect(all.getByRole("link")).toHaveCount(3);
+      // The pictures really load (each has a size), and the page never scrolls sideways.
+      await expect.poll(() => all.locator("img").evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).naturalWidth > 0))).toBe(true);
+      await expect(page.getByText("No style board yet. Run /reel-lab, then Import from Reel Lab.")).toBeVisible();
+      await noSideways(page);
+      await shoot(page, `content-moodboard-mac-${width}`);
+      // The link opens in a new window; the pretend page is answered here, never fetched.
+      await page.context().route("https://example.com/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<p>pretend pin</p>" }));
+      const popup = page.waitForEvent("popup");
+      await first.click();
+      expect((await popup).url()).toContain("example.com/pretend-pin/1");
     });
 
     test("the Pretend phone series series: its 14 episodes come in as cards and show together on the Board", async ({ page }) => {
