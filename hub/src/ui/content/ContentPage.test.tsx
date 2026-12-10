@@ -22,15 +22,36 @@ const user = () => userEvent.setup({ advanceTimers: () => undefined });
 const column = (name: RegExp) => screen.findByRole("region", { name });
 
 describe("the Content area's tabs", () => {
-  it("opens on Board & to-dos; Reel Lab and Posting schedule are tabs; the tab goes in the URL and is remembered", async () => {
+  it("four spaces (Today · Make · Study · Guide) with their sub-tabs; a fresh device opens on Today; the tab goes in the URL and is remembered", async () => {
     renderApp("/area/content", TODAY);
-    const tabs = await screen.findByRole("tablist", { name: "Content" });
-    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice", "Style"]);
-    expect(within(tabs).getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
-    await user().click(within(tabs).getByRole("tab", { name: "Posting schedule" }));
+    const spaces = await screen.findByRole("tablist", { name: "Content spaces" });
+    expect(within(spaces).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Today", "Make", "Study", "Guide"]);
+    expect(within(spaces).getByRole("tab", { name: "Today" })).toHaveAttribute("aria-selected", "true");
+    // Today has no sub-row; its panel is named by the space.
+    expect(screen.queryByRole("tablist", { name: "Today tabs" })).toBeNull();
+    expect(screen.getByRole("tabpanel", { name: "Today" })).toBeInTheDocument();
+    await user().click(within(spaces).getByRole("tab", { name: "Make" }));
+    const make = await screen.findByRole("tablist", { name: "Make tabs" });
+    expect(within(make).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Planner", "Posting schedule", "Projects"]);
+    await user().click(within(make).getByRole("tab", { name: "Posting schedule" }));
     expect(currentUrl).toContain("tab=schedule");
     expect(await screen.findByRole("heading", { name: "Coming up" })).toBeInTheDocument();
     expect(localStorage.getItem("esmeworld.contentTab")).toBe("schedule");
+    await user().click(within(spaces).getByRole("tab", { name: "Study" }));
+    const study = await screen.findByRole("tablist", { name: "Study tabs" });
+    expect(within(study).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Reel library", "Creators", "Visual inspo"]);
+    // Back to Make: its own last sub-tab.
+    await user().click(within(spaces).getByRole("tab", { name: "Make" }));
+    expect(await screen.findByRole("tab", { name: "Posting schedule" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("arrow keys move along a row", async () => {
+    renderApp("/area/content?tab=board", TODAY);
+    const make = await screen.findByRole("tablist", { name: "Make tabs" });
+    within(make).getByRole("tab", { name: "Planner" }).focus();
+    await user().keyboard("{ArrowRight}");
+    expect(await screen.findByRole("tab", { name: "Posting schedule" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Posting schedule" })).toHaveFocus();
   });
 
   it("the first tab shows the Board and her content to-dos together (Esme, 1 Dec); the old ?tab=todos opens it", async () => {
@@ -40,7 +61,8 @@ describe("the Content area's tabs", () => {
     expect(await screen.findByRole("checkbox", { name: /Pretend to-do/ })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: /^Idea, 1 card/ })).toHaveTextContent("Pretend lamp");
     expect(screen.getByRole("heading", { name: "Content to-dos", level: 2 })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Planner" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Make" })).toHaveAttribute("aria-selected", "true");
     // One page title.
     expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Content"]);
   });
@@ -55,7 +77,7 @@ describe("the Content area's tabs", () => {
 describe("the Board", () => {
   it("six columns with their cards; Add idea makes an Idea", async () => {
     await db.content.bulkPut([card("lamp", { stage: "filmed", postDate: "2026-12-04", postTime: "18:00" }), card("binned", { status: "deleted", deletedAt: TODAY })]);
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     const filmed = await column(/^Filmed, 1 card/);
     expect(within(filmed).getByText("Pretend lamp")).toBeInTheDocument();
     expect(filmed).toHaveTextContent("Post Fri 4 Dec · 6:00pm");
@@ -69,7 +91,7 @@ describe("the Board", () => {
 
   it("Move to… moves a card to another column (the phone's way)", async () => {
     await db.content.put(card("lamp"));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Move to: Pretend lamp" }));
     const menu = screen.getByRole("group", { name: "Move Pretend lamp to" });
     expect(within(menu).getAllByRole("button").map((b) => b.textContent)).toEqual(["Scripted", "Filmed", "Edited", "Scheduled", "Posted"]);
@@ -82,7 +104,7 @@ describe("the Board", () => {
 
   it("dragging a card onto a column moves it", async () => {
     await db.content.put(card("lamp"));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     const strip = (await screen.findByText("Pretend lamp")).closest("li")!;
     const data = new Map<string, string>();
     const dataTransfer = {
@@ -98,7 +120,7 @@ describe("the Board", () => {
 
   it("the calendar icon sets the post day: one of the next posting days", async () => {
     await db.content.put(card("lamp"));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Post on: Pretend lamp" }));
     const menu = screen.getByRole("group", { name: "When to post Pretend lamp" });
     // Today is a Tuesday: today, Thursday, next Tuesday (her posting days, Tue + Thu).
@@ -112,7 +134,7 @@ describe("the Board", () => {
 
   it("a card opens in the side panel: a post day switches Remind me on by itself; off sticks; add a to-do; delete it", async () => {
     await db.content.put(card("lamp", { stage: "edited" }));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
     let panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
     expect(within(panel).getByText("Pick a post day to get a reminder.")).toBeInTheDocument();
@@ -144,7 +166,7 @@ describe("the Board", () => {
 describe("the card panel's Save (review I3)", () => {
   it("writes only what she changed in the panel: a move to Posted made beside it stays, and its reminder stays done", async () => {
     await db.content.put(card("lamp", { stage: "edited", postDate: "2026-12-04" }));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
     const panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
     // Beside the open panel she moves the card to Posted (the Board's Move to…).
@@ -163,7 +185,7 @@ describe("the card panel's Save (review I3)", () => {
 
   it("a field she changed is saved even when another changed beside it", async () => {
     await db.content.put(card("zine", { stage: "idea" }));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Pretend zine" }));
     const panel = await screen.findByRole("complementary", { name: "Pretend zine" });
     await user().selectOptions(within(panel).getByLabelText("Stage"), "scripted");
@@ -259,7 +281,8 @@ describe("Reel Lab", () => {
     expect((await db.content.get("rlp-p000pretend1")) as ContentCard).toMatchObject({ stage: "filmed", from: { kind: "planner", ref: "p000pretend1" } });
     await user().upload(input, new File([JSON.stringify({ ...withPosts, exportedAt: "2026-12-01T11:00:00Z" })], "esmeworld-export.json", { type: "application/json" }));
     expect(await screen.findByText(/1 Planner post: 0 new cards on the Board\./)).toBeInTheDocument();
-    await user().click(screen.getByRole("tab", { name: "Board & to-dos" }));
+    await user().click(screen.getByRole("tab", { name: "Make" }));
+    await user().click(await screen.findByRole("tab", { name: "Planner" }));
     expect(await screen.findByRole("region", { name: /^Filmed, 1 card/ })).toHaveTextContent("From Reel Lab planner");
   }, 20_000);
 

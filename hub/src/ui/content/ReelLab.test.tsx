@@ -239,7 +239,7 @@ describe("series on the Board", () => {
       card("loose"),
       lab(),
     ]);
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     const series = await screen.findByLabelText("Series");
     // The import's series in its order, then the cards' others A–Z (no names kept in the app).
     const names = within(series).getAllByRole("option").map((o) => o.textContent);
@@ -265,7 +265,7 @@ describe("series on the Board", () => {
 
   it("the card panel edits the series, format, sound and hook, and lists the reels it is made from", async () => {
     await db.content.put(card("lamp", { refs: ["PRETEND01"] }));
-    renderApp("/area/content", TODAY);
+    renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
     const panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
     expect(within(panel).getByRole("link", { name: "PRETEND01" })).toHaveAttribute("href", "https://www.instagram.com/reel/PRETEND01/");

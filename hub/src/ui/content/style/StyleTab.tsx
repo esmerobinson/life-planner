@@ -1,9 +1,14 @@
-import { lazy, Suspense, useMemo } from "react";
+import { useMemo } from "react";
 import { CONTENT_WORDS as W } from "../contentWords";
 import { readStyle, type StyleBoard as Board } from "./style";
 
-/** The moodboard (and the Mac bridge it reads pictures through) loads after the style board. */
-const MoodboardSection = lazy(() => import("./Moodboard"));
+/** The fonts Esmeworld bundles for Content (content.css): a sample in the font itself. */
+export function bundledFontClass(font: string): string | undefined {
+  if (/^unifraktur/i.test(font)) return "cs-f-black";
+  if (/^libre caslon/i.test(font)) return "cs-f-caslon";
+  if (/^cormorant/i.test(font)) return "cs-f-caps";
+  return undefined;
+}
 
 /** An element id from a heading's words. */
 const idOf = (words: string) => `content-style-${words.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -44,18 +49,22 @@ function Palette({ palette }: { palette: Board["palette"] }) {
 }
 
 /**
- * Her fonts, named and never loaded: the app loads nothing from other origins (no Google Fonts, the
- * service worker caches none) and the type is the system font until Esme chooses (VISUAL-LANGUAGE.md).
+ * Her fonts, each with a sample. The three of "Modern relics" (Esme chose the look for Content,
+ * 10 Dec 2026) come with the app as local files (OFL; never fetched from another site); any other
+ * font is named and shows in the app's own.
  */
 function Type({ type }: { type: Board["type"] }) {
   if (!type.length) return null;
   return (
     <section aria-labelledby="content-style-type" className="content-style-part">
       <h3 id="content-style-type">{W.type}</h3>
-      <p className="strip-meta">{W.fontsNotLoaded}</p>
+      <p className="strip-meta">{W.fontsBundled}</p>
       <ul className="content-style-type">
         {type.map((t, i) => (
           <li key={i}>
+            <span className={`cs-typesample ${bundledFontClass(t.font) ?? ""}`} aria-hidden="true">
+              {t.font}
+            </span>
             <b>{t.font}</b>
             {t.use && <span>: {t.use}</span>}
             {t.why && <span className="strip-meta"> ({t.why})</span>}
@@ -121,18 +130,21 @@ function StyleBoardView({ board }: { board: Board }) {
 }
 
 /**
- * The Content area's Style tab (Esme, 10 Dec 2026: "signature style board and moodboard"): her
- * style board from the Reel Lab import, then the moodboard (pictures on the Mac only). 🟪 Its look
- * is a placeholder (content.css): Esme picks it in a Design session.
+ * Content › Guide › Style (Esme, 10 Dec 2026): her style board from the Reel Lab import. The
+ * moodboard lives in Study › Visual inspo (♥ Moodboard), as on the claude.ai board; a button goes there.
  */
-export function StyleTab({ style: raw }: { style: unknown }) {
+export function StyleTab({ style: raw, onMoodboard }: { style: unknown; onMoodboard?: () => void }) {
   const board = useMemo(() => readStyle(raw), [raw]);
   return (
     <div className="content-style">
       {board ? <StyleBoardView board={board} /> : <p>{W.noStyle}</p>}
-      <Suspense fallback={null}>
-        <MoodboardSection />
-      </Suspense>
+      {onMoodboard && (
+        <div className="cs-btnrow">
+          <button type="button" className="cs-btn" onClick={onMoodboard}>
+            {W.openMoodboard}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

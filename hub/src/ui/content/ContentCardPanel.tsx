@@ -11,6 +11,8 @@ import { BIN_GLYPH } from "../DeleteButton";
 import { SAVE_ERROR, useSaveError } from "../messages";
 import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
+import { parseCount, parsePercent } from "../../domain/contentResults";
+import { RESULT_COUNTS, type ResultCount } from "../../domain/content";
 
 interface Draft {
   title: string;
@@ -24,7 +26,17 @@ interface Draft {
   format: string;
   sound: string;
   hook: string;
+  // Its results (10 Dec 2026), as she types them ("1.2K" is fine).
+  views: string;
+  likes: string;
+  sends: string;
+  saves: string;
+  follows: string;
+  skip: string;
+  learned: string;
 }
+
+const num = (n: number | undefined) => (n === undefined ? "" : String(n));
 
 const draftOf = (c: ContentCard): Draft => ({
   title: c.title,
@@ -38,6 +50,13 @@ const draftOf = (c: ContentCard): Draft => ({
   format: c.format ?? "",
   sound: c.sound ?? "",
   hook: c.hook ?? "",
+  views: num(c.views),
+  likes: num(c.likes),
+  sends: num(c.sends),
+  saves: num(c.saves),
+  follows: num(c.follows),
+  skip: num(c.skip),
+  learned: c.learned ?? "",
 });
 
 /** The Reel Lab board's address and her series names from the last import (never kept in the repo). */
@@ -146,6 +165,14 @@ export function ContentCardPanel({
     const link = d.link.trim() ? withHttps(d.link) : "";
     const postedUrl = d.postedUrl.trim() ? withHttps(d.postedUrl) : "";
     if ((link && !isContentLink(link)) || (postedUrl && !isContentLink(postedUrl))) return setMessage(W.badLink);
+    const counts: Partial<Record<ResultCount, number | undefined>> = {};
+    for (const k of RESULT_COUNTS) {
+      const v = parseCount(d[k]);
+      if (v === null) return setMessage(W.badCount(W.resultFields[k]));
+      counts[k] = v;
+    }
+    const skip = parsePercent(d.skip);
+    if (skip === null) return setMessage(W.badSkip);
     // Only what she changed in the panel (review I3): never a stage or day changed beside it.
     const all: CardPatch = {
       title,
@@ -159,6 +186,9 @@ export function ContentCardPanel({
       format: d.format,
       sound: d.sound,
       hook: d.hook,
+      ...counts,
+      skip,
+      learned: d.learned,
     };
     const patch: CardPatch = {};
     for (const k of Object.keys(all) as (keyof CardPatch)[]) {
@@ -331,6 +361,22 @@ export function ContentCardPanel({
             ))}
           </div>
         )}
+        <details className="form-full content-results" open={card.stage === "posted" || card.views !== undefined}>
+          <summary>{W.results}</summary>
+          <p className="strip-meta">{W.resultsHelp}</p>
+          <div className="content-results-grid">
+            {[...RESULT_COUNTS, "skip" as const].map((k) => (
+              <label key={k} className="form-field">
+                <span className="form-label">{W.resultFields[k]}</span>
+                <input type="text" inputMode={k === "skip" ? "decimal" : "numeric"} autoComplete="off" value={d[k]} onChange={(e) => set({ [k]: e.target.value })} />
+              </label>
+            ))}
+            <label className="form-field content-results-learned">
+              <span className="form-label">{W.learned}</span>
+              <textarea rows={3} maxLength={CONTENT_LIMITS.learned} placeholder={W.learnedPlaceholder} value={d.learned} onChange={(e) => set({ learned: e.target.value })} />
+            </label>
+          </div>
+        </details>
         {message && <p className="form-message form-full">{message}</p>}
         <div className="form-actions form-full">
           <button type="submit" disabled={busy}>

@@ -5,9 +5,10 @@ import { db } from "../../data/db";
 import type { ReelLabSnapshot } from "../../domain/content";
 import { renderApp } from "../../test/renderApp";
 import { forgetMacInspo } from "./style/useMacInspo";
+import { resetInspoDb } from "./inspo/localInspo";
 
 // The Content area's Style tab (10 Dec 2026): her style board from the Reel Lab import (it syncs),
-// and the moodboard's pictures from the Mac app. Made-up data only (the repo is public).
+// and (since the content studio, 10 Dec 2026) the moodboard in Study › Visual inspo, its pictures from the Mac app. Made-up data only (the repo is public).
 const TODAY = "2026-12-01";
 
 const STYLE = {
@@ -46,6 +47,7 @@ const INSPO = {
 beforeEach(async () => {
   await Promise.all([db.items.clear(), db.content.clear(), db.syncMeta.clear(), db.pending.clear()]);
   forgetMacInspo();
+  await resetInspoDb();
   localStorage.clear();
 });
 afterEach(() => {
@@ -72,16 +74,22 @@ function onMac(inspo: unknown = INSPO, handler = "esmeworldReelLab") {
 }
 
 describe("the Style tab", () => {
-  it("is the Content area's fifth tab, in the URL", async () => {
+  it("is Guide's second sub-tab, in the URL; it links to the moodboard", async () => {
+    await db.content.put(lab());
     renderApp("/area/content", TODAY);
-    const tabs = await screen.findByRole("tablist", { name: "Content" });
-    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice", "Style"]);
-    await userEvent.setup().click(within(tabs).getByRole("tab", { name: "Style" }));
+    const spaces = await screen.findByRole("tablist", { name: "Content spaces" });
+    await userEvent.setup().click(within(spaces).getByRole("tab", { name: "Guide" }));
+    const subs = await screen.findByRole("tablist", { name: "Guide tabs" });
+    expect(within(subs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Creator advice", "Style", "Coach"]);
+    await userEvent.setup().click(within(subs).getByRole("tab", { name: "Style" }));
+    expect(await screen.findByRole("region", { name: "Pretend look" })).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Open the moodboard" }));
     expect(await screen.findByRole("region", { name: "Moodboard" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Visual inspo" })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("renders her style board: name, line, palette swatches (a bad colour never used), type names, lists, tables, don'ts", async () => {
-    await db.content.put(lab());
+  it("renders her style board: name, line, palette swatches (a bad colour never used), type with samples, lists, tables, don'ts", async () => {
+    await db.content.put(lab({ style: { ...STYLE, type: [...STYLE.type, { use: "Pretend big", font: "UnifrakturMaguntia", why: "w" }] } }));
     renderApp("/area/content?tab=style", TODAY);
     const board = await screen.findByRole("region", { name: "Pretend look" });
     expect(board).toHaveTextContent("A pretend line");
@@ -102,9 +110,10 @@ describe("the Style tab", () => {
     expect(type).toHaveTextContent("Pretend Font");
     expect(type).toHaveTextContent("Pretend titles");
     expect(type).toHaveTextContent("Pretend type why");
-    expect(type).toHaveTextContent(/doesn't load fonts/);
-    // The font is named, never loaded or applied.
+    expect(type).toHaveTextContent(/come with Esmeworld/);
+    // Her file's CSS is never applied: a bundled font gets the app's own class, any other none.
     expect(type.innerHTML).not.toContain("font-family");
+    expect(type.querySelectorAll(".cs-f-black")).toHaveLength(1);
     expect(document.querySelector('link[href*="fonts.googleapis"]')).toBeNull();
 
     expect(within(board).getByRole("list", { name: "Motifs" })).toHaveTextContent("pretend motif");
@@ -130,36 +139,44 @@ describe("the Style tab", () => {
   });
 });
 
-describe("the Moodboard", () => {
-  it("off the Mac: 'Open on your Mac for pictures', no pictures", async () => {
+describe("the Mac pins in Visual inspo (the moodboard's pictures)", () => {
+  it("off the Mac: 'Open on your Mac for pictures', no pins", async () => {
     await db.content.put(lab());
-    renderApp("/area/content?tab=style", TODAY);
+    renderApp("/area/content?tab=inspo&inspo=mood", TODAY);
     const mood = await screen.findByRole("region", { name: "Moodboard" });
-    expect(await within(mood).findByText("Open on your Mac for pictures.")).toBeInTheDocument();
+    expect(await screen.findByText("Open on your Mac for pictures.")).toBeInTheDocument();
     expect(mood.querySelectorAll("img")).toHaveLength(0);
+    expect(mood).toHaveTextContent("Pretend look");
   });
 
-  it("on the Mac: a collage of the mood pins, then every pin; each opens its Pinterest link (https only)", async () => {
+  it("on the Mac: every pin on the wall (a link to its Pinterest page, https only); the mood pins on the moodboard", async () => {
     const { fetcher } = onMac();
-    renderApp("/area/content?tab=style", TODAY);
-    const collage = await screen.findByRole("list", { name: "Mood pins" });
-    const moodPics = collage.querySelectorAll("img");
-    expect([...moodPics].map((i) => i.getAttribute("src"))).toEqual(["/reel-lab-files/inspo/pin_1.jpg", "/reel-lab-files/inspo/pin_3.webp"]);
-    const link = within(collage).getByRole("link", { name: /Pretend board/ });
+    await db.content.put(lab());
+    renderApp("/area/content?tab=inspo", TODAY);
+    const wall = await screen.findByRole("list", { name: "Wall" });
+    await waitFor(() => expect(wall.querySelectorAll("img")).toHaveLength(3));
+    const link = within(wall).getByRole("link", { name: "Open pin 1 on Pinterest (Pretend board)" });
     expect(link).toHaveAttribute("href", "https://www.pinterest.com/pin/1/");
-    expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
     // A pin with no link is a picture, not a link.
-    expect(within(collage).getAllByRole("link")).toHaveLength(1);
-    const all = screen.getByRole("list", { name: "All pins" });
-    expect(all.querySelectorAll("img")).toHaveLength(3);
-    expect(screen.queryByText("Open on your Mac for pictures.")).not.toBeInTheDocument();
+    expect(within(wall).getAllByRole("link")).toHaveLength(2);
     expect(fetcher).toHaveBeenCalledWith("/reel-lab-files/inspo.json", expect.anything());
+    await userEvent.setup().click(screen.getByRole("button", { name: "♥ Moodboard" }));
+    const collage = await screen.findByRole("list", { name: "Mood pins" });
+    expect([...collage.querySelectorAll("img")].map((i) => i.getAttribute("src"))).toEqual(["/reel-lab-files/inspo/pin_1.jpg", "/reel-lab-files/inspo/pin_3.webp"]);
+  });
+
+  it("a heart on a Mac pin puts it on the moodboard (kept on this device)", async () => {
+    onMac();
+    renderApp("/area/content?tab=inspo", TODAY);
+    const heart = await screen.findByRole("button", { name: /Add to the moodboard: Pin 2/ });
+    await userEvent.setup().click(heart);
+    expect(await screen.findByRole("button", { name: /On the moodboard: Pin 2/ })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("on the Mac with no inspo.json: a note and Choose folder", async () => {
     const { chooseRoot } = onMac(null);
-    renderApp("/area/content?tab=style", TODAY);
+    renderApp("/area/content?tab=inspo", TODAY);
     expect(await screen.findByText(/No moodboard pictures found in ~\/Pretend/)).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole("button", { name: "Choose folder" }));
     await waitFor(() => expect(chooseRoot).toHaveBeenCalled());
@@ -167,7 +184,7 @@ describe("the Moodboard", () => {
 
   it("an older Mac build says to update the Mac app", async () => {
     onMac(INSPO, "esmeworldFiles");
-    renderApp("/area/content?tab=style", TODAY);
+    renderApp("/area/content?tab=inspo", TODAY);
     expect(await screen.findByText("Update the Mac app for pictures.")).toBeInTheDocument();
   });
 });
