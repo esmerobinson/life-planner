@@ -24,8 +24,17 @@ describe("the Content studio look", () => {
     const body = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@font-face\s*\{[^}]*\}/g, "");
     const selectors = [...body.matchAll(/([^{}@]+)\{[^{}]*\}/g)].map((m) => m[1].trim()).filter((s) => s && !/^(from|to|\d+%)$/.test(s));
     for (const group of selectors) {
-      for (const sel of group.split(",").map((s) => s.trim())) {
-        expect(sel, sel).toMatch(/^(\.is-phone )?\.(cs|content-peek)\b/);
+      // Commas inside :where()/:is() don't split a selector.
+      let depth = 0;
+      const parts = [""];
+      for (const ch of group) {
+        if (ch === "(") depth++;
+        if (ch === ")") depth--;
+        if (ch === "," && depth === 0) parts.push("");
+        else parts[parts.length - 1] += ch;
+      }
+      for (const sel of parts.map((x) => x.trim())) {
+        expect(sel, sel).toMatch(/^((\.is-phone )?\.(cs|content-peek)\b|:where\(\.cs, \.content-peek\) )/);
       }
     }
   });

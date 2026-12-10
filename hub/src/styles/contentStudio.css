@@ -270,8 +270,9 @@
 }
 
 /* ---- Buttons, chips, stats, fields (the board's .btn, .chip, .stat) ---- */
-.cs button,
-.content-peek button {
+/* Low specificity (:where): any button with a class of its own (a strip's title, the icon
+   buttons, the pills) keeps that class's shape; a plain button gets the board's .btn. */
+:where(.cs, .content-peek) button {
   font: inherit;
   font-weight: 600;
   border: 1px solid var(--cs-line);
@@ -281,15 +282,18 @@
   min-height: 44px;
   cursor: pointer;
 }
-.cs button[type="submit"],
-.content-peek button[type="submit"],
+:where(.cs, .content-peek) button[type="submit"],
 .cs .cs-pri {
   background: var(--cs-accent);
   border-color: var(--cs-accent);
   color: var(--cs-onaccent);
 }
-.cs button:disabled,
-.content-peek button:disabled {
+:where(.cs, .content-peek) button[aria-pressed="true"] {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--cs-onaccent);
+}
+:where(.cs, .content-peek) button:disabled {
   opacity: 0.55;
   cursor: default;
 }
@@ -377,18 +381,7 @@
   font-size: 12.5px;
   color: var(--cs-quiet);
 }
-.cs input[type="text"],
-.cs input[type="search"],
-.cs input[type="date"],
-.cs input[type="time"],
-.cs input:not([type]),
-.cs select,
-.cs textarea,
-.content-peek input[type="text"],
-.content-peek input[type="date"],
-.content-peek input[type="time"],
-.content-peek select,
-.content-peek textarea {
+:where(.cs, .content-peek) :is(input[type="text"], input[type="search"], input[type="date"], input[type="time"], input:not([type]), select, textarea) {
   font: inherit;
   font-size: 14px;
   padding: 8px 10px;
@@ -758,7 +751,7 @@
 /* ---- Projects ---- */
 .cs .cs-proj {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  grid-template-columns: 200px minmax(0, 1fr) 260px;
   gap: 16px;
   align-items: start;
 }
@@ -830,9 +823,12 @@
 }
 .cs .cs-shotfields {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 70px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 64px;
   gap: 6px;
   align-items: end;
+}
+.cs .cs-shotcell-shot {
+  grid-column: 1 / -1;
 }
 .cs .cs-shotcell {
   display: flex;
@@ -1210,8 +1206,10 @@
   .cs .cs-shotfields {
     grid-template-columns: 1fr 1fr;
   }
-  .cs .cs-shotcell-shot {
-    grid-column: 1 / -1;
+  .cs .cs-spacerow button {
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 6px 8px;
   }
   .cs .cs-ined {
     grid-template-columns: 1fr;

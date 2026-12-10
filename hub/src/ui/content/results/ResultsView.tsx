@@ -17,7 +17,7 @@ function GroupTable({ by, groups }: { by: "format" | "series" | "sound"; groups:
         <table className="cs-table">
           <thead>
             <tr>
-              <th scope="col">{W.groupNames[by]}</th>
+              <th scope="col">{W.groupNames[by].charAt(0).toUpperCase() + W.groupNames[by].slice(1)}</th>
               <th scope="col">{W.cols.posts}</th>
               <th scope="col">{W.cols.medianViews}</th>
               <th scope="col">{W.cols.sendsPer1K}</th>

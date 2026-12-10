@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /* Content planning (1 Dec 2026; fix round 1) in a real browser at the Mac's 1280 and the phone's 390:
-   the Content area's tabs (Board & to-dos: the Board with her content to-dos under it; Reel Lab;
+   the Content area's tabs (Make › Planner, since the content studio of 10 Dec 2026; was Board & to-dos: the Board with her content to-dos under it; Reel Lab;
    Posting schedule; Creator advice, 3 Dec); the Board's six columns, moving
    a card by drag (1280) and by Move to… (both), setting a post day; the Posting schedule showing the
    same card on that day with the Tue/Thu slots marked (Esme, 3 Dec); a post day switches Remind me to post on by
@@ -47,14 +47,14 @@ const CARDS: Row[] = [
   card("c-went", "Pretend posted reel", { stage: "posted", postDate: "2026-11-24", postedOn: "2026-11-24" }),
 ];
 
-async function open(page: Page, width: number, path = "/area/content", stores: Record<string, Row[]> = { content: CARDS }) {
+async function open(page: Page, width: number, path = "/area/content?tab=board", stores: Record<string, Row[]> = { content: CARDS }) {
   await page.clock.setFixedTime(new Date(`${DAY}T10:00:00`));
   await page.setViewportSize({ width, height: 900 });
   await page.goto("/");
   await expect(page.getByRole("tablist", { name: "Home" })).toBeVisible();
   await seed(page, stores);
   await page.goto(path);
-  await expect(page.getByRole("tablist", { name: "Content" })).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Content spaces" })).toBeVisible();
 }
 
 const noSideways = async (page: Page) =>
@@ -65,9 +65,11 @@ for (const width of [1280, 390]) {
   test.describe(`at ${width}px`, () => {
     test("the tabs; the Board's six columns; Move to… moves a card; Add idea; nothing scrolls sideways", async ({ page }) => {
       await open(page, width);
-      const tabs = page.getByRole("tablist", { name: "Content" });
-      await expect(tabs.getByRole("tab")).toHaveText(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice", "Style"]);
-      await expect(tabs.getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
+      // Content studio (10 Dec 2026): four spaces; the Board with her to-dos is Make › Planner.
+      await expect(page.getByRole("tablist", { name: "Content spaces" }).getByRole("tab")).toHaveText(["Today", "Make", "Study", "Guide"]);
+      const tabs = page.getByRole("tablist", { name: "Make tabs" });
+      await expect(tabs.getByRole("tab")).toHaveText(["Planner", "Posting schedule", "Projects"]);
+      await expect(tabs.getByRole("tab", { name: "Planner" })).toHaveAttribute("aria-selected", "true");
       for (const s of ["Idea", "Scripted", "Filmed", "Edited", "Scheduled", "Posted"]) await expect(column(page, s)).toBeVisible();
       await expect(column(page, "Filmed").getByText("Pretend lamp build")).toBeVisible();
       await expect(column(page, "Filmed")).toContainText("Post Fri 4 Dec · 6:00pm");
@@ -151,8 +153,8 @@ for (const width of [1280, 390]) {
       await expect(column(page, "Edited")).toContainText("From Reel Lab planner");
     });
 
-    test("Board & to-dos: the Board with her content to-dos under it", async ({ page }) => {
-      await open(page, width, "/area/content", {
+    test("Make › Planner: the Board with her content to-dos under it", async ({ page }) => {
+      await open(page, width, "/area/content?tab=board", {
         content: CARDS,
         items: [{ id: "t-1", kind: "task", title: "Pretend content to-do", links: [], areaId: "content", priority: 2, status: "open", createdAt: DAY, touchedAt: DAY }],
       });
