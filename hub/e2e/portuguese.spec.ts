@@ -14,6 +14,25 @@ async function noSideways(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 }
 
+/** After a reload: the text box itself scrolled to paragraph n (its top at the box's top), and
+ *  past the time any settling could take, the saved place is still n. */
+async function landedAt(page: Page, n: number) {
+  await page.waitForTimeout(3000);
+  expect(await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"))).toBe(String(n));
+  await expect(page.locator(".pt-progress")).toContainText(`Paragraph ${n + 1} of`);
+  // at the top of the box, or (near the end, where it can't go higher) the box scrolled to its
+  // end with the paragraph showing
+  const landed = await page.evaluate((n) => {
+    const el = document.querySelector(".pt-scroll")!;
+    const box = el.getBoundingClientRect();
+    const para = document.querySelector(`[data-para="${n}"]`)!.getBoundingClientRect();
+    const atTop = Math.abs(para.top - box.top) < 3;
+    const atEnd = el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+    return atTop || (atEnd && para.top >= box.top - 2 && para.top < box.bottom);
+  }, n);
+  expect(landed).toBe(true);
+}
+
 /** A "Portuguese" habit (5 a week, which the page links to by its name) and chapter 1 finished. */
 async function seed(page: Page) {
   await page.goto("/");
@@ -112,13 +131,21 @@ for (const width of [1280, 390]) {
       await noSideways(page);
       await shoot(page, `portuguese-scrolled-${width}`);
 
-      const where = (await page.locator(".pt-progress").textContent())!.match(/Paragraph \d+ of \d+/)![0];
+      const saved = await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"));
+      expect(Number(saved)).toBeGreaterThan(0);
       await page.reload();
       await expect(page.getByText("Chapter 1 of")).toBeVisible();
-      await expect(page.locator(".pt-progress")).toContainText(where);
-      // and it stays there (the saved place is not overwritten by paragraph 1 once things settle)
-      await page.waitForTimeout(2000);
-      await expect(page.locator(".pt-progress")).toContainText(where);
+      await landedAt(page, Number(saved));
+
+      // a place at the very last paragraph (which can't reach the top of the box) is kept too
+      const last = (await page.locator(".pt-para").count()) - 1;
+      await page.evaluate((n) => localStorage.setItem("esmeworld.pt.pos.1", String(n)), last);
+      await page.reload();
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      await page.waitForTimeout(3000);
+      expect(await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"))).toBe(String(last));
+      await expect(page.locator(".pt-progress")).toContainText(`Paragraph ${last + 1} of`);
+      expect(await scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
     });
 
     test("a fresh start opens chapter 1; phrases keep their spaces and a word links to its phrase", async ({ page }) => {

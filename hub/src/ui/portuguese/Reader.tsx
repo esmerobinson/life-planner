@@ -95,54 +95,67 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
   const visible = useRef(new Set<number>());
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  /** Read the paragraphs on screen into the place and the Finished button. While the place is
-   * being restored (until the timer below ends it), the layout can still move under the text
-   * (the page fitting the window): the place only follows reports that show the saved paragraph,
-   * so a passing glimpse of paragraph 1 never overwrites where she was. */
+  /** The saved paragraph this chapter opened at (Reader remounts per chapter: key={chapter.n}). */
+  const start = useRef(savedPos(chapter)).current;
+  /**
+   * True while she is being put back at `start`. Her place is never written from what happens to
+   * be on screen then (the page is still fitting the window; a background tab runs no observers;
+   * near the end of a chapter the box can't bring `start` to its top): it only starts following
+   * the text once she scrolls it herself. Esme's rule: never lose what she had.
+   */
+  const restoring = useRef(start > 0);
+  /** Read the paragraphs on screen into the place and the Finished button. */
   const sync = useRef(() => {});
   sync.current = () => {
     setLastInView(visible.current.has(paras.length - 1));
-    if (settling.current && !visible.current.has(savedPos(chapter))) return;
+    if (restoring.current) return;
     if (visible.current.size > 0) setCurrent(Math.min(...visible.current));
   };
-  // true until the restore scroll has landed: early observer reports (paragraph 0) must not overwrite the saved spot
-  const settling = useRef(savedPos(chapter) > 0);
   const noObserver = typeof IntersectionObserver === "undefined";
 
   const built = useMemo(() => paras.map((p) => pieces(p.tokens)), [paras]);
 
-  // restore the saved paragraph once. When the page fits the window only .pt-scroll scrolls, and
-  // it gets its height a moment after this first runs: go to the paragraph again each time the
-  // box changes size until the place has landed, scrolling the box itself, not the page.
+  // Put her back at the saved paragraph. When the page fits the window only .pt-scroll scrolls,
+  // and it gets its height a moment after this first runs: go there again each time the box
+  // changes size, scrolling the box itself, until she scrolls on her own.
   useEffect(() => {
-    const start = savedPos(chapter);
+    if (start <= 0) return;
     const go = () => {
       const target = refs.current[start];
       const box = scrollRef.current;
       if (!target) return;
       if (box && box.scrollHeight > box.clientHeight) {
         box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top;
-        // an earlier try (before the box had its height) may have scrolled the page itself
-        if (window.scrollY) window.scrollTo(0, 0);
+        // an earlier try (before the box had its height) may have scrolled the page itself;
+        // undo that only when the page now fits the window (on a short window it still scrolls)
+        const doc = document.documentElement;
+        if (window.scrollY && doc.scrollHeight <= window.innerHeight + 1) window.scrollTo(0, 0);
       } else {
         target.scrollIntoView?.();
       }
     };
-    if (start > 0) go();
+    go();
     let ro: ResizeObserver | undefined;
-    if (start > 0 && scrollRef.current && typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(() => settling.current && go());
+    if (scrollRef.current && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => restoring.current && go());
       ro.observe(scrollRef.current);
     }
-    // the layout has settled (or the saved paragraph never reports): stop waiting, and take
-    // what is on screen now, since no new report may come until she scrolls
-    const t = setTimeout(() => {
-      settling.current = false;
-      sync.current();
-    }, 2500);
-    return () => {
-      clearTimeout(t);
+    // her own scroll: a wheel, touch, key or press, then the text moves within a second
+    let intent = 0;
+    const onIntent = () => (intent = Date.now());
+    const onScroll = () => {
+      if (!restoring.current || Date.now() - intent > 1000) return;
+      restoring.current = false;
       ro?.disconnect();
+      sync.current();
+    };
+    const intents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    intents.forEach((e) => window.addEventListener(e, onIntent, { capture: true, passive: true }));
+    window.addEventListener("scroll", onScroll, true);
+    return () => {
+      ro?.disconnect();
+      intents.forEach((e) => window.removeEventListener(e, onIntent, true));
+      window.removeEventListener("scroll", onScroll, true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapter.n]);

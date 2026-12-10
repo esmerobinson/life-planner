@@ -79,14 +79,20 @@ function useFitHeight(el: HTMLElement | null): number | null {
     }
     const measure = () => {
       const top = el.getBoundingClientRect().top + window.scrollY;
-      const content = el.closest(".app-content");
-      const pad = content ? parseFloat(getComputedStyle(content).paddingBottom) || 0 : 0;
+      // the padding under the row: the main column's own, then the app content's
+      const padOf = (sel: string) => {
+        const box = el.closest(sel);
+        return box ? parseFloat(getComputedStyle(box).paddingBottom) || 0 : 0;
+      };
+      const pad = padOf(".pt-main") + padOf(".app-content");
       setFit(Math.max(FIT_MIN, Math.floor(window.innerHeight - top - pad)));
     };
     measure();
-    // what sits above the row (strip, folder tabs, steps) can change height as it wraps
+    // what sits above the row (strip, folder tabs, steps, an update notice) can change height
     const ro = new ResizeObserver(measure);
     if (el.parentElement) ro.observe(el.parentElement);
+    const content = el.closest(".app-content");
+    if (content) ro.observe(content);
     window.addEventListener("resize", measure);
     return () => {
       ro.disconnect();

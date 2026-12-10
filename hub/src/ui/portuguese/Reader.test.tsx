@@ -155,6 +155,31 @@ describe("<Reader>", () => {
     setItem.mockRestore();
   });
 
+  it("while restoring, never moves the saved place without her own scroll (background tab, end of chapter)", () => {
+    localStorage.setItem("esmeworld.pt.pos.2", "7");
+    const { container } = setup();
+    view(container, [0]); // the page still fitting the window, or a tab opened in the background
+    view(container, [5, 6, 7, 8]); // near the end the box can't bring 7 to its top
+    expect(screen.getByText(/Paragraph 8 of 9/)).toBeInTheDocument();
+    expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("7");
+    // the Finished button still follows what is on screen
+    expect(screen.getByRole("button", { name: "Finished chapter" })).toBeInTheDocument();
+  });
+
+  it("after her own scroll the place follows the text again", () => {
+    localStorage.setItem("esmeworld.pt.pos.2", "3");
+    const { container } = setup();
+    view(container, [0]);
+    fireEvent.pointerDown(window); // a tap on a word alone moves nothing
+    view(container, [1]);
+    expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("3");
+    fireEvent.wheel(window);
+    fireEvent.scroll(container.querySelector(".pt-scroll")!);
+    view(container, [5]);
+    expect(screen.getByText(/Paragraph 6 of 9/)).toBeInTheDocument();
+    expect(localStorage.getItem("esmeworld.pt.pos.2")).toBe("5");
+  });
+
   it("shows 0% for a chapter with no paragraphs", () => {
     setup({ chapter: { ...chapter, paragraphs: [] } });
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
