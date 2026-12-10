@@ -80,12 +80,12 @@ for (const width of [1280, 390]) {
       await expect(todos.getByRole("button", { name: "See more: Film the pretend studio tour" })).toBeVisible();
       await expect(todos.getByRole("button", { name: "See more: Plan the fictional newsletter" })).toHaveCount(0);
       const strip = todos.getByRole("listitem").filter({ hasText: "Plan the fictional newsletter" });
-      expect(await strip.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(244, 230, 196)"); // --row
+      expect(await strip.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(239, 235, 224)"); // --row (Content's own since the content studio, 10 Dec 2026: parchment)
       await strip.getByText("Plan the fictional newsletter").hover();
-      expect(await strip.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(228, 207, 164)"); // --track
+      expect(await strip.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(230, 223, 208)"); // --track (Content's chip)
       // The icon squares keep --panel, so they still stand out from the hovered strip.
       expect(await strip.locator("button.icon").first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(
-        "rgb(255, 244, 216)",
+        "rgb(248, 245, 236)", // --panel (Content's card)
       );
       expect(await strip.evaluate((e) => getComputedStyle(e).cursor)).toBe("pointer");
       expect(
@@ -106,7 +106,7 @@ for (const width of [1280, 390]) {
       await strip.getByRole("button", { name: "Plan the fictional newsletter", exact: true }).focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
-      expect(await strip.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(228, 207, 164)");
+      expect(await strip.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(230, 223, 208)"); // --track (Content's chip)
     });
 
     test("Add from Content › To-dos opens there, with Notes; it saves into Content", async ({ page }) => {

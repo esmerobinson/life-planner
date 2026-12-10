@@ -120,7 +120,7 @@
   /* The app's own tokens, as Content's, so every shared control (strips, fields, menus, the
      side panel's form) takes the look without a rule of its own. */
   --text: var(--cs-ink);
-  --row: var(--cs-card);
+  --row: var(--cs-bg); /* a strip: parchment on a card, chip (--track) on hover */
   --panel: var(--cs-card);
   --track: var(--cs-chip);
   --page: var(--cs-bg);
@@ -658,11 +658,6 @@
 }
 .cs .content-col-head {
   font: 600 13px var(--cs-display);
-}
-.cs .strip,
-.content-peek .strip {
-  background: var(--cs-chip);
-  border-radius: 10px;
 }
 .cs .content-from,
 .cs .content-series,
