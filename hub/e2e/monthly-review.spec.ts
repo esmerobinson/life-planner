@@ -85,7 +85,7 @@ for (const width of [390, 1280]) {
   test.describe(`Monthly review at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    test("Home's notice opens last month's letter; stickers pop in; reflections save sealed and stay after a reload", async ({ page }) => {
+    test("Home's notice opens last month's letter; stickers shown as badges; reflections save sealed and stay after a reload", async ({ page }) => {
       test.setTimeout(150_000);
       const now = secondOfNextMonth();
       const last = new Date(now.getFullYear(), now.getMonth() - 1, 15, 12);
@@ -109,12 +109,9 @@ for (const width of [390, 1280]) {
       await expect(letter.getByRole("heading", { name: `${monthName} review` })).toBeVisible();
       await expect(letter.getByText(`Dear Esme, here's what ${monthName} held.`)).toBeVisible();
       await expect(letter.locator('[data-part="todos"]')).toContainText("You ticked off 1 to-do.");
-      // The stickers, one by one, until both are in.
-      await expect(letter.getByRole("heading", { name: `Stickers you earned in Rio in ${monthName}` })).toBeVisible();
-      const popin = letter.locator(".farm-popin");
-      await expect(popin).toHaveAttribute("data-total", "2");
-      await page.clock.runFor(5000);
-      await expect(popin).toHaveAttribute("data-shown", "2");
+      // The month's stickers as the Stickers page's die-cut badges, all at once (Esme, 9 Dec: Rio and its pop-in are shelved).
+      await expect(letter.getByRole("heading", { name: `Stickers you earned in ${monthName}` })).toBeVisible();
+      await expect(letter.locator(".month-stickers .sticker-cell")).toHaveCount(2);
       await noSidewaysScroll(page);
 
       // Reflections: saved as she types, sealed, kept after a reload.
