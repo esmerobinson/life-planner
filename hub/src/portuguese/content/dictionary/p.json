@@ -1,10 +1,220 @@
 {
-  "passar-a#move-on": {
-    "key": "passar-a#move-on",
-    "kind": "common",
-    "lemma": "passar a + infinitive",
-    "gloss": "to move on to (doing)",
-    "info": "'passo a escrever' = I move on to writing. A useful pattern: 'passou a trabalhar aqui' = he started working here."
+  "pacato#quiet": {
+    "key": "pacato#quiet",
+    "kind": "word",
+    "lemma": "pacato",
+    "gloss": "quiet · peaceful",
+    "note": "Still used: 'uma cidade pacata'."
+  },
+  "padecer#suffer": {
+    "key": "padecer#suffer",
+    "kind": "verb",
+    "lemma": "padecer",
+    "gloss": "to suffer (from)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (padeço).",
+      "use": "Padecer (de) = to suffer, endure: padecer de uma doença. Formal; in speech: sofrer.",
+      "ex": [
+        ["Ele padecia de asma.","He suffered from asthma."],
+        ["Ela sofre de enxaqueca.","She suffers from migraines (everyday)."]
+      ]
+    }
+  },
+  "padre-cabral#phrase": {
+    "key": "padre-cabral#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Cabral",
+    "gloss": "Father Cabral",
+    "info": "A priest, an old friend of Uncle Cosme's, who comes to play games at the house. Padre before a name = Father."
+  },
+  "padre-eterno#phrase": {
+    "key": "padre-eterno#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Eterno",
+    "gloss": "the Eternal Father (God)",
+    "info": "God the Father. Padre here = father (old use); today padre means a priest, and pai a father."
+  },
+  "padre-feijó#phrase": {
+    "key": "padre-feijó#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Feijó",
+    "gloss": "Father Feijó",
+    "info": "Diogo Antônio Feijó (1784–1843), a priest and politician who governed Brazil as regent (1835–1837), while Pedro II was a child."
+  },
+  "padre-luís-gonçalves-dos-santos#phrase": {
+    "key": "padre-luís-gonçalves-dos-santos#phrase",
+    "kind": "phrase",
+    "lemma": "Padre Luís Gonçalves dos Santos",
+    "gloss": "Father Luís Gonçalves dos Santos",
+    "info": "A Rio priest and historian (1767–1844), author of memoirs of Rio de Janeiro in the time of the Portuguese court (1825)."
+  },
+  "padre-nosso#our-father": {
+    "key": "padre-nosso#our-father",
+    "kind": "word",
+    "lemma": "padre-nosso",
+    "gloss": "Our Father · the Lord's Prayer",
+    "info": "The Lord's Prayer, from its first words in Latin, Pater noster. Plural padre-nossos. Today Brazilians usually say 'pai-nosso'. Saber algo como o padre-nosso = to know something by heart."
+  },
+  "padre#priest": {
+    "key": "padre#priest",
+    "kind": "word",
+    "lemma": "padre",
+    "gloss": "priest · Father (title)",
+    "info": "Padre Feijó = Father Feijó. Fazer alguém padre = to make someone a priest."
+  },
+  "pádua#padua": {
+    "key": "pádua#padua",
+    "kind": "name",
+    "lemma": "Pádua",
+    "gloss": "Pádua (the neighbour)",
+    "info": "The surname of the family next door, Capitu's father."
+  },
+  "paga#payment": {
+    "key": "paga#payment",
+    "kind": "word",
+    "lemma": "paga",
+    "gloss": "payment · pay",
+    "info": "Payment, what is due. Old; speech: o pagamento. Em paga de = in return for."
+  },
+  "pagão#pagan": {
+    "key": "pagão#pagan",
+    "kind": "word",
+    "lemma": "pagão",
+    "gloss": "pagan",
+    "info": "Of the old non-Christian religions, such as those of ancient Greece and Rome. Feminine pagã; plural pagãos."
+  },
+  "pagar#pay": {
+    "key": "pagar#pay",
+    "kind": "verb",
+    "lemma": "pagar",
+    "gloss": "to pay · to pay for",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (paguei). Participle pago (pagado also exists).",
+      "use": "Pagar = to pay: pagar a conta. Me paga! / você me paga! = you'll pay for this! (a threat). Pagar o pato = to take the blame. Pagar mico = to embarrass yourself (slang).",
+      "ex": [
+        ["Quem vai pagar a conta?","Who's going to pay the bill?"],
+        ["Você me paga!","You'll pay for this!"],
+        ["Paguei o maior mico.","I made a total fool of myself."]
+      ]
+    }
+  },
+  "página#page": {
+    "key": "página#page",
+    "kind": "word",
+    "lemma": "página",
+    "gloss": "page",
+    "info": "Virar a página = to turn the page, to move on."
+  },
+  "pai-de-família#phrase": {
+    "key": "pai-de-família#phrase",
+    "kind": "phrase",
+    "lemma": "pai de família",
+    "gloss": "family man · head of the family",
+    "info": "A man with a wife and children to look after, expected to be responsible. Still everyday: ele é pai de família."
+  },
+  "pai#father": {
+    "key": "pai#father",
+    "kind": "word",
+    "lemma": "pai",
+    "gloss": "father",
+    "info": "Os pais = parents (father and mother)."
+  },
+  "painel#panel": {
+    "key": "painel#panel",
+    "kind": "word",
+    "lemma": "painel",
+    "gloss": "panel · picture",
+    "info": "A panel, a painting on a board; also a car's dashboard, a panel discussion."
+  },
+  "palavra#word": {
+    "key": "palavra#word",
+    "kind": "word",
+    "lemma": "palavra",
+    "gloss": "word"
+  },
+  "pálido#pale": {
+    "key": "pálido#pale",
+    "kind": "word",
+    "lemma": "pálido",
+    "gloss": "pale",
+    "info": "Pale. Ficar pálido = to go pale."
+  },
+  "palpitar#throb": {
+    "key": "palpitar#throb",
+    "kind": "verb",
+    "lemma": "palpitar",
+    "gloss": "to throb · to beat (the heart) · (Brazil) to give an opinion",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Palpitar = to throb, beat fast (the heart). In Brazil palpitar also means to give your opinion uninvited (dar palpite): ninguém pediu pra você palpitar.",
+      "ex": [
+        ["Meu coração palpitava.","My heart was pounding."],
+        ["Ele adora palpitar na vida dos outros.","He loves giving his opinion on other people's lives."]
+      ]
+    }
+  },
+  "pandora#pandora": {
+    "key": "pandora#pandora",
+    "kind": "name",
+    "lemma": "Pandora",
+    "gloss": "Pandora (Greek myth)",
+    "info": "In Greek myth, Pandora opened a jar (later told as a box) that let out all the evils of the world; only hope stayed inside."
+  },
+  "papa-missas#mass-eater": {
+    "key": "papa-missas#mass-eater",
+    "kind": "word",
+    "lemma": "papa-missas",
+    "gloss": "mass-gobbler · someone always at Mass",
+    "info": "Papar (to gobble) + missas (Masses): a person who is forever at Mass. Informal and scornful. Rare today."
+  },
+  "papai#daddy": {
+    "key": "papai#daddy",
+    "kind": "word",
+    "lemma": "papai",
+    "gloss": "Daddy",
+    "info": "What a child calls its father. Still used in Brazil, especially by children; adults mostly say 'pai'. Papai Noel = Father Christmas."
+  },
+  "papel#paper": {
+    "key": "papel#paper",
+    "kind": "word",
+    "lemma": "papel",
+    "gloss": "paper",
+    "info": "Papel = paper. Os papéis = papers, documents."
+  },
+  "papel#role": {
+    "key": "papel#role",
+    "kind": "word",
+    "lemma": "papel",
+    "gloss": "role · part",
+    "info": "Ter um grande papel = to play a big role. Papel also means paper."
+  },
+  "paquete#steamer": {
+    "key": "paquete#steamer",
+    "kind": "word",
+    "lemma": "paquete",
+    "gloss": "steamer · packet boat",
+    "info": "A steamship carrying passengers and mail on a regular route, e.g. Rio to Europe. Old; today: navio."
+  },
+  "para-diante#phrase": {
+    "key": "para-diante#phrase",
+    "kind": "phrase",
+    "lemma": "para diante",
+    "gloss": "forward(s) · onward",
+    "info": "Forwards, onwards: daqui para diante = from now on. Speech: pra frente, daqui pra frente."
+  },
+  "para-que#phrase": {
+    "key": "para-que#phrase",
+    "kind": "phrase",
+    "lemma": "para que",
+    "gloss": "so that · for (someone) to",
+    "info": "Para que + subjunctive = so that: falei devagar para que ele entendesse."
+  },
+  "para-trás#phrase": {
+    "key": "para-trás#phrase",
+    "kind": "phrase",
+    "lemma": "para trás",
+    "gloss": "back · behind",
+    "info": "Olhar para trás = to look back, look round. Ficar para trás = to be left behind. In speech: pra trás."
   },
   "para#to": {
     "key": "para#to",
@@ -14,20 +224,216 @@
     "info": "'fomos para a casa' = we went (moved) to the house.",
     "note": "Spoken Brazilian shortens it to 'pra'."
   },
-  "porém#however": {
-    "key": "porém#however",
-    "kind": "common",
-    "lemma": "porém",
-    "gloss": "however · though",
-    "note": "Still used, but mainly in writing; in speech 'mas'."
+  "parado#still": {
+    "key": "parado#still",
+    "kind": "word",
+    "lemma": "parado",
+    "gloss": "still · motionless · stopped",
+    "info": "Not moving, from parar (to stop). Fica parado! = keep still! In Brazilian speech also 'dull, quiet': a cidade está parada."
   },
-  "passo#i-move-on": {
-    "key": "passo#i-move-on",
+  "parar#stop": {
+    "key": "parar#stop",
+    "kind": "verb",
+    "lemma": "parar",
+    "gloss": "to stop",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Parar = to stop (moving, or doing something): parar de + infinitive = to stop doing: parei de fumar. Para! = stop it! Ponto de ônibus: where the bus stops.",
+      "ex": [
+        ["Para com isso!","Stop that!"],
+        ["O ônibus parou no ponto.","The bus stopped at the stop."],
+        ["Parei de beber café.","I've stopped drinking coffee."]
+      ]
+    }
+  },
+  "parecer#seem": {
+    "key": "parecer#seem",
+    "kind": "verb",
+    "lemma": "parecer",
+    "gloss": "to seem · to look",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (pareço).",
+      "use": "Parecer = to seem. Me parece que… = it seems to me that… Parecer com = to look like: ela parece com a mãe.",
+      "ex": [
+        ["Parece que vai chover.","It looks like it's going to rain."],
+        ["Você parece cansada.","You look tired."],
+        ["Ele parece com o pai.","He looks like his father."]
+      ]
+    }
+  },
+  "parecido#alike": {
+    "key": "parecido#alike",
+    "kind": "word",
+    "lemma": "parecido",
+    "gloss": "alike · similar"
+  },
+  "parede#wall": {
+    "key": "parede#wall",
+    "kind": "word",
+    "lemma": "parede",
+    "gloss": "wall"
+  },
+  "parente#relative": {
+    "key": "parente#relative",
+    "kind": "word",
+    "lemma": "parente",
+    "gloss": "relative · relation",
+    "info": "A member of your family: tios, primos… False friend: 'parents' = os pais."
+  },
+  "parte#part": {
+    "key": "parte#part",
+    "kind": "word",
+    "lemma": "parte",
+    "gloss": "part · (music, theatre) part, role",
+    "info": "A part of a whole; in music or theatre, a part or role: as partes orquestrais = the orchestral parts. Fazer a sua parte = to do your bit."
+  },
+  "parte#place": {
+    "key": "parte#place",
+    "kind": "word",
+    "lemma": "parte",
+    "gloss": "place · part",
+    "info": "Outras partes = other places. Em toda parte = everywhere."
+  },
+  "particular#personal": {
+    "key": "particular#personal",
+    "kind": "word",
+    "lemma": "particular",
+    "gloss": "personal · private · peculiar"
+  },
+  "particularmente#especially": {
+    "key": "particularmente#especially",
+    "kind": "word",
+    "lemma": "particularmente",
+    "gloss": "especially · particularly",
+    "info": "Particular + -mente (= -ly). Also 'personally': particularmente, eu prefiro… = personally, I prefer…"
+  },
+  "partidário#party-man": {
+    "key": "partidário#party-man",
+    "kind": "word",
+    "lemma": "partidário",
+    "gloss": "party man · supporter · partisan",
+    "info": "A supporter of a cause or a political party (partido). Ser partidário de = to be in favour of."
+  },
+  "partir#set-off": {
+    "key": "partir#set-off",
+    "kind": "verb",
+    "lemma": "partir",
+    "gloss": "to set off · to leave · to break",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Partir = to leave, set off (a little formal; speech: sair, ir embora). Also to break, split: partir o pão. A partir de = from (a time or place) on: a partir de hoje.",
+      "ex": [
+        ["O trem parte às oito.","The train leaves at eight."],
+        ["A partir de amanhã, tudo muda.","From tomorrow on, everything changes."],
+        ["Partiu o bolo em oito.","She cut the cake into eight."]
+      ]
+    }
+  },
+  "partitura#score": {
+    "key": "partitura#score",
+    "kind": "word",
+    "lemma": "partitura",
+    "gloss": "score (music)",
+    "info": "Written music for all the parts of a piece."
+  },
+  "passado#last": {
+    "key": "passado#last",
+    "kind": "word",
+    "lemma": "passado",
+    "gloss": "last · past",
+    "info": "A semana passada = last week. 'À semana passada' is 1899 Portuguese; today 'na semana passada'."
+  },
+  "passar-a#move-on": {
+    "key": "passar-a#move-on",
+    "kind": "common",
+    "lemma": "passar a + infinitive",
+    "gloss": "to move on to (doing)",
+    "info": "'passo a escrever' = I move on to writing. A useful pattern: 'passou a trabalhar aqui' = he started working here."
+  },
+  "passar-palavra#phrase": {
+    "key": "passar-palavra#phrase",
+    "kind": "phrase",
+    "lemma": "passar palavra",
+    "gloss": "to pass the word (round)",
+    "info": "To pass a message or an order from one person to the next, so that everyone says the same. Speech: combinar (to agree beforehand), espalhar (to spread the word)."
+  },
+  "passar#go-beyond": {
+    "key": "passar#go-beyond",
+    "kind": "verb",
+    "lemma": "passar (passar de)",
+    "gloss": "to go beyond · to get past",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar de = to go beyond, get past: não passou do gesto = it went no further than the gesture. Já passou das dez = it's gone ten.",
+      "ex": [
+        ["Não passou de um susto.","It was nothing more than a scare."],
+        ["Já passa da meia-noite.","It's past midnight."]
+      ]
+    }
+  },
+  "passar#go-by": {
+    "key": "passar#go-by",
     "kind": "verb",
     "lemma": "passar",
-    "gloss": "I move on",
+    "gloss": "to go by · to pass",
     "verb": {
-      "form": "presente · eu. With 'a' + infinitive: to move on to doing something.",
+      "form": "Regular -ar verb.",
+      "use": "Passar = to go past, go by: vi-o passar = I saw him go by. Passar por = to go through, pass by: passo na sua casa (I'll stop by your place).",
+      "ex": [
+        ["Vi o ônibus passar.","I saw the bus go by."],
+        ["Passo aí mais tarde.","I'll drop by later."]
+      ]
+    }
+  },
+  "passar#go-over": {
+    "key": "passar#go-over",
+    "kind": "verb",
+    "lemma": "passar (passar a / para)",
+    "gloss": "to go over (into) · to cross (into)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar a / para + place = to go over into, to move across: passar para a sala ao lado (go into the next room). Passa pra cá! = come over here!",
+      "ex": [
+        ["Passa pra cá, tem lugar.","Come over here, there's room."],
+        ["Passamos para a outra sala.","We went through into the other room."]
+      ]
+    }
+  },
+  "passar#hand-on": {
+    "key": "passar#hand-on",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to pass (on) · to hand",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar = to hand, pass something to someone: passa o sal? (pass the salt?), passar a bola, passar um recado (pass on a message). Passar adiante = to pass on (news, a thing you don't need).",
+      "ex": [
+        ["Me passa o sal?","Can you pass me the salt?"],
+        ["Passa o recado pra ela.","Pass the message on to her."]
+      ]
+    }
+  },
+  "passar#happen": {
+    "key": "passar#happen",
+    "kind": "verb",
+    "lemma": "passar (passar-se)",
+    "gloss": "(passar-se) to happen · to take place",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar-se = to happen, take place: o que se passou? (what happened?). A história se passa no Rio = the story is set in Rio. In speech, for 'happen': acontecer.",
+      "ex": [
+        ["O que se passou aqui?","What happened here?"],
+        ["O filme se passa em Salvador.","The film is set in Salvador."]
+      ]
+    }
+  },
+  "passar#move-on": {
+    "key": "passar#move-on",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to move on (to)",
+    "verb": {
+      "form": "Regular -ar verb. With a + infinitive: to move on to doing something.",
       "use": "Passar a + infinitive = to move on to / to start doing (and keep doing). Passar on its own = to pass, to spend (time), to iron.",
       "ex": [
         ["Passo a escrever o livro.","I move on to writing the book."],
@@ -36,34 +442,1078 @@
       ]
     }
   },
-  "põem#put": {
-    "key": "põem#put",
+  "passar#run-hand": {
+    "key": "passar#run-hand",
+    "kind": "verb",
+    "lemma": "passar (passar a mão)",
+    "gloss": "(passar a mão por / em) to run your hand over · through",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar a mão por / em = to run your hand over or through, to stroke: passou a mão no cabelo dela. Passar a mão na cabeça de alguém = to let someone off lightly (Brazil).",
+      "ex": [
+        ["Ela passou a mão no meu cabelo.","She ran her hand through my hair."],
+        ["Não passa a mão na cabeça dele!","Don't let him off the hook!"]
+      ]
+    }
+  },
+  "passar#spend": {
+    "key": "passar#spend",
+    "kind": "verb",
+    "lemma": "passar",
+    "gloss": "to spend (time)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Passar + time = to spend it: passar uns dias = to spend a few days. Passar as férias = to spend the holidays.",
+      "ex": [
+        ["Passei uma semana na praia.","I spent a week at the beach."],
+        ["Vem passar o fim de semana aqui!","Come and spend the weekend here!"]
+      ]
+    }
+  },
+  "passarinho#little-bird": {
+    "key": "passarinho#little-bird",
+    "kind": "word",
+    "lemma": "passarinho",
+    "gloss": "little bird · songbird",
+    "info": "Pássaro + -inho. In Brazil the usual word for any small bird. Um passarinho me contou = a little bird told me."
+  },
+  "pássaro#bird": {
+    "key": "pássaro#bird",
+    "kind": "word",
+    "lemma": "pássaro",
+    "gloss": "bird"
+  },
+  "passeio#outing": {
+    "key": "passeio#outing",
+    "kind": "word",
+    "lemma": "passeio",
+    "gloss": "outing · trip · walk",
+    "info": "An outing, a trip, a stroll: dar um passeio = to go for a walk or a drive. In Portugal also the pavement."
+  },
+  "passo#step": {
+    "key": "passo#step",
+    "kind": "word",
+    "lemma": "passo",
+    "gloss": "step · pace · walk",
+    "info": "O passo = a step, the way someone walks. Passo a passo = step by step."
+  },
+  "patena#paten": {
+    "key": "patena#paten",
+    "kind": "word",
+    "lemma": "patena",
+    "gloss": "paten (the plate for the host at mass)",
+    "info": "The small gold plate that holds the host at mass, used with the chalice (cálice)."
+  },
+  "pau#wood": {
+    "key": "pau#wood",
+    "kind": "word",
+    "lemma": "pau",
+    "gloss": "wood · stick",
+    "info": "A piece of wood, a stick. Pau-brasil = brazilwood, the tree the country is named after. In slang 'pau' is vulgar."
+  },
+  "paulista#from-sao-paulo": {
+    "key": "paulista#from-sao-paulo",
+    "kind": "word",
+    "lemma": "paulista",
+    "gloss": "from São Paulo (state)",
+    "info": "From the state of São Paulo. Someone from the city is paulistano."
+  },
+  "pé#foot": {
+    "key": "pé#foot",
+    "kind": "word",
+    "lemma": "pé",
+    "gloss": "foot",
+    "info": "Foot. A pé = on foot. De pé / em pé = standing. Ao pé de = at the foot of, next to."
+  },
+  "pé#plant": {
+    "key": "pé#plant",
+    "kind": "word",
+    "lemma": "pé (pé de)",
+    "gloss": "(pé de …) a plant · a tree",
+    "info": "In Brazil, pé de + a plant or fruit = a single plant or tree of that kind: pé de manga (a mango tree), pé de alface (a head of lettuce). Very common."
+  },
+  "peça#piece": {
+    "key": "peça#piece",
+    "kind": "word",
+    "lemma": "peça",
+    "gloss": "piece · play",
+    "info": "A piece (of music, of a machine); a play (peça de teatro); a room (in Portugal). Pregar uma peça = to play a trick."
+  },
+  "pecado#sin": {
+    "key": "pecado#sin",
+    "kind": "word",
+    "lemma": "pecado",
+    "gloss": "sin",
+    "info": "Pecado mortal = mortal sin. In speech: que pecado! = what a shame!"
+  },
+  "pedido#request": {
+    "key": "pedido#request",
+    "kind": "word",
+    "lemma": "pedido",
+    "gloss": "request · order",
+    "info": "A request; in a shop or restaurant, an order: fazer o pedido. Pedido de casamento = a marriage proposal. From pedir."
+  },
+  "pedir#ask": {
+    "key": "pedir#ask",
+    "kind": "verb",
+    "lemma": "pedir",
+    "gloss": "to ask (for) · to order",
+    "verb": {
+      "form": "Irregular in the eu form: peço, pede, pedimos, pedem.",
+      "use": "Pedir = to ask for (something), to request, to order (food). Perguntar = to ask (a question). Pedir para + infinitive = to ask to.",
+      "ex": [
+        ["Pedi uma pizza.","I ordered a pizza."],
+        ["Ele pediu ajuda.","He asked for help."],
+        ["Ela pediu para sair.","She asked to leave."]
+      ]
+    }
+  },
+  "pedra#stone": {
+    "key": "pedra#stone",
+    "kind": "word",
+    "lemma": "pedra",
+    "gloss": "stone · rock",
+    "info": "A stone. Pedra no sapato = a nuisance (stone in your shoe)."
+  },
+  "pedro-de-albuquerque-santiago#phrase": {
+    "key": "pedro-de-albuquerque-santiago#phrase",
+    "kind": "phrase",
+    "lemma": "Pedro de Albuquerque Santiago",
+    "gloss": "Pedro de Albuquerque Santiago (the narrator's father)",
+    "info": "The narrator's father, who died when the narrator was a small child."
+  },
+  "pegar-de-namoro#phrase": {
+    "key": "pegar-de-namoro#phrase",
+    "kind": "phrase",
+    "lemma": "pegar de namoro",
+    "gloss": "to start courting",
+    "info": "Namoro = courtship, going out together. Pegar de = to take up.",
+    "note": "Today: 'começar a namorar'. Namorar (to go out with) and namorado / namorada (boyfriend / girlfriend) are everyday."
+  },
+  "pegar#appeal-to": {
+    "key": "pegar#appeal-to",
+    "kind": "verb",
+    "lemma": "pegar (pegar-se com)",
+    "gloss": "(pegar-se com) to appeal to · to turn to (God, a saint)",
+    "note": "Old. Today: 'apegar-se a Deus', 'pedir a Deus' or 'fazer uma promessa'.",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (peguei).",
+      "use": "Pegar-se com Deus / com um santo = to turn to God or a saint for protection, to plead for help. Old; today Brazilians say apegar-se a Deus (to cling to God), pedir a Deus, or fazer uma promessa a um santo.",
+      "ex": [
+        ["Pegou-se com Santo Antônio para achar marido.","She turned to St Anthony to find a husband. (old)"],
+        ["Ela se apegou a Deus na doença.","She clung to God during the illness. (today)"]
+      ]
+    },
+    "modern": {
+      "line": "…minha mãe se apegou a Deus pra que o segundo filho sobrevivesse, e fez uma promessa…",
+      "how": "Apegar-se a = to cling to, to hold on to (a person, a faith, an object). Pedir a Deus que + subjunctive = to ask God that… Fazer uma promessa (a um santo) = to make a vow, promise something in return for a favour.",
+      "ex": [
+        ["Me apeguei à minha fé.","I held on to my faith."],
+        ["Peço a Deus que dê tudo certo.","I pray to God it all works out."],
+        ["Fiz uma promessa a Nossa Senhora.","I made a vow to Our Lady."]
+      ],
+      "left": "Pegar-se com is gone from speech. Pegar-se a (to stick to, to cling) survives in writing, and apegar-se (to get attached) is everyday: não se apegue! = don't get attached!"
+    }
+  },
+  "pegar#catch-on": {
+    "key": "pegar#catch-on",
+    "kind": "verb",
+    "lemma": "pegar",
+    "gloss": "to catch on · to stick",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (pegou, peguei).",
+      "use": "Of a name, a fashion or an idea: pegar = to catch on, to stick. A moda pegou = the fashion caught on. Also of plants (to take root) and engines (to start): o carro não pegou.",
+      "ex": [
+        ["O apelido pegou.","The nickname stuck."],
+        ["O carro não pegou.","The car wouldn't start."]
+      ]
+    }
+  },
+  "pegar#stick": {
+    "key": "pegar#stick",
+    "kind": "verb",
+    "lemma": "pegar (pegado a)",
+    "gloss": "(pegado a) attached to · right next to",
+    "verb": {
+      "form": "Regular -ar verb; participles pegado and, in speech, pego.",
+      "use": "Pegado a = joined on to, right next to: a casa pegada à nossa (the house right next to ours). In speech: colado em, grudado em, do lado de.",
+      "ex": [
+        ["A casa dele é pegada à minha.","His house is right next to mine."],
+        ["A padaria fica colada no mercado.","The bakery is right next to the market. (everyday)"]
+      ]
+    }
+  },
+  "pegar#take-up": {
+    "key": "pegar#take-up",
+    "kind": "verb",
+    "lemma": "pegar",
+    "gloss": "to take (up) · to pick up · to catch",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (peguei).",
+      "use": "Pegar = to pick up, take, catch: pegar o ônibus (take the bus), pegar um resfriado (catch a cold). In 1899 you could say 'pegar de algo' (pegar da pena = take up the pen); today simply 'pegar a caneta'.",
+      "ex": [
+        ["Pega a caneta!","Grab the pen!"],
+        ["Vou pegar o metrô.","I'll take the metro."],
+        ["Peguei um resfriado.","I caught a cold."]
+      ]
+    }
+  },
+  "peitar#bribe": {
+    "key": "peitar#bribe",
+    "kind": "verb",
+    "lemma": "peitar",
+    "gloss": "to bribe · to buy off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Peitar (old) = to bribe, buy someone's favour with gifts. In Brazilian slang today peitar means something quite different: to stand up to, face down: peitar o chefe.",
+      "ex": [
+        ["Ela peitou o chefe na reunião.","She stood up to the boss in the meeting. (today's slang)"],
+        ["Tentaram subornar o fiscal.","They tried to bribe the inspector. (today: subornar)"]
+      ]
+    },
+    "note": "Today 'to bribe' = 'subornar'; 'peitar' is slang for 'to stand up to'."
+  },
+  "peito#chest": {
+    "key": "peito#chest",
+    "kind": "word",
+    "lemma": "peito",
+    "gloss": "chest · breast",
+    "info": "The chest or breast. Ao peito = at the breast. De peito aberto = openly, wholeheartedly."
+  },
+  "pela-boca-fora#phrase": {
+    "key": "pela-boca-fora#phrase",
+    "kind": "phrase",
+    "lemma": "pela boca fora",
+    "gloss": "out through (my) mouth",
+    "info": "Por + a boca + fora = out of the mouth. 'O coração queria sair pela boca fora' = my heart wanted to leap out of my mouth, from fear or excitement.",
+    "note": "Today: 'o coração saindo pela boca'."
+  },
+  "pela#for-the": {
+    "key": "pela#for-the",
+    "kind": "common",
+    "lemma": "pela = por + a",
+    "gloss": "for the · by the · through the · out of",
+    "info": "Por + a joined. Pela veneração = out of veneration. Pela janela = through the window."
+  },
+  "pelas#through-the": {
+    "key": "pelas#through-the",
+    "kind": "common",
+    "lemma": "pelas",
+    "gloss": "through the · down the · by the (f. pl.)",
+    "info": "Por + as joined: pelas costas = down (her) back; also 'behind someone's back'. Also pelo, pela, pelos."
+  },
+  "pelo-que#phrase": {
+    "key": "pelo-que#phrase",
+    "kind": "phrase",
+    "lemma": "pelo que",
+    "gloss": "and so · for which reason",
+    "info": "Por + o que: for which reason, therefore. Formal. Pelo que eu sei = as far as I know (everyday)."
+  },
+  "pelo#for-the": {
+    "key": "pelo#for-the",
+    "kind": "common",
+    "lemma": "pelo = por + o",
+    "gloss": "for the · by the · through the · out of",
+    "info": "Por + o joined. Pelo afeto = out of affection. Pelo menos = at least."
+  },
+  "pelos#by-the": {
+    "key": "pelos#by-the",
+    "kind": "common",
+    "lemma": "pelos (= por + os)",
+    "gloss": "by the · for the · through the",
+    "info": "Por + os. After a passive verb it means 'by': contestado pelos satanistas = disputed by the Satanists. Also pelo, pela, pelas."
+  },
+  "pena#pen": {
+    "key": "pena#pen",
+    "kind": "word",
+    "lemma": "pena",
+    "gloss": "pen · quill · feather",
+    "info": "A quill pen, from 'pena' = feather. Pena also means pity (que pena! = what a pity) and penalty."
+  },
+  "pendente#hanging": {
+    "key": "pendente#hanging",
+    "kind": "word",
+    "lemma": "pendente",
+    "gloss": "hanging · (also) pending",
+    "info": "Hanging from something; also unfinished, pending: uma questão pendente."
+  },
+  "pendurar#hang": {
+    "key": "pendurar#hang",
+    "kind": "verb",
+    "lemma": "pendurar",
+    "gloss": "to hang (up)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pendurar = to hang something up. Slang: pendurar a conta = to run up a tab.",
+      "ex": [
+        ["Pendura o casaco aí.","Hang your coat there."],
+        ["Pendurei o quadro na sala.","I hung the picture in the living room."]
+      ]
+    }
+  },
+  "pensamento#thought": {
+    "key": "pensamento#thought",
+    "kind": "word",
+    "lemma": "pensamento",
+    "gloss": "thought · thinking · intention",
+    "info": "A thought; someone's mind or intention."
+  },
+  "pensar-em#think-of": {
+    "key": "pensar-em#think-of",
+    "kind": "common",
+    "lemma": "pensar em",
+    "gloss": "to think of · to think about",
+    "info": "Pensar em + noun or infinitive: pensei em fazer = I thought of doing. Penso em você = I think of you."
+  },
+  "pensar#think": {
+    "key": "pensar#think",
+    "kind": "verb",
+    "lemma": "pensar",
+    "gloss": "to think",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pensar = to think. Pensar em = to think of / about. Pensar que = to think that (in speech 'achar que'). Bem pensado = all things considered.",
+      "ex": [
+        ["Penso em você.","I think of you."],
+        ["Pensei em viajar.","I thought about travelling."]
+      ]
+    }
+  },
+  "pente#comb": {
+    "key": "pente#comb",
+    "kind": "word",
+    "lemma": "pente",
+    "gloss": "comb",
+    "info": "A comb. The verb is pentear (to comb); penteado = hairstyle."
+  },
+  "pequenino#tiny": {
+    "key": "pequenino#tiny",
+    "kind": "word",
+    "lemma": "pequenino",
+    "gloss": "tiny · very little · (as a noun) little one",
+    "info": "Pequeno + -ino: very small, fondly. Desde pequenino = since I was very little. Speech today: pequenininho, desde pequeno."
+  },
+  "pequeno#kid": {
+    "key": "pequeno#kid",
+    "kind": "word",
+    "lemma": "pequeno / pequena (noun)",
+    "gloss": "the boy · the girl · the kid",
+    "info": "As a noun: o pequeno = the boy, a pequena = the girl, os pequenos = the children.",
+    "note": "Today 'o menino / a menina' or 'a criança'. 'Pequeno' as a noun survives in Portugal and in 'os pequenos' (the little ones)."
+  },
+  "pequeno#small": {
+    "key": "pequeno#small",
+    "kind": "common",
+    "lemma": "pequeno",
+    "gloss": "small · little",
+    "info": "'Com pequeno esforço' = with little effort."
+  },
+  "perda#loss": {
+    "key": "perda#loss",
+    "kind": "word",
+    "lemma": "perda",
+    "gloss": "loss",
+    "info": "From perder (to lose). Perda de tempo = a waste of time."
+  },
+  "perdão#sorry": {
+    "key": "perdão#sorry",
+    "kind": "word",
+    "lemma": "perdão",
+    "gloss": "sorry · pardon · forgiveness",
+    "info": "Perdão! = Sorry! / Excuse me! Pedir perdão = to ask forgiveness."
+  },
+  "perder#lose": {
+    "key": "perder#lose",
+    "kind": "verb",
+    "lemma": "perder",
+    "gloss": "to lose",
+    "verb": {
+      "form": "Irregular in the eu form: perco, perde, perdemos, perdem; subjunctive perca.",
+      "use": "Perder = to lose (things, people, games) and to miss (perder o ônibus, miss the bus). Perder a ideia de = to give up the idea of.",
+      "ex": [
+        ["Perdi a chave.","I lost the key."],
+        ["Corre, senão você perde o trem!","Run, or you'll miss the train!"]
+      ]
+    }
+  },
+  "perder#miss": {
+    "key": "perder#miss",
+    "kind": "verb",
+    "lemma": "perder",
+    "gloss": "to miss (an event, a bus)",
+    "verb": {
+      "form": "Irregular in the eu form: perco (presente), perca (subjunctive); otherwise regular -er.",
+      "use": "Perder = to lose, and also to miss something you could have seen or caught: perder o ônibus (miss the bus), não perder um jogo (never miss a game). Perder a hora = to oversleep.",
+      "ex": [
+        ["Perdi o ônibus.","I missed the bus."],
+        ["Ele não perde um jogo do Flamengo.","He never misses a Flamengo game."],
+        ["Perdi a hora hoje.","I overslept today."]
+      ]
+    }
+  },
+  "perdido#lost": {
+    "key": "perdido#lost",
+    "kind": "word",
+    "lemma": "perdido",
+    "gloss": "lost",
+    "info": "The past participle of perder (to lose) used as an adjective. Alma perdida = lost soul. Estou perdido = I'm lost."
+  },
+  "perdoar#forgive": {
+    "key": "perdoar#forgive",
+    "kind": "verb",
+    "lemma": "perdoar",
+    "gloss": "to forgive",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perdoar = to forgive: perdoar alguém, perdoar algo a alguém. Me perdoa? = will you forgive me? Perdão! = sorry! / pardon?",
+      "ex": [
+        ["Você me perdoa?","Do you forgive me?"],
+        ["Perdoei tudo a ele.","I forgave him everything."]
+      ]
+    }
+  },
+  "perfeição#perfection": {
+    "key": "perfeição#perfection",
+    "kind": "word",
+    "lemma": "perfeição",
+    "gloss": "perfection",
+    "info": "Perfection. À perfeição = perfectly. Plural perfeições."
+  },
+  "perfil#profile": {
+    "key": "perfil#profile",
+    "kind": "word",
+    "lemma": "perfil",
+    "gloss": "profile",
+    "info": "A face seen from the side; also a social-media profile: o meu perfil no Instagram. Plural perfis."
+  },
+  "pergunta#question": {
+    "key": "pergunta#question",
+    "kind": "word",
+    "lemma": "pergunta",
+    "gloss": "question",
+    "info": "Fazer uma pergunta = to ask a question."
+  },
+  "perguntar#ask": {
+    "key": "perguntar#ask",
+    "kind": "verb",
+    "lemma": "perguntar",
+    "gloss": "to ask (a question)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perguntar = to ask a question: perguntar a alguém. Pedir = to ask for something. Posso perguntar uma coisa? = Can I ask you something?",
+      "ex": [
+        ["Posso te perguntar uma coisa?","Can I ask you something?"],
+        ["Ele perguntou o seu nome.","He asked your name."]
+      ]
+    }
+  },
+  "perícia#skill": {
+    "key": "perícia#skill",
+    "kind": "word",
+    "lemma": "perícia",
+    "gloss": "skill · expertise",
+    "info": "Great skill. Today also an expert examination (perícia médica, perícia policial)."
+  },
+  "perigo#danger": {
+    "key": "perigo#danger",
+    "kind": "word",
+    "lemma": "perigo",
+    "gloss": "danger",
+    "info": "Danger, risk: correr perigo = to be in danger. Perigoso = dangerous."
+  },
+  "permitir#allow": {
+    "key": "permitir#allow",
+    "kind": "verb",
+    "lemma": "permitir",
+    "gloss": "to allow · to let",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Permitir = to allow. Permitir a alguém + infinitive: não lhe permitia aceitar = didn't allow him to accept. Everyday: deixar.",
+      "ex": [
+        ["Não é permitido fumar.","Smoking is not allowed."],
+        ["Meus pais não me deixam sair.","My parents don't let me go out (everyday)."]
+      ]
+    }
+  },
+  "perna#leg": {
+    "key": "perna#leg",
+    "kind": "word",
+    "lemma": "perna",
+    "gloss": "leg",
+    "info": "Pernas bambas = weak, wobbly legs. Bater perna = to walk around a lot (Brazil, informal)."
+  },
+  "perpassar#glide-past": {
+    "key": "perpassar#glide-past",
+    "kind": "verb",
+    "lemma": "perpassar",
+    "gloss": "to glide past · to pass by",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Perpassar = to pass lightly by, to run through. Literary: um arrepio perpassou o corpo (a shiver ran through the body).",
+      "ex": [
+        ["As sombras perpassavam.","The shadows glided past."],
+        ["Um medo perpassou a sala.","A fear ran through the room."]
+      ]
+    }
+  },
+  "perpétuo#perpetual": {
+    "key": "perpétuo#perpetual",
+    "kind": "word",
+    "lemma": "perpétuo",
+    "gloss": "perpetual · in perpetuity",
+    "info": "Lasting for ever. Uma sepultura perpétua = a grave bought for ever, not rented for a few years. Prisão perpétua = life imprisonment."
+  },
+  "persistir#persist": {
+    "key": "persistir#persist",
+    "kind": "verb",
+    "lemma": "persistir",
+    "gloss": "to persist · to keep on",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Persistir em = to persist in, keep to: persiste na ideia = you're still set on the idea. In speech: 'insistir em', 'continuar com'.",
+      "ex": [
+        ["Ela persistiu até conseguir.","She kept at it until she managed."],
+        ["Você ainda insiste nessa ideia?","Are you still set on that idea?"]
+      ]
+    }
+  },
+  "personagem#character": {
+    "key": "personagem#character",
+    "kind": "word",
+    "lemma": "personagem",
+    "gloss": "character · figure"
+  },
+  "persuasão#conviction": {
+    "key": "persuasão#conviction",
+    "kind": "word",
+    "lemma": "persuasão",
+    "gloss": "conviction · persuasion",
+    "info": "Being persuaded, or the act of persuading. Sorrir de persuasão = to smile because you are convinced (here, by the praise)."
+  },
+  "perto#near": {
+    "key": "perto#near",
+    "kind": "common",
+    "lemma": "perto",
+    "gloss": "near · close",
+    "info": "Perto de = near: perto do júri (near the court), perto de casa (near home). Aqui perto = near here."
+  },
+  "pesado#heavy": {
+    "key": "pesado#heavy",
+    "kind": "word",
+    "lemma": "pesado",
+    "gloss": "heavy",
+    "info": "Heavy. In slang: hard, intense: o clima ficou pesado (the atmosphere got heavy)."
+  },
+  "pescoço#neck": {
+    "key": "pescoço#neck",
+    "kind": "word",
+    "lemma": "pescoço",
+    "gloss": "neck"
+  },
+  "peso#weight": {
+    "key": "peso#weight",
+    "kind": "word",
+    "lemma": "peso",
+    "gloss": "weight",
+    "info": "Ao peso de = under the weight of. Peso na consciência = a guilty conscience."
+  },
+  "pessoa#person": {
+    "key": "pessoa#person",
+    "kind": "word",
+    "lemma": "pessoa",
+    "gloss": "person",
+    "info": "Pessoas = people. Also 'toda a pessoa' = his whole person, all of him."
+  },
+  "petrópolis#petropolis": {
+    "key": "petrópolis#petropolis",
+    "kind": "name",
+    "lemma": "Petrópolis",
+    "gloss": "Petrópolis",
+    "info": "A mountain town near Rio, the emperor's summer residence. Rich families spent the hot months there."
+  },
+  "picar#sting": {
+    "key": "picar#sting",
+    "kind": "verb",
+    "lemma": "picar",
+    "gloss": "to sting · to prick · to chop",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (piquei).",
+      "use": "Picar = to sting, bite (insects): o mosquito me picou. Also to chop: picar cebola. Figuratively: to sting someone's pride. Picar a mula = to clear off (slang).",
+      "ex": [
+        ["Uma abelha me picou.","A bee stung me."],
+        ["Pica a cebola bem miudinho.","Chop the onion very finely."]
+      ]
+    }
+  },
+  "pilhéria#joke": {
+    "key": "pilhéria#joke",
+    "kind": "word",
+    "lemma": "pilhéria",
+    "gloss": "joke · witticism",
+    "info": "A witty or teasing remark.",
+    "note": "Old-fashioned today. Brazilians say 'piada' (joke) or 'brincadeira'."
+  },
+  "pintar#paint": {
+    "key": "pintar#paint",
+    "kind": "verb",
+    "lemma": "pintar",
+    "gloss": "to paint",
+    "verb": {
+      "form": "Regular -ar verb; participle pintado.",
+      "use": "Pintar = to paint, to dye (pintar o cabelo). In Brazilian slang 'pintar' also means 'to turn up': pintou uma ideia (an idea popped up).",
+      "ex": [
+        ["Pintei a parede de azul.","I painted the wall blue."],
+        ["Ela pinta o cabelo.","She dyes her hair."]
+      ]
+    }
+  },
+  "pintor#painter": {
+    "key": "pintor#painter",
+    "kind": "word",
+    "lemma": "pintor",
+    "gloss": "painter"
+  },
+  "pintura#paint": {
+    "key": "pintura#paint",
+    "kind": "word",
+    "lemma": "pintura",
+    "gloss": "paint · dye · (also) painting",
+    "info": "Pintura is also the stuff you paint with, here hair dye: 'a pintura que se põe na barba'."
+  },
+  "pintura#painting": {
+    "key": "pintura#painting",
+    "kind": "word",
+    "lemma": "pintura",
+    "gloss": "painting"
+  },
+  "pior#worse": {
+    "key": "pior#worse",
+    "kind": "word",
+    "lemma": "pior",
+    "gloss": "worse · worst",
+    "info": "The irregular comparative of mau / ruim (bad). O pior = the worst."
+  },
+  "pisar#tread": {
+    "key": "pisar#tread",
+    "kind": "verb",
+    "lemma": "pisar",
+    "gloss": "to tread · to step on",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pisar = to step, tread (on): não pise na grama (keep off the grass). Pisar na bola = to mess up (Brazil, informal: 'step on the ball').",
+      "ex": [
+        ["Desculpa, pisei no seu pé.","Sorry, I stepped on your foot."],
+        ["Ele pisou na bola de novo.","He messed up again."]
+      ]
+    }
+  },
+  "plagiário#plagiarist": {
+    "key": "plagiário#plagiarist",
+    "kind": "word",
+    "lemma": "plagiário",
+    "gloss": "plagiarist",
+    "info": "Someone who copies another's work as their own. Plágio = plagiarism."
+  },
+  "planeta#planet": {
+    "key": "planeta#planet",
+    "kind": "word",
+    "lemma": "planeta",
+    "gloss": "planet",
+    "info": "Masculine despite the -a: o planeta."
+  },
+  "plano#plan": {
+    "key": "plano#plan",
+    "kind": "word",
+    "lemma": "plano",
+    "gloss": "plan · scheme",
+    "info": "A plan: fazer planos. Plano de saúde = health plan (private health insurance in Brazil). As an adjective: flat."
+  },
+  "pobre#poor": {
+    "key": "pobre#poor",
+    "kind": "word",
+    "lemma": "pobre",
+    "gloss": "poor · a poor person",
+    "info": "O pobre = the poor man. Before a noun: pobre homem = poor (unfortunate) man."
+  },
+  "poço#well": {
+    "key": "poço#well",
+    "kind": "word",
+    "lemma": "poço",
+    "gloss": "well"
+  },
+  "pode-ser-que#phrase": {
+    "key": "pode-ser-que#phrase",
+    "kind": "phrase",
+    "lemma": "pode ser que",
+    "gloss": "it may be that · maybe",
+    "info": "Pode ser que + subjunctive: pode ser que chova = it might rain. Pode ser! alone = maybe! / sure, why not."
+  },
+  "pode-ser#phrase": {
+    "key": "pode-ser#phrase",
+    "kind": "phrase",
+    "lemma": "pode ser",
+    "gloss": "maybe · that may be · sure",
+    "info": "Pode ser = maybe, it could be. As a reply to an offer it means 'sure, why not': 'Um café?' 'Pode ser.'"
+  },
+  "poder#can": {
+    "key": "poder#can",
+    "kind": "verb",
+    "lemma": "poder",
+    "gloss": "can · to be able · may",
+    "verb": {
+      "form": "Irregular: posso, pode, podemos, podem; past pude, pôde; imperfect podia; conditional poderia.",
+      "use": "Poder + infinitive = can, may. Poderia = could, would be able (polite: você poderia…?). Pode ser = maybe, it could be. Pôde (past) keeps its accent to tell it from pode (present).",
+      "ex": [
+        ["Você pode me ajudar?","Can you help me?"],
+        ["Poderia abrir a janela?","Could you open the window?"],
+        ["Pode ser que chova.","It might rain."]
+      ]
+    }
+  },
+  "poeta#poet": {
+    "key": "poeta#poet",
+    "kind": "word",
+    "lemma": "poeta",
+    "gloss": "poet"
+  },
+  "pois#well": {
+    "key": "pois#well",
+    "kind": "common",
+    "lemma": "pois",
+    "gloss": "well · so · then",
+    "info": "At the start of a sentence 'pois' opens a remark, often with surprise or emphasis: Pois, senhor… = Well, sir… It can also mean 'because' or 'since'.",
+    "note": "Still used in 'pois é' (that's right, yeah), very common in Brazil."
+  },
+  "política#politics": {
+    "key": "política#politics",
+    "kind": "word",
+    "lemma": "política",
+    "gloss": "politics · policy"
+  },
+  "político#political": {
+    "key": "político#political",
+    "kind": "word",
+    "lemma": "político",
+    "gloss": "political · politician"
+  },
+  "polo#pole": {
+    "key": "polo#pole",
+    "kind": "word",
+    "lemma": "polo",
+    "gloss": "pole (North / South)",
+    "info": "Written pólo in the book.",
+    "note": "Spelled 'polo' since 2009 (the accent was dropped)."
+  },
+  "ponta#end": {
+    "key": "ponta#end",
+    "kind": "word",
+    "lemma": "ponta",
+    "gloss": "end · tip · point",
+    "info": "'Atar as duas pontas' = tie the two ends together, like the two ends of a rope. Ponta also = tip (a ponta do dedo, fingertip)."
+  },
+  "ponte#bridge": {
+    "key": "ponte#bridge",
+    "kind": "word",
+    "lemma": "ponte",
+    "gloss": "bridge",
+    "info": "A bridge. Ponte aérea = the Rio–São Paulo air shuttle. Fazer ponte = to take the day off between a holiday and the weekend (also 'enforcar')."
+  },
+  "ponto#point": {
+    "key": "ponto#point",
+    "kind": "word",
+    "lemma": "ponto",
+    "gloss": "point · full stop · stop",
+    "info": "A point (in an argument); a full stop; a bus stop (ponto de ônibus); a stitch."
+  },
+  "ponto#stitch": {
+    "key": "ponto#stitch",
+    "kind": "word",
+    "lemma": "ponto",
+    "gloss": "stitch",
+    "info": "A stitch in sewing; also a stitch in a wound: levar pontos = to have stitches. Dar uns pontos = to put in a few stitches."
+  },
+  "pontualmente#punctually": {
+    "key": "pontualmente#punctually",
+    "kind": "word",
+    "lemma": "pontualmente",
+    "gloss": "punctually · on time",
+    "info": "On time, without delay."
+  },
+  "por-baixo#phrase": {
+    "key": "por-baixo#phrase",
+    "kind": "phrase",
+    "lemma": "por baixo",
+    "gloss": "underneath"
+  },
+  "por-causa-de#phrase": {
+    "key": "por-causa-de#phrase",
+    "kind": "phrase",
+    "lemma": "por causa de",
+    "gloss": "because of",
+    "info": "Because of: por causa da chuva (because of the rain). Por causa disso = because of that. Very common."
+  },
+  "por-cima-de#phrase": {
+    "key": "por-cima-de#phrase",
+    "kind": "phrase",
+    "lemma": "por cima de",
+    "gloss": "above · over",
+    "info": "Por cima da cama = above the bed. Today also 'em cima de' (on top of)."
+  },
+  "por-dentro#phrase": {
+    "key": "por-dentro#phrase",
+    "kind": "phrase",
+    "lemma": "por dentro",
+    "gloss": "inside · on the inside",
+    "info": "Por dentro = on the inside. Estar por dentro = to be in the know (slang)."
+  },
+  "por-exemplo#phrase": {
+    "key": "por-exemplo#phrase",
+    "kind": "phrase",
+    "lemma": "por exemplo",
+    "gloss": "for example",
+    "info": "For example; written p. ex."
+  },
+  "por-força#phrase": {
+    "key": "por-força#phrase",
+    "kind": "phrase",
+    "lemma": "por força",
+    "gloss": "necessarily · inevitably · by force",
+    "info": "Of necessity, inevitably: devia feri-los por força = it was bound to hurt them. Also 'by force'. Speech: com certeza, na marra (by force)."
+  },
+  "por-gosto#phrase": {
+    "key": "por-gosto#phrase",
+    "kind": "phrase",
+    "lemma": "por gosto",
+    "gloss": "for pleasure · because you like it",
+    "info": "Por gosto = for the pleasure of it, by choice: não é por gosto (it's not because I want to)."
+  },
+  "por-graça#phrase": {
+    "key": "por-graça#phrase",
+    "kind": "phrase",
+    "lemma": "por graça",
+    "gloss": "for fun · as a joke",
+    "note": "Today: 'de brincadeira' or 'pra zoar' (slang)."
+  },
+  "por-mais-que#phrase": {
+    "key": "por-mais-que#phrase",
+    "kind": "phrase",
+    "lemma": "por mais (…) que",
+    "gloss": "however (much) · no matter how",
+    "info": "Por mais que + subjunctive = however much, no matter how: por mais que eu tente (however hard I try). With an adjective in the middle: por mais modesto que seja (however modest he may be). Always followed by the subjunctive.",
+    "note": "Still everyday Brazilian: por mais que eu queira…"
+  },
+  "por-mal#phrase": {
+    "key": "por-mal#phrase",
+    "kind": "phrase",
+    "lemma": "por mal",
+    "gloss": "out of unkindness · to hurt",
+    "info": "With bad intent. Não foi por mal = I didn't mean any harm, very common in Brazilian speech."
+  },
+  "por-meio-de#phrase": {
+    "key": "por-meio-de#phrase",
+    "kind": "phrase",
+    "lemma": "por meio de",
+    "gloss": "by means of · through",
+    "info": "Meio = means, way. Por meio de = by means of: paguei por meio de transferência (I paid by bank transfer)."
+  },
+  "por#for": {
+    "key": "por#for",
+    "kind": "common",
+    "lemma": "por",
+    "gloss": "for · because of · by · through",
+    "info": "Por has many uses: por isso (so, that's why), por graça (for fun), por ironia (out of irony), começar por (to begin with). Por + o / a joins up: pelo, pela."
+  },
+  "pôr#put": {
+    "key": "pôr#put",
     "kind": "verb",
     "lemma": "pôr",
-    "gloss": "(they) put",
+    "gloss": "to put",
     "verb": {
-      "form": "presente · eles/elas. Pôr is irregular: ponho, põe, pomos, põem.",
+      "form": "Irregular: ponho, põe, pomos, põem; past pus, pôs.",
       "use": "Pôr is very irregular, and its forms look unlike the infinitive, so you see pôr itself less than its forms: põe (puts), pôs (put, past), punha (used to put), pusesse (if… put), and puser: future subjunctive, used after se / quando / assim que for something that may happen ('se eu puser' = if I put). Brazilians often say 'colocar' instead of pôr in speech.",
       "ex": [
         ["Onde você pôs a chave?","Where did you put the key?"],
-        [
-          "Se você puser sal demais, estraga.",
-          "If you put in too much salt, it'll be ruined. (puser: future subjunctive after 'se')"
-        ],
+        ["Se você puser sal demais, estraga.","If you put in too much salt, it'll be ruined. (puser: future subjunctive after 'se')"],
         ["Ela põe a mesa todo dia.","She sets the table every day."]
       ]
     }
   },
-  "própria#own": {
-    "key": "própria#own",
-    "kind": "word",
-    "lemma": "próprio",
-    "gloss": "(my) own",
-    "info": "'é própria' = it is my own (I own it, not rented).",
-    "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  "porém#however": {
+    "key": "porém#however",
+    "kind": "common",
+    "lemma": "porém",
+    "gloss": "however · though",
+    "note": "Still used, but mainly in writing; in speech 'mas'."
   },
-  "particular#personal": {"key":"particular#personal","kind":"word","lemma":"particular","gloss":"personal · private · peculiar"},
-  "pintor#painter": {"key":"pintor#painter","kind":"word","lemma":"pintor","gloss":"painter"},
+  "porque#because": {
+    "key": "porque#because",
+    "kind": "common",
+    "lemma": "porque",
+    "gloss": "because"
+  },
+  "porta-dos-fundos#phrase": {
+    "key": "porta-dos-fundos#phrase",
+    "kind": "phrase",
+    "lemma": "porta dos fundos",
+    "gloss": "back door",
+    "info": "Os fundos = the back part of a house or plot. Porta dos fundos = the back door; sair pelos fundos = to leave by the back way."
+  },
+  "porta#door": {
+    "key": "porta#door",
+    "kind": "word",
+    "lemma": "porta",
+    "gloss": "door"
+  },
+  "possível#possible": {
+    "key": "possível#possible",
+    "kind": "word",
+    "lemma": "possível",
+    "gloss": "possible",
+    "info": "O mais rápido possível = as fast as possible. Plural possíveis."
+  },
+  "posto-que#phrase": {
+    "key": "posto-que#phrase",
+    "kind": "phrase",
+    "lemma": "posto que",
+    "gloss": "though · although",
+    "info": "In 1899 and in good writing, posto que = although.",
+    "note": "Today: 'embora'. Many Brazilians, especially in legal writing, now use 'posto que' for 'because'; traditional grammars call that a mistake."
+  },
+  "posto#although": {
+    "key": "posto#although",
+    "kind": "word",
+    "lemma": "posto (= posto que)",
+    "gloss": "although",
+    "info": "Posto + subjunctive = although: posto seja bonita = although it may be pretty. Literary.",
+    "modern": {
+      "line": "…e, embora seja bonita em alguns lugares…",
+      "how": "Embora + subjunctive = although: embora chova. In speech also 'mesmo que' or simply 'mas'.",
+      "ex": [
+        ["Embora esteja cansada, vou sair.","Although I'm tired, I'm going out."],
+        ["Mesmo que chova, a gente vai.","Even if it rains, we're going."]
+      ],
+      "left": "Posto que survives in formal writing, where dictionaries give it two senses: 'although' and 'since, because'."
+    }
+  },
+  "póstumo#posthumous": {
+    "key": "póstumo#posthumous",
+    "kind": "word",
+    "lemma": "póstumo",
+    "gloss": "posthumous · after the end",
+    "info": "Coming after death: um livro póstumo. Figuratively, lasting after something is over. (Machado de Assis (the author) also wrote Memórias Póstumas de Brás Cubas, 1881.)"
+  },
+  "pouco-a-pouco#phrase": {
+    "key": "pouco-a-pouco#phrase",
+    "kind": "phrase",
+    "lemma": "pouco a pouco",
+    "gloss": "little by little · gradually",
+    "info": "Still common. Also 'aos poucos': aos poucos fui entendendo."
+  },
+  "pouco#little": {
+    "key": "pouco#little",
+    "kind": "common",
+    "lemma": "pouco",
+    "gloss": "little · not much · seldom",
+    "info": "Pouco = little, not much. Pouco apareço = I seldom go out. Um pouco = a bit (note the difference: pouco is 'little', um pouco is 'a little')."
+  },
+  "poupar#spare": {
+    "key": "poupar#spare",
+    "kind": "verb",
+    "lemma": "poupar",
+    "gloss": "to spare · to save",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Poupar = to spare (someone something), to save (money, energy): poupar dinheiro. Poupe-me! = spare me! Poupança = a savings account.",
+      "ex": [
+        ["Me poupe dos detalhes!","Spare me the details!"],
+        ["Estou poupando pra viajar.","I'm saving up to travel."]
+      ]
+    }
+  },
+  "pousar#rest": {
+    "key": "pousar#rest",
+    "kind": "verb",
+    "lemma": "pousar",
+    "gloss": "to set down · to rest · (birds, planes) to land",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pousar = to put down gently, to rest something on: pousou a mão no meu ombro. Birds and planes pousam (land). Also, informally, to stay the night: pousar na casa de alguém.",
+      "ex": [
+        ["O avião pousou às dez.","The plane landed at ten."],
+        ["Pousou o copo na mesa.","He set the glass down on the table."]
+      ]
+    }
+  },
+  "praia#beach": {
+    "key": "praia#beach",
+    "kind": "word",
+    "lemma": "praia",
+    "gloss": "beach · shore",
+    "info": "A beach, the shore. Ir à praia = to go to the beach. Não é a minha praia = it's not my thing."
+  },
+  "prática#practice": {
+    "key": "prática#practice",
+    "kind": "word",
+    "lemma": "prática",
+    "gloss": "practice",
+    "info": "Practice, as opposed to theory: na prática = in practice. Also a habit, or training (falta prática)."
+  },
+  "prazer#pleasure": {
+    "key": "prazer#pleasure",
+    "kind": "word",
+    "lemma": "prazer",
+    "gloss": "pleasure",
+    "info": "Muito prazer! = pleased to meet you. Com prazer = with pleasure. Plural prazeres."
+  },
+  "prazo#term": {
+    "key": "prazo#term",
+    "kind": "word",
+    "lemma": "prazo",
+    "gloss": "term · time allowed · deadline",
+    "info": "The time given to do or pay something: um prazo de um mês = a month's time. Today very often 'deadline': o prazo acaba amanhã. A prazo = on credit, in instalments."
+  },
+  "precedência#precedence": {
+    "key": "precedência#precedence",
+    "kind": "word",
+    "lemma": "precedência",
+    "gloss": "precedence · priority",
+    "info": "The right to come first."
+  },
+  "precipitar#rush": {
+    "key": "precipitar#rush",
+    "kind": "verb",
+    "lemma": "precipitar",
+    "gloss": "to rush · to hurry",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Precipitar = to hurry something on, make it happen too soon. Precipitar-se = to act hastily: não se precipite! (don't jump the gun!). Common in that sense: foi precipitado = it was rash.",
+      "ex": [
+        ["Não vamos precipitar as coisas.","Let's not rush things."],
+        ["Acho que você se precipitou.","I think you were too hasty."]
+      ]
+    }
+  },
+  "precisar#need": {
+    "key": "precisar#need",
+    "kind": "verb",
+    "lemma": "precisar",
+    "gloss": "to need",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Precisar + infinitive = to need to: preciso ir. Precisar de + noun = to need something: preciso de ajuda. Não precisa! = there's no need!",
+      "ex": [
+        ["Preciso falar com você.","I need to talk to you."],
+        ["Você precisa de alguma coisa?","Do you need anything?"]
+      ]
+    }
+  },
+  "preciso#necessary": {
+    "key": "preciso#necessary",
+    "kind": "word",
+    "lemma": "preciso",
+    "gloss": "necessary · precise",
+    "info": "Se era preciso = if necessary, if need be. É preciso + infinitive = it's necessary to. Also from precisar: preciso de ajuda = I need help."
+  },
   "prédio#building": {
     "key": "prédio#building",
     "kind": "word",
@@ -71,20 +1521,458 @@
     "gloss": "building",
     "note": "Today 'prédio' almost always means a block of flats."
   },
-  "principal#main": {"key":"principal#main","kind":"word","lemma":"principal","gloss":"main"},
-  "pintura#painting": {"key":"pintura#painting","kind":"word","lemma":"pintura","gloss":"painting"},
-  "paredes#walls": {"key":"paredes#walls","kind":"word","lemma":"parede","gloss":"walls"},
-  "pássaros#birds": {"key":"pássaros#birds","kind":"word","lemma":"pássaro","gloss":"birds"},
-  "personagens#characters": {"key":"personagens#characters","kind":"word","lemma":"personagem","gloss":"characters · figures"},
-  "pinturas#paintings": {"key":"pinturas#paintings","kind":"word","lemma":"pintura","gloss":"paintings"},
-  "parecido#alike": {"key":"parecido#alike","kind":"word","lemma":"parecido","gloss":"alike · similar"},
-  "poço#well": {"key":"poço#well","kind":"word","lemma":"poço","gloss":"well"},
-  "pacata#quiet": {
-    "key": "pacata#quiet",
-    "kind": "word",
-    "lemma": "pacato",
-    "gloss": "quiet · peaceful",
-    "note": "Still used: 'uma cidade pacata'."
+  "preencher#fill": {
+    "key": "preencher#fill",
+    "kind": "verb",
+    "lemma": "preencher",
+    "gloss": "to fill (in) · to fill (a gap)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To fill a gap or a space; to fill in a form: preencha o formulário.",
+      "ex": [
+        ["Preencha o formulário, por favor.","Please fill in the form."],
+        ["Ela preencheu a vaga.","She filled the vacancy."]
+      ]
+    }
   },
-  "por-baixo#phrase": {"key":"por-baixo#phrase","kind":"phrase","lemma":"por baixo","gloss":"underneath"}
+  "preferir#prefer": {
+    "key": "preferir#prefer",
+    "kind": "verb",
+    "lemma": "preferir",
+    "gloss": "to prefer",
+    "verb": {
+      "form": "Irregular in the eu form: prefiro (presente), prefira (subjunctive).",
+      "use": "Preferir + infinitive or noun = to prefer: prefiro ficar. Preferir X a Y = to prefer X to Y; in speech Brazilians also say 'preferir X do que Y', which grammars frown on.",
+      "ex": [
+        ["Prefiro ficar em casa.","I'd rather stay at home."],
+        ["Prefiro chá a café.","I prefer tea to coffee."]
+      ]
+    }
+  },
+  "pregão#street-cry": {
+    "key": "pregão#street-cry",
+    "kind": "word",
+    "lemma": "pregão",
+    "gloss": "street cry · seller's call",
+    "info": "The sing-song call of a street seller announcing his wares. Today pregão is also an auction or a public tender (licitação)."
+  },
+  "prego#nail": {
+    "key": "prego#nail",
+    "kind": "word",
+    "lemma": "prego",
+    "gloss": "nail",
+    "info": "A metal nail. Pregar = to nail (and also to preach)."
+  },
+  "preguiça#laziness": {
+    "key": "preguiça#laziness",
+    "kind": "word",
+    "lemma": "preguiça",
+    "gloss": "laziness · idleness",
+    "info": "Laziness: que preguiça! = I can't be bothered! Bater uma preguiça = to feel lazy. Also the sloth, the animal."
+  },
+  "preguiçoso#lazy": {
+    "key": "preguiçoso#lazy",
+    "kind": "word",
+    "lemma": "preguiçoso",
+    "gloss": "lazy · a lazy person",
+    "info": "From preguiça (laziness; also the sloth, the animal)."
+  },
+  "preliminar#preliminary": {
+    "key": "preliminar#preliminary",
+    "kind": "word",
+    "lemma": "preliminar",
+    "gloss": "preliminary · groundwork"
+  },
+  "premiado#prize-winner": {
+    "key": "premiado#prize-winner",
+    "kind": "word",
+    "lemma": "premiado",
+    "gloss": "prize-winner · prize-winning",
+    "info": "Someone who has won a prize; as an adjective, prize-winning: um filme premiado."
+  },
+  "prêmio#prize": {
+    "key": "prêmio#prize",
+    "kind": "word",
+    "lemma": "prêmio",
+    "gloss": "prize · award",
+    "info": "A prize; also an insurance premium. Portugal spells it prémio."
+  },
+  "premissa#premise": {
+    "key": "premissa#premise",
+    "kind": "word",
+    "lemma": "premissa",
+    "gloss": "premise"
+  },
+  "preparo#preparation": {
+    "key": "preparo#preparation",
+    "kind": "word",
+    "lemma": "preparo",
+    "gloss": "preparation · tuning",
+    "info": "Getting something ready: o preparo das rabecas = the tuning-up of the fiddles. Also training, fitness: preparo físico."
+  },
+  "preservar#preserve": {
+    "key": "preservar#preserve",
+    "kind": "verb",
+    "lemma": "preservar",
+    "gloss": "to preserve · to protect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Preservar = to keep safe, protect from harm or change: preservar a natureza. Preservar de = to protect from.",
+      "ex": [
+        ["Precisamos preservar a floresta.","We need to preserve the forest."],
+        ["O frio preserva os alimentos.","Cold preserves food."]
+      ]
+    }
+  },
+  "presidir#preside": {
+    "key": "presidir#preside",
+    "kind": "verb",
+    "lemma": "presidir",
+    "gloss": "to preside over · to chair",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Presidir = to preside over, chair (a meeting, an assembly). Presidente = president, chair.",
+      "ex": [
+        ["Ela preside a reunião.","She chairs the meeting."],
+        ["Quem presidiu a sessão?","Who chaired the session?"]
+      ]
+    }
+  },
+  "presilha#trouser-strap": {
+    "key": "presilha#trouser-strap",
+    "kind": "word",
+    "lemma": "presilha",
+    "gloss": "trouser strap · loop · clip",
+    "info": "A strap or loop that holds something taut. Here, straps under the shoe that kept trousers stretched tight, a fashion of the early 1800s. Today a presilha is a hair clip or a belt loop."
+  },
+  "preso#stuck": {
+    "key": "preso#stuck",
+    "kind": "word",
+    "lemma": "preso",
+    "gloss": "stuck · fastened · (also) arrested",
+    "info": "Held fast: preso ao chão = stuck to the ground. Also arrested, in prison: ele foi preso. Ficar preso no trânsito = to get stuck in traffic."
+  },
+  "prestar#pay": {
+    "key": "prestar#pay",
+    "kind": "verb",
+    "lemma": "prestar",
+    "gloss": "(prestar atenção) to pay (attention) · to be any good",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Prestar atenção = to pay attention: presta atenção! Prestar is also 'to be any good' in Brazil: isso não presta (this is no good), ele não presta (he's a bad lot). Prestar contas = to account for.",
+      "ex": [
+        ["Presta atenção!","Pay attention!"],
+        ["Essa faca não presta.","This knife is useless."]
+      ]
+    }
+  },
+  "preto#black": {
+    "key": "preto#black",
+    "kind": "word",
+    "lemma": "preto",
+    "gloss": "black"
+  },
+  "preto#black-man": {
+    "key": "preto#black-man",
+    "kind": "word",
+    "lemma": "preto",
+    "gloss": "Black man (in 1899, often an enslaved man)",
+    "info": "In the book 'o preto' is a Black man; in a Rio household of 1857 he would almost always have been enslaved (slavery in Brazil lasted until 1888).",
+    "note": "Today 'preto' and 'negro' are both used by Black Brazilians for themselves; the official census word is 'preto'. Calling someone 'o preto' to mean a servant is the language of slavery. In news and formal writing the usual respectful phrase is 'pessoa negra' / 'homem negro'. Officially, 'negro' covers both pretos and pardos (IBGE; Estatuto da Igualdade Racial, 2010)."
+  },
+  "prévio#prior": {
+    "key": "prévio#prior",
+    "kind": "word",
+    "lemma": "prévio",
+    "gloss": "prior · beforehand",
+    "info": "Done in advance: aviso prévio = notice (from a job)."
+  },
+  "prima#cousin": {
+    "key": "prima#cousin",
+    "kind": "word",
+    "lemma": "primo / prima",
+    "gloss": "cousin",
+    "info": "Prima Justina = Cousin Justina. Older people were called by their family link: prima, mana, tio."
+  },
+  "primário#leading": {
+    "key": "primário#leading",
+    "kind": "word",
+    "lemma": "primário",
+    "gloss": "leading · primary · main",
+    "info": "First, main: partes primárias = leading parts. Also primary (escola primária, cores primárias)."
+  },
+  "primeiras-letras#phrase": {
+    "key": "primeiras-letras#phrase",
+    "kind": "phrase",
+    "lemma": "primeiras letras",
+    "gloss": "first lessons · basic reading and writing",
+    "info": "Learning to read, write and count: the first stage of schooling. Escola de primeiras letras = an elementary school (19th century)."
+  },
+  "primeiro#first": {
+    "key": "primeiro#first",
+    "kind": "word",
+    "lemma": "primeiro",
+    "gloss": "first",
+    "info": "O primeiro = the first one. As an adverb: primeiro = first (primeiro, vamos comer)."
+  },
+  "princesa#princess": {
+    "key": "princesa#princess",
+    "kind": "word",
+    "lemma": "princesa",
+    "gloss": "princess",
+    "info": "A princess. Brazil had princesses until 1889: Princesa Isabel signed the law ending slavery in 1888."
+  },
+  "principal#main": {
+    "key": "principal#main",
+    "kind": "word",
+    "lemma": "principal",
+    "gloss": "main"
+  },
+  "principalmente#mainly": {
+    "key": "principalmente#mainly",
+    "kind": "word",
+    "lemma": "principalmente",
+    "gloss": "mainly · chiefly · above all",
+    "info": "Mostly, above all."
+  },
+  "princípio#beginning": {
+    "key": "princípio#beginning",
+    "kind": "word",
+    "lemma": "princípio",
+    "gloss": "beginning · principle",
+    "info": "Um princípio de calva = the start of a bald patch. No princípio = in the beginning. Also 'principle': um homem de princípios."
+  },
+  "privilégio#privilege": {
+    "key": "privilégio#privilege",
+    "kind": "word",
+    "lemma": "privilégio",
+    "gloss": "privilege",
+    "info": "A special right or advantage."
+  },
+  "procedimento#conduct": {
+    "key": "procedimento#conduct",
+    "kind": "word",
+    "lemma": "procedimento",
+    "gloss": "conduct · behaviour · procedure",
+    "info": "Today mostly 'procedure' (um procedimento médico)."
+  },
+  "proferir#utter": {
+    "key": "proferir#utter",
+    "kind": "verb",
+    "lemma": "proferir",
+    "gloss": "to utter · to say aloud",
+    "verb": {
+      "form": "Irregular in the eu form: profiro, profere.",
+      "use": "Proferir = to utter, pronounce. Formal: proferir um discurso (make a speech), proferir uma sentença (pass a sentence). In speech 'falar' or 'dizer'.",
+      "ex": [
+        ["Ouvi alguém falar meu nome.","I heard someone say my name (everyday)."],
+        ["O juiz proferiu a sentença.","The judge passed sentence."]
+      ]
+    }
+  },
+  "projeto#plan": {
+    "key": "projeto#plan",
+    "kind": "word",
+    "lemma": "projeto",
+    "gloss": "plan · project",
+    "info": "Plural projetos. A plan or scheme for the future: os projetos dela = her plans. Today it also means a project at work or school."
+  },
+  "prolongar#prolong": {
+    "key": "prolongar#prolong",
+    "kind": "verb",
+    "lemma": "prolongar",
+    "gloss": "to prolong · to make longer",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (prolonguei).",
+      "use": "Prolongar = to make longer, extend. Prolongado = long, extended.",
+      "ex": [
+        ["Não quero prolongar a conversa.","I don't want to drag out the conversation."],
+        ["O prazo foi prolongado.","The deadline was extended."]
+      ]
+    }
+  },
+  "promessa#vow": {
+    "key": "promessa#vow",
+    "kind": "word",
+    "lemma": "promessa",
+    "gloss": "vow · promise",
+    "info": "Here a religious vow: a promise made to God or a saint in return for a favour. 'Fazer promessa' is still common in Brazil."
+  },
+  "prometer#promise": {
+    "key": "prometer#promise",
+    "kind": "verb",
+    "lemma": "prometer",
+    "gloss": "to promise · to vow",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Prometer = to promise: prometer algo a alguém; prometer + infinitive (prometo voltar = I promise to come back); prometer que… Prometo! = I promise!",
+      "ex": [
+        ["Prometo que não conto pra ninguém.","I promise I won't tell anyone."],
+        ["Ele prometeu voltar cedo.","He promised to come back early."]
+      ]
+    }
+  },
+  "pronto#ready": {
+    "key": "pronto#ready",
+    "kind": "word",
+    "lemma": "pronto",
+    "gloss": "ready",
+    "info": "Ready: estou pronto. As an interjection: pronto! = there, done! / right then. Pronto-socorro = emergency room."
+  },
+  "propaganda#promotion": {
+    "key": "propaganda#promotion",
+    "kind": "word",
+    "lemma": "propaganda",
+    "gloss": "promotion · spreading (of an idea)",
+    "info": "In 1899 propaganda = spreading a cause. Today in Brazil propaganda is everyday for 'an advert': vi uma propaganda na TV."
+  },
+  "propor#propose": {
+    "key": "propor#propose",
+    "kind": "verb",
+    "lemma": "propor",
+    "gloss": "to propose · to suggest",
+    "verb": {
+      "form": "Irregular, like pôr: proponho, propõe; past propus, propôs.",
+      "use": "Propor = to propose, suggest. Propor a alguém + infinitive = to suggest that someone do something.",
+      "ex": [
+        ["Proponho um brinde!","I propose a toast!"],
+        ["Ele me propôs sociedade.","He offered me a partnership."]
+      ]
+    }
+  },
+  "propriedade#property": {
+    "key": "propriedade#property",
+    "kind": "word",
+    "lemma": "propriedade",
+    "gloss": "property · ownership",
+    "info": "Something you own, especially land or a house. Com propriedade = with authority, knowing what you're talking about."
+  },
+  "próprio#own": {
+    "key": "próprio#own",
+    "kind": "word",
+    "lemma": "próprio",
+    "gloss": "(my) own",
+    "info": "'é própria' = it is my own (I own it, not rented).",
+    "note": "Today: 'a casa é minha' or 'casa própria' (still the normal phrase for an owned home)."
+  },
+  "próprio#self": {
+    "key": "próprio#self",
+    "kind": "word",
+    "lemma": "próprio",
+    "gloss": "(after a pronoun) -self · the very · itself",
+    "info": "After a pronoun, próprio stresses it like mesmo: a si próprio = to himself, ela própria = she herself. Before a noun: the very, itself (no próprio quintal = in the yard itself)."
+  },
+  "prostrado#prostrate": {
+    "key": "prostrado#prostrate",
+    "kind": "word",
+    "lemma": "prostrado",
+    "gloss": "prostrate · laid low · crushed",
+    "info": "Knocked flat by illness or grief, without strength. From prostrar (to lay low)."
+  },
+  "prova#proof": {
+    "key": "prova#proof",
+    "kind": "word",
+    "lemma": "prova",
+    "gloss": "proof · evidence · test",
+    "info": "Proof, evidence: a prova é que… = the proof is that… Also an exam (fazer prova) and a fitting or tasting: à prova d'água = waterproof."
+  },
+  "provável#likely": {
+    "key": "provável#likely",
+    "kind": "word",
+    "lemma": "provável",
+    "gloss": "likely · probable",
+    "info": "É provável que + subjunctive = it is likely that."
+  },
+  "provavelmente#probably": {
+    "key": "provavelmente#probably",
+    "kind": "word",
+    "lemma": "provavelmente",
+    "gloss": "probably",
+    "info": "From provável (probable) + -mente (= -ly)."
+  },
+  "público#public": {
+    "key": "público#public",
+    "kind": "word",
+    "lemma": "público",
+    "gloss": "public",
+    "info": "Public: escola pública (state school). As a noun: o público = the audience."
+  },
+  "puerícia#childhood": {
+    "key": "puerícia#childhood",
+    "kind": "word",
+    "lemma": "puerícia",
+    "gloss": "childhood (literary)",
+    "info": "Childhood, the years from about seven to the teens. A learned word from Latin puer (boy). Everyday: infância."
+  },
+  "pular#jump": {
+    "key": "pular#jump",
+    "kind": "verb",
+    "lemma": "pular",
+    "gloss": "to jump · to skip",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Pular = to jump, the everyday Brazilian word: pular corda (skip rope), pular carnaval (go out partying at Carnival). Pular uma página = to skip a page.",
+      "ex": [
+        ["As crianças pulavam no sofá.","The children were jumping on the sofa."],
+        ["Vamos pular carnaval em Salvador.","We're going to party at Carnival in Salvador."]
+      ]
+    }
+  },
+  "pulso#pulse": {
+    "key": "pulso#pulse",
+    "kind": "word",
+    "lemma": "pulso",
+    "gloss": "pulse · wrist",
+    "info": "The pulse, and the wrist where you feel it. Tomar o pulso = to take someone's pulse."
+  },
+  "pungir#pierce": {
+    "key": "pungir#pierce",
+    "kind": "verb",
+    "lemma": "pungir",
+    "gloss": "to pierce · to sting",
+    "note": "Literary. Today: 'a dor que ele sentiu', 'doeu muito nele'.",
+    "verb": {
+      "form": "Rare -ir verb, used mostly in the 3rd person: punge, pungiu.",
+      "use": "Pungir = to prick, to pierce (with pain or grief). Literary. Pungente = poignant, piercing.",
+      "ex": [
+        ["A dor o pungiu.","The grief pierced him (literary)."],
+        ["Uma cena pungente.","A poignant scene."]
+      ]
+    }
+  },
+  "punho#fist": {
+    "key": "punho#fist",
+    "kind": "word",
+    "lemma": "punho",
+    "gloss": "fist · wrist · cuff",
+    "info": "A closed hand; also the wrist and the cuff of a sleeve. De próprio punho = in your own handwriting."
+  },
+  "pupila#pupil": {
+    "key": "pupila#pupil",
+    "kind": "word",
+    "lemma": "pupila",
+    "gloss": "pupil (of the eye)",
+    "info": "The black centre of the eye. Also, in old usage, a girl under a guardian's care."
+  },
+  "puro#pure": {
+    "key": "puro#pure",
+    "kind": "word",
+    "lemma": "puro",
+    "gloss": "pure · sheer",
+    "info": "Pure, plain: a verdade pura = the plain truth; suco puro = juice with nothing added."
+  },
+  "puxar#pull": {
+    "key": "puxar#pull",
+    "kind": "verb",
+    "lemma": "puxar",
+    "gloss": "to pull",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Puxar = to pull. Puxar a alguém = to take after someone: ela puxou à mãe. Puxar conversa = to strike up a conversation.",
+      "ex": [
+        ["Puxa a cadeira.","Pull up a chair."],
+        ["Ele puxou ao pai.","He takes after his father."]
+      ]
+    }
+  }
 }

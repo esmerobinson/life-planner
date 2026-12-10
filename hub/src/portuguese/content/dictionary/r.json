@@ -1,22 +1,1046 @@
 {
-  "reproduzir#to-reproduce": {
-    "key": "reproduzir#to-reproduce",
+  "rabeca#fiddle": {
+    "key": "rabeca#fiddle",
+    "kind": "word",
+    "lemma": "rabeca",
+    "gloss": "fiddle · violin",
+    "info": "An old word for the violin.",
+    "note": "Today a violin is a 'violino'; the rabeca is a folk fiddle played in Northeastern music."
+  },
+  "rafael#raphael": {
+    "key": "rafael#raphael",
+    "kind": "name",
+    "lemma": "Rafael",
+    "gloss": "Raphael (the archangel)",
+    "info": "The archangel Raphael; also a common name."
+  },
+  "ralhar#scold": {
+    "key": "ralhar#scold",
+    "kind": "verb",
+    "lemma": "ralhar",
+    "gloss": "to scold · to tell off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ralhar com alguém = to scold someone. Understood in Brazil, but the everyday expression is 'dar bronca' (em alguém).",
+      "ex": [
+        ["A mãe ralhou com o filho.","The mother scolded her son."],
+        ["Meu chefe me deu uma bronca.","My boss told me off."]
+      ]
+    },
+    "note": "Today in Brazil: 'dar bronca' (em alguém), 'brigar com'."
+  },
+  "rancor#grudge": {
+    "key": "rancor#grudge",
+    "kind": "word",
+    "lemma": "rancor",
+    "gloss": "grudge · resentment"
+  },
+  "rapar#shave": {
+    "key": "rapar#shave",
+    "kind": "verb",
+    "lemma": "rapar",
+    "gloss": "to shave close · to scrape",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rapar = to shave close or scrape off: cabeça rapada (shaved head). Everyday for the face: barbear, fazer a barba.",
+      "ex": [
+        ["Ele rapou a cabeça.","He shaved his head."],
+        ["Vou fazer a barba.","I'm going to shave (everyday)."]
+      ]
+    }
+  },
+  "rapaz#young-man": {
+    "key": "rapaz#young-man",
+    "kind": "word",
+    "lemma": "rapaz",
+    "gloss": "young man · lad"
+  },
+  "rápido#quick": {
+    "key": "rápido#quick",
+    "kind": "word",
+    "lemma": "rápido",
+    "gloss": "quick · fast"
+  },
+  "raramente#rarely": {
+    "key": "raramente#rarely",
+    "kind": "word",
+    "lemma": "raramente",
+    "gloss": "rarely · seldom",
+    "info": "From raro (rare) + -mente (= -ly)."
+  },
+  "raro#rare": {
+    "key": "raro#rare",
+    "kind": "word",
+    "lemma": "raro",
+    "gloss": "rare · few"
+  },
+  "rasgar#cut-open": {
+    "key": "rasgar#cut-open",
+    "kind": "verb",
+    "lemma": "rasgar",
+    "gloss": "to cut (an opening) · to tear",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (rasguei).",
+      "use": "Rasgar = to tear, rip: rasgou a carta. Also to open up, cut through: rasgar uma porta na parede, rasgar uma estrada. Rasgar elogios = to praise someone lavishly.",
+      "ex": [
+        ["Rasguei a calça.","I tore my trousers."],
+        ["Rasgaram uma janela na parede.","They cut a window into the wall."]
+      ]
+    }
+  },
+  "raso#flat": {
+    "key": "raso#flat",
+    "kind": "word",
+    "lemma": "raso",
+    "gloss": "flat · shallow · low",
+    "info": "Flat, low: sapato raso (flat shoe). Also shallow: água rasa."
+  },
+  "raspar#scrape": {
+    "key": "raspar#scrape",
+    "kind": "verb",
+    "lemma": "raspar",
+    "gloss": "to scrape · to scratch off · to shave",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Raspar = to scrape, scratch off: raspar a tinta (scrape off the paint). Raspar a cabeça = to shave your head. Raspadinha = a scratch card.",
+      "ex": [
+        ["Raspa a panela antes de lavar.","Scrape the pan before you wash it."],
+        ["Ele raspou a cabeça.","He shaved his head."]
+      ]
+    }
+  },
+  "razão#reason": {
+    "key": "razão#reason",
+    "kind": "word",
+    "lemma": "razão",
+    "gloss": "reason"
+  },
+  "ré#re-note": {
+    "key": "ré#re-note",
+    "kind": "word",
+    "lemma": "ré",
+    "gloss": "re · D (the note)",
+    "info": "The second note of the scale. Also a female defendant, and reverse gear (dar ré = to reverse)."
+  },
+  "realmente#really": {
+    "key": "realmente#really",
+    "kind": "word",
+    "lemma": "realmente",
+    "gloss": "really · truly"
+  },
+  "rebelião#rebellion": {
+    "key": "rebelião#rebellion",
+    "kind": "word",
+    "lemma": "rebelião",
+    "gloss": "rebellion · revolt",
+    "info": "A revolt; today often a prison riot (rebelião no presídio)."
+  },
+  "reboco#plaster": {
+    "key": "reboco#plaster",
+    "kind": "word",
+    "lemma": "reboco",
+    "gloss": "plaster (on a wall)",
+    "info": "The coat of plaster or render on a wall."
+  },
+  "receber#receive": {
+    "key": "receber#receive",
+    "kind": "verb",
+    "lemma": "receber",
+    "gloss": "to receive · to get · to accept",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Receber = to receive, get (a letter, a salary), welcome (guests). Não quis receber = refused to accept (payment).",
+      "ex": [
+        ["Recebi sua mensagem.","I got your message."],
+        ["Ela recebe bem as visitas.","She's a good host."]
+      ]
+    }
+  },
+  "recente#recent": {
+    "key": "recente#recent",
+    "kind": "word",
+    "lemma": "recente",
+    "gloss": "recent"
+  },
+  "recitar#recite": {
+    "key": "recitar#recite",
+    "kind": "verb",
+    "lemma": "recitar",
+    "gloss": "to recite",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recitar = to recite (a poem, from memory or reading). Recitar versos = to recite poetry.",
+      "ex": [
+        ["Ela recitou um poema.","She recited a poem."],
+        ["Ele adora recitar versos.","He loves reciting poetry."]
+      ]
+    }
+  },
+  "recluso#reclusive": {
+    "key": "recluso#reclusive",
+    "kind": "word",
+    "lemma": "recluso",
+    "gloss": "reclusive · shut away",
+    "info": "Also a noun: a recluse, and in law a prisoner."
+  },
+  "recolher#draw-in": {
+    "key": "recolher#draw-in",
+    "kind": "verb",
+    "lemma": "recolher",
+    "gloss": "to draw in · to gather in · to take back",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Recolher = to gather in, collect, take back: recolher a roupa do varal (bring in the washing), recolher o lixo (collect the rubbish). Recolher-se = to withdraw, go to bed. Toque de recolher = a curfew.",
+      "ex": [
+        ["Vai recolher a roupa, que vai chover.","Go and bring in the washing, it's going to rain."],
+        ["Ela se recolheu cedo.","She went to bed early."]
+      ]
+    }
+  },
+  "recomendação#instruction": {
+    "key": "recomendação#instruction",
+    "kind": "word",
+    "lemma": "recomendação",
+    "gloss": "instruction · piece of advice · recommendation",
+    "info": "Advice on how to do something; a recommendation. Carta de recomendação = a reference letter. Plural recomendações."
+  },
+  "recompor#rebuild": {
+    "key": "recompor#rebuild",
+    "kind": "verb",
+    "lemma": "recompor",
+    "gloss": "to rebuild · to piece together again",
+    "verb": {
+      "form": "Irregular, like pôr: recomponho, recompõe; past recompus, recompôs.",
+      "use": "Recompor = to put back together (re- + compor). Recompor-se = to pull yourself together, recover: ela se recompôs.",
+      "ex": [
+        ["Tentei recompor a história.","I tried to piece the story together."],
+        ["Ela chorou, mas logo se recompôs.","She cried, but soon pulled herself together."]
+      ]
+    }
+  },
+  "reconciliar#make-peace": {
+    "key": "reconciliar#make-peace",
+    "kind": "verb",
+    "lemma": "reconciliar (reconciliar-se com)",
+    "gloss": "to reconcile · (-se) to make peace",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reconciliar-se com = to make peace with, make up with someone.",
+      "ex": [
+        ["Os dois se reconciliaram.","The two made up."],
+        ["Ela se reconciliou com o pai.","She made peace with her father."]
+      ]
+    }
+  },
+  "reconstituir#rebuild": {
+    "key": "reconstituir#rebuild",
+    "kind": "verb",
+    "lemma": "reconstituir",
+    "gloss": "to rebuild · to reconstruct",
+    "verb": {
+      "form": "Like other -uir verbs: reconstituo, reconstitui, reconstituímos, reconstituem.",
+      "use": "Reconstituir = to reconstruct (a scene, the past). The police 'reconstitui o crime' = reconstructs the crime.",
+      "ex": [
+        ["A polícia reconstituiu o crime.","The police reconstructed the crime."],
+        ["Quero reconstituir o passado.","I want to rebuild the past."]
+      ]
+    }
+  },
+  "recordação#memory": {
+    "key": "recordação#memory",
+    "kind": "word",
+    "lemma": "recordação",
+    "gloss": "memory · keepsake",
+    "info": "A memory of something, or an object kept to remember it (a souvenir)."
+  },
+  "recordar#recall": {
+    "key": "recordar#recall",
+    "kind": "verb",
+    "lemma": "recordar",
+    "gloss": "to recall · to remember",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recordar = to remember, bring back to mind: recordar a infância. A bit literary; in speech: lembrar (de). Recordar é viver = to remember is to live (a saying).",
+      "ex": [
+        ["Recordar é viver.","To remember is to live. (saying)"],
+        ["Lembro muito da minha infância.","I often remember my childhood. (everyday)"]
+      ]
+    }
+  },
+  "recreio#amusement": {
+    "key": "recreio#amusement",
+    "kind": "word",
+    "lemma": "recreio",
+    "gloss": "amusement · entertainment · break",
+    "info": "Amusement, pastime. Today mostly the school break, playtime: a hora do recreio."
+  },
+  "recusa#refusal": {
+    "key": "recusa#refusal",
+    "kind": "word",
+    "lemma": "recusa",
+    "gloss": "refusal",
+    "info": "From recusar (to refuse)."
+  },
+  "recusar#refuse": {
+    "key": "recusar#refuse",
+    "kind": "verb",
+    "lemma": "recusar",
+    "gloss": "to refuse · to turn down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Recusar = to refuse, turn down (an offer, an invitation). Recusar-se a + infinitive = to refuse to.",
+      "ex": [
+        ["Ela recusou o convite.","She turned down the invitation."],
+        ["Ele se recusou a pagar.","He refused to pay."]
+      ]
+    }
+  },
+  "redondo#round": {
+    "key": "redondo#round",
+    "kind": "word",
+    "lemma": "redondo",
+    "gloss": "round",
+    "info": "Round. Em números redondos = in round figures."
+  },
+  "referir#recount": {
+    "key": "referir#recount",
+    "kind": "verb",
+    "lemma": "referir",
+    "gloss": "to recount · to tell · (referir-se a) to refer to",
+    "note": "In this sense, formal today. Brazilians say 'contar': contava os debates.",
+    "verb": {
+      "form": "Irregular in the eu form: refiro (presente), refira (subjunctive); otherwise regular -ir.",
+      "use": "Referir = to tell, report (formal): o livro refere as façanhas… Today it is mostly referir-se a = to refer to, to mean: a quem você se refere? (who do you mean?).",
+      "ex": [
+        ["A quem você está se referindo?","Who are you referring to?"],
+        ["Ele me contou a discussão toda.","He told me the whole argument (everyday)."]
+      ]
+    }
+  },
+  "refletir#reflect": {
+    "key": "refletir#reflect",
+    "kind": "verb",
+    "lemma": "refletir",
+    "gloss": "to reflect · to think (it over)",
+    "verb": {
+      "form": "Irregular in the eu form: reflito, reflete; subjunctive reflita.",
+      "use": "Refletir = to think deeply, consider (refletir sobre algo), and to reflect light or an image. Reflexão = reflection, thought.",
+      "ex": [
+        ["Preciso refletir antes de decidir.","I need to think it over before deciding."],
+        ["O lago refletia as montanhas.","The lake reflected the mountains."]
+      ]
+    }
+  },
+  "reflexão#reflection": {
+    "key": "reflexão#reflection",
+    "kind": "word",
+    "lemma": "reflexão",
+    "gloss": "reflection · thought",
+    "info": "Thinking something over. The verb is refletir."
+  },
+  "reformar#renew": {
+    "key": "reformar#renew",
+    "kind": "verb",
+    "lemma": "reformar",
+    "gloss": "to renew · to refurbish · to reform",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reformar = to do up, refurbish: reformar a casa / a cozinha (renovate the house / the kitchen). Uma reforma = a renovation, and also a reform. In Brazil, reformar also means to retire someone from the army.",
+      "ex": [
+        ["Vamos reformar o banheiro.","We're going to redo the bathroom."],
+        ["A casa está em reforma.","The house is being renovated."]
+      ]
+    }
+  },
+  "refúgio#refuge": {
+    "key": "refúgio#refuge",
+    "kind": "word",
+    "lemma": "refúgio",
+    "gloss": "refuge · shelter",
+    "info": "A safe place, a shelter; someone you turn to for comfort. Refugiado = a refugee."
+  },
+  "reger#govern": {
+    "key": "reger#govern",
+    "kind": "verb",
+    "lemma": "reger",
+    "gloss": "to govern · to rule · to conduct (music)",
+    "verb": {
+      "form": "Regular -er verb; g → j before a / o (rejo, reja).",
+      "use": "Reger = to rule, govern; also to conduct an orchestra (o regente = the conductor). Formal; in speech: comandar, mandar em.",
+      "ex": [
+        ["A lei que rege o país.","The law that governs the country."],
+        ["Ele rege a orquestra.","He conducts the orchestra."]
+      ]
+    }
+  },
+  "regra#rule": {
+    "key": "regra#rule",
+    "kind": "word",
+    "lemma": "regra",
+    "gloss": "rule",
+    "info": "A rule. Em regra = as a rule."
+  },
+  "regressar#return": {
+    "key": "regressar#return",
+    "kind": "verb",
+    "lemma": "regressar",
+    "gloss": "to return · to come back",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Regressar = to return, come back. A bit formal; in speech Brazilians say 'voltar'. O regresso = the return.",
+      "ex": [
+        ["Ele regressou ao Brasil em maio.","He returned to Brazil in May."],
+        ["Quando você volta?","When are you coming back? (speech: voltar)"]
+      ]
+    }
+  },
+  "regulamentar#by-the-rules": {
+    "key": "regulamentar#by-the-rules",
+    "kind": "word",
+    "lemma": "regulamentar",
+    "gloss": "by the rules · regulation (adj.)",
+    "info": "Following the regulations (regulamento): por ordem regulamentar = because the rules say so. In football: o tempo regulamentar = normal time."
+  },
+  "reinar#rage": {
+    "key": "reinar#rage",
+    "kind": "verb",
+    "lemma": "reinar",
+    "gloss": "to rage · to prevail · to reign",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reinar = to reign (a king), and of a state of things, to prevail, be everywhere: reinava o silêncio (silence reigned). Reinando febres = fevers raging.",
+      "ex": [
+        ["Reinava um silêncio total.","Total silence reigned."],
+        ["O rei reinou trinta anos.","The king reigned for thirty years."]
+      ]
+    }
+  },
+  "rejeitar#reject": {
+    "key": "rejeitar#reject",
+    "kind": "verb",
+    "lemma": "rejeitar",
+    "gloss": "to reject · to turn down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rejeitar = to reject, turn down: rejeitar uma proposta. A rejeição = rejection.",
+      "ex": [
+        ["Ela rejeitou o convite.","She turned down the invitation."],
+        ["O projeto foi rejeitado.","The project was rejected."]
+      ]
+    }
+  },
+  "relação#acquaintance": {
+    "key": "relação#acquaintance",
+    "kind": "word",
+    "lemma": "relação",
+    "gloss": "acquaintance · relationship",
+    "info": "As nossas relações = our acquaintance, our dealings with the family. Today relação usually means a relationship."
+  },
+  "relativo#relating": {
+    "key": "relativo#relating",
+    "kind": "word",
+    "lemma": "relativo",
+    "gloss": "relating (to) · about",
+    "info": "Relativo a = relating to, about."
+  },
+  "relatório#report": {
+    "key": "relatório#report",
+    "kind": "word",
+    "lemma": "relatório",
+    "gloss": "report",
+    "info": "A written report: fazer um relatório."
+  },
+  "relembrar#recall": {
+    "key": "relembrar#recall",
+    "kind": "verb",
+    "lemma": "relembrar",
+    "gloss": "to recall · to remember (again)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Relembrar = to remember again, call back to mind: relembrar os velhos tempos. Relembrar é viver = remembering is living (a saying).",
+      "ex": [
+        ["Gosto de relembrar a infância.","I like looking back on my childhood."],
+        ["Vamos relembrar os pontos principais.","Let's go over the main points again."]
+      ]
+    }
+  },
+  "religioso#religious": {
+    "key": "religioso#religious",
+    "kind": "word",
+    "lemma": "religioso",
+    "gloss": "religious"
+  },
+  "remédio#medicine": {
+    "key": "remédio#medicine",
+    "kind": "word",
+    "lemma": "remédio",
+    "gloss": "medicine · remedy",
+    "info": "Remédio = medicine, pills. Não tem remédio = there's nothing to be done."
+  },
+  "reminiscência#memory": {
+    "key": "reminiscência#memory",
+    "kind": "word",
+    "lemma": "reminiscência",
+    "gloss": "memory · reminiscence"
+  },
+  "remoto#remote": {
+    "key": "remoto#remote",
+    "kind": "word",
+    "lemma": "remoto",
+    "gloss": "remote · distant"
+  },
+  "remuneração#payment": {
+    "key": "remuneração#payment",
+    "kind": "word",
+    "lemma": "remuneração",
+    "gloss": "payment · pay",
+    "info": "Formal: payment for work. Everyday: pagamento, salário."
+  },
+  "renânia#renania": {
+    "key": "renânia#renania",
+    "kind": "name",
+    "lemma": "Renania",
+    "gloss": "Renania (a district of Petrópolis)",
+    "info": "Petrópolis was settled by German immigrants, and its districts were named after German regions: Renânia = the Rhineland. Today spelled Renânia."
+  },
+  "reparar#make-amends": {
+    "key": "reparar#make-amends",
+    "kind": "verb",
+    "lemma": "reparar",
+    "gloss": "to make amends for · to repair",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reparar = to repair, put right: reparar um erro, reparar uma injustiça. In Brazilian speech reparar is also 'to notice': reparou no cabelo dela? and 'não repara a bagunça' = excuse the mess.",
+      "ex": [
+        ["Ele tentou reparar o erro.","He tried to put the mistake right."],
+        ["Não repara a bagunça!","Excuse the mess!"]
+      ]
+    }
+  },
+  "reparar#notice": {
+    "key": "reparar#notice",
+    "kind": "verb",
+    "lemma": "reparar (reparar em)",
+    "gloss": "(reparar em) to watch · to notice · to pay attention to",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Reparar em = to notice, look closely at: reparou no meu cabelo? (did you notice my hair?). Não repare (na bagunça) = excuse the mess, a polite thing hosts say. Reparar (with an object) also means to repair, make good.",
+      "ex": [
+        ["Você reparou que ela mudou?","Did you notice she's changed?"],
+        ["Não repare a bagunça!","Excuse the mess!"]
+      ]
+    }
+  },
+  "repartição#department": {
+    "key": "repartição#department",
+    "kind": "word",
+    "lemma": "repartição",
+    "gloss": "government office · department",
+    "info": "A section of a government office. Repartição pública = a public office."
+  },
+  "repentino#sudden": {
+    "key": "repentino#sudden",
+    "kind": "word",
+    "lemma": "repentino",
+    "gloss": "sudden",
+    "info": "Sudden, unexpected. De repente = suddenly, the everyday word."
+  },
+  "repetição#repetition": {
+    "key": "repetição#repetition",
+    "kind": "word",
+    "lemma": "repetição",
+    "gloss": "repetition",
+    "info": "From repetir. In the gym: a rep."
+  },
+  "repetir#repeat": {
+    "key": "repetir#repeat",
+    "kind": "verb",
+    "lemma": "repetir",
+    "gloss": "to repeat",
+    "verb": {
+      "form": "Irregular in the eu form: repito, repete.",
+      "use": "Repetir = to repeat, say again. Repete, por favor = say that again, please. Also to have seconds (of food): vou repetir!",
+      "ex": [
+        ["Pode repetir?","Could you say that again?"],
+        ["Vou repetir o feijão.","I'm going back for more beans."]
+      ]
+    }
+  },
+  "repisar#tread-again": {
+    "key": "repisar#tread-again",
+    "kind": "verb",
+    "lemma": "repisar",
+    "gloss": "to tread again · to go over and over",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Repisar = to tread again, pace over the same ground; also to keep going over a subject: repisar o assunto. Re- = again.",
+      "ex": [
+        ["Pisei e repisei aquele chão.","I trod that floor over and over."],
+        ["Não adianta repisar o assunto.","There's no point going over and over it."]
+      ]
+    }
+  },
+  "replicar#reply": {
+    "key": "replicar#reply",
+    "kind": "verb",
+    "lemma": "replicar",
+    "gloss": "to reply · to retort",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (repliquei).",
+      "use": "To answer back, reply to an argument. Formal; in speech: responder.",
+      "ex": [
+        ["Ele replicou com calma.","He replied calmly."],
+        ["Ela não replicou nada.","She made no reply."]
+      ]
+    }
+  },
+  "reproduzir#reproduce": {
+    "key": "reproduzir#reproduce",
     "kind": "verb",
     "lemma": "reproduzir",
     "gloss": "to reproduce",
     "verb": {
-      "form": "infinitivo",
+      "form": "-uzir verb: reproduzo, reproduz, reproduzimos, reproduzem.",
       "use": "Like produzir, traduzir: reproduz (no final -e) in the present, 3rd person.",
-      "ex": [["Ele reproduziu a casa antiga.","He reproduced the old house."]]
+      "ex": [
+        ["Ele reproduziu a casa antiga.","He reproduced the old house."],
+        ["É difícil reproduzir esse som.","It's hard to reproduce that sound."]
+      ]
     }
   },
-  "razão#reason": {"key":"razão#reason","kind":"word","lemma":"razão","gloss":"reason"},
-  "ruidosa#noisy": {"key":"ruidosa#noisy","kind":"word","lemma":"ruidoso","gloss":"noisy"},
+  "resgatar#pay-off": {
+    "key": "resgatar#pay-off",
+    "kind": "verb",
+    "lemma": "resgatar",
+    "gloss": "to pay off · to redeem · to rescue",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Resgatar = to rescue (resgatar as vítimas), to redeem or pay off (a debt, a pawned thing), to cash in (points, a voucher). O resgate = rescue; ransom.",
+      "ex": [
+        ["Os bombeiros resgataram o gato.","The firefighters rescued the cat."],
+        ["Resgatei meus pontos.","I cashed in my points."]
+      ]
+    }
+  },
+  "resistência#resistance": {
+    "key": "resistência#resistance",
+    "kind": "word",
+    "lemma": "resistência",
+    "gloss": "resistance",
+    "info": "Resisting, opposition; also stamina (ter resistência)."
+  },
+  "resolução#decision": {
+    "key": "resolução#decision",
+    "kind": "word",
+    "lemma": "resolução",
+    "gloss": "decision · resolve · resolution",
+    "info": "A decision, firm intention: mudar de resolução = to change your mind. Also resolution (of a screen, a problem). Plural resoluções."
+  },
+  "respectivo#corresponding": {
+    "key": "respectivo#corresponding",
+    "kind": "word",
+    "lemma": "respectivo",
+    "gloss": "corresponding · respective",
+    "info": "That goes with each one: os respectivos honorários = the pay that goes with the post. Formal; common in written instructions."
+  },
+  "respiração#breathing": {
+    "key": "respiração#breathing",
+    "kind": "word",
+    "lemma": "respiração",
+    "gloss": "breathing · breath",
+    "info": "Ter a respiração curta = to be short of breath."
+  },
+  "responder#answer": {
+    "key": "responder#answer",
+    "kind": "verb",
+    "lemma": "responder",
+    "gloss": "to answer · to reply",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Responder = to answer. Responder a alguém / a uma pergunta. Sem responder = without answering.",
+      "ex": [
+        ["Ela não respondeu.","She didn't answer."],
+        ["Responde minha mensagem!","Reply to my message!"]
+      ]
+    }
+  },
+  "resposta#answer": {
+    "key": "resposta#answer",
+    "kind": "word",
+    "lemma": "resposta",
+    "gloss": "answer · reply",
+    "info": "From responder (to answer)."
+  },
+  "restabelecer#restore": {
+    "key": "restabelecer#restore",
+    "kind": "verb",
+    "lemma": "restabelecer",
+    "gloss": "to restore · to set right",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (restabeleço).",
+      "use": "Restabelecer = to restore, re-establish (order, the truth, power). Restabelecer-se = to recover (from illness).",
+      "ex": [
+        ["A energia foi restabelecida.","The power was restored."],
+        ["Ele já se restabeleceu.","He's recovered now."]
+      ]
+    }
+  },
+  "restar#remain": {
+    "key": "restar#remain",
+    "kind": "verb",
+    "lemma": "restar",
+    "gloss": "to be left · to remain",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Like faltar, the thing left over is the subject: os amigos que me restam = the friends I have left (lit. that remain to me). Só resta esperar = all that's left is to wait.",
+      "ex": [
+        ["Restam dois pedaços.","There are two pieces left."],
+        ["Só me resta agradecer.","All I can do is thank you."]
+      ]
+    }
+  },
+  "restaurar#restore": {
+    "key": "restaurar#restore",
+    "kind": "verb",
+    "lemma": "restaurar",
+    "gloss": "to restore",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Restaurar = to restore, bring back. Common today for buildings and paintings: restaurar um quadro.",
+      "ex": [
+        ["Restauraram a igreja.","They restored the church."],
+        ["Quero restaurar a paz.","I want to restore the peace."]
+      ]
+    }
+  },
+  "resto#rest": {
+    "key": "resto#rest",
+    "kind": "word",
+    "lemma": "resto",
+    "gloss": "rest · remainder",
+    "info": "What is left: o resto = the rest. Os restos = leftovers."
+  },
+  "resultar#result": {
+    "key": "resultar#result",
+    "kind": "verb",
+    "lemma": "resultar",
+    "gloss": "to result · to come (from)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Resultar de = to come from; resultar em = to lead to.",
+      "ex": [
+        ["A briga resultou em demissão.","The fight ended in a dismissal."],
+        ["Isso resulta de falta de atenção.","That comes from not paying attention."]
+      ]
+    }
+  },
+  "resumir#sum-up": {
+    "key": "resumir#sum-up",
+    "kind": "verb",
+    "lemma": "resumir",
+    "gloss": "to sum up · to summarise",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To summarise, cut short: resumindo… (in short…). Not 'to resume' (that is retomar).",
+      "ex": [
+        ["Resumindo: não deu certo.","In short: it didn't work."],
+        ["Ela resumiu o livro em duas frases.","She summed up the book in two sentences."]
+      ]
+    }
+  },
+  "reto#straight": {
+    "key": "reto#straight",
+    "kind": "word",
+    "lemma": "reto",
+    "gloss": "straight",
+    "info": "Straight, not curved: linha reta. In speech also 'direito': anda direito!"
+  },
+  "retorquir#retort": {
+    "key": "retorquir#retort",
+    "kind": "verb",
+    "lemma": "retorquir",
+    "gloss": "to retort · to answer back",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To answer sharply. Literary; in speech: responder, rebater.",
+      "ex": [
+        ["'Nunca!', retorquiu ela.","'Never!' she retorted."],
+        ["Ele retorquiu com ironia.","He answered back sarcastically."]
+      ]
+    }
+  },
+  "retrato#portrait": {
+    "key": "retrato#portrait",
+    "kind": "word",
+    "lemma": "retrato",
+    "gloss": "portrait · picture",
+    "info": "A portrait or photograph of a person. Retrato falado = a police sketch."
+  },
+  "revelação#revelation": {
+    "key": "revelação#revelation",
+    "kind": "word",
+    "lemma": "revelação",
+    "gloss": "revelation",
+    "info": "Plural revelações. Also a newcomer who impresses: a revelação do ano."
+  },
+  "rezar#pray": {
+    "key": "rezar#pray",
+    "kind": "verb",
+    "lemma": "rezar",
+    "gloss": "to pray · to say (prayers)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Rezar = to pray, to say set prayers: rezar o terço (say the rosary), rezar um pai-nosso. Orar is more formal. Rezar para que… = to pray that… (+ subjunctive).",
+      "ex": [
+        ["Minha avó reza todo dia.","My grandmother prays every day."],
+        ["Vou rezar pra dar tudo certo.","I'll pray it all works out."]
+      ]
+    }
+  },
+  "rico#rich": {
+    "key": "rico#rich",
+    "kind": "word",
+    "lemma": "rico",
+    "gloss": "rich",
+    "info": "Rich, wealthy; also rich in something (rico em ferro). Um ricaço = a very rich man."
+  },
+  "ridículo#ridiculous": {
+    "key": "ridículo#ridiculous",
+    "kind": "word",
+    "lemma": "ridículo",
+    "gloss": "ridiculous",
+    "info": "Laughable, absurd. Que ridículo! = how ridiculous! Fazer papel de ridículo = to make a fool of yourself; in slang, pagar mico. (Passar ridículo is European Portuguese.)"
+  },
+  "rígido#stiff": {
+    "key": "rígido#stiff",
+    "kind": "word",
+    "lemma": "rígido",
+    "gloss": "stiff · rigid · strict"
+  },
+  "rijo#hard": {
+    "key": "rijo#hard",
+    "kind": "word",
+    "lemma": "rijo",
+    "gloss": "hard · firmly · vigorously",
+    "info": "Hard, stiff, strong; as an adverb, hard, with force: jurava rijo = he swore hard. Rare in Brazil today; speech: com força, firme."
+  },
+  "rio-de-janeiro#phrase": {
+    "key": "rio-de-janeiro#phrase",
+    "kind": "phrase",
+    "lemma": "Rio de Janeiro",
+    "gloss": "Rio de Janeiro",
+    "info": "'January River': the Portuguese reached the bay in January 1502. Capital of Brazil until 1960."
+  },
+  "rir#laugh": {
+    "key": "rir#laugh",
+    "kind": "verb",
+    "lemma": "rir",
+    "gloss": "to laugh",
+    "verb": {
+      "form": "Irregular: rio, ri, rimos, riem; imperfect ria; past ri, riu.",
+      "use": "Rir = to laugh. Rir de = to laugh at. Morrer de rir = to die laughing. In speech also 'dar risada'.",
+      "ex": [
+        ["Rimos muito.","We laughed a lot."],
+        ["Não ri de mim!","Don't laugh at me!"],
+        ["Morri de rir.","I died laughing."]
+      ]
+    }
+  },
+  "riscado#scratches": {
+    "key": "riscado#scratches",
+    "kind": "word",
+    "lemma": "riscado",
+    "gloss": "the scratched lines · what was scratched",
+    "info": "From riscar (to scratch, draw lines). O riscado = the lines already scratched. Brazilian idiom: entender do riscado = to know your stuff."
+  },
+  "riscar#scratch": {
+    "key": "riscar#scratch",
+    "kind": "verb",
+    "lemma": "riscar",
+    "gloss": "to scratch (marks) · to scribble · to cross out",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (risquei).",
+      "use": "Riscar = to scratch, draw lines on, or cross out: riscar um nome da lista. Riscar um fósforo = to strike a match.",
+      "ex": [
+        ["Quem riscou a parede?","Who scribbled on the wall?"],
+        ["Risca o meu nome da lista.","Cross my name off the list."]
+      ]
+    }
+  },
+  "risco#scratch": {
+    "key": "risco#scratch",
+    "kind": "word",
+    "lemma": "risco",
+    "gloss": "scratch · line · mark",
+    "info": "A scratched line or mark (from riscar). The same word also means 'risk': correr risco = to run a risk."
+  },
+  "riso#laugh": {
+    "key": "riso#laugh",
+    "kind": "word",
+    "lemma": "riso",
+    "gloss": "laugh · laughter",
+    "info": "From rir. Today also 'risada': dar risada = to laugh."
+  },
+  "risonho#smiling": {
+    "key": "risonho#smiling",
+    "kind": "word",
+    "lemma": "risonho",
+    "gloss": "smiling · cheerful",
+    "info": "Always smiling, cheerful. From riso (laughter). Um futuro risonho = a bright future."
+  },
+  "rispidez#sharpness": {
+    "key": "rispidez#sharpness",
+    "kind": "word",
+    "lemma": "rispidez",
+    "gloss": "sharpness · harshness · curtness",
+    "info": "A harsh, curt manner. From ríspido (harsh)."
+  },
+  "ríspido#curt": {
+    "key": "ríspido#curt",
+    "kind": "word",
+    "lemma": "ríspido",
+    "gloss": "curt · harsh · brusque",
+    "info": "Rough and abrupt in manner or tone. Rispidez = harshness."
+  },
+  "ritual#ritual": {
+    "key": "ritual#ritual",
+    "kind": "word",
+    "lemma": "ritual",
+    "gloss": "ritual · rite",
+    "info": "The fixed order of a ceremony. Plural rituais."
+  },
+  "rival#rival": {
+    "key": "rival#rival",
+    "kind": "word",
+    "lemma": "rival",
+    "gloss": "rival",
+    "info": "A rival; plural rivais."
+  },
+  "robespierre#robespierre": {
+    "key": "robespierre#robespierre",
+    "kind": "name",
+    "lemma": "Robespierre",
+    "gloss": "Robespierre",
+    "info": "Maximilien Robespierre, a leader of the French Revolution: a favourite topic for after-dinner talk."
+  },
+  "roça#countryside": {
+    "key": "roça#countryside",
+    "kind": "word",
+    "lemma": "roça",
+    "gloss": "the country · small farm",
+    "info": "The countryside, a farm in the interior. Da roça = from the country, countrified: comida da roça (country food). Still everyday in Brazil."
+  },
+  "rodaque#frock-coat": {
+    "key": "rodaque#frock-coat",
+    "kind": "word",
+    "lemma": "rodaque",
+    "gloss": "frock coat (a man's long coat)",
+    "info": "A kind of man's coat of the time, long and fitted.",
+    "note": "Gone from use, like the coat itself."
+  },
+  "roer#gnaw": {
+    "key": "roer#gnaw",
+    "kind": "verb",
+    "lemma": "roer",
+    "gloss": "to gnaw · to nibble",
+    "verb": {
+      "form": "Irregular in a few forms: roo, rói, roemos, roem; past roí, roeu; participle roído.",
+      "use": "Roer = to gnaw: o rato roeu a roupa do rei de Roma (a famous tongue-twister). Roer as unhas = to bite your nails. Duro de roer = a hard nut to crack. Rói is the 3rd person singular.",
+      "ex": [
+        ["O cachorro roeu o sapato.","The dog chewed the shoe."],
+        ["Pare de roer as unhas!","Stop biting your nails!"],
+        ["Esse problema é duro de roer.","This problem is a tough nut to crack."]
+      ]
+    }
+  },
+  "romper#burst-out": {
+    "key": "romper#burst-out",
+    "kind": "verb",
+    "lemma": "romper",
+    "gloss": "(romper em) to burst out (in) · to break",
+    "verb": {
+      "form": "Regular -er verb; participle rompido (roto is old).",
+      "use": "Romper = to break, tear: romper um contrato, romper com alguém (break up with someone). Romper em = to burst out in: romper em lágrimas (burst into tears). Ao romper do dia = at daybreak.",
+      "ex": [
+        ["Ela rompeu em lágrimas.","She burst into tears."],
+        ["Eles romperam o namoro.","They broke up."]
+      ]
+    }
+  },
+  "rosário#rosary": {
+    "key": "rosário#rosary",
+    "kind": "word",
+    "lemma": "rosário",
+    "gloss": "rosary",
+    "info": "A string of beads for counting prayers, and the prayers themselves. Rezar o rosário = to say the rosary. Um rosário de queixas = a long string of complaints."
+  },
+  "rosto#face": {
+    "key": "rosto#face",
+    "kind": "word",
+    "lemma": "rosto",
+    "gloss": "face"
+  },
+  "roupa#clothes": {
+    "key": "roupa#clothes",
+    "kind": "word",
+    "lemma": "roupa",
+    "gloss": "clothes · clothing",
+    "info": "A roupa (singular) = clothes. Roupa suja = dirty laundry."
+  },
+  "rua-das-violas#phrase": {
+    "key": "rua-das-violas#phrase",
+    "kind": "phrase",
+    "lemma": "Rua das Violas",
+    "gloss": "Rua das Violas (a street in old Rio)",
+    "info": "A street in the centre of Rio, named after the viola (guitar) makers. The book calls it 'antiga' (former): by the time of writing it had another name."
+  },
   "rua-de-mata-cavalos#phrase": {
     "key": "rua-de-mata-cavalos#phrase",
     "kind": "phrase",
     "lemma": "Rua de Mata-cavalos",
     "gloss": "Mata-cavalos Street",
     "info": "Literally 'Kill-horses Street', in central Rio. It's now Rua do Riachuelo, in Lapa / Centro: you can walk it."
+  },
+  "rua#street": {
+    "key": "rua#street",
+    "kind": "word",
+    "lemma": "rua",
+    "gloss": "street",
+    "info": "A street. Na rua = in the street, out (estou na rua = I'm out). Rua! = get out!"
+  },
+  "rude#rough": {
+    "key": "rude#rough",
+    "kind": "word",
+    "lemma": "rude",
+    "gloss": "rough · hard · coarse",
+    "info": "Of work or life: hard, rough (ofícios rudes = rough chores). It can also mean rude, uncouth, but 'mal-educado' is the everyday word for rude."
+  },
+  "rudeza#roughness": {
+    "key": "rudeza#roughness",
+    "kind": "word",
+    "lemma": "rudeza",
+    "gloss": "roughness · crudeness · rudeness",
+    "info": "Something rough or crude; also rudeness."
+  },
+  "ruidoso#noisy": {
+    "key": "ruidoso#noisy",
+    "kind": "word",
+    "lemma": "ruidoso",
+    "gloss": "noisy"
+  },
+  "ruim#bad": {
+    "key": "ruim#bad",
+    "kind": "word",
+    "lemma": "ruim",
+    "gloss": "bad · nasty · wicked",
+    "info": "Bad, nasty (people and things). The everyday Brazilian word for 'bad': o filme é ruim. Of a person, ruim = mean, wicked. Note the stress on the i: ru-IM."
+  },
+  "rumor#noise": {
+    "key": "rumor#noise",
+    "kind": "word",
+    "lemma": "rumor",
+    "gloss": "noise · sound · (today) rumour",
+    "info": "In 1899 rumor was a low noise, a sound: o rumor da porta = the sound of the door. Today it means a rumour, gossip.",
+    "note": "For a sound today: 'barulho' or 'ruído'."
   }
 }

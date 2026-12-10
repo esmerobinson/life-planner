@@ -1,0 +1,16 @@
+{
+  "zangar#get-angry": {
+    "key": "zangar#get-angry",
+    "kind": "verb",
+    "lemma": "zangar",
+    "gloss": "to get angry (zangar-se)",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (zanguei). Usually reflexive: zangar-se.",
+      "use": "Zangar-se = to get cross. Zangado = cross, angry. In Brazil it sounds a bit old or gentle; everyday words are 'ficar bravo' or 'ficar com raiva'.",
+      "ex": [
+        ["Não se zangue!","Don't get cross!"],
+        ["Ele ficou bravo comigo.","He got angry with me (everyday)."]
+      ]
+    }
+  }
+}

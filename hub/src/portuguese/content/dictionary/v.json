@@ -1,23 +1,374 @@
 {
-  "vivo#i-live": {
-    "key": "vivo#i-live",
-    "kind": "verb",
-    "lemma": "viver",
-    "gloss": "I live",
-    "verb": {
-      "form": "presente · eu. Viver = to live (be alive, live a life); morar = to live somewhere.",
-      "use": "Viver = to live (be alive, live a life, live somewhere in a broad sense). Morar = to live at an address. Both appear in this paragraph: 'vivo só' and 'a casa em que moro'.",
-      "ex": [["Vivo bem.","I live well."],["Ela vive viajando.","She's always travelling (lit. lives travelling)."]]
+  "vá-lá#phrase": {
+    "key": "vá-lá#phrase",
+    "kind": "phrase",
+    "lemma": "vá lá",
+    "gloss": "but there it is · never mind",
+    "info": "Literally 'let it go there' (vá = subjunctive of ir).",
+    "note": "Brazilians now say 'mas tudo bem' or 'mas enfim'. 'Vá lá' sounds old-fashioned or European.",
+    "modern": {
+      "line": "…um desejo tão particular que me dá vergonha contar, mas enfim.",
+      "how": "Mas enfim = but anyway / but there it is: very common, to wave something off. Tudo bem = it's fine. Fazer o quê? = what can you do?",
+      "ex": [
+        ["Perdi o ônibus, mas enfim.","I missed the bus, but anyway."],
+        ["Choveu o dia todo. Fazer o quê?","It rained all day. What can you do?"]
+      ],
+      "left": "Vá lá is still used for 'fine, go on then': 'Vá lá, eu te ajudo' (okay, fine, I'll help you), with a slightly old or European feel."
     }
   },
-  "vexa#embarrasses": {
-    "key": "vexa#embarrasses",
+  "vá#so-be-it": {
+    "key": "vá#so-be-it",
+    "kind": "word",
+    "lemma": "vá",
+    "gloss": "fine · so be it",
+    "info": "A form of ir (go), used alone to let something pass: 'that would be fine, never mind'. The same idea as 'vá lá'."
+  },
+  "vagamente#vaguely": {
+    "key": "vagamente#vaguely",
+    "kind": "word",
+    "lemma": "vagamente",
+    "gloss": "vaguely",
+    "info": "From vago (vague) + -mente (= -ly)."
+  },
+  "vagar#slowness": {
+    "key": "vagar#slowness",
+    "kind": "word",
+    "lemma": "vagar",
+    "gloss": "slowness · leisure",
+    "info": "A noun here: unhurried slowness. Com vagar = slowly, at leisure.",
+    "note": "Literary. Today: 'lentidão', or 'com calma'."
+  },
+  "vagar#wander": {
+    "key": "vagar#wander",
+    "kind": "verb",
+    "lemma": "vagar",
+    "gloss": "to wander · to roam",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (vaguei).",
+      "use": "Vagar = to wander about with no fixed aim. Also (of a job or seat) to become free: vagou uma vaga (a vacancy came up). In speech for wandering: andar sem rumo.",
+      "ex": [
+        ["Vagou pela cidade a noite toda.","He wandered the city all night."],
+        ["Vagou um lugar na turma.","A place came up in the class."]
+      ]
+    }
+  },
+  "vagaroso#slow": {
+    "key": "vagaroso#slow",
+    "kind": "word",
+    "lemma": "vagaroso",
+    "gloss": "slow · unhurried",
+    "note": "Today in speech: 'devagar' (slowly) or 'lento'."
+  },
+  "vago#vague": {
+    "key": "vago#vague",
+    "kind": "word",
+    "lemma": "vago",
+    "gloss": "vague · (also) vacant, free",
+    "info": "Unclear: uma resposta vaga. Also empty, free: o lugar está vago? = is this seat free?"
+  },
+  "vaidade#vanity": {
+    "key": "vaidade#vanity",
+    "kind": "word",
+    "lemma": "vaidade",
+    "gloss": "vanity · pride",
+    "info": "Vanity, too much pride in yourself or your looks. Vaidoso = vain."
+  },
+  "valer-a-pena#phrase": {
+    "key": "valer-a-pena#phrase",
+    "kind": "phrase",
+    "lemma": "valer a pena",
+    "gloss": "to be worth it · to be worthwhile",
+    "info": "Valer a pena + infinitive = to be worth doing: vale a pena ver (it's worth seeing). Here pena = trouble, effort. Very common: vale a pena? (is it worth it?)."
+  },
+  "valer#be-worth": {
+    "key": "valer#be-worth",
+    "kind": "verb",
+    "lemma": "valer",
+    "gloss": "to be worth · (valer por) to be as good as",
+    "verb": {
+      "form": "Irregular in the eu form: valho (presente), valha (subjunctive).",
+      "use": "Valer = to be worth: quanto vale? (how much is it worth?). Valer a pena = to be worth it. Valer por = to count as, be as good as. Vale! = OK, deal! Valeu! = thanks! (slang).",
+      "ex": [
+        ["Vale a pena ver esse filme.","This film is worth seeing."],
+        ["Valeu pela ajuda!","Thanks for the help!"],
+        ["Esse vale por dois.","This one counts for two."]
+      ]
+    }
+  },
+  "valer#help": {
+    "key": "valer#help",
+    "kind": "verb",
+    "lemma": "valer",
+    "gloss": "to come to (someone's) aid · to help",
+    "verb": {
+      "form": "Irregular in the eu form: valho; subjunctive valha.",
+      "use": "Valer a alguém = to help someone out, come to their rescue. This sense is literary today, but it lives on in the cry 'Valha-me Deus!' (God help me!) and, from the same verb, in slang 'Valeu!' = thanks!",
+      "ex": [
+        ["Valha-me Deus!","God help me!"],
+        ["Valeu pela ajuda!","Thanks for the help!"]
+      ]
+    },
+    "note": "Literary in this sense. Today: 'ajudar', 'socorrer', 'dar uma força'.",
+    "modern": {
+      "line": "Nem foi só nessa ocasião que minha mãe ajudou eles.",
+      "how": "Ajudar alguém = to help someone (no 'a' needed in speech). Dar uma força (a alguém) = to give someone a hand. Socorrer = to come to the rescue, in an emergency. Salvar = to save, get someone out of trouble: você me salvou!",
+      "ex": [
+        ["Minha mãe sempre ajudou eles.","My mother always helped them."],
+        ["Me dá uma força aqui?","Can you give me a hand here?"],
+        ["Você me salvou!","You saved me!"]
+      ],
+      "left": "'Valha-me Deus!' and 'Valha-nos Deus!' (God help us!) are still said, especially by older people. 'Valeu!' (thanks!) is everyday slang all over Brazil."
+    }
+  },
+  "varanda#veranda": {
+    "key": "varanda#veranda",
+    "kind": "word",
+    "lemma": "varanda",
+    "gloss": "veranda · balcony"
+  },
+  "varão#male": {
+    "key": "varão#male",
+    "kind": "word",
+    "lemma": "varão",
+    "gloss": "male · boy (child) · man",
+    "info": "A male, a man; 'se fosse varão' = if it were a boy. Formal and old; it survives in 'filho varão' (male child, son) in older or legal writing.",
+    "note": "Today: 'se fosse menino'."
+  },
+  "variar#vary": {
+    "key": "variar#vary",
+    "kind": "verb",
+    "lemma": "variar",
+    "gloss": "to vary · to have a change",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Variar = to vary, to change. 'Pra variar' = for a change (often ironic: 'late again, for a change').",
+      "ex": [
+        ["Quis variar um pouco.","I wanted a bit of a change."],
+        ["Pra variar, ele chegou atrasado.","He arrived late, as usual (lit. for a change)."]
+      ]
+    }
+  },
+  "vário#various": {
+    "key": "vário#various",
+    "kind": "word",
+    "lemma": "vário",
+    "gloss": "various · of many kinds",
+    "info": "De vária espécie = of various kinds. Today usually plural: vários = several (vários dias)."
+  },
+  "velar#watch-over": {
+    "key": "velar#watch-over",
+    "kind": "verb",
+    "lemma": "velar",
+    "gloss": "(velar por) to watch over · to keep watch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Velar por = to watch over, take care of (formal). Velar alguém = to keep vigil over someone, especially the dead: um velório is a wake. Everyday speech says 'cuidar de'.",
+      "ex": [
+        ["Os pais velam pelos filhos.","Parents watch over their children."],
+        ["Passaram a noite velando o corpo.","They spent the night keeping vigil over the body."]
+      ]
+    }
+  },
+  "veleidade#notion": {
+    "key": "veleidade#notion",
+    "kind": "word",
+    "lemma": "veleidade",
+    "gloss": "notion · passing whim · faint wish",
+    "info": "A wish that comes suddenly and does not last, or a plan that will never be carried out. Literary. Ter veleidades de = to have a fancy to, half want to."
+  },
+  "velhice#old-age": {
+    "key": "velhice#old-age",
+    "kind": "word",
+    "lemma": "velhice",
+    "gloss": "old age"
+  },
+  "velho#old": {
+    "key": "velho#old",
+    "kind": "word",
+    "lemma": "velho",
+    "gloss": "old"
+  },
+  "vender#pass-off": {
+    "key": "vender#pass-off",
+    "kind": "verb",
+    "lemma": "vender (vender-se por)",
+    "gloss": "to pass yourself off (as) · to sell",
+    "note": "'Vender-se por' is old. Today: 'se passar por' (to pass yourself off as).",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Vender = to sell. Vender-se por = to pass yourself off as: vendendo-se por médico = making himself out to be a doctor.",
+      "ex": [
+        ["Vendo meu carro.","I'm selling my car."],
+        ["Ele se passava por médico.","He passed himself off as a doctor (today)."]
+      ]
+    }
+  },
+  "vender#sell": {
+    "key": "vender#sell",
+    "kind": "verb",
+    "lemma": "vender",
+    "gloss": "to sell",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Vender = to sell: vender a casa. Vende-se = for sale. Vender-se por = to pass yourself off as.",
+      "ex": [
+        ["Vendi meu carro.","I sold my car."],
+        ["Vende-se apartamento.","Flat for sale."]
+      ]
+    }
+  },
+  "veneração#veneration": {
+    "key": "veneração#veneration",
+    "kind": "word",
+    "lemma": "veneração",
+    "gloss": "veneration · deep respect",
+    "info": "Deep respect, almost religious. Cheio de veneração = full of reverence."
+  },
+  "ver#see": {
+    "key": "ver#see",
+    "kind": "verb",
+    "lemma": "ver",
+    "gloss": "to see",
+    "verb": {
+      "form": "Irregular: vejo, vê, vemos, veem; past vi, viu; participle visto; subjunctive veja.",
+      "use": "Ver = to see, watch. Vê se… = see if you can…, try to… (a friendly push). Ver + person + infinitive = to see someone do something: vi ele sair.",
+      "ex": [
+        ["Vi o filme ontem.","I watched the film yesterday."],
+        ["Vê se chega cedo!","Try to get here early!"],
+        ["Vi ela sair.","I saw her leave."]
+      ]
+    }
+  },
+  "verdade#truth": {
+    "key": "verdade#truth",
+    "kind": "word",
+    "lemma": "verdade",
+    "gloss": "truth",
+    "info": "Verdade é que… = the truth is that… É verdade = it's true. Na verdade = actually."
+  },
+  "verdadeiramente#truly": {
+    "key": "verdadeiramente#truly",
+    "kind": "word",
+    "lemma": "verdadeiramente",
+    "gloss": "truly · really",
+    "info": "From verdadeiro (true) + -mente (= -ly). In speech: de verdade, realmente."
+  },
+  "vergonha#shame": {
+    "key": "vergonha#shame",
+    "kind": "word",
+    "lemma": "vergonha",
+    "gloss": "shame · embarrassment",
+    "info": "Ter vergonha de = to be embarrassed to, ashamed of. Que vergonha! = how embarrassing! Vergonha de dizer = shame at saying."
+  },
+  "verme#worm": {
+    "key": "verme#worm",
+    "kind": "word",
+    "lemma": "verme",
+    "gloss": "worm · grub",
+    "info": "A worm or grub; also the bookworm that eats old paper. Used for a despicable person too: aquele verme! An earthworm is a minhoca."
+  },
+  "verniz#patent-leather": {
+    "key": "verniz#patent-leather",
+    "kind": "word",
+    "lemma": "verniz",
+    "gloss": "patent leather · varnish",
+    "info": "Varnish, or glossy patent leather: sapatos de verniz = patent-leather shoes, smart shoes for fine occasions. Today also nail varnish in Portugal; Brazil says esmalte."
+  },
+  "verossimilhança#plausibility": {
+    "key": "verossimilhança#plausibility",
+    "kind": "word",
+    "lemma": "verossimilhança",
+    "gloss": "plausibility · likelihood",
+    "info": "Seeming true; from verossímil (likely, believable): vero (true) + símil (like)."
+  },
+  "verso#verse": {
+    "key": "verso#verse",
+    "kind": "word",
+    "lemma": "verso",
+    "gloss": "line of poetry · (os versos) poems",
+    "info": "Versos = verses, poetry. Also 'o verso' = the back of a page."
+  },
+  "verter#shed": {
+    "key": "verter#shed",
+    "kind": "verb",
+    "lemma": "verter",
+    "gloss": "to shed (tears) · to pour",
+    "note": "Literary. Today: 'chorar' (to cry) or 'derramar lágrimas'.",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Verter = to pour out, to shed: verter lágrimas (to shed tears), verter sangue (to shed blood). Literary; in speech you just 'chorar'. Verter also means to translate (verter para o inglês) in formal writing.",
+      "ex": [
+        ["Ela verteu lágrimas de alegria.","She shed tears of joy. (literary)"],
+        ["Ela chorou muito.","She cried a lot. (everyday)"]
+      ]
+    }
+  },
+  "vertigem#giddiness": {
+    "key": "vertigem#giddiness",
+    "kind": "word",
+    "lemma": "vertigem",
+    "gloss": "giddiness · dizziness · vertigo",
+    "info": "Dizziness; also a giddy excitement that turns your head. Plural vertigens."
+  },
+  "véspera#day-before": {
+    "key": "véspera#day-before",
+    "kind": "word",
+    "lemma": "véspera",
+    "gloss": "the day (or night) before · eve",
+    "info": "Na véspera = the day before. Véspera de Natal = Christmas Eve. Às vésperas de = on the eve of."
+  },
+  "veste#garment": {
+    "key": "veste#garment",
+    "kind": "word",
+    "lemma": "veste",
+    "gloss": "garment · clothing",
+    "info": "Formal or literary. Everyday: roupa."
+  },
+  "vestido#clothes": {
+    "key": "vestido#clothes",
+    "kind": "word",
+    "lemma": "vestido",
+    "gloss": "clothes · suit (of clothes)",
+    "info": "In 1899 'vestido' could mean any garment or a man's suit.",
+    "note": "Today 'vestido' means a woman's dress. For clothes in general: 'roupa'."
+  },
+  "vestido#dress": {
+    "key": "vestido#dress",
+    "kind": "word",
+    "lemma": "vestido",
+    "gloss": "dress",
+    "info": "A woman's dress: um vestido escuro = a dark dress."
+  },
+  "vestir#put-on": {
+    "key": "vestir#put-on",
+    "kind": "verb",
+    "lemma": "vestir",
+    "gloss": "to put on (clothes) · to dress",
+    "verb": {
+      "form": "Irregular in the eu form: visto (presente), vista (subjunctive); otherwise regular -ir.",
+      "use": "Vestir = to put on (a piece of clothing) or to dress someone: vestir a camisa, vestir o filho. Vestir-se = to get dressed. In speech, 'pôr' and 'botar' are common for putting clothes on: põe o casaco!",
+      "ex": [
+        ["Vou vestir uma camisa.","I'll put a shirt on."],
+        ["Ela vestiu as crianças.","She dressed the children."],
+        ["Veste o casaco, está frio!","Put your coat on, it's cold!"]
+      ]
+    }
+  },
+  "vexame#humiliation": {
+    "key": "vexame#humiliation",
+    "kind": "word",
+    "lemma": "vexame",
+    "gloss": "humiliation · shame · embarrassment",
+    "info": "A shameful, embarrassing situation. Still everyday in Brazil: passar vexame = to embarrass yourself. From vexar (to embarrass)."
+  },
+  "vexar#embarrass": {
+    "key": "vexar#embarrass",
     "kind": "verb",
     "lemma": "vexar",
-    "gloss": "embarrasses",
+    "gloss": "to embarrass",
     "note": "Rare today. People say 'me dá vergonha' or 'tenho vergonha de…'.",
     "verb": {
-      "form": "presente · ele. 'me vexa' = it embarrasses me.",
+      "form": "Regular -ar verb.",
       "use": "Vexar = to embarrass, shame. Survives mostly in 'vexame' (an embarrassing scene): que vexame!",
       "ex": [
         ["Que vexame!","How embarrassing!"],
@@ -36,14 +387,83 @@
       "left": "Vexar itself is gone from speech, but its family lives on: vexame (an embarrassing scene) is everyday Brazilian, especially 'passar vexame' = to embarrass yourself ('Passei o maior vexame na festa'). In the Northeast, 'vexado' means 'in a hurry'."
     }
   },
-  "varanda#veranda": {"key":"varanda#veranda","kind":"word","lemma":"varanda","gloss":"veranda · balcony"},
-  "vinha#came": {
-    "key": "vinha#came",
+  "vez#time": {
+    "key": "vez#time",
+    "kind": "word",
+    "lemma": "vez",
+    "gloss": "time (occasion)",
+    "info": "Uma vez = once, três vezes = three times, outra vez = again, às vezes = sometimes. 'Muita vez' (1899) = often; today 'muitas vezes'."
+  },
+  "viagem#journey": {
+    "key": "viagem#journey",
+    "kind": "word",
+    "lemma": "viagem",
+    "gloss": "journey · trip",
+    "info": "Boa viagem! = Have a good trip!"
+  },
+  "vida#life": {
+    "key": "vida#life",
+    "kind": "word",
+    "lemma": "vida",
+    "gloss": "life"
+  },
+  "vigário#parish-priest": {
+    "key": "vigário#parish-priest",
+    "kind": "word",
+    "lemma": "vigário",
+    "gloss": "parish priest · vicar",
+    "info": "The priest in charge of a parish. 'Conto do vigário' = a con trick, a scam (lit. the vicar's tale), very common in Brazil."
+  },
+  "vingar#survive": {
+    "key": "vingar#survive",
+    "kind": "verb",
+    "lemma": "vingar",
+    "gloss": "to survive · to thrive · (also) to avenge",
+    "info": "Of a baby, a plant or a plan: to live, take hold, succeed. The everyday meaning today is 'to avenge': vingar-se de alguém = to get revenge on someone.",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (vinguei).",
+      "use": "Vingar (no object) = to survive, to thrive, to work out: a planta não vingou (the plant didn't take), o projeto não vingou (the plan came to nothing). Vingar (with an object) / vingar-se = to avenge, take revenge: ele se vingou.",
+      "ex": [
+        ["As mudas não vingaram.","The seedlings didn't take."],
+        ["A ideia não vingou.","The idea never caught on."],
+        ["Ele jurou se vingar.","He swore to take revenge."]
+      ]
+    }
+  },
+  "vinho#wine": {
+    "key": "vinho#wine",
+    "kind": "word",
+    "lemma": "vinho",
+    "gloss": "wine",
+    "info": "Vinho tinto = red wine; vinho branco = white wine."
+  },
+  "vinte#twenty": {
+    "key": "vinte#twenty",
+    "kind": "common",
+    "lemma": "vinte",
+    "gloss": "twenty"
+  },
+  "vintém#penny": {
+    "key": "vintém#penny",
+    "kind": "word",
+    "lemma": "vintém",
+    "gloss": "penny · farthing (an old coin)",
+    "info": "An old coin worth twenty réis, very little money. Sem um vintém = without a penny. Still in the saying 'não tem um vintém' = he's broke."
+  },
+  "vir-a#come-to": {
+    "key": "vir-a#come-to",
+    "kind": "common",
+    "lemma": "vir a",
+    "gloss": "to come to (do)",
+    "info": "The 'a' of vir a + infinitive: vim a aprender = I came to learn, I ended up learning."
+  },
+  "vir#come": {
+    "key": "vir#come",
     "kind": "verb",
     "lemma": "vir",
-    "gloss": "(it) came · dated",
+    "gloss": "to come · (here) to date from",
     "verb": {
-      "form": "imperfeito · ela. 'vinha do decênio anterior' = it dated from the decade before.",
+      "form": "Irregular: venho, vem, vimos, vêm; past vim, veio.",
       "use": "Vir is irregular: venho, vem, vimos, vêm; past vim, veio; imperfect vinha; future subjunctive vier ('quando você vier' = when you come).",
       "ex": [
         ["Ele vinha todo domingo.","He used to come every Sunday."],
@@ -51,23 +471,209 @@
       ]
     }
   },
-  "velha#old": {"key":"velha#old","kind":"word","lemma":"velho","gloss":"old"},
-  "vida#life": {"key":"vida#life","kind":"word","lemma":"vida","gloss":"life"},
-  "vá-lá#phrase": {
-    "key": "vá-lá#phrase",
-    "kind": "phrase",
-    "lemma": "vá lá",
-    "gloss": "but there it is · never mind",
-    "info": "Literally 'let it go there' (vá = subjunctive of ir).",
-    "note": "Brazilians now say 'mas tudo bem' or 'mas enfim'. 'Vá lá' sounds old-fashioned or European.",
-    "modern": {
-      "line": "…um desejo tão particular que me dá vergonha contar, mas enfim.",
-      "how": "Mas enfim = but anyway / but there it is: very common, to wave something off. Tudo bem = it's fine. Fazer o quê? = what can you do?",
+  "vir#come-to": {
+    "key": "vir#come-to",
+    "kind": "verb",
+    "lemma": "vir a",
+    "gloss": "to come to (do) · to end up (doing)",
+    "verb": {
+      "form": "Irregular: venho, vem, vimos, vêm; past vim, veio. The second verb stays in the infinitive.",
+      "use": "Vir a + infinitive = to come to do, to end up doing, often after a while: vim a saber = I came to know, I found out. Formal or written in Brazil; in speech: acabar (acabei sabendo), descobrir.",
       "ex": [
-        ["Perdi o ônibus, mas enfim.","I missed the bus, but anyway."],
-        ["Choveu o dia todo. Fazer o quê?","It rained all day. What can you do?"]
+        ["Só vim a saber disso anos depois.","I only found out about it years later."],
+        ["Ele veio a ser presidente.","He went on to become president."]
+      ]
+    }
+  },
+  "virgem#virgin": {
+    "key": "virgem#virgin",
+    "kind": "word",
+    "lemma": "virgem",
+    "gloss": "virgin · untouched",
+    "info": "Virgem de = untouched by, with no experience of. A Virgem = the Virgin Mary. Plural virgens."
+  },
+  "virtude#virtue": {
+    "key": "virtude#virtue",
+    "kind": "word",
+    "lemma": "virtude",
+    "gloss": "virtue",
+    "info": "Em virtude de = because of (formal)."
+  },
+  "visita#visit": {
+    "key": "visita#visit",
+    "kind": "word",
+    "lemma": "visita",
+    "gloss": "visit · visitor",
+    "info": "Fazer (uma) visita = to pay a visit. A visita can also be the visitor: chegou visita! = we've got visitors!"
+  },
+  "vista#eyes": {
+    "key": "vista#eyes",
+    "kind": "word",
+    "lemma": "vista",
+    "gloss": "sight · eyes · view",
+    "info": "The sense of sight, the eyes: tenho a vista cansada (my eyes are tired). Also a view: uma vista linda. À vista = in cash."
+  },
+  "viúvo#widower": {
+    "key": "viúvo#widower",
+    "kind": "word",
+    "lemma": "viúvo / viúva",
+    "gloss": "widower · widow · widowed",
+    "info": "Viúvo = widower, viúva = widow. As an adjective: widowed. For a mixed group the masculine plural covers both: os três viúvos = the three widowed (two women and a man, or the like)."
+  },
+  "viver#live": {
+    "key": "viver#live",
+    "kind": "verb",
+    "lemma": "viver",
+    "gloss": "to live",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Viver = to live (be alive, live a life, live somewhere in a broad sense). Morar = to live at an address: vivo só (I live alone), but a casa em que moro (the house I live in).",
+      "ex": [
+        ["Vivo bem.","I live well."],
+        ["Ela vive viajando.","She's always travelling (lit. lives travelling)."]
+      ]
+    }
+  },
+  "vivo#living": {
+    "key": "vivo#living",
+    "kind": "word",
+    "lemma": "vivo",
+    "gloss": "living · alive · lively · bright",
+    "info": "Alive (está vivo), lively, bright (cores vivas). Ao vivo = live (on TV)."
+  },
+  "vizinhança#neighbourhood": {
+    "key": "vizinhança#neighbourhood",
+    "kind": "word",
+    "lemma": "vizinhança",
+    "gloss": "the neighbours · neighbourhood",
+    "info": "The people who live nearby, or the area itself. A vizinhança toda sabe = all the neighbours know."
+  },
+  "vizinho#neighbour": {
+    "key": "vizinho#neighbour",
+    "kind": "word",
+    "lemma": "vizinho",
+    "gloss": "neighbour"
+  },
+  "vocação#vocation": {
+    "key": "vocação#vocation",
+    "kind": "word",
+    "lemma": "vocação",
+    "gloss": "vocation · calling",
+    "info": "A calling, especially to be a priest or nun; also a talent: ter vocação para música."
+  },
+  "você#you": {
+    "key": "você#you",
+    "kind": "common",
+    "lemma": "você",
+    "gloss": "you",
+    "info": "The everyday 'you' in Brazil, with the 3rd person verb: você vai. In 1899 it was friendly and familiar; to be polite you said o senhor / a senhora."
+  },
+  "vocês#you-all": {
+    "key": "vocês#you-all",
+    "kind": "common",
+    "lemma": "vocês",
+    "gloss": "you (plural)",
+    "info": "The everyday plural 'you' in Brazil, with the 3rd person plural verb: vocês estão, vocês querem. Vós has gone from speech."
+  },
+  "volta#turn": {
+    "key": "volta#turn",
+    "kind": "word",
+    "lemma": "volta",
+    "gloss": "turn · loop · return",
+    "info": "A turn, loop or wrap (uma gravata de muitas voltas = a cravat wound round many times); also a return (a volta pra casa), and a stroll: dar uma volta (go for a walk)."
+  },
+  "voltar#come-back": {
+    "key": "voltar#come-back",
+    "kind": "verb",
+    "lemma": "voltar",
+    "gloss": "to come back · to go back",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Voltar = to come or go back. Voltar a + infinitive = to do again: voltou a chover. Já volto! = I'll be right back.",
+      "ex": [
+        ["Já volto!","Be right back!"],
+        ["Ele voltou para casa.","He went back home."],
+        ["Voltou a chover.","It started raining again."]
+      ]
+    }
+  },
+  "voltar#turn": {
+    "key": "voltar#turn",
+    "kind": "verb",
+    "lemma": "voltar (voltar-se)",
+    "gloss": "to turn (towards) · (voltar-se) to turn round",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Voltar = to turn something towards: voltado para = facing. Voltar-se = to turn round, turn to: voltou-se para mim = he turned to me. In speech: virar (ela se virou).",
+      "ex": [
+        ["A casa é voltada para o mar.","The house faces the sea."],
+        ["Ela se virou pra mim.","She turned to me. (everyday)"]
+      ]
+    }
+  },
+  "vomitório#emetic": {
+    "key": "vomitório#emetic",
+    "kind": "word",
+    "lemma": "vomitório",
+    "gloss": "emetic (medicine to make you vomit)",
+    "info": "From vomitar (to vomit). An old treatment; the word is rare today."
+  },
+  "vontade#will": {
+    "key": "vontade#will",
+    "kind": "word",
+    "lemma": "vontade",
+    "gloss": "will · wish · desire",
+    "info": "Sem vontade = without (real) wish, half-hearted. Ter vontade de = to feel like: tenho vontade de chorar. Fique à vontade = make yourself at home."
+  },
+  "vos#you-all": {
+    "key": "vos#you-all",
+    "kind": "common",
+    "lemma": "vos",
+    "gloss": "you · to you (plural, vós)",
+    "info": "The object form of vós, the old plural 'you': agradeço-vos = I thank you (all). Brazil has dropped vós; today: 'agradeço a vocês'."
+  },
+  "vós#you-all": {
+    "key": "vós#you-all",
+    "kind": "common",
+    "lemma": "vós",
+    "gloss": "you (plural, old)",
+    "info": "The old plural 'you'. Brazil has dropped it from speech; it is kept in prayers, the Bible and solemn speeches. Today: vocês. Its verb forms end in -is or -stes: passastes = you passed."
+  },
+  "vosso#your": {
+    "key": "vosso#your",
+    "kind": "word",
+    "lemma": "vosso",
+    "gloss": "your (vós)",
+    "info": "Your, belonging to vós: vossos pés = your feet. Gone from Brazilian speech; today seu or de vocês."
+  },
+  "voz#voice": {
+    "key": "voz#voice",
+    "kind": "word",
+    "lemma": "voz",
+    "gloss": "voice",
+    "info": "Em voz baixa = in a low voice. Abafar a voz = to lower, muffle your voice."
+  },
+  "vulgar#plain-speech": {
+    "key": "vulgar#plain-speech",
+    "kind": "word",
+    "lemma": "vulgar",
+    "gloss": "everyday speech · common · vulgar",
+    "info": "Traduzido em vulgar = translated into plain, everyday language. Today vulgar mostly means crude or vulgar."
+  },
+  "vulgo#common-people": {
+    "key": "vulgo#common-people",
+    "kind": "word",
+    "lemma": "vulgo",
+    "gloss": "the common people · ordinary folk",
+    "info": "O vulgo = ordinary people, as opposed to the learned.",
+    "modern": {
+      "line": "…mas no sentido que o povo deu: de homem calado e fechado.",
+      "how": "O povo / as pessoas = people in general. Popularmente = popularly, in everyday use: popularmente conhecido como… (popularly known as…).",
+      "ex": [
+        ["O povo chama ele de Zé.","People call him Zé."],
+        ["É popularmente conhecido como Dom Casmurro.","He's popularly known as Dom Casmurro."]
       ],
-      "left": "Vá lá is still used for 'fine, go on then': 'Vá lá, eu te ajudo' (okay, fine, I'll help you), with a slightly old or European feel."
+      "left": "Today 'vulgo' survives as 'also known as' before a nickname, especially in the news: José da Silva, vulgo Zé Pequeno. The adjective 'vulgar' means 'common' or 'crude'."
     }
   }
 }

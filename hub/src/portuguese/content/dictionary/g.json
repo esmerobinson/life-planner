@@ -1,11 +1,351 @@
 {
-  "grinaldas#garlands": {"key":"grinaldas#garlands","kind":"word","lemma":"grinalda","gloss":"garlands"},
-  "grandes#large": {"key":"grandes#large","kind":"word","lemma":"grande","gloss":"large · big"},
+  "gabriel#gabriel": {
+    "key": "gabriel#gabriel",
+    "kind": "name",
+    "lemma": "Gabriel",
+    "gloss": "Gabriel (the archangel)",
+    "info": "The archangel Gabriel; also a common name."
+  },
+  "gaiola#cage": {
+    "key": "gaiola#cage",
+    "kind": "word",
+    "lemma": "gaiola",
+    "gloss": "cage · birdcage",
+    "info": "A cage, especially for birds."
+  },
+  "gamão#backgammon": {
+    "key": "gamão#backgammon",
+    "kind": "word",
+    "lemma": "gamão",
+    "gloss": "backgammon"
+  },
+  "ganhar#win": {
+    "key": "ganhar#win",
+    "kind": "verb",
+    "lemma": "ganhar",
+    "gloss": "to win · to gain · to earn",
+    "verb": {
+      "form": "Regular -ar verb; participles ganhado and ganho (ganho is the usual one).",
+      "use": "Ganhar = to win, earn, get: ganhar dinheiro (earn money), ganhar um presente (get a present). Tem-se ganho o principal = the main thing has been won.",
+      "ex": [
+        ["Ganhei!","I won!"],
+        ["Quanto você ganha?","How much do you earn?"],
+        ["Ganhei um livro de presente.","I got a book as a present."]
+      ]
+    }
+  },
+  "gastar#spend": {
+    "key": "gastar#spend",
+    "kind": "verb",
+    "lemma": "gastar",
+    "gloss": "to spend · to use up",
+    "verb": {
+      "form": "Regular -ar verb; participle gasto (gastado also exists).",
+      "use": "Gastar = to spend (money, time), to wear out. O tempo é gasto em… = the time is spent on…",
+      "ex": [
+        ["Gastei muito dinheiro.","I spent a lot of money."],
+        ["Não gaste seu tempo com isso.","Don't waste your time on that."]
+      ]
+    }
+  },
+  "gaturamo#euphonia": {
+    "key": "gaturamo#euphonia",
+    "kind": "word",
+    "lemma": "gaturamo",
+    "gloss": "euphonia (a small songbird)",
+    "info": "Several small songbirds common in Brazil, also called tem-tem. In English, euphonias; long kept as cage birds for their song."
+  },
+  "gênero#kind": {
+    "key": "gênero#kind",
+    "kind": "word",
+    "lemma": "gênero",
+    "gloss": "kind · sort · genre",
+    "info": "A kind or sort; a genre (gênero musical); grammatical gender; gender. Portugal spells it género."
+  },
+  "gênesis#genesis": {
+    "key": "gênesis#genesis",
+    "kind": "name",
+    "lemma": "Gênesis",
+    "gloss": "Genesis",
+    "info": "The first book of the Bible, which tells of the creation of the world in six days: 'and the evening and the morning were the first day'."
+  },
+  "gênio#genius": {
+    "key": "gênio#genius",
+    "kind": "word",
+    "lemma": "gênio",
+    "gloss": "genius · nature · temper",
+    "info": "Genius (talent, or a gifted person); also temperament: ter mau gênio = to be bad-tempered. Here his nature, his gift. Portugal spells it génio."
+  },
+  "gente#folk": {
+    "key": "gente#folk",
+    "kind": "word",
+    "lemma": "gente",
+    "gloss": "people · folk · family",
+    "info": "A gente do Pádua = Pádua's family, his people. Careful: in Brazilian speech 'a gente' also means 'we' (a gente vai = we're going)."
+  },
+  "geologia#geology": {
+    "key": "geologia#geology",
+    "kind": "word",
+    "lemma": "geologia",
+    "gloss": "geology"
+  },
+  "gesto#face": {
+    "key": "gesto#face",
+    "kind": "word",
+    "lemma": "gesto",
+    "gloss": "face · expression · look",
+    "info": "In older Portuguese, gesto could mean a person's face or expression: levava o gesto mudado = my face was changed. Today gesto means a gesture, a movement.",
+    "note": "Today: 'cara' or 'expressão' (eu devia estar com outra cara)."
+  },
+  "gesto#gesture": {
+    "key": "gesto#gesture",
+    "kind": "word",
+    "lemma": "gesto",
+    "gloss": "gesture · move"
+  },
+  "glória#gloria": {
+    "key": "glória#gloria",
+    "kind": "name",
+    "lemma": "Glória",
+    "gloss": "Glória (D. Glória, the narrator's mother)",
+    "info": "A first name meaning 'glory'."
+  },
+  "glória#glory": {
+    "key": "glória#glory",
+    "kind": "word",
+    "lemma": "glória",
+    "gloss": "glory · fame",
+    "info": "Glory, fame, honour. Glória a Deus! = Glory to God! Also a woman's name."
+  },
+  "gole#sip": {
+    "key": "gole#sip",
+    "kind": "word",
+    "lemma": "gole",
+    "gloss": "sip · gulp · mouthful",
+    "info": "A mouthful of drink: um gole de água. Num gole só = in one gulp."
+  },
+  "gordo#fat": {
+    "key": "gordo#fat",
+    "kind": "word",
+    "lemma": "gordo",
+    "gloss": "fat",
+    "info": "Fat. Also, fondly, 'gordo / gorda' as a nickname. The noun for fat (on the body, in food) is gordura."
+  },
+  "gordura#fat": {
+    "key": "gordura#fat",
+    "kind": "word",
+    "lemma": "gordura",
+    "gloss": "fat · fatness",
+    "info": "Fat (in food or on the body), being fat. The adjective is gordo."
+  },
+  "gostar#like": {
+    "key": "gostar#like",
+    "kind": "verb",
+    "lemma": "gostar (de)",
+    "gloss": "to like",
+    "verb": {
+      "form": "Regular -ar verb. Always with de: gostar de algo.",
+      "use": "Gostar de = to like. The de joins the article: gostar do livro, dos hábitos. Gostar de + infinitive = to like doing.",
+      "ex": [
+        ["Gosto de café.","I like coffee."],
+        ["Ela não gosta dos vizinhos.","She doesn't like the neighbours."],
+        ["Você gostou do filme?","Did you like the film?"]
+      ]
+    }
+  },
+  "gosto#pleasure": {
+    "key": "gosto#pleasure",
+    "kind": "word",
+    "lemma": "gosto",
+    "gloss": "pleasure · liking",
+    "info": "The pleasure of doing something: o gosto de recordar = the pleasure of remembering. Com gosto = gladly. Gosto ou desgosto = pleasure or pain."
+  },
   "gosto#taste": {
     "key": "gosto#taste",
     "kind": "word",
     "lemma": "gosto",
     "gloss": "taste · fashion",
     "info": "'era gosto do tempo' = it was the fashion of the time."
+  },
+  "governar#govern": {
+    "key": "governar#govern",
+    "kind": "verb",
+    "lemma": "governar",
+    "gloss": "to govern · to rule",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Governar = to govern, rule. Governo = government.",
+      "ex": [
+        ["Quem governa o país?","Who governs the country?"],
+        ["Pedro II governou por quase cinquenta anos.","Pedro II ruled for almost fifty years."]
+      ]
+    }
+  },
+  "gozo#joy": {
+    "key": "gozo#joy",
+    "kind": "word",
+    "lemma": "gozo",
+    "gloss": "joy · delight · pleasure",
+    "info": "A pleasant feeling, enjoyment. Today in Brazil this sense is literary: in everyday speech gozo means sexual climax, and gozação means teasing.",
+    "note": "In Brazil today say 'prazer' or 'alegria' for this: 'a sensação de uma alegria nova'."
+  },
+  "graça#wit": {
+    "key": "graça#wit",
+    "kind": "word",
+    "lemma": "graça",
+    "gloss": "wit · humour · grace",
+    "info": "Ter graça = to be funny; sem graça = dull, or embarrassed. Also grace (graças a Deus) and de graça = free of charge."
+  },
+  "grande#great": {
+    "key": "grande#great",
+    "kind": "word",
+    "lemma": "grande",
+    "gloss": "great",
+    "info": "Before a noun, grande often means 'great' rather than 'big': um grande homem = a great man; um homem grande = a big man."
+  },
+  "grande#large": {
+    "key": "grande#large",
+    "kind": "word",
+    "lemma": "grande",
+    "gloss": "large · big"
+  },
+  "gratificação#allowance": {
+    "key": "gratificação#allowance",
+    "kind": "word",
+    "lemma": "gratificação",
+    "gloss": "allowance · bonus · extra pay",
+    "info": "Extra pay on top of a salary, for a special job or post. Also a reward or tip."
+  },
+  "grato#grateful": {
+    "key": "grato#grateful",
+    "kind": "word",
+    "lemma": "grato",
+    "gloss": "grateful",
+    "info": "Formal; in speech 'agradecido'. Ficar grato a alguém = to be grateful to someone."
+  },
+  "grau#degree": {
+    "key": "grau#degree",
+    "kind": "word",
+    "lemma": "grau",
+    "gloss": "degree · level",
+    "info": "A degree (of temperature, an angle, intensity): vinte graus. Also a level of schooling: ensino de segundo grau (the old name for secondary school)."
+  },
+  "gravata-de-mola#phrase": {
+    "key": "gravata-de-mola#phrase",
+    "kind": "phrase",
+    "lemma": "gravata de mola",
+    "gloss": "clip-on tie (with a spring)",
+    "info": "Mola = spring. A ready-made tie held by a spring clip."
+  },
+  "gravata#tie": {
+    "key": "gravata#tie",
+    "kind": "word",
+    "lemma": "gravata",
+    "gloss": "tie (necktie)"
+  },
+  "grave#serious": {
+    "key": "grave#serious",
+    "kind": "word",
+    "lemma": "grave",
+    "gloss": "serious · grave",
+    "info": "Gravíssimo = extremely serious: the -íssimo superlative."
+  },
+  "grinalda#garland": {
+    "key": "grinalda#garland",
+    "kind": "word",
+    "lemma": "grinalda",
+    "gloss": "garland"
+  },
+  "gritar#shout": {
+    "key": "gritar#shout",
+    "kind": "verb",
+    "lemma": "gritar",
+    "gloss": "to shout · to scream",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Gritar = to shout, scream, yell. Gritar com alguém = to shout at someone. Um grito = a shout.",
+      "ex": [
+        ["Não grita comigo!","Don't shout at me!"],
+        ["Ela gritou de medo.","She screamed in fear."]
+      ]
+    }
+  },
+  "grosso#stocky": {
+    "key": "grosso#stocky",
+    "kind": "word",
+    "lemma": "grosso",
+    "gloss": "stocky · thick-set",
+    "info": "Of a person's build: stocky, thick-set. Careful: about a person, Brazilian speech today takes grosso to mean rude; for build say 'atarracado' or 'parrudo'."
+  },
+  "grosso#thick": {
+    "key": "grosso#thick",
+    "kind": "word",
+    "lemma": "grosso",
+    "gloss": "thick · coarse · (Brazil) rude",
+    "info": "Thick: cabelo grosso (thick hair). In Brazilian speech grosso also means rude, rough-mannered: não seja grosso!"
+  },
+  "grotesco#grotesque": {
+    "key": "grotesco#grotesque",
+    "kind": "word",
+    "lemma": "grotesco",
+    "gloss": "grotesque",
+    "info": "Absurd and ugly; o grotesco = the grotesque, comic distortion in art."
+  },
+  "guapo#dashing": {
+    "key": "guapo#dashing",
+    "kind": "word",
+    "lemma": "guapo",
+    "gloss": "dashing · handsome",
+    "info": "Handsome, gallant.",
+    "note": "Rare in Brazil today (it is the everyday Spanish for 'good-looking'). Brazilians say 'bonito', 'lindo', 'gato' (slang). In Rio Grande do Sul speech, guapo means brave, bold."
+  },
+  "guardar-rancor#phrase": {
+    "key": "guardar-rancor#phrase",
+    "kind": "phrase",
+    "lemma": "guardar rancor",
+    "gloss": "to bear a grudge",
+    "info": "Rancor = resentment. Não guardo rancor = I don't hold a grudge. Still everyday."
+  },
+  "guardar#keep": {
+    "key": "guardar#keep",
+    "kind": "verb",
+    "lemma": "guardar",
+    "gloss": "to keep · to put away",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Guardar = to keep, put away, save: guarda isso pra mim (keep this for me), guardar segredo (keep a secret), guardar rancor (bear a grudge).",
+      "ex": [
+        ["Guarda isso na gaveta.","Put this away in the drawer."],
+        ["Sabe guardar segredo?","Can you keep a secret?"]
+      ]
+    }
+  },
+  "guiar#direct": {
+    "key": "guiar#direct",
+    "kind": "verb",
+    "lemma": "guiar",
+    "gloss": "to direct · to guide · to drive",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Guiar = to guide, lead, direct. In older Brazilian speech guiar also means to drive a car (today: dirigir).",
+      "ex": [
+        ["Ele nos guiou pela cidade.","He showed us round the city."],
+        ["Quem vai dirigir?","Who's going to drive? (everyday)"]
+      ]
+    }
+  },
+  "guilhotina#guillotine": {
+    "key": "guilhotina#guillotine",
+    "kind": "word",
+    "lemma": "guilhotina",
+    "gloss": "guillotine",
+    "info": "The guillotine of the French Revolution."
+  },
+  "gulodice#greed": {
+    "key": "gulodice#greed",
+    "kind": "word",
+    "lemma": "gulodice",
+    "gloss": "greed (for sweets) · sweet tooth · (also) a treat",
+    "info": "From guloso (greedy for food, especially sweets). Also the sweet itself: gulodices = treats."
   }
 }

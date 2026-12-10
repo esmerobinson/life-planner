@@ -1,4 +1,822 @@
 {
+  "sabão#soap": {
+    "key": "sabão#soap",
+    "kind": "word",
+    "lemma": "sabão",
+    "gloss": "soap",
+    "info": "Plural sabões. In Brazil sabão is mostly laundry soap; a bar of toilet soap is 'sabonete'."
+  },
+  "saber#know": {
+    "key": "saber#know",
+    "kind": "verb",
+    "lemma": "saber",
+    "gloss": "to know (a fact) · to know how",
+    "verb": {
+      "form": "Irregular: sei, sabe, sabemos, sabem; past soube; subjunctive saiba; soubesse.",
+      "use": "Saber = to know a fact, to know how to (sei nadar = I can swim). Ficar sabendo = to find out. Conhecer is for people and places.",
+      "ex": [
+        ["Não sei.","I don't know."],
+        ["Você sabe dirigir?","Can you drive?"],
+        ["Fiquei sabendo ontem.","I found out yesterday."]
+      ]
+    }
+  },
+  "sabor#flavour": {
+    "key": "sabor#flavour",
+    "kind": "word",
+    "lemma": "sabor",
+    "gloss": "flavour"
+  },
+  "sabugueiro#elder": {
+    "key": "sabugueiro#elder",
+    "kind": "word",
+    "lemma": "sabugueiro",
+    "gloss": "elder (shrub)",
+    "info": "The elder, a shrub with clusters of small white flowers and dark berries."
+  },
+  "sacrificar#sacrifice": {
+    "key": "sacrificar#sacrifice",
+    "kind": "verb",
+    "lemma": "sacrificar",
+    "gloss": "to sacrifice",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (sacrifiquei).",
+      "use": "To sacrifice; also to put down an animal.",
+      "ex": [
+        ["Ela sacrificou tudo pelos filhos.","She sacrificed everything for her children."],
+        ["Não quero sacrificar meu fim de semana.","I don't want to give up my weekend."]
+      ]
+    }
+  },
+  "sacrifício#sacrifice": {
+    "key": "sacrifício#sacrifice",
+    "kind": "word",
+    "lemma": "sacrifício",
+    "gloss": "sacrifice",
+    "info": "In Catholic language, the mass is 'the sacrifice'. Everyday: something given up: fazer um sacrifício."
+  },
+  "sacrilégio#sacrilege": {
+    "key": "sacrilégio#sacrilege",
+    "kind": "word",
+    "lemma": "sacrilégio",
+    "gloss": "sacrilege",
+    "info": "An offence against something holy. Não me tenhas por sacrilégio = don't think me sacrilegious (literally 'a sacrilege')."
+  },
+  "sacristão#sacristan": {
+    "key": "sacristão#sacristan",
+    "kind": "word",
+    "lemma": "sacristão",
+    "gloss": "sacristan · altar server",
+    "info": "The man who looks after the sacristy (the room for the priest's robes and vessels) and helps the priest at mass."
+  },
+  "sacudir#shake": {
+    "key": "sacudir#shake",
+    "kind": "verb",
+    "lemma": "sacudir",
+    "gloss": "to shake",
+    "verb": {
+      "form": "Irregular like subir: sacudo, sacode, sacudimos, sacodem.",
+      "use": "Sacudir = to shake: sacudir o tapete (shake the rug), sacudir alguém (shake someone). Sacudir a poeira = to dust yourself off, get over something.",
+      "ex": [
+        ["Sacode o tapete lá fora.","Shake the rug outside."],
+        ["Ela me sacudiu pra eu acordar.","She shook me to wake me up."]
+      ]
+    }
+  },
+  "sair#come-up": {
+    "key": "sair#come-up",
+    "kind": "verb",
+    "lemma": "sair",
+    "gloss": "to come up · to be won (a prize)",
+    "info": "Of a lottery prize: to come up for someone. The person who wins is 'lhe' (to him), and the prize is the subject.",
+    "verb": {
+      "form": "Irregular: saio, sai, saímos, saem; past saí, saiu.",
+      "use": "Sair usually means 'to go out', but a prize or a result 'sai' when it comes up: saiu o resultado (the result came out), o prêmio saiu para Recife (the prize went to someone in Recife). For the person, Brazilians say 'ganhar na loteria'.",
+      "ex": [
+        ["O prêmio saiu para um apostador de São Paulo.","The prize went to a player in São Paulo."],
+        ["Já saiu o resultado da prova?","Are the exam results out yet?"],
+        ["Ele ganhou na loteria.","He won the lottery."]
+      ]
+    }
+  },
+  "sair#leave": {
+    "key": "sair#leave",
+    "kind": "verb",
+    "lemma": "sair",
+    "gloss": "to leave · to go out",
+    "verb": {
+      "form": "Irregular: saio, sai, saímos, saem; past saí, saiu.",
+      "use": "Sair = to go out, leave. Sair de = to leave a place: não sai de lá = he never leaves the place. Sair com alguém = to go out with someone.",
+      "ex": [
+        ["Vou sair hoje à noite.","I'm going out tonight."],
+        ["Ele saiu de casa cedo.","He left home early."]
+      ]
+    }
+  },
+  "sala-de-visitas#phrase": {
+    "key": "sala-de-visitas#phrase",
+    "kind": "phrase",
+    "lemma": "sala de visitas",
+    "gloss": "drawing room · front parlour",
+    "info": "The best room of the house, where visitors were received.",
+    "note": "Today: 'sala de estar' (living room) or just 'sala'."
+  },
+  "sala#room": {
+    "key": "sala#room",
+    "kind": "word",
+    "lemma": "sala",
+    "gloss": "room · living room"
+  },
+  "saldo#remains": {
+    "key": "saldo#remains",
+    "kind": "word",
+    "lemma": "saldo",
+    "gloss": "remains · balance · what is left",
+    "info": "The balance of an account (o saldo da conta), what is left over. 'Os saldos da juventude' = what was left of her youth. Saldo positivo = a good outcome."
+  },
+  "saltar#jump": {
+    "key": "saltar#jump",
+    "kind": "verb",
+    "lemma": "saltar",
+    "gloss": "to jump · to leap",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Saltar = to jump, leap. Brazilians mostly say 'pular' for jumping; saltar is used for sports (salto em altura = high jump) and for getting off: saltar do ônibus.",
+      "ex": [
+        ["Ele saltou o muro.","He jumped over the wall."],
+        ["Vou saltar no próximo ponto.","I'm getting off at the next stop."]
+      ]
+    }
+  },
+  "saltinho#little-hop": {
+    "key": "saltinho#little-hop",
+    "kind": "word",
+    "lemma": "saltinho",
+    "gloss": "little hop · little jump",
+    "info": "Salto + -inho: a small jump. Aos saltinhos = in little hops, bit by bit."
+  },
+  "salvação#salvation": {
+    "key": "salvação#salvation",
+    "kind": "word",
+    "lemma": "salvação",
+    "gloss": "salvation · rescue",
+    "info": "Being saved; in religion, the soul's salvation. Você é a minha salvação! = you're a lifesaver!"
+  },
+  "salvar#save": {
+    "key": "salvar#save",
+    "kind": "verb",
+    "lemma": "salvar",
+    "gloss": "to save · to rescue",
+    "verb": {
+      "form": "Regular -ar verb; participles salvado and salvo.",
+      "use": "Salvar = to save, rescue: salvar a vida de alguém. Also to save a file: salvar o arquivo. Salve! is an old greeting, now slang in São Paulo.",
+      "ex": [
+        ["O médico salvou a vida dele.","The doctor saved his life."],
+        ["Não esquece de salvar o arquivo.","Don't forget to save the file."]
+      ]
+    }
+  },
+  "salvo#except": {
+    "key": "salvo#except",
+    "kind": "word",
+    "lemma": "salvo",
+    "gloss": "except · safe",
+    "info": "Salvo = except (formal): salvo engano = unless I'm mistaken. Also 'safe': são e salvo = safe and sound."
+  },
+  "sanguessuga#leech": {
+    "key": "sanguessuga#leech",
+    "kind": "word",
+    "lemma": "sanguessuga",
+    "gloss": "leech",
+    "info": "Sangue (blood) + sugar (to suck). Leeches were a common treatment in the 1800s. Today also a person who lives off others."
+  },
+  "santa-teresa#phrase": {
+    "key": "santa-teresa#phrase",
+    "kind": "phrase",
+    "lemma": "Santa Teresa",
+    "gloss": "Santa Teresa (a hill district of Rio)",
+    "info": "A hillside neighbourhood of Rio de Janeiro, then cooler and greener, a place for outings; today known for its old houses and its tram (bondinho)."
+  },
+  "santiago#santiago": {
+    "key": "santiago#santiago",
+    "kind": "name",
+    "lemma": "Santiago",
+    "gloss": "Santiago",
+    "info": "The narrator's surname: Bento Santiago."
+  },
+  "santo#saint": {
+    "key": "santo#saint",
+    "kind": "word",
+    "lemma": "santo",
+    "gloss": "saint · holy",
+    "info": "Santo = saint, holy; santa for a woman. Before a man's name starting with a consonant it becomes São (São José); before a vowel it stays Santo (Santo Antônio)."
+  },
+  "são-josé#phrase": {
+    "key": "são-josé#phrase",
+    "kind": "phrase",
+    "lemma": "S. José",
+    "gloss": "St Joseph's (the seminary)",
+    "info": "S. is short for São (Saint). 'O (seminário) de S. José' = the Seminário de São José, Rio de Janeiro's seminary for training priests."
+  },
+  "são-paulo#phrase": {
+    "key": "são-paulo#phrase",
+    "kind": "phrase",
+    "lemma": "São Paulo",
+    "gloss": "São Paulo",
+    "info": "The city of São Paulo. In the 1850s, a small town known for its law school (Faculdade de Direito, 1827); S. is short for São (Saint)."
+  },
+  "sapato#shoe": {
+    "key": "sapato#shoe",
+    "kind": "word",
+    "lemma": "sapato",
+    "gloss": "shoe",
+    "info": "A shoe. Sapato raso = a flat shoe."
+  },
+  "sarar#heal": {
+    "key": "sarar#heal",
+    "kind": "verb",
+    "lemma": "sarar",
+    "gloss": "to heal · to get better",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sarar = to heal, get well: a ferida sarou (the wound healed), já sarei da gripe (I'm over the flu). In Brazilian slang 'sarado' = fit, toned (from working out).",
+      "ex": [
+        ["A ferida já sarou.","The wound has healed."],
+        ["Sarou da gripe?","Are you over the flu?"]
+      ]
+    }
+  },
+  "satanás#satan": {
+    "key": "satanás#satan",
+    "kind": "name",
+    "lemma": "Satanás",
+    "gloss": "Satan",
+    "info": "The devil. Also Satã. In the tenor's story, a young composer thrown out of heaven's conservatory."
+  },
+  "satanista#satanist": {
+    "key": "satanista#satanist",
+    "kind": "word",
+    "lemma": "satanista",
+    "gloss": "Satanist · Satan's supporter",
+    "info": "Here: a partisan of Satan, the composer, in the argument over the opera."
+  },
+  "satisfação#satisfaction": {
+    "key": "satisfação#satisfaction",
+    "kind": "word",
+    "lemma": "satisfação",
+    "gloss": "satisfaction · pleasure",
+    "info": "Plural satisfações. 'Muito prazer' or 'É uma satisfação' = pleased to meet you. Dar satisfação = to explain yourself."
+  },
+  "satisfazer#satisfy": {
+    "key": "satisfazer#satisfy",
+    "kind": "verb",
+    "lemma": "satisfazer",
+    "gloss": "to satisfy · to fulfil",
+    "verb": {
+      "form": "Irregular, like fazer: satisfaço, satisfaz; past satisfiz, satisfez.",
+      "use": "Satisfazer = to satisfy, fulfil (wishes, needs). Satisfeito = satisfied, full (after eating).",
+      "ex": [
+        ["Estou satisfeito, obrigado.","I'm full, thanks."],
+        ["Ele satisfez os desejos da mãe.","He fulfilled his mother's wishes."]
+      ]
+    }
+  },
+  "satisfeito#pleased": {
+    "key": "satisfeito#pleased",
+    "kind": "word",
+    "lemma": "satisfeito",
+    "gloss": "pleased · satisfied · full",
+    "info": "Pleased, content: satisfeito com / de. After a meal: estou satisfeito = I'm full (polite)."
+  },
+  "saudade#longing": {
+    "key": "saudade#longing",
+    "kind": "word",
+    "lemma": "saudade",
+    "gloss": "longing · missing (someone or something)",
+    "info": "The feeling of missing someone or something that is gone or far away. Ter / sentir saudade(s) de = to miss: tenho saudade de você (I miss you). Saudades! = I miss you! A famous word with no single English equivalent."
+  },
+  "saúde#health": {
+    "key": "saúde#health",
+    "kind": "word",
+    "lemma": "saúde",
+    "gloss": "health",
+    "info": "Saúde! = Bless you! (after a sneeze) and Cheers!"
+  },
+  "se-é-que#phrase": {
+    "key": "se-é-que#phrase",
+    "kind": "phrase",
+    "lemma": "se é que",
+    "gloss": "if indeed · if in fact",
+    "info": "If (as may not be the case): se é que ele vem = if he's coming at all. Still everyday."
+  },
+  "se#if": {
+    "key": "se#if",
+    "kind": "common",
+    "lemma": "se",
+    "gloss": "if",
+    "info": "Se + Imperfeito do subjuntivo = 'if' for something imagined: se eu tivesse = if I had. Se + Futuro do subjuntivo = 'if' for something that may happen: se eu tiver = if I have."
+  },
+  "se#one": {
+    "key": "se#one",
+    "kind": "common",
+    "lemma": "se",
+    "gloss": "one · (it) is done",
+    "info": "A 'se' that hides who does the action: como se diz = as one says, as they say; vende-se = for sale (lit. 'sells itself'). Grammar books call it the passive se."
+  },
+  "se#self": {
+    "key": "se#self",
+    "kind": "common",
+    "lemma": "se",
+    "gloss": "himself · herself · itself · themselves",
+    "info": "The pronoun of verbs that act on their own subject (reflexive) or that always take it: consolar-se (to console yourself), levantar-se (to get up), esquecer-se (to forget)."
+  },
+  "seco#dry": {
+    "key": "seco#dry",
+    "kind": "word",
+    "lemma": "seco",
+    "gloss": "dry"
+  },
+  "secreto#secret": {
+    "key": "secreto#secret",
+    "kind": "word",
+    "lemma": "secreto",
+    "gloss": "secret",
+    "info": "The adjective; the noun is segredo (a secret). Amigo secreto = Secret Santa."
+  },
+  "sege#chaise": {
+    "key": "sege#chaise",
+    "kind": "word",
+    "lemma": "sege",
+    "gloss": "chaise · old carriage",
+    "info": "An old two-wheeled carriage with a single seat; loosely, any carriage. Gone from use."
+  },
+  "seguinte#following": {
+    "key": "seguinte#following",
+    "kind": "word",
+    "lemma": "seguinte",
+    "gloss": "following · next",
+    "info": "Next, following: no dia seguinte (the next day). In speech 'o seguinte' = the thing is: o seguinte: amanhã não posso."
+  },
+  "seguir#follow": {
+    "key": "seguir#follow",
+    "kind": "verb",
+    "lemma": "seguir",
+    "gloss": "to follow · to go on",
+    "verb": {
+      "form": "Irregular in the eu form: sigo, segue, seguimos, seguem.",
+      "use": "Seguir = to follow, go on: siga em frente (go straight on). Seguir-se = to follow, come next: seguiu-se um silêncio = a silence followed.",
+      "ex": [
+        ["Siga em frente.","Go straight on."],
+        ["Ela me segue no Instagram.","She follows me on Instagram."]
+      ]
+    }
+  },
+  "segundo#as": {
+    "key": "segundo#as",
+    "kind": "common",
+    "lemma": "segundo",
+    "gloss": "as · depending on (whether) · according to",
+    "info": "As a link word, segundo = according as, depending on: segundo eu ia ou vinha = as I went or came. Before a noun: according to (segundo ele = according to him). Segundo is also the number 'second'."
+  },
+  "segundo#second": {
+    "key": "segundo#second",
+    "kind": "word",
+    "lemma": "segundo",
+    "gloss": "second",
+    "info": "Second (in order), and a second of time: só um segundo! Segundo also means 'according to': segundo ele = according to him."
+  },
+  "segurar#hold": {
+    "key": "segurar#hold",
+    "kind": "verb",
+    "lemma": "segurar",
+    "gloss": "to hold",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Segurar = to hold, to keep hold of: segura minha mão (hold my hand). Segurar as pontas = to hold out, cope (slang). Seguro = safe, insurance.",
+      "ex": [
+        ["Segura isso pra mim?","Can you hold this for me?"],
+        ["Ela segurava o freio do cavalo.","She was holding the horse's bridle."]
+      ]
+    }
+  },
+  "seis#six": {
+    "key": "seis#six",
+    "kind": "common",
+    "lemma": "seis",
+    "gloss": "six",
+    "info": "Six. Careful in Brazil: when saying phone numbers, people say 'meia' (half a dozen) for six, so it isn't confused with três."
+  },
+  "seiva#sap": {
+    "key": "seiva#sap",
+    "kind": "word",
+    "lemma": "seiva",
+    "gloss": "sap · life force",
+    "info": "The juice that runs in plants; figuratively, energy, the force of life."
+  },
+  "selim#saddle": {
+    "key": "selim#saddle",
+    "kind": "word",
+    "lemma": "selim",
+    "gloss": "saddle (small, flat)",
+    "info": "A small, flat riding saddle.",
+    "note": "Today 'selim' is a bicycle or motorbike seat; a horse's saddle is 'sela'."
+  },
+  "sem-falta#phrase": {
+    "key": "sem-falta#phrase",
+    "kind": "phrase",
+    "lemma": "sem falta",
+    "gloss": "without fail",
+    "info": "Without fail, for sure: amanhã, sem falta! Still everyday."
+  },
+  "sem-mais-nada#phrase": {
+    "key": "sem-mais-nada#phrase",
+    "kind": "phrase",
+    "lemma": "sem mais nada",
+    "gloss": "with nothing more · and that's that",
+    "info": "With nothing else happening: it would have ended there. Assim, sem mais nem menos = just like that, out of the blue."
+  },
+  "sem-que#phrase": {
+    "key": "sem-que#phrase",
+    "kind": "phrase",
+    "lemma": "sem que",
+    "gloss": "without (+ subjunctive)",
+    "info": "Sem que + subjunctive = without something happening: saiu sem que ninguém visse (he left without anyone seeing). Always the subjunctive."
+  },
+  "sem#without": {
+    "key": "sem#without",
+    "kind": "common",
+    "lemma": "sem",
+    "gloss": "without"
+  },
+  "semana#week": {
+    "key": "semana#week",
+    "kind": "word",
+    "lemma": "semana",
+    "gloss": "week"
+  },
+  "semelhante#similar": {
+    "key": "semelhante#similar",
+    "kind": "word",
+    "lemma": "semelhante",
+    "gloss": "similar · like",
+    "info": "Semelhante a = similar to. Formal; in speech 'parecido com'."
+  },
+  "seminário#seminary": {
+    "key": "seminário#seminary",
+    "kind": "word",
+    "lemma": "seminário",
+    "gloss": "seminary (school for priests) · seminar",
+    "info": "A school where boys and young men trained to be Catholic priests."
+  },
+  "sempre-que#phrase": {
+    "key": "sempre-que#phrase",
+    "kind": "phrase",
+    "lemma": "sempre que",
+    "gloss": "whenever · every time",
+    "info": "Sempre que + verb = every time that: sempre que chove, a rua alaga (every time it rains, the street floods). For the future it takes the subjunctive: sempre que puder (whenever you can)."
+  },
+  "sempre#always": {
+    "key": "sempre#always",
+    "kind": "common",
+    "lemma": "sempre",
+    "gloss": "always"
+  },
+  "senão#except": {
+    "key": "senão#except",
+    "kind": "common",
+    "lemma": "senão",
+    "gloss": "except · only · otherwise",
+    "info": "Não… senão… = only: não falei senão depois de… = I only spoke after… On its own, senão = otherwise, or else: corre, senão você perde o trem."
+  },
+  "senhor#lord": {
+    "key": "senhor#lord",
+    "kind": "word",
+    "lemma": "Senhor",
+    "gloss": "the Lord (God)",
+    "info": "O Senhor, with a capital S = the Lord, God. Nosso Senhor = Our Lord. Brazilians say 'Nossa Senhora!' (Our Lady!) and 'Nossa!' for surprise."
+  },
+  "senhor#sir": {
+    "key": "senhor#sir",
+    "kind": "word",
+    "lemma": "senhor",
+    "gloss": "sir · (o senhor) you · gentleman",
+    "info": "Senhor = sir, gentleman, and the polite 'you' to a man: o senhor está enganado = you are mistaken (sir). Sr. is its short form.",
+    "note": "Still the polite 'you' in Brazil, especially to older people: O senhor quer um café?"
+  },
+  "senhora#lady": {
+    "key": "senhora#lady",
+    "kind": "word",
+    "lemma": "senhora",
+    "gloss": "lady · woman",
+    "info": "A woman, politely: uma senhora de idade = an elderly lady."
+  },
+  "senhora#madam": {
+    "key": "senhora#madam",
+    "kind": "word",
+    "lemma": "senhora",
+    "gloss": "madam · (a senhora) you · lady",
+    "info": "A senhora = the polite 'you' to a woman: a senhora persiste? = are you still set on…? Minha senhora = madam, ma'am.",
+    "note": "Still the polite 'you' to an older woman in Brazil."
+  },
+  "sensação#sensation": {
+    "key": "sensação#sensation",
+    "kind": "word",
+    "lemma": "sensação",
+    "gloss": "sensation · feeling",
+    "info": "A feeling in the body or mind. Fazer sensação = to cause a stir. Plural sensações."
+  },
+  "sentar#sit": {
+    "key": "sentar#sit",
+    "kind": "verb",
+    "lemma": "sentar",
+    "gloss": "to sit (down)",
+    "verb": {
+      "form": "Regular -ar verb. Often reflexive: sentar-se.",
+      "use": "Sentar(-se) = to sit down. Senta aí! = sit down! In Brazilian speech the se is often dropped: sentei do lado dele.",
+      "ex": [
+        ["Senta aqui do meu lado.","Sit here next to me."],
+        ["Ele se sentou perto da janela.","He sat down near the window."]
+      ]
+    }
+  },
+  "sentido#sense": {
+    "key": "sentido#sense",
+    "kind": "word",
+    "lemma": "sentido",
+    "gloss": "sense · meaning",
+    "info": "No sentido de = in the sense of. Faz sentido = it makes sense."
+  },
+  "sentimento#feeling": {
+    "key": "sentimento#feeling",
+    "kind": "word",
+    "lemma": "sentimento",
+    "gloss": "feeling",
+    "info": "A feeling, an emotion. Meus sentimentos = my condolences."
+  },
+  "sentir-falta-de#phrase": {
+    "key": "sentir-falta-de#phrase",
+    "kind": "phrase",
+    "lemma": "sentir (a) falta de",
+    "gloss": "to miss · to feel the lack of",
+    "info": "Falta = lack. Sentir falta de = to miss (a person, a thing): sinto falta de você = I miss you. Today usually without 'a'."
+  },
+  "sentir#feel": {
+    "key": "sentir#feel",
+    "kind": "verb",
+    "lemma": "sentir",
+    "gloss": "to feel",
+    "verb": {
+      "form": "Irregular in the eu form: sinto, sente, sentimos, sentem; past senti, sentiu.",
+      "use": "Sentir = to feel (an emotion, a pain): sinto medo, sinto falta de você (I miss you). Sentir-se = to feel (a certain way): me sinto bem. Sinto muito = I'm so sorry.",
+      "ex": [
+        ["Sinto muito.","I'm so sorry."],
+        ["Sinto falta de casa.","I miss home."],
+        ["Ela se sentiu sozinha.","She felt lonely."]
+      ]
+    }
+  },
+  "separação#separation": {
+    "key": "separação#separation",
+    "kind": "word",
+    "lemma": "separação",
+    "gloss": "separation · parting",
+    "info": "Being parted; today also a couple's separation. Plural separações."
+  },
+  "separar#separate": {
+    "key": "separar#separate",
+    "kind": "verb",
+    "lemma": "separar",
+    "gloss": "to separate · to split up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Separar = to separate, to set aside. Separar-se = to split up, divorce: eles se separaram.",
+      "ex": [
+        ["Eles se separaram.","They split up."],
+        ["Separa as roupas brancas.","Sort out the white clothes."]
+      ]
+    }
+  },
+  "sepultar#bury": {
+    "key": "sepultar#bury",
+    "kind": "verb",
+    "lemma": "sepultar",
+    "gloss": "to bury",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sepultar = to bury (a formal word). Everyday: enterrar. Sepultura = grave.",
+      "ex": [
+        ["Ele foi sepultado no Rio.","He was buried in Rio."],
+        ["Enterraram o cachorro no quintal.","They buried the dog in the back yard (everyday)."]
+      ]
+    }
+  },
+  "sepultura#grave": {
+    "key": "sepultura#grave",
+    "kind": "word",
+    "lemma": "sepultura",
+    "gloss": "grave · tomb",
+    "info": "A grave. From sepultar (to bury). Everyday speech also says 'túmulo' or 'cova'."
+  },
+  "sequer#even": {
+    "key": "sequer#even",
+    "kind": "common",
+    "lemma": "sequer",
+    "gloss": "(not) even",
+    "info": "With a negative: not even. Não disse sequer obrigado = he didn't even say thank you. Speech often says 'nem': nem disse obrigado."
+  },
+  "ser-mister#phrase": {
+    "key": "ser-mister#phrase",
+    "kind": "phrase",
+    "lemma": "é mister",
+    "gloss": "it is necessary",
+    "info": "Mister = need, necessity. É mister + infinitive = one must.",
+    "note": "Old-fashioned. Today: 'é preciso', 'é necessário'."
+  },
+  "ser#be": {
+    "key": "ser#be",
+    "kind": "verb",
+    "lemma": "ser",
+    "gloss": "to be",
+    "verb": {
+      "form": "Irregular: sou, é, somos, são; imperfect era; past foi.",
+      "use": "Ser is for what something IS (identity, ownership, what it's made of, permanent traits). Estar is for states that can change. A casa é própria (it's mine, a fact) vs a casa está suja (it's dirty right now).",
+      "ex": [
+        ["A casa é minha.","The house is mine."],
+        ["Quando eu era criança, morava no Rio.","When I was a child, I lived in Rio."],
+        ["Foi um dia ótimo.","It was a great day (one event, over: perfeito)."]
+      ]
+    }
+  },
+  "seráfico#seraphic": {
+    "key": "seráfico#seraphic",
+    "kind": "word",
+    "lemma": "seráfico",
+    "gloss": "seraphic · angelic",
+    "info": "Like a seraph, the highest kind of angel: pure, heavenly."
+  },
+  "serão#evening": {
+    "key": "serão#evening",
+    "kind": "word",
+    "lemma": "serão",
+    "gloss": "evening gathering · the evening hours",
+    "info": "The time after dinner when the family sat together talking, reading, playing cards.",
+    "note": "Old in this sense. Today 'fazer serão' = to work late."
+  },
+  "serenidade#calm": {
+    "key": "serenidade#calm",
+    "kind": "word",
+    "lemma": "serenidade",
+    "gloss": "calm · serenity",
+    "info": "Calm, peace of mind. From sereno (serene)."
+  },
+  "sereno#serene": {
+    "key": "sereno#serene",
+    "kind": "word",
+    "lemma": "sereno",
+    "gloss": "serene · calm",
+    "info": "Calm, peaceful. As a noun, o sereno = the night dew: ficar no sereno = to stay out in the night air."
+  },
+  "sério#serious": {
+    "key": "sério#serious",
+    "kind": "word",
+    "lemma": "sério",
+    "gloss": "serious · straight-faced",
+    "info": "Serious, not laughing; also honest: um homem sério. Sério? = really? Falando sério = seriously."
+  },
+  "serviço#chore": {
+    "key": "serviço#chore",
+    "kind": "word",
+    "lemma": "serviço",
+    "gloss": "work · chore · service",
+    "info": "Os serviços da casa = the housework, household chores. Serviço also means a job (estou no serviço = I'm at work) and service."
+  },
+  "servir-de#act-as": {
+    "key": "servir-de#act-as",
+    "kind": "common",
+    "lemma": "servir de + noun",
+    "gloss": "(to serve) as · (to act) as",
+    "info": "The 'de' of servir de: to act as, to be used as. Ela servia de sacristão = she acted as sacristan. Isso serve de lição = let that be a lesson."
+  },
+  "servir#serve": {
+    "key": "servir#serve",
+    "kind": "verb",
+    "lemma": "servir",
+    "gloss": "to serve · to be used (for)",
+    "verb": {
+      "form": "Irregular in the eu form: sirvo, serve, servimos, servem.",
+      "use": "Servir = to serve (food, a person, a cause). Servir para / a + infinitive = to be useful for: isso serve para quê? (what's this for?). Não serve = it's no good, it doesn't fit.",
+      "ex": [
+        ["Isso serve pra quê?","What's this for?"],
+        ["Essa calça não me serve mais.","These trousers don't fit me any more."],
+        ["Pode servir o jantar.","You can serve dinner."]
+      ]
+    }
+  },
+  "sete#seven": {
+    "key": "sete#seven",
+    "kind": "common",
+    "lemma": "sete",
+    "gloss": "seven",
+    "info": "Seven. Pintar o sete = to get up to mischief, paint the town red."
+  },
+  "sétimo#seventh": {
+    "key": "sétimo#seventh",
+    "kind": "word",
+    "lemma": "sétimo",
+    "gloss": "seventh",
+    "info": "Ao sétimo dia = on the seventh day: the missa de sétimo dia, a mass seven days after a death, still a custom in Brazil."
+  },
+  "seu#his": {
+    "key": "seu#his",
+    "kind": "common",
+    "lemma": "seu / sua",
+    "gloss": "his · her · its · their · your",
+    "info": "Seu agrees with the thing owned, not the owner: sua obra = his work. In Brazilian speech seu usually means 'your', and 'dele / dela' is used for his / her."
+  },
+  "sexual#sexual": {
+    "key": "sexual#sexual",
+    "kind": "word",
+    "lemma": "sexual",
+    "gloss": "sexual",
+    "info": "As in English. Plural sexuais."
+  },
+  "shakespeare#shakespeare": {
+    "key": "shakespeare#shakespeare",
+    "kind": "name",
+    "lemma": "Shakespeare",
+    "gloss": "Shakespeare",
+    "info": "William Shakespeare (1564–1616), the English playwright."
+  },
+  "si#himself": {
+    "key": "si#himself",
+    "kind": "common",
+    "lemma": "si",
+    "gloss": "himself · herself · oneself (after a preposition)",
+    "info": "Cada um sabe de si = everyone knows about himself. Com + si = consigo."
+  },
+  "significação#meaning": {
+    "key": "significação#meaning",
+    "kind": "word",
+    "lemma": "significação",
+    "gloss": "meaning · significance",
+    "info": "Meaning, importance. Today usually 'significado'."
+  },
+  "silêncio#silence": {
+    "key": "silêncio#silence",
+    "kind": "word",
+    "lemma": "silêncio",
+    "gloss": "silence"
+  },
+  "silogismo#syllogism": {
+    "key": "silogismo#syllogism",
+    "kind": "word",
+    "lemma": "silogismo",
+    "gloss": "syllogism",
+    "info": "A piece of logic in three steps: a premise, another premise, a conclusion. The joke: even José Dias's walk is a step-by-step argument."
+  },
+  "sim#yes": {
+    "key": "sim#yes",
+    "kind": "common",
+    "lemma": "sim",
+    "gloss": "yes · indeed",
+    "info": "'Eles, sim' = they indeed, THEY did: sim after a word stresses it."
+  },
+  "simples#simple": {
+    "key": "simples#simple",
+    "kind": "word",
+    "lemma": "simples",
+    "gloss": "simple · mere",
+    "info": "The same in the singular and plural. Before a noun it often means 'mere': uma simples repetição = a mere repetition."
+  },
+  "sinal#sign": {
+    "key": "sinal#sign",
+    "kind": "word",
+    "lemma": "sinal",
+    "gloss": "sign · signal",
+    "info": "Plural sinais. Also a traffic light (o sinal fechou), a deposit (dar um sinal) and a mole on the skin."
+  },
+  "sinfonia#overture": {
+    "key": "sinfonia#overture",
+    "kind": "word",
+    "lemma": "sinfonia",
+    "gloss": "overture · symphony",
+    "info": "In opera, the sinfonia is the overture, the music played before the curtain rises. Today mostly a symphony."
+  },
+  "sinhazinha#missy": {
+    "key": "sinhazinha#missy",
+    "kind": "word",
+    "lemma": "sinhazinha",
+    "gloss": "missy · little mistress",
+    "info": "Sinhá (from senhora) + -zinha: the word enslaved people used for the master's young daughter, or any young lady. The language of slavery.",
+    "note": "Gone from everyday speech; met today in history, novels and soap operas set in the slavery era."
+  },
+  "sinuoso#winding": {
+    "key": "sinuoso#winding",
+    "kind": "word",
+    "lemma": "sinuoso",
+    "gloss": "winding · roundabout · devious",
+    "info": "Full of curves: uma estrada sinuosa. Of a plan or a person: indirect, roundabout."
+  },
   "só#alone": {
     "key": "só#alone",
     "kind": "word",
@@ -7,6 +825,417 @@
     "info": "Here 'alone' (= sozinho). Elsewhere it often means 'only'.",
     "note": "Today: 'Moro sozinho'."
   },
-  "salas#rooms": {"key":"salas#rooms","kind":"word","lemma":"sala","gloss":"rooms · living rooms"},
-  "sabor#flavour": {"key":"sabor#flavour","kind":"word","lemma":"sabor","gloss":"flavour"}
+  "só#only": {
+    "key": "só#only",
+    "kind": "word",
+    "lemma": "só",
+    "gloss": "only · just",
+    "info": "Só = only, just: só não lhe dou moça = the only thing I won't give you is a girl. Before a verb or noun it means 'only'; after 'estar' or 'viver' it means 'alone'."
+  },
+  "sob#under": {
+    "key": "sob#under",
+    "kind": "common",
+    "lemma": "sob",
+    "gloss": "under",
+    "info": "Under, beneath (a bit formal): sob pressão = under pressure. For a place, speech says debaixo de: debaixo da mesa."
+  },
+  "sobrar#be-left-over": {
+    "key": "sobrar#be-left-over",
+    "kind": "verb",
+    "lemma": "sobrar",
+    "gloss": "to be left over · to be too much",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sobrar = to be left over: sobrou comida (there was food left over). The thing left over is the subject. Sobrar also means 'to be more than enough', and in slang, to be left out: eu sobrei (I was left on my own).",
+      "ex": [
+        ["Sobrou bolo de ontem.","There's cake left from yesterday."],
+        ["Guarda o que sobrar.","Keep whatever's left over. (sobrar: future subjunctive)"],
+        ["Não sobrou ninguém.","There was nobody left."]
+      ]
+    }
+  },
+  "sobre#on": {
+    "key": "sobre#on",
+    "kind": "common",
+    "lemma": "sobre",
+    "gloss": "on · over · about",
+    "info": "On, over: sobre a mesa. Also 'about': um livro sobre o Rio."
+  },
+  "sobremesa#dessert": {
+    "key": "sobremesa#dessert",
+    "kind": "word",
+    "lemma": "sobremesa",
+    "gloss": "dessert"
+  },
+  "sobrevivente#surviving": {
+    "key": "sobrevivente#surviving",
+    "kind": "word",
+    "lemma": "sobrevivente",
+    "gloss": "surviving · survivor",
+    "info": "Surviving; as a noun, a survivor. From sobreviver (to survive)."
+  },
+  "sofrer#bear": {
+    "key": "sofrer#bear",
+    "kind": "verb",
+    "lemma": "sofrer",
+    "gloss": "to bear · to endure · to suffer",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Sofrer = to suffer: sofrer de dor de cabeça (to suffer from headaches), sofrer um acidente (to have an accident). In 1899 it also meant 'to bear, put up with': não podia sofrer a desgraça = he couldn't bear the disgrace.",
+      "ex": [
+        ["Ela sofre de enxaqueca.","She suffers from migraines."],
+        ["Ele sofreu muito com a separação.","He suffered a lot over the break-up."]
+      ]
+    },
+    "note": "In the sense 'to bear, put up with' Brazilians say 'aguentar' or 'suportar'.",
+    "modern": {
+      "line": "…não ia aguentar a vergonha, ia se matar.",
+      "how": "Aguentar = to bear, stand, put up with: não aguento mais (I can't take any more). Suportar = to bear, a bit more formal; não suporto (I can't stand) is also used for people. Sofrer today means to suffer pain or sadness, not to tolerate.",
+      "ex": [
+        ["Não aguento mais esse calor.","I can't stand this heat any more."],
+        ["Ela não suporta mentira.","She can't stand lies."],
+        ["Ele sofreu muito.","He suffered a lot."]
+      ],
+      "left": "The old sense survives in the adjective 'insofrível' (unbearable, formal) and in 'sofrido' (long-suffering): uma vida sofrida."
+    }
+  },
+  "solo#solo": {
+    "key": "solo#solo",
+    "kind": "word",
+    "lemma": "solo",
+    "gloss": "solo (a card game)",
+    "info": "An old card game, a kind of ombre (voltarete). Solo also means the ground, soil, and a solo in music."
+  },
+  "soltar#let-go": {
+    "key": "soltar#let-go",
+    "kind": "verb",
+    "lemma": "soltar",
+    "gloss": "to let go (of) · to release · to loosen",
+    "verb": {
+      "form": "Regular -ar verb; past participle soltado / solto.",
+      "use": "Soltar = to let go, release, set free: solta o cachorro! Soltar-se = to come loose, to loosen up. Soltar pipa = to fly a kite (Brazil).",
+      "ex": [
+        ["Me solta!","Let go of me!"],
+        ["As crianças soltavam pipa na praia.","The kids were flying kites on the beach."]
+      ]
+    }
+  },
+  "soma#sum": {
+    "key": "soma#sum",
+    "kind": "word",
+    "lemma": "soma",
+    "gloss": "sum · total",
+    "info": "A sum, a total; also an amount of money: uma soma enorme. From somar (to add up)."
+  },
+  "sombra#shade": {
+    "key": "sombra#shade",
+    "kind": "word",
+    "lemma": "sombra",
+    "gloss": "shade · shadow · ghost",
+    "info": "Sombra = shadow, shade (from the sun), and in poetry a ghost, a shade of the dead."
+  },
+  "somente#only": {
+    "key": "somente#only",
+    "kind": "word",
+    "lemma": "somente",
+    "gloss": "only · merely",
+    "info": "A bit formal; in speech: só, apenas."
+  },
+  "sonhar#dream": {
+    "key": "sonhar#dream",
+    "kind": "verb",
+    "lemma": "sonhar",
+    "gloss": "to dream",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sonhar com = to dream about (in sleep): sonhei com você. Sonhar em + infinitive = to dream of doing: sonho em morar no Rio.",
+      "ex": [
+        ["Sonhei com você ontem.","I dreamed about you last night."],
+        ["Ela sonha em ser médica.","She dreams of being a doctor."]
+      ]
+    }
+  },
+  "sonho#dream": {
+    "key": "sonho#dream",
+    "kind": "word",
+    "lemma": "sonho",
+    "gloss": "dream",
+    "info": "A dream. Also a doughnut filled with cream, sold in Brazilian bakeries."
+  },
+  "soprano#soprano": {
+    "key": "soprano#soprano",
+    "kind": "word",
+    "lemma": "soprano",
+    "gloss": "soprano",
+    "info": "The highest female voice. Here 'o soprano' (masculine), the voice part; today people also say 'a soprano' for the singer."
+  },
+  "sorrir#smile": {
+    "key": "sorrir#smile",
+    "kind": "verb",
+    "lemma": "sorrir",
+    "gloss": "to smile",
+    "verb": {
+      "form": "Irregular, like rir: sorrio, sorri, sorrimos, sorriem; past sorri, sorriu.",
+      "use": "Sorrir = to smile. Sorriso = a smile.",
+      "ex": [
+        ["Ela sorriu pra mim.","She smiled at me."],
+        ["Sorria, você está sendo filmado.","Smile, you're on camera."]
+      ]
+    }
+  },
+  "sorte-grande#phrase": {
+    "key": "sorte-grande#phrase",
+    "kind": "phrase",
+    "lemma": "a sorte grande",
+    "gloss": "the jackpot · the first prize",
+    "info": "The top prize in a lottery. Tirar a sorte grande = to win the jackpot, also figuratively: to be very lucky."
+  },
+  "sossegado#quiet": {
+    "key": "sossegado#quiet",
+    "kind": "word",
+    "lemma": "sossegado",
+    "gloss": "quiet · peaceful · calm",
+    "info": "Peaceful, undisturbed. Fica sossegado! = don't worry, relax!"
+  },
+  "sozinho#alone": {
+    "key": "sozinho#alone",
+    "kind": "word",
+    "lemma": "sozinho",
+    "gloss": "alone · on your own",
+    "info": "Alone, by yourself: moro sozinha (I live alone); fiz sozinho (I did it myself). Very common in speech."
+  },
+  "subalterno#servile": {
+    "key": "subalterno#servile",
+    "kind": "word",
+    "lemma": "subalterno",
+    "gloss": "servile · subordinate · inferior"
+  },
+  "subir#go-up": {
+    "key": "subir#go-up",
+    "kind": "verb",
+    "lemma": "subir",
+    "gloss": "to go up · to rise · to climb",
+    "verb": {
+      "form": "Irregular: subo, sobe, subimos, sobem (u → o in sobe, sobem).",
+      "use": "Subir = to go up, to climb, to rise: subir a escada (go up the stairs), subir no ônibus (get on the bus). Os preços subiram = prices went up.",
+      "ex": [
+        ["Sobe aqui!","Come up here!"],
+        ["Subi no ônibus errado.","I got on the wrong bus."],
+        ["O preço subiu muito.","The price went up a lot."]
+      ]
+    }
+  },
+  "sublime#sublime": {
+    "key": "sublime#sublime",
+    "kind": "word",
+    "lemma": "sublime",
+    "gloss": "sublime · lofty",
+    "info": "Noble, exalted, of the highest beauty."
+  },
+  "sublinhar#underline": {
+    "key": "sublinhar#underline",
+    "kind": "verb",
+    "lemma": "sublinhar",
+    "gloss": "to underline · to stress",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Sublinhar = to underline (on paper) and to emphasise: ela sublinhou a importância do tema.",
+      "ex": [
+        ["Sublinhe as palavras novas.","Underline the new words."],
+        ["O professor sublinhou esse ponto.","The teacher stressed that point."]
+      ]
+    }
+  },
+  "subscrever#sign": {
+    "key": "subscrever#sign",
+    "kind": "verb",
+    "lemma": "subscrever",
+    "gloss": "to sign (a document) · to put your name to",
+    "note": "Formal today. In speech: 'assinar'.",
+    "verb": {
+      "form": "Regular -er verb; past participle subscrito.",
+      "use": "Subscrever = to sign at the bottom of a document, to commit to it, to agree with it formally. Everyday Brazilian: assinar (assinar um contrato). Note: to subscribe to a magazine or a service is also 'assinar' (fazer uma assinatura).",
+      "ex": [
+        ["Subscrevo integralmente o texto.","I fully endorse the text. (formal)"],
+        ["Assina aqui, por favor.","Sign here, please. (everyday)"]
+      ]
+    }
+  },
+  "substituir#stand-in": {
+    "key": "substituir#stand-in",
+    "kind": "verb",
+    "lemma": "substituir",
+    "gloss": "to stand in for · to replace",
+    "verb": {
+      "form": "Regular -ir verb; substituo, substitui, substituímos, substituem.",
+      "use": "Substituir = to replace, to stand in for someone. Substituto = a stand-in, substitute (a substitute teacher is 'professor substituto').",
+      "ex": [
+        ["Quem vai substituir a professora?","Who's going to stand in for the teacher?"],
+        ["Substituí o açúcar por mel.","I replaced the sugar with honey."]
+      ]
+    }
+  },
+  "suceder#happen": {
+    "key": "suceder#happen",
+    "kind": "verb",
+    "lemma": "suceder",
+    "gloss": "to happen · to follow",
+    "note": "For 'happen', everyday Brazilian uses 'acontecer'. Suceder survives as 'to succeed (someone)' and in 'sucesso' (success).",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Suceder = to happen (literary), and to follow, succeed someone: o filho sucedeu o pai. Sucedeu que… = it so happened that… Today 'acontecer' is the everyday verb.",
+      "ex": [
+        ["Sucedeu que o trem atrasou.","It so happened that the train was late (literary)."],
+        ["O que aconteceu?","What happened? (everyday)"]
+      ]
+    }
+  },
+  "sucessivamente#one-after-another": {
+    "key": "sucessivamente#one-after-another",
+    "kind": "word",
+    "lemma": "sucessivamente",
+    "gloss": "one after another · in succession",
+    "info": "Sucessivo + -mente (= -ly). E assim sucessivamente = and so on."
+  },
+  "suficiente#sufficient": {
+    "key": "suficiente#sufficient",
+    "kind": "word",
+    "lemma": "suficiente",
+    "gloss": "sufficient · enough",
+    "info": "Enough: dinheiro suficiente."
+  },
+  "sujeito#fellow": {
+    "key": "sujeito#fellow",
+    "kind": "word",
+    "lemma": "sujeito",
+    "gloss": "fellow · guy · character",
+    "info": "A person, a man, often with a hint of scorn: um sujeito estranho. Also the subject of a sentence. Everyday in Brazil, like 'cara'."
+  },
+  "supérfluo#unnecessary": {
+    "key": "supérfluo#unnecessary",
+    "kind": "word",
+    "lemma": "supérfluo",
+    "gloss": "unnecessary · superfluous",
+    "info": "More than is needed: gastos supérfluos = needless spending, luxuries."
+  },
+  "superlativo#superlative": {
+    "key": "superlativo#superlative",
+    "kind": "word",
+    "lemma": "superlativo",
+    "gloss": "superlative",
+    "info": "A word for the highest degree: gravíssimo (extremely serious), amaríssimo (most bitter)."
+  },
+  "suplicar#plead": {
+    "key": "suplicar#plead",
+    "kind": "verb",
+    "lemma": "suplicar",
+    "gloss": "to plead · to beg",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (supliquei).",
+      "use": "To beg earnestly. In speech: implorar, pedir pelo amor de Deus.",
+      "ex": [
+        ["Ela suplicou que ele ficasse.","She begged him to stay."],
+        ["Suplico perdão.","I beg forgiveness."]
+      ]
+    }
+  },
+  "súplice#pleading": {
+    "key": "súplice#pleading",
+    "kind": "word",
+    "lemma": "súplice",
+    "gloss": "pleading · imploring · begging",
+    "info": "Begging humbly, as in a prayer. Literary. From the same root as suplicar (to plead)."
+  },
+  "supor#suppose": {
+    "key": "supor#suppose",
+    "kind": "verb",
+    "lemma": "supor",
+    "gloss": "to suppose · to assume",
+    "verb": {
+      "form": "Irregular, like pôr: suponho, supõe; subjunctive suponha; past supus, supôs.",
+      "use": "Supor = to suppose, assume. Suponho que sim = I suppose so. Não lhe suponhas alma subalterna = don't imagine he had a servile soul.",
+      "ex": [
+        ["Suponho que sim.","I suppose so."],
+        ["Vamos supor que ele venha.","Let's suppose he comes."]
+      ]
+    }
+  },
+  "suposição#assumption": {
+    "key": "suposição#assumption",
+    "kind": "word",
+    "lemma": "suposição",
+    "gloss": "assumption · supposition",
+    "info": "Something you take for granted. From supor (to suppose). Na suposição de = on the assumption of."
+  },
+  "surdo#deaf": {
+    "key": "surdo#deaf",
+    "kind": "word",
+    "lemma": "surdo",
+    "gloss": "deaf",
+    "info": "Unable to hear. Surdo como uma porta = as deaf as a post (lit. a door)."
+  },
+  "surdo#silent": {
+    "key": "surdo#silent",
+    "kind": "word",
+    "lemma": "surdo",
+    "gloss": "silent · muffled · deaf",
+    "info": "Deaf; of sounds, muffled, silent: sapatos surdos = shoes that make no noise."
+  },
+  "surto#leap": {
+    "key": "surto#leap",
+    "kind": "word",
+    "lemma": "surto",
+    "gloss": "leap · upward surge",
+    "info": "Originally a flight upwards, a leap, a surge.",
+    "note": "Today 'surto' means an outbreak (surto de dengue) or a fit, a breakdown (ele teve um surto)."
+  },
+  "suspeitar#suspect": {
+    "key": "suspeitar#suspect",
+    "kind": "verb",
+    "lemma": "suspeitar",
+    "gloss": "to suspect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Suspeitar = to suspect: suspeitar de alguém (to suspect someone), suspeitar algo / que… (to suspect something). In speech also desconfiar.",
+      "ex": [
+        ["A polícia suspeita do vizinho.","The police suspect the neighbour."],
+        ["Eu já suspeitava.","I already suspected it."]
+      ]
+    }
+  },
+  "suspender#stop": {
+    "key": "suspender#stop",
+    "kind": "verb",
+    "lemma": "suspender",
+    "gloss": "to stop · to call off · to suspend",
+    "verb": {
+      "form": "Regular -er verb; participles suspendido and suspenso.",
+      "use": "Suspender = to stop, call off for now (suspender a aula), to suspend (a student, a payment), or to lift up. Suspense = suspense.",
+      "ex": [
+        ["Suspenderam o jogo por causa da chuva.","They called off the match because of the rain."],
+        ["Ele foi suspenso da escola.","He was suspended from school."]
+      ]
+    }
+  },
+  "suspirar#sigh": {
+    "key": "suspirar#sigh",
+    "kind": "verb",
+    "lemma": "suspirar",
+    "gloss": "to sigh",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Suspirar = to sigh. Suspirar por alguém = to pine for someone. Suspiro = a sigh, and a meringue.",
+      "ex": [
+        ["Ela suspirou fundo.","She sighed deeply."],
+        ["Ele suspira por ela.","He pines for her."]
+      ]
+    }
+  },
+  "susto#fright": {
+    "key": "susto#fright",
+    "kind": "word",
+    "lemma": "susto",
+    "gloss": "fright · scare",
+    "info": "Levar um susto = to get a fright. Que susto! = you scared me!"
+  }
 }

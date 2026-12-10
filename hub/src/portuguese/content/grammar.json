@@ -83,7 +83,10 @@
   "lets-subjunctive": {
     "id": "lets-subjunctive",
     "title": "'Let's…' (digamos, comecemos)",
-    "short": [["1899 book:"," 'let's say' = digamos."],["Brazil today:"," vamos + verb = vamos dizer."]],
+    "short": [
+      ["1899 book:"," 'let's say' = digamos."],
+      ["Brazil today:"," vamos + verb = vamos dizer."]
+    ],
     "what": [
       ["A 'let's' form:"," the nós (we) form of the present subjunctive, used on its own."],
       ["Same form after que:"," é bom que digamos = it's good that we say."]
@@ -98,17 +101,18 @@
     },
     "today": [
       ["Everyday:"," vamos + infinitive. Vamos comer!"],
-      [
-        "Still alive in set phrases:",
-        " Digamos que… (let's say that…), Façamos o seguinte (let's do the following)."
-      ]
+      ["Still alive in set phrases:"," Digamos que… (let's say that…), Façamos o seguinte (let's do the following)."]
     ],
     "ex": [
       ["Vamos começar?","Shall we start?"],
       ["Digamos que eu chegue às oito.","Let's say I get there at eight."],
       ["Comecemos pelo início.","Let's begin at the beginning (formal)."]
     ],
-    "watch": [["dizemos"," = we say (plain present)."],["digamos"," = let's say."],["vamos on its own"," = let's go."]]
+    "watch": [
+      ["dizemos"," = we say (plain present)."],
+      ["digamos"," = let's say."],
+      ["vamos on its own"," = let's go."]
+    ]
   },
   "fomos-ir-ser": {
     "id": "fomos-ir-ser",
@@ -117,7 +121,10 @@
       ["Same spelling:"," ir (go) and ser (be) share the simple past: fui, foi, fomos, foram."],
       ["How to tell:"," look at what comes next."]
     ],
-    "what": [["Shared tense:"," the pretérito perfeito."],["Also shared:"," the future subjunctive: for, formos, forem."]],
+    "what": [
+      ["Shared tense:"," the pretérito perfeito."],
+      ["Also shared:"," the future subjunctive: for, formos, forem."]
+    ],
     "build": {
       "intro": "The shared forms:",
       "rows": [
@@ -128,7 +135,10 @@
         ["future subjunctive","for, formos, forem"]
       ]
     },
-    "today": [["Same forms today.",""],["Speech:"," 'a gente foi' often replaces 'nós fomos'."]],
+    "today": [
+      ["Same forms today.",""],
+      ["Speech:"," 'a gente foi' often replaces 'nós fomos'."]
+    ],
     "ex": [
       ["Fui ao mercado.","I went to the market (ir)."],
       ["Foi incrível!","It was amazing! (ser)"],
@@ -160,7 +170,9 @@
         ["double vowels lose the accent (2009)","crêem → creem, vôo → voo"]
       ]
     },
-    "today": [["Read the old spelling,"," but learn and write the new one."]],
+    "today": [
+      ["Read the old spelling,"," but learn and write the new one."]
+    ],
     "ex": [
       ["O teto da sala.","The living room ceiling."],
       ["Tive uma ideia.","I had an idea."],
@@ -169,6 +181,533 @@
     "watch": [
       ["Some accents stayed because they change the meaning:"," pôr (to put) vs por (by, for)."],
       ["Also:"," pôde (could, past) vs pode (can)."]
+    ]
+  },
+  "past-subjunctive": {
+    "id": "past-subjunctive",
+    "title": "Imperfeito do subjuntivo: if… / that… in the past",
+    "short": [
+      ["-sse"," endings (faltassem, desse, viessem) = the imperfeito do subjuntivo (past subjunctive)."],
+      ["Used for"," things imagined, wished, doubted or aimed at, told in the past."]
+    ],
+    "what": [
+      ["Subjunctive:"," the verb mood for what is not a plain fact: wishes, doubts, aims, 'if' worlds."],
+      ["Imperfeito do subjuntivo:"," the past version. It follows a past or conditional verb, or 'se' for an imagined 'if'."]
+    ],
+    "build": {
+      "intro": "Take the eles form of the pretérito perfeito, drop -ram, add the ending:",
+      "rows": [
+        ["falaram → fala-","falasse, falasse, falássemos, falassem"],
+        ["deram → de-","desse, desse, déssemos, dessem"],
+        ["vieram → vie-","viesse, viessem"],
+        ["fizeram → fize-","fizesse, fizessem"],
+        ["after se","se eu tivesse = if I had (imagined)"],
+        ["after que","pedi que ele viesse = I asked him to come"]
+      ]
+    },
+    "today": [
+      ["Alive and everyday:"," Se eu fosse você… (if I were you…), Queria que você viesse (I wish you'd come)."],
+      ["Speech shortcut:"," the conditional is often replaced by the imperfeito: se eu tivesse dinheiro, eu comprava."]
+    ],
+    "ex": [
+      ["Se eu tivesse tempo, viajaria.","If I had time, I'd travel."],
+      ["Ela pediu que eu esperasse.","She asked me to wait."],
+      ["Talvez ele viesse.","Maybe he would come."]
+    ],
+    "watch": [
+      ["Not the same as the -ra form:"," fizera (had done) is the simple mais-que-perfeito, not a subjunctive."],
+      ["English often uses 'to':"," disse-lhe que fosse ver = told him to go and see."]
+    ]
+  },
+  "future-subjunctive": {
+    "id": "future-subjunctive",
+    "title": "Futuro do subjuntivo: quando vier, se tiver",
+    "short": [
+      ["Forms like"," tiver, quiser, vierem, puser = the futuro do subjuntivo (future subjunctive)."],
+      ["Used after"," se, quando, assim que, onde, como, que, for something that may happen."]
+    ],
+    "what": [
+      ["A future 'maybe':"," an event that hasn't happened yet and may or may not happen."],
+      ["English uses the present:"," when you come = quando você vier."]
+    ],
+    "build": {
+      "intro": "Take the eles form of the pretérito perfeito, drop -ram, add the ending:",
+      "rows": [
+        ["tiveram → tive-","tiver, tiver, tivermos, tiverem"],
+        ["quiseram → quise-","quiser, quisermos, quiserem"],
+        ["vieram → vie-","vier, vierem"],
+        ["falaram → fala-","falar, falarmos, falarem (looks like the infinitive)"],
+        ["foram → fo-","for, formos, forem (ser and ir)"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," Se der, eu vou (if it works out, I'll go). Quando você puder, me liga (when you can, call me)."],
+      ["Very much alive:"," Spanish has almost lost it and English never had it; Portuguese uses it every day."]
+    ],
+    "ex": [
+      ["Se tiver tempo, eu passo aí.","If I have time, I'll drop by."],
+      ["Quando você chegar, me avisa.","When you arrive, let me know."],
+      ["Faça como quiser.","Do as you like."]
+    ],
+    "watch": [
+      ["Regular -ar verbs:"," the future subjunctive looks like the infinitive: quando eu chegar."],
+      ["Not after 'espero que':"," espero que você venha (present subjunctive), never 'vier'."]
+    ]
+  },
+  "se-passive": {
+    "id": "se-passive",
+    "title": "se = 'one' / 'it is done' (passive se)",
+    "short": [
+      ["Verb + se"," with no person doing it = 'it is done', 'one does', 'they say'."],
+      ["como se diz"," = as one says, as they say."]
+    ],
+    "what": [
+      ["Hidden doer:"," the se hides who does the action, like English 'one' or 'is done'."],
+      ["Different from 'himself':"," in consola-se the man consoles himself; in se diz nobody in particular says it."]
+    ],
+    "build": {
+      "intro": "Verb in the 3rd person + se:",
+      "rows": [
+        ["diz-se / se diz","it is said, they say"],
+        ["vende-se","for sale (lit. sells itself)"],
+        ["que se põe","that is put on, that people put on"],
+        ["aluga-se","to let, for rent"]
+      ]
+    },
+    "today": [
+      ["Signs and writing:"," Vende-se, Aluga-se, Precisa-se de vendedor."],
+      ["Speech:"," people say 'a gente' or 'você': como a gente diz (as we say), você põe na barba (you put it on your beard)."]
+    ],
+    "ex": [
+      ["Como se diz 'window' em português?","How do you say 'window' in Portuguese?"],
+      ["Aqui se fala inglês.","English spoken here."],
+      ["Vende-se casa.","House for sale."]
+    ],
+    "watch": [
+      ["Ask 'who does it?'"," If the answer is 'nobody in particular', it is this se."],
+      ["Plural thing, plural verb (in writing):"," vendem-se casas = houses for sale."]
+    ]
+  },
+  "tu-vos": {
+    "id": "tu-vos",
+    "title": "tu and vós: the 'you' forms of the book",
+    "short": [
+      ["tu"," = informal 'you' (one person), with its own verb ending in -s: tu vais, tu incitas."],
+      ["vós"," = old plural 'you', ending in -is / -des: vós vindes. Object form: vos."]
+    ],
+    "what": [
+      ["tu in the book:"," the narrator speaks to the reader as a friend (vais entender, não consultes), and to Caesar (tu, grande César)."],
+      ["vós in the book:"," a grand, poetic plural: to the painted figures (agradeço-vos) and to the shades in Faust (vindes)."]
+    ],
+    "build": {
+      "intro": "The same verbs with each 'you':",
+      "rows": [
+        ["você (Brazil today)","você vai, você vem, você entende"],
+        ["tu","tu vais, tu vens, tu entendes"],
+        ["vocês (Brazil today)","vocês vão, vocês vêm"],
+        ["vós","vós ides, vós vindes, vós entendeis"],
+        ["tu command, negative","não consultes = don't look up"]
+      ]
+    },
+    "today": [
+      ["Most of Brazil:"," você, with the 3rd person verb: você vai."],
+      ["tu in Brazil:"," everyday in the South (Rio Grande do Sul), parts of the North and Northeast, and in Rio speech, very often with the você verb: tu vai, tu quer."],
+      ["vós:"," gone from speech; only in prayers, the Bible and grand speeches."]
+    ],
+    "ex": [
+      ["Tu vais à praia hoje?","Are you going to the beach today? (tu with its own ending)"],
+      ["Tu vai na festa?","You going to the party? (Rio / South speech)"],
+      ["Você vai entender.","You'll understand (most of Brazil)."]
+    ],
+    "watch": [
+      ["-s at the end of a verb"," in the book often means tu: incitas, deixas, vais."],
+      ["vos is not vós:"," vos = you / to you (object), vós = you (subject)."]
+    ]
+  },
+  "imperative": {
+    "id": "imperative",
+    "title": "Telling someone to do something: continue, venha, vê",
+    "short": [
+      ["To você / o senhor:"," use the Presente do subjuntivo form: continue, venha, fique, não cuide."],
+      ["To tu:"," the plain tu form without -s: vê, vai; but não + subjuntivo: não consultes."]
+    ],
+    "what": [
+      ["Imperativo:"," the verb form for commands, requests and invitations."],
+      ["Two 'yous', two sets of forms:"," polite você / o senhor in the 3rd person, friendly tu with its own forms."]
+    ],
+    "build": {
+      "intro": "How the command is made:",
+      "rows": [
+        ["você: -ar verbs → -e","continuar → continue, ficar → fique"],
+        ["você: -er / -ir verbs → -a","vir → venha, fazer → faça, dizer → diga"],
+        ["tu, positive","tu vês → vê, tu vais → vai (drop the -s)"],
+        ["tu, negative","não + subjuntivo: não consultes, não vás"],
+        ["vocês","continuem, venham"]
+      ]
+    },
+    "today": [
+      ["Most of Brazil, in speech:"," the tu form for everyone, even with você: vem cá! fala! olha! senta aí!"],
+      ["Polite or written:"," the subjunctive form: Venha conhecer! Continue, por favor."],
+      ["Softer:"," Pode + infinitive: pode sentar = do sit down."]
+    ],
+    "ex": [
+      ["Venha jantar com a gente!","Come and have dinner with us! (polite / written)"],
+      ["Vem cá!","Come here! (everyday speech)"],
+      ["Não se preocupe.","Don't worry."]
+    ],
+    "watch": [
+      ["Same form, two jobs:"," continue is also 'that he may continue' (subjunctive)."],
+      ["Spoken Brazil mixes:"," vem / venha, fala / fale are both normal; the tu form sounds warmer."]
+    ]
+  },
+  "futuro-probability": {
+    "id": "futuro-probability",
+    "title": "Futuro for 'probably': terão, teria",
+    "short": [
+      ["Futuro"," (terá, terão) can mean 'probably is / probably has' now."],
+      ["Futuro do pretérito"," (teria) can mean 'probably was / probably had' then."]
+    ],
+    "what": [
+      ["A guess, not a future:"," the speaker isn't sure, so he puts the verb in the future."],
+      ["English uses 'must' or 'probably':"," teria cinquenta anos = he must have been about fifty."]
+    ],
+    "build": {
+      "intro": "The forms:",
+      "rows": [
+        ["Futuro (now, a guess)","ele terá, eles terão = he / they probably have"],
+        ["Futuro do pretérito (then, a guess)","ele teria = he probably had, he must have had"],
+        ["Built on","the infinitive + -á, -ão / -ia: ter → terá, teria"]
+      ]
+    },
+    "today": [
+      ["In speech:"," deve + infinitive: deve ter uns cinquenta anos = he must be about fifty."],
+      ["Also:"," acho que, talvez, provavelmente."],
+      ["The futuro for guessing:"," still alive in questions: Que horas serão? = I wonder what time it is."]
+    ],
+    "ex": [
+      ["Deve ter uns trinta anos.","He must be about thirty."],
+      ["Onde estará ela agora?","Where can she be now? (I wonder)"],
+      ["Teria uns vinte anos na época.","She'd have been about twenty then."]
+    ],
+    "watch": [
+      ["Not a promise:"," 'terão isso' here is 'probably have', not 'will have'."],
+      ["teria"," is also the plain conditional: eu teria ido = I would have gone."]
+    ]
+  },
+  "haver-de": {
+    "id": "haver-de",
+    "title": "haver de + infinitive: hei de, há de (will, must)",
+    "short": [
+      ["hei de / há de + infinitive"," = will, must, am determined to."],
+      ["Stronger than a plain future:"," a resolve, a duty, or a certainty."]
+    ],
+    "what": [
+      ["A future with weight:"," not just 'I will', but 'I'm bound to / I'm determined to'."],
+      ["In a question:"," doubt or protest: hei de crer? = am I really supposed to believe that?"]
+    ],
+    "build": {
+      "intro": "Present of haver + de + infinitive:",
+      "rows": [
+        ["eu","hei de crer"],
+        ["você / ele / ela","há de cumprir"],
+        ["nós","havemos de ver"],
+        ["vocês / eles / elas","hão de voltar"],
+        ["past","havia de = was bound to, would"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," vou + infinitive (vou cumprir) or tem que (tem que cumprir)."],
+      ["Still heard:"," in set phrases ('hei de vencer'), in Minas Gerais and the Northeast, and in Portugal."]
+    ],
+    "ex": [
+      ["Hei de conseguir!","I will manage it!"],
+      ["Ele há de voltar.","He's bound to come back."],
+      ["Vou conseguir, você vai ver.","I'll manage, you'll see (today)."]
+    ],
+    "watch": [
+      ["Not 'there is':"," há de + infinitive is a future; há + noun is 'there is'; há + time is 'ago' or 'for'."],
+      ["Spelling:"," Brazil writes hei de with no hyphen; Portugal wrote hei-de until the spelling agreement."]
+    ]
+  },
+  "ter-participle": {
+    "id": "ter-participle",
+    "title": "tenho visto: 'have been doing', not 'have done'",
+    "short": [
+      ["Presente of ter + past participle"," (tenho visto) = something repeated from the past up to now."],
+      ["For one finished action"," Portuguese uses the pretérito perfeito (vi), even where English says 'have seen'."]
+    ],
+    "what": [
+      ["Repeated or ongoing:"," tenho visto os pequenos = I've been seeing the children (again and again, lately)."],
+      ["Different from English:"," 'I have seen that film' = já vi esse filme, not tenho visto."]
+    ],
+    "build": {
+      "intro": "ter (presente) + past participle (-ado, -ido, or irregular):",
+      "rows": [
+        ["tenho visto","I've been seeing, I've seen (lately, again and again)"],
+        ["tem estudado","he's been studying"],
+        ["temos falado","we've been talking"],
+        ["já vi","I've seen it (once, done): pretérito perfeito"]
+      ]
+    },
+    "today": [
+      ["Same today:"," Tenho trabalhado muito = I've been working a lot."],
+      ["Speech also uses:"," ando / venho + -ndo: venho pensando nisso = I've been thinking about it."]
+    ],
+    "ex": [
+      ["Tenho dormido mal.","I've been sleeping badly."],
+      ["Você tem visto a Ana?","Have you been seeing Ana (lately)?"],
+      ["Já li esse livro.","I've read that book (once, done)."]
+    ],
+    "watch": [
+      ["Don't translate 'I have done' with tenho feito:"," 'I've done it' = já fiz."],
+      ["Participle doesn't change"," after ter: ela tem visto, eles têm visto."],
+      ["In 1899 writing"," ter + participle could also mean one finished result: tem-se ganho o principal = the main thing has been won. Today: o principal já está ganho."]
+    ]
+  },
+  "superlative-issimo": {
+    "id": "superlative-issimo",
+    "title": "-íssimo: very, extremely (amaríssimo, gravíssimo)",
+    "short": [
+      ["-íssimo / -íssima"," = very, extremely: grave → gravíssimo (extremely serious)."],
+      ["Some take an old Latin stem:"," amargo → amaríssimo (very bitter)."]
+    ],
+    "what": [
+      ["Absolute superlative:"," the top degree of a quality, without comparing to anything (not 'the most of all')."],
+      ["Same as muito + adjective,"," but stronger and more emphatic."]
+    ],
+    "build": {
+      "intro": "Drop the final vowel and add -íssimo:",
+      "rows": [
+        ["grave","gravíssimo"],
+        ["lindo","lindíssimo"],
+        ["rico","riquíssimo (c → qu)"],
+        ["amargo","amaríssimo (Latin stem), or amarguíssimo"],
+        ["fácil","facílimo / facilíssimo"]
+      ]
+    },
+    "today": [
+      ["Very common in speech,"," for emphasis: lindíssimo! caríssimo! chiquérrimo! (slang)."],
+      ["Learned forms"," like amaríssimo sound bookish; speech says amarguíssimo or muito amargo."]
+    ],
+    "ex": [
+      ["O jantar estava ótimo, gostosíssimo!","Dinner was great, absolutely delicious!"],
+      ["É caríssimo.","It's extremely expensive."],
+      ["Um dever amaríssimo.","A most bitter duty (1899, bookish)."]
+    ],
+    "watch": [
+      ["Agrees like any adjective:"," gravíssima, gravíssimos."],
+      ["Some are irregular:"," ótimo (excellent), péssimo (very bad), máximo, mínimo."]
+    ]
+  },
+  "personal-infinitive": {
+    "id": "personal-infinitive",
+    "title": "The personal infinitive: a não sermos nós",
+    "short": [
+      ["An infinitive with a person ending:"," ser → sermos (for nós), fazer → fazerem (for eles)."],
+      ["Only Portuguese has it"," among the big Romance languages."]
+    ],
+    "what": [
+      ["Personal infinitive:"," an infinitive that shows who does the action, with endings like a normal verb."],
+      ["Used after prepositions"," (para, sem, a, até, depois de) when the infinitive has its own subject."]
+    ],
+    "build": {
+      "intro": "Infinitive + ending (eu and ele have none):",
+      "rows": [
+        ["eu","ser"],
+        ["você / ele / ela","ser"],
+        ["nós","sermos"],
+        ["vocês / eles / elas","serem"],
+        ["a não ser + it","a não sermos nós = if it weren't for us"]
+      ]
+    },
+    "today": [
+      ["Everyday:"," para a gente ir, para vocês saberem, antes de eles chegarem."],
+      ["With a gente"," use the ele form: para a gente ser (= para sermos)."]
+    ],
+    "ex": [
+      ["Trouxe isso para vocês verem.","I brought this for you to see."],
+      ["Antes de eles chegarem, vamos arrumar.","Before they arrive, let's tidy up."],
+      ["É melhor sairmos cedo.","We'd better leave early."]
+    ],
+    "watch": [
+      ["Looks like the future subjunctive"," in regular verbs (quando falarmos): with irregular verbs they differ: para sermos (inf.) vs quando formos (subj.)."],
+      ["Not needed when the subject is the same"," and obvious: quero sair (not quero sairmos)."]
+    ]
+  },
+  "pluperfect-ra": {
+    "id": "pluperfect-ra",
+    "title": "fizera, tomara: 'had done' in one word",
+    "short": [
+      ["-ra ending"," (fizera, tomara) = the simple mais-que-perfeito: 'had done'."],
+      ["Today:"," tinha feito, tinha tomado."]
+    ],
+    "what": [
+      ["Mais-que-perfeito (pluperfect):"," an action before another past action: a trip he had made (before he told about it)."],
+      ["Simple form:"," one word, built on the pretérito perfeito; literary today."]
+    ],
+    "build": {
+      "intro": "Take the eles form of the pretérito perfeito, drop -ram, add -ra:",
+      "rows": [
+        ["fizeram → fize-","fizera = had done"],
+        ["tomaram → toma-","tomara = had taken"],
+        ["foram → fo-","fora = had been / had gone"],
+        ["today, spoken and written","tinha + participle: tinha feito, tinha tomado"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," tinha + past participle: ele tinha feito uma viagem."],
+      ["The -ra form survives"," in literature, the news (formal) and in set words: tomara! (if only!), quem dera! (if only!), pudera! (no wonder!)."]
+    ],
+    "ex": [
+      ["Quando cheguei, ele já tinha saído.","When I arrived, he had already left."],
+      ["Contou uma viagem que tinha feito.","He told about a trip he had made."],
+      ["Quem dera!","If only! (an old -ra form)"]
+    ],
+    "watch": [
+      ["Not a subjunctive:"," fizera is not fizesse (if… did)."],
+      ["Same spelling, two uses:"," tomara = had taken, but tomara que… = I hope that…"]
+    ]
+  },
+  "gerund-helpers": {
+    "id": "gerund-helpers",
+    "title": "Helper verb + -ndo: ia comendo, vivia olhando",
+    "short": [
+      ["Helper verb + gerúndio (-ndo)"," = an action that goes on over time."],
+      ["The helper says how it goes on:"," now, bit by bit, all the time, or staying put."]
+    ],
+    "what": [
+      ["Gerúndio:"," the -ndo form of a verb (comendo, olhando), like English '-ing'."],
+      ["One idea:"," the helper verb (estar, ir, viver, ficar, andar) adds a shade to the -ndo verb, as English does with 'keep on', 'go on', 'be always'."]
+    ],
+    "build": {
+      "intro": "Helper verb, in any tense + gerúndio:",
+      "rows": [
+        ["estar + -ndo","in progress right now: está chovendo = it's raining"],
+        ["ir + -ndo","going on bit by bit: vai melhorando = it's gradually getting better"],
+        ["viver + -ndo","always doing it: vive reclamando = he's forever complaining"],
+        ["ficar + -ndo","staying put doing it: fiquei esperando = I stayed there waiting"],
+        ["andar + -ndo","doing it lately, here and there: anda dizendo = he's been going around saying"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," all five are alive in speech: tô indo (I'm on my way), vai levando (getting by), vive viajando."],
+      ["Getting by:"," 'vou levando' = I'm getting by, the usual answer to 'tudo bem?' when things are so-so."]
+    ],
+    "ex": [
+      ["Ela vive viajando.","She's always travelling."],
+      ["Aos poucos, fui entendendo.","Little by little, I came to understand."],
+      ["Fiquei te esperando uma hora!","I sat waiting for you for an hour!"],
+      ["Ele anda dizendo que vai se mudar.","He's been saying he's going to move."]
+    ],
+    "watch": [
+      ["Portugal is different:"," European Portuguese says estar a + infinitive (está a chover); Brazil says está chovendo."],
+      ["Not a separate action:"," in 'ia comendo' he is not 'going' anywhere: ir only shows the action going on."]
+    ]
+  },
+  "past-unreal-if": {
+    "id": "past-unreal-if",
+    "title": "Would have done, if… had done: teria feito, se tivesse feito",
+    "short": [
+      ["teria + past participle"," = would have (done)."],
+      ["se + tivesse + past participle"," = if (someone) had (done)."]
+    ],
+    "what": [
+      ["One idea:"," talking about a past that did not happen: what would have followed if something had gone differently."],
+      ["Two halves:"," the 'if' half uses the imperfeito do subjuntivo of ter (tivesse); the result half uses the futuro do pretérito (the conditional, English 'would') of ter (teria)."]
+    ],
+    "build": {
+      "intro": "ter in two forms + past participle:",
+      "rows": [
+        ["if-half: se + tivesse / tivéssemos / tivessem","se eu tivesse sabido = if I had known"],
+        ["result-half: teria / teríamos / teriam","teria ido = would have gone"],
+        ["in the book, haver for ter","se Deus não houvesse escrito = if God had not written"],
+        ["the 'if' can stay unsaid","uma colaboração teria evitado = a collaboration would have avoided it (if there had been one)"]
+      ]
+    },
+    "today": [
+      ["Written Brazilian:"," se eu tivesse sabido, teria ido."],
+      ["Everyday speech:"," the result half often uses the imperfeito instead: se eu tivesse sabido, tinha ido."],
+      ["haver as the helper:"," houvesse escrito, haver composto are formal or old; speech uses ter."]
+    ],
+    "ex": [
+      ["Se eu tivesse sabido, teria ido.","If I had known, I would have gone."],
+      ["Se você tivesse chegado antes, tinha visto.","If you'd got here earlier, you'd have seen it. (speech)"],
+      ["Teria sido mais fácil de ônibus.","It would have been easier by bus."]
+    ],
+    "watch": [
+      ["teria is not 'had':"," teria feito = would have done; tinha feito = had done."],
+      ["tivesse is not 'had' on its own:"," it needs se (or another trigger) before it."]
+    ]
+  },
+  "pronoun-possessive": {
+    "id": "pronoun-possessive",
+    "title": "me, lhe for 'my', 'her': lhe ouvia os passos",
+    "short": [
+      ["me / lhe + 'o / a' + body part"," = my / her (his) + body part: lhe ouvia os passos = I heard her footsteps."],
+      ["English uses 'my, her';"," 1899 Portuguese often uses the object pronoun and 'the'."]
+    ],
+    "what": [
+      ["Possessive pronoun:"," a 'whose' word such as my, her (meu, dela)."],
+      ["The idea:"," instead of 'her steps', Portuguese can say 'the steps to her': the pronoun says whose, the noun takes o / a (the)."],
+      ["Mostly with"," parts of the body, clothes and things very close to a person: hair, hand, mouth, steps."]
+    ],
+    "build": {
+      "intro": "Pronoun with the verb + the noun with o / a:",
+      "rows": [
+        ["me … o / a","my: o coração parecia sair-me pela boca = my heart seemed to leap out of my mouth"],
+        ["lhe … o / a","his / her: ouvia-lhe os passos = I heard her footsteps"],
+        ["te … o / a","your: vou te cortar o cabelo = I'll cut your hair"],
+        ["nos … o / a","our: roubaram-nos a casa = they robbed our house"]
+      ]
+    },
+    "today": [
+      ["Everyday Brazilian:"," a possessive or dela / dele: ouvia os passos dela, passava a mão no meu cabelo."],
+      ["Still alive with body parts,"," in speech too: me dói a cabeça, ele me pegou pela mão, vou te cortar o cabelo."]
+    ],
+    "ex": [
+      ["Ela me passou a mão no cabelo.","She ran her hand through my hair."],
+      ["Ela passou a mão no meu cabelo.","She ran her hand through my hair. (everyday)"],
+      ["O médico lhe tomou o pulso.","The doctor took her pulse. (formal)"]
+    ],
+    "watch": [
+      ["Don't add a possessive as well:"," 'lhe ouvia os passos', not 'lhe ouvia os seus passos'."],
+      ["Ask 'whose?'"," If the pronoun answers 'whose (body part)?', translate it as my, his, her."]
+    ]
+  },
+  "diminutive-inho": {
+    "id": "diminutive-inho",
+    "title": "-inho, -zinho: small, dear, cosy",
+    "short": [
+      ["-inho / -inha"," makes a word small, dear or cosy: segredo → segredinho, unidos → unidinhos."],
+      ["It can also tease,"," or just soften what you say."]
+    ],
+    "what": [
+      ["Diminutive:"," an ending that makes a word smaller or more affectionate."],
+      ["Feelings, not just size:"," Bentinho = dear little Bento; segredinhos = little secrets, cosy and a bit suspicious."],
+      ["Works on nouns, adjectives, even adverbs:"," cafezinho, bonitinho, agorinha (right now)."]
+    ],
+    "build": {
+      "intro": "Drop the last vowel and add -inho / -inha; after a stressed vowel, a nasal or some consonants use -zinho:",
+      "rows": [
+        ["segredo → segredinho","little secret"],
+        ["unido → unidinho","snugly together"],
+        ["pássaro → passarinho","little bird (the accent goes)"],
+        ["café → cafezinho","a small coffee"],
+        ["pão → pãozinho","a bread roll"]
+      ]
+    },
+    "today": [
+      ["Everywhere in Brazilian speech:"," um minutinho (just a minute), obrigadinho, devagarinho (nice and slowly)."],
+      ["Names:"," Bento → Bentinho, Ana → Aninha, Paulo → Paulinho."]
+    ],
+    "ex": [
+      ["Espera um minutinho!","Wait just a minute!"],
+      ["Que casinha bonitinha!","What a cute little house!"],
+      ["Vamos tomar um cafezinho?","Shall we have a coffee?"]
+    ],
+    "watch": [
+      ["Not always small:"," 'um cafezinho' is just a coffee; 'agorinha' means 'just now'."],
+      ["Spelling:"," the written accent of the base word drops: pássaro → passarinho, café → cafezinho, vovó → vovozinha."]
     ]
   }
 }

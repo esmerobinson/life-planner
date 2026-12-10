@@ -1,6 +1,353 @@
 {
-  "na#in-the": {"key":"na#in-the","kind":"common","lemma":"na = em + a","gloss":"in the (f.)"},
-  "no#in-the": {"key":"no#in-the","kind":"common","lemma":"no = em + o","gloss":"in the (m.)"},
+  "na#in-the": {
+    "key": "na#in-the",
+    "kind": "common",
+    "lemma": "na = em + a",
+    "gloss": "in the (f.)"
+  },
+  "nada#nothing": {
+    "key": "nada#nothing",
+    "kind": "common",
+    "lemma": "nada",
+    "gloss": "nothing · anything",
+    "info": "With não it means 'anything': nunca vi nada = I've never seen anything. De nada = you're welcome."
+  },
+  "namorar#court": {
+    "key": "namorar#court",
+    "kind": "verb",
+    "lemma": "namorar",
+    "gloss": "to court · to flirt · (today) to date",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899 namorar meant to court, to flirt, to woo: young men rode past a girl's window, looked and sighed. Today it means to go out with someone, be boyfriend and girlfriend.",
+      "ex": [
+        ["Eles namoram há três anos.","They've been going out for three years."],
+        ["Ela está namorando um cara de São Paulo.","She's seeing a guy from São Paulo."]
+      ]
+    },
+    "modern": {
+      "line": "Agora é que ele vai começar a paquerar de verdade.",
+      "how": "Namorar today = to be in a relationship: namorado, namorada = boyfriend, girlfriend. For the 1899 sense (flirting, trying your luck): paquerar, flertar, dar em cima de alguém (to hit on someone). Ficar com alguém = to make out, have a casual thing.",
+      "ex": [
+        ["Ele vive paquerando as meninas.","He's always flirting with the girls."],
+        ["Ela é minha namorada.","She's my girlfriend."],
+        ["Ele deu em cima de mim.","He hit on me."],
+        ["A gente só ficou.","We only made out (nothing serious)."]
+      ],
+      "left": "The old sense lives on loosely: namorar algo = to eye something longingly ('vivo namorando aquele carro' = I keep eyeing that car)."
+    }
+  },
+  "namoro#courtship": {
+    "key": "namoro#courtship",
+    "kind": "word",
+    "lemma": "namoro",
+    "gloss": "courtship · romance · (today) relationship",
+    "info": "In 1899, courting, flirting. Today a namoro is a steady relationship: um namoro de dois anos (a two-year relationship)."
+  },
+  "não-as-havendo#phrase": {
+    "key": "não-as-havendo#phrase",
+    "kind": "phrase",
+    "lemma": "não as havendo",
+    "gloss": "when there are none",
+    "info": "Havendo = gerúndio of haver (there being); as = them (the ideas). 'There being none of them': when he had no ideas.",
+    "note": "Today: 'quando não tinha ideias'."
+  },
+  "não-há-dúvida#phrase": {
+    "key": "não-há-dúvida#phrase",
+    "kind": "phrase",
+    "lemma": "não há dúvida",
+    "gloss": "there is no doubt",
+    "info": "There's no doubt (that). In speech also: sem dúvida, com certeza."
+  },
+  "não-sei-como#phrase": {
+    "key": "não-sei-como#phrase",
+    "kind": "phrase",
+    "lemma": "não sei como",
+    "gloss": "somehow · I don't know how",
+    "info": "Not knowing how to describe something: tinha a vista não sei como = my eyes were, I don't know, strange."
+  },
+  "não-sei-que#phrase": {
+    "key": "não-sei-que#phrase",
+    "kind": "phrase",
+    "lemma": "não sei que",
+    "gloss": "some… or other · a certain",
+    "info": "'I don't know what…' before a noun: não sei que bálsamo = some balm or other, a balm I can't name. As a noun, um não sei quê = a certain something."
+  },
+  "não-só#phrase": {
+    "key": "não-só#phrase",
+    "kind": "phrase",
+    "lemma": "não só… mas (também)",
+    "gloss": "not only… but (also)",
+    "info": "Não só pela verossimilhança, mas porque… = not only for its plausibility, but because…"
+  },
+  "não#not": {
+    "key": "não#not",
+    "kind": "common",
+    "lemma": "não",
+    "gloss": "not · no"
+  },
+  "naquele#in-that": {
+    "key": "naquele#in-that",
+    "kind": "common",
+    "lemma": "naquele / naquela = em + aquele / aquela",
+    "gloss": "in that · at that",
+    "info": "Naquele passo = at that pace. Naquela maneira = in that way."
+  },
+  "nariz#nose": {
+    "key": "nariz#nose",
+    "kind": "word",
+    "lemma": "nariz",
+    "gloss": "nose",
+    "info": "Plural narizes. Torcer o nariz = to turn up your nose."
+  },
+  "narração#narrative": {
+    "key": "narração#narrative",
+    "kind": "word",
+    "lemma": "narração",
+    "gloss": "narrative · telling"
+  },
+  "nas#in-the": {
+    "key": "nas#in-the",
+    "kind": "common",
+    "lemma": "nas = em + as",
+    "gloss": "in the · on the (f. pl.)"
+  },
+  "nascer#be-born": {
+    "key": "nascer#be-born",
+    "kind": "verb",
+    "lemma": "nascer",
+    "gloss": "to be born · to rise (the sun)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (nasço).",
+      "use": "Nascer = to be born (active in Portuguese: nasci em 1990 = I was born in 1990). Also the sun rising: o sol nasce.",
+      "ex": [
+        ["Nasci no Rio.","I was born in Rio."],
+        ["O sol nasce às seis.","The sun rises at six."]
+      ]
+    }
+  },
+  "natural#natural": {
+    "key": "natural#natural",
+    "kind": "word",
+    "lemma": "natural",
+    "gloss": "natural"
+  },
+  "naturalmente#naturally": {
+    "key": "naturalmente#naturally",
+    "kind": "word",
+    "lemma": "naturalmente",
+    "gloss": "naturally · by nature · in a natural way",
+    "info": "Natural + -mente (= -ly): by its nature, without effort. Also 'of course': naturalmente!"
+  },
+  "naturalmente#no-doubt": {
+    "key": "naturalmente#no-doubt",
+    "kind": "word",
+    "lemma": "naturalmente",
+    "gloss": "no doubt · presumably",
+    "info": "Here it means 'as you'd expect', not 'in a natural way'."
+  },
+  "natureza#nature": {
+    "key": "natureza#nature",
+    "kind": "word",
+    "lemma": "natureza",
+    "gloss": "nature",
+    "info": "Nature, the natural world, or someone's character: é da natureza dele (it's in his nature)."
+  },
+  "naufrágio#shipwreck": {
+    "key": "naufrágio#shipwreck",
+    "kind": "word",
+    "lemma": "naufrágio",
+    "gloss": "shipwreck · ruin",
+    "info": "A shipwreck; figuratively, a total failure or ruin."
+  },
+  "necessário#necessary": {
+    "key": "necessário#necessary",
+    "kind": "word",
+    "lemma": "necessário",
+    "gloss": "necessary · needed",
+    "info": "'Se fazer necessário' = to make yourself needed."
+  },
+  "necessidade#need": {
+    "key": "necessidade#need",
+    "kind": "word",
+    "lemma": "necessidade",
+    "gloss": "need · necessity"
+  },
+  "negar#deny": {
+    "key": "negar#deny",
+    "kind": "verb",
+    "lemma": "negar",
+    "gloss": "to deny · to refuse",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (neguei, negue).",
+      "use": "Negar = to deny, to say no, to refuse. Não negue = don't deny it.",
+      "ex": [
+        ["Ele negou tudo.","He denied everything."],
+        ["Não posso negar.","I can't deny it."]
+      ]
+    }
+  },
+  "negócio#matter": {
+    "key": "negócio#matter",
+    "kind": "word",
+    "lemma": "negócio",
+    "gloss": "matter · affair · business",
+    "info": "A business, a deal, or simply a matter, a thing. In Brazilian speech negócio is an all-purpose 'thing': que negócio é esse? = what's this thing?"
+  },
+  "nela#in-her": {
+    "key": "nela#in-her",
+    "kind": "common",
+    "lemma": "nela = em + ela",
+    "gloss": "in her · in it (f.)"
+  },
+  "nele#on-him": {
+    "key": "nele#on-him",
+    "kind": "common",
+    "lemma": "nele = em + ele",
+    "gloss": "in him · on him · in it",
+    "info": "Parecia nele = it looked, on him, like… Also nela (em + ela)."
+  },
+  "nem-assim#phrase": {
+    "key": "nem-assim#phrase",
+    "kind": "phrase",
+    "lemma": "nem assim",
+    "gloss": "not even then · not even so",
+    "info": "Nem = not even; assim = like that. Mesmo assim = even so."
+  },
+  "nem-por-isso#phrase": {
+    "key": "nem-por-isso#phrase",
+    "kind": "phrase",
+    "lemma": "nem por isso",
+    "gloss": "still · that doesn't mean · not for that reason",
+    "info": "Nem por isso me zanguei = that didn't make me angry, though. Still common today."
+  },
+  "nem-sempre#phrase": {
+    "key": "nem-sempre#phrase",
+    "kind": "phrase",
+    "lemma": "nem sempre",
+    "gloss": "not always"
+  },
+  "nem-tanto#phrase": {
+    "key": "nem-tanto#phrase",
+    "kind": "phrase",
+    "lemma": "nem tanto",
+    "gloss": "not even that (much) · not so much",
+    "info": "Nem tanto = not even that much. Also a common reply: 'Você é rico?' 'Nem tanto.' = 'Not really.'"
+  },
+  "nem#nor": {
+    "key": "nem#nor",
+    "kind": "common",
+    "lemma": "nem",
+    "gloss": "nor · not even",
+    "info": "Nem… nem… = neither… nor… Nem por isso = not for that reason. Nem tanto = not even that much."
+  },
+  "nenhum#no": {
+    "key": "nenhum#no",
+    "kind": "common",
+    "lemma": "nenhum / nenhuma",
+    "gloss": "no · not any · none",
+    "info": "Não… nenhum = not any: não quis nenhuma remuneração = he didn't want any payment."
+  },
+  "nero#nero": {
+    "key": "nero#nero",
+    "kind": "name",
+    "lemma": "Nero",
+    "gloss": "Nero",
+    "info": "Roman emperor."
+  },
+  "nervo#nerve": {
+    "key": "nervo#nerve",
+    "kind": "word",
+    "lemma": "nervo",
+    "gloss": "nerve",
+    "info": "A nerve. Estar uma pilha de nervos = to be a bundle of nerves. Nervoso = nervous, or (Brazil) angry: fiquei nervosa!"
+  },
+  "nessa#in-that": {
+    "key": "nessa#in-that",
+    "kind": "common",
+    "lemma": "nessa = em + essa",
+    "gloss": "in that · on that (f.)",
+    "info": "Em + essa joined. Nessa ocasião = on that occasion. Also nesse, nesses, nessas. Speech: nessa hora = at that moment."
+  },
+  "nesta#in-this": {
+    "key": "nesta#in-this",
+    "kind": "common",
+    "lemma": "nesta = em + esta",
+    "gloss": "in this (f.)"
+  },
+  "nestas#in-these": {
+    "key": "nestas#in-these",
+    "kind": "common",
+    "lemma": "nestas = em + estas",
+    "gloss": "in these · on these (f. pl.)",
+    "info": "Em + estas joined. Also neste, nesta, nestes."
+  },
+  "neste#in-this": {
+    "key": "neste#in-this",
+    "kind": "common",
+    "lemma": "neste = em + este",
+    "gloss": "in this · on this",
+    "info": "Neste mundo = in this world. Also nesta, nestes, nestas."
+  },
+  "ninguém#nobody": {
+    "key": "ninguém#nobody",
+    "kind": "common",
+    "lemma": "ninguém",
+    "gloss": "nobody · anybody",
+    "info": "Não estou defendendo ninguém = I'm not defending anybody. Two negatives are normal in Portuguese."
+  },
+  "nisso#in-that": {
+    "key": "nisso#in-that",
+    "kind": "word",
+    "lemma": "nisso (= em + isso)",
+    "gloss": "in that · at that",
+    "info": "Em + isso: in that, at that point. Nisso mesmo = in that very thing. Nisso, ela chegou = just then, she arrived."
+  },
+  "nisto#at-this": {
+    "key": "nisto#at-this",
+    "kind": "common",
+    "lemma": "nisto",
+    "gloss": "at this · just then",
+    "info": "Em + isto joined. At the start of a sentence: at that moment, just then. Today usually 'nisso'."
+  },
+  "no-dia-seguinte#phrase": {
+    "key": "no-dia-seguinte#phrase",
+    "kind": "phrase",
+    "lemma": "no dia seguinte",
+    "gloss": "the next day"
+  },
+  "no-sentido-de#phrase": {
+    "key": "no-sentido-de#phrase",
+    "kind": "phrase",
+    "lemma": "no sentido de",
+    "gloss": "so as to · with a view to · in the sense of",
+    "info": "Literally 'in the direction of'. No sentido de + infinitive = aimed at, so as to: mudamos as regras no sentido de facilitar = we changed the rules to make things easier. Formal; in speech: pra."
+  },
+  "no#in-the": {
+    "key": "no#in-the",
+    "kind": "common",
+    "lemma": "no = em + o",
+    "gloss": "in the (m.)"
+  },
+  "noite#night": {
+    "key": "noite#night",
+    "kind": "word",
+    "lemma": "noite",
+    "gloss": "night · evening"
+  },
+  "nome#name": {
+    "key": "nome#name",
+    "kind": "word",
+    "lemma": "nome",
+    "gloss": "name"
+  },
+  "norte#north": {
+    "key": "norte#north",
+    "kind": "word",
+    "lemma": "norte",
+    "gloss": "north · (o Norte) the North",
+    "info": "O Norte = the north of Brazil. In 1899 'o Norte' covered the whole north and northeast; today the Norte (Amazon states) and the Nordeste (northeast) are separate regions."
+  },
   "nos#in-the": {
     "key": "nos#in-the",
     "kind": "common",
@@ -8,14 +355,120 @@
     "gloss": "in the (m. pl.)",
     "info": "Careful: 'nos' can also mean 'us'."
   },
-  "não#not": {"key":"não#not","kind":"common","lemma":"não","gloss":"not · no"},
-  "nero#nero": {"key":"nero#nero","kind":"name","lemma":"Nero","gloss":"Nero","info":"Roman emperor."},
-  "nomes#names": {"key":"nomes#names","kind":"word","lemma":"nome","gloss":"names"},
-  "naturalmente#no-doubt": {
-    "key": "naturalmente#no-doubt",
+  "nos#us": {
+    "key": "nos#us",
+    "kind": "common",
+    "lemma": "nos",
+    "gloss": "us · to us · ourselves · each other",
+    "info": "The object pronoun of nós: ele nos viu = he saw us. With a verb that takes se it means 'ourselves' or 'each other': nos separamos = we parted. In speech Brazilians often say 'a gente': ele viu a gente."
+  },
+  "nós#we": {
+    "key": "nós#we",
+    "kind": "common",
+    "lemma": "nós",
+    "gloss": "we · us (after a preposition)",
+    "info": "Nós = we; after a preposition it means 'us': entre nós = between us, para nós = for us. In speech 'a gente' often replaces it (a gente vai = we're going)."
+  },
+  "nosso#our": {
+    "key": "nosso#our",
+    "kind": "common",
+    "lemma": "nosso / nossa",
+    "gloss": "our · ours",
+    "info": "O nosso Bentinho = our Bentinho: a fond way of talking about someone in the family."
+  },
+  "nota#note": {
+    "key": "nota#note",
     "kind": "word",
-    "lemma": "naturalmente",
-    "gloss": "no doubt · presumably",
-    "info": "Here it means 'as you'd expect', not 'in a natural way'."
+    "lemma": "nota",
+    "gloss": "note · (school) mark · banknote",
+    "info": "A written note; a mark at school (tirei nota dez); a banknote (uma nota de cem). Custar uma nota = to cost a fortune."
+  },
+  "notar#notice": {
+    "key": "notar#notice",
+    "kind": "verb",
+    "lemma": "notar",
+    "gloss": "to notice",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Notar = to notice, become aware of: você notou? (did you notice?). Nota-se que… = you can tell that… Very common in speech.",
+      "ex": [
+        ["Você notou que ele cortou o cabelo?","Did you notice he's cut his hair?"],
+        ["Nota-se que ela está feliz.","You can tell she's happy."]
+      ]
+    }
+  },
+  "notícia#news": {
+    "key": "notícia#news",
+    "kind": "word",
+    "lemma": "notícia",
+    "gloss": "(a piece of) news",
+    "info": "Uma notícia = a piece of news; as notícias = the news. Ter notícias de alguém = to hear from someone."
+  },
+  "novamente#again": {
+    "key": "novamente#again",
+    "kind": "word",
+    "lemma": "novamente",
+    "gloss": "again",
+    "info": "Again. In speech: de novo, outra vez."
+  },
+  "nove#nine": {
+    "key": "nove#nine",
+    "kind": "common",
+    "lemma": "nove",
+    "gloss": "nine"
+  },
+  "novembro#november": {
+    "key": "novembro#november",
+    "kind": "word",
+    "lemma": "novembro",
+    "gloss": "November",
+    "info": "Months are written with a small letter in Portuguese."
+  },
+  "novo#new": {
+    "key": "novo#new",
+    "kind": "word",
+    "lemma": "novo",
+    "gloss": "new · young"
+  },
+  "nuca#nape": {
+    "key": "nuca#nape",
+    "kind": "word",
+    "lemma": "nuca",
+    "gloss": "nape (of the neck)",
+    "info": "The back of the neck."
+  },
+  "num#in-a": {
+    "key": "num#in-a",
+    "kind": "common",
+    "lemma": "num = em + um",
+    "gloss": "in a · on a",
+    "info": "Em + um joined: num trem = on a train. Also numa (em + uma)."
+  },
+  "número#number": {
+    "key": "número#number",
+    "kind": "word",
+    "lemma": "número",
+    "gloss": "number",
+    "info": "Number; also a shoe or clothes size: que número você calça? (what size shoe are you?)."
+  },
+  "numeroso#numerous": {
+    "key": "numeroso#numerous",
+    "kind": "word",
+    "lemma": "numeroso",
+    "gloss": "numerous · many · large",
+    "info": "Many; also large in number: uma família numerosa (a big family)."
+  },
+  "nunca-mais#phrase": {
+    "key": "nunca-mais#phrase",
+    "kind": "phrase",
+    "lemma": "nunca mais",
+    "gloss": "never again · never since",
+    "info": "Nunca mais = never again, never since then: nunca mais o vi = I never saw him again. Very common: nunca mais faço isso!"
+  },
+  "nunca#never": {
+    "key": "nunca#never",
+    "kind": "common",
+    "lemma": "nunca",
+    "gloss": "never"
   }
 }

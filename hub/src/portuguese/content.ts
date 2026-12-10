@@ -98,8 +98,13 @@ function loadDictionary(chunk: string): Promise<Record<string, Entry> | null> {
 
 const aliases = aliasesJson as Record<string, string>;
 
+/** The live key for a key that may be an old one (aliases.json), e.g. a card saved under "põem#put" → "pôr#put". */
+export function resolveKey(key: string): string {
+  return Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : key;
+}
+
 export async function loadEntry(key: string): Promise<Entry | null> {
-  const real = Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : key;
+  const real = resolveKey(key);
   const dict = await loadDictionary(dictionaryChunk(real));
   return dict && Object.prototype.hasOwnProperty.call(dict, real) ? dict[real] : null;
 }

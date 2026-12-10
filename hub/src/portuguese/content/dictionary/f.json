@@ -1,17 +1,187 @@
 {
-  "fi-la#i-had-it": {
-    "key": "fi-la#i-had-it",
+  "face#cheek": {
+    "key": "face#cheek",
+    "kind": "word",
+    "lemma": "face",
+    "gloss": "cheek · face",
+    "info": "In 1899 Portuguese, face often meant the cheek: as faces coradas = rosy cheeks. Today face is formal for 'face' (the everyday word is rosto or cara), and a cheek is a bochecha.",
+    "note": "Today for a cheek: 'bochecha'."
+  },
+  "fácil#easy": {
+    "key": "fácil#easy",
+    "kind": "word",
+    "lemma": "fácil",
+    "gloss": "easy",
+    "info": "Plural fáceis. Fácil de + infinitive = easy to: fácil de entender = easy to understand."
+  },
+  "facilmente#easily": {
+    "key": "facilmente#easily",
+    "kind": "word",
+    "lemma": "facilmente",
+    "gloss": "easily",
+    "info": "Fácil + -mente (= -ly). In speech also 'fácil': dá pra ver fácil."
+  },
+  "falar#speak": {
+    "key": "falar#speak",
     "kind": "verb",
-    "lemma": "fazer + a",
-    "gloss": "I had it (made)",
-    "note": "Pronouns attached after the verb sound very 1800s. Today: 'mandei construí-la' or, in speech, 'mandei construir ela'.",
+    "lemma": "falar",
+    "gloss": "to speak · to talk",
     "verb": {
-      "form": "fiz + a → fi-la: the z drops and the pronoun 'a' becomes 'la'. 'fi-la construir' = I had it built.",
+      "form": "Regular -ar verb.",
+      "use": "Falar = to speak, talk. Falar de / sobre = to talk about. Falar com = to talk to. 'Falar' for 'say' is common in Brazil: ele falou que vem.",
+      "ex": [
+        ["Ela fala três línguas.","She speaks three languages."],
+        ["Falei com ele ontem.","I talked to him yesterday."],
+        ["Ele falou que não vem.","He said he isn't coming."]
+      ]
+    }
+  },
+  "falso#false": {
+    "key": "falso#false",
+    "kind": "word",
+    "lemma": "falso",
+    "gloss": "false · forged · fake"
+  },
+  "faltar#be-missing": {
+    "key": "faltar#be-missing",
+    "kind": "verb",
+    "lemma": "faltar",
+    "gloss": "to be missing · to lack",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Faltar works backwards from English: the missing thing is the subject. Me falta tempo = I lack time (lit. time is missing to me). Falta açúcar = there's no sugar. Faltam dois dias = two days to go.",
+      "ex": [
+        ["Falta sal.","It needs salt (lit. salt is missing)."],
+        ["Me faltam palavras.","I'm lost for words."],
+        ["Faltou luz ontem.","The power went out yesterday."]
+      ]
+    }
+  },
+  "família#family": {
+    "key": "família#family",
+    "kind": "word",
+    "lemma": "família",
+    "gloss": "family"
+  },
+  "familiar#household": {
+    "key": "familiar#household",
+    "kind": "word",
+    "lemma": "familiar",
+    "gloss": "member of the household · family member · (adj.) familiar",
+    "info": "As a noun: a member of the family or of the household. Os familiares = the family. As an adjective: of the family, or familiar (um rosto familiar = a familiar face)."
+  },
+  "familiaridade#familiarity": {
+    "key": "familiaridade#familiarity",
+    "kind": "word",
+    "lemma": "familiaridade",
+    "gloss": "familiarity · ease (with someone)",
+    "info": "Being at ease with someone or something: tenho familiaridade com o assunto = I know the subject well."
+  },
+  "farsa#farce": {
+    "key": "farsa#farce",
+    "kind": "word",
+    "lemma": "farsa",
+    "gloss": "farce · sham",
+    "info": "A comic play; also a sham, a fraud: a eleição foi uma farsa."
+  },
+  "fatídico#fateful": {
+    "key": "fatídico#fateful",
+    "kind": "word",
+    "lemma": "fatídico",
+    "gloss": "fateful · ill-fated",
+    "info": "Bringing or foretelling disaster: aquele dia fatídico (that fateful day)."
+  },
+  "fausto#faust": {
+    "key": "fausto#faust",
+    "kind": "name",
+    "lemma": "Fausto",
+    "gloss": "Faust",
+    "info": "Faust (1808), the play by the German poet Goethe. 'Aí vindes outra vez, inquietas sombras?' is from its opening poem, where the poet sees the figures of his youth come back."
+  },
+  "favor#favour": {
+    "key": "favor#favour",
+    "kind": "word",
+    "lemma": "favor",
+    "gloss": "favour",
+    "info": "A favour: fazer um favor. Por favor = please. Não é favor = it's no favour, it's your due. A favor de = in favour of."
+  },
+  "fazenda#estate": {
+    "key": "fazenda#estate",
+    "kind": "word",
+    "lemma": "fazenda",
+    "gloss": "estate · farm · plantation",
+    "info": "A large country estate, worked in 1850s Brazil by enslaved people. Fazenda also means fabric (cloth) and the Treasury (Ministério da Fazenda)."
+  },
+  "fazendola#small-estate": {
+    "key": "fazendola#small-estate",
+    "kind": "word",
+    "lemma": "fazendola",
+    "gloss": "small estate · little farm",
+    "info": "Fazenda (estate, farm) + -ola (small)."
+  },
+  "fazer-mal#phrase": {
+    "key": "fazer-mal#phrase",
+    "kind": "phrase",
+    "lemma": "fazer mal (a)",
+    "gloss": "to do harm · to be bad for",
+    "info": "Fazer mal = to be bad for you, to hurt: açúcar faz mal (sugar is bad for you). Não faz mal! = it doesn't matter, never mind."
+  },
+  "fazer-o-favor-de#phrase": {
+    "key": "fazer-o-favor-de#phrase",
+    "kind": "phrase",
+    "lemma": "fazer o favor de",
+    "gloss": "to be so kind as to · please",
+    "info": "Fazer o favor de + infinitive = to be so kind as to: faça o favor de sentar (please sit down). Por favor = please."
+  },
+  "fazer-que#phrase": {
+    "key": "fazer-que#phrase",
+    "kind": "phrase",
+    "lemma": "fazer que",
+    "gloss": "to pretend",
+    "info": "Faz que não vê = pretends not to see.",
+    "note": "Today: 'finge que não vê' or 'faz de conta que não vê'."
+  },
+  "fazer#become": {
+    "key": "fazer#become",
+    "kind": "verb",
+    "lemma": "fazer (fazer-se)",
+    "gloss": "(fazer-se) to become · to turn (a colour)",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez.",
+      "use": "Fazer-se = to become, to turn into, often with a colour or a role: fez-se vermelha = she turned red. Also 'to pretend to be': fazer-se de bobo = to play dumb (very common).",
+      "ex": [
+        ["Ele se fez de bobo.","He played dumb."],
+        ["Ela ficou vermelha.","She went red. (everyday for a colour)"]
+      ]
+    }
+  },
+  "fazer#do": {
+    "key": "fazer#do",
+    "kind": "verb",
+    "lemma": "fazer",
+    "gloss": "to do",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram; participle feito.",
+      "use": "Fazer covers both 'make' and 'do'. As 'do': fazer o mesmo (do the same), fazer o mal (do harm), fazê-lo (do it). O que você está fazendo? = what are you doing?",
+      "ex": [
+        ["O que você vai fazer hoje?","What are you going to do today?"],
+        ["Fiz tudo sozinha.","I did it all on my own."]
+      ]
+    }
+  },
+  "fazer#have-done": {
+    "key": "fazer#have-done",
+    "kind": "verb",
+    "lemma": "fazer + infinitive",
+    "gloss": "to have (something) done",
+    "note": "Today: 'mandei construí-la' or, in speech, 'mandei construir ela'. Pronouns joined after a conjugated verb, as in fi-la, sound very 1800s.",
+    "verb": {
+      "form": "fazer + infinitive: someone else does the action for you (fiz construir = I had it built). Fazer itself is irregular (past fiz, fez).",
       "use": "Fazer is irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram; future subjunctive fizer ('se eu fizer'). When the pronoun o/a joins a form ending in -z, -s or -r, the letter drops and o/a becomes lo/la: fiz + a → fi-la.",
       "ex": [
-        ["Fiz o jantar.","I made dinner."],
-        ["Mandei construir uma casa.","I had a house built (modern way to say 'fi-la construir')."],
-        ["Se você fizer isso, me avisa.","If you do that, let me know (fizer: future subjunctive)."]
+        ["O imperador fez construir um palácio em Petrópolis.","The emperor had a palace built in Petrópolis (1899 style: fazer + infinitive)."],
+        ["Mandei pintar a casa.","I had the house painted (today: mandar + infinitive)."],
+        ["Vou mandar consertar o relógio.","I'm going to have the watch repaired."]
       ]
     },
     "modern": {
@@ -25,32 +195,591 @@
       "left": "Fazer + infinitive still means 'to make someone do': Ele me fez rir = He made me laugh. It's the 'have something done' sense that moved to mandar."
     }
   },
-  "fiz#i-made": {
-    "key": "fiz#i-made",
+  "fazer#make": {
+    "key": "fazer#make",
     "kind": "verb",
     "lemma": "fazer",
-    "gloss": "I made · I gave",
+    "gloss": "to make · to give (instructions)",
     "verb": {
-      "form": "pretérito perfeito · eu. Fazer is irregular: fiz, fez, fizemos, fizeram.",
-      "use": "See fi-la: fazer is very irregular (faço, fiz, fez, fizer, fizesse). Fazer + noun often = 'to give / to do': fazer uma pergunta (ask a question).",
-      "ex": [["Fiz uma pergunta.","I asked a question."],["O que você fez ontem?","What did you do yesterday?"]]
-    }
-  },
-  "flores#flowers": {"key":"flores#flowers","kind":"word","lemma":"flor","gloss":"flowers"},
-  "figuras#figures": {"key":"figuras#figures","kind":"word","lemma":"figura","gloss":"figures"},
-  "fomos#we-went": {
-    "key": "fomos#we-went",
-    "kind": "verb",
-    "lemma": "ir (or ser)",
-    "gloss": "we went · we moved",
-    "verb": {
-      "form": "pretérito perfeito · nós. Ir and ser share this tense: fomos = 'we went' or 'we were'. Context decides; here it's ir.",
-      "use": "Ir and ser share the whole pretérito: fui, foi, fomos, foram, and future subjunctive (for, formos). Look at what follows: a place (para, a) means ir; a description means ser.",
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram.",
+      "use": "Fazer is very irregular (faço, fiz, fez, fizer, fizesse). Fazer + noun often = 'to give / to do': fazer uma pergunta (ask a question), fazer indicações (give directions).",
       "ex": [
-        ["Fomos à praia.","We went to the beach (ir)."],
-        ["Fomos felizes ali.","We were happy there (ser)."],
-        ["Quando formos ao Rio…","When we go to Rio… (future subjunctive)"]
+        ["Fiz uma pergunta.","I asked a question."],
+        ["O que você fez ontem?","What did you do yesterday?"]
       ]
     }
+  },
+  "fazer#make-do": {
+    "key": "fazer#make-do",
+    "kind": "verb",
+    "lemma": "fazer + infinitive (make someone do)",
+    "gloss": "to make (someone) do",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez; subjunctive faça; conditional faria. The second verb stays in the infinitive.",
+      "use": "Fazer + infinitive = to make someone do something, to cause it: fazer rir (make laugh), fazer pensar (make you think), fazer crer (make someone believe). Different from 'fazer construir' (to have something built by someone else).",
+      "ex": [
+        ["Ele me fez rir.","He made me laugh."],
+        ["Isso faz pensar.","That makes you think."]
+      ]
+    }
+  },
+  "fazer#turn": {
+    "key": "fazer#turn",
+    "kind": "verb",
+    "lemma": "fazer (fazer + age)",
+    "gloss": "to turn (an age)",
+    "verb": {
+      "form": "Irregular: faço, faz, fazemos, fazem; past fiz, fez, fizemos, fizeram.",
+      "use": "Fazer + number = to turn (an age): fez quatorze = she turned fourteen. Faço trinta anos amanhã = I turn thirty tomorrow. Also with time: faz dois anos = it's been two years.",
+      "ex": [
+        ["Faço trinta anos amanhã.","I'm turning thirty tomorrow."],
+        ["Quantos anos você vai fazer?","How old are you going to be?"]
+      ]
+    }
+  },
+  "febre#fever": {
+    "key": "febre#fever",
+    "kind": "word",
+    "lemma": "febre",
+    "gloss": "fever"
+  },
+  "fechar#close": {
+    "key": "fechar#close",
+    "kind": "verb",
+    "lemma": "fechar",
+    "gloss": "to close · to shut",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fechar = to close. Fechar os olhos = to close your eyes. Fechado = closed; a person who is 'fechado' is reserved.",
+      "ex": [
+        ["Fecha a porta, por favor.","Close the door, please."],
+        ["A loja fecha às seis.","The shop closes at six."]
+      ]
+    }
+  },
+  "feição#air": {
+    "key": "feição#air",
+    "kind": "word",
+    "lemma": "feição",
+    "gloss": "air · look · feature",
+    "info": "Dar feição monumental = to give a monumental air. As feições = facial features."
+  },
+  "feio#ugly": {
+    "key": "feio#ugly",
+    "kind": "word",
+    "lemma": "feio",
+    "gloss": "ugly · rude",
+    "info": "Nome feio = a rude name, a swear word. 'Que feio!' = how rude! (to a child)."
+  },
+  "feio#wrong": {
+    "key": "feio#wrong",
+    "kind": "word",
+    "lemma": "feio",
+    "gloss": "(ser feio) wrong · not nice (to do)",
+    "info": "Ser feio + infinitive / que = to be wrong, not the done thing: é feio mentir = it's wrong to lie. Said to children: que feio! = that's not nice!"
+  },
+  "feiticeiro#enchanting": {
+    "key": "feiticeiro#enchanting",
+    "kind": "word",
+    "lemma": "feiticeiro",
+    "gloss": "enchanting · bewitching",
+    "info": "From feitiço (a spell). As an adjective it is literary: bewitching. As a noun it means sorcerer, witch."
+  },
+  "feitor#overseer": {
+    "key": "feitor#overseer",
+    "kind": "word",
+    "lemma": "feitor",
+    "gloss": "overseer (of an estate)",
+    "info": "The man who ran the work on an estate and controlled the enslaved workers."
+  },
+  "felicidade#happiness": {
+    "key": "felicidade#happiness",
+    "kind": "word",
+    "lemma": "felicidade",
+    "gloss": "happiness",
+    "info": "Happiness. Felicidades! = best wishes!"
+  },
+  "fenômeno#phenomenon": {
+    "key": "fenômeno#phenomenon",
+    "kind": "word",
+    "lemma": "fenômeno",
+    "gloss": "phenomenon",
+    "info": "Brazil writes fenômeno (circumflex); Portugal writes fenómeno."
+  },
+  "ferida#wound": {
+    "key": "ferida#wound",
+    "kind": "word",
+    "lemma": "ferida",
+    "gloss": "wound · sore",
+    "info": "A wound, a sore, of the body or the feelings. Tocar na ferida = to touch a sore spot."
+  },
+  "ferir#wound": {
+    "key": "ferir#wound",
+    "kind": "verb",
+    "lemma": "ferir",
+    "gloss": "to wound · to hurt",
+    "verb": {
+      "form": "Irregular in the eu form: firo, fere, ferimos, ferem; subjunctive fira.",
+      "use": "Ferir = to wound, injure, hurt (the body or the feelings): ferir os sentimentos de alguém. Ferido = injured, hurt. For everyday hurting, speech often says 'machucar'.",
+      "ex": [
+        ["Duas pessoas ficaram feridas.","Two people were injured."],
+        ["Suas palavras me feriram.","Your words hurt me."]
+      ]
+    }
+  },
+  "fernandes#fernandes": {
+    "key": "fernandes#fernandes",
+    "kind": "name",
+    "lemma": "Fernandes",
+    "gloss": "Fernandes (a family name)",
+    "info": "D. Glória's family name, from her mother's side."
+  },
+  "festa#holiday": {
+    "key": "festa#holiday",
+    "kind": "word",
+    "lemma": "festa",
+    "gloss": "holiday · party · celebration",
+    "info": "Por festas = at the holidays (Christmas and New Year), when gifts were given. Boas festas! = Happy holidays! Today a festa is mostly a party."
+  },
+  "ficar-a#keep-doing": {
+    "key": "ficar-a#keep-doing",
+    "kind": "common",
+    "lemma": "ficar a + infinitive",
+    "gloss": "(to stay, keep) doing",
+    "info": "The 'a' of ficar a + infinitive: ficava a olhar = she would stay there looking, keep looking. Portugal still says it this way.",
+    "note": "Brazil today uses the gerúndio: 'ficava olhando'."
+  },
+  "ficar-sabendo#phrase": {
+    "key": "ficar-sabendo#phrase",
+    "kind": "phrase",
+    "lemma": "ficar sabendo",
+    "gloss": "to find out · to learn",
+    "info": "Ficar sabendo (de) = to come to know, to hear about. Very common: Fiquei sabendo que você casou! = I heard you got married!"
+  },
+  "ficar#be-located": {
+    "key": "ficar#be-located",
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to be (located) · to stand",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei, fique).",
+      "use": "Ficar = to be, for where a place or thing is: onde fica a estação? (where is the station?). Very common in Brazil for directions and addresses.",
+      "ex": [
+        ["Onde fica o banheiro?","Where's the bathroom?"],
+        ["A praia fica a dez minutos daqui.","The beach is ten minutes from here."]
+      ]
+    }
+  },
+  "ficar#become": {
+    "key": "ficar#become",
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to become · to get · to stay",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei).",
+      "use": "Ficar has two big jobs: 'to stay' (fique aqui = stay here) and 'to become, get' + adjective (fiquei feliz = I got happy, I was delighted). Ficar + gerúndio = to keep on doing.",
+      "ex": [
+        ["Fiquei tão feliz!","I was so happy!"],
+        ["Ela ficou com raiva.","She got angry."],
+        ["Fica mais um pouco!","Stay a bit longer!"]
+      ]
+    }
+  },
+  "ficar#stay": {
+    "key": "ficar#stay",
+    "kind": "verb",
+    "lemma": "ficar",
+    "gloss": "to stay · to remain",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (fiquei, fique).",
+      "use": "Ficar = to stay, remain: fique! = stay! Ficar + gerúndio = to stay on doing, keep doing: fique morando conosco = stay on and live with us.",
+      "ex": [
+        ["Fica mais um pouco!","Stay a bit longer!"],
+        ["Fiquei em casa ontem.","I stayed at home yesterday."],
+        ["Ele ficou esperando.","He stayed waiting."]
+      ]
+    }
+  },
+  "fidelidade#faithfulness": {
+    "key": "fidelidade#faithfulness",
+    "kind": "word",
+    "lemma": "fidelidade",
+    "gloss": "faithfulness · fidelity · accuracy",
+    "info": "Faithfulness, loyalty; accuracy of a copy. Cartão fidelidade = loyalty card."
+  },
+  "figura#figure": {
+    "key": "figura#figure",
+    "kind": "word",
+    "lemma": "figura",
+    "gloss": "figure"
+  },
+  "fila#line": {
+    "key": "fila#line",
+    "kind": "word",
+    "lemma": "fila",
+    "gloss": "line · row · queue",
+    "info": "A line of things or people; in Brazil, a queue: fazer fila, furar a fila (jump the queue)."
+  },
+  "filha#daughter": {
+    "key": "filha#daughter",
+    "kind": "word",
+    "lemma": "filha",
+    "gloss": "daughter",
+    "info": "Filho = son, filhos = children (sons and daughters)."
+  },
+  "filho#son": {
+    "key": "filho#son",
+    "kind": "word",
+    "lemma": "filho",
+    "gloss": "son · child",
+    "info": "Filho = son; filha = daughter; os filhos = children (sons and daughters together): quantos filhos você tem? = how many children do you have?"
+  },
+  "filosofia#philosophy": {
+    "key": "filosofia#philosophy",
+    "kind": "word",
+    "lemma": "filosofia",
+    "gloss": "philosophy"
+  },
+  "filósofo#philosopher": {
+    "key": "filósofo#philosopher",
+    "kind": "word",
+    "lemma": "filósofo",
+    "gloss": "philosopher",
+    "info": "A philosopher; feminine filósofa."
+  },
+  "fim#aim": {
+    "key": "fim#aim",
+    "kind": "word",
+    "lemma": "fim",
+    "gloss": "aim · end",
+    "info": "Fim = end (o fim do livro), and also aim, purpose: o meu fim = my aim. 'A fim de' = in order to."
+  },
+  "fim#end": {
+    "key": "fim#end",
+    "kind": "word",
+    "lemma": "fim",
+    "gloss": "end",
+    "info": "O fim do livro = the end of the book. Fim de semana = weekend. Por fim = finally."
+  },
+  "finalmente#finally": {
+    "key": "finalmente#finally",
+    "kind": "word",
+    "lemma": "finalmente",
+    "gloss": "finally · at last",
+    "info": "Finalmente! = at last!"
+  },
+  "findo#closed": {
+    "key": "findo#closed",
+    "kind": "word",
+    "lemma": "findo",
+    "gloss": "finished · closed · over",
+    "info": "An old participle of findar (to end): negócio findo = a closed matter. Still used in formal phrases: findo o prazo = once the deadline is over.",
+    "note": "Today: 'assunto encerrado' or 'página virada'."
+  },
+  "fino#fine": {
+    "key": "fino#fine",
+    "kind": "word",
+    "lemma": "fino",
+    "gloss": "fine · refined · posh",
+    "info": "Of good quality, elegant: sabões finos = fine soaps; um restaurante fino = a posh restaurant."
+  },
+  "fino#thin": {
+    "key": "fino#thin",
+    "kind": "word",
+    "lemma": "fino",
+    "gloss": "thin · slender",
+    "info": "Thin, narrow: boca fina = a thin mouth, thin lips. Uma voz fina = a high voice."
+  },
+  "físico#physical": {
+    "key": "físico#physical",
+    "kind": "word",
+    "lemma": "físico",
+    "gloss": "physical",
+    "info": "Physical. As a noun: o físico = your physique, build; um físico = a physicist."
+  },
+  "fisionomia#expression": {
+    "key": "fisionomia#expression",
+    "kind": "word",
+    "lemma": "fisionomia",
+    "gloss": "expression · look (of a face)",
+    "info": "The look a face has, the character it shows, rather than its shape."
+  },
+  "fitar#gaze": {
+    "key": "fitar#gaze",
+    "kind": "verb",
+    "lemma": "fitar",
+    "gloss": "to gaze at · to stare at",
+    "note": "Literary. In speech: 'olhar fixo para', 'encarar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fitar = to fix your eyes on, gaze at. Fitar-se = to gaze at each other. Literary; in speech: olhar fixo, encarar (to stare at, also to face up to).",
+      "ex": [
+        ["Fitou o mar em silêncio.","She gazed at the sea in silence. (literary)"],
+        ["Por que você está me encarando?","Why are you staring at me? (everyday)"]
+      ]
+    }
+  },
+  "fixar#settle": {
+    "key": "fixar#settle",
+    "kind": "verb",
+    "lemma": "fixar",
+    "gloss": "to settle · to fix · to stick",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Fixar = to fix, fasten (fixar um quadro na parede), to set (fixar uma data). Fixar-se = to settle, stay put: a ideia não se fixava. Fixo = fixed.",
+      "ex": [
+        ["Fixe o aviso na porta.","Put the notice up on the door."],
+        ["Vamos fixar uma data.","Let's set a date."]
+      ]
+    }
+  },
+  "flor#flower": {
+    "key": "flor#flower",
+    "kind": "word",
+    "lemma": "flor",
+    "gloss": "flower"
+  },
+  "florear#show-off": {
+    "key": "florear#show-off",
+    "kind": "verb",
+    "lemma": "florear",
+    "gloss": "to cut a dash · to show off",
+    "note": "Today 'florear' is mostly to embroider a story or speech. For showing off: 'se exibir', 'se mostrar', 'aparecer'.",
+    "verb": {
+      "form": "Regular -ar verb, but e → ei in the stressed forms: floreio, floreia (like passear).",
+      "use": "Florear = to make a show, put on flourishes (flor = flower). In the book: to ride about and show off in front of the girls. Today: florear uma história = to embellish a story.",
+      "ex": [
+        ["Ele gosta de florear as histórias.","He likes to embellish his stories."],
+        ["Ele adora se exibir.","He loves showing off (everyday)."]
+      ]
+    }
+  },
+  "folho#frill": {
+    "key": "folho#frill",
+    "kind": "word",
+    "lemma": "folho",
+    "gloss": "frill · ruffle",
+    "info": "A gathered strip of cloth sewn on as trimming. Pronounced fôlho; plural fólhos.",
+    "note": "Today Brazilians say 'babado': saia de babados."
+  },
+  "fora#outside": {
+    "key": "fora#outside",
+    "kind": "word",
+    "lemma": "fora",
+    "gloss": "outside · out · away",
+    "info": "Outside: fora de casa. Lá fora = outside. Dar um fora = to dump someone, or to put your foot in it."
+  },
+  "força#strength": {
+    "key": "força#strength",
+    "kind": "word",
+    "lemma": "força",
+    "gloss": "strength · force",
+    "info": "As forças = your strength, energy. 'Força!' = Come on, you can do it!"
+  },
+  "formar#form": {
+    "key": "formar#form",
+    "kind": "verb",
+    "lemma": "formar",
+    "gloss": "to form · to shape · (formado para) cut out for",
+    "note": "Today 'formado' mostly means 'graduated': ele é formado em Direito (he has a law degree).",
+    "verb": {
+      "form": "Regular -ar verb; participle formado.",
+      "use": "Formar = to form, to shape, to make up. Formado para = made for, cut out for. Today the participle is used above all for degrees: formar-se = to graduate; formado em Medicina = a medical graduate.",
+      "ex": [
+        ["Ela se formou em 2020.","She graduated in 2020."],
+        ["Ele é formado em Direito.","He has a law degree."],
+        ["Formaram uma fila.","They formed a queue."]
+      ]
+    }
+  },
+  "formular#frame": {
+    "key": "formular#frame",
+    "kind": "verb",
+    "lemma": "formular",
+    "gloss": "to frame · to word · to formulate",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Formular = to put into words, frame (formular uma pergunta, um pedido), or to work out (formular um plano). A bit formal; speech: montar, pensar em como dizer.",
+      "ex": [
+        ["Formule a pergunta com calma.","Word the question calmly."],
+        ["Ela formulou um plano.","She worked out a plan."]
+      ]
+    }
+  },
+  "foro#courts": {
+    "key": "foro#courts",
+    "kind": "word",
+    "lemma": "foro",
+    "gloss": "the courts · the bar",
+    "info": "The law courts, where justice is done. No foro = at the bar, practising law. Foro íntimo = your own conscience."
+  },
+  "fortaleza-da-laje#phrase": {
+    "key": "fortaleza-da-laje#phrase",
+    "kind": "phrase",
+    "lemma": "fortaleza da Laje",
+    "gloss": "the Laje fortress",
+    "info": "A small fort built on a rock (laje = a flat slab of rock) at the mouth of Guanabara Bay, Rio de Janeiro, a short way from the shore."
+  },
+  "forte#strong": {
+    "key": "forte#strong",
+    "kind": "word",
+    "lemma": "forte",
+    "gloss": "strong · sturdy",
+    "info": "Strong in body or character. In Brazilian speech forte can also mean stout, solidly built."
+  },
+  "fortuna#fortune": {
+    "key": "fortuna#fortune",
+    "kind": "word",
+    "lemma": "fortuna",
+    "gloss": "fortune · luck · wealth",
+    "info": "Fortuna = chance, luck (a fortuna = Fortune, fate), or a great deal of money: ele fez fortuna (he made a fortune)."
+  },
+  "fortunata#fortunata": {
+    "key": "fortunata#fortunata",
+    "kind": "name",
+    "lemma": "Fortunata",
+    "gloss": "Fortunata (D. Fortunata, Capitu's mother)",
+    "info": "A first name meaning 'lucky'."
+  },
+  "fotografia#photograph": {
+    "key": "fotografia#photograph",
+    "kind": "word",
+    "lemma": "fotografia",
+    "gloss": "photograph · photography",
+    "info": "A photograph; in speech usually 'foto'."
+  },
+  "frágil#flimsy": {
+    "key": "frágil#flimsy",
+    "kind": "word",
+    "lemma": "frágil",
+    "gloss": "flimsy · fragile · frail",
+    "info": "Easily broken. Plural frágeis. Cuidado, frágil! = careful, fragile!"
+  },
+  "francamente#frankly": {
+    "key": "francamente#frankly",
+    "kind": "word",
+    "lemma": "francamente",
+    "gloss": "frankly · honestly",
+    "info": "From franco (frank) + -mente. On its own, 'Francamente!' shows annoyance: honestly!"
+  },
+  "franco#open": {
+    "key": "franco#open",
+    "kind": "word",
+    "lemma": "franco",
+    "gloss": "open · frank · outright",
+    "info": "Open, sincere, direct. Resistência franca = open resistance. Para ser franca = to be frank. Also the French franc."
+  },
+  "frase#sentence": {
+    "key": "frase#sentence",
+    "kind": "word",
+    "lemma": "frase",
+    "gloss": "sentence · phrase"
+  },
+  "freio#bridle": {
+    "key": "freio#bridle",
+    "kind": "word",
+    "lemma": "freio",
+    "gloss": "bridle · bit · (today) brake",
+    "info": "The metal bit in a horse's mouth, and the bridle that holds it. Today mostly a brake: o freio do carro."
+  },
+  "frequência#frequency": {
+    "key": "frequência#frequency",
+    "kind": "word",
+    "lemma": "frequência",
+    "gloss": "frequency · how often",
+    "info": "Written freqüência in the book (1899 spelling). 'Com frequência' = often.",
+    "note": "Spelled 'frequência' since 2009 (no ¨)."
+  },
+  "fresco#cool": {
+    "key": "fresco#cool",
+    "kind": "word",
+    "lemma": "fresco",
+    "gloss": "cool · fresh",
+    "info": "Cool (weather), fresh (food). In Brazilian slang 'fresco' also means fussy, finicky: deixa de ser fresco! (stop being so fussy!)."
+  },
+  "frio#cold": {
+    "key": "frio#cold",
+    "kind": "word",
+    "lemma": "frio",
+    "gloss": "cold",
+    "info": "Estou com frio = I'm cold."
+  },
+  "fronteiro#facing": {
+    "key": "fronteiro#facing",
+    "kind": "word",
+    "lemma": "fronteiro",
+    "gloss": "facing · opposite",
+    "info": "Standing opposite: o muro fronteiro = the wall opposite. Old; today: em frente, do outro lado."
+  },
+  "fugir#escape": {
+    "key": "fugir#escape",
+    "kind": "verb",
+    "lemma": "fugir",
+    "gloss": "to escape · to run away",
+    "verb": {
+      "form": "Irregular in the present: fujo, foges, foge, fugimos, fogem.",
+      "use": "To run away, escape: fugir de casa. Fugir de / fugir a = to avoid: fugir do assunto (change the subject).",
+      "ex": [
+        ["O cachorro fugiu.","The dog ran away."],
+        ["Não foge do assunto!","Don't change the subject!"]
+      ]
+    }
+  },
+  "fumos-de-fidalgo#phrase": {
+    "key": "fumos-de-fidalgo#phrase",
+    "kind": "phrase",
+    "lemma": "fumos de fidalgo",
+    "gloss": "airs of a nobleman · pretensions to rank",
+    "info": "Fumos = smoke, so 'pretensions'; fidalgo = a nobleman (from 'filho de algo', son of someone).",
+    "note": "Today: 'ares de nobre' or 'pose de rico'."
+  },
+  "função#function": {
+    "key": "função#function",
+    "kind": "word",
+    "lemma": "função",
+    "gloss": "function · duty · job",
+    "info": "A role or job: as funções de um juiz (a judge's duties). Also: função = a function (in maths, on a phone)."
+  },
+  "fundir#merge": {
+    "key": "fundir#merge",
+    "kind": "verb",
+    "lemma": "fundir",
+    "gloss": "to melt together · to merge · to fuse",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Fundir = to melt (metal), to fuse, to merge: as duas empresas se fundiram. In slang 'fundir a cuca' = to fry your brain.",
+      "ex": [
+        ["As duas empresas se fundiram.","The two companies merged."],
+        ["Essa prova fundiu minha cuca.","That exam fried my brain."]
+      ]
+    }
+  },
+  "fundo#bottom": {
+    "key": "fundo#bottom",
+    "kind": "word",
+    "lemma": "fundo",
+    "gloss": "bottom · back · depth",
+    "info": "The bottom (no fundo = at the bottom; deep down), or the back of something (ao fundo = at the back). As an adjective: deep."
+  },
+  "fúria#fury": {
+    "key": "fúria#fury",
+    "kind": "word",
+    "lemma": "fúria",
+    "gloss": "fury · rage",
+    "info": "Rage. Com fúria = furiously."
+  },
+  "furioso#furious": {
+    "key": "furioso#furious",
+    "kind": "word",
+    "lemma": "furioso",
+    "gloss": "furious",
+    "info": "Full of fury (fúria). Ficar furioso = to get furious."
+  },
+  "futuro#future": {
+    "key": "futuro#future",
+    "kind": "word",
+    "lemma": "futuro",
+    "gloss": "future",
+    "info": "The future. De muito futuro = very promising. Also the future tense."
   }
 }

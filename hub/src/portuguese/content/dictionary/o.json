@@ -1,7 +1,416 @@
 {
-  "o#the": {"key":"o#the","kind":"common","lemma":"o","gloss":"the (m.) · it / him"},
-  "os#the": {"key":"os#the","kind":"common","lemma":"os","gloss":"the (m. pl.)"},
-  "outra#other": {"key":"outra#other","kind":"common","lemma":"outro / outra","gloss":"other · another"},
+  "o-bastante#phrase": {
+    "key": "o-bastante#phrase",
+    "kind": "phrase",
+    "lemma": "o bastante",
+    "gloss": "enough",
+    "info": "O bastante para = enough to. Today also 'o suficiente'."
+  },
+  "o-mais-do-tempo#phrase": {
+    "key": "o-mais-do-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "o mais do tempo",
+    "gloss": "most of the time",
+    "note": "Today: 'a maior parte do tempo' or 'quase sempre'."
+  },
+  "o-mais#most": {
+    "key": "o-mais#most",
+    "kind": "phrase",
+    "lemma": "o mais (de)",
+    "gloss": "most (of) · the greater part (of)",
+    "info": "O mais de = most of, the greater part of: levaram-lhe o mais do ardor = took most of his ardour.",
+    "note": "Today: 'a maior parte de' or 'quase todo': quase todo o ardor."
+  },
+  "o-mais#phrase": {
+    "key": "o-mais#phrase",
+    "kind": "phrase",
+    "lemma": "o mais",
+    "gloss": "the rest",
+    "note": "Today: 'o resto'."
+  },
+  "o-mesmo-que#phrase": {
+    "key": "o-mesmo-que#phrase",
+    "kind": "phrase",
+    "lemma": "o mesmo que",
+    "gloss": "the same as · as good as",
+    "info": "Foi o mesmo que = it was the same as, it amounted to. Very common: é o mesmo que nada (it's as good as nothing)."
+  },
+  "o-qual#phrase": {
+    "key": "o-qual#phrase",
+    "kind": "phrase",
+    "lemma": "o qual / a qual",
+    "gloss": "which",
+    "info": "Durante o qual = during which. Formal, used after prepositions; speech prefers 'que': durante o que."
+  },
+  "o#him": {
+    "key": "o#him",
+    "kind": "common",
+    "lemma": "o (pronoun)",
+    "gloss": "him · it · you (formal)",
+    "info": "An object pronoun: him, it, and 'you' when speaking politely to a man. After some verb endings it is written -lo or -no."
+  },
+  "o#that-which": {
+    "key": "o#that-which",
+    "kind": "common",
+    "lemma": "o (o que, o de)",
+    "gloss": "what · that which · the one",
+    "info": "Before 'que' or 'de', o / a mean 'the one': o que foi = what was; não o do trem = not the one on the train."
+  },
+  "o#the": {
+    "key": "o#the",
+    "kind": "common",
+    "lemma": "o",
+    "gloss": "the (m.) · it / him"
+  },
+  "obedecer#obey": {
+    "key": "obedecer#obey",
+    "kind": "verb",
+    "lemma": "obedecer",
+    "gloss": "to obey",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (obedeço).",
+      "use": "Obedecer (a) = to obey. Obedeço = I obey, at your service.",
+      "ex": [
+        ["Obedeça às regras.","Follow the rules."],
+        ["O cachorro obedece.","The dog does what it's told."]
+      ]
+    }
+  },
+  "obra#work": {
+    "key": "obra#work",
+    "kind": "word",
+    "lemma": "obra",
+    "gloss": "work (of writing, art) · building works",
+    "info": "Uma obra = a work, a book. Today 'obra' is also building or repair work: a rua está em obras."
+  },
+  "obrigação#obligation": {
+    "key": "obrigação#obligation",
+    "kind": "word",
+    "lemma": "obrigação",
+    "gloss": "obligation · duty",
+    "info": "A duty, something you must do. Obrigado (thank you) comes from the same word: 'I am obliged'."
+  },
+  "obrigar#oblige": {
+    "key": "obrigar#oblige",
+    "kind": "verb",
+    "lemma": "obrigar",
+    "gloss": "to oblige · to force",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (obriguei).",
+      "use": "Obrigar alguém a + infinitive = to make someone do. Obrigado / obrigada (thank you) is its participle: 'obliged'.",
+      "ex": [
+        ["Ninguém te obriga a ir.","Nobody's making you go."],
+        ["A chuva nos obrigou a ficar.","The rain forced us to stay."]
+      ]
+    }
+  },
+  "obscuridade#obscurity": {
+    "key": "obscuridade#obscurity",
+    "kind": "word",
+    "lemma": "obscuridade",
+    "gloss": "obscurity · unclear passage",
+    "info": "Darkness; something hard to understand; also being unknown."
+  },
+  "obscuro#obscure": {
+    "key": "obscuro#obscure",
+    "kind": "word",
+    "lemma": "obscuro",
+    "gloss": "dim · obscure · unclear",
+    "info": "Dark, hard to make out, unclear: um cálculo obscuro = a half-conscious calculation."
+  },
+  "ocasião#occasion": {
+    "key": "ocasião#occasion",
+    "kind": "word",
+    "lemma": "ocasião",
+    "gloss": "occasion · how (something) came about · opportunity",
+    "info": "The moment or circumstance in which something happens; also an opportunity: aproveitar a ocasião = to seize the moment. Plural ocasiões."
+  },
+  "ocorrer#occur": {
+    "key": "ocorrer#occur",
+    "kind": "verb",
+    "lemma": "ocorrer",
+    "gloss": "to occur (to) · to come to mind · to happen",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ocorrer = to happen (formal: o acidente ocorreu às dez). Ocorrer a alguém = to occur to someone, come to mind: não me ocorreu = it didn't occur to me. In speech: acontecer, passar pela cabeça.",
+      "ex": [
+        ["Não me ocorreu perguntar.","It didn't occur to me to ask."],
+        ["Isso nem passou pela minha cabeça.","That didn't even cross my mind. (everyday)"]
+      ]
+    }
+  },
+  "ofender#offend": {
+    "key": "ofender#offend",
+    "kind": "verb",
+    "lemma": "ofender",
+    "gloss": "to offend · to hurt",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ofender = to offend, insult. Ofender-se = to take offence: ela se ofendeu. Não quis ofender = I didn't mean to offend.",
+      "ex": [
+        ["Desculpa, não quis te ofender.","Sorry, I didn't mean to offend you."],
+        ["Ele se ofende à toa.","He takes offence at nothing."]
+      ]
+    }
+  },
+  "oferecer#offer": {
+    "key": "oferecer#offer",
+    "kind": "verb",
+    "lemma": "oferecer",
+    "gloss": "to offer",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (ofereço).",
+      "use": "Oferecer = to offer, give: oferecer ajuda. Oferecer-se para = to volunteer to.",
+      "ex": [
+        ["Posso te oferecer um café?","Can I offer you a coffee?"],
+        ["Ele se ofereceu pra ajudar.","He offered to help."]
+      ]
+    }
+  },
+  "ofício#profession": {
+    "key": "ofício#profession",
+    "kind": "word",
+    "lemma": "ofício",
+    "gloss": "profession · trade · (official) letter",
+    "info": "A trade or profession: os ossos do ofício (the downside of the job). Also an official letter."
+  },
+  "olhar#look": {
+    "key": "olhar#look",
+    "kind": "verb",
+    "lemma": "olhar",
+    "gloss": "to look",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Olhar = to look (at): olha! (look!). Olha / olhe at the start of a sentence = 'look, listen…', to get someone's attention.",
+      "ex": [
+        ["Olha só!","Look at that!"],
+        ["Olha, não sei.","Look, I don't know."]
+      ]
+    }
+  },
+  "olhe-cá#phrase": {
+    "key": "olhe-cá#phrase",
+    "kind": "phrase",
+    "lemma": "olhe cá",
+    "gloss": "look here · listen",
+    "info": "Olhe = look (Imperativo of olhar), cá = here.",
+    "note": "Today: 'olha só' or 'escuta'. 'Cá' is rare in Brazil (it's 'aqui'), still common in Portugal."
+  },
+  "olho#eye": {
+    "key": "olho#eye",
+    "kind": "word",
+    "lemma": "olho",
+    "gloss": "eye",
+    "info": "Olho! / Olho vivo! = Watch out!"
+  },
+  "onde#where": {
+    "key": "onde#where",
+    "kind": "common",
+    "lemma": "onde",
+    "gloss": "where"
+  },
+  "ópera#opera": {
+    "key": "ópera#opera",
+    "kind": "word",
+    "lemma": "ópera",
+    "gloss": "opera",
+    "info": "An opera, or an opera house."
+  },
+  "opinar#give-opinion": {
+    "key": "opinar#give-opinion",
+    "kind": "verb",
+    "lemma": "opinar",
+    "gloss": "to give an opinion",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Opinar = to give your opinion, have your say. Opinião = opinion.",
+      "ex": [
+        ["Todo mundo quer opinar.","Everyone wants to have their say."],
+        ["Posso opinar?","Can I say what I think?"]
+      ]
+    }
+  },
+  "opinião#opinion": {
+    "key": "opinião#opinion",
+    "kind": "word",
+    "lemma": "opinião",
+    "gloss": "opinion",
+    "info": "Na minha opinião = in my opinion. Plural opiniões."
+  },
+  "ora-esta#phrase": {
+    "key": "ora-esta#phrase",
+    "kind": "phrase",
+    "lemma": "ora esta",
+    "gloss": "well, really! · what's this?",
+    "info": "An exclamation of surprise or mild annoyance.",
+    "note": "Today: 'Ué!' or 'Que isso!'."
+  },
+  "ora#at-times": {
+    "key": "ora#at-times",
+    "kind": "common",
+    "lemma": "ora… ora",
+    "gloss": "now… now · sometimes… sometimes",
+    "info": "Ora… ora = at one moment… at the next: ora ri, ora chora = now she laughs, now she cries. Written style; speech: às vezes… às vezes, uma hora… outra hora."
+  },
+  "ora#well": {
+    "key": "ora#well",
+    "kind": "common",
+    "lemma": "ora",
+    "gloss": "well · now then",
+    "info": "Opens a sentence: 'well, now…'. Alone, 'Ora!' brushes something aside: 'Oh, come on!'. 'Ora esta!' = Well, really!",
+    "note": "Today in speech: 'bom', 'então'. 'Ora!' survives in 'ora, ora' (well, well)."
+  },
+  "oração#prayer": {
+    "key": "oração#prayer",
+    "kind": "word",
+    "lemma": "oração",
+    "gloss": "prayer",
+    "info": "A prayer. In grammar, oração = a clause. Plural orações."
+  },
+  "oráculo#oracle": {
+    "key": "oráculo#oracle",
+    "kind": "word",
+    "lemma": "oráculo",
+    "gloss": "oracle",
+    "info": "In ancient Greece, the answer a god gave through a priest or priestess, or the place where it was given (o oráculo de Delfos)."
+  },
+  "oral#oral": {
+    "key": "oral#oral",
+    "kind": "word",
+    "lemma": "oral",
+    "gloss": "oral · spoken",
+    "info": "Spoken, not written: prova oral (an oral exam). Plural orais."
+  },
+  "ordem#order": {
+    "key": "ordem#order",
+    "kind": "word",
+    "lemma": "ordem",
+    "gloss": "order · command",
+    "info": "An order, a command (por ordem de = by order of); also order, tidiness (em ordem). Ordem e Progresso = the motto on Brazil's flag. Plural ordens."
+  },
+  "ordenação#ordination": {
+    "key": "ordenação#ordination",
+    "kind": "word",
+    "lemma": "ordenação",
+    "gloss": "ordination",
+    "info": "The ceremony that makes someone a priest. From ordenar (to ordain; also to order, arrange)."
+  },
+  "ordenado#wage": {
+    "key": "ordenado#wage",
+    "kind": "word",
+    "lemma": "ordenado",
+    "gloss": "wage · salary",
+    "note": "Today: 'salário'."
+  },
+  "orelha#ear": {
+    "key": "orelha#ear",
+    "kind": "word",
+    "lemma": "orelha",
+    "gloss": "ear",
+    "info": "The outer ear. Ouvido = the inner ear, hearing. De orelha em pé = on the alert (ears pricked)."
+  },
+  "orgia#orgy": {
+    "key": "orgia#orgy",
+    "kind": "word",
+    "lemma": "orgia",
+    "gloss": "orgy · wild excess",
+    "info": "A wild party, an excess of anything: orgias de latim = a feast of Latin, Latin to excess (a joke)."
+  },
+  "orgulho#pride": {
+    "key": "orgulho#pride",
+    "kind": "word",
+    "lemma": "orgulho",
+    "gloss": "pride",
+    "info": "Pride: ter orgulho de = to be proud of. Orgulhoso = proud. Parada do Orgulho LGBT = the Pride parade."
+  },
+  "origem#origin": {
+    "key": "origem#origin",
+    "kind": "word",
+    "lemma": "origem",
+    "gloss": "origin · source",
+    "info": "Where something comes from. De origem italiana = of Italian origin. Plural origens."
+  },
+  "original#original": {
+    "key": "original#original",
+    "kind": "word",
+    "lemma": "original",
+    "gloss": "original",
+    "info": "As a noun: the original (person or thing a copy is made from). Plural originais."
+  },
+  "orquestração#orchestration": {
+    "key": "orquestração#orchestration",
+    "kind": "word",
+    "lemma": "orquestração",
+    "gloss": "orchestration",
+    "info": "How music is arranged for an orchestra; also figuratively, the planning behind something."
+  },
+  "orquestral#orchestral": {
+    "key": "orquestral#orchestral",
+    "kind": "word",
+    "lemma": "orquestral",
+    "gloss": "orchestral",
+    "info": "Of the orchestra; plural orquestrais."
+  },
+  "ortografia#spelling": {
+    "key": "ortografia#spelling",
+    "kind": "word",
+    "lemma": "ortografia",
+    "gloss": "spelling (system)",
+    "info": "The rules for writing words correctly. Portuguese spelling has been reformed several times since 1899."
+  },
+  "os#that-which": {
+    "key": "os#that-which",
+    "kind": "common",
+    "lemma": "os",
+    "gloss": "the ones · those",
+    "info": "Before 'que' or 'de', os / as mean 'the ones': os dela = hers (her ones); os que eu tinha = the ones I had."
+  },
+  "os#the": {
+    "key": "os#the",
+    "kind": "common",
+    "lemma": "os",
+    "gloss": "the (m. pl.)"
+  },
+  "os#them": {
+    "key": "os#them",
+    "kind": "common",
+    "lemma": "os (pronoun)",
+    "gloss": "them",
+    "info": "The direct object pronoun for 'them' (masculine or mixed): aqui os tenho = here I have them. After some verb endings: -los, -nos. In speech: eles (vi eles)."
+  },
+  "ótimo#excellent": {
+    "key": "ótimo#excellent",
+    "kind": "word",
+    "lemma": "ótimo",
+    "gloss": "excellent · great",
+    "info": "The irregular superlative of bom (good). Ótimo! = Great! Everyday Brazilian."
+  },
+  "ou#or": {
+    "key": "ou#or",
+    "kind": "common",
+    "lemma": "ou",
+    "gloss": "or"
+  },
+  "ouro#gold": {
+    "key": "ouro#gold",
+    "kind": "word",
+    "lemma": "ouro",
+    "gloss": "gold",
+    "info": "Gold. Here payment in gold coin, worth more than paper money."
+  },
+  "outra-vez#phrase": {
+    "key": "outra-vez#phrase",
+    "kind": "phrase",
+    "lemma": "outra vez",
+    "gloss": "again",
+    "info": "Outra vez = again (lit. 'another time'). Same as 'de novo'."
+  },
+  "outro#other": {
+    "key": "outro#other",
+    "kind": "common",
+    "lemma": "outro",
+    "gloss": "other · another"
+  },
   "outrora#formerly": {
     "key": "outrora#formerly",
     "kind": "word",
@@ -18,5 +427,42 @@
       "left": "Outrora appears in poetry and formal writing."
     }
   },
-  "o-mais#phrase": {"key":"o-mais#phrase","kind":"phrase","lemma":"o mais","gloss":"the rest","note":"Today: 'o resto'."}
+  "outrossim#likewise": {
+    "key": "outrossim#likewise",
+    "kind": "word",
+    "lemma": "outrossim",
+    "gloss": "likewise · also · moreover",
+    "note": "Very formal today, mostly in legal writing. Everyday: 'também', 'além disso'."
+  },
+  "ouvir-a#hear-from": {
+    "key": "ouvir-a#hear-from",
+    "kind": "common",
+    "lemma": "ouvir a + person",
+    "gloss": "(to hear) from · (hear) someone say",
+    "info": "The 'a' of 'ouvir a alguém' = to hear (something said) by someone: ouvir à vizinha = to hear the neighbour (say).",
+    "note": "Today: 'ouvir a minha vizinha perguntar' or 'ouvir da minha vizinha'."
+  },
+  "ouvir#hear": {
+    "key": "ouvir#hear",
+    "kind": "verb",
+    "lemma": "ouvir",
+    "gloss": "to hear · to listen",
+    "verb": {
+      "form": "Irregular in the eu form: ouço, ouve, ouvimos, ouvem; past ouvi, ouviu.",
+      "use": "Ouvir = to hear, listen. Ouvir + infinitive = to hear (something being done): ouvi proferir o meu nome = I heard my name spoken.",
+      "ex": [
+        ["Você ouviu isso?","Did you hear that?"],
+        ["Ouvi dizer que…","I heard that… (rumour)"],
+        ["Gosto de ouvir música.","I like listening to music."]
+      ]
+    }
+  },
+  "oxalá#if-only": {
+    "key": "oxalá#if-only",
+    "kind": "word",
+    "lemma": "oxalá",
+    "gloss": "I hope · if only",
+    "info": "Oxalá + subjunctive = I hope: oxalá tenham razão = I hope you're right. From Arabic 'in sha' Allah' (God willing).",
+    "note": "Literary today; say 'tomara que' or 'espero que'."
+  }
 }

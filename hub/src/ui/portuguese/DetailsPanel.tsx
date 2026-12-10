@@ -3,11 +3,12 @@ import {
   loadEntry,
   loadGrammar,
   occurrencesOf,
+  resolveKey,
   type Chapter,
   type Entry,
   type GrammarPoint,
 } from "../../portuguese/content";
-import { cardId, type PtCardKind, type PtCardRow } from "../../portuguese/rows";
+import { type PtCardKind, type PtCardRow } from "../../portuguese/rows";
 import { flagEntry, saveCard, unsaveCard } from "../../data/portugueseRepo";
 import { DATA_ERROR, useSaveError } from "../messages";
 import { GrammarCard } from "./GrammarCard";
@@ -19,12 +20,16 @@ export interface DetailsPanelProps {
   unlockedUpTo: number;
   cards: PtCardRow[];
   onClear: () => void;
+  /** Open another pick in the panel (the turn of phrase a word belongs to). */
+  onPick?: (pick: Pick) => void;
 }
 
-const isSaved = (cards: PtCardRow[], kind: PtCardKind, ref: string) => {
-  const id = cardId(kind, ref);
-  return cards.some((c) => c.id === id && !c.removed);
+/** Live cards of this kind for this key, including any saved under an old key (aliases.json). */
+const savedCards = (cards: PtCardRow[], kind: PtCardKind, ref: string) => {
+  const live = resolveKey(ref);
+  return cards.filter((c) => c.kind === kind && !c.removed && resolveKey(c.ref) === live);
 };
+const isSaved = (cards: PtCardRow[], kind: PtCardKind, ref: string) => savedCards(cards, kind, ref).length > 0;
 
 function Examples({ items }: { items: [string, string][] }) {
   return (
@@ -41,7 +46,7 @@ function Examples({ items }: { items: [string, string][] }) {
 
 type Loaded = { state: "loading" } | { state: "failed" } | { state: "ok"; entry: Entry; occ: [number, number][] };
 
-function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps & { pick: Pick }) {
+function Word({ pick, chapter, unlockedUpTo, cards, onClear, onPick }: DetailsPanelProps & { pick: Pick }) {
   const [loaded, setLoaded] = useState<Loaded>({ state: "loading" });
   const [flagging, setFlagging] = useState(false);
   const [note, setNote] = useState("");
@@ -96,8 +101,12 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
   const hard = isSaved(cards, "conjugation", pick.key);
   const here = occ.filter(([c]) => c <= unlockedUpTo);
   const later = occ.length - here.length;
+  // unsave every card for this entry, whatever key it was saved under, so an old-key card can be removed too
   const toggle = (kind: PtCardKind, on: boolean) =>
-    attempt(() => (on ? unsaveCard(kind, pick.key) : saveCard(kind, pick.key, chapter.n, pick.para, pick.text)));
+    attempt(async () => {
+      if (!on) return saveCard(kind, pick.key, chapter.n, pick.para, pick.text);
+      for (const c of savedCards(cards, kind, pick.key)) await unsaveCard(kind, c.ref);
+    });
 
   const kindLabel = { verb: "VERB", word: "WORD", common: "COMMON WORD", name: "NAME", phrase: "TURN OF PHRASE" }[entry.kind];
 
@@ -200,6 +209,15 @@ function Word({ pick, chapter, unlockedUpTo, cards, onClear }: DetailsPanelProps
             </button>
           </div>
         </div>
+      )}
+      {pick.inPhrase && onPick && (
+        <button
+          type="button"
+          className="pt-link pt-muted"
+          onClick={() => onPick({ key: pick.inPhrase!.key, phrase: true, text: pick.inPhrase!.text, para: pick.para })}
+        >
+          Part of the phrase “{pick.inPhrase.text}” →
+        </button>
       )}
       {back}
     </>

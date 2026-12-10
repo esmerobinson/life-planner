@@ -1,11 +1,221 @@
 {
-  "há#there-is": {"key":"há#there-is","kind":"common","lemma":"haver","gloss":"there is / there are"},
-  "há#ago": {
-    "key": "há#ago",
+  "há-pouco#phrase": {
+    "key": "há-pouco#phrase",
+    "kind": "phrase",
+    "lemma": "há pouco",
+    "gloss": "a moment ago · just now",
+    "info": "Há + time = ago: há pouco = a short time ago. Ela saiu há pouco = she left a moment ago. Also 'agorinha' in speech."
+  },
+  "hábil#skilful": {
+    "key": "hábil#skilful",
+    "kind": "word",
+    "lemma": "hábil",
+    "gloss": "skilful · clever · deft",
+    "info": "Clever with the hands or in handling things. Plural hábeis."
+  },
+  "hábito#appearance": {
+    "key": "hábito#appearance",
+    "kind": "word",
+    "lemma": "hábito",
+    "gloss": "outward appearance · (also) habit",
+    "info": "An old medical term: o hábito externo = the outward appearance of a body, as written in an autopsy report. The everyday meaning is 'habit'."
+  },
+  "hábito#habit": {
+    "key": "hábito#habit",
+    "kind": "word",
+    "lemma": "hábito",
+    "gloss": "habit · way of life"
+  },
+  "habitual#usual": {
+    "key": "habitual#usual",
+    "kind": "word",
+    "lemma": "habitual",
+    "gloss": "usual · habitual",
+    "info": "Plural habituais. In speech: de sempre, de costume."
+  },
+  "haver-de#will": {
+    "key": "haver-de#will",
+    "kind": "common",
+    "lemma": "haver de",
+    "gloss": "will · shall · must",
+    "info": "The 'de' of haver de + infinitive: hei de trocar = I will (I'm determined to) change."
+  },
+  "haver#ago": {
+    "key": "haver#ago",
     "kind": "common",
     "lemma": "há + time",
     "gloss": "ago",
     "info": "'há bastantes anos' = many years ago. Same today: 'há dois anos' = two years ago.",
     "note": "In speech Brazilians often use 'faz': faz muitos anos."
+  },
+  "haver#for": {
+    "key": "haver#for",
+    "kind": "common",
+    "lemma": "haver (há + time + present)",
+    "gloss": "for (… now)",
+    "info": "Há + time with a present verb = for, up to now: há algum tempo estou para lhe dizer = I've been meaning to tell you for some time. Today also 'faz': faz tempo que…"
+  },
+  "haver#have": {
+    "key": "haver#have",
+    "kind": "verb",
+    "lemma": "haver (helper verb)",
+    "gloss": "to have (+ past participle)",
+    "verb": {
+      "form": "Irregular: hei, há, havemos, hão; subjunctive haja, houvesse.",
+      "use": "Haver + past participle = to have done, like ter: houvesse escrito = had written. Today only in formal writing; in speech, ter: tivesse escrito.",
+      "ex": [
+        ["Se ele tivesse estudado, teria passado.","If he had studied, he'd have passed. (everyday, with ter)"],
+        ["Embora houvesse chovido, saímos.","Although it had rained, we went out. (formal, with haver)"]
+      ]
+    }
+  },
+  "haver#there-is": {
+    "key": "haver#there-is",
+    "kind": "common",
+    "lemma": "haver",
+    "gloss": "there is · there are"
+  },
+  "haver#will": {
+    "key": "haver#will",
+    "kind": "verb",
+    "lemma": "haver de",
+    "gloss": "will · must · to be bound to",
+    "verb": {
+      "form": "Irregular: hei, há, havemos, hão; imperfect havia.",
+      "use": "Haver de + infinitive = will, must, am determined to. It is stronger than a plain future: hei de vencer = I WILL win. In a question it sounds doubtful: hei de crer? = am I to believe that?",
+      "ex": [
+        ["Hei de vencer!","I shall win!"],
+        ["Ela há de voltar.","She's bound to come back."],
+        ["Hás de ver.","You'll see (1899 / Portugal)."]
+      ]
+    },
+    "modern": {
+      "line": "…mas eu não vou mudar as datas da minha vida só pra agradar…",
+      "how": "Vou + infinitive = will, going to. For a strong 'I will': vou sim!, com certeza vou… 'Tem que' + infinitive = must, it has to: tem que cumprir.",
+      "ex": [
+        ["Não vou mudar as datas.","I won't change the dates."],
+        ["É promessa, tem que cumprir.","It's a vow, it has to be kept."],
+        ["Ele vai voltar, você vai ver.","He'll come back, you'll see."]
+      ],
+      "left": "Haver de lives on in set phrases and regional speech: 'Hei de vencer' (I shall overcome), 'há de ser' (it must be), and in Minas Gerais and the Northeast 'há de' is still heard for 'will'."
+    }
+  },
+  "hégira#hegira": {
+    "key": "hégira#hegira",
+    "kind": "word",
+    "lemma": "hégira",
+    "gloss": "Hegira · the start of an era",
+    "info": "The Hegira: the flight of the Prophet Muhammad from Mecca to Medina in 622, from which the Muslim calendar counts its years. Used figuratively for the date from which someone counts everything."
+  },
+  "hesitação#hesitation": {
+    "key": "hesitação#hesitation",
+    "kind": "word",
+    "lemma": "hesitação",
+    "gloss": "hesitation",
+    "info": "From hesitar (to hesitate)."
+  },
+  "hesitar#hesitate": {
+    "key": "hesitar#hesitate",
+    "kind": "verb",
+    "lemma": "hesitar",
+    "gloss": "to hesitate",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Hesitar = to hesitate. Hesitar em + infinitive = to hesitate to: não hesite em ligar (don't hesitate to call). Sem hesitar = without hesitating.",
+      "ex": [
+        ["Ele hesitou antes de responder.","He hesitated before answering."],
+        ["Não hesite em pedir ajuda.","Don't hesitate to ask for help."]
+      ]
+    }
+  },
+  "hipotético#hypothetical": {
+    "key": "hipotético#hypothetical",
+    "kind": "word",
+    "lemma": "hipotético",
+    "gloss": "hypothetical · imagined",
+    "info": "Supposed, imagined, not real. From hipótese (hypothesis)."
+  },
+  "história-dos-subúrbios#phrase": {
+    "key": "história-dos-subúrbios#phrase",
+    "kind": "phrase",
+    "lemma": "História dos Subúrbios",
+    "gloss": "History of the Suburbs",
+    "info": "An imaginary book title: a history of Rio's outer districts, such as Engenho Novo, where the narrator lives."
+  },
+  "história#story": {
+    "key": "história#story",
+    "kind": "word",
+    "lemma": "história",
+    "gloss": "story · history",
+    "info": "História = story and history. Histórias velhas = old stories, old tales."
+  },
+  "hoje#today": {
+    "key": "hoje#today",
+    "kind": "common",
+    "lemma": "hoje",
+    "gloss": "today",
+    "info": "Hoje em dia = nowadays. Hoje à noite = tonight."
+  },
+  "homem#man": {
+    "key": "homem#man",
+    "kind": "word",
+    "lemma": "homem",
+    "gloss": "man"
+  },
+  "homeopata#homeopathic": {
+    "key": "homeopata#homeopathic",
+    "kind": "word",
+    "lemma": "homeopata",
+    "gloss": "homeopath · homeopathic",
+    "info": "Someone who practises homeopathy, a medical system invented in Germany around 1800, new and fashionable in 1850s Brazil."
+  },
+  "homeopatia#homeopathy": {
+    "key": "homeopatia#homeopathy",
+    "kind": "word",
+    "lemma": "homeopatia",
+    "gloss": "homeopathy"
+  },
+  "honorários#pay": {
+    "key": "honorários#pay",
+    "kind": "word",
+    "lemma": "honorários",
+    "gloss": "pay · fees",
+    "info": "Payment for a job (always plural). Today used mainly for the fees of lawyers, doctors and other professionals: os honorários do advogado."
+  },
+  "hora#hour": {
+    "key": "hora#hour",
+    "kind": "word",
+    "lemma": "hora",
+    "gloss": "hour · time",
+    "info": "Hour, or the time of day: que horas são? (what time is it?). Horas de lazer = leisure hours."
+  },
+  "horror#horror": {
+    "key": "horror#horror",
+    "kind": "word",
+    "lemma": "horror",
+    "gloss": "horror · dread · (ter horror a) to hate",
+    "info": "Ter horror a = to hate, loathe. Que horror! = how awful! Filme de horror = horror film."
+  },
+  "hortar#tend-vegetables": {
+    "key": "hortar#tend-vegetables",
+    "kind": "verb",
+    "lemma": "hortar",
+    "gloss": "to tend a vegetable garden",
+    "note": "Very rare today. Say 'cuidar da horta'.",
+    "verb": {
+      "form": "Regular -ar verb (from horta, a vegetable garden).",
+      "use": "A rare verb made from horta (vegetable garden), set beside jardinar (to garden). Today: 'cuidar da horta' or 'mexer na horta'.",
+      "ex": [
+        ["Passo as manhãs a hortar.","I spend my mornings in the vegetable patch (1899 style)."],
+        ["Gosto de cuidar da horta.","I like looking after the vegetable garden (today)."]
+      ]
+    }
+  },
+  "hóstia#host": {
+    "key": "hóstia#host",
+    "kind": "word",
+    "lemma": "hóstia",
+    "gloss": "host (communion wafer)",
+    "info": "The thin round wafer given at communion in the Catholic mass."
   }
 }

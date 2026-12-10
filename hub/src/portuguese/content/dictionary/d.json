@@ -1,5 +1,402 @@
 {
-  "de#of": {"key":"de#of","kind":"common","lemma":"de","gloss":"of · from"},
+  "da#of-the": {
+    "key": "da#of-the",
+    "kind": "common",
+    "lemma": "da = de + a",
+    "gloss": "of the (f.)"
+  },
+  "daí#from-there": {
+    "key": "daí#from-there",
+    "kind": "common",
+    "lemma": "daí = de + aí",
+    "gloss": "from there · from that · that's how",
+    "info": "Daí vieram as nossas relações = that's where our acquaintance came from. Also 'e daí?' = so what?"
+  },
+  "dali#from-there": {
+    "key": "dali#from-there",
+    "kind": "common",
+    "lemma": "dali = de + ali",
+    "gloss": "from there · from then",
+    "info": "Dali a duas semanas = two weeks later (from then)."
+  },
+  "dama#lady": {
+    "key": "dama#lady",
+    "kind": "word",
+    "lemma": "dama",
+    "gloss": "lady",
+    "info": "A lady (a little formal). Also the queen in cards, and draughts: jogar damas (to play draughts). Dama de honra = bridesmaid."
+  },
+  "dançar#dance": {
+    "key": "dançar#dance",
+    "kind": "verb",
+    "lemma": "dançar",
+    "gloss": "to dance",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (dancei, dance).",
+      "use": "Dançar = to dance. In Brazilian slang, dançar also means to lose out, to get caught: ele dançou (he blew it).",
+      "ex": [
+        ["Vamos dançar?","Shall we dance?"],
+        ["Se a polícia chegar, a gente dança.","If the police turn up, we're done for. (slang)"]
+      ]
+    }
+  },
+  "dantes#before": {
+    "key": "dantes#before",
+    "kind": "common",
+    "lemma": "dantes",
+    "gloss": "before · formerly",
+    "info": "De + antes joined: in former times, before. Old; survives in 'como dantes' (as before).",
+    "note": "Today: 'antes'."
+  },
+  "daquela#of-that": {
+    "key": "daquela#of-that",
+    "kind": "common",
+    "lemma": "daquela = de + aquela",
+    "gloss": "of that (one)",
+    "info": "'daquela outra' = of that other one (the old house)."
+  },
+  "daquele#of-that": {
+    "key": "daquele#of-that",
+    "kind": "common",
+    "lemma": "daquele",
+    "gloss": "of that · from that",
+    "info": "De + aquele joined: daquele mês = of that month. Also daquela, daqueles, daquelas."
+  },
+  "daqueles#of-those": {
+    "key": "daqueles#of-those",
+    "kind": "common",
+    "lemma": "daqueles (= de + aqueles)",
+    "gloss": "of those",
+    "info": "De + aqueles: of those, from those. Also daquele, daquela, daquelas."
+  },
+  "daqui#from-here": {
+    "key": "daqui#from-here",
+    "kind": "common",
+    "lemma": "daqui = de + aqui",
+    "gloss": "from here · from now",
+    "info": "Daqui até ao fim = from now until the end. Daqui a três meses = three months from now."
+  },
+  "dar-a-entender#phrase": {
+    "key": "dar-a-entender#phrase",
+    "kind": "phrase",
+    "lemma": "dar a entender",
+    "gloss": "to make (someone) understand · to hint",
+    "info": "To let it be understood, give someone to understand, hint: deu a entender que ia sair. Dar bem a entender = to make it quite clear."
+  },
+  "dar-à-luz#phrase": {
+    "key": "dar-à-luz#phrase",
+    "kind": "phrase",
+    "lemma": "dar à luz",
+    "gloss": "to give birth (to)",
+    "info": "Literally 'to give to the light'. Ela deu à luz uma menina = she gave birth to a girl. Still the normal phrase today; in speech also 'ter um bebê'."
+  },
+  "dar-curso#phrase": {
+    "key": "dar-curso#phrase",
+    "kind": "phrase",
+    "lemma": "dar curso a",
+    "gloss": "to spread · to pass on",
+    "info": "Dar curso à alcunha = to spread the nickname around, to keep it going.",
+    "note": "Today: 'espalhar' (to spread)."
+  },
+  "dar-para#phrase": {
+    "key": "dar-para#phrase",
+    "kind": "phrase",
+    "lemma": "dar para",
+    "gloss": "to be up to · to be cut out for · (dá pra) it's possible",
+    "info": "Não dar para algo = not to be fit for it, not up to it: ele não dá pra isso (he's not cut out for it).",
+    "note": "Very common today in speech, as 'dar pra': dá pra me ajudar? (can you help me?), não dá (it can't be done)."
+  },
+  "dar-por-falta#phrase": {
+    "key": "dar-por-falta#phrase",
+    "kind": "phrase",
+    "lemma": "dar por falta de",
+    "gloss": "to miss · to notice something is missing",
+    "info": "Dava-se por falta dele = people missed him (noticed he wasn't there). Still used: dei por falta da carteira = I noticed my wallet was gone."
+  },
+  "dar-por-si#phrase": {
+    "key": "dar-por-si#phrase",
+    "kind": "phrase",
+    "lemma": "dar por si (dar por mim)",
+    "gloss": "to catch yourself (doing) · to find yourself",
+    "info": "Dar por mim / por si = to suddenly notice what you are doing: dava por mim sorrindo = I caught myself smiling. Today: 'quando vi, eu estava sorrindo' or 'me peguei sorrindo'.",
+    "note": "Today: 'me peguei sorrindo'."
+  },
+  "dar-por#phrase": {
+    "key": "dar-por#phrase",
+    "kind": "phrase",
+    "lemma": "dar por (alguém)",
+    "gloss": "to notice (someone)",
+    "info": "Não deu por mim = he didn't notice me.",
+    "note": "Today: 'não me notou' or 'não me viu'. 'Dar por falta de' (to notice something is missing) is still used."
+  },
+  "dar-um-passo#phrase": {
+    "key": "dar-um-passo#phrase",
+    "kind": "phrase",
+    "lemma": "dar um passo",
+    "gloss": "to take a step",
+    "info": "Dar (to give) + um passo: Portuguese 'gives' a step where English 'takes' one. Also figuratively: um grande passo = a big step."
+  },
+  "dar-um-pulo#phrase": {
+    "key": "dar-um-pulo#phrase",
+    "kind": "phrase",
+    "lemma": "dar um pulo",
+    "gloss": "to give a leap · to jump",
+    "info": "Pulo = a jump. Dar um pulo = to jump; in Brazilian speech also 'to pop over': dou um pulo aí mais tarde (I'll pop round later)."
+  },
+  "dar#come-across": {
+    "key": "dar#come-across",
+    "kind": "verb",
+    "lemma": "dar (dar com)",
+    "gloss": "(dar com) to come across · to find · to see",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar com = to come across, catch sight of, find: dei com ele na rua = I bumped into him in the street. In speech: dar de cara com (to run into someone).",
+      "ex": [
+        ["Dei com a porta fechada.","I found the door shut."],
+        ["Dei de cara com meu ex.","I ran into my ex. (everyday)"]
+      ]
+    }
+  },
+  "dar#give": {
+    "key": "dar#give",
+    "kind": "verb",
+    "lemma": "dar",
+    "gloss": "to give",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar is irregular: dou, dá, damos, dão; past dei, deu; subjunctive dê. Spoken Brazilian uses the gerúndio all the time: estou dando.",
+      "ex": [
+        ["Ele saiu, dando tchau.","He left, waving goodbye."],
+        ["Estou te dando uma dica.","I'm giving you a tip."]
+      ]
+    }
+  },
+  "dar#lead-to": {
+    "key": "dar#lead-to",
+    "kind": "verb",
+    "lemma": "dar (dar para)",
+    "gloss": "(dar para) to lead to · to open onto · to look out on",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar para = to open onto, lead to, face: a janela dá para o mar (the window looks out on the sea). The same words also mean 'to be possible' in speech: dá pra ir? (can we go?).",
+      "ex": [
+        ["O quarto dá para a rua.","The bedroom looks onto the street."],
+        ["Essa porta dá para o quintal.","This door leads to the yard."]
+      ]
+    }
+  },
+  "dar#take-place": {
+    "key": "dar#take-place",
+    "kind": "verb",
+    "lemma": "dar",
+    "gloss": "(dar-se) to take place · to happen",
+    "verb": {
+      "form": "Irregular: dou, dá, damos, dão; past dei, deu.",
+      "use": "Dar-se = to happen, take place (formal): o fato se deu em 1890. In everyday Brazilian, dar-se bem com = to get on well with: me dou bem com ela. For 'to happen', speech says 'acontecer'.",
+      "ex": [
+        ["O encontro se deu no Rio.","The meeting took place in Rio."],
+        ["Eu me dou bem com a minha sogra.","I get on well with my mother-in-law."]
+      ]
+    }
+  },
+  "das#of-the": {
+    "key": "das#of-the",
+    "kind": "common",
+    "lemma": "das = de + as",
+    "gloss": "of the (f. pl.)"
+  },
+  "data#date": {
+    "key": "data#date",
+    "kind": "word",
+    "lemma": "data",
+    "gloss": "date",
+    "info": "A calendar date. 'De data recente' = of recent date, recent."
+  },
+  "datar#date-from": {
+    "key": "datar#date-from",
+    "kind": "verb",
+    "lemma": "datar",
+    "gloss": "to date (from)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Datar de = to date from, go back to: a igreja data do século XVIII. Here 'algumas datam de quinze anos' = some go back fifteen years.",
+      "ex": [
+        ["A casa data de 1850.","The house dates from 1850."],
+        ["Nossa amizade data da escola.","Our friendship goes back to school."]
+      ]
+    }
+  },
+  "de-atropelo#phrase": {
+    "key": "de-atropelo#phrase",
+    "kind": "phrase",
+    "lemma": "de atropelo",
+    "gloss": "in a hurried jumble · haphazardly",
+    "info": "Atropelo = a rush, a jostle. Read 'de atropelo' = read in a hurry, without order.",
+    "note": "Today: 'às pressas', 'de qualquer jeito'."
+  },
+  "de-cabeça#phrase": {
+    "key": "de-cabeça#phrase",
+    "kind": "phrase",
+    "lemma": "de cabeça",
+    "gloss": "with a nod · in your head",
+    "info": "Agradecer de cabeça = to nod your thanks. Today 'de cabeça' mostly means 'in your head, from memory': fazer conta de cabeça."
+  },
+  "de-cor#phrase": {
+    "key": "de-cor#phrase",
+    "kind": "phrase",
+    "lemma": "de cor",
+    "gloss": "by heart",
+    "info": "Saber de cor = to know by heart. Still everyday: sei de cor (e salteado) = I know it inside out. The o is open: 'cór'."
+  },
+  "de-espaço-a-espaço#phrase": {
+    "key": "de-espaço-a-espaço#phrase",
+    "kind": "phrase",
+    "lemma": "de espaço a espaço",
+    "gloss": "at intervals · here and there",
+    "note": "Today: 'de vez em quando' (for time) or 'aqui e ali'."
+  },
+  "de-frente#phrase": {
+    "key": "de-frente#phrase",
+    "kind": "phrase",
+    "lemma": "de frente",
+    "gloss": "at the front · facing the street"
+  },
+  "de-joelhos#phrase": {
+    "key": "de-joelhos#phrase",
+    "kind": "phrase",
+    "lemma": "de joelhos",
+    "gloss": "on (one's) knees",
+    "info": "Kneeling, on your knees: rezar de joelhos. Pagar promessa de joelhos = to keep a vow by climbing church steps on your knees, a practice still seen in Brazil."
+  },
+  "de-longe#phrase": {
+    "key": "de-longe#phrase",
+    "kind": "phrase",
+    "lemma": "de longe",
+    "gloss": "from long ago · from afar · by far",
+    "info": "From far away, or (of time) from long ago. Today mostly 'from a distance' (vi de longe) or 'by far' (o melhor de longe)."
+  },
+  "de-maior-tomo#phrase": {
+    "key": "de-maior-tomo#phrase",
+    "kind": "phrase",
+    "lemma": "de maior tomo",
+    "gloss": "of greater weight · more important",
+    "info": "Tomo = a volume of a book, and figuratively weight, importance.",
+    "note": "Literary today. Brazilians say 'mais importante' or 'de mais peso'."
+  },
+  "de-maneira-que#phrase": {
+    "key": "de-maneira-que#phrase",
+    "kind": "phrase",
+    "lemma": "de maneira que",
+    "gloss": "in such a way that · so that",
+    "info": "Maneira = way, manner. Today also 'de um jeito que'."
+  },
+  "de-memória#phrase": {
+    "key": "de-memória#phrase",
+    "kind": "phrase",
+    "lemma": "de memória",
+    "gloss": "in memory · from memory",
+    "info": "De memória = in my memory. Today it usually means 'by heart': saber de memória."
+  },
+  "de-mim-para-mim#phrase": {
+    "key": "de-mim-para-mim#phrase",
+    "kind": "phrase",
+    "lemma": "de mim para mim",
+    "gloss": "to myself",
+    "info": "Dizer de mim para mim = to say to myself, inwardly. Speech: falei comigo mesmo, pensei."
+  },
+  "de-perto#phrase": {
+    "key": "de-perto#phrase",
+    "kind": "phrase",
+    "lemma": "de perto",
+    "gloss": "close up · from close by",
+    "info": "Ver de perto = to see close up. Acompanhar de perto = to follow closely."
+  },
+  "de-propósito#phrase": {
+    "key": "de-propósito#phrase",
+    "kind": "phrase",
+    "lemma": "de propósito",
+    "gloss": "specially · deliberately",
+    "info": "Here: he had the house built specially, as a deliberate plan to copy the house he grew up in (a purpose-built house). The everyday meaning is 'on purpose': Fiz de propósito = I did it on purpose; Não foi de propósito = It wasn't on purpose.",
+    "note": "Both meanings are alive today. For this sense Brazilians might also say 'especialmente' or 'sob medida' (made to measure)."
+  },
+  "de-quando-em-quando#phrase": {
+    "key": "de-quando-em-quando#phrase",
+    "kind": "phrase",
+    "lemma": "de quando em quando",
+    "gloss": "now and then",
+    "info": "Today also 'de vez em quando'."
+  },
+  "de-repente#phrase": {
+    "key": "de-repente#phrase",
+    "kind": "phrase",
+    "lemma": "de repente",
+    "gloss": "suddenly · all of a sudden",
+    "info": "Very common. In Brazilian speech de repente also means 'maybe': de repente a gente vai = maybe we'll go."
+  },
+  "de-resto#phrase": {
+    "key": "de-resto#phrase",
+    "kind": "phrase",
+    "lemma": "de resto",
+    "gloss": "for that matter · besides",
+    "info": "A bit literary. In speech: aliás, além disso."
+  },
+  "de-salto#phrase": {
+    "key": "de-salto#phrase",
+    "kind": "phrase",
+    "lemma": "de salto",
+    "gloss": "at a leap · in one jump",
+    "info": "All at once, in one leap. Salto = a jump; in Brazil also a heel (sapato de salto alto = high heels)."
+  },
+  "de-sempre#phrase": {
+    "key": "de-sempre#phrase",
+    "kind": "phrase",
+    "lemma": "de sempre",
+    "gloss": "as usual · the same as ever",
+    "info": "After a noun: the usual, the same as always: o lugar de sempre = the usual place. 'A de sempre' = the same one as ever."
+  },
+  "de-sociedade#phrase": {
+    "key": "de-sociedade#phrase",
+    "kind": "phrase",
+    "lemma": "de sociedade",
+    "gloss": "in partnership · jointly",
+    "info": "Bought or owned together, shared: um bilhete comprado de sociedade = a ticket bought in partnership, so the prize is shared.",
+    "note": "Today people say 'fazer um bolão' (to club together on a lottery ticket)."
+  },
+  "de-todo#phrase": {
+    "key": "de-todo#phrase",
+    "kind": "phrase",
+    "lemma": "de todo",
+    "gloss": "fully · entirely · (with não) not quite",
+    "info": "Completely; with não, not entirely: não está de todo errado = it's not entirely wrong."
+  },
+  "de-todos-os-diabos#phrase": {
+    "key": "de-todos-os-diabos#phrase",
+    "kind": "phrase",
+    "lemma": "de todos os diabos",
+    "gloss": "a devil of a · tremendous",
+    "info": "Literally 'of all the devils': um barulho de todos os diabos = a devil of a din. Informal."
+  },
+  "de-um-lado-para-outro#phrase": {
+    "key": "de-um-lado-para-outro#phrase",
+    "kind": "phrase",
+    "lemma": "de um lado para outro",
+    "gloss": "up and down · back and forth",
+    "info": "From one side to the other: andar de um lado para outro = to pace up and down. Today often 'de um lado pro outro'."
+  },
+  "de-vez#phrase": {
+    "key": "de-vez#phrase",
+    "kind": "phrase",
+    "lemma": "de vez",
+    "gloss": "once and for all · for good",
+    "info": "Definitively, for good: mudou-se de vez = she moved for good. De vez em quando = now and then."
+  },
+  "de-vista-e-de-chapéu#phrase": {
+    "key": "de-vista-e-de-chapéu#phrase",
+    "kind": "phrase",
+    "lemma": "de vista e de chapéu",
+    "gloss": "by sight and to tip my hat to",
+    "info": "Conhecer de vista = to know by sight. 'E de chapéu' adds: enough to raise my hat to him in the street, but no more."
+  },
   "de#by": {
     "key": "de#by",
     "kind": "common",
@@ -11,89 +408,31 @@
       "line": "…levado por um desejo tão particular…",
       "how": "In the passive, 'by' is por: foi escrito por ele (it was written by him). Por + o/a contracts: pelo, pela: levado pela curiosidade.",
       "ex": [
-        [
-          "Dom Casmurro foi escrito por Machado de Assis.",
-          "Dom Casmurro was written by Machado de Assis (the author)."
-        ],
+        ["Dom Casmurro foi escrito por Machado de Assis.","Dom Casmurro was written by Machado de Assis (the author)."],
         ["Movido pela raiva.","Driven by anger."]
       ],
       "left": "De for 'by' survives with feelings and states: cercado de amigos (surrounded by friends), cheio de medo (full of fear)."
     }
   },
-  "das#of-the": {"key":"das#of-the","kind":"common","lemma":"das = de + as","gloss":"of the (f. pl.)"},
-  "do#of-the": {"key":"do#of-the","kind":"common","lemma":"do = de + o","gloss":"of the (m.)"},
-  "da#of-the": {"key":"da#of-the","kind":"common","lemma":"da = de + a","gloss":"of the (f.)"},
-  "disso#of-that": {
-    "key": "disso#of-that",
+  "de#of": {
+    "key": "de#of",
     "kind": "common",
-    "lemma": "disso = de + isso",
-    "gloss": "of that",
-    "info": "'antes disso' = before that."
+    "lemma": "de",
+    "gloss": "of · from"
   },
-  "daquela#of-that": {
-    "key": "daquela#of-that",
-    "kind": "common",
-    "lemma": "daquela = de + aquela",
-    "gloss": "of that (one)",
-    "info": "'daquela outra' = of that other one (the old house)."
+  "debaixo-de#phrase": {
+    "key": "debaixo-de#phrase",
+    "kind": "phrase",
+    "lemma": "debaixo de",
+    "gloss": "under · underneath",
+    "info": "Debaixo do braço = under your arm. Debaixo da cama = under the bed. Embaixo de is also very common in Brazil."
   },
-  "destas#of-these": {
-    "key": "destas#of-these",
-    "kind": "common",
-    "lemma": "destas = de + estas",
-    "gloss": "of these",
-    "info": "'na principal destas' = in the main one of these (rooms)."
-  },
-  "digamos#let-s-say": {
-    "key": "digamos#let-s-say",
-    "kind": "verb",
-    "lemma": "dizer",
-    "gloss": "let's say · let me say",
-    "note": "'Digamos que…' is still common ('let's say that…'). For 'let's…' in general, Brazilians now say 'vamos + infinitive': vamos começar.",
-    "verb": {
-      "form": "presente do subjuntivo · nós. 'Let's…' uses the subjunctive: digamos, comecemos (see the last paragraph).",
-      "use": "Dizer is irregular: digo, diz, dizemos, dizem; past: disse; subjunctive: diga, digamos. 'Digamos que' (let's say that) is everyday today; for other 'let's…' Brazilians use 'vamos + infinitive'.",
-      "ex": [
-        ["Digamos que ele tem razão.","Let's say he's right."],
-        ["Vamos dizer a verdade.","Let's tell the truth (modern 'let's')."],
-        ["Diga-me uma coisa.","Tell me something (formal / old)."]
-      ]
-    }
-  },
-  "desejo#wish": {"key":"desejo#wish","kind":"word","lemma":"desejo","gloss":"wish · desire"},
-  "dia#day": {"key":"dia#day","kind":"word","lemma":"dia","gloss":"day"},
-  "dando-lhe#giving-it": {
-    "key": "dando-lhe#giving-it",
-    "kind": "verb",
-    "lemma": "dar + lhe",
-    "gloss": "giving it",
-    "verb": {
-      "form": "gerúndio + lhe (to it). The -ndo form = '-ing'.",
-      "use": "Dar is irregular: dou, dá, damos, dão; past dei, deu; subjunctive dê. Spoken Brazilian uses the gerúndio all the time: estou dando.",
-      "ex": [["Ele saiu, dando tchau.","He left, waving goodbye."],["Estou te dando uma dica.","I'm giving you a tip."]]
-    }
-  },
-  "desapareceu#disappeared": {
-    "key": "desapareceu#disappeared",
-    "kind": "verb",
-    "lemma": "desaparecer",
-    "gloss": "disappeared · is gone",
-    "verb": {
-      "form": "pretérito perfeito · ela",
-      "use": "Regular -er verb with -ecer: desaparece, desaparecemos. Same pattern as conhecer, parecer.",
-      "ex": [["O gato desapareceu.","The cat disappeared."]]
-    }
-  },
-  "decorada#decorated": {
-    "key": "decorada#decorated",
-    "kind": "verb",
-    "lemma": "decorar",
-    "gloss": "decorated",
-    "verb": {
-      "form": "particípio (f.), agreeing with 'ela' (the house).",
-      "use": "Participles agree like adjectives: decorado, decorada, decorados, decoradas.",
-      "ex": [["A sala está decorada.","The room is decorated."]]
-    }
+  "debate#debate": {
+    "key": "debate#debate",
+    "kind": "word",
+    "lemma": "debate",
+    "gloss": "debate · argument",
+    "info": "A debate or discussion. Here, the arguments in court."
   },
   "decênio#decade": {
     "key": "decênio#decade",
@@ -111,20 +450,1465 @@
       "left": "Decênio survives only in legal and statistical writing."
     }
   },
-  "de-propósito#phrase": {
-    "key": "de-propósito#phrase",
-    "kind": "phrase",
-    "lemma": "de propósito",
-    "gloss": "specially · deliberately",
-    "info": "Here: he had the house built specially, as a deliberate plan to copy the house he grew up in (a purpose-built house). The everyday meaning is 'on purpose': Fiz de propósito = I did it on purpose; Não foi de propósito = It wasn't on purpose.",
-    "note": "Both meanings are alive today. For this sense Brazilians might also say 'especialmente' or 'sob medida' (made to measure)."
+  "declarar#declare": {
+    "key": "declarar#declare",
+    "kind": "verb",
+    "lemma": "declarar",
+    "gloss": "to declare · to state",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Declarar = to state openly, declare: declarar guerra, declarar o imposto de renda (file your tax return). Declarar-se a alguém = to declare your love.",
+      "ex": [
+        ["Ele se declarou pra ela.","He told her he loved her."],
+        ["Tenho que declarar o imposto de renda.","I have to file my income tax return."]
+      ]
+    }
   },
-  "de-frente#phrase": {"key":"de-frente#phrase","kind":"phrase","lemma":"de frente","gloss":"at the front · facing the street"},
-  "de-espaço-a-espaço#phrase": {
-    "key": "de-espaço-a-espaço#phrase",
+  "decorar#decorate": {
+    "key": "decorar#decorate",
+    "kind": "verb",
+    "lemma": "decorar",
+    "gloss": "to decorate",
+    "verb": {
+      "form": "Regular -ar verb; participle decorado / decorada.",
+      "use": "Participles agree like adjectives: decorado, decorada, decorados, decoradas. In Brazil decorar also means 'to learn by heart'.",
+      "ex": [
+        ["A sala está decorada.","The room is decorated."],
+        ["Decorei a letra da música.","I learnt the song's lyrics by heart."]
+      ]
+    }
+  },
+  "dedo#finger": {
+    "key": "dedo#finger",
+    "kind": "word",
+    "lemma": "dedo",
+    "gloss": "finger · toe",
+    "info": "A finger; dedo do pé = toe. Dedo-duro = a snitch (slang)."
+  },
+  "deduzir#deduce": {
+    "key": "deduzir#deduce",
+    "kind": "verb",
+    "lemma": "deduzir",
+    "gloss": "to deduce · to work out",
+    "verb": {
+      "form": "Irregular in the 3rd person: deduzo, deduz, deduzimos, deduzem.",
+      "use": "Deduzir = to deduce, infer, and (money) to deduct. Deduzido = deduced, worked out step by step.",
+      "ex": [
+        ["Deduzi que ele não vinha.","I worked out that he wasn't coming."],
+        ["Pode deduzir do imposto.","You can deduct it from your tax."]
+      ]
+    }
+  },
+  "defender#defend": {
+    "key": "defender#defend",
+    "kind": "verb",
+    "lemma": "defender",
+    "gloss": "to defend",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Defender = to defend, stand up for. Defender alguém = to take someone's side.",
+      "ex": [
+        ["Ela sempre me defende.","She always sticks up for me."],
+        ["Não estou defendendo ninguém.","I'm not defending anyone."]
+      ]
+    }
+  },
+  "defesa#defence": {
+    "key": "defesa#defence",
+    "kind": "word",
+    "lemma": "defesa",
+    "gloss": "defence · speech for the defence",
+    "info": "Defence, in war, sport or court. In court, a defesa = the defence lawyer's case or speech."
+  },
+  "deficit#deficit": {
+    "key": "deficit#deficit",
+    "kind": "word",
+    "lemma": "deficit",
+    "gloss": "deficit · shortfall",
+    "info": "A shortfall, money missing in the accounts. From Latin; written déficit in Brazil today."
+  },
+  "definição#definition": {
+    "key": "definição#definition",
+    "kind": "word",
+    "lemma": "definição",
+    "gloss": "definition",
+    "info": "Also screen or image quality: alta definição (high definition)."
+  },
+  "degrau#step": {
+    "key": "degrau#step",
+    "kind": "word",
+    "lemma": "degrau",
+    "gloss": "step (of a staircase)",
+    "info": "One step of a stair. Plural degraus."
+  },
+  "deitar#put-down": {
+    "key": "deitar#put-down",
+    "kind": "verb",
+    "lemma": "deitar",
+    "gloss": "to put down · to lay",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899 deitar could mean 'to put, to throw': deitar ao papel = to put down on paper. In Brazil today deitar means to lie down (vou deitar = I'm going to bed) or to lay down: deita o bebê.",
+      "ex": [
+        ["Vou deitar ao papel as memórias.","I'll set my memories down on paper (1899 style)."],
+        ["Vou me deitar cedo.","I'm going to bed early (today)."]
+      ]
+    },
+    "modern": {
+      "line": "…e vou colocar no papel as lembranças que forem vindo.",
+      "how": "Colocar / pôr no papel = to write down. Anotar = to note down. Deitar today: deitar(-se) = to lie down, go to bed; deitar alguém = to put someone to bed.",
+      "ex": [
+        ["Coloca tudo no papel.","Write it all down."],
+        ["Vou deitar um pouco.","I'm going to lie down for a bit."],
+        ["Já deitei as crianças.","I've already put the children to bed."]
+      ],
+      "left": "'Deitar' as 'throw, put' lives on in Portugal (deitar fora = throw away) and in Brazilian 'deitar e rolar' = to do as you please (lit. lie down and roll)."
+    }
+  },
+  "deixa-estar#phrase": {
+    "key": "deixa-estar#phrase",
     "kind": "phrase",
-    "lemma": "de espaço a espaço",
-    "gloss": "at intervals · here and there",
-    "note": "Today: 'de vez em quando' (for time) or 'aqui e ali'."
+    "lemma": "deixa estar",
+    "gloss": "just you wait · never mind",
+    "info": "Deixe / deixa estar = leave it be; as a threat, 'just you wait (you'll see)'. Today: 'deixa estar' is still said, but 'você vai ver!' (you'll see!) is more usual for a threat."
+  },
+  "deixar-de#stop-doing": {
+    "key": "deixar-de#stop-doing",
+    "kind": "common",
+    "lemma": "deixar de",
+    "gloss": "to stop (doing) · to fail to",
+    "info": "The 'de' of deixar de + infinitive: deixei de fumar = I stopped smoking; não deixe de ir = don't fail to go."
+  },
+  "deixar-se-disso#phrase": {
+    "key": "deixar-se-disso#phrase",
+    "kind": "phrase",
+    "lemma": "deixar(-se) disso",
+    "gloss": "to stop that · to drop it",
+    "info": "Deixe-se disso = stop that, don't be silly. Said to calm someone down or turn down an idea.",
+    "note": "Today: 'Deixa disso!', very common.",
+    "modern": {
+      "line": "Que público, seu Pádua? Deixa disso; seja homem.",
+      "how": "Deixa disso! = come off it, stop that (no se, and the tu-style command deixa). Para com isso! = stop it! Que bobagem! = what nonsense! Seu + name is the everyday polite way to address an older man: seu Pádua.",
+      "ex": [
+        ["Deixa disso, não foi nada.","Come off it, it was nothing."],
+        ["Para com isso!","Stop it!"],
+        ["Que bobagem, deixa disso.","What nonsense, drop it."]
+      ],
+      "left": "'Deixe-se disso' with se now sounds old or Portuguese. 'Deixa disso' is everywhere in Brazil, and 'turma do deixa-disso' = the people who step in to break up a fight."
+    }
+  },
+  "deixar-se-estar#phrase": {
+    "key": "deixar-se-estar#phrase",
+    "kind": "phrase",
+    "lemma": "deixar-se estar",
+    "gloss": "to stay put · to remain",
+    "info": "Deixou-se estar calado = he stayed silent, let himself stay quiet.",
+    "note": "Today: 'ficou calado'."
+  },
+  "deixar#leave": {
+    "key": "deixar#leave",
+    "kind": "verb",
+    "lemma": "deixar",
+    "gloss": "to leave · to let",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Deixar has two jobs: to leave (a place or thing: deixa a chave aqui) and to let, allow (deixa eu ver = let me see). Deixar de + infinitive = to stop doing.",
+      "ex": [
+        ["Deixei o celular em casa.","I left my phone at home."],
+        ["Deixa eu ver!","Let me see!"],
+        ["Deixei de fumar.","I stopped smoking."]
+      ]
+    }
+  },
+  "deixar#stop-doing": {
+    "key": "deixar#stop-doing",
+    "kind": "verb",
+    "lemma": "deixar de",
+    "gloss": "to stop (doing) · (não deixar de) not to fail to",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Deixar de + infinitive = to stop doing, give up: deixei de fumar (I gave up smoking). With a negative it means 'not fail to', 'be sure to': não deixe de ir! (be sure to go!). Raramente deixava de… = it rarely failed to…",
+      "ex": [
+        ["Deixei de fumar.","I gave up smoking."],
+        ["Não deixe de me ligar!","Be sure to call me!"],
+        ["Ela nunca deixa de responder.","She never fails to reply."]
+      ]
+    }
+  },
+  "dela#from-her": {
+    "key": "dela#from-her",
+    "kind": "common",
+    "lemma": "dela = de + ela",
+    "gloss": "of her · from her · hers",
+    "info": "Despedir-se dela = to say goodbye to her. O livro dela = her book."
+  },
+  "delas#of-them": {
+    "key": "delas#of-them",
+    "kind": "common",
+    "lemma": "delas",
+    "gloss": "of them · their · theirs (f. pl.)",
+    "info": "De + elas joined. After a noun it means 'their' (for feminine people or things): costume delas = their habit. Also dele, dela, deles."
+  },
+  "dele#of-him": {
+    "key": "dele#of-him",
+    "kind": "common",
+    "lemma": "dele = de + ele",
+    "gloss": "of him · his",
+    "info": "Dele / dela after a noun = his / hers: o carro dele (his car). Here: dava-se por falta dele = people missed him."
+  },
+  "demais#besides": {
+    "key": "demais#besides",
+    "kind": "word",
+    "lemma": "demais",
+    "gloss": "besides · moreover",
+    "info": "At the start of a clause, demais = besides, what's more (literary). Today: além disso. Demais now mostly means 'too much'.",
+    "note": "Today: 'além disso'."
+  },
+  "demais#the-rest": {
+    "key": "demais#the-rest",
+    "kind": "common",
+    "lemma": "demais",
+    "gloss": "(os / as demais) the other · the rest",
+    "info": "With os / as before it: the others, the rest: as demais virtudes = the other virtues. On its own after a verb or adjective, demais means 'too much, too': é caro demais. In speech 'demais!' = great, awesome."
+  },
+  "demais#too-much": {
+    "key": "demais#too-much",
+    "kind": "word",
+    "lemma": "demais",
+    "gloss": "too · too much",
+    "info": "After an adjective or verb: too, too much: boa demais = too good; fala demais = talks too much. In speech, 'demais!' = great!: o show foi demais!"
+  },
+  "demasiado#too-much": {
+    "key": "demasiado#too-much",
+    "kind": "word",
+    "lemma": "demasiado",
+    "gloss": "too much · excessive",
+    "info": "Too much, more than enough: demasiada metafísica. In speech Brazilians say demais after the noun: metafísica demais."
+  },
+  "demolir#demolish": {
+    "key": "demolir#demolish",
+    "kind": "verb",
+    "lemma": "demolir",
+    "gloss": "to demolish · to knock down",
+    "verb": {
+      "form": "-ir verb: demole, demolem; pretérito demoliu.",
+      "use": "To knock down a building.",
+      "ex": [
+        ["Vão demolir o prédio antigo.","They're going to knock down the old building."],
+        ["A casa foi demolida.","The house was demolished."]
+      ]
+    }
+  },
+  "dente#tooth": {
+    "key": "dente#tooth",
+    "kind": "word",
+    "lemma": "dente",
+    "gloss": "tooth"
+  },
+  "dentro#inside": {
+    "key": "dentro#inside",
+    "kind": "common",
+    "lemma": "dentro",
+    "gloss": "inside · in",
+    "info": "Dentro de = inside, within: dentro de casa (indoors), dentro de uma hora (within an hour). De dentro = from inside."
+  },
+  "denúncia#report": {
+    "key": "denúncia#report",
+    "kind": "word",
+    "lemma": "denúncia",
+    "gloss": "denunciation · report · accusation",
+    "info": "Telling on someone, accusing them; today also a report to the police (fazer uma denúncia) or a tip-off (disque-denúncia)."
+  },
+  "denunciar#denounce": {
+    "key": "denunciar#denounce",
+    "kind": "verb",
+    "lemma": "denunciar",
+    "gloss": "to denounce · to tell on · to report",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To report or accuse someone; to give something away: o sorriso a denunciou (her smile gave her away).",
+      "ex": [
+        ["Os vizinhos denunciaram o barulho.","The neighbours reported the noise."],
+        ["O sorriso a denunciou.","Her smile gave her away."]
+      ]
+    }
+  },
+  "dependente#under": {
+    "key": "dependente#under",
+    "kind": "word",
+    "lemma": "dependente",
+    "gloss": "under · answering to · dependent",
+    "info": "Dependente de = depending on, coming under: a department answering to a ministry. As a noun: a dependant (on a tax form or health plan)."
+  },
+  "depois#then": {
+    "key": "depois#then",
+    "kind": "common",
+    "lemma": "depois",
+    "gloss": "then · afterwards · later",
+    "info": "Depois = afterwards, then. Depois de = after: depois da missa (after the mass). 'E depois…' at the start of a point = and besides…"
+  },
+  "depressa#quickly": {
+    "key": "depressa#quickly",
+    "kind": "word",
+    "lemma": "depressa",
+    "gloss": "quickly · fast",
+    "info": "Depressa! = Hurry up! Today also 'rápido'."
+  },
+  "deprimir#belittle": {
+    "key": "deprimir#belittle",
+    "kind": "verb",
+    "lemma": "deprimir",
+    "gloss": "to belittle · to disparage · to depress",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Deprimir once meant to lower, belittle, disparage. Today it means to depress, make sad: o tempo cinzento me deprime. Deprimido = depressed.",
+      "ex": [
+        ["Esse tempo nublado me deprime.","This cloudy weather depresses me."],
+        ["Ele ficou deprimido.","He got depressed."]
+      ]
+    },
+    "note": "In the sense 'to belittle', today: 'menosprezar', 'diminuir', 'falar mal de'."
+  },
+  "deputado#deputy": {
+    "key": "deputado#deputy",
+    "kind": "word",
+    "lemma": "deputado",
+    "gloss": "deputy (member of parliament)"
+  },
+  "derramar#pour": {
+    "key": "derramar#pour",
+    "kind": "verb",
+    "lemma": "derramar",
+    "gloss": "to pour (out) · to spill · to shed",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Derramar = to pour out, spill: derramei café na blusa. Derramar lágrimas = to shed tears. Figuratively: to pour (a feeling) into someone.",
+      "ex": [
+        ["Derramei suco na mesa.","I spilled juice on the table."],
+        ["Ela derramou muitas lágrimas.","She shed many tears."]
+      ]
+    }
+  },
+  "desamparado#helpless": {
+    "key": "desamparado#helpless",
+    "kind": "word",
+    "lemma": "desamparado",
+    "gloss": "helpless · abandoned",
+    "info": "Without help or protection (amparo = support)."
+  },
+  "desandar#walk-back": {
+    "key": "desandar#walk-back",
+    "kind": "verb",
+    "lemma": "desandar",
+    "gloss": "to walk back · to go backwards · (today) to go wrong",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desandar (old) = to walk back, retrace your steps: andar = walk, des- = un-. Today in Brazil it mostly means to go wrong, fall apart: a maionese desandou (the mayonnaise split), a conversa desandou.",
+      "ex": [
+        ["Andou e desandou o mesmo caminho.","He walked the same path back and forth. (literary)"],
+        ["O bolo desandou.","The cake mixture went wrong."]
+      ]
+    }
+  },
+  "desaparecer#disappear": {
+    "key": "desaparecer#disappear",
+    "kind": "verb",
+    "lemma": "desaparecer",
+    "gloss": "to disappear",
+    "verb": {
+      "form": "Regular -er verb (the -ecer pattern).",
+      "use": "Regular -er verb with -ecer: desaparece, desaparecemos. Same pattern as conhecer, parecer.",
+      "ex": [
+        ["O gato desapareceu.","The cat disappeared."],
+        ["Minhas chaves desapareceram de novo!","My keys have disappeared again!"]
+      ]
+    }
+  },
+  "desaprender#unlearn": {
+    "key": "desaprender#unlearn",
+    "kind": "verb",
+    "lemma": "desaprender",
+    "gloss": "to unlearn · to forget (what you learned)",
+    "verb": {
+      "form": "Regular -er verb: des- + aprender.",
+      "use": "To forget how to do something you once learned.",
+      "ex": [
+        ["Desaprendi a nadar.","I've forgotten how to swim."],
+        ["Não se desaprende a andar de bicicleta.","You don't forget how to ride a bike."]
+      ]
+    }
+  },
+  "desbotado#faded": {
+    "key": "desbotado#faded",
+    "kind": "word",
+    "lemma": "desbotado",
+    "gloss": "faded (of colour)",
+    "info": "Lost its colour from washing or sun: uma calça jeans desbotada."
+  },
+  "descanso#rest": {
+    "key": "descanso#rest",
+    "kind": "word",
+    "lemma": "descanso",
+    "gloss": "rest · break",
+    "info": "Rest, a pause. The verb is descansar (to rest). Descanso de tela = screensaver."
+  },
+  "descendente#descendant": {
+    "key": "descendente#descendant",
+    "kind": "word",
+    "lemma": "descendente",
+    "gloss": "descendant · descended",
+    "info": "Descendente de = descended from: descendente de italianos (of Italian descent)."
+  },
+  "descer#go-down": {
+    "key": "descer#go-down",
+    "kind": "verb",
+    "lemma": "descer",
+    "gloss": "to go down · to come down · to get off",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (desço, desça).",
+      "use": "Descer = to go or come down: descer a escada (go down the stairs). Also to get off a bus: vou descer no próximo ponto. Descer can take an object: desceu os degraus = went down the steps.",
+      "ex": [
+        ["Desce daí!","Get down from there!"],
+        ["Vou descer no próximo ponto.","I'll get off at the next stop."]
+      ]
+    }
+  },
+  "descobrir#discover": {
+    "key": "descobrir#discover",
+    "kind": "verb",
+    "lemma": "descobrir",
+    "gloss": "to discover · to find out",
+    "verb": {
+      "form": "Irregular in the present eu form (descubro) and past participle (descoberto).",
+      "use": "To find out, discover; also to uncover. Descobri que… = I found out that…",
+      "ex": [
+        ["Descobri que ela mentiu.","I found out she lied."],
+        ["O segredo foi descoberto.","The secret was discovered."]
+      ]
+    }
+  },
+  "descobrir#reveal": {
+    "key": "descobrir#reveal",
+    "kind": "verb",
+    "lemma": "descobrir",
+    "gloss": "to reveal · to uncover · to disclose",
+    "verb": {
+      "form": "Irregular in the eu form: descubro, descobre, descobrimos, descobrem; past participle descoberto.",
+      "use": "Descobrir = to uncover, take the cover off (descobrir a panela); in older writing, to reveal, let someone see (não me descobriam nada = they revealed nothing to me). Today its everyday meaning is 'to find out, discover'.",
+      "ex": [
+        ["Descobre a panela pra esfriar.","Take the lid off the pan so it cools."],
+        ["Ela não descobriu o segredo a ninguém.","She revealed the secret to no one. (old)"]
+      ]
+    }
+  },
+  "descompor#lose-composure": {
+    "key": "descompor#lose-composure",
+    "kind": "verb",
+    "lemma": "descompor (descompor-se)",
+    "gloss": "to let yourself go · to lose your composure",
+    "verb": {
+      "form": "Irregular, like pôr: descomponho, descompõe; imperfect descompunha; past descompus.",
+      "use": "Descompor-se = to lose your composure, go to pieces. Descompor alguém = to tell someone off. Literary; today 'perder a compostura', 'se soltar'.",
+      "ex": [
+        ["Ele nunca se descompõe.","He never loses his composure."],
+        ["Ela se soltou na festa.","She let her hair down at the party (everyday)."]
+      ]
+    }
+  },
+  "desconcerto#discord": {
+    "key": "desconcerto#discord",
+    "kind": "word",
+    "lemma": "desconcerto",
+    "gloss": "discord · mismatch · disorder",
+    "info": "Lack of harmony, things that don't fit together; here also a pun on concerto. Rare today."
+  },
+  "desconfiar#suspect": {
+    "key": "desconfiar#suspect",
+    "kind": "verb",
+    "lemma": "desconfiar",
+    "gloss": "to suspect · to distrust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desconfiar = to suspect, be suspicious. Desconfiar de alguém = not to trust someone. Desconfiado = suspicious.",
+      "ex": [
+        ["Desconfio que ele mentiu.","I suspect he lied."],
+        ["Ela desconfia de todo mundo.","She doesn't trust anyone."]
+      ]
+    }
+  },
+  "desconhecer#fail-to-see": {
+    "key": "desconhecer#fail-to-see",
+    "kind": "verb",
+    "lemma": "desconhecer",
+    "gloss": "not to know · to fail to see · to deny",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (desconheço).",
+      "use": "Desconhecer = not to know, be unaware of: desconheço o assunto. Não desconhecer que = to be well aware that, not to deny that (formal). Desconhecido = unknown, a stranger.",
+      "ex": [
+        ["Desconheço esse autor.","I don't know that author."],
+        ["Não desconheço as dificuldades.","I'm well aware of the difficulties."]
+      ]
+    }
+  },
+  "descrer#disbelieve": {
+    "key": "descrer#disbelieve",
+    "kind": "verb",
+    "lemma": "descrer",
+    "gloss": "to disbelieve · to lose faith",
+    "verb": {
+      "form": "Irregular like crer: descreio, descrê; past descri, descreu.",
+      "use": "Descrer = not to believe, to lose faith. Rare; in speech: não acreditar, duvidar. Descrente = unbeliever, someone who has lost hope.",
+      "ex": [
+        ["Ele descrê de tudo.","He believes in nothing."],
+        ["Ela não acredita nem duvida.","She neither believes nor doubts. (speech)"]
+      ]
+    }
+  },
+  "desculpar#excuse": {
+    "key": "desculpar#excuse",
+    "kind": "verb",
+    "lemma": "desculpar (desculpar-se)",
+    "gloss": "to excuse · (desculpar-se) to apologize",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desculpar-se = to apologize, make excuses. Desculpa! / Desculpe! = Sorry! Pedir desculpas = to apologize.",
+      "ex": [
+        ["Desculpa o atraso!","Sorry I'm late!"],
+        ["Ele se desculpou com ela.","He apologized to her."]
+      ]
+    }
+  },
+  "desde-que#phrase": {
+    "key": "desde-que#phrase",
+    "kind": "phrase",
+    "lemma": "desde que",
+    "gloss": "ever since · (+ subjunctive) as long as",
+    "info": "Desde que + a past verb = ever since: desde que ela chegou (ever since she arrived). Desde que + subjunctive = as long as, provided that: pode ir, desde que volte cedo (you can go, as long as you come back early)."
+  },
+  "desde#since": {
+    "key": "desde#since",
+    "kind": "common",
+    "lemma": "desde",
+    "gloss": "since · ever since · from",
+    "info": "Desde = since a point in time: desde 2020, desde criança (since I was a child)."
+  },
+  "desejo#wish": {
+    "key": "desejo#wish",
+    "kind": "word",
+    "lemma": "desejo",
+    "gloss": "wish · desire"
+  },
+  "desempregado#out-of-work": {
+    "key": "desempregado#out-of-work",
+    "kind": "word",
+    "lemma": "desempregado",
+    "gloss": "out of work · unemployed",
+    "info": "Without a job; also a noun: os desempregados (the unemployed)."
+  },
+  "desengano#disillusion": {
+    "key": "desengano#disillusion",
+    "kind": "word",
+    "lemma": "desengano",
+    "gloss": "disillusion · disappointment",
+    "info": "Losing a hope or a mistaken belief. From desenganar (to undeceive)."
+  },
+  "desesperadamente#desperately": {
+    "key": "desesperadamente#desperately",
+    "kind": "word",
+    "lemma": "desesperadamente",
+    "gloss": "desperately",
+    "info": "From desesperado (desperate) + -mente (= -ly)."
+  },
+  "desfazer#undo": {
+    "key": "desfazer#undo",
+    "kind": "verb",
+    "lemma": "desfazer",
+    "gloss": "to undo · to unmake · to cancel",
+    "verb": {
+      "form": "Irregular like fazer: desfaço, desfaz; past desfiz, desfez; participle desfeito.",
+      "use": "Desfazer = to undo: desfazer a mala (unpack), desfazer um nó (untie a knot), desfazer um plano. Desfazer-se de = to get rid of. Desfazer o namoro = to break up.",
+      "ex": [
+        ["Ainda não desfiz a mala.","I haven't unpacked yet."],
+        ["Ela se desfez dos móveis velhos.","She got rid of the old furniture."]
+      ]
+    }
+  },
+  "desfitar#look-away": {
+    "key": "desfitar#look-away",
+    "kind": "verb",
+    "lemma": "desfitar",
+    "gloss": "to look away · to take your eyes off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desfitar = to stop gazing, look away (des- = un- + fitar). Rare and literary; in speech: desviar o olhar (to look away).",
+      "ex": [
+        ["Os olhos fitavam-se e desfitavam-se.","Their eyes met and looked away. (literary)"],
+        ["Ela desviou o olhar.","She looked away. (everyday)"]
+      ]
+    }
+  },
+  "desgosto#sorrow": {
+    "key": "desgosto#sorrow",
+    "kind": "word",
+    "lemma": "desgosto",
+    "gloss": "sorrow · grief · disappointment",
+    "info": "Sadness, grief, a heartbreak: dar desgosto aos pais (to break your parents' hearts). Not 'disgust' (= nojo)."
+  },
+  "desgraça#disgrace": {
+    "key": "desgraça#disgrace",
+    "kind": "word",
+    "lemma": "desgraça",
+    "gloss": "disgrace · misfortune · ruin",
+    "info": "A great misfortune, ruin, or a fall from favour. In speech 'que desgraça!' = what a disaster!, and 'uma desgraça' can mean something awful: o jogo foi uma desgraça."
+  },
+  "desgraçado#ruined": {
+    "key": "desgraçado#ruined",
+    "kind": "word",
+    "lemma": "desgraçado",
+    "gloss": "ruined · wretched",
+    "info": "Struck by misfortune, ruined. Careful: in Brazilian speech 'desgraçado!' is a strong insult (wretch, bastard), and 'um calor desgraçado' = a hellish heat."
+  },
+  "designação#appointment": {
+    "key": "designação#appointment",
+    "kind": "word",
+    "lemma": "designação",
+    "gloss": "appointment · designation",
+    "info": "Being named for a post: designação para o cargo = appointment to the post. From designar (to appoint)."
+  },
+  "desmentir#belie": {
+    "key": "desmentir#belie",
+    "kind": "verb",
+    "lemma": "desmentir",
+    "gloss": "to belie · to give the lie to · to deny",
+    "verb": {
+      "form": "Irregular in the eu form, like sentir: desminto, desmente, desmentimos, desmentem.",
+      "use": "Desmentir = to show something is false, or to deny it officially: o ministro desmentiu a notícia. From mentir (to lie).",
+      "ex": [
+        ["Ele desmentiu o boato.","He denied the rumour."],
+        ["Os fatos desmentem essa versão.","The facts give the lie to that version."]
+      ]
+    }
+  },
+  "desmiolado#scatterbrain": {
+    "key": "desmiolado#scatterbrain",
+    "kind": "word",
+    "lemma": "desmiolado",
+    "gloss": "scatterbrain · empty-headed",
+    "info": "Literally 'without brains' (miolo = brains, the soft inside of bread).",
+    "note": "Today: 'cabeça de vento', 'avoada'."
+  },
+  "despedir#dismiss": {
+    "key": "despedir#dismiss",
+    "kind": "verb",
+    "lemma": "despedir",
+    "gloss": "to dismiss · to fire",
+    "verb": {
+      "form": "Irregular in the eu form: despeço, despede.",
+      "use": "Despedir alguém = to dismiss, fire someone. Ser despedido = to be fired. Today Brazilians also say 'demitir' or 'mandar embora'.",
+      "ex": [
+        ["Ele foi despedido.","He was fired."],
+        ["A empresa mandou vinte pessoas embora.","The company let twenty people go."]
+      ]
+    }
+  },
+  "despedir#say-goodbye": {
+    "key": "despedir#say-goodbye",
+    "kind": "verb",
+    "lemma": "despedir (despedir-se)",
+    "gloss": "to say goodbye · to take your leave",
+    "verb": {
+      "form": "Irregular in the eu form: despeço, despede.",
+      "use": "Despedir-se de alguém = to say goodbye to someone. Despedida = farewell; despedida de solteiro = stag party.",
+      "ex": [
+        ["Ela saiu sem se despedir.","She left without saying goodbye."],
+        ["Vim me despedir.","I've come to say goodbye."]
+      ]
+    }
+  },
+  "despeito#pique": {
+    "key": "despeito#pique",
+    "kind": "word",
+    "lemma": "despeito",
+    "gloss": "pique · resentment · spite",
+    "info": "Hurt pride, resentment at being slighted. A despeito de = in spite of (formal)."
+  },
+  "despesa#expense": {
+    "key": "despesa#expense",
+    "kind": "word",
+    "lemma": "despesa",
+    "gloss": "expense · spending",
+    "info": "An expense, money spent. Despesas da casa = household expenses. Dividir as despesas = to split the costs."
+  },
+  "despir#strip": {
+    "key": "despir#strip",
+    "kind": "verb",
+    "lemma": "despir",
+    "gloss": "to strip · to undress",
+    "verb": {
+      "form": "Irregular in the eu form: dispo, despe; participle despido.",
+      "use": "Despir = to undress, strip. Despido de = stripped of, without. Formal; in speech 'tirar a roupa'.",
+      "ex": [
+        ["Ele despiu o casaco.","He took off his coat (formal)."],
+        ["Um quarto despido de móveis.","A room stripped of furniture."]
+      ]
+    }
+  },
+  "desprezar#scorn": {
+    "key": "desprezar#scorn",
+    "kind": "verb",
+    "lemma": "desprezar",
+    "gloss": "to despise · to scorn · to disregard",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desprezar = to look down on, despise, or to ignore, disregard: desprezar um conselho. O desprezo = contempt.",
+      "ex": [
+        ["Não despreze a ajuda dos outros.","Don't scorn other people's help."],
+        ["Ela desprezava gente falsa.","She despised fake people."]
+      ]
+    }
+  },
+  "desta-para-a-outra#phrase": {
+    "key": "desta-para-a-outra#phrase",
+    "kind": "phrase",
+    "lemma": "desta para a outra (vida)",
+    "gloss": "from this life to the next",
+    "info": "Ir-se desta para a outra vida = to die, to pass from this life to the next.",
+    "note": "Today the joking phrase is 'partir desta para melhor' (to go on to a better place)."
+  },
+  "desta-vez#phrase": {
+    "key": "desta-vez#phrase",
+    "kind": "phrase",
+    "lemma": "desta vez",
+    "gloss": "this time",
+    "info": "Desta vez = this time (de + esta + vez): desta vez eu pago (this time I'm paying). Also 'dessa vez' in speech."
+  },
+  "destas#of-these": {
+    "key": "destas#of-these",
+    "kind": "common",
+    "lemma": "destas = de + estas",
+    "gloss": "of these",
+    "info": "'na principal destas' = in the main one of these (rooms)."
+  },
+  "deste#of-this": {
+    "key": "deste#of-this",
+    "kind": "common",
+    "lemma": "deste = de + este",
+    "gloss": "of this · from this",
+    "info": "'Deste modo' = in this way. Also desta, destes, destas."
+  },
+  "destes#of-these": {
+    "key": "destes#of-these",
+    "kind": "common",
+    "lemma": "destes (= de + estes)",
+    "gloss": "of these · like this",
+    "info": "De + estes joined. After a noun, 'um … destes' = a … like this, this kind of: um dia destes (one of these days), um tamanhão destes (a big lad like this). In speech: 'desses'."
+  },
+  "destinar#mean": {
+    "key": "destinar#mean",
+    "kind": "verb",
+    "lemma": "destinar",
+    "gloss": "(destinado a) meant to · intended for",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Destinar = to set aside, intend for: dinheiro destinado à escola. Destinado a = meant to, bound to: destinado a sofrer. O destino = fate, destination.",
+      "ex": [
+        ["Esse dinheiro é destinado às obras.","This money is meant for the building work."],
+        ["Parecia destinado ao sucesso.","He seemed destined for success."]
+      ]
+    }
+  },
+  "destino#destiny": {
+    "key": "destino#destiny",
+    "kind": "word",
+    "lemma": "destino",
+    "gloss": "destiny · fate · destination"
+  },
+  "desuso#disuse": {
+    "key": "desuso#disuse",
+    "kind": "word",
+    "lemma": "desuso",
+    "gloss": "disuse · lack of use",
+    "info": "Cair em desuso = to fall out of use: essa palavra caiu em desuso."
+  },
+  "desvairado#beside-himself": {
+    "key": "desvairado#beside-himself",
+    "kind": "word",
+    "lemma": "desvairado",
+    "gloss": "beside oneself · frantic · crazed",
+    "info": "Out of one's mind with emotion, frantic. A literary word; in speech: desesperado, fora de si."
+  },
+  "desvanecimento#pride": {
+    "key": "desvanecimento#pride",
+    "kind": "word",
+    "lemma": "desvanecimento",
+    "gloss": "vanity · pride · self-satisfaction",
+    "info": "Old: vanity, pride in oneself. From desvanecer-se (to be flattered, puffed up).",
+    "note": "Today desvanecimento means 'fading away'. For pride: 'vaidade', 'orgulho'.",
+    "modern": {
+      "line": "…mas até com vaidade e orgulho.",
+      "how": "Vaidade = vanity. Orgulho = pride (good or bad): ter orgulho de = to be proud of. Se achar = to think you're great (slang): ele se acha.",
+      "ex": [
+        ["Tenho orgulho de você.","I'm proud of you."],
+        ["Ele fala do cargo com vaidade.","He talks about the job with vanity."],
+        ["Ela se acha!","She thinks she's all that!"]
+      ],
+      "left": "The verb lives on in its other sense: desvanecer = to fade, vanish (a esperança se desvaneceu). In formal speech 'fico desvanecido' = I'm flattered, honoured."
+    }
+  },
+  "desviar#turn-away": {
+    "key": "desviar#turn-away",
+    "kind": "verb",
+    "lemma": "desviar",
+    "gloss": "to turn away · to turn aside · to divert",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Desviar = to turn aside: desviar o olhar / o rosto (look away). Also to swerve, and to divert (desviar dinheiro = to embezzle).",
+      "ex": [
+        ["Ela desviou o olhar.","She looked away."],
+        ["O motorista desviou do buraco.","The driver swerved round the pothole."]
+      ]
+    }
+  },
+  "detestar#hate": {
+    "key": "detestar#hate",
+    "kind": "verb",
+    "lemma": "detestar",
+    "gloss": "to hate · to detest",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Detestar = to hate, can't stand: detesto acordar cedo. A little milder than odiar (to hate). Opposite: adorar.",
+      "ex": [
+        ["Detesto fila.","I hate queues."],
+        ["Ela detesta quando atrasam.","She hates it when people are late."]
+      ]
+    }
+  },
+  "deus#god": {
+    "key": "deus#god",
+    "kind": "name",
+    "lemma": "Deus",
+    "gloss": "God",
+    "info": "Deus é que sabe = only God knows. Graças a Deus = thank God. Meu Deus! = my God!"
+  },
+  "devagar#slowly": {
+    "key": "devagar#slowly",
+    "kind": "word",
+    "lemma": "devagar",
+    "gloss": "slowly",
+    "info": "Very common: fala devagar, por favor (speak slowly, please). Devagarinho = nice and slowly."
+  },
+  "dever#duty": {
+    "key": "dever#duty",
+    "kind": "word",
+    "lemma": "dever",
+    "gloss": "duty",
+    "info": "O dever = duty. Also a verb: dever = must, to owe."
+  },
+  "dever#must": {
+    "key": "dever#must",
+    "kind": "verb",
+    "lemma": "dever",
+    "gloss": "must · should · ought to",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Dever + infinitive = must, should: você deve descansar (you should rest). It also says what is probably true: deve estar chovendo (it must be raining). Dever = to owe: devo dez reais a ele.",
+      "ex": [
+        ["Você deve descansar.","You should rest."],
+        ["Ele deve chegar logo.","He should be here soon (probably)."],
+        ["Quanto te devo?","How much do I owe you?"]
+      ]
+    }
+  },
+  "deveras#really": {
+    "key": "deveras#really",
+    "kind": "word",
+    "lemma": "deveras",
+    "gloss": "really · truly",
+    "info": "Deveras = really, in earnest (from de + veras, 'true things').",
+    "note": "Rare today, literary. People say 'de verdade' or 'mesmo'.",
+    "modern": {
+      "line": "Agora é que ele vai namorar de verdade.",
+      "how": "De verdade after a verb = really, for real: gosto de verdade. Mesmo works the same way: é mesmo! (it really is!). Sério? = really?",
+      "ex": [
+        ["Agora é pra valer.","Now it's for real."],
+        ["Você gostou mesmo?","Did you really like it?"],
+        ["Ele estava com medo de verdade.","He was really scared."]
+      ],
+      "left": "'Deveras' survives in formal writing and jokes, often for effect: 'deveras interessante' (most interesting)."
+    }
+  },
+  "devido#proper": {
+    "key": "devido#proper",
+    "kind": "word",
+    "lemma": "devido",
+    "gloss": "proper · due",
+    "info": "No devido lugar = in its proper place. Devido a = due to, because of."
+  },
+  "devoto#devout": {
+    "key": "devoto#devout",
+    "kind": "word",
+    "lemma": "devoto",
+    "gloss": "devout · pious",
+    "info": "Devoted to religion. As a noun, a devoto de um santo is someone with a special devotion to that saint: devoto de São Jorge."
+  },
+  "dez#ten": {
+    "key": "dez#ten",
+    "kind": "common",
+    "lemma": "dez",
+    "gloss": "ten"
+  },
+  "dezesseis#sixteen": {
+    "key": "dezesseis#sixteen",
+    "kind": "common",
+    "lemma": "dezesseis",
+    "gloss": "sixteen",
+    "info": "Dez + e + seis. In Portugal it is written dezasseis."
+  },
+  "dezessete#seventeen": {
+    "key": "dezessete#seventeen",
+    "kind": "common",
+    "lemma": "dezessete",
+    "gloss": "seventeen",
+    "info": "Brazil spells it dezessete; Portugal writes dezassete."
+  },
+  "dia#day": {
+    "key": "dia#day",
+    "kind": "word",
+    "lemma": "dia",
+    "gloss": "day"
+  },
+  "diante#in-front": {
+    "key": "diante#in-front",
+    "kind": "common",
+    "lemma": "diante",
+    "gloss": "(diante de) in front of · before",
+    "info": "Diante de = in front of, before (a bit formal): diante dela = before her. Em diante = from then on: de hoje em diante (from today on). In speech: na frente de."
+  },
+  "dicionário#dictionary": {
+    "key": "dicionário#dictionary",
+    "kind": "word",
+    "lemma": "dicionário",
+    "gloss": "dictionary"
+  },
+  "diferença#difference": {
+    "key": "diferença#difference",
+    "kind": "word",
+    "lemma": "diferença",
+    "gloss": "difference",
+    "info": "Fazer diferença = to make a difference. Não faz diferença = it doesn't matter."
+  },
+  "diferente#different": {
+    "key": "diferente#different",
+    "kind": "word",
+    "lemma": "diferente",
+    "gloss": "different"
+  },
+  "dificilmente#hardly": {
+    "key": "dificilmente#hardly",
+    "kind": "word",
+    "lemma": "dificilmente",
+    "gloss": "hardly · scarcely · with difficulty",
+    "info": "Hardly, unlikely to: dificilmente ele vem = he's unlikely to come."
+  },
+  "dificuldade#difficulty": {
+    "key": "dificuldade#difficulty",
+    "kind": "word",
+    "lemma": "dificuldade",
+    "gloss": "difficulty · problem"
+  },
+  "digno#worthy": {
+    "key": "digno#worthy",
+    "kind": "word",
+    "lemma": "digno",
+    "gloss": "worthy · decent · dignified"
+  },
+  "dinheiro#money": {
+    "key": "dinheiro#money",
+    "kind": "word",
+    "lemma": "dinheiro",
+    "gloss": "money",
+    "info": "Money. Em dinheiro = in cash. Slang: grana."
+  },
+  "direita#right": {
+    "key": "direita#right",
+    "kind": "word",
+    "lemma": "direita",
+    "gloss": "right (side)",
+    "info": "The right-hand side: vire à direita = turn right. Also the political right."
+  },
+  "direito#right": {
+    "key": "direito#right",
+    "kind": "word",
+    "lemma": "direito",
+    "gloss": "right · law · (adj.) right, straight",
+    "info": "A right: direitos humanos. Direitos de autor / direitos autorais = royalties, copyright. Also law (estudar direito) and properly (faz direito!)."
+  },
+  "discreto#discreet": {
+    "key": "discreto#discreet",
+    "kind": "word",
+    "lemma": "discreto",
+    "gloss": "discreet · tactful · quiet",
+    "info": "Careful not to draw attention or give things away: um silêncio discreto. Also plain, not showy: uma roupa discreta."
+  },
+  "discurso#speech": {
+    "key": "discurso#speech",
+    "kind": "word",
+    "lemma": "discurso",
+    "gloss": "speech · words · discourse",
+    "info": "A speech, or what someone said: o discurso do presidente. Fazer um discurso = to give a speech."
+  },
+  "disfarçadamente#on-the-sly": {
+    "key": "disfarçadamente#on-the-sly",
+    "kind": "word",
+    "lemma": "disfarçadamente",
+    "gloss": "on the sly · without letting it show",
+    "info": "From disfarçar (to disguise, hide what you are doing) + -mente (= -ly). Disfarça! = act normal!"
+  },
+  "dispensar#do-without": {
+    "key": "dispensar#do-without",
+    "kind": "verb",
+    "lemma": "dispensar",
+    "gloss": "to do without · to spare",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispensar = to do without, spare: não podia dispensá-lo = couldn't do without him. Dispenso! = No, thanks! (I can do without it).",
+      "ex": [
+        ["Não posso dispensar sua ajuda.","I can't do without your help."],
+        ["Dispensa apresentações.","He needs no introduction."]
+      ]
+    }
+  },
+  "dispensar#excuse": {
+    "key": "dispensar#excuse",
+    "kind": "verb",
+    "lemma": "dispensar",
+    "gloss": "to excuse (from) · to let off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispensar alguém de algo = to excuse someone from something, to let them off: não o dispenso do teatro = I won't let you off the theatre. Also to dismiss (an employee).",
+      "ex": [
+        ["O professor dispensou a turma mais cedo.","The teacher let the class go early."],
+        ["Me dispensaram do plantão.","They let me off the shift."]
+      ]
+    }
+  },
+  "dispersar#scatter": {
+    "key": "dispersar#scatter",
+    "kind": "verb",
+    "lemma": "dispersar",
+    "gloss": "to scatter · to disperse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dispersar = to scatter, break up (a crowd, thoughts). Dispersar-se = to lose focus: me disperso fácil (I get distracted easily).",
+      "ex": [
+        ["A polícia dispersou a multidão.","The police dispersed the crowd."],
+        ["Me disperso muito fácil.","I get distracted very easily."]
+      ]
+    }
+  },
+  "dispor#arrange": {
+    "key": "dispor#arrange",
+    "kind": "verb",
+    "lemma": "dispor",
+    "gloss": "to arrange · to set out · (dispor de) to have available",
+    "verb": {
+      "form": "Irregular, like pôr: disponho, dispõe; past dispus, dispôs; past participle disposto.",
+      "use": "Dispor = to arrange, set out in order. Dispor de = to have at your disposal: disponho de pouco tempo. Disposto (adjective) = willing, or full of energy: estou disposta hoje!",
+      "ex": [
+        ["Dispôs as cadeiras em círculo.","She set the chairs out in a circle."],
+        ["Estou disposto a ajudar.","I'm willing to help."]
+      ]
+    }
+  },
+  "disposto#ready": {
+    "key": "disposto#ready",
+    "kind": "word",
+    "lemma": "disposto",
+    "gloss": "ready · willing · disposed",
+    "info": "Disposto a + infinitive = ready, willing to. In Brazilian speech also 'full of energy': acordei disposta (I woke up full of beans)."
+  },
+  "dissertação#treatise": {
+    "key": "dissertação#treatise",
+    "kind": "word",
+    "lemma": "dissertação",
+    "gloss": "treatise · essay · dissertation",
+    "info": "A long written study of a subject. In Brazil today: a master's dissertation (dissertação de mestrado), or the essay in a school exam (the Enem's redação is a dissertação)."
+  },
+  "disso#of-that": {
+    "key": "disso#of-that",
+    "kind": "common",
+    "lemma": "disso = de + isso",
+    "gloss": "of that",
+    "info": "'antes disso' = before that."
+  },
+  "disto#of-this": {
+    "key": "disto#of-this",
+    "kind": "common",
+    "lemma": "disto = de + isto",
+    "gloss": "of this · about this · from this",
+    "info": "De + isto joined. Speech mostly says 'disso' for both 'of this' and 'of that'."
+  },
+  "distração#amusement": {
+    "key": "distração#amusement",
+    "kind": "word",
+    "lemma": "distração",
+    "gloss": "amusement · pastime · distraction"
+  },
+  "distribuição#giving-out": {
+    "key": "distribuição#giving-out",
+    "kind": "word",
+    "lemma": "distribuição",
+    "gloss": "giving out · distribution",
+    "info": "Handing out: a distribuição dos prêmios = the prize-giving."
+  },
+  "diuturno#long-lasting": {
+    "key": "diuturno#long-lasting",
+    "kind": "word",
+    "lemma": "diuturno",
+    "gloss": "long-lasting · day after day",
+    "info": "Lasting a long time, kept up day after day. Very literary; speech: constante, demorado, persistente."
+  },
+  "diverso#different": {
+    "key": "diverso#different",
+    "kind": "word",
+    "lemma": "diverso",
+    "gloss": "different · various",
+    "info": "Before a noun, various (diversas vezes = several times); after or alone, different (diverso de = different from)."
+  },
+  "divertir#amuse": {
+    "key": "divertir#amuse",
+    "kind": "verb",
+    "lemma": "divertir",
+    "gloss": "to amuse · to entertain",
+    "verb": {
+      "form": "Irregular in the eu form: divirto, diverte, divertimos, divertem.",
+      "use": "Divertir alguém = to amuse, entertain someone. Divertido = fun, funny.",
+      "ex": [
+        ["Ele divertia as visitas.","He entertained the guests."],
+        ["O filme é muito divertido.","The film is really fun."]
+      ]
+    }
+  },
+  "divertir#have-fun": {
+    "key": "divertir#have-fun",
+    "kind": "verb",
+    "lemma": "divertir (divertir-se)",
+    "gloss": "to have fun · to amuse",
+    "verb": {
+      "form": "Irregular in the eu form: divirto, diverte, divertimos, divertem.",
+      "use": "Divertir-se = to have fun, enjoy yourself: divirta-se! (have fun!). Divertir alguém = to amuse someone. Divertido = fun.",
+      "ex": [
+        ["Divirta-se!","Have fun!"],
+        ["A gente se divertiu muito.","We had a great time."]
+      ]
+    }
+  },
+  "dívida#debt": {
+    "key": "dívida#debt",
+    "kind": "word",
+    "lemma": "dívida",
+    "gloss": "debt",
+    "info": "A debt: pagar uma dívida. Estar em dívida com alguém = to be in someone's debt. From dever (to owe)."
+  },
+  "dividir#share": {
+    "key": "dividir#share",
+    "kind": "verb",
+    "lemma": "dividir",
+    "gloss": "to share · to divide · to split",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To share, split: dividir a conta (split the bill), dividir apartamento (share a flat).",
+      "ex": [
+        ["Vamos dividir a conta?","Shall we split the bill?"],
+        ["Divido apartamento com duas amigas.","I share a flat with two friends."]
+      ]
+    }
+  },
+  "divino#divine": {
+    "key": "divino#divine",
+    "kind": "word",
+    "lemma": "divino",
+    "gloss": "divine",
+    "info": "Of God, holy. In speech also 'divine, gorgeous': o bolo está divino!"
+  },
+  "divisão#division": {
+    "key": "divisão#division",
+    "kind": "word",
+    "lemma": "divisão",
+    "gloss": "division · sharing out",
+    "info": "Dividing up; also a division in sport, a room partition."
+  },
+  "dizer-respeito#phrase": {
+    "key": "dizer-respeito#phrase",
+    "kind": "phrase",
+    "lemma": "dizer respeito a",
+    "gloss": "to concern · to have to do with",
+    "info": "Dizer respeito a = to concern: isso não lhe diz respeito = that's none of your business. Still used, a bit formal."
+  },
+  "dizer#say": {
+    "key": "dizer#say",
+    "kind": "verb",
+    "lemma": "dizer",
+    "gloss": "to say",
+    "note": "'Digamos que…' is still common ('let's say that…'). For 'let's…' in general, Brazilians now say 'vamos + infinitive': vamos começar.",
+    "verb": {
+      "form": "Irregular -er verb: digo, diz, dizemos, dizem; past disse; subjunctive diga, digamos.",
+      "use": "Dizer is irregular: digo, diz, dizemos, dizem; past: disse; subjunctive: diga, digamos. 'Digamos que' (let's say that) is everyday today; for other 'let's…' Brazilians use 'vamos + infinitive'.",
+      "ex": [
+        ["Digamos que ele tem razão.","Let's say he's right."],
+        ["Vamos dizer a verdade.","Let's tell the truth (modern 'let's')."],
+        ["Diga-me uma coisa.","Tell me something (formal / old)."]
+      ]
+    }
+  },
+  "do-costume#phrase": {
+    "key": "do-costume#phrase",
+    "kind": "phrase",
+    "lemma": "do costume",
+    "gloss": "usual · his usual",
+    "info": "O passo do costume = his usual walk. Costume = habit, custom. Como de costume = as usual (still common)."
+  },
+  "dó#do-note": {
+    "key": "dó#do-note",
+    "kind": "word",
+    "lemma": "dó",
+    "gloss": "do · C (the note)",
+    "info": "The first note of the scale (do-re-mi). Brazil names notes dó, ré, mi, fá, sol, lá, si. Also pity: dar dó = to make you feel sorry."
+  },
+  "do#of-the": {
+    "key": "do#of-the",
+    "kind": "common",
+    "lemma": "do = de + o",
+    "gloss": "of the (m.)"
+  },
+  "dobrar#fold": {
+    "key": "dobrar#fold",
+    "kind": "verb",
+    "lemma": "dobrar",
+    "gloss": "to fold · to double · to turn (a corner)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Dobrar = to fold (dobrar a roupa), to double (o preço dobrou), to turn a corner (dobre à direita).",
+      "ex": [
+        ["Dobra a toalha, por favor.","Fold the towel, please."],
+        ["O aluguel dobrou.","The rent doubled."]
+      ]
+    }
+  },
+  "doce#sweet": {
+    "key": "doce#sweet",
+    "kind": "word",
+    "lemma": "doce",
+    "gloss": "sweet · (as a noun) a sweet"
+  },
+  "documento#document": {
+    "key": "documento#document",
+    "kind": "word",
+    "lemma": "documento",
+    "gloss": "document"
+  },
+  "doente#patient": {
+    "key": "doente#patient",
+    "kind": "word",
+    "lemma": "doente",
+    "gloss": "sick person · patient · ill",
+    "info": "Doente = ill, and as a noun a sick person, a patient."
+  },
+  "dois#two": {
+    "key": "dois#two",
+    "kind": "common",
+    "lemma": "dois / duas",
+    "gloss": "two",
+    "info": "Dois for masculine nouns, duas for feminine: dois anos, duas semanas. The book also uses the old form 'dous'.",
+    "note": "'Dous' is an old form; today always 'dois'."
+  },
+  "dom-casmurro#phrase": {
+    "key": "dom-casmurro#phrase",
+    "kind": "phrase",
+    "lemma": "Dom Casmurro",
+    "gloss": "Dom Casmurro: the narrator's nickname ('Lord Sulky')",
+    "info": "The nickname the young poet on the train gives the narrator, which the neighbours and his friends take up: Dom, the title of nobles, said in irony, + casmurro, a quiet man withdrawn into himself. It becomes the book's title."
+  },
+  "dom#dom": {
+    "key": "dom#dom",
+    "kind": "word",
+    "lemma": "Dom",
+    "gloss": "Dom (a title for nobles and clergy)",
+    "info": "A title of honour, like 'Lord' or 'Sir', for kings, nobles and bishops: Dom Pedro II. Its feminine is Dona (D.), which is still the everyday polite title for a woman."
+  },
+  "dom#gift": {
+    "key": "dom#gift",
+    "kind": "word",
+    "lemma": "dom",
+    "gloss": "gift · talent",
+    "info": "Ter o dom de = to have a gift for. Different from Dom, the title."
+  },
+  "doméstico#household": {
+    "key": "doméstico#household",
+    "kind": "word",
+    "lemma": "doméstico",
+    "gloss": "household · domestic",
+    "info": "Of the house and home: tarefas domésticas = housework. Uma empregada doméstica = a housemaid. Animal doméstico = a pet."
+  },
+  "domingo#sunday": {
+    "key": "domingo#sunday",
+    "kind": "word",
+    "lemma": "domingo",
+    "gloss": "Sunday",
+    "info": "Domingo vou jantar = I'll come to dinner on Sunday: no word for 'on' is needed."
+  },
+  "dominus-non-sum-dignus#phrase": {
+    "key": "dominus-non-sum-dignus#phrase",
+    "kind": "phrase",
+    "lemma": "Dominus, non sum dignus",
+    "gloss": "Lord, I am not worthy (Latin)",
+    "info": "Latin words said three times by priest and people before communion, from Matthew 8:8. The Latin mass says 'Domine' (O Lord); the book prints 'Dominus'. In Portuguese today: Senhor, eu não sou digno."
+  },
+  "dona#dona": {
+    "key": "dona#dona",
+    "kind": "word",
+    "lemma": "Dona (D.)",
+    "gloss": "Dona (polite title for a woman)",
+    "info": "Dona, written D., goes before a woman's first name: D. Glória. Still everyday in Brazil: Dona Maria, a senhora quer café?"
+  },
+  "donde#from-where": {
+    "key": "donde#from-where",
+    "kind": "common",
+    "lemma": "donde (= de + onde)",
+    "gloss": "from where · whence",
+    "info": "De + onde joined: from where.",
+    "note": "Today Brazilians write and say 'de onde': de onde você é?"
+  },
+  "dono#master": {
+    "key": "dono#master",
+    "kind": "word",
+    "lemma": "dono",
+    "gloss": "master · owner",
+    "info": "The owner, the one in charge: dono da casa = master of the house. Dona = the woman owner, and the title Dona. Dono do cachorro = the dog's owner."
+  },
+  "dor#grief": {
+    "key": "dor#grief",
+    "kind": "word",
+    "lemma": "dor",
+    "gloss": "grief · pain",
+    "info": "Dor = pain (dor de cabeça = headache) and grief, sorrow."
+  },
+  "dorminhoco#sleepy": {
+    "key": "dorminhoco#sleepy",
+    "kind": "word",
+    "lemma": "dorminhoco",
+    "gloss": "sleepy · sleepyhead",
+    "info": "Someone who sleeps a lot, a sleepyhead; olhos dorminhocos = sleepy, heavy-lidded eyes. Still used, often fondly: seu dorminhoco!"
+  },
+  "dormir#sleep": {
+    "key": "dormir#sleep",
+    "kind": "verb",
+    "lemma": "dormir",
+    "gloss": "to sleep",
+    "verb": {
+      "form": "Irregular in the eu form: durmo, dorme, dormimos, dormem.",
+      "use": "Dormir = to sleep. Dormir fora = to stay the night elsewhere. Dormir no ponto = to miss your chance (lit. fall asleep at the stop).",
+      "ex": [
+        ["Não durmo bem.","I don't sleep well."],
+        ["Dorme aqui hoje.","Stay the night here tonight."]
+      ]
+    }
+  },
+  "dos#of-the": {
+    "key": "dos#of-the",
+    "kind": "common",
+    "lemma": "dos = de + os",
+    "gloss": "of the (m. pl.) · from the"
+  },
+  "doutor-joão-da-costa#phrase": {
+    "key": "doutor-joão-da-costa#phrase",
+    "kind": "phrase",
+    "lemma": "Doutor João da Costa",
+    "gloss": "Doctor João da Costa",
+    "info": "The family's physician, whose big cane the boy imitates."
+  },
+  "doutor#doctor": {
+    "key": "doutor#doctor",
+    "kind": "word",
+    "lemma": "doutor",
+    "gloss": "Doctor (title) · sir",
+    "info": "In Brazil 'doutor' is a polite title for anyone with a degree, especially lawyers and physicians. In the book it is used for Tio Cosme, a lawyer, and for the family's doctor.",
+    "note": "Still used, especially to lawyers and doctors, and sometimes ironically."
+  },
+  "doutrina#catechism": {
+    "key": "doutrina#catechism",
+    "kind": "word",
+    "lemma": "doutrina",
+    "gloss": "catechism · (Christian) doctrine",
+    "info": "The teachings of a religion or school of thought. For children, doutrina = catechism lessons (today: catequese)."
+  },
+  "drama#drama": {
+    "key": "drama#drama",
+    "kind": "word",
+    "lemma": "drama",
+    "gloss": "drama · play",
+    "info": "A play, the story on stage; also fuss: fazer drama = to make a fuss."
+  },
+  "duo#duet": {
+    "key": "duo#duet",
+    "kind": "word",
+    "lemma": "duo",
+    "gloss": "duet · duo",
+    "info": "A piece for two singers or players; a pair of performers. For a sung duet Brazilians also say dueto."
+  },
+  "durante#during": {
+    "key": "durante#during",
+    "kind": "common",
+    "lemma": "durante",
+    "gloss": "during · for"
+  },
+  "duraque#duraque": {
+    "key": "duraque#duraque",
+    "kind": "word",
+    "lemma": "duraque",
+    "gloss": "duraque (a strong twill cloth for shoes)",
+    "info": "A heavy twill fabric used mainly for women's shoes in the 1800s. Sapatos de duraque = cloth shoes."
+  },
+  "durar#last": {
+    "key": "durar#last",
+    "kind": "verb",
+    "lemma": "durar",
+    "gloss": "to last",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Durar = to last. A roupa durava-lhe muito = his clothes lasted him a long time. Quanto tempo dura? = How long does it last?",
+      "ex": [
+        ["O filme dura duas horas.","The film lasts two hours."],
+        ["Esse sapato durou anos.","These shoes lasted for years."]
+      ]
+    }
+  },
+  "duro#hard": {
+    "key": "duro#hard",
+    "kind": "word",
+    "lemma": "duro",
+    "gloss": "hard · tough",
+    "info": "Hard (not soft), harsh, difficult. In Brazilian slang 'estar duro' = to be broke."
+  },
+  "duvidoso#doubtful": {
+    "key": "duvidoso#doubtful",
+    "kind": "word",
+    "lemma": "duvidoso",
+    "gloss": "doubtful · questionable",
+    "info": "From dúvida (doubt). Uncertain, or not quite proper: um gesto duvidoso = a questionable gesture."
+  },
+  "duzentos#two-hundred": {
+    "key": "duzentos#two-hundred",
+    "kind": "common",
+    "lemma": "duzentos",
+    "gloss": "two hundred",
+    "info": "Two hundred. It agrees with the noun: duzentos padre-nossos, duzentas ave-marias."
+  },
+  "dúzia#dozen": {
+    "key": "dúzia#dozen",
+    "kind": "word",
+    "lemma": "dúzia",
+    "gloss": "dozen",
+    "info": "Uma dúzia de ovos = a dozen eggs. Meia dúzia = half a dozen, a handful."
   }
 }

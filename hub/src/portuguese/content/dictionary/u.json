@@ -1,16 +1,165 @@
 {
-  "um#a": {"key":"um#a","kind":"common","lemma":"um","gloss":"a · one (m.)"},
-  "uma#a": {"key":"uma#a","kind":"common","lemma":"uma","gloss":"a · one (f.)"},
-  "umas#some": {"key":"umas#some","kind":"common","lemma":"um (f. pl.)","gloss":"some"},
-  "uso#i-use": {
-    "key": "uso#i-use",
+  "ultimamente#lately": {
+    "key": "ultimamente#lately",
+    "kind": "word",
+    "lemma": "ultimamente",
+    "gloss": "lately · recently",
+    "info": "From último (last) + -mente. Very common: ultimamente ando cansado = I've been tired lately."
+  },
+  "último#last": {
+    "key": "último#last",
+    "kind": "word",
+    "lemma": "último",
+    "gloss": "last · latest",
+    "info": "Dos últimos que… = one of the last who… A última vez = the last time."
+  },
+  "um-ou-outro#phrase": {
+    "key": "um-ou-outro#phrase",
+    "kind": "phrase",
+    "lemma": "um ou outro",
+    "gloss": "one or two · the odd one",
+    "info": "A few, one here and there: um ou outro erro = the odd mistake."
+  },
+  "um-para-o-outro#phrase": {
+    "key": "um-para-o-outro#phrase",
+    "kind": "phrase",
+    "lemma": "um para o outro",
+    "gloss": "at each other · to each other",
+    "info": "Each other, for two people: olhar um para o outro = to look at each other. With two women: uma para a outra. Feitos um para o outro = made for each other."
+  },
+  "um-tanto#phrase": {
+    "key": "um-tanto#phrase",
+    "kind": "phrase",
+    "lemma": "um tanto",
+    "gloss": "somewhat · rather",
+    "info": "Um tanto remoto = rather remote. Today 'meio' is more usual: meio longe."
+  },
+  "um#a": {
+    "key": "um#a",
+    "kind": "common",
+    "lemma": "um",
+    "gloss": "a · one (m.)"
+  },
+  "uma-noite-destas#phrase": {
+    "key": "uma-noite-destas#phrase",
+    "kind": "phrase",
+    "lemma": "uma noite destas",
+    "gloss": "the other night · one night recently",
+    "info": "Destas = of these (days): a recent night.",
+    "note": "Still said: 'um dia desses' = the other day."
+  },
+  "uma-ou-outra-vez#phrase": {
+    "key": "uma-ou-outra-vez#phrase",
+    "kind": "phrase",
+    "lemma": "uma ou outra vez",
+    "gloss": "now and then · once in a while",
+    "info": "Lit. 'one or another time': now and then. Today also: de vez em quando, uma vez ou outra."
+  },
+  "uma-vez-que#phrase": {
+    "key": "uma-vez-que#phrase",
+    "kind": "phrase",
+    "lemma": "uma vez que",
+    "gloss": "since · seeing that",
+    "info": "Uma vez que = since, given that. Still common in writing: uma vez que você chegou, podemos começar."
+  },
+  "uma#a": {
+    "key": "uma#a",
+    "kind": "common",
+    "lemma": "uma",
+    "gloss": "a · one (f.)"
+  },
+  "umas#some": {
+    "key": "umas#some",
+    "kind": "common",
+    "lemma": "um (f. pl.)",
+    "gloss": "some"
+  },
+  "unicamente#only": {
+    "key": "unicamente#only",
+    "kind": "word",
+    "lemma": "unicamente",
+    "gloss": "only · solely",
+    "info": "From único (only, sole) + -mente (= -ly). At the start of a sentence it adds a limit: 'only, she did one thing…'. In speech: só, apenas."
+  },
+  "unido#close-together": {
+    "key": "unido#close-together",
+    "kind": "word",
+    "lemma": "unido",
+    "gloss": "close together · united",
+    "info": "Unido = joined, close. Unidinhos = unidos + -inho: snugly close, inseparable. A família é muito unida = the family is very close."
+  },
+  "unir#join": {
+    "key": "unir#join",
+    "kind": "verb",
+    "lemma": "unir",
+    "gloss": "to join · to unite",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Unir = to join together, unite: a música nos une. Unir-se = to join forces, come together.",
+      "ex": [
+        ["A tragédia uniu a família.","The tragedy brought the family together."],
+        ["Vamos unir forças.","Let's join forces."]
+      ]
+    }
+  },
+  "uns-pelos-outros#phrase": {
+    "key": "uns-pelos-outros#phrase",
+    "kind": "phrase",
+    "lemma": "uns pelos outros",
+    "gloss": "into one another",
+    "info": "Uns… outros = one another, each other. Meter-se uns pelos outros = to plunge into one another. Compare 'uns aos outros' = to each other."
+  },
+  "uns#some": {
+    "key": "uns#some",
+    "kind": "common",
+    "lemma": "uns",
+    "gloss": "some · about",
+    "info": "Before a number, uns / umas = about: uns quinze dias = about a fortnight."
+  },
+  "usar#be-used-to": {
+    "key": "usar#be-used-to",
     "kind": "verb",
     "lemma": "usar",
-    "gloss": "I use",
+    "gloss": "(usar + infinitive) to be in the habit of",
     "verb": {
-      "form": "presente · eu",
-      "use": "Usar = to use, to wear: uso óculos (I wear glasses).",
-      "ex": [["Uso óculos.","I wear glasses."],["Você usa o metrô?","Do you take the metro?"]]
+      "form": "Regular -ar verb.",
+      "use": "In 1899 usar + infinitive = to be in the habit of doing: usava repeti-la = she used to sing it. Today usar means to use or to wear; for habits Brazilians say costumar.",
+      "ex": [
+        ["Ela costumava cantar essa música.","She used to sing that song."],
+        ["Eu costumo acordar cedo.","I usually wake up early."]
+      ]
+    },
+    "note": "Today: 'costumar' + infinitive.",
+    "modern": {
+      "line": "…costumava cantar ela nas nossas brincadeiras de criança.",
+      "how": "Costumar + infinitive = to usually do, to be in the habit of: costumo correr de manhã. In the imperfeito it is 'used to': costumava ir = used to go. The imperfeito alone also says 'used to': ela cantava essa música.",
+      "ex": [
+        ["Costumo almoçar ao meio-dia.","I usually have lunch at noon."],
+        ["A gente costumava brincar na rua.","We used to play in the street."],
+        ["Ela cantava essa música sempre.","She always used to sing that song."]
+      ],
+      "left": "The old sense lives in the nouns uso and usança (custom) and in 'como é de uso' (as is customary), in formal writing. Usos e costumes = customs and practices."
     }
+  },
+  "usar#use": {
+    "key": "usar#use",
+    "kind": "verb",
+    "lemma": "usar",
+    "gloss": "to use · to wear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Usar = to use, to wear: uso óculos (I wear glasses).",
+      "ex": [
+        ["Uso óculos.","I wear glasses."],
+        ["Você usa o metrô?","Do you take the metro?"]
+      ]
+    }
+  },
+  "utilidade#use": {
+    "key": "utilidade#use",
+    "kind": "word",
+    "lemma": "utilidade",
+    "gloss": "use · usefulness · purpose",
+    "info": "Usefulness, use: por utilidade astronômica = for some astronomical purpose. Probably a joke on 'desapropriação por utilidade pública' (compulsory purchase for public use), the legal formula used to pull down buildings in Rio: here the 'theatre' (the Earth) is pulled down for astronomy."
   }
 }

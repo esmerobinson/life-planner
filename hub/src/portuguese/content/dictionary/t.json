@@ -1,34 +1,256 @@
 {
-  "tão#so": {"key":"tão#so","kind":"common","lemma":"tão","gloss":"so"},
-  "também#also": {"key":"também#also","kind":"common","lemma":"também","gloss":"also · too"},
-  "três#three": {"key":"três#three","kind":"common","lemma":"três","gloss":"three"},
-  "tais#such": {"key":"tais#such","kind":"common","lemma":"tal (pl.)","gloss":"such"},
-  "tecto#ceiling": {
-    "key": "tecto#ceiling",
-    "kind": "word",
-    "lemma": "teto",
-    "gloss": "ceiling",
-    "note": "Old spelling. Silent letters like this c were dropped from Brazilian spelling in 1943: today 'teto'."
-  },
-  "tomam#hold": {
-    "key": "tomam#hold",
+  "tachar#brand": {
+    "key": "tachar#brand",
     "kind": "verb",
-    "lemma": "tomar",
-    "gloss": "(they) hold · take",
+    "lemma": "tachar",
+    "gloss": "to brand (as) · to label",
     "verb": {
-      "form": "presente · eles. Here the birds hold the garlands in their beaks.",
-      "use": "Tomar = to take, hold, drink. Very common: tomar café, tomar banho (shower), tomar cuidado (be careful).",
-      "ex": [["Vou tomar um café.","I'm going to have a coffee."],["Toma cuidado!","Be careful!"]]
+      "form": "Regular -ar verb.",
+      "use": "Tachar alguém de = to brand or label someone as: foi tachado de louco. Careful: taxar (with x) = to tax. In speech: chamar de, rotular.",
+      "ex": [
+        ["Foi tachado de mentiroso.","He was branded a liar."],
+        ["Chamaram ele de louco.","They called him crazy (everyday)."]
+      ]
     }
   },
-  "tempo#time": {"key":"tempo#time","kind":"word","lemma":"tempo","gloss":"time · era"},
-  "tenho#i-have": {
-    "key": "tenho#i-have",
+  "tal-ou-qual#phrase": {
+    "key": "tal-ou-qual#phrase",
+    "kind": "phrase",
+    "lemma": "tal ou qual (tais ou quais)",
+    "gloss": "the odd · a certain · this or that",
+    "info": "Some, the odd, one or other: tais ou quais lacunas = the odd gap here and there. Literary; in speech: um ou outro."
+  },
+  "tal-qual#phrase": {
+    "key": "tal-qual#phrase",
+    "kind": "phrase",
+    "lemma": "tal qual (tais quais)",
+    "gloss": "just as · exactly as",
+    "info": "Tal qual = exactly as, just like; plural tais quais: tais quais na outra casa = just as (they were) in the other house. Speech: igualzinho, do mesmo jeito que."
+  },
+  "tal#such": {
+    "key": "tal#such",
+    "kind": "common",
+    "lemma": "tal",
+    "gloss": "such"
+  },
+  "talvez#perhaps": {
+    "key": "talvez#perhaps",
+    "kind": "common",
+    "lemma": "talvez",
+    "gloss": "perhaps · maybe",
+    "info": "Talvez + Imperfeito / Presente do subjuntivo: talvez ele venha = maybe he'll come."
+  },
+  "tamanhão#great-big": {
+    "key": "tamanhão#great-big",
+    "kind": "word",
+    "lemma": "tamanhão",
+    "gloss": "great big one · big lump (of a boy)",
+    "info": "Tamanho (size) + -ão (big): a great big one. Um tamanhão destes = a great big lad like this. Brazilian speech today: um marmanjo desses."
+  },
+  "tamanho#size": {
+    "key": "tamanho#size",
+    "kind": "word",
+    "lemma": "tamanho",
+    "gloss": "size",
+    "info": "Size. Que tamanho você veste? = what size do you wear?"
+  },
+  "tamanho#such-great": {
+    "key": "tamanho#such-great",
+    "kind": "word",
+    "lemma": "tamanho",
+    "gloss": "such (a great) · so big",
+    "info": "Before a noun, tamanho / tamanha = so great, such a: tamanha explosão = such an outburst. A bit literary; speech: uma explosão dessas, tão grande."
+  },
+  "também#also": {
+    "key": "também#also",
+    "kind": "common",
+    "lemma": "também",
+    "gloss": "also · too"
+  },
+  "tanto-mais#phrase": {
+    "key": "tanto-mais#phrase",
+    "kind": "phrase",
+    "lemma": "tanto mais",
+    "gloss": "all the more",
+    "info": "Tanto mais… quanto (que)… = all the more… because…: tanto mais de espantar quanto que… = all the more surprising since… Literary; in speech: 'ainda mais porque…'."
+  },
+  "tanto#so-much": {
+    "key": "tanto#so-much",
+    "kind": "common",
+    "lemma": "tanto",
+    "gloss": "so much · that much",
+    "info": "Tanto bastou = that much was enough. Tanto… como… = both… and… Nem tanto = not even that much."
+  },
+  "tão-depressa#phrase": {
+    "key": "tão-depressa#phrase",
+    "kind": "phrase",
+    "lemma": "tão depressa",
+    "gloss": "as soon as · no sooner (had…)",
+    "info": "Tão depressa + a past verb, then the main clause = as soon as: tão depressa vi…, deixei… = as soon as I saw…, I left. On its own, tão depressa = so fast: não corra tão depressa (don't run so fast).",
+    "note": "As a link word this is literary. Today: 'assim que' or 'logo que'.",
+    "modern": {
+      "line": "Assim que vi o agregado sumir no corredor, saí do esconderijo…",
+      "how": "Assim que / logo que + verb = as soon as. With a past verb it is a plain fact (assim que cheguei = as soon as I arrived); for the future it takes the future subjunctive (assim que você chegar = as soon as you arrive).",
+      "ex": [
+        ["Assim que cheguei, ele saiu.","As soon as I arrived, he left."],
+        ["Me liga assim que puder.","Call me as soon as you can."],
+        ["Logo que acordei, vi a mensagem.","As soon as I woke up, I saw the message."]
+      ],
+      "left": "Tão depressa keeps its plain meaning, 'so fast', in everyday speech: por que você fala tão depressa? (why do you talk so fast?). As 'as soon as' it is found only in older literary prose."
+    }
+  },
+  "tão#so": {
+    "key": "tão#so",
+    "kind": "common",
+    "lemma": "tão",
+    "gloss": "so"
+  },
+  "taramela#latch": {
+    "key": "taramela#latch",
+    "kind": "word",
+    "lemma": "taramela",
+    "gloss": "wooden latch",
+    "info": "A small piece of wood that turns on a nail to keep a door or gate shut."
+  },
+  "tarde#afternoon": {
+    "key": "tarde#afternoon",
+    "kind": "word",
+    "lemma": "tarde",
+    "gloss": "afternoon · late",
+    "info": "A tarde = the afternoon. As an adverb, tarde = late: cheguei tarde."
+  },
+  "tartaruga#tortoise": {
+    "key": "tartaruga#tortoise",
+    "kind": "name",
+    "lemma": "Tartaruga",
+    "gloss": "the Tortoise (a nickname)",
+    "info": "José Dias's mocking nickname for Pádua. Tartaruga = tortoise, turtle."
+  },
+  "tartaruga#tortoiseshell": {
+    "key": "tartaruga#tortoiseshell",
+    "kind": "word",
+    "lemma": "tartaruga",
+    "gloss": "tortoiseshell · turtle",
+    "info": "The animal (turtle, tortoise) or the hard shell used for combs and frames: pente de tartaruga = tortoiseshell comb."
+  },
+  "te#you": {
+    "key": "te#you",
+    "kind": "common",
+    "lemma": "te",
+    "gloss": "you · to you (tu)",
+    "info": "The object pronoun of tu: te vejo = I see you; te dou = I give you. In Brazilian speech te is used with você too: te amo, te ligo amanhã."
+  },
+  "teatro#theatre": {
+    "key": "teatro#theatre",
+    "kind": "word",
+    "lemma": "teatro",
+    "gloss": "theatre"
+  },
+  "teimar#insist": {
+    "key": "teimar#insist",
+    "kind": "verb",
+    "lemma": "teimar",
+    "gloss": "to insist · to persist stubbornly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Teimar em + infinitive = to insist on doing, stubbornly: teima em não usar casaco. Teimoso = stubborn; teimosia = stubbornness.",
+      "ex": [
+        ["Ele teima em dizer que tem razão.","He insists he's right."],
+        ["Não teima comigo!","Don't argue with me!"]
+      ]
+    }
+  },
+  "temente#fearing": {
+    "key": "temente#fearing",
+    "kind": "word",
+    "lemma": "temente",
+    "gloss": "fearing",
+    "info": "From temer (to fear). Almost only in 'temente a Deus' = God-fearing, still used of a pious person."
+  },
+  "temer#fear": {
+    "key": "temer#fear",
+    "kind": "verb",
+    "lemma": "temer",
+    "gloss": "to fear · to be afraid (of)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Temer = to fear; temer que + subjunctive = to be afraid that. Formal; in speech: ter medo (de), ter medo que.",
+      "ex": [
+        ["Temo que seja tarde.","I fear it's too late. (formal)"],
+        ["Tenho medo de altura.","I'm afraid of heights. (everyday)"]
+      ]
+    }
+  },
+  "tempo#time": {
+    "key": "tempo#time",
+    "kind": "word",
+    "lemma": "tempo",
+    "gloss": "time · era"
+  },
+  "tenor#tenor": {
+    "key": "tenor#tenor",
+    "kind": "word",
+    "lemma": "tenor",
+    "gloss": "tenor",
+    "info": "The high male singing voice, or a singer with that voice."
+  },
+  "tentar#try": {
+    "key": "tentar#try",
+    "kind": "verb",
+    "lemma": "tentar",
+    "gloss": "to try · (also) to tempt",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tentar = to try: tentar + infinitive (tentei dormir = I tried to sleep). Also 'to tempt': não me tente! Tentativa = an attempt.",
+      "ex": [
+        ["Tenta de novo!","Try again!"],
+        ["Tentei te ligar.","I tried to call you."]
+      ]
+    }
+  },
+  "teoria#theory": {
+    "key": "teoria#theory",
+    "kind": "word",
+    "lemma": "teoria",
+    "gloss": "theory",
+    "info": "Em teoria = in theory."
+  },
+  "ter-que#have-to": {
+    "key": "ter-que#have-to",
+    "kind": "common",
+    "lemma": "ter que / ter de",
+    "gloss": "to have to",
+    "info": "Ter que / ter de + infinitive = to have to: tenho que ir. 'Ter muito que lutar' = to have a lot of fighting to do. Brazilians mostly say 'ter que'."
+  },
+  "ter-razão#phrase": {
+    "key": "ter-razão#phrase",
+    "kind": "phrase",
+    "lemma": "ter razão",
+    "gloss": "to be right",
+    "info": "Você tem razão = you're right. Not 'to have a reason'. Still everyday."
+  },
+  "ter#consider": {
+    "key": "ter#consider",
+    "kind": "verb",
+    "lemma": "ter (ter por)",
+    "gloss": "(ter por) to consider · to take (someone) for",
+    "note": "Literary. Today: 'achar', 'considerar'.",
+    "verb": {
+      "form": "Irregular: tenho, tem, temos, têm; subjunctive tenha, tenhas.",
+      "use": "Ter por / ter como = to consider, regard as: tinha-o por louco = she thought him mad. Literary; in speech: achar (ela me acha maluco), considerar.",
+      "ex": [
+        ["Todos o tinham por honesto.","Everyone took him for an honest man. (literary)"],
+        ["Ela me acha meio maluco.","She thinks I'm a bit crazy. (everyday)"]
+      ]
+    }
+  },
+  "ter#have": {
+    "key": "ter#have",
     "kind": "verb",
     "lemma": "ter",
-    "gloss": "I have",
+    "gloss": "to have",
     "verb": {
-      "form": "presente · eu",
+      "form": "Irregular: tenho, tem, temos, têm; past tive, teve.",
       "use": "Ter is irregular: tenho, tem, temos, têm; past tive, teve; future subjunctive tiver. 'Tem' also means 'there is' in Brazilian speech: tem um bar ali.",
       "ex": [
         ["Tenho dois irmãos.","I have two brothers."],
@@ -36,5 +258,525 @@
         ["Se tiver tempo, eu vou.","If I have time, I'll go (tiver: future subjunctive)."]
       ]
     }
+  },
+  "ter#hold-back": {
+    "key": "ter#hold-back",
+    "kind": "verb",
+    "lemma": "ter (ter-se)",
+    "gloss": "(ter-se) to hold back · to restrain yourself",
+    "note": "Literary. Today: 'não me aguentei' or 'não me segurei'.",
+    "verb": {
+      "form": "Irregular: tenho, tem, temos, têm; past tive, teve; pude ter.",
+      "use": "Ter-se = to hold yourself back, to keep still: não me pude ter = I couldn't hold back. Literary; in speech: não me aguentei, não me segurei, não resisti.",
+      "ex": [
+        ["Não me pude ter e ri.","I couldn't hold back and laughed. (literary)"],
+        ["Não me aguentei e ri.","I couldn't help laughing. (everyday)"]
+      ]
+    }
+  },
+  "terapêutica#treatment": {
+    "key": "terapêutica#treatment",
+    "kind": "word",
+    "lemma": "terapêutica",
+    "gloss": "treatment · therapy",
+    "info": "Medical treatment. Today more often 'tratamento' or 'terapia'."
+  },
+  "terceto#trio": {
+    "key": "terceto#trio",
+    "kind": "word",
+    "lemma": "terceto",
+    "gloss": "trio · tercet",
+    "info": "In music a trio (three singers); in poetry a three-line stanza. The terceto do Éden = probably Adam, Eve and the serpent."
+  },
+  "termo#term": {
+    "key": "termo#term",
+    "kind": "word",
+    "lemma": "termo",
+    "gloss": "term · word · (pl.) wording",
+    "info": "A word or expression; nos termos propostos = in the wording suggested. Also an end (pôr termo a = to put an end to) and a deadline."
+  },
+  "terno#tender": {
+    "key": "terno#tender",
+    "kind": "word",
+    "lemma": "terno",
+    "gloss": "tender · gentle",
+    "info": "Tender, loving: um olhar terno. Superlative terníssimo = most tender. In Brazil, as a noun, terno is also a man's suit (terno e gravata)."
+  },
+  "ternura#tenderness": {
+    "key": "ternura#tenderness",
+    "kind": "word",
+    "lemma": "ternura",
+    "gloss": "tenderness",
+    "info": "From terno (tender). Com ternura = tenderly."
+  },
+  "terra-santa#phrase": {
+    "key": "terra-santa#phrase",
+    "kind": "phrase",
+    "lemma": "Terra Santa",
+    "gloss": "the Holy Land",
+    "info": "Palestine, the land of the Bible, a place of pilgrimage."
+  },
+  "terra#ground": {
+    "key": "terra#ground",
+    "kind": "word",
+    "lemma": "terra",
+    "gloss": "ground · earth · land",
+    "info": "The ground, earth, soil, land; also the Earth, and your homeland (minha terra = where I come from)."
+  },
+  "terror#terror": {
+    "key": "terror#terror",
+    "kind": "word",
+    "lemma": "terror",
+    "gloss": "terror · dread",
+    "info": "Great fear. Filme de terror = horror film."
+  },
+  "testamento#will": {
+    "key": "testamento#will",
+    "kind": "word",
+    "lemma": "testamento",
+    "gloss": "will (testament)"
+  },
+  "testemunha#witness": {
+    "key": "testemunha#witness",
+    "kind": "word",
+    "lemma": "testemunha",
+    "gloss": "witness",
+    "info": "A person who sees something or confirms it. Always feminine (a testemunha), even for a man."
+  },
+  "teto#ceiling": {
+    "key": "teto#ceiling",
+    "kind": "word",
+    "lemma": "teto",
+    "gloss": "ceiling",
+    "note": "Old spelling. Silent letters like this c were dropped from Brazilian spelling in 1943: today 'teto'."
+  },
+  "texto#text": {
+    "key": "texto#text",
+    "kind": "word",
+    "lemma": "texto",
+    "gloss": "text",
+    "info": "A text; a piece of writing. Today also a long message: mandou um textão."
+  },
+  "tijolo#brick": {
+    "key": "tijolo#brick",
+    "kind": "word",
+    "lemma": "tijolo",
+    "gloss": "brick · brick tile",
+    "info": "A brick. In old Rio houses, verandas were often floored with brick tiles."
+  },
+  "tinta#dye": {
+    "key": "tinta#dye",
+    "kind": "word",
+    "lemma": "tinta",
+    "gloss": "dye · paint · ink",
+    "info": "Tinta = paint, ink, hair dye. Tinta de cabelo = hair dye."
+  },
+  "tio#uncle": {
+    "key": "tio#uncle",
+    "kind": "word",
+    "lemma": "tio",
+    "gloss": "uncle",
+    "info": "Tio Cosme = Uncle Cosme. Children in Brazil also call any adult friend of the family 'tio' or 'tia'."
+  },
+  "tirar#take-out": {
+    "key": "tirar#take-out",
+    "kind": "verb",
+    "lemma": "tirar",
+    "gloss": "to take out · to take off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tirar = to take out, take off, remove: tirar do bolso (take out of your pocket), tirar o casaco (take off your coat), tirar uma foto (take a photo), tirar férias (take a holiday).",
+      "ex": [
+        ["Tira o sapato.","Take your shoes off."],
+        ["Posso tirar uma foto?","Can I take a photo?"]
+      ]
+    }
+  },
+  "título#title": {
+    "key": "título#title",
+    "kind": "word",
+    "lemma": "título",
+    "gloss": "title"
+  },
+  "toada#tune": {
+    "key": "toada#tune",
+    "kind": "word",
+    "lemma": "toada",
+    "gloss": "tune · melody",
+    "info": "A tune, a simple melody; in Brazil also a kind of country song. Na mesma toada = in the same way, at the same pace."
+  },
+  "todo-o-mundo#phrase": {
+    "key": "todo-o-mundo#phrase",
+    "kind": "phrase",
+    "lemma": "todo o mundo",
+    "gloss": "the whole world · everybody",
+    "info": "Here: the whole world. Brazilians say 'todo mundo' (without o) for 'everybody'."
+  },
+  "todo#all": {
+    "key": "todo#all",
+    "kind": "common",
+    "lemma": "todo / toda",
+    "gloss": "all · every · the whole",
+    "info": "Todos os amigos = all the friends. Toda a cara = the whole face. Todo dia = every day."
+  },
+  "toga#gown": {
+    "key": "toga#gown",
+    "kind": "word",
+    "lemma": "toga",
+    "gloss": "gown (of a lawyer or judge) · toga",
+    "info": "The black gown worn by lawyers and judges in court, or a Roman toga."
+  },
+  "tolerar#tolerate": {
+    "key": "tolerar#tolerate",
+    "kind": "verb",
+    "lemma": "tolerar",
+    "gloss": "to tolerate · to put up with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To put up with, bear. In speech often aguentar or suportar: não aguento mais.",
+      "ex": [
+        ["Não tolero mentira.","I can't stand lies."],
+        ["Ela não tolera lactose.","She's lactose intolerant."]
+      ]
+    }
+  },
+  "tom#tone": {
+    "key": "tom#tone",
+    "kind": "word",
+    "lemma": "tom",
+    "gloss": "tone",
+    "info": "Tone of voice, a musical key, a shade of colour. Plural tons. Em tom de brincadeira = jokingly."
+  },
+  "tomar#hold": {
+    "key": "tomar#hold",
+    "kind": "verb",
+    "lemma": "tomar",
+    "gloss": "to hold · to take",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tomar = to take, hold, drink. Very common: tomar café, tomar banho (shower), tomar cuidado (be careful).",
+      "ex": [
+        ["Vou tomar um café.","I'm going to have a coffee."],
+        ["Toma cuidado!","Be careful!"]
+      ]
+    }
+  },
+  "tomar#take-on": {
+    "key": "tomar#take-on",
+    "kind": "verb",
+    "lemma": "tomar",
+    "gloss": "to take (on) · to adopt",
+    "verb": {
+      "form": "Regular -ar verb; mais-que-perfeito tomara.",
+      "use": "Tomar = to take: tomar um título (take a title), tomar uma decisão (make a decision), tomar posse (take office). Tomara (had taken) is also the root of the wish word 'tomara que'.",
+      "ex": [
+        ["Ela tomou uma decisão.","She made a decision."],
+        ["Tomou o título de doutor.","He took the title of doctor."]
+      ]
+    }
+  },
+  "tomara#if-only": {
+    "key": "tomara#if-only",
+    "kind": "word",
+    "lemma": "tomara",
+    "gloss": "if only · I hope",
+    "info": "The -ra (mais-que-perfeito) form of tomar, frozen as a wish word. 'Tomara ele que…' = he'd love it if…, he'd be only too glad if…",
+    "note": "Very much alive: 'Tomara que…' + subjunctive = I hope that… Tomara que chova! = I hope it rains!",
+    "modern": {
+      "line": "…ele bem que queria que as coisas acontecessem de um jeito que…",
+      "how": "Tomara que + present subjunctive = I hope that: tomara que dê certo. Bem que queria / adoraria que… = would love it if…",
+      "ex": [
+        ["Tomara que dê certo!","I hope it works out!"],
+        ["Tomara que não chova amanhã.","I hope it doesn't rain tomorrow."],
+        ["Ele bem que queria que ela ficasse.","He'd have loved her to stay."]
+      ],
+      "left": "'Tomara!' alone is an everyday reply: 'Você vai passar na prova.' 'Tomara!' (= I hope so!). 'Tomara ele que' with a named person is the old pattern."
+    }
+  },
+  "tonto#dizzy": {
+    "key": "tonto#dizzy",
+    "kind": "word",
+    "lemma": "tonto",
+    "gloss": "dizzy · giddy · (also) silly",
+    "info": "Dizzy, light-headed: fiquei tonto = I felt dizzy. Also 'silly, foolish': deixa de ser tonto!"
+  },
+  "tornar-a-si#phrase": {
+    "key": "tornar-a-si#phrase",
+    "kind": "phrase",
+    "lemma": "tornar a si",
+    "gloss": "to come to (oneself) · to come round",
+    "info": "To recover consciousness or composure.",
+    "note": "Today: 'voltar a si'."
+  },
+  "tornar-a#again": {
+    "key": "tornar-a#again",
+    "kind": "common",
+    "lemma": "tornar a + infinitive",
+    "gloss": "(to do) again",
+    "info": "The 'a' of tornar a + infinitive: to do something again: tornou a sair = he went out again. Literary; in speech: voltar a (voltou a sair) or 'de novo'.",
+    "note": "Today: 'voltar a' or 'de novo'."
+  },
+  "tornar#return": {
+    "key": "tornar#return",
+    "kind": "verb",
+    "lemma": "tornar (tornar a)",
+    "gloss": "to go back · to return",
+    "note": "Today: 'voltar'. Tornar now means 'to make, turn into' (tornar-se = to become).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899, tornar a + a place or time = to go back to it: tornar àquela tarde. Today Brazilians say voltar. Tornar is alive in other uses: tornar-se = to become (ela se tornou médica); tornar fácil = to make easy.",
+      "ex": [
+        ["Ela se tornou médica.","She became a doctor."],
+        ["Isso torna tudo mais fácil.","That makes everything easier."]
+      ]
+    },
+    "modern": {
+      "line": "Mas é hora de voltar àquela tarde de novembro…",
+      "how": "Voltar a + a place or time = to go back to: voltar à infância. Voltar a + infinitive = to do again: voltei a estudar (I went back to studying). Tornar-se = to become.",
+      "ex": [
+        ["Vamos voltar ao assunto.","Let's get back to the subject."],
+        ["Voltei a correr.","I've started running again."],
+        ["Ele se tornou famoso.","He became famous."]
+      ],
+      "left": "'Tornar a + infinitive' = to do again survives in careful writing: tornou a perguntar (he asked again). 'Torna-viagem' is an old word for someone back from a voyage."
+    }
+  },
+  "touca#cap": {
+    "key": "touca#cap",
+    "kind": "word",
+    "lemma": "touca",
+    "gloss": "cap (a woman's indoor cap) · bonnet",
+    "info": "A close-fitting cap. Today: a woollen hat (touca de lã), a swimming cap, a shower cap."
+  },
+  "trabalhar#work": {
+    "key": "trabalhar#work",
+    "kind": "verb",
+    "lemma": "trabalhar",
+    "gloss": "to work",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Trabalhar = to work. Trabalhar em / com = to work in, with: trabalho com marketing. Trabalhar no crime (1899, of a lawyer) = to work in criminal law.",
+      "ex": [
+        ["Trabalho num banco.","I work in a bank."],
+        ["Ela trabalha com design.","She works in design."]
+      ]
+    }
+  },
+  "trabalho#work": {
+    "key": "trabalho#work",
+    "kind": "word",
+    "lemma": "trabalho",
+    "gloss": "work · job · task",
+    "info": "Work, a job. Trabalhos = pieces of work, tasks. Dar trabalho = to be a lot of work."
+  },
+  "traduzir#translate": {
+    "key": "traduzir#translate",
+    "kind": "verb",
+    "lemma": "traduzir",
+    "gloss": "to translate",
+    "verb": {
+      "form": "Irregular in the 3rd person: traduzo, traduz, traduzimos, traduzem; past traduzi, traduziu.",
+      "use": "Traduzir = to translate. Traduzido em vulgar = translated into plain speech. Tradução = translation.",
+      "ex": [
+        ["Pode traduzir isso pra mim?","Can you translate this for me?"],
+        ["O livro foi traduzido para o inglês.","The book was translated into English."]
+      ]
+    }
+  },
+  "trágico#tragic": {
+    "key": "trágico#tragic",
+    "kind": "word",
+    "lemma": "trágico",
+    "gloss": "tragic",
+    "info": "Tragic; also a tragic actor or writer."
+  },
+  "tramar#plot": {
+    "key": "tramar#plot",
+    "kind": "verb",
+    "lemma": "tramar",
+    "gloss": "to plot · to scheme",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To plot something secretly. O que você está tramando? = what are you up to?",
+      "ex": [
+        ["O que vocês estão tramando?","What are you two up to?"],
+        ["Tramaram um golpe.","They plotted a coup."]
+      ]
+    }
+  },
+  "trança#plait": {
+    "key": "trança#plait",
+    "kind": "word",
+    "lemma": "trança",
+    "gloss": "plait · braid",
+    "info": "A plait of hair. Fazer trança = to plait your hair."
+  },
+  "tranquilo#peaceful": {
+    "key": "tranquilo#peaceful",
+    "kind": "word",
+    "lemma": "tranquilo",
+    "gloss": "peaceful · calm · undisturbed",
+    "info": "Written 'tranqüilo' in the book (with the old ü). Calm, untroubled. In speech 'Tranquilo!' = no problem!, and 'tá tranquilo' = it's all fine.",
+    "note": "Spelled 'tranquilo' since 2009, without the ü."
+  },
+  "transcrever#transcribe": {
+    "key": "transcrever#transcribe",
+    "kind": "verb",
+    "lemma": "transcrever",
+    "gloss": "to transcribe · to copy out",
+    "verb": {
+      "form": "Like escrever; participle transcrito.",
+      "use": "To copy out, write down exactly.",
+      "ex": [
+        ["Ela transcreveu a entrevista.","She transcribed the interview."],
+        ["Transcrevi o poema à mão.","I copied the poem out by hand."]
+      ]
+    }
+  },
+  "tratar#see-to": {
+    "key": "tratar#see-to",
+    "kind": "verb",
+    "lemma": "tratar (tratar de)",
+    "gloss": "to see about · to deal with · to treat",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Tratar de + infinitive = to see about doing, to set about: vou tratar de metê-lo no seminário = I'll see about putting him in the seminary. Tratar alguém bem = to treat someone well. Trata-se de = it's about.",
+      "ex": [
+        ["Vou tratar disso amanhã.","I'll deal with that tomorrow."],
+        ["Trate de chegar cedo!","Make sure you get here early!"]
+      ]
+    }
+  },
+  "travessura#prank": {
+    "key": "travessura#prank",
+    "kind": "word",
+    "lemma": "travessura",
+    "gloss": "prank · mischief",
+    "info": "Naughty fun, what a travesso (mischievous) child does. Companheiros de travessuras = partners in mischief."
+  },
+  "trazer#bring": {
+    "key": "trazer#bring",
+    "kind": "verb",
+    "lemma": "trazer",
+    "gloss": "to bring · to carry · to keep (in a state)",
+    "verb": {
+      "form": "Irregular: trago, traz, trazemos, trazem; past trouxe; future trarei; subjunctive traga, trouxesse.",
+      "use": "Trazer = to bring (towards the speaker) or to carry: traz um café! (bring a coffee!). It can also mean to bring about (a chuva trouxe frio) or to keep something in a state: trazer a casa limpa. Levar is the opposite: to take away.",
+      "ex": [
+        ["Traz o guarda-chuva!","Bring the umbrella!"],
+        ["A notícia trouxe alegria.","The news brought joy."],
+        ["Ela traz as unhas sempre feitas.","She always keeps her nails done."]
+      ]
+    }
+  },
+  "trazer#wear": {
+    "key": "trazer#wear",
+    "kind": "verb",
+    "lemma": "trazer",
+    "gloss": "to wear · to bring · to carry",
+    "verb": {
+      "form": "Irregular: trago, traz, trazemos, trazem; past trouxe; future trarei.",
+      "use": "Trazer = to bring: traz um vinho! (bring some wine!). In 1899 it also meant to wear, have on: trazia as calças curtas = he wore his trousers short. Today for clothes: usar, vestir.",
+      "ex": [
+        ["Traz uma sobremesa!","Bring a dessert!"],
+        ["Ela trazia um vestido azul.","She was wearing a blue dress (literary)."],
+        ["Ele usa calça curta.","He wears his trousers short (today)."]
+      ]
+    }
+  },
+  "trecho#stretch": {
+    "key": "trecho#stretch",
+    "kind": "word",
+    "lemma": "trecho",
+    "gloss": "stretch · passage · bit",
+    "info": "A stretch of road or street, or a passage of music or text: um trecho do livro."
+  },
+  "trechozinho#little-patch": {
+    "key": "trechozinho#little-patch",
+    "kind": "word",
+    "lemma": "trechozinho",
+    "gloss": "little patch · little stretch",
+    "info": "Trecho (a stretch, a passage) + -zinho (small): a small stretch, here of beard."
+  },
+  "trem#train": {
+    "key": "trem#train",
+    "kind": "word",
+    "lemma": "trem",
+    "gloss": "train",
+    "info": "In Minas Gerais 'trem' is also slang for 'thing': que trem é esse? = what's this thing?"
+  },
+  "tremer#tremble": {
+    "key": "tremer#tremble",
+    "kind": "verb",
+    "lemma": "tremer",
+    "gloss": "to tremble · to shake",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Tremer = to shake, tremble. Tremer de frio / de medo = to shake with cold / fear.",
+      "ex": [
+        ["Minhas mãos tremem.","My hands are shaking."],
+        ["Ela tremia de frio.","She was shivering with cold."]
+      ]
+    }
+  },
+  "trêmulo#trembling": {
+    "key": "trêmulo#trembling",
+    "kind": "word",
+    "lemma": "trêmulo",
+    "gloss": "trembling · shaky",
+    "info": "Shaking. From tremer (to tremble)."
+  },
+  "três#three": {
+    "key": "três#three",
+    "kind": "common",
+    "lemma": "três",
+    "gloss": "three"
+  },
+  "triângulo#triangle": {
+    "key": "triângulo#triangle",
+    "kind": "word",
+    "lemma": "triângulo",
+    "gloss": "triangle"
+  },
+  "trinta#thirty": {
+    "key": "trinta#thirty",
+    "kind": "common",
+    "lemma": "trinta",
+    "gloss": "thirty",
+    "info": "Trinta e um = thirty-one: the 'e' (and) joins tens and units."
+  },
+  "trio#trio": {
+    "key": "trio#trio",
+    "kind": "word",
+    "lemma": "trio",
+    "gloss": "trio",
+    "info": "A group of three. In Brazilian Carnival, a trio elétrico is a truck-stage with a band on top."
+  },
+  "trocar#change": {
+    "key": "trocar#change",
+    "kind": "verb",
+    "lemma": "trocar",
+    "gloss": "to change · to swap",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (troquei).",
+      "use": "Trocar = to change, exchange, swap: trocar de roupa (change clothes), trocar dinheiro (change money). Trocar as datas = to change, falsify the dates.",
+      "ex": [
+        ["Vou trocar de roupa.","I'm going to get changed."],
+        ["Troquei o vestido por outro.","I swapped the dress for another one."]
+      ]
+    }
+  },
+  "tu#you": {
+    "key": "tu#you",
+    "kind": "common",
+    "lemma": "tu",
+    "gloss": "you (informal)",
+    "info": "The informal 'you'. The book uses it to talk to the reader or to a friend, with its own verb forms: tu vais, tu incitas."
+  },
+  "tudo#everything": {
+    "key": "tudo#everything",
+    "kind": "common",
+    "lemma": "tudo",
+    "gloss": "everything · all"
   }
 }

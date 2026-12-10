@@ -1,7 +1,117 @@
 {
-  "bem#well": {"key":"bem#well","kind":"common","lemma":"bem","gloss":"well"},
-  "bastantes#quite-a-few": {
-    "key": "bastantes#quite-a-few",
+  "babilônia#babylon": {
+    "key": "babilônia#babylon",
+    "kind": "name",
+    "lemma": "Babilônia",
+    "gloss": "Babylon",
+    "info": "The ancient city; also a byword for luxury or chaos. Portugal spells it Babilónia."
+  },
+  "bailado#ballet": {
+    "key": "bailado#ballet",
+    "kind": "word",
+    "lemma": "bailado",
+    "gloss": "ballet · dance",
+    "info": "A dance number or ballet. Today: balé (Brazil), or dança."
+  },
+  "bailarino#dancer": {
+    "key": "bailarino#dancer",
+    "kind": "word",
+    "lemma": "bailarino",
+    "gloss": "dancer · ballet dancer",
+    "info": "A dancer, especially a ballet dancer; feminine bailarina."
+  },
+  "bairro#neighbourhood": {
+    "key": "bairro#neighbourhood",
+    "kind": "word",
+    "lemma": "bairro",
+    "gloss": "neighbourhood · district",
+    "info": "Aqui do bairro = from round here, a local."
+  },
+  "baixo#bass": {
+    "key": "baixo#bass",
+    "kind": "word",
+    "lemma": "baixo",
+    "gloss": "bass (voice) · low · short",
+    "info": "In music: the lowest male voice, or a bass guitar. Everyday: low, short (ele é baixo = he's short), quiet (fala baixo = speak quietly)."
+  },
+  "baixo#short": {
+    "key": "baixo#short",
+    "kind": "word",
+    "lemma": "baixo",
+    "gloss": "short · low",
+    "info": "Of a person: short, not tall (ele é baixo = he's short; the opposite is alto). Of things: low (uma mesa baixa). Falar baixo = to speak quietly."
+  },
+  "balbuciar#stammer": {
+    "key": "balbuciar#stammer",
+    "kind": "verb",
+    "lemma": "balbuciar",
+    "gloss": "to stammer · to mumble",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Balbuciar = to speak haltingly, stammer; also a baby's first babbling. In speech: gaguejar (to stutter).",
+      "ex": [
+        ["Ela balbuciou uma desculpa.","She stammered an excuse."],
+        ["O bebê já balbucia.","The baby is already babbling."]
+      ]
+    }
+  },
+  "bálsamo#balm": {
+    "key": "bálsamo#balm",
+    "kind": "word",
+    "lemma": "bálsamo",
+    "gloss": "balm",
+    "info": "A soothing ointment; figuratively, anything that soothes: suas palavras foram um bálsamo."
+  },
+  "bambo#weak": {
+    "key": "bambo#weak",
+    "kind": "word",
+    "lemma": "bambo",
+    "gloss": "weak · wobbly · slack",
+    "info": "Not firm: pernas bambas (legs like jelly), uma corda bamba (a slack rope). Andar na corda bamba = to walk a tightrope, be in a shaky situation."
+  },
+  "bandó#bandeau": {
+    "key": "bandó#bandeau",
+    "kind": "word",
+    "lemma": "bandó",
+    "gloss": "bandeau (hairstyle)",
+    "info": "A 19th-century women's hairstyle: hair parted down the middle and drawn smoothly over each side of the forehead (from French bandeau)."
+  },
+  "barato#cheap": {
+    "key": "barato#cheap",
+    "kind": "word",
+    "lemma": "barato",
+    "gloss": "cheap · inexpensive",
+    "info": "Cheap. Opposite: caro (dear). In Brazilian slang 'um barato' = something great, fun: a festa foi um barato!"
+  },
+  "barba#beard": {
+    "key": "barba#beard",
+    "kind": "word",
+    "lemma": "barba",
+    "gloss": "beard"
+  },
+  "barítono#baritone": {
+    "key": "barítono#baritone",
+    "kind": "word",
+    "lemma": "barítono",
+    "gloss": "baritone",
+    "info": "The male voice between tenor and bass."
+  },
+  "barulho#noise": {
+    "key": "barulho#noise",
+    "kind": "word",
+    "lemma": "barulho",
+    "gloss": "noise · din",
+    "info": "Fazer barulho = to make noise. Que barulho! = what a racket!"
+  },
+  "bastante#enough": {
+    "key": "bastante#enough",
+    "kind": "word",
+    "lemma": "bastante",
+    "gloss": "enough · sufficient",
+    "info": "After a noun, bastante = enough: cousa bastante a explicar = a thing enough to explain. Today bastante usually means 'quite, a lot' (bastante gente = quite a lot of people); for 'enough', speech says 'suficiente' or 'o bastante'."
+  },
+  "bastante#quite-a-few": {
+    "key": "bastante#quite-a-few",
     "kind": "word",
     "lemma": "bastante",
     "gloss": "quite a few · many",
@@ -10,9 +120,403 @@
     "modern": {
       "line": "Um dia, há muitos anos…",
       "how": "Muitos/muitas agree with the noun: muitos anos, muitas vezes. Bastante today is usually an adverb that never changes: estudei bastante (I studied quite a lot), bastante tempo.",
-      "ex": [["Faz muitos anos.","It's been many years."],["Ela fala bastante.","She talks quite a lot."]],
+      "ex": [
+        ["Faz muitos anos.","It's been many years."],
+        ["Ela fala bastante.","She talks quite a lot."]
+      ],
       "left": "Plural bastantes is still correct in formal writing, just rare in speech."
     }
   },
-  "bicos#beaks": {"key":"bicos#beaks","kind":"word","lemma":"bico","gloss":"beaks"}
+  "bastar#be-enough": {
+    "key": "bastar#be-enough",
+    "kind": "verb",
+    "lemma": "bastar",
+    "gloss": "to be enough",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Bastar = to be enough. Basta! = That's enough! Basta + infinitive = all you have to do is…: basta clicar aqui.",
+      "ex": [
+        ["Basta! Chega!","Enough! That's enough!"],
+        ["Basta apertar o botão.","All you have to do is press the button."]
+      ]
+    }
+  },
+  "batalha#battle": {
+    "key": "batalha#battle",
+    "kind": "word",
+    "lemma": "batalha",
+    "gloss": "battle · struggle",
+    "info": "A battle; also a daily struggle: a batalha do dia a dia."
+  },
+  "bater#knock": {
+    "key": "bater#knock",
+    "kind": "verb",
+    "lemma": "bater",
+    "gloss": "to knock · to beat · to hit",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Bater = to hit, beat; bater (na porta) = to knock. Many uses: bater papo (to chat), bater o carro (to crash the car), bater foto (to take a photo).",
+      "ex": [
+        ["Alguém bateu na porta.","Someone knocked at the door."],
+        ["Vamos bater um papo?","Shall we have a chat?"]
+      ]
+    }
+  },
+  "beata#church-hen": {
+    "key": "beata#church-hen",
+    "kind": "word",
+    "lemma": "beata",
+    "gloss": "church hen · over-pious woman",
+    "info": "A woman who spends her life in church and at prayers, often said with scorn. Masculine beato. Still used in Brazil, usually as a mild insult or joke."
+  },
+  "beber#drink": {
+    "key": "beber#drink",
+    "kind": "verb",
+    "lemma": "beber",
+    "gloss": "to drink",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To drink; on its own, often to drink alcohol: ele bebe muito. Brazilians also say tomar for drinks: tomar um café.",
+      "ex": [
+        ["Quer beber alguma coisa?","Do you want something to drink?"],
+        ["Ele não bebe.","He doesn't drink (alcohol)."]
+      ]
+    }
+  },
+  "beleza#beauty": {
+    "key": "beleza#beauty",
+    "kind": "word",
+    "lemma": "beleza",
+    "gloss": "beauty",
+    "info": "Beauty. In Brazil, beleza! = great, OK, cool; beleza? = all right?"
+  },
+  "bem-amado#beloved": {
+    "key": "bem-amado#beloved",
+    "kind": "word",
+    "lemma": "bem-amado",
+    "gloss": "beloved · well-beloved",
+    "info": "Bem (well) + amado (loved). Literary; 'O Bem-Amado' is a famous Brazilian soap opera (1973)."
+  },
+  "bem-aventurado#blessed": {
+    "key": "bem-aventurado#blessed",
+    "kind": "word",
+    "lemma": "bem-aventurado",
+    "gloss": "blessed · fortunate",
+    "info": "Blessed, happy in heaven. Bem-aventurados os pobres = blessed are the poor (the Beatitudes)."
+  },
+  "bem-pensado#phrase": {
+    "key": "bem-pensado#phrase",
+    "kind": "phrase",
+    "lemma": "bem pensado",
+    "gloss": "all things considered · on reflection",
+    "info": "Literally 'well thought'. Also 'bem pensado!' = good thinking!"
+  },
+  "bem#well": {
+    "key": "bem#well",
+    "kind": "common",
+    "lemma": "bem",
+    "gloss": "well"
+  },
+  "benefício#favour": {
+    "key": "benefício#favour",
+    "kind": "word",
+    "lemma": "benefício",
+    "gloss": "favour · benefit · boon",
+    "info": "A favour done, a benefit. Today also a welfare payment (benefício do INSS)."
+  },
+  "benévolo#kindly": {
+    "key": "benévolo#kindly",
+    "kind": "word",
+    "lemma": "benévolo",
+    "gloss": "kindly · benevolent · well-meaning",
+    "info": "Kind, well-disposed. Formal; speech: gentil, simpático."
+  },
+  "bengalão#big-cane": {
+    "key": "bengalão#big-cane",
+    "kind": "word",
+    "lemma": "bengalão",
+    "gloss": "big walking stick",
+    "info": "Bengala (walking stick) + -ão (big). A doctor's cane was part of his dignified look in the 1800s."
+  },
+  "bentinho#bentinho": {
+    "key": "bentinho#bentinho",
+    "kind": "name",
+    "lemma": "Bentinho",
+    "gloss": "Bentinho (the narrator as a boy)",
+    "info": "Bento + -inho (little): 'little Bento', the narrator, Bento Santiago, as a teenager."
+  },
+  "bento#bento": {
+    "key": "bento#bento",
+    "kind": "name",
+    "lemma": "Bento",
+    "gloss": "Bento (the narrator's name)",
+    "info": "The narrator's real first name. Bentinho = little Bento, what the family calls him. Bento also means 'blessed' (água benta = holy water)."
+  },
+  "berço#cradle": {
+    "key": "berço#cradle",
+    "kind": "word",
+    "lemma": "berço",
+    "gloss": "cradle · cot",
+    "info": "A baby's cradle or cot. Do berço = from birth. Ter berço = to have good breeding."
+  },
+  "besta#mule": {
+    "key": "besta#mule",
+    "kind": "word",
+    "lemma": "besta",
+    "gloss": "mule (for riding) · beast",
+    "info": "In 1899 a besta was a riding animal, usually a mule; it is pronounced with a closed e (bêsta).",
+    "note": "Today 'besta' is mainly an insult (idiot) or slang. A mule is 'mula'.",
+    "modern": {
+      "line": "…vê-lo montar todas as manhãs a mula que minha mãe deu pra ele…",
+      "how": "For the animal, Brazilians say mula (mule) or burro (donkey; also used loosely for any mule). Besta lives on as slang: besta = stupid, an idiot; ficar besta = to be amazed; metido a besta = stuck-up.",
+      "ex": [
+        ["Ele subiu na mula.","He got on the mule."],
+        ["Não seja besta!","Don't be an idiot!"],
+        ["Fiquei besta com o preço.","I was stunned by the price."],
+        ["Ela é meio metida a besta.","She's a bit stuck-up."]
+      ],
+      "left": "The animal sense survives in country speech and in set phrases like 'besta de carga' (beast of burden). In the North and Northeast, besta can also mean a mare."
+    }
+  },
+  "bico#beak": {
+    "key": "bico#beak",
+    "kind": "word",
+    "lemma": "bico",
+    "gloss": "beak"
+  },
+  "bigode#moustache": {
+    "key": "bigode#moustache",
+    "kind": "word",
+    "lemma": "bigode",
+    "gloss": "moustache",
+    "info": "A moustache; the plural bigodes can mean one moustache with two sides, as here."
+  },
+  "bilhete#note": {
+    "key": "bilhete#note",
+    "kind": "word",
+    "lemma": "bilhete",
+    "gloss": "note (a short letter) · ticket",
+    "info": "In 1899 a bilhete was a short note sent by hand. Today it is mostly a ticket (bilhete de metrô) or a note left for someone."
+  },
+  "bilhete#ticket": {
+    "key": "bilhete#ticket",
+    "kind": "word",
+    "lemma": "bilhete",
+    "gloss": "ticket",
+    "info": "A ticket: bilhete de loteria = a lottery ticket. Bilhete branco = a blank, a ticket that wins nothing.",
+    "note": "Still 'bilhete' for lottery tickets; for travel Brazilians usually say 'passagem', for shows 'ingresso'."
+  },
+  "biombo#folding-screen": {
+    "key": "biombo#folding-screen",
+    "kind": "word",
+    "lemma": "biombo",
+    "gloss": "folding screen",
+    "info": "A light folding screen of hinged panels, used to divide a room; from Japanese byōbu, via the Portuguese in Japan."
+  },
+  "bispo#bishop": {
+    "key": "bispo#bishop",
+    "kind": "word",
+    "lemma": "bispo",
+    "gloss": "bishop"
+  },
+  "boa-vida#easygoing-sort": {
+    "key": "boa-vida#easygoing-sort",
+    "kind": "word",
+    "lemma": "boa-vida",
+    "gloss": "easygoing sort · someone who takes life easy",
+    "info": "Someone who likes an easy life and avoids effort or trouble. Still used: ele é um boa-vida."
+  },
+  "boca#mouth": {
+    "key": "boca#mouth",
+    "kind": "word",
+    "lemma": "boca",
+    "gloss": "mouth",
+    "info": "Mouth. Boca de forno = oven door; de boca aberta = open-mouthed, astonished."
+  },
+  "boceta#box": {
+    "key": "boceta#box",
+    "kind": "word",
+    "lemma": "boceta",
+    "gloss": "box (small box)",
+    "info": "In 1899, a small box, often for snuff; a boceta de Pandora = Pandora's box.",
+    "note": "Today in Brazil 'boceta' is a vulgar slang word for the female genitals. Always say 'a caixa de Pandora'."
+  },
+  "bochecha#cheek": {
+    "key": "bochecha#cheek",
+    "kind": "word",
+    "lemma": "bochecha",
+    "gloss": "cheek (of the face)"
+  },
+  "bolso#pocket": {
+    "key": "bolso#pocket",
+    "kind": "word",
+    "lemma": "bolso",
+    "gloss": "pocket"
+  },
+  "bom#good": {
+    "key": "bom#good",
+    "kind": "word",
+    "lemma": "bom",
+    "gloss": "good · kind",
+    "info": "Bom, boa, bons, boas. Boa criatura = a good soul, a kind person. Bom dia = good morning; tudo bom? = how's it going?"
+  },
+  "bom#well": {
+    "key": "bom#well",
+    "kind": "word",
+    "lemma": "bom (estar bom)",
+    "gloss": "(estar bom / boa) well · in good health",
+    "info": "With estar, bom / boa = well, in good health: está boa? = is she well? Tudo bom? = all well?"
+  },
+  "bondade#goodness": {
+    "key": "bondade#goodness",
+    "kind": "word",
+    "lemma": "bondade",
+    "gloss": "goodness · kindness",
+    "info": "From bom (good). Tenha a bondade = please, be so kind (formal)."
+  },
+  "boneca#doll": {
+    "key": "boneca#doll",
+    "kind": "word",
+    "lemma": "boneca",
+    "gloss": "doll",
+    "info": "A doll; boneco = a male doll, puppet or figure. Brincar de boneca = to play with dolls."
+  },
+  "bonito#lovely": {
+    "key": "bonito#lovely",
+    "kind": "word",
+    "lemma": "bonito",
+    "gloss": "lovely · beautiful · fine",
+    "info": "Bonito = pretty, good-looking, fine. 'Não me parece bonito' = it doesn't seem right to me."
+  },
+  "borboleta#butterfly": {
+    "key": "borboleta#butterfly",
+    "kind": "word",
+    "lemma": "borboleta",
+    "gloss": "butterfly",
+    "info": "Also the turnstile on a Brazilian bus (a borboleta)."
+  },
+  "bordéus#bordeaux": {
+    "key": "bordéus#bordeaux",
+    "kind": "name",
+    "lemma": "Bordéus",
+    "gloss": "Bordeaux",
+    "info": "The French port city. Steamers ran between Rio and Bordeaux."
+  },
+  "botica#medicine-chest": {
+    "key": "botica#medicine-chest",
+    "kind": "word",
+    "lemma": "botica",
+    "gloss": "medicine chest · chemist's shop",
+    "info": "A box of medicines; also an old word for a pharmacy.",
+    "note": "Today: 'farmácia', 'kit de remédios'."
+  },
+  "braço#arm": {
+    "key": "braço#arm",
+    "kind": "word",
+    "lemma": "braço",
+    "gloss": "arm",
+    "info": "Debaixo do braço = under your arm. De braços cruzados = with arms folded, doing nothing."
+  },
+  "bradar#cry-out": {
+    "key": "bradar#cry-out",
+    "kind": "verb",
+    "lemma": "bradar",
+    "gloss": "to cry out · to shout",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To shout, cry out loudly. A literary word; in speech people say gritar.",
+      "ex": [
+        ["O povo bradava por justiça.","The people cried out for justice."],
+        ["'Basta!', bradou ele.","'Enough!' he shouted."]
+      ]
+    }
+  },
+  "branco#white": {
+    "key": "branco#white",
+    "kind": "word",
+    "lemma": "branco",
+    "gloss": "white"
+  },
+  "brando#gentle": {
+    "key": "brando#gentle",
+    "kind": "word",
+    "lemma": "brando",
+    "gloss": "gentle · mild · soft",
+    "info": "Soft, mild, gentle. Fogo brando = low heat (in cooking)."
+  },
+  "brasil#brazil": {
+    "key": "brasil#brazil",
+    "kind": "name",
+    "lemma": "Brasil",
+    "gloss": "Brazil"
+  },
+  "brasileiro#brazilian": {
+    "key": "brasileiro#brazilian",
+    "kind": "word",
+    "lemma": "brasileiro",
+    "gloss": "Brazilian"
+  },
+  "breve#brief": {
+    "key": "breve#brief",
+    "kind": "word",
+    "lemma": "breve",
+    "gloss": "brief · short",
+    "info": "Short. Em breve = soon (em breve nos cinemas = coming soon)."
+  },
+  "brilhante#diamond": {
+    "key": "brilhante#diamond",
+    "kind": "word",
+    "lemma": "brilhante",
+    "gloss": "diamond · brilliant",
+    "info": "As a noun: a cut diamond. As an adjective: shining, brilliant: uma ideia brilhante."
+  },
+  "brincadeira#game": {
+    "key": "brincadeira#game",
+    "kind": "word",
+    "lemma": "brincadeira",
+    "gloss": "game · play · joke",
+    "info": "A game children play, or a joke: é brincadeira! = just kidding! Não é brincadeira = it's no joke, it's serious."
+  },
+  "brincar#play": {
+    "key": "brincar#play",
+    "kind": "verb",
+    "lemma": "brincar",
+    "gloss": "to play · to joke",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (brinquei).",
+      "use": "Brincar = to play (as children do) and to joke: estou brincando = I'm joking. For sports and games Brazilians say 'jogar'; for instruments 'tocar'.",
+      "ex": [
+        ["As crianças estão brincando no quintal.","The kids are playing in the yard."],
+        ["Tô brincando!","Just kidding!"]
+      ]
+    }
+  },
+  "brinco#plaything": {
+    "key": "brinco#plaything",
+    "kind": "word",
+    "lemma": "brinco",
+    "gloss": "game · plaything",
+    "info": "Old sense: play, a game (from brincar). Today brinco almost always means 'earring'; 'a casa ficou um brinco' = the house was spotless.",
+    "note": "Today: 'brincadeiras de criança'."
+  },
+  "buscar#fetch": {
+    "key": "buscar#fetch",
+    "kind": "verb",
+    "lemma": "buscar",
+    "gloss": "to fetch · to look for",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (busquei).",
+      "use": "Ir buscar = to go and get, fetch: vá buscar o gamão. Buscar alguém = to pick someone up: vou te buscar no aeroporto.",
+      "ex": [
+        ["Vai buscar a água, por favor.","Go and get the water, please."],
+        ["Te busco às oito.","I'll pick you up at eight."]
+      ]
+    }
+  },
+  "busto#bust": {
+    "key": "busto#bust",
+    "kind": "word",
+    "lemma": "busto",
+    "gloss": "bust (a portrait of head and shoulders)"
+  }
 }

@@ -1,35 +1,291 @@
 {
-  "me#me": {"key":"me#me","kind":"common","lemma":"me","gloss":"me · to me · myself"},
-  "mais#more": {"key":"mais#more","kind":"common","lemma":"mais","gloss":"more"},
-  "mas#but": {"key":"mas#but","kind":"common","lemma":"mas","gloss":"but"},
-  "mesmo#same": {"key":"mesmo#same","kind":"common","lemma":"mesmo","gloss":"same"},
-  "mesmas#same": {"key":"mesmas#same","kind":"common","lemma":"mesmo (f. pl.)","gloss":"same"},
-  "motivos#reasons": {"key":"motivos#reasons","kind":"word","lemma":"motivo","gloss":"reasons · motives"},
-  "moro#i-live": {
-    "key": "moro#i-live",
-    "kind": "verb",
-    "lemma": "morar",
-    "gloss": "I live (reside)",
-    "verb": {
-      "form": "presente · eu",
-      "use": "Morar = to reside. Always 'morar em': moro em Copacabana.",
-      "ex": [["Onde você mora?","Where do you live?"],["Moro no Rio há dois anos.","I've lived in Rio for two years."]]
+  "mácula#stain": {
+    "key": "mácula#stain",
+    "kind": "word",
+    "lemma": "mácula",
+    "gloss": "stain · blemish",
+    "info": "Literary. Sem mácula = spotless, without a stain (also morally: pure)."
+  },
+  "madureza#maturity": {
+    "key": "madureza#maturity",
+    "kind": "word",
+    "lemma": "madureza",
+    "gloss": "maturity · middle age · ripeness",
+    "info": "The mature years, between youth and old age. Old; today: maturidade, meia-idade (middle age)."
+  },
+  "maduro#mature": {
+    "key": "maduro#mature",
+    "kind": "word",
+    "lemma": "maduro",
+    "gloss": "mature · grown-up · ripe",
+    "info": "Grown-up, mature; of fruit, ripe: banana madura. Homem maduro = a grown man, a man of mature years."
+  },
+  "mãe#mother": {
+    "key": "mãe#mother",
+    "kind": "word",
+    "lemma": "mãe",
+    "gloss": "mother"
+  },
+  "maestro#composer": {
+    "key": "maestro#composer",
+    "kind": "word",
+    "lemma": "maestro",
+    "gloss": "composer · master of music",
+    "info": "In the book: a composer, a master musician (from Italian). 'De muito futuro' = with a great future.",
+    "modern": {
+      "line": "A música é de Satanás, jovem compositor de muito futuro.",
+      "how": "In Brazil today a maestro is the conductor of an orchestra; a composer is a compositor.",
+      "ex": [
+        ["O maestro levantou a batuta.","The conductor raised his baton."],
+        ["Tom Jobim foi um grande compositor.","Tom Jobim was a great composer."]
+      ],
+      "left": "Maestro is also a title of respect for great musicians: o maestro Tom Jobim."
     }
   },
-  "miúdas#tiny": {
-    "key": "miúdas#tiny",
+  "magro#thin": {
+    "key": "magro#thin",
     "kind": "word",
-    "lemma": "miúdo",
-    "gloss": "tiny · small",
-    "note": "In Portugal 'miúdo' also means 'kid'; in Brazil it mostly means small."
+    "lemma": "magro",
+    "gloss": "thin · slim"
   },
-  "medalhões#medallions": {"key":"medalhões#medallions","kind":"word","lemma":"medalhão","gloss":"medallions (round portraits)"},
+  "maior#greater": {
+    "key": "maior#greater",
+    "kind": "word",
+    "lemma": "maior",
+    "gloss": "greater · bigger · larger",
+    "info": "The irregular comparative of grande: maior = bigger. O maior = the biggest."
+  },
+  "mais-ou-menos#phrase": {
+    "key": "mais-ou-menos#phrase",
+    "kind": "phrase",
+    "lemma": "mais ou menos",
+    "gloss": "more or less",
+    "note": "Same today, and also 'so-so': 'Tudo bem?' 'Mais ou menos.'"
+  },
+  "mais-que-tempo#phrase": {
+    "key": "mais-que-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "(é) mais que tempo",
+    "gloss": "(it's) high time",
+    "info": "É mais que tempo = it's more than time, it's high time.",
+    "note": "Today: 'já passou da hora' or 'já está mais do que na hora'."
+  },
+  "mais-tarde#phrase": {
+    "key": "mais-tarde#phrase",
+    "kind": "phrase",
+    "lemma": "mais tarde",
+    "gloss": "later",
+    "info": "Mais tarde = later (on). Até mais tarde! = see you later!"
+  },
+  "mais#more": {
+    "key": "mais#more",
+    "kind": "common",
+    "lemma": "mais",
+    "gloss": "more"
+  },
+  "mal-comparando#phrase": {
+    "key": "mal-comparando#phrase",
+    "kind": "phrase",
+    "lemma": "mal comparando",
+    "gloss": "to make a poor comparison",
+    "info": "An apology before a comparison: 'if you'll forgive the comparison'.",
+    "note": "Still used: 'mal comparando' (forgive the comparison)."
+  },
+  "mal#badly": {
+    "key": "mal#badly",
+    "kind": "word",
+    "lemma": "mal",
+    "gloss": "badly · hardly",
+    "info": "Mal = badly (durmo mal = I sleep badly). Before a number or verb it means 'hardly': mal tem quinze anos = he's barely fifteen."
+  },
+  "mal#hardly": {
+    "key": "mal#hardly",
+    "kind": "word",
+    "lemma": "mal",
+    "gloss": "hardly · barely",
+    "info": "Mal + verb or number = hardly, barely: mal tem quinze anos = he's barely fifteen. Mal cheguei, ele saiu = I'd hardly arrived when he left."
+  },
+  "mal#harm": {
+    "key": "mal#harm",
+    "kind": "word",
+    "lemma": "mal (noun)",
+    "gloss": "harm · a bad thing · evil",
+    "info": "As a noun: an evil, a harm, a mistake. O bem e o mal = good and evil. Foi um mal = it was a bad thing. Não faz mal = never mind."
+  },
+  "maluco#crazy": {
+    "key": "maluco#crazy",
+    "kind": "word",
+    "lemma": "maluco",
+    "gloss": "crazy · mad · silly",
+    "info": "Very common in Brazil, often affectionate: você é maluca! = you're crazy!"
+  },
+  "maluquice#madness": {
+    "key": "maluquice#madness",
+    "kind": "word",
+    "lemma": "maluquice",
+    "gloss": "madness · craziness · silly idea",
+    "info": "From maluco (crazy). Que maluquice! = what nonsense!, how crazy! Still everyday."
+  },
+  "mamãe#mummy": {
+    "key": "mamãe#mummy",
+    "kind": "word",
+    "lemma": "mamãe",
+    "gloss": "Mummy · Mum",
+    "info": "What a child calls its mother. Still used in Brazil, especially by children; adults mostly say 'mãe'. Papai = Daddy."
+  },
+  "mandar#command": {
+    "key": "mandar#command",
+    "kind": "verb",
+    "lemma": "mandar",
+    "gloss": "to give orders · to be in charge",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mandar alone = to give the orders, be the boss: quem manda aqui sou eu (I'm the one in charge here). Mandar em alguém = to boss someone about. Also everyday: mandar = to send, and mandar + infinitive = to have something done.",
+      "ex": [
+        ["Quem manda aqui?","Who's in charge here?"],
+        ["Ela manda e desmanda na casa.","She rules the roost at home."]
+      ]
+    }
+  },
+  "mandar#have-done": {
+    "key": "mandar#have-done",
+    "kind": "verb",
+    "lemma": "mandar + infinitive",
+    "gloss": "to have (something) done · to order (done)",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Mandar + infinitive = to have something done, order it: mandei pintar a casa (I had the house painted). Mandar alone = to send (mandar uma mensagem) or to order (quem manda aqui? = who's the boss here?).",
+      "ex": [
+        ["Mandei consertar o carro.","I had the car repaired."],
+        ["Me manda uma mensagem.","Send me a message."]
+      ]
+    }
+  },
+  "mandar#send": {
+    "key": "mandar#send",
+    "kind": "verb",
+    "lemma": "mandar",
+    "gloss": "to send",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mandar = to send: mandar uma mensagem, mandar alguém para a escola. Very common: me manda o endereço (send me the address). Mandar beijos = to send love.",
+      "ex": [
+        ["Me manda uma mensagem quando chegar.","Send me a message when you arrive. (chegar: future subjunctive)"],
+        ["Mandaram o filho estudar fora.","They sent their son to study abroad."]
+      ]
+    }
+  },
+  "maneira#manner": {
+    "key": "maneira#manner",
+    "kind": "word",
+    "lemma": "maneira",
+    "gloss": "manner · way",
+    "info": "De maneira que = so that. Maneiro (slang, Rio) = cool."
+  },
+  "manhã#morning": {
+    "key": "manhã#morning",
+    "kind": "word",
+    "lemma": "manhã",
+    "gloss": "morning",
+    "info": "De manhã = in the morning. Todas as manhãs = every morning. Amanhã (tomorrow) comes from the same word."
+  },
+  "mano#brother": {
+    "key": "mano#brother",
+    "kind": "word",
+    "lemma": "mano / mana",
+    "gloss": "brother · sister",
+    "info": "A fond family word between grown-up brothers and sisters: mano Cosme, mana Glória.",
+    "note": "Today in São Paulo slang 'mano' = bro, dude: E aí, mano?"
+  },
+  "manso#tame": {
+    "key": "manso#tame",
+    "kind": "word",
+    "lemma": "manso",
+    "gloss": "tame · gentle · calm",
+    "info": "Tame (animals), gentle (people), calm (water). Devagar e manso = slow and steady."
+  },
+  "manual#manual": {
+    "key": "manual#manual",
+    "kind": "word",
+    "lemma": "manual",
+    "gloss": "manual · handbook",
+    "info": "Here a handbook of homeopathy, the guide that homeopaths travelled with."
+  },
+  "manuscrito#manuscript": {
+    "key": "manuscrito#manuscript",
+    "kind": "word",
+    "lemma": "manuscrito",
+    "gloss": "manuscript",
+    "info": "A handwritten document; an author's text before printing."
+  },
+  "mão#hand": {
+    "key": "mão#hand",
+    "kind": "word",
+    "lemma": "mão",
+    "gloss": "hand",
+    "info": "Plural mãos. Many phrases: à mão (by hand, handy), de mãos dadas (hand in hand), mão de obra (labour)."
+  },
+  "mar#sea": {
+    "key": "mar#sea",
+    "kind": "word",
+    "lemma": "mar",
+    "gloss": "sea",
+    "info": "The sea. Viagem de mar = sea voyage. Frente para o mar = facing the sea."
+  },
+  "marcar#note": {
+    "key": "marcar#note",
+    "kind": "verb",
+    "lemma": "marcar",
+    "gloss": "to note · to mark · (today) to arrange",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (marquei).",
+      "use": "Marcar = to mark, note down: marcar a hora. Very common today for arranging: marcar um encontro (arrange to meet), marcar consulta (book an appointment). Marcar bobeira = to slip up (slang).",
+      "ex": [
+        ["Vamos marcar um café?","Shall we arrange a coffee?"],
+        ["Marquei a data no calendário.","I marked the date on the calendar."]
+      ]
+    }
+  },
+  "marcolini#marcolini": {
+    "key": "marcolini#marcolini",
+    "kind": "name",
+    "lemma": "Marcolini",
+    "gloss": "Marcolini",
+    "info": "The old Italian tenor, the narrator's friend."
+  },
+  "maria-da-glória-fernandes-santiago#phrase": {
+    "key": "maria-da-glória-fernandes-santiago#phrase",
+    "kind": "phrase",
+    "lemma": "Maria da Glória Fernandes Santiago",
+    "gloss": "Maria da Glória Fernandes Santiago (D. Glória's full name)",
+    "info": "The narrator's mother. Brazilian names often combine the mother's family name (Fernandes) and the father's or husband's (Santiago)."
+  },
+  "marido#husband": {
+    "key": "marido#husband",
+    "kind": "word",
+    "lemma": "marido",
+    "gloss": "husband",
+    "info": "Marido = husband; esposa or mulher = wife."
+  },
+  "mas#but": {
+    "key": "mas#but",
+    "kind": "common",
+    "lemma": "mas",
+    "gloss": "but"
+  },
+  "massa#mass": {
+    "key": "massa#mass",
+    "kind": "word",
+    "lemma": "massa",
+    "gloss": "mass · (massas corais) massed choirs",
+    "info": "A mass of people or things; also dough and pasta. In Brazilian slang, massa! = cool, great (especially in the Northeast)."
+  },
   "massinissa#massinissa": {
     "key": "massinissa#massinissa",
     "kind": "name",
     "lemma": "Massinissa",
     "gloss": "Massinissa",
-    "info": "A king of Numidia in North Africa: an odd one out among the emperors, which is part of the author's joke (Machado de Assis, who wrote the book)."
+    "info": "A king of Numidia in North Africa: an odd one out among the Roman emperors, which is part of the joke."
   },
   "mata-cavalos#the-street": {
     "key": "mata-cavalos#the-street",
@@ -37,14 +293,218 @@
     "lemma": "Mata-cavalos",
     "gloss": "the street (see Rua de Mata-cavalos)"
   },
-  "meter#to-put": {
-    "key": "meter#to-put",
+  "matar#kill": {
+    "key": "matar#kill",
+    "kind": "verb",
+    "lemma": "matar",
+    "gloss": "to kill",
+    "verb": {
+      "form": "Regular -ar verb; participle matado (with ter) or morto (with ser and estar).",
+      "use": "Matar = to kill. Many everyday uses: matar aula (to skip class), matar a saudade (to catch up with someone you've missed), matar a sede (to quench your thirst).",
+      "ex": [
+        ["Vamos matar a saudade!","Let's catch up, I've missed you!"],
+        ["Ele matou aula ontem.","He skipped class yesterday."]
+      ]
+    }
+  },
+  "matéria#subject": {
+    "key": "matéria#subject",
+    "kind": "word",
+    "lemma": "matéria",
+    "gloss": "subject (matter) · topic",
+    "info": "What something is about; also a school subject (qual a sua matéria favorita?) and a newspaper article (uma matéria no jornal)."
+  },
+  "mau#bad": {
+    "key": "mau#bad",
+    "kind": "word",
+    "lemma": "mau / má",
+    "gloss": "bad",
+    "info": "Mau, má, maus, más = bad. Opposite of bom. In speech 'ruim' is more common: um filme ruim."
+  },
+  "me#me": {
+    "key": "me#me",
+    "kind": "common",
+    "lemma": "me",
+    "gloss": "me · to me · myself"
+  },
+  "medalhão#medallion": {
+    "key": "medalhão#medallion",
+    "kind": "word",
+    "lemma": "medalhão",
+    "gloss": "medallion (a round portrait)"
+  },
+  "mediante#in-return-for": {
+    "key": "mediante#in-return-for",
+    "kind": "common",
+    "lemma": "mediante",
+    "gloss": "in return for · by means of · upon",
+    "info": "By means of, in exchange for: mediante pagamento = upon payment, mediante agendamento = by appointment. Formal; common on notices."
+  },
+  "médico#doctor": {
+    "key": "médico#doctor",
+    "kind": "word",
+    "lemma": "médico",
+    "gloss": "doctor (medical)"
+  },
+  "medo#fear": {
+    "key": "medo#fear",
+    "kind": "word",
+    "lemma": "medo",
+    "gloss": "fear",
+    "info": "Ter medo de = to be afraid of: tenho medo de altura (I'm afraid of heights). The book also has 'medo a' (medo ao cavalo), which Brazilians no longer say.",
+    "note": "Today: 'ter medo de'. 'Medo a' is old-fashioned."
+  },
+  "medroso#fearful": {
+    "key": "medroso#fearful",
+    "kind": "word",
+    "lemma": "medroso",
+    "gloss": "fearful · timid · scared",
+    "info": "Easily frightened, from medo (fear). Still everyday: não seja medroso! = don't be a scaredy-cat!"
+  },
+  "meias-palavras#phrase": {
+    "key": "meias-palavras#phrase",
+    "kind": "phrase",
+    "lemma": "meias palavras",
+    "gloss": "hints · half-said things",
+    "info": "Things half said, hinted at. Falar por meias palavras = to speak in hints. A saying: a bom entendedor, meia palavra basta = a word to the wise is enough."
+  },
+  "meigo#gentle": {
+    "key": "meigo#gentle",
+    "kind": "word",
+    "lemma": "meigo",
+    "gloss": "gentle · sweet · tender",
+    "info": "Gentle and affectionate: um gato meigo, uma voz meiga."
+  },
+  "meio-termo#happy-medium": {
+    "key": "meio-termo#happy-medium",
+    "kind": "word",
+    "lemma": "meio-termo",
+    "gloss": "happy medium · middle way",
+    "info": "A middle point between two extremes, a compromise: achar um meio-termo. Still everyday. Plural meios-termos."
+  },
+  "meio#half": {
+    "key": "meio#half",
+    "kind": "word",
+    "lemma": "meio",
+    "gloss": "half · rather · somewhat",
+    "info": "Before an adjective, meio = rather, a bit: meio desbotado = half faded. Very common in speech: tô meio cansada (I'm kind of tired). As a noun: the middle (no meio)."
+  },
+  "meio#means": {
+    "key": "meio#means",
+    "kind": "word",
+    "lemma": "meio",
+    "gloss": "means · way",
+    "info": "Meio (usually plural, meios) = the means, the way to do something: por meios pequenos = by small means. Meios de transporte = means of transport. Meio ambiente = the environment."
+  },
+  "melancolia#melancholy": {
+    "key": "melancolia#melancholy",
+    "kind": "word",
+    "lemma": "melancolia",
+    "gloss": "melancholy · sadness",
+    "info": "A quiet, lasting sadness."
+  },
+  "melhor#better": {
+    "key": "melhor#better",
+    "kind": "word",
+    "lemma": "melhor",
+    "gloss": "better · best"
+  },
+  "memória#memoir": {
+    "key": "memória#memoir",
+    "kind": "word",
+    "lemma": "memória",
+    "gloss": "memoir · memory",
+    "info": "As memórias = memoirs, a written account of the past. Memória alone = memory."
+  },
+  "menina#girl": {
+    "key": "menina#girl",
+    "kind": "word",
+    "lemma": "menina",
+    "gloss": "girl",
+    "info": "Menina = girl; menino = boy; os meninos = the children, or the boys. Brazilians also say 'menina!' to a friend, as 'girl!'."
+  },
+  "menino#boy": {
+    "key": "menino#boy",
+    "kind": "word",
+    "lemma": "menino",
+    "gloss": "boy · child",
+    "info": "Menino = boy; menina = girl. Os meninos = the boys, or the children in general."
+  },
+  "menor#smaller": {
+    "key": "menor#smaller",
+    "kind": "word",
+    "lemma": "menor",
+    "gloss": "smaller · lesser · younger",
+    "info": "The comparative of pequeno: smaller. O menor = the smallest. Also 'a minor' (someone under 18): proibido para menores."
+  },
+  "menos#less": {
+    "key": "menos#less",
+    "kind": "common",
+    "lemma": "menos",
+    "gloss": "less · fewer"
+  },
+  "mentir#lie": {
+    "key": "mentir#lie",
+    "kind": "verb",
+    "lemma": "mentir",
+    "gloss": "to lie (tell a lie)",
+    "verb": {
+      "form": "Irregular in the eu form: minto, mente, mentimos, mentem.",
+      "use": "Mentir = to tell a lie. Mentira = a lie; Mentira! = No way! (surprise).",
+      "ex": [
+        ["Não minta pra mim.","Don't lie to me."],
+        ["Ele mentiu sobre a idade.","He lied about his age."]
+      ]
+    }
+  },
+  "mês#month": {
+    "key": "mês#month",
+    "kind": "word",
+    "lemma": "mês",
+    "gloss": "month"
+  },
+  "mesmo#really": {
+    "key": "mesmo#really",
+    "kind": "common",
+    "lemma": "mesmo (adverb)",
+    "gloss": "really · actually · even",
+    "info": "Há mesmo necessidade? = Is there really any need? In speech 'mesmo' as 'really' is everyday: é mesmo? (really?)."
+  },
+  "mesmo#same": {
+    "key": "mesmo#same",
+    "kind": "common",
+    "lemma": "mesmo",
+    "gloss": "same"
+  },
+  "mesmo#self": {
+    "key": "mesmo#self",
+    "kind": "common",
+    "lemma": "mesmo (eu mesmo, este mesmo)",
+    "gloss": "myself · himself · this very one",
+    "info": "After a pronoun, mesmo stresses it: eu mesmo = I myself; ele mesmo = he himself. 'Vai este mesmo' = this very one will do."
+  },
+  "mesura#bow": {
+    "key": "mesura#bow",
+    "kind": "word",
+    "lemma": "mesura",
+    "gloss": "bow · curtsy · show of politeness",
+    "info": "A ceremonious bow or curtsy. Cheio de mesuras = overly polite, all bows and scrapes."
+  },
+  "metafísica#metaphysics": {
+    "key": "metafísica#metaphysics",
+    "kind": "word",
+    "lemma": "metafísica",
+    "gloss": "metaphysics",
+    "info": "The branch of philosophy about the nature of reality; loosely, abstract, high-flown theorising."
+  },
+  "meter#put": {
+    "key": "meter#put",
     "kind": "verb",
     "lemma": "meter",
     "gloss": "to put (in)",
     "note": "In Brazil 'meter' now sounds colloquial or rough ('meter o pé' = to leave). Neutral: 'colocar' or 'pôr'.",
     "verb": {
-      "form": "infinitivo",
+      "form": "Regular -er verb.",
       "use": "Meter = to put in, stick in. Neutral in the 1800s; today colloquial, in expressions: meter o nariz (stick your nose in), meter o pé (leave, run off).",
       "ex": [
         ["Não mete o nariz!","Don't stick your nose in!"],
@@ -54,9 +514,140 @@
     "modern": {
       "line": "Era moda colocar um toque clássico e figuras antigas nas pinturas.",
       "how": "Colocar and pôr are the neutral verbs for 'to put'. Era moda + infinitive = it was fashionable to. Um toque = a touch.",
-      "ex": [["Coloca a bolsa aqui.","Put the bag here."],["Era moda usar chapéu.","Wearing hats was the fashion."]],
+      "ex": [
+        ["Coloca a bolsa aqui.","Put the bag here."],
+        ["Era moda usar chapéu.","Wearing hats was the fashion."]
+      ],
       "left": "Meter today lives in informal set phrases: meter o nariz (stick your nose in), meter o pé (to leave, take off), meter a mão (to steal, or to punch). Avoid it as a plain 'put'."
     }
+  },
+  "metido-consigo#phrase": {
+    "key": "metido-consigo#phrase",
+    "kind": "phrase",
+    "lemma": "metido consigo",
+    "gloss": "withdrawn · kept to himself",
+    "info": "Literally 'put away with himself'.",
+    "note": "Today: 'fechado' or 'na dele'. Careful: 'metido' alone today means stuck-up, snobbish."
+  },
+  "metido-nos-cantos#phrase": {
+    "key": "metido-nos-cantos#phrase",
+    "kind": "phrase",
+    "lemma": "metido nos cantos",
+    "gloss": "tucked away in corners",
+    "info": "Metido = put, stuck (meter). Always off in corners together, away from the adults."
+  },
+  "meu#my": {
+    "key": "meu#my",
+    "kind": "common",
+    "lemma": "meu",
+    "gloss": "my · mine",
+    "info": "Changes with the thing owned: meu livro, minha mãe, meus amigos, minhas amigas. 'O meu…' (with the article) is normal in writing and in much of Brazil."
+  },
+  "miguel#michael": {
+    "key": "miguel#michael",
+    "kind": "name",
+    "lemma": "Miguel",
+    "gloss": "Michael (the archangel)",
+    "info": "The archangel Michael; also a common Brazilian name."
+  },
+  "mil#thousand": {
+    "key": "mil#thousand",
+    "kind": "common",
+    "lemma": "mil",
+    "gloss": "a thousand · one thousand",
+    "info": "A thousand. No 'um' before it, and it never changes: mil reais, dois mil reais. Mil vezes = a thousand times."
+  },
+  "milhar#thousand": {
+    "key": "milhar#thousand",
+    "kind": "word",
+    "lemma": "milhar",
+    "gloss": "a thousand (as a group) · thousands",
+    "info": "A group of a thousand; it is masculine: os milhares de pessoas = the thousands of people."
+  },
+  "mim#me": {
+    "key": "mim#me",
+    "kind": "common",
+    "lemma": "mim",
+    "gloss": "me (after a preposition)",
+    "info": "The form of 'me' after a preposition: para mim, de mim, a mim, por mim. With com it joins up: comigo."
+  },
+  "mineiro#from-minas": {
+    "key": "mineiro#from-minas",
+    "kind": "word",
+    "lemma": "mineiro",
+    "gloss": "from Minas Gerais · miner",
+    "info": "Mineiro / mineira = from the state of Minas Gerais. Also a miner. Mineiros are famous for cheese bread, coffee and saying 'uai'."
+  },
+  "ministério-da-guerra#phrase": {
+    "key": "ministério-da-guerra#phrase",
+    "kind": "phrase",
+    "lemma": "Ministério da Guerra",
+    "gloss": "the Ministry of War",
+    "info": "The government department in charge of the army.",
+    "note": "Brazil has had a Ministério da Defesa since 1999 instead."
+  },
+  "ministro#minister": {
+    "key": "ministro#minister",
+    "kind": "word",
+    "lemma": "ministro",
+    "gloss": "minister (of government)",
+    "info": "Talking about 'a lua e os ministros' = the moon and the politicians: small talk."
+  },
+  "minúcia#detail": {
+    "key": "minúcia#detail",
+    "kind": "word",
+    "lemma": "minúcia",
+    "gloss": "small detail · minor point",
+    "info": "A tiny detail. Usually plural: as minúcias. Minucioso = meticulous."
+  },
+  "minuto#minute": {
+    "key": "minuto#minute",
+    "kind": "word",
+    "lemma": "minuto",
+    "gloss": "minute",
+    "info": "Um minuto! = Just a minute!"
+  },
+  "miséria#humiliation": {
+    "key": "miséria#humiliation",
+    "kind": "word",
+    "lemma": "miséria",
+    "gloss": "humiliation · wretched state · poverty",
+    "info": "Great poverty, or a wretched, shameful state. In speech 'uma miséria' = a pittance: ganha uma miséria (he earns a pittance)."
+  },
+  "misericórdia#mercy": {
+    "key": "misericórdia#mercy",
+    "kind": "word",
+    "lemma": "misericórdia",
+    "gloss": "mercy",
+    "info": "Mercy, compassion. The Santa Casa de Misericórdia hospitals are named after it."
+  },
+  "missa-nova#phrase": {
+    "key": "missa-nova#phrase",
+    "kind": "phrase",
+    "lemma": "missa nova",
+    "gloss": "a new priest's first mass",
+    "info": "Not just 'a new mass': the first mass a newly ordained priest celebrates."
+  },
+  "missa#mass": {
+    "key": "missa#mass",
+    "kind": "word",
+    "lemma": "missa",
+    "gloss": "mass (church service)",
+    "info": "Dizer missa = to say mass (what a priest does)."
+  },
+  "místico#mystical": {
+    "key": "místico#mystical",
+    "kind": "word",
+    "lemma": "místico",
+    "gloss": "mystical",
+    "info": "Mystical, spiritual; also a mystic."
+  },
+  "miúdo#tiny": {
+    "key": "miúdo#tiny",
+    "kind": "word",
+    "lemma": "miúdo",
+    "gloss": "tiny · small",
+    "note": "In Portugal 'miúdo' also means 'kid'; in Brazil it mostly means small."
   },
   "mobília#furniture": {
     "key": "mobília#furniture",
@@ -65,11 +656,332 @@
     "gloss": "furniture",
     "note": "Today 'móveis' is more common."
   },
-  "mais-ou-menos#phrase": {
-    "key": "mais-ou-menos#phrase",
+  "moça#girl": {
+    "key": "moça#girl",
+    "kind": "word",
+    "lemma": "moça",
+    "gloss": "girl · young woman",
+    "info": "Moça = a young woman; moço = a young man. Still common, a bit old-fashioned in big cities. The joke: he offers everything but female company."
+  },
+  "mocetão#fine-young-man": {
+    "key": "mocetão#fine-young-man",
+    "kind": "word",
+    "lemma": "mocetão",
+    "gloss": "fine young fellow · strapping lad",
+    "info": "A strong, good-looking young man: moço (young man) + -ão (big). Old-fashioned; today: 'um rapagão', 'um gato' (slang: a hunk).",
+    "note": "Today: 'gato' or 'rapagão'."
+  },
+  "mocidade#youth": {
+    "key": "mocidade#youth",
+    "kind": "word",
+    "lemma": "mocidade",
+    "gloss": "youth",
+    "note": "Old-fashioned today; Brazilians say 'juventude'. It comes from moço / moça (young man, young woman)."
+  },
+  "moço#young": {
+    "key": "moço#young",
+    "kind": "word",
+    "lemma": "moço",
+    "gloss": "young",
+    "info": "As an adjective: young. Ela ainda é moça = she's still young. As a noun, moço / moça = young man / young woman.",
+    "note": "Today people mostly say 'jovem' or 'nova': ela ainda é nova."
+  },
+  "moda#fashion": {
+    "key": "moda#fashion",
+    "kind": "word",
+    "lemma": "moda",
+    "gloss": "fashion",
+    "info": "Era moda = it was the fashion. Estar na moda = to be in fashion."
+  },
+  "modesto#modest": {
+    "key": "modesto#modest",
+    "kind": "word",
+    "lemma": "modesto",
+    "gloss": "modest"
+  },
+  "modo-de-falar#phrase": {
+    "key": "modo-de-falar#phrase",
     "kind": "phrase",
-    "lemma": "mais ou menos",
-    "gloss": "more or less",
-    "note": "Same today, and also 'so-so': 'Tudo bem?' 'Mais ou menos.'"
+    "lemma": "modo de falar",
+    "gloss": "figure of speech · way of speaking",
+    "info": "É um modo de falar = it's just a way of putting it. Today also 'é força de expressão'."
+  },
+  "modo#way": {
+    "key": "modo#way",
+    "kind": "word",
+    "lemma": "modo",
+    "gloss": "way · manner",
+    "info": "Deste modo = in this way. Um modo de falar = a way of speaking, a figure of speech."
+  },
+  "moléstia#illness": {
+    "key": "moléstia#illness",
+    "kind": "word",
+    "lemma": "moléstia",
+    "gloss": "illness · disease",
+    "info": "An illness.",
+    "note": "Formal or medical today; everyday: 'doença'. In the Northeast, 'moléstia!' is also an exclamation of annoyance."
+  },
+  "molesto#irksome": {
+    "key": "molesto#irksome",
+    "kind": "word",
+    "lemma": "molesto",
+    "gloss": "irksome · troublesome",
+    "note": "Rare today. Brazilians say 'chato' (annoying, a pain) or 'incômodo'."
+  },
+  "momento#moment": {
+    "key": "momento#moment",
+    "kind": "word",
+    "lemma": "momento",
+    "gloss": "moment",
+    "info": "A moment: um momento! = just a moment! No momento = at the moment."
+  },
+  "monotonia#monotony": {
+    "key": "monotonia#monotony",
+    "kind": "word",
+    "lemma": "monotonia",
+    "gloss": "monotony"
+  },
+  "montar#ride": {
+    "key": "montar#ride",
+    "kind": "verb",
+    "lemma": "montar",
+    "gloss": "to ride · to mount (a horse)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Montar = to get on a horse or other animal, or to ride: saber montar = to know how to ride. Montar a cavalo = to ride a horse. Montar also means to assemble, set up: montar um móvel (put together a piece of furniture).",
+      "ex": [
+        ["Você sabe montar a cavalo?","Can you ride a horse?"],
+        ["Ele montou na mula.","He got on the mule."],
+        ["Montei a estante sozinha.","I put the bookcase together on my own."]
+      ]
+    }
+  },
+  "monumental#monumental": {
+    "key": "monumental#monumental",
+    "kind": "word",
+    "lemma": "monumental",
+    "gloss": "monumental · grand"
+  },
+  "moral#moral": {
+    "key": "moral#moral",
+    "kind": "word",
+    "lemma": "moral",
+    "gloss": "moral · mental",
+    "info": "Moral, to do with right and wrong, or with the mind and spirit: forças morais = strength of mind, willpower. A moral = morals; o moral = morale."
+  },
+  "morar#live": {
+    "key": "morar#live",
+    "kind": "verb",
+    "lemma": "morar",
+    "gloss": "to live (reside)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Morar = to reside. Always 'morar em': moro em Copacabana.",
+      "ex": [
+        ["Onde você mora?","Where do you live?"],
+        ["Moro no Rio há dois anos.","I've lived in Rio for two years."]
+      ]
+    }
+  },
+  "moreno#dark": {
+    "key": "moreno#dark",
+    "kind": "word",
+    "lemma": "moreno",
+    "gloss": "dark (hair, skin) · brunette · tanned",
+    "info": "In Brazil moreno / morena describes dark hair, or a skin from olive to brown; it is often a fond word: morena!"
+  },
+  "morrer#die": {
+    "key": "morrer#die",
+    "kind": "verb",
+    "lemma": "morrer",
+    "gloss": "to die",
+    "verb": {
+      "form": "Regular -er verb; participles morrido and morto.",
+      "use": "Morrer = to die. Morrer de = to die of (and, in speech, 'to be dying of'): morrer de fome, de rir, de saudade.",
+      "ex": [
+        ["Meu avô morreu ano passado.","My grandfather died last year."],
+        ["Tô morrendo de fome!","I'm starving!"]
+      ]
+    }
+  },
+  "morte#death": {
+    "key": "morte#death",
+    "kind": "word",
+    "lemma": "morte",
+    "gloss": "death",
+    "info": "Death. Uma chatice de morte = deadly boring."
+  },
+  "morto#dead": {
+    "key": "morto#dead",
+    "kind": "word",
+    "lemma": "morto",
+    "gloss": "dead",
+    "info": "The past participle of morrer (to die), used as an adjective: nascer morto = to be stillborn. Morto de fome / de cansaço = starving / dead tired."
+  },
+  "mostrar#show": {
+    "key": "mostrar#show",
+    "kind": "verb",
+    "lemma": "mostrar",
+    "gloss": "to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mostrar = to show: me mostra! (show me!). Mostrar que = to show that.",
+      "ex": [
+        ["Me mostra a foto!","Show me the photo!"],
+        ["Isso mostra que ele estava certo.","That shows he was right."]
+      ]
+    }
+  },
+  "motivo#motif": {
+    "key": "motivo#motif",
+    "kind": "word",
+    "lemma": "motivo",
+    "gloss": "motif · theme",
+    "info": "In music or art: a recurring theme. Everyday: reason, motive (por que motivo?)."
+  },
+  "motivo#reason": {
+    "key": "motivo#reason",
+    "kind": "word",
+    "lemma": "motivo",
+    "gloss": "reason · motive"
+  },
+  "movediço#moving": {
+    "key": "movediço#moving",
+    "kind": "word",
+    "lemma": "movediço",
+    "gloss": "moving · unsteady · floating",
+    "info": "That moves easily, not fixed. Areia movediça = quicksand. Ponte movediça = a bridge that moves, a floating bridge."
+  },
+  "mover#move": {
+    "key": "mover#move",
+    "kind": "verb",
+    "lemma": "mover",
+    "gloss": "to move",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Mover = to move (something); mover-se = to move yourself. In speech mexer is more usual: não se mexe! (don't move!).",
+      "ex": [
+        ["Não consigo mover o braço.","I can't move my arm."],
+        ["Não se mexe!","Don't move! (everyday)"]
+      ]
+    }
+  },
+  "movimento#movement": {
+    "key": "movimento#movement",
+    "kind": "word",
+    "lemma": "movimento",
+    "gloss": "movement"
+  },
+  "mudança#change": {
+    "key": "mudança#change",
+    "kind": "word",
+    "lemma": "mudança",
+    "gloss": "change",
+    "info": "A change: mudança de planos. Also a house move: fazer a mudança = to move house. From mudar."
+  },
+  "mudar#change": {
+    "key": "mudar#change",
+    "kind": "verb",
+    "lemma": "mudar",
+    "gloss": "to change · to move (house)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Mudar = to change: mudar de ideia (to change your mind), mudar de roupa (to change clothes). Mudar-se = to move house: me mudei pro Rio.",
+      "ex": [
+        ["Mudei de ideia.","I've changed my mind."],
+        ["Ela se mudou para São Paulo.","She moved to São Paulo."]
+      ]
+    }
+  },
+  "mudo#silent": {
+    "key": "mudo#silent",
+    "kind": "word",
+    "lemma": "mudo",
+    "gloss": "silent · mute · speechless",
+    "info": "Not speaking, mute. Ficar mudo = to be struck dumb. Cinema mudo = silent film. On a phone: no mudo = on mute."
+  },
+  "muita-vez#phrase": {
+    "key": "muita-vez#phrase",
+    "kind": "phrase",
+    "lemma": "muita vez",
+    "gloss": "often",
+    "note": "Today: 'muitas vezes'."
+  },
+  "muito-e-muito#phrase": {
+    "key": "muito-e-muito#phrase",
+    "kind": "phrase",
+    "lemma": "muito e muito",
+    "gloss": "a great deal · a lot",
+    "info": "The repetition stresses it: estudar muito e muito = study and study."
+  },
+  "muito#many": {
+    "key": "muito#many",
+    "kind": "common",
+    "lemma": "muito / muita",
+    "gloss": "many · much · a lot of",
+    "info": "Before a noun it agrees: muitos encantos (many charms), muita gente (a lot of people). The book sometimes uses the singular for 'many': muito espinho = many a thorn."
+  },
+  "muito#very": {
+    "key": "muito#very",
+    "kind": "common",
+    "lemma": "muito (adverb)",
+    "gloss": "very · a lot",
+    "info": "Before an adjective or after a verb it never changes: muito bonitos (very pretty), estudou muito (he studied a lot)."
+  },
+  "mulher#woman": {
+    "key": "mulher#woman",
+    "kind": "word",
+    "lemma": "mulher",
+    "gloss": "woman",
+    "info": "Plural mulheres. Mulher also means 'wife': a minha mulher = my wife."
+  },
+  "mulheres-patuscas-de-windsor#phrase": {
+    "key": "mulheres-patuscas-de-windsor#phrase",
+    "kind": "phrase",
+    "lemma": "As Mulheres Patuscas de Windsor",
+    "gloss": "The Merry Wives of Windsor",
+    "info": "Shakespeare's comedy The Merry Wives of Windsor. Patusco = jolly, fond of fun (an old word). Brazilian editions today usually call it 'As Alegres Comadres de Windsor'."
+  },
+  "mundo#world": {
+    "key": "mundo#world",
+    "kind": "word",
+    "lemma": "mundo",
+    "gloss": "world",
+    "info": "Todo o mundo = the whole world. 'Todo mundo' (no 'o') = everybody."
+  },
+  "murmurar#murmur": {
+    "key": "murmurar#murmur",
+    "kind": "verb",
+    "lemma": "murmurar",
+    "gloss": "to murmur",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Murmurar = to murmur, say quietly. In speech: 'falar baixinho'.",
+      "ex": [
+        ["Ele murmurou um obrigado.","He murmured a thank-you."],
+        ["Fala baixinho, o bebê está dormindo.","Speak quietly, the baby is asleep (everyday)."]
+      ]
+    }
+  },
+  "muro#wall": {
+    "key": "muro#wall",
+    "kind": "word",
+    "lemma": "muro",
+    "gloss": "(outside) wall",
+    "info": "A free-standing wall round a yard or property. The wall of a room or building is 'parede'. Ficar em cima do muro = to sit on the fence."
+  },
+  "música#music": {
+    "key": "música#music",
+    "kind": "word",
+    "lemma": "música",
+    "gloss": "music · song",
+    "info": "Music; also a song: qual é a sua música favorita?"
+  },
+  "músico#musician": {
+    "key": "músico#musician",
+    "kind": "word",
+    "lemma": "músico",
+    "gloss": "musician · composer",
+    "info": "A musician. Here: the composer of the score."
   }
 }

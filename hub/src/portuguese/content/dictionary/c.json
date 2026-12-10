@@ -1,6 +1,2148 @@
 {
-  "com#with": {"key":"com#with","kind":"common","lemma":"com","gloss":"with"},
-  "como#as": {"key":"como#as","kind":"common","lemma":"como","gloss":"as · like · how"},
+  "cá#here": {
+    "key": "cá#here",
+    "kind": "common",
+    "lemma": "cá",
+    "gloss": "here",
+    "info": "Here, to where I am, usually after a verb of movement: vem cá! (come here!). Brazilians mostly say 'aqui', but 'vem cá' and 'para cá' are everyday."
+  },
+  "cabeça#head": {
+    "key": "cabeça#head",
+    "kind": "word",
+    "lemma": "cabeça",
+    "gloss": "head",
+    "info": "Head. Perder a cabeça = to lose your head; de cabeça para baixo = upside down."
+  },
+  "cabeleira#head-of-hair": {
+    "key": "cabeleira#head-of-hair",
+    "kind": "word",
+    "lemma": "cabeleira",
+    "gloss": "head of hair · (cabeleira postiça) wig",
+    "info": "A full, thick or long head of hair. Cabeleira postiça = a wig."
+  },
+  "cabelo#hair": {
+    "key": "cabelo#hair",
+    "kind": "word",
+    "lemma": "cabelo",
+    "gloss": "hair (on the head)",
+    "info": "Brazilians use the singular for a head of hair: meu cabelo. The book's plural 'os cabelos' is more literary."
+  },
+  "caber#fit": {
+    "key": "caber#fit",
+    "kind": "verb",
+    "lemma": "caber",
+    "gloss": "to fit · to have room",
+    "verb": {
+      "form": "Irregular: caibo, cabe; pretérito coube; subjunctive caiba.",
+      "use": "To fit into a space: não cabe = it doesn't fit. Cabe a você = it's up to you.",
+      "ex": [
+        ["A mala não cabe no carro.","The suitcase doesn't fit in the car."],
+        ["Cabe a você decidir.","It's up to you to decide."]
+      ]
+    }
+  },
+  "cada-um#phrase": {
+    "key": "cada-um#phrase",
+    "kind": "phrase",
+    "lemma": "cada um",
+    "gloss": "each one · everyone",
+    "info": "Cada um sabe de si = everyone knows his own business. Cada um por si = every man for himself."
+  },
+  "cada#each": {
+    "key": "cada#each",
+    "kind": "common",
+    "lemma": "cada",
+    "gloss": "each · every",
+    "info": "Cada um = each one, everyone. Cada vez = each time."
+  },
+  "cair#fall": {
+    "key": "cair#fall",
+    "kind": "verb",
+    "lemma": "cair",
+    "gloss": "to fall · to drop",
+    "verb": {
+      "form": "Irregular: caio, cai, caímos, caem; imperfeito caía.",
+      "use": "Cair = to fall: caí da bicicleta (I fell off my bike). Many uses: a ficha caiu (the penny dropped), cair bem (to suit, go down well), cair na real (to face reality).",
+      "ex": [
+        ["Cuidado pra não cair!","Careful not to fall!"],
+        ["Essa cor cai bem em você.","That colour suits you."],
+        ["A ficha caiu.","The penny dropped."]
+      ]
+    }
+  },
+  "calado#quiet": {
+    "key": "calado#quiet",
+    "kind": "word",
+    "lemma": "calado",
+    "gloss": "quiet · silent",
+    "info": "From calar, to fall silent. Ficar calado = to keep quiet. Cala a boca! = shut up!"
+  },
+  "calar#fall-silent": {
+    "key": "calar#fall-silent",
+    "kind": "verb",
+    "lemma": "calar",
+    "gloss": "(calar-se) to fall silent · to keep quiet",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Calar-se = to go quiet: ela se calou. Cala a boca! = shut up! (rude). Quem cala consente = silence means consent.",
+      "ex": [
+        ["Ele se calou de repente.","He suddenly went quiet."],
+        ["Cala a boca!","Shut up!"]
+      ]
+    }
+  },
+  "calça#trousers": {
+    "key": "calça#trousers",
+    "kind": "word",
+    "lemma": "calça",
+    "gloss": "trousers",
+    "info": "The book says 'as calças' (plural); Brazilians today say 'a calça' (singular): uma calça jeans."
+  },
+  "calçar#wear-shoes": {
+    "key": "calçar#wear-shoes",
+    "kind": "verb",
+    "lemma": "calçar",
+    "gloss": "to wear · to put on (shoes)",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (calcei).",
+      "use": "Calçar = to put on or wear shoes, socks, gloves: calça o tênis! Quanto você calça? = what's your shoe size? (Vestir is for clothes.)",
+      "ex": [
+        ["Calça o sapato, vamos sair.","Put your shoes on, we're going out."],
+        ["Eu calço 38.","I'm a size 38 (shoes)."]
+      ]
+    }
+  },
+  "calcular#calculate": {
+    "key": "calcular#calculate",
+    "kind": "verb",
+    "lemma": "calcular",
+    "gloss": "to calculate · to work out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Calcular = to calculate, to work out. Calculado = calculated, deliberate, planned. Calcula! (slang) = just imagine!",
+      "ex": [
+        ["Calculei o preço.","I worked out the price."],
+        ["Um gesto calculado.","A calculated gesture."]
+      ]
+    }
+  },
+  "cálculo#scheme": {
+    "key": "cálculo#scheme",
+    "kind": "word",
+    "lemma": "cálculo",
+    "gloss": "calculation · scheme · ulterior motive",
+    "info": "Cálculo = a calculation, and a scheming motive: he does things por cálculo (out of calculation). Also maths: calculus, and a (kidney) stone."
+  },
+  "cálice#chalice": {
+    "key": "cálice#chalice",
+    "kind": "word",
+    "lemma": "cálice (1899: cálix)",
+    "gloss": "chalice (at mass)",
+    "info": "The cup that holds the wine at mass. The book spells it cálix, an older form; today cálice.",
+    "note": "Today written cálice."
+  },
+  "cálice#glass": {
+    "key": "cálice#glass",
+    "kind": "word",
+    "lemma": "cálice (1899: cálix)",
+    "gloss": "small wine glass · chalice",
+    "info": "A small stemmed glass for wine or liqueur; also the chalice at Mass. The book spells it cálix, an older form.",
+    "note": "Today written cálice. Chico Buarque and Gilberto Gil's song 'Cálice' (written 1973, censored, released 1978) plays on 'cale-se' (shut up)."
+  },
+  "calor#heat": {
+    "key": "calor#heat",
+    "kind": "word",
+    "lemma": "calor",
+    "gloss": "heat",
+    "info": "Que calor! = It's so hot! Estou com calor = I'm hot."
+  },
+  "calva#bald-patch": {
+    "key": "calva#bald-patch",
+    "kind": "word",
+    "lemma": "calva",
+    "gloss": "bald patch · baldness",
+    "info": "Calvo = bald.",
+    "note": "In speech: 'careca' (bald, a bald head)."
+  },
+  "cama#bed": {
+    "key": "cama#bed",
+    "kind": "word",
+    "lemma": "cama",
+    "gloss": "bed"
+  },
+  "camafeu#cameo": {
+    "key": "camafeu#cameo",
+    "kind": "word",
+    "lemma": "camafeu",
+    "gloss": "cameo",
+    "info": "A brooch with a small figure carved in relief."
+  },
+  "camarote#box": {
+    "key": "camarote#box",
+    "kind": "word",
+    "lemma": "camarote",
+    "gloss": "box (in a theatre) · cabin",
+    "info": "A private box at the theatre. Today also a VIP box at Carnival or a stadium, and a cabin on a ship."
+  },
+  "caminhar#walk": {
+    "key": "caminhar#walk",
+    "kind": "verb",
+    "lemma": "caminhar",
+    "gloss": "to walk · to head (towards)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Caminhar = to walk, go on foot; caminhar para = to head towards. Today 'caminhada' is a walk for exercise: fazer caminhada.",
+      "ex": [
+        ["Caminhei até a praia.","I walked to the beach."],
+        ["Faço caminhada todo dia.","I go for a walk every day."]
+      ]
+    }
+  },
+  "campo-santo#cemetery": {
+    "key": "campo-santo#cemetery",
+    "kind": "word",
+    "lemma": "campo-santo",
+    "gloss": "cemetery",
+    "info": "Literally 'holy field'. 'Foram estudar a geologia dos campos-santos' is a joke: they are dead and buried.",
+    "note": "Literary today; the everyday word is 'cemitério'."
+  },
+  "canário#canary": {
+    "key": "canário#canary",
+    "kind": "word",
+    "lemma": "canário",
+    "gloss": "canary",
+    "info": "A small yellow songbird kept in cages."
+  },
+  "cândido#innocent": {
+    "key": "cândido#innocent",
+    "kind": "word",
+    "lemma": "cândido",
+    "gloss": "innocent · pure",
+    "info": "Printed 'candida' in this text; spelled cândida today. From the Latin for 'white'."
+  },
+  "canoa#canoe": {
+    "key": "canoa#canoe",
+    "kind": "word",
+    "lemma": "canoa",
+    "gloss": "canoe · small boat",
+    "info": "A canoe, a small open boat; a word from the Taíno language of the Caribbean."
+  },
+  "cansado#tired": {
+    "key": "cansado#tired",
+    "kind": "word",
+    "lemma": "cansado",
+    "gloss": "tired · weary",
+    "info": "Tired. Cansado de = tired of, fed up with."
+  },
+  "cansar#tire": {
+    "key": "cansar#tire",
+    "kind": "verb",
+    "lemma": "cansar",
+    "gloss": "to tire · to grow tiresome",
+    "verb": {
+      "form": "Regular -ar verb; participle cansado.",
+      "use": "Cansar = to tire, to wear out. Tudo cansa = everything gets tiring. Estar cansado = to be tired. Cansar de = to get tired of: cansei de esperar.",
+      "ex": [
+        ["Esse trabalho cansa.","This work is tiring."],
+        ["Cansei de esperar.","I got tired of waiting."],
+        ["Estou cansada.","I'm tired."]
+      ]
+    }
+  },
+  "cansativo#tiring": {
+    "key": "cansativo#tiring",
+    "kind": "word",
+    "lemma": "cansativo",
+    "gloss": "tiring · tiresome"
+  },
+  "cantar#sing": {
+    "key": "cantar#sing",
+    "kind": "verb",
+    "lemma": "cantar",
+    "gloss": "to sing",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To sing. In Brazilian slang, cantar alguém = to chat someone up.",
+      "ex": [
+        ["Ela canta muito bem.","She sings really well."],
+        ["Ele tentou me cantar na festa.","He tried to chat me up at the party."]
+      ]
+    }
+  },
+  "cantarolar#hum": {
+    "key": "cantarolar#hum",
+    "kind": "verb",
+    "lemma": "cantarolar",
+    "gloss": "to hum · to sing softly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To hum or sing quietly to yourself, half under your breath.",
+      "ex": [
+        ["Ela cantarolava enquanto cozinhava.","She hummed while she cooked."],
+        ["Ele sempre cantarola no banho.","He always sings to himself in the shower."]
+      ]
+    }
+  },
+  "cantilena#same-old-song": {
+    "key": "cantilena#same-old-song",
+    "kind": "word",
+    "lemma": "cantilena",
+    "gloss": "the same old song · singsong · drone",
+    "info": "A slow, monotonous song; figuratively, the same tiresome words said over and over. A mesma cantilena = the same old story. Speech: a mesma ladainha, o mesmo papo."
+  },
+  "canto#corner": {
+    "key": "canto#corner",
+    "kind": "word",
+    "lemma": "canto",
+    "gloss": "corner",
+    "info": "Canto also means 'song' (from cantar)."
+  },
+  "capaz#able": {
+    "key": "capaz#able",
+    "kind": "word",
+    "lemma": "capaz",
+    "gloss": "able · capable",
+    "info": "Capaz de = able to. In Brazilian speech also 'likely': é capaz de chover = it might rain. Plural capazes."
+  },
+  "capitalismo#capitalism": {
+    "key": "capitalismo#capitalism",
+    "kind": "word",
+    "lemma": "capitalismo",
+    "gloss": "capitalism · (here) living off capital",
+    "info": "Today: capitalism, the economic system. In the book (1899) it is a joke: 'as serenas funções do capitalismo' = the calm life of a capitalista, a man who lives on the income from his money."
+  },
+  "capitolina#capitolina": {
+    "key": "capitolina#capitolina",
+    "kind": "name",
+    "lemma": "Capitolina",
+    "gloss": "Capitolina (Capitu's full name)",
+    "info": "Capitu's full name. Capitu is its short, affectionate form."
+  },
+  "capitu#capitu": {
+    "key": "capitu#capitu",
+    "kind": "name",
+    "lemma": "Capitu",
+    "gloss": "Capitu",
+    "info": "Short for Capitolina, the girl next door, Pádua's daughter."
+  },
+  "capítulo#chapter": {
+    "key": "capítulo#chapter",
+    "kind": "word",
+    "lemma": "capítulo",
+    "gloss": "chapter · episode",
+    "info": "A chapter of a book; also an episode of a telenovela: o capítulo de hoje."
+  },
+  "capote#thrashing": {
+    "key": "capote#thrashing",
+    "kind": "word",
+    "lemma": "capote",
+    "gloss": "thrashing · crushing win (in a game)",
+    "info": "In games, a capote is a win by a huge margin. 'Você o que quer é um capote' = what you want is to thrash me (at backgammon). Capote also means a long cloak.",
+    "note": "Still used in games: dar um capote = to thrash someone; levar um capote = to be thrashed."
+  },
+  "cara#face": {
+    "key": "cara#face",
+    "kind": "word",
+    "lemma": "cara",
+    "gloss": "face",
+    "info": "A cara = the face. In Brazilian slang 'o cara' = the guy, and 'cara!' = man!, dude!"
+  },
+  "caráter#character": {
+    "key": "caráter#character",
+    "kind": "word",
+    "lemma": "caráter",
+    "gloss": "character · nature",
+    "info": "A person's character, moral nature. Plural caracteres. Sem caráter = unprincipled, dishonest."
+  },
+  "carne#flesh": {
+    "key": "carne#flesh",
+    "kind": "word",
+    "lemma": "carne",
+    "gloss": "flesh · meat",
+    "info": "Meat, and the flesh of the body. As carnes = a person's bulk, his body. Em carne e osso = in the flesh."
+  },
+  "caro#dear": {
+    "key": "caro#dear",
+    "kind": "word",
+    "lemma": "caro",
+    "gloss": "dear · expensive",
+    "info": "Meu caro = my dear (in a letter). Usually caro means expensive: tá caro!"
+  },
+  "carola#holy-joe": {
+    "key": "carola#holy-joe",
+    "kind": "word",
+    "lemma": "carola",
+    "gloss": "bigot · over-devout churchgoer",
+    "info": "Someone who is excessively devout and always at church (= beato). Still used in Brazil, mostly with scorn: ela é muito carola."
+  },
+  "carregar#lay-on": {
+    "key": "carregar#lay-on",
+    "kind": "verb",
+    "lemma": "carregar",
+    "gloss": "to lay it on (thick) · to load · to carry",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (carreguei).",
+      "use": "Carregar = to carry, load: carregar as malas; to charge (a phone): carregar o celular. Carregar (em / no) = to overdo, lay it on: carregar no sal (put in too much salt), carregar no sotaque (lay on the accent).",
+      "ex": [
+        ["Não carrega no sal!","Don't overdo the salt!"],
+        ["Preciso carregar o celular.","I need to charge my phone."],
+        ["Ele carregou as malas.","He carried the suitcases."]
+      ]
+    }
+  },
+  "casa-de-sapé#phrase": {
+    "key": "casa-de-sapé#phrase",
+    "kind": "phrase",
+    "lemma": "casa de sapé",
+    "gloss": "thatched hut",
+    "info": "Sapé is a tall grass used for thatching: the home of the poor in the countryside."
+  },
+  "casa#house": {
+    "key": "casa#house",
+    "kind": "word",
+    "lemma": "casa",
+    "gloss": "house · home"
+  },
+  "casaca#tailcoat": {
+    "key": "casaca#tailcoat",
+    "kind": "word",
+    "lemma": "casaca",
+    "gloss": "tailcoat",
+    "info": "A formal coat with tails, worn on grand occasions."
+  },
+  "casar#marry": {
+    "key": "casar#marry",
+    "kind": "verb",
+    "lemma": "casar",
+    "gloss": "to marry · to get married",
+    "verb": {
+      "form": "Regular -ar verb; participle casado.",
+      "use": "Casar (com) or casar-se (com) = to marry, get married: casou com a vizinha. Casado = married. Recém-casados = newlyweds. Casar bem = to marry happily, or well.",
+      "ex": [
+        ["Eles se casaram em maio.","They got married in May."],
+        ["Ela é casada com um francês.","She's married to a Frenchman."],
+        ["Casou com a namorada de infância.","He married his childhood sweetheart."]
+      ]
+    }
+  },
+  "casar#match": {
+    "key": "casar#match",
+    "kind": "verb",
+    "lemma": "casar (casar-se com / a)",
+    "gloss": "to match · to go well with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Of things: to fit together, go well: as cores casam bem (the colours go well together). Of people: to marry.",
+      "ex": [
+        ["Essas cores casam bem.","These colours go well together."],
+        ["O vinho casa com o prato.","The wine goes with the dish."]
+      ]
+    }
+  },
+  "caseiro#homely": {
+    "key": "caseiro#homely",
+    "kind": "word",
+    "lemma": "caseiro",
+    "gloss": "for the house · home-made · homely",
+    "info": "Veste caseira = clothes for wearing at home. Comida caseira = home cooking. Uma pessoa caseira = a homebody."
+  },
+  "casmurro#withdrawn": {
+    "key": "casmurro#withdrawn",
+    "kind": "word",
+    "lemma": "casmurro",
+    "gloss": "withdrawn, sullen (man) · stubborn",
+    "info": "Two meanings. The dictionaries of the time gave 'stubborn, obstinate' first. The everyday meaning the neighbours mean is 'a quiet, withdrawn, sullen man'.",
+    "modern": {
+      "line": "Casmurro aqui não tem o sentido do dicionário, mas o que o povo deu: o de um homem calado e fechado.",
+      "how": "To describe someone like this today: fechado (reserved, closed off), na dele (keeps to himself), ranzinza (grumpy), carrancudo (scowling).",
+      "ex": [
+        ["Ele é muito fechado.","He's very reserved."],
+        ["Ela fica na dela.","She keeps to herself."],
+        ["Meu avô é meio ranzinza.","My grandpa is a bit grumpy."]
+      ],
+      "left": "Casmurro lives on mostly through this book: 'Dom Casmurro' is the name for any withdrawn, gloomy man. Dictionaries keep both senses: teimoso (stubborn) and retraído (withdrawn)."
+    }
+  },
+  "casuarina#casuarina-tree": {
+    "key": "casuarina#casuarina-tree",
+    "kind": "word",
+    "lemma": "casuarina",
+    "gloss": "casuarina tree (she-oak)"
+  },
+  "catar#pick-through": {
+    "key": "catar#pick-through",
+    "kind": "verb",
+    "lemma": "catar",
+    "gloss": "to pick through · to search · to pick out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Catar = to search carefully, pick out one by one: catar feijão (pick over the beans for stones, a Brazilian kitchen chore), catar piolho (pick out lice), catar conchas na praia (collect shells). In speech: vai catar coquinho! = get lost!",
+      "ex": [
+        ["Minha avó catava feijão na varanda.","My grandmother picked over the beans on the veranda."],
+        ["Catei moedas pelo chão.","I picked up coins off the floor."],
+        ["Vai catar coquinho!","Get lost! (lit. go pick up little coconuts)"]
+      ]
+    }
+  },
+  "católico#catholic": {
+    "key": "católico#catholic",
+    "kind": "word",
+    "lemma": "católico",
+    "gloss": "catholic · universal · Catholic",
+    "info": "Of the Catholic Church; also, from the Greek, 'universal': a língua católica dos homens = the universal language of mankind (a pun)."
+  },
+  "causa#cause": {
+    "key": "causa#cause",
+    "kind": "word",
+    "lemma": "causa",
+    "gloss": "cause · reason",
+    "info": "A causa de = the cause of. Por causa de = because of: por causa da chuva (because of the rain), a very common phrase."
+  },
+  "cavalheiro#gentleman": {
+    "key": "cavalheiro#gentleman",
+    "kind": "word",
+    "lemma": "cavalheiro",
+    "gloss": "gentleman",
+    "info": "A gentleman, a well-mannered man: ele é um cavalheiro. Not to be confused with cavaleiro (a rider, a knight)."
+  },
+  "cavalo-do-cabo#phrase": {
+    "key": "cavalo-do-cabo#phrase",
+    "kind": "phrase",
+    "lemma": "cavalo do Cabo",
+    "gloss": "a horse from the Cape",
+    "info": "A horse from the Cape of Good Hope, in southern Africa: an imported horse, a costly show of wealth."
+  },
+  "cavalo#horse": {
+    "key": "cavalo#horse",
+    "kind": "word",
+    "lemma": "cavalo",
+    "gloss": "horse",
+    "info": "A cavalo = on horseback. Andar a cavalo = to ride."
+  },
+  "caverna#cave": {
+    "key": "caverna#cave",
+    "kind": "word",
+    "lemma": "caverna",
+    "gloss": "cave · den"
+  },
+  "ceder#give-in": {
+    "key": "ceder#give-in",
+    "kind": "verb",
+    "lemma": "ceder",
+    "gloss": "to give in (to) · to give up",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Ceder = to give in, yield, give up: ceder o lugar (give up your seat). Ceder a = to give way to: cedendo a antigos rancores = giving way to old grudges.",
+      "ex": [
+        ["Ele cedeu o lugar a uma senhora.","He gave up his seat to a lady."],
+        ["Não vou ceder.","I'm not going to give in."]
+      ]
+    }
+  },
+  "cedo#early": {
+    "key": "cedo#early",
+    "kind": "word",
+    "lemma": "cedo",
+    "gloss": "early · soon",
+    "info": "Early: acordar cedo (wake up early). Mais cedo ou mais tarde = sooner or later."
+  },
+  "célebre#famous": {
+    "key": "célebre#famous",
+    "kind": "word",
+    "lemma": "célebre",
+    "gloss": "famous · memorable"
+  },
+  "cem#hundred": {
+    "key": "cem#hundred",
+    "kind": "common",
+    "lemma": "cem",
+    "gloss": "a hundred · one hundred",
+    "info": "A hundred, before a noun: cem missas. Cento is used in 101–199: cento e um. Cem por cento = 100%."
+  },
+  "centena#hundred": {
+    "key": "centena#hundred",
+    "kind": "word",
+    "lemma": "centena",
+    "gloss": "a hundred · hundreds",
+    "info": "A group of a hundred: centenas de pessoas = hundreds of people. Also dezena (ten) and milhar (thousand)."
+  },
+  "central#central-railway": {
+    "key": "central#central-railway",
+    "kind": "name",
+    "lemma": "Central",
+    "gloss": "the Central (railway line)",
+    "info": "The Estrada de Ferro Central do Brasil, the railway from the centre of Rio through the northern suburbs, such as Engenho Novo. It took this name in 1889. Rio people still call the main station 'a Central'."
+  },
+  "centro#centre": {
+    "key": "centro#centre",
+    "kind": "word",
+    "lemma": "centro",
+    "gloss": "centre · middle"
+  },
+  "cera#wax": {
+    "key": "cera#wax",
+    "kind": "word",
+    "lemma": "cera",
+    "gloss": "wax",
+    "info": "Wax (of candles, bees, polish). Cor de cera = the yellowish-white of a candle: deathly pale. Fazer cera = to dawdle, waste time on purpose (in football: to slow the game)."
+  },
+  "cercar#surround": {
+    "key": "cercar#surround",
+    "kind": "verb",
+    "lemma": "cercar",
+    "gloss": "to surround · to fence in",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (cerquei).",
+      "use": "Cercar = to surround, enclose, fence in. Cercado de = surrounded by: cercado de amigos.",
+      "ex": [
+        ["A casa é cercada de árvores.","The house is surrounded by trees."],
+        ["Os fãs cercaram o carro.","The fans surrounded the car."]
+      ]
+    }
+  },
+  "cerimônia#ceremony": {
+    "key": "cerimônia#ceremony",
+    "kind": "word",
+    "lemma": "cerimônia",
+    "gloss": "ceremony · formality",
+    "info": "De cerimônia = formal. 'Sem cerimônia' = without fuss, make yourself at home."
+  },
+  "cerrar#clench": {
+    "key": "cerrar#clench",
+    "kind": "verb",
+    "lemma": "cerrar",
+    "gloss": "to clench · to close tightly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cerrar = to close tightly: cerrar os dentes / os punhos (clench your teeth / fists). Literary; speech: fechar, apertar. Cerrado (closed, dense) is also the name of Brazil's central savanna.",
+      "ex": [
+        ["Ele cerrou os punhos.","He clenched his fists."],
+        ["Ela fechou a boca e apertou os dentes.","She shut her mouth and clenched her teeth. (speech)"]
+      ]
+    }
+  },
+  "certamente#certainly": {
+    "key": "certamente#certainly",
+    "kind": "word",
+    "lemma": "certamente",
+    "gloss": "certainly · surely",
+    "info": "Certo + -mente (= -ly): surely, without doubt. Also 'certainly!' as an answer. Speech: com certeza."
+  },
+  "certidão#certificate": {
+    "key": "certidão#certificate",
+    "kind": "word",
+    "lemma": "certidão",
+    "gloss": "certificate",
+    "info": "An official certificate: certidão de nascimento = birth certificate."
+  },
+  "certo#certain": {
+    "key": "certo#certain",
+    "kind": "common",
+    "lemma": "certo",
+    "gloss": "a certain · some · right",
+    "info": "Before a noun: a certain, some (certa autoridade = a certain authority). After a noun or alone: right, correct (está certo = that's right)."
+  },
+  "cerzir#darn": {
+    "key": "cerzir#darn",
+    "kind": "verb",
+    "lemma": "cerzir",
+    "gloss": "to darn (mend)",
+    "verb": {
+      "form": "Irregular in the eu form: cirzo, cirze.",
+      "use": "Cerzir = to darn, mend with stitches that hardly show. Rare today; in speech 'remendar', 'costurar'.",
+      "ex": [
+        ["Ela cerzia as meias.","She used to darn the socks."],
+        ["Remendei a calça.","I patched up the trousers (everyday)."]
+      ]
+    }
+  },
+  "césar#julius-caesar": {
+    "key": "césar#julius-caesar",
+    "kind": "name",
+    "lemma": "César",
+    "gloss": "Julius Caesar",
+    "info": "Roman general and dictator."
+  },
+  "cetim#satin": {
+    "key": "cetim#satin",
+    "kind": "word",
+    "lemma": "cetim",
+    "gloss": "satin"
+  },
+  "céu#heaven": {
+    "key": "céu#heaven",
+    "kind": "word",
+    "lemma": "céu",
+    "gloss": "heaven · sky",
+    "info": "The sky, and Heaven. Céu azul = blue sky. In the book, heaven as the home of God and the angels."
+  },
+  "chá#tea": {
+    "key": "chá#tea",
+    "kind": "word",
+    "lemma": "chá",
+    "gloss": "tea · light evening meal",
+    "info": "In 1899 Rio, 'tomar chá' was also a light evening meal with tea, bread and cakes."
+  },
+  "chácara#grounds": {
+    "key": "chácara#grounds",
+    "kind": "word",
+    "lemma": "chácara",
+    "gloss": "grounds · garden · small country property",
+    "info": "In 1850s Rio, a house with a large garden and outbuildings. Ao fundo da chácara = at the back of the grounds."
+  },
+  "chacarinha#little-garden": {
+    "key": "chacarinha#little-garden",
+    "kind": "word",
+    "lemma": "chácara + -inha",
+    "gloss": "a little garden plot",
+    "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
+    "note": "Still used: 'chácara' is a weekend country place."
+  },
+  "chamado#called": {
+    "key": "chamado#called",
+    "kind": "word",
+    "lemma": "chamado",
+    "gloss": "called · (os chamados) those who are called",
+    "info": "From chamar (to call). 'Muitos são os chamados, poucos os escolhidos' = many are called, but few are chosen (Matthew 22:14). Today also a call-out, a service ticket."
+  },
+  "chamar#call": {
+    "key": "chamar#call",
+    "kind": "verb",
+    "lemma": "chamar",
+    "gloss": "to call",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Chamar = to call (someone, a name, a taxi). Chamar alguém de… = to call someone something: me chamam de Dom Casmurro. Como você se chama? = What's your name?",
+      "ex": [
+        ["Como você se chama?","What's your name?"],
+        ["Me chamam de Bia.","They call me Bia."],
+        ["Chama um táxi.","Call a taxi."]
+      ]
+    }
+  },
+  "chão#ground": {
+    "key": "chão#ground",
+    "kind": "word",
+    "lemma": "chão",
+    "gloss": "ground · floor",
+    "info": "The ground, or the floor of a room: senta no chão (sit on the floor)."
+  },
+  "chapéu#hat": {
+    "key": "chapéu#hat",
+    "kind": "word",
+    "lemma": "chapéu",
+    "gloss": "hat",
+    "info": "A hat. In the 1800s men raised or touched their hats to greet people in the street. Chapéu-coco = bowler hat; chapéu de palha = straw hat."
+  },
+  "charlatão#charlatan": {
+    "key": "charlatão#charlatan",
+    "kind": "word",
+    "lemma": "charlatão",
+    "gloss": "charlatan · quack"
+  },
+  "chave#key": {
+    "key": "chave#key",
+    "kind": "word",
+    "lemma": "chave",
+    "gloss": "key",
+    "info": "Fechar à chave = to lock. Chave also = key point: a chave do problema."
+  },
+  "chegar-a#go-so-far": {
+    "key": "chegar-a#go-so-far",
+    "kind": "common",
+    "lemma": "chegar a + infinitive",
+    "gloss": "to go so far as to · to even (do)",
+    "info": "Chegar a + infinitive = to go as far as doing something: chegaram a dizer = they even said."
+  },
+  "chegar#arrive": {
+    "key": "chegar#arrive",
+    "kind": "verb",
+    "lemma": "chegar",
+    "gloss": "to arrive · to come",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (cheguei).",
+      "use": "To arrive: chegar a / em um lugar (Brazilians mostly say 'chegar em'). Chega! = that's enough!",
+      "ex": [
+        ["Cheguei em casa tarde.","I got home late."],
+        ["Chega! Não aguento mais.","Enough! I can't take any more."]
+      ]
+    }
+  },
+  "chegar#go-so-far": {
+    "key": "chegar#go-so-far",
+    "kind": "verb",
+    "lemma": "chegar (chegar a)",
+    "gloss": "to go so far as (to)",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (cheguei).",
+      "use": "Chegar a + infinitive = to go so far as to, to even do: chegou a chorar (he even cried).",
+      "ex": [
+        ["Ele chegou a pedir desculpas.","He even apologised."],
+        ["Cheguei a pensar que você não vinha.","I actually started to think you weren't coming."]
+      ]
+    }
+  },
+  "cheio#full": {
+    "key": "cheio#full",
+    "kind": "word",
+    "lemma": "cheio",
+    "gloss": "full",
+    "info": "Cheio de = full of. In slang 'estar cheio' = to be fed up: tô cheio disso!"
+  },
+  "cheio#plump": {
+    "key": "cheio#plump",
+    "kind": "word",
+    "lemma": "cheio",
+    "gloss": "full-figured · plump",
+    "info": "Of a person's body: well-filled, full-figured. Rosto cheio = a round face. Today for a person: cheinha (affectionate) or gordinha."
+  },
+  "cheirar#smell": {
+    "key": "cheirar#smell",
+    "kind": "verb",
+    "lemma": "cheirar",
+    "gloss": "to smell",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cheirar a = to smell of (more usual in Portugal); Brazil also says 'ter cheiro de': a casa tem cheiro de café. Cheirar (with an object) = to sniff.",
+      "ex": [
+        ["Isso cheira a queimado.","This smells burnt."],
+        ["A cozinha tem cheiro de bolo.","The kitchen smells of cake. (everyday)"]
+      ]
+    }
+  },
+  "chianti#chianti": {
+    "key": "chianti#chianti",
+    "kind": "name",
+    "lemma": "Chianti",
+    "gloss": "Chianti (Italian red wine)",
+    "info": "A red wine from Tuscany, in Italy."
+  },
+  "chita#chintz": {
+    "key": "chita#chintz",
+    "kind": "word",
+    "lemma": "chita",
+    "gloss": "chintz (cheap printed cotton)",
+    "info": "A cheap, brightly printed cotton cloth. Still used in Brazil for festa junina decorations."
+  },
+  "chorar#cry": {
+    "key": "chorar#cry",
+    "kind": "verb",
+    "lemma": "chorar",
+    "gloss": "to cry · to weep",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Chorar = to cry. Chorar de rir = to cry with laughter. Choro = crying; also a style of Brazilian music.",
+      "ex": [
+        ["Por que você está chorando?","Why are you crying?"],
+        ["Chorei de rir.","I laughed till I cried."]
+      ]
+    }
+  },
+  "choro#crying": {
+    "key": "choro#crying",
+    "kind": "word",
+    "lemma": "choro",
+    "gloss": "crying · weeping",
+    "info": "Crying, tears. Cousa de choro = something to cry about. Also choro (chorinho), the instrumental music born in Rio in the late 1800s."
+  },
+  "chover#rain": {
+    "key": "chover#rain",
+    "kind": "verb",
+    "lemma": "chover",
+    "gloss": "to rain",
+    "verb": {
+      "form": "Regular -er verb; used only in the 3rd person: chove, choveu, chovesse.",
+      "use": "Chover = to rain. It has no subject: está chovendo (it's raining). Chover a cântaros = to pour. Chover no molhado = to state the obvious, waste effort.",
+      "ex": [
+        ["Vai chover hoje?","Is it going to rain today?"],
+        ["Choveu a noite toda.","It rained all night."]
+      ]
+    }
+  },
+  "chupado#hollow-cheeked": {
+    "key": "chupado#hollow-cheeked",
+    "kind": "word",
+    "lemma": "chupado",
+    "gloss": "hollow-cheeked · gaunt",
+    "info": "From chupar (to suck): 'sucked in', thin in the face.",
+    "note": "Today: 'abatido', 'de cara chupada'."
+  },
+  "cidade#city": {
+    "key": "cidade#city",
+    "kind": "word",
+    "lemma": "cidade",
+    "gloss": "city · town · (here) the centre of Rio",
+    "info": "In the book 'a cidade' often means the centre of Rio, as opposed to the suburbs."
+  },
+  "cigarra#cicada": {
+    "key": "cigarra#cicada",
+    "kind": "word",
+    "lemma": "cigarra",
+    "gloss": "cicada",
+    "info": "The insect whose loud singing marks the hot season in Brazil."
+  },
+  "cima#top": {
+    "key": "cima#top",
+    "kind": "common",
+    "lemma": "cima",
+    "gloss": "top · (de cima) from above · (em cima) on top",
+    "info": "Used only in phrases: em cima = on top, upstairs; de cima = from above; para cima = upwards; lá em cima = up there. De cima de si = from its own top, from up high."
+  },
+  "cinco#five": {
+    "key": "cinco#five",
+    "kind": "common",
+    "lemma": "cinco",
+    "gloss": "five"
+  },
+  "cinquenta#fifty": {
+    "key": "cinquenta#fifty",
+    "kind": "common",
+    "lemma": "cinquenta",
+    "gloss": "fifty",
+    "info": "Written cinqüenta in the book (1899 spelling).",
+    "note": "Spelled 'cinquenta' since 2009 (no ¨)."
+  },
+  "circunstância#detail": {
+    "key": "circunstância#detail",
+    "kind": "word",
+    "lemma": "circunstância",
+    "gloss": "detail · circumstance",
+    "info": "A circumstance; the details of how something happened. Nas circunstâncias = in the circumstances."
+  },
+  "citar#quote": {
+    "key": "citar#quote",
+    "kind": "verb",
+    "lemma": "citar",
+    "gloss": "to quote · to cite · to mention",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Citar = to quote, cite, mention. Citação = a quotation.",
+      "ex": [
+        ["Ele citou um poeta.","He quoted a poet."],
+        ["Ela nem citou meu nome.","She didn't even mention my name."]
+      ]
+    }
+  },
+  "claramente#clearly": {
+    "key": "claramente#clearly",
+    "kind": "word",
+    "lemma": "claramente",
+    "gloss": "clearly",
+    "info": "From claro + -mente."
+  },
+  "claro#bright": {
+    "key": "claro#bright",
+    "kind": "word",
+    "lemma": "claro",
+    "gloss": "bright · clear · light",
+    "info": "Bright, clear, light in colour (azul-claro). Claro! = of course!"
+  },
+  "clássico#classical": {
+    "key": "clássico#classical",
+    "kind": "word",
+    "lemma": "clássico",
+    "gloss": "classical"
+  },
+  "clero#clergy": {
+    "key": "clero#clergy",
+    "kind": "word",
+    "lemma": "clero",
+    "gloss": "clergy"
+  },
+  "cobre#coin": {
+    "key": "cobre#coin",
+    "kind": "word",
+    "lemma": "cobre",
+    "gloss": "copper · (os cobres) coppers, small change",
+    "info": "Os cobres = copper coins, a little money.",
+    "note": "Today: 'uns trocados' (some change) or 'uma grana' (slang, money)."
+  },
+  "cobrir#cover": {
+    "key": "cobrir#cover",
+    "kind": "verb",
+    "lemma": "cobrir",
+    "gloss": "to cover",
+    "verb": {
+      "form": "Irregular in the eu form: cubro, cobre, cobrimos, cobrem; past participle coberto.",
+      "use": "Cobrir = to cover. Cobrir alguém = to stand in for someone at work. Cobertor = blanket.",
+      "ex": [
+        ["Cobre a panela.","Put the lid on the pan."],
+        ["Você me cobre amanhã?","Will you cover for me tomorrow?"]
+      ]
+    }
+  },
+  "cocada#coconut-sweet": {
+    "key": "cocada#coconut-sweet",
+    "kind": "word",
+    "lemma": "cocada",
+    "gloss": "cocada · coconut sweet",
+    "info": "A Brazilian sweet of grated coconut cooked with sugar, white or brown (cocada preta). Still sold by street vendors and on beaches."
+  },
+  "cocadinha#little-coconut-sweet": {
+    "key": "cocadinha#little-coconut-sweet",
+    "kind": "word",
+    "lemma": "cocadinha",
+    "gloss": "little coconut sweet",
+    "info": "Cocada + -inha: a small cocada, said fondly by the seller to make it tempting."
+  },
+  "coçar#scratch": {
+    "key": "coçar#scratch",
+    "kind": "verb",
+    "lemma": "coçar",
+    "gloss": "to scratch (an itch)",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (cocei).",
+      "use": "Coçar = to scratch (your head, an itch). Coçar-se = to scratch yourself. Tá coçando = it itches.",
+      "ex": [
+        ["Não coça, senão piora.","Don't scratch, or it'll get worse."],
+        ["Meu braço está coçando.","My arm is itching."]
+      ]
+    }
+  },
+  "cocheira#stable": {
+    "key": "cocheira#stable",
+    "kind": "word",
+    "lemma": "cocheira",
+    "gloss": "stable · coach house",
+    "info": "Where horses and carriages were kept (from coche, coach)."
+  },
+  "cochilar#doze": {
+    "key": "cochilar#doze",
+    "kind": "verb",
+    "lemma": "cochilar",
+    "gloss": "to doze · to nod off",
+    "note": "Still everyday in Brazil.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cochilar = to doze, nod off. Everyday Brazilian, from Kimbundu (an Angolan language). Tirar um cochilo = to take a nap.",
+      "ex": [
+        ["Cochilei no sofá.","I dozed off on the sofa."],
+        ["Vou tirar um cochilo.","I'm going to take a nap."]
+      ]
+    }
+  },
+  "cogitar#ponder": {
+    "key": "cogitar#ponder",
+    "kind": "verb",
+    "lemma": "cogitar",
+    "gloss": "to ponder · to think over · to consider",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cogitar (em / de / sobre) = to think hard about, consider. Today cogitar (without em) = to consider as a possibility: cogitam uma mudança. Nem pensar! = not a chance!",
+      "ex": [
+        ["Estão cogitando mudar de cidade.","They're thinking of moving to another city."],
+        ["Nunca cogitei isso.","I never considered that."]
+      ]
+    }
+  },
+  "coisa#thing": {
+    "key": "coisa#thing",
+    "kind": "word",
+    "lemma": "coisa",
+    "gloss": "thing",
+    "info": "Written 'cousa' in the book, a common form in the 1800s. 'Outra cousa' = something else.",
+    "note": "Today: 'coisa'. 'Cousa' has dropped out of Brazilian Portuguese."
+  },
+  "coitado#poor-thing": {
+    "key": "coitado#poor-thing",
+    "kind": "word",
+    "lemma": "coitado",
+    "gloss": "poor thing · poor (soul)",
+    "info": "Said with pity: coitada! = poor thing! Coitado do menino = the poor boy. Very common in Brazil."
+  },
+  "colaboração#collaboration": {
+    "key": "colaboração#collaboration",
+    "kind": "word",
+    "lemma": "colaboração",
+    "gloss": "collaboration · help",
+    "info": "Working together; also a contribution: obrigado pela colaboração."
+  },
+  "colégio#school": {
+    "key": "colégio#school",
+    "kind": "word",
+    "lemma": "colégio",
+    "gloss": "school (often a private secondary school)",
+    "info": "In Brazil a colégio is a school, especially a private one; in the 1800s girls were often sent to a convent school. Not 'college' (= faculdade)."
+  },
+  "cólera#anger": {
+    "key": "cólera#anger",
+    "kind": "word",
+    "lemma": "cólera",
+    "gloss": "anger · rage",
+    "info": "Anger, rage (literary). In speech: raiva. Cólera is also the disease cholera."
+  },
+  "coluna#column": {
+    "key": "coluna#column",
+    "kind": "word",
+    "lemma": "coluna",
+    "gloss": "column · pillar",
+    "info": "A pillar; also a newspaper column, and the spine (coluna vertebral)."
+  },
+  "com-certeza#phrase": {
+    "key": "com-certeza#phrase",
+    "kind": "phrase",
+    "lemma": "com certeza",
+    "gloss": "for certain · surely · definitely",
+    "info": "Certeza = certainty. In Brazil 'com certeza!' is an everyday 'of course! absolutely!'."
+  },
+  "com-efeito#phrase": {
+    "key": "com-efeito#phrase",
+    "kind": "phrase",
+    "lemma": "com efeito",
+    "gloss": "indeed · in fact",
+    "info": "Indeed, in fact. Formal; in speech: de fato, realmente."
+  },
+  "com-o-andar-de#phrase": {
+    "key": "com-o-andar-de#phrase",
+    "kind": "phrase",
+    "lemma": "com o andar de",
+    "gloss": "as … goes on · in the course of",
+    "info": "As something goes on: com o andar do tempo = as time goes on. Today: com o passar do tempo, com o tempo."
+  },
+  "com-o-fim-de#phrase": {
+    "key": "com-o-fim-de#phrase",
+    "kind": "phrase",
+    "lemma": "com o fim de",
+    "gloss": "in order to · with the aim of",
+    "info": "With the aim of + infinitive. Formal; in speech: para, pra."
+  },
+  "com-o-tempo#phrase": {
+    "key": "com-o-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "com o tempo",
+    "gloss": "in time · over time"
+  },
+  "com-que-então#phrase": {
+    "key": "com-que-então#phrase",
+    "kind": "phrase",
+    "lemma": "com que então",
+    "gloss": "so · so then",
+    "info": "Opens a surprised question or conclusion: com que então você casou? = so you got married, did you? Today mostly 'então' alone or 'quer dizer que…'.",
+    "note": "Today: 'Quer dizer que eu amava Capitu…?'"
+  },
+  "com#with": {
+    "key": "com#with",
+    "kind": "common",
+    "lemma": "com",
+    "gloss": "with"
+  },
+  "combater#fight-against": {
+    "key": "combater#fight-against",
+    "kind": "verb",
+    "lemma": "combater",
+    "gloss": "to fight (against) · to oppose",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Combater = to fight against, combat: combater a dengue, combater a fome. O combate = the fight.",
+      "ex": [
+        ["É preciso combater a desigualdade.","We need to fight inequality."],
+        ["Combatiam a ideia com argumentos.","They opposed the idea with arguments."]
+      ]
+    }
+  },
+  "começar-por#begin-by": {
+    "key": "começar-por#begin-by",
+    "kind": "common",
+    "lemma": "começar por",
+    "gloss": "to begin by (doing)",
+    "info": "The 'por' of começar por + infinitive = to begin by doing: comecei por não ser nascido = I began by not being born."
+  },
+  "começar#begin": {
+    "key": "começar#begin",
+    "kind": "verb",
+    "lemma": "começar",
+    "gloss": "to begin · to start",
+    "verb": {
+      "form": "Regular -ar verb; ç before a / o (começo), c before e (comecei, comece, comecemos).",
+      "use": "Começar = to start. Começar a + infinitive = to start doing. Começar por = to begin with. Comecemos = let's begin (formal); today 'vamos começar'.",
+      "ex": [
+        ["Vamos começar?","Shall we start?"],
+        ["Comecei a estudar português.","I started learning Portuguese."],
+        ["Comecemos pelo início.","Let's begin at the beginning (formal)."]
+      ]
+    }
+  },
+  "comentário#commentary": {
+    "key": "comentário#commentary",
+    "kind": "word",
+    "lemma": "comentário",
+    "gloss": "commentary · comment",
+    "info": "Os Comentários is also the name of Julius Caesar's own account of his wars, so 'fazer os meus comentários' is a joke: write my own Commentaries."
+  },
+  "comer#eat": {
+    "key": "comer#eat",
+    "kind": "verb",
+    "lemma": "comer",
+    "gloss": "to eat",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Comer = to eat. Careful: 'como' is both 'I eat' and 'as / like / how'.",
+      "ex": [
+        ["Como bem e durmo bem.","I eat well and sleep well."],
+        ["Vamos comer fora?","Shall we eat out?"]
+      ]
+    }
+  },
+  "cometer#commit": {
+    "key": "cometer#commit",
+    "kind": "verb",
+    "lemma": "cometer",
+    "gloss": "to commit · to make (a mistake)",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To commit (a crime, an injustice) or make (a mistake): cometer um erro.",
+      "ex": [
+        ["Todo mundo comete erros.","Everyone makes mistakes."],
+        ["Ele cometeu um crime.","He committed a crime."]
+      ]
+    }
+  },
+  "comida#food": {
+    "key": "comida#food",
+    "kind": "word",
+    "lemma": "comida",
+    "gloss": "food · meals",
+    "info": "Casa e comida = board and lodging."
+  },
+  "comigo#with-me": {
+    "key": "comigo#with-me",
+    "kind": "common",
+    "lemma": "comigo",
+    "gloss": "with me",
+    "info": "Com + mim joined. Also contigo (with you, tu), conosco (with us), consigo (with himself)."
+  },
+  "como-a-cara-dele#phrase": {
+    "key": "como-a-cara-dele#phrase",
+    "kind": "phrase",
+    "lemma": "como a cara dele",
+    "gloss": "badly, no better than his face (an insult)",
+    "info": "An insult: 'he governed like his face', no better than he looked. 'Cara' = face; 'é a cara dele' still means 'that's so like him'.",
+    "note": "Today: 'governou porcamente' (badly) or 'do jeito dele'."
+  },
+  "como-se#phrase": {
+    "key": "como-se#phrase",
+    "kind": "phrase",
+    "lemma": "como se",
+    "gloss": "as if · as though",
+    "info": "Como se + Imperfeito do subjuntivo = as if: como se nada tivesse acontecido (as if nothing had happened). Always the subjunctive."
+  },
+  "como#as": {
+    "key": "como#as",
+    "kind": "common",
+    "lemma": "como",
+    "gloss": "as · like · how"
+  },
+  "como#since": {
+    "key": "como#since",
+    "kind": "common",
+    "lemma": "como (at the start)",
+    "gloss": "since · as · because",
+    "info": "At the start of a sentence, 'como' can give a reason: Como estava cansado, dormi = As I was tired, I slept."
+  },
+  "companheiro#companion": {
+    "key": "companheiro#companion",
+    "kind": "word",
+    "lemma": "companheiro",
+    "gloss": "companion · partner · mate",
+    "info": "Someone you share things with; today also a partner (in a couple): meu companheiro."
+  },
+  "companhia#company": {
+    "key": "companhia#company",
+    "kind": "word",
+    "lemma": "companhia",
+    "gloss": "company · troupe",
+    "info": "A company of actors or singers; a business (companhia aérea = airline); someone's company: obrigada pela companhia."
+  },
+  "comparar#compare": {
+    "key": "comparar#compare",
+    "kind": "verb",
+    "lemma": "comparar",
+    "gloss": "to compare",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Comparar X a / com Y = to compare X to / with Y. Não se compara = there's no comparison.",
+      "ex": [
+        ["Não dá pra comparar.","There's no comparing them."],
+        ["Comparou o Rio a Lisboa.","He compared Rio to Lisbon."]
+      ]
+    }
+  },
+  "comparável#comparable": {
+    "key": "comparável#comparable",
+    "kind": "word",
+    "lemma": "comparável",
+    "gloss": "comparable",
+    "info": "Plural comparáveis. Comparável a = comparable to."
+  },
+  "completo#complete": {
+    "key": "completo#complete",
+    "kind": "word",
+    "lemma": "completo",
+    "gloss": "complete · full"
+  },
+  "compor#compose": {
+    "key": "compor#compose",
+    "kind": "verb",
+    "lemma": "compor",
+    "gloss": "to compose · to make up",
+    "verb": {
+      "form": "Irregular, built on pôr: componho, compõe; pretérito compus, compôs; participle composto.",
+      "use": "To compose music or a poem; to make up a whole (o time é composto de onze jogadores); compor-se = to pull yourself together.",
+      "ex": [
+        ["Ele compôs a música em uma noite.","He composed the song in one night."],
+        ["A banda é composta de quatro músicos.","The band is made up of four musicians."]
+      ]
+    }
+  },
+  "composição#composition": {
+    "key": "composição#composition",
+    "kind": "word",
+    "lemma": "composição",
+    "gloss": "composition · piece",
+    "info": "A piece of music; also what something is made of."
+  },
+  "comprar#buy": {
+    "key": "comprar#buy",
+    "kind": "verb",
+    "lemma": "comprar",
+    "gloss": "to buy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Comprar = to buy: comprar pão. Comprar briga = to pick a fight (slang).",
+      "ex": [
+        ["Comprei pão na padaria.","I bought bread at the bakery."],
+        ["Onde você comprou isso?","Where did you buy that?"]
+      ]
+    }
+  },
+  "compreender#understand": {
+    "key": "compreender#understand",
+    "kind": "verb",
+    "lemma": "compreender",
+    "gloss": "to understand",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Compreender = to understand, a bit more formal than entender. Compreensivo = understanding (of a person).",
+      "ex": [
+        ["Compreendo.","I understand."],
+        ["Ela foi muito compreensiva.","She was very understanding."]
+      ]
+    }
+  },
+  "comprido#long": {
+    "key": "comprido#long",
+    "kind": "word",
+    "lemma": "comprido",
+    "gloss": "long",
+    "info": "Long in length: cabelo comprido, uma rua comprida. For time, 'longo' is usual."
+  },
+  "comprimário#supporting-singer": {
+    "key": "comprimário#supporting-singer",
+    "kind": "word",
+    "lemma": "comprimário",
+    "gloss": "supporting singer · minor role",
+    "info": "In opera: a singer of small supporting parts (from Italian comprimario). As an adjective: secondary (partes comprimárias)."
+  },
+  "comum#common": {
+    "key": "comum#common",
+    "kind": "word",
+    "lemma": "comum",
+    "gloss": "common · usual · ordinary",
+    "info": "Plural comuns. Em comum = in common. Sabão comum = ordinary soap."
+  },
+  "comunicação#connection": {
+    "key": "comunicação#connection",
+    "kind": "word",
+    "lemma": "comunicação",
+    "gloss": "connection · communication",
+    "info": "Porta de comunicação = a connecting door between two places. Plural comunicações."
+  },
+  "comunicativo#infectious": {
+    "key": "comunicativo#infectious",
+    "kind": "word",
+    "lemma": "comunicativo",
+    "gloss": "infectious · communicative",
+    "info": "Um riso comunicativo = a laugh that spreads to others. Of a person: chatty, outgoing."
+  },
+  "conceber#conceive": {
+    "key": "conceber#conceive",
+    "kind": "verb",
+    "lemma": "conceber",
+    "gloss": "to conceive (a child) · to imagine",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Conceber = to conceive a child, and to conceive an idea, to imagine: não consigo conceber isso = I can't imagine that. Formal; in speech: engravidar (get pregnant), imaginar.",
+      "ex": [
+        ["Ela concebeu o primeiro filho aos trinta.","She conceived her first child at thirty."],
+        ["Não concebo uma vida sem música.","I can't imagine a life without music."]
+      ]
+    }
+  },
+  "concentração#concentration": {
+    "key": "concentração#concentration",
+    "kind": "word",
+    "lemma": "concentração",
+    "gloss": "concentration · deep thought"
+  },
+  "concepção#conception": {
+    "key": "concepção#conception",
+    "kind": "word",
+    "lemma": "concepção",
+    "gloss": "conception · design · idea",
+    "info": "An idea or plan as it is conceived; also the conception of a child."
+  },
+  "concluir#conclude": {
+    "key": "concluir#conclude",
+    "kind": "verb",
+    "lemma": "concluir",
+    "gloss": "to conclude · to finish",
+    "verb": {
+      "form": "Irregular in spelling: concluo, conclui, concluímos, concluem.",
+      "use": "Concluir = to finish (concluir o curso) or to draw a conclusion: concluo que… = I conclude that…",
+      "ex": [
+        ["Ela concluiu o mestrado.","She finished her master's."],
+        ["Concluí que ele mentiu.","I concluded he had lied."]
+      ]
+    }
+  },
+  "conclusão#conclusion": {
+    "key": "conclusão#conclusion",
+    "kind": "word",
+    "lemma": "conclusão",
+    "gloss": "conclusion"
+  },
+  "condiscípulo#fellow-student": {
+    "key": "condiscípulo#fellow-student",
+    "kind": "word",
+    "lemma": "condiscípulo",
+    "gloss": "fellow student · schoolfellow",
+    "info": "Someone who studied with you. Formal; today: colega (de classe, de turma)."
+  },
+  "confessar#confess": {
+    "key": "confessar#confess",
+    "kind": "verb",
+    "lemma": "confessar",
+    "gloss": "to confess · to admit",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Confessar = to confess, admit. Confesso que… = I admit that…",
+      "ex": [
+        ["Confesso que não li.","I admit I didn't read it."],
+        ["Ele confessou tudo.","He confessed everything."]
+      ]
+    }
+  },
+  "confiar#entrust": {
+    "key": "confiar#entrust",
+    "kind": "verb",
+    "lemma": "confiar",
+    "gloss": "to entrust · to trust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Confiar algo a alguém = to entrust someone with something. Confiar em alguém = to trust someone. Confia em mim! = Trust me!",
+      "ex": [
+        ["Confio em você.","I trust you."],
+        ["Ele me confiou a chave.","He entrusted me with the key."]
+      ]
+    }
+  },
+  "confidência#confidence": {
+    "key": "confidência#confidence",
+    "kind": "word",
+    "lemma": "confidência",
+    "gloss": "confidence · secret shared",
+    "info": "Something told in secret: fazer uma confidência = to confide something."
+  },
+  "confissão#confession": {
+    "key": "confissão#confession",
+    "kind": "word",
+    "lemma": "confissão",
+    "gloss": "confession",
+    "info": "Plural confissões. Also the Catholic sacrament: ir à confissão."
+  },
+  "confuso#confused": {
+    "key": "confuso#confused",
+    "kind": "word",
+    "lemma": "confuso",
+    "gloss": "confused · muddled · confusing",
+    "info": "Muddled, unclear; also feeling confused: estou confuso."
+  },
+  "conhecer#know": {
+    "key": "conhecer#know",
+    "kind": "verb",
+    "lemma": "conhecer",
+    "gloss": "to know (a person, a place)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (conheço, conheça).",
+      "use": "Conhecer = to know a person or place, be acquainted with. Saber = to know a fact or how to do something. Conhecer de vista = to know by sight. Prazer em conhecer = nice to meet you.",
+      "ex": [
+        ["Você conhece o Rio?","Have you been to Rio?"],
+        ["Conheço ele de vista.","I know him by sight."],
+        ["Prazer em conhecer!","Nice to meet you!"]
+      ]
+    }
+  },
+  "conjugal#married": {
+    "key": "conjugal#married",
+    "kind": "word",
+    "lemma": "conjugal",
+    "gloss": "married · conjugal",
+    "info": "To do with marriage: a vida conjugal = married life."
+  },
+  "conosco#with-us": {
+    "key": "conosco#with-us",
+    "kind": "common",
+    "lemma": "conosco",
+    "gloss": "with us",
+    "info": "Com + nós joined. In speech also 'com a gente'."
+  },
+  "consciência#conscience": {
+    "key": "consciência#conscience",
+    "kind": "word",
+    "lemma": "consciência",
+    "gloss": "conscience · awareness"
+  },
+  "conseguir#manage": {
+    "key": "conseguir#manage",
+    "kind": "verb",
+    "lemma": "conseguir",
+    "gloss": "to manage (to) · to get",
+    "verb": {
+      "form": "Irregular in the eu form: consigo, consegue, conseguimos, conseguem; past consegui, conseguiu.",
+      "use": "Conseguir + infinitive = to manage to, to be able to: não consegui dormir = I couldn't sleep. Conseguir + noun = to get: consegui um emprego (I got a job). One of the most useful verbs in Brazilian Portuguese.",
+      "ex": [
+        ["Não consegui terminar.","I couldn't finish."],
+        ["Você conseguiu o ingresso?","Did you get the ticket?"],
+        ["Consigo te ver amanhã.","I can see you tomorrow."]
+      ]
+    }
+  },
+  "conselho#advice": {
+    "key": "conselho#advice",
+    "kind": "word",
+    "lemma": "conselho",
+    "gloss": "advice · council"
+  },
+  "consentir#allow": {
+    "key": "consentir#allow",
+    "kind": "verb",
+    "lemma": "consentir",
+    "gloss": "to allow · to consent",
+    "verb": {
+      "form": "Irregular in the eu form: consinto, consente.",
+      "use": "Consentir = to consent, allow. Consentir que + subjunctive: não consentiu que ele deixasse = she wouldn't let him leave.",
+      "ex": [
+        ["O pai consentiu o casamento.","The father consented to the marriage."],
+        ["Não vou deixar você ir.","I won't let you go (everyday)."]
+      ]
+    }
+  },
+  "consequência#consequence": {
+    "key": "consequência#consequence",
+    "kind": "word",
+    "lemma": "consequência",
+    "gloss": "consequence",
+    "info": "Written conseqüência in the book (1899 spelling).",
+    "note": "Spelled 'consequência' since 2009 (no ¨)."
+  },
+  "conservar#keep": {
+    "key": "conservar#keep",
+    "kind": "verb",
+    "lemma": "conservar",
+    "gloss": "to keep · to preserve",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Conservar = to keep, preserve. Today in speech 'guardar' or 'manter' are more usual for 'keep': guardo boas lembranças.",
+      "ex": [
+        ["Conserve na geladeira.","Keep refrigerated."],
+        ["Guardo boas lembranças dela.","I have good memories of her (everyday)."]
+      ]
+    }
+  },
+  "conservatório#conservatory": {
+    "key": "conservatório#conservatory",
+    "kind": "word",
+    "lemma": "conservatório",
+    "gloss": "conservatory · music school",
+    "info": "A school of music."
+  },
+  "consigo#with-him": {
+    "key": "consigo#with-him",
+    "kind": "word",
+    "lemma": "consigo",
+    "gloss": "with him · with himself · with her",
+    "info": "Com + si: with oneself, with him/her. Levou consigo = took with him. In Portugal also 'with you' (formal). Not to be confused with consigo = I manage (from conseguir)."
+  },
+  "consolar#console": {
+    "key": "consolar#console",
+    "kind": "verb",
+    "lemma": "consolar",
+    "gloss": "to console · (consolar-se) to get over",
+    "verb": {
+      "form": "Regular -ar verb. Consolar-se de = to console yourself for, get over.",
+      "use": "Consolar alguém = to comfort someone. Consolar-se de algo = to get over a loss. Today 'superar' (get over) is more common in speech.",
+      "ex": [
+        ["Ela consolou a amiga.","She comforted her friend."],
+        ["Ele nunca se consolou da perda.","He never got over the loss."]
+      ]
+    }
+  },
+  "consternar#dismay": {
+    "key": "consternar#dismay",
+    "kind": "verb",
+    "lemma": "consternar",
+    "gloss": "to dismay · to grieve",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Consternar = to fill with sorrow or dismay. Mostly as an adjective: consternado (devastated). Formal; in speech: deixar triste, abalar.",
+      "ex": [
+        ["A notícia consternou a cidade.","The news left the city grieving."],
+        ["Ela ficou muito abalada.","She was really shaken. (everyday)"]
+      ]
+    }
+  },
+  "constituinte#constituent-assembly": {
+    "key": "constituinte#constituent-assembly",
+    "kind": "name",
+    "lemma": "Constituinte",
+    "gloss": "the Constituent Assembly",
+    "info": "The assembly called in 1823 to write Brazil's first constitution, after independence. It was presided over by the bishop of Rio de Janeiro."
+  },
+  "construir#build": {
+    "key": "construir#build",
+    "kind": "verb",
+    "lemma": "construir",
+    "gloss": "to build",
+    "verb": {
+      "form": "-uir verb: construo, constrói, construímos, constroem.",
+      "use": "Construir: a -uir verb, with constrói, constroem in the present.",
+      "ex": [
+        ["Vão construir um prédio aqui.","They're going to build a building here."],
+        ["Construíram uma ponte nova.","They built a new bridge."]
+      ]
+    }
+  },
+  "construtor#builder": {
+    "key": "construtor#builder",
+    "kind": "word",
+    "lemma": "construtor",
+    "gloss": "builder"
+  },
+  "consultar#consult": {
+    "key": "consultar#consult",
+    "kind": "verb",
+    "lemma": "consultar",
+    "gloss": "to consult · to look up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Consultar = to consult, look up (a dictionary, a doctor). Consulta = a doctor's appointment.",
+      "ex": [
+        ["Consulte um médico.","See a doctor."],
+        ["Consultei o dicionário.","I looked it up in the dictionary."]
+      ]
+    }
+  },
+  "conta#count": {
+    "key": "conta#count",
+    "kind": "word",
+    "lemma": "conta",
+    "gloss": "count · reckoning · bill",
+    "info": "A count, a sum: perder a conta / perder-se nas contas = to lose count. Also the bill (a conta, por favor) and an account (conta bancária). Fazer de conta = to pretend."
+  },
+  "contar#be-aged": {
+    "key": "contar#be-aged",
+    "kind": "verb",
+    "lemma": "contar (contar … anos)",
+    "gloss": "to be (so many years old) · to have (so many)",
+    "note": "Today: 'tinha trinta e um anos'. Age uses ter.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Contar + a number = to have that many: contava trinta anos = she was thirty (lit. counted thirty years). Formal or literary today; everyday Brazilian says ter: ela tinha trinta anos. Contar com = to have, to count on: a escola conta com três professores.",
+      "ex": [
+        ["Ela tinha trinta anos.","She was thirty (everyday)."],
+        ["O time conta com dois goleiros.","The team has two goalkeepers."]
+      ]
+    }
+  },
+  "contar#intend": {
+    "key": "contar#intend",
+    "kind": "verb",
+    "lemma": "contar (+ infinitive)",
+    "gloss": "to intend (to) · to expect (to)",
+    "verb": {
+      "form": "Regular -ar verb. The second verb stays in the infinitive.",
+      "use": "Contar + infinitive = to plan, to expect to do something: conto terminar amanhã = I expect to finish tomorrow. Contar com = to count on: conto com você. In speech: pretender, pensar em.",
+      "ex": [
+        ["Conto chegar às oito.","I expect to arrive at eight."],
+        ["Pode contar comigo.","You can count on me."],
+        ["Penso em viajar em julho.","I'm planning to travel in July. (everyday)"]
+      ]
+    }
+  },
+  "contar#tell": {
+    "key": "contar#tell",
+    "kind": "verb",
+    "lemma": "contar",
+    "gloss": "to tell · to count",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Contar = to tell (a story) and to count. Contar com = to count on. Me conta! = tell me!",
+      "ex": [
+        ["Me conta tudo!","Tell me everything!"],
+        ["Conte até dez.","Count to ten."],
+        ["Conto com você.","I'm counting on you."]
+      ]
+    }
+  },
+  "contentar#be-content": {
+    "key": "contentar#be-content",
+    "kind": "verb",
+    "lemma": "contentar",
+    "gloss": "(contentar-se) to be content (with)",
+    "note": "Today: 'contentar-se com'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Contentar-se com = to be content with, settle for: me contento com pouco (I'm happy with little). In 1899 it could take 'de' + infinitive: não se contentou de reformar = he wasn't content to renew. Today: 'se contentar com' or 'não ficou só em'.",
+      "ex": [
+        ["Ela se contenta com pouco.","She's happy with little."],
+        ["Não se contentou com o segundo lugar.","He wasn't satisfied with second place."]
+      ]
+    }
+  },
+  "contestar#dispute": {
+    "key": "contestar#dispute",
+    "kind": "verb",
+    "lemma": "contestar",
+    "gloss": "to dispute · to challenge",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To challenge, call into question (a claim, a result).",
+      "ex": [
+        ["O time contestou o resultado.","The team challenged the result."],
+        ["Ninguém contesta isso.","Nobody disputes that."]
+      ]
+    }
+  },
+  "contigo#with-you": {
+    "key": "contigo#with-you",
+    "kind": "word",
+    "lemma": "contigo",
+    "gloss": "with you (tu)",
+    "info": "Com + ti: with you, to someone you call tu. In most of Brazil people say 'com você'; contigo is still common in songs and in tu regions."
+  },
+  "continuar#go-on": {
+    "key": "continuar#go-on",
+    "kind": "verb",
+    "lemma": "continuar",
+    "gloss": "to go on · to continue",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Continuar = to go on, carry on. Continue! = go on! (to você). Continuar + gerúndio = to keep doing: continua chovendo.",
+      "ex": [
+        ["Continue, por favor.","Please go on."],
+        ["Continua chovendo.","It's still raining."]
+      ]
+    }
+  },
+  "conto#million-reis": {
+    "key": "conto#million-reis",
+    "kind": "word",
+    "lemma": "conto (de réis)",
+    "gloss": "conto · a thousand mil-réis",
+    "info": "Short for conto de réis: a million réis, the old money. Os dez contos = the ten contos. The everyday meaning of conto today is 'short story'.",
+    "note": "Conto as money belongs to the old réis; today conto = a short story. In Portugal 'um conto' was slang for a thousand escudos."
+  },
+  "contos-de-réis#phrase": {
+    "key": "contos-de-réis#phrase",
+    "kind": "phrase",
+    "lemma": "contos de réis",
+    "gloss": "contos (thousands of mil-réis)",
+    "info": "Old Brazilian money. One conto de réis = 1,000,000 réis = 1,000 mil-réis, a large sum; ten contos could buy a modest house. Réis is the old plural of real.",
+    "note": "The réis ended in 1942. Brazil's money is the real again since 1994, plural reais."
+  },
+  "contra#against": {
+    "key": "contra#against",
+    "kind": "word",
+    "lemma": "contra",
+    "gloss": "against",
+    "info": "Against: contra a parede. Ser contra = to be against. Os prós e os contras = the pros and cons."
+  },
+  "contralto#contralto": {
+    "key": "contralto#contralto",
+    "kind": "word",
+    "lemma": "contralto",
+    "gloss": "contralto",
+    "info": "The lowest female voice."
+  },
+  "contrário#contrary": {
+    "key": "contrário#contrary",
+    "kind": "word",
+    "lemma": "contrário",
+    "gloss": "contrary · opposite",
+    "info": "Contrary, opposed: contrário a. Ao contrário = on the contrary, the other way round."
+  },
+  "contraste#contrast": {
+    "key": "contraste#contrast",
+    "kind": "word",
+    "lemma": "contraste",
+    "gloss": "contrast"
+  },
+  "contudo#however": {
+    "key": "contudo#however",
+    "kind": "common",
+    "lemma": "contudo",
+    "gloss": "however · and yet",
+    "note": "Formal. In speech: 'mas', 'só que'."
+  },
+  "convergir#converge": {
+    "key": "convergir#converge",
+    "kind": "verb",
+    "lemma": "convergir",
+    "gloss": "to converge · to lead (to one point)",
+    "verb": {
+      "form": "Irregular in the eu form: convirjo, converge, convergimos, convergem.",
+      "use": "Convergir para = to come together at one point, to all lead to the same place: as ruas convergem para a praça. Formal; in speech: levar a, dar em (tudo levava ao altar).",
+      "ex": [
+        ["Todas as estradas convergem para a capital.","All the roads converge on the capital."],
+        ["Tudo levava ao mesmo lugar.","Everything led to the same place. (everyday)"]
+      ]
+    }
+  },
+  "conversa#conversation": {
+    "key": "conversa#conversation",
+    "kind": "word",
+    "lemma": "conversa",
+    "gloss": "conversation · talk · chat",
+    "info": "A conversation, a chat: bater um papo / ter uma conversa. In speech 'conversa!' or 'conversa fiada' = nonsense, empty talk."
+  },
+  "conversação#conversation": {
+    "key": "conversação#conversation",
+    "kind": "word",
+    "lemma": "conversação",
+    "gloss": "conversation · talk",
+    "info": "Plural conversações. A talk between people.",
+    "note": "Today in speech: 'conversa' (as conversas de casa). 'Conversação' is used for language classes: aula de conversação."
+  },
+  "conversar#chat": {
+    "key": "conversar#chat",
+    "kind": "verb",
+    "lemma": "conversar",
+    "gloss": "to chat · to talk",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Conversar = to have a conversation, chat: conversar com alguém (talk with someone), conversar sobre algo. Precisamos conversar = we need to talk. A conversa = a conversation.",
+      "ex": [
+        ["Vamos conversar depois?","Shall we talk later?"],
+        ["Ficamos conversando até tarde.","We stayed up chatting until late."]
+      ]
+    }
+  },
+  "convidar#invite": {
+    "key": "convidar#invite",
+    "kind": "verb",
+    "lemma": "convidar",
+    "gloss": "to invite",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Convidar alguém para / a = to invite someone to: me convidou pro aniversário. Convite = an invitation.",
+      "ex": [
+        ["Ela me convidou pra festa.","She invited me to the party."],
+        ["Vou convidar todo mundo.","I'm going to invite everyone."]
+      ]
+    }
+  },
+  "copa#tableware": {
+    "key": "copa#tableware",
+    "kind": "word",
+    "lemma": "copa",
+    "gloss": "tableware · china and silver · pantry",
+    "info": "Old: the household's table service, the plates, glasses and silver (and the pantry where they are kept). In a Brazilian house today a copa is a small eating area next to the kitchen. A Copa = the (football) World Cup."
+  },
+  "cópia#copying": {
+    "key": "cópia#copying",
+    "kind": "word",
+    "lemma": "cópia",
+    "gloss": "copying · copy",
+    "info": "A cópia de papéis = the copying of documents, by hand, before typewriters."
+  },
+  "copiar#copy": {
+    "key": "copiar#copy",
+    "kind": "verb",
+    "lemma": "copiar",
+    "gloss": "to copy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Copiar = to copy (by hand, or on a computer). Copia e cola = copy and paste.",
+      "ex": [
+        ["Copiei as palavras.","I copied out the words."],
+        ["Não copia a minha prova!","Don't copy my test!"]
+      ]
+    }
+  },
+  "copo#glass": {
+    "key": "copo#glass",
+    "kind": "word",
+    "lemma": "copo",
+    "gloss": "glass (for drinking)",
+    "info": "A drinking glass, without a stem: um copo d'água = a glass of water. A stemmed glass is a taça."
+  },
+  "coqueiro#coconut-palm": {
+    "key": "coqueiro#coconut-palm",
+    "kind": "word",
+    "lemma": "coqueiro",
+    "gloss": "coconut palm",
+    "info": "The tree that gives coco (coconut). A symbol of the Brazilian coast."
+  },
+  "cor-de-pitanga#phrase": {
+    "key": "cor-de-pitanga#phrase",
+    "kind": "phrase",
+    "lemma": "cor de pitanga",
+    "gloss": "the colour of a pitanga (bright red)",
+    "info": "The pitanga (Surinam cherry) is a small, ribbed, bright red Brazilian fruit. Fazer-se cor de pitanga = to blush bright red. Today: 'ficar vermelha como um pimentão' (red as a pepper)."
+  },
+  "cor#colour": {
+    "key": "cor#colour",
+    "kind": "word",
+    "lemma": "cor",
+    "gloss": "colour",
+    "info": "Plural cores. De que cor? = what colour?"
+  },
+  "coração#heart": {
+    "key": "coração#heart",
+    "kind": "word",
+    "lemma": "coração",
+    "gloss": "heart",
+    "info": "Plural corações. De coração = sincerely. Brazilians also say 'coração' to someone they love: tudo bem, coração?"
+  },
+  "coral#choral": {
+    "key": "coral#choral",
+    "kind": "word",
+    "lemma": "coral",
+    "gloss": "choral · choir",
+    "info": "Choral (massas corais = choral masses); as a noun, a choir. Also coral (the sea creature)."
+  },
+  "corcovado#corcovado": {
+    "key": "corcovado#corcovado",
+    "kind": "name",
+    "lemma": "Corcovado",
+    "gloss": "Corcovado (mountain in Rio)",
+    "info": "The steep granite peak over Rio de Janeiro. The famous Christ statue on top was built later, in 1931."
+  },
+  "corda#rope": {
+    "key": "corda#rope",
+    "kind": "word",
+    "lemma": "corda",
+    "gloss": "rope · cord · string",
+    "info": "A rope; the string of a guitar; a skipping rope (pular corda)."
+  },
+  "cordovão#cordovan": {
+    "key": "cordovão#cordovan",
+    "kind": "word",
+    "lemma": "cordovão",
+    "gloss": "cordovan (fine goat leather)",
+    "info": "Fine leather, originally from Córdoba in Spain."
+  },
+  "coro#chorus": {
+    "key": "coro#chorus",
+    "kind": "word",
+    "lemma": "coro",
+    "gloss": "chorus · choir",
+    "info": "A choir, or a chorus in an opera. Em coro = all together, in unison."
+  },
+  "corpo#body": {
+    "key": "corpo#body",
+    "kind": "word",
+    "lemma": "corpo",
+    "gloss": "body",
+    "info": "The body. De corpo e alma = body and soul, wholeheartedly."
+  },
+  "correção#correction": {
+    "key": "correção#correction",
+    "kind": "word",
+    "lemma": "correção",
+    "gloss": "correction · discipline · chastening",
+    "info": "Correcting, setting right; in the Bible, discipline, a punishment that teaches. Today also marking: a correção das provas (marking the exams)."
+  },
+  "corredor#corridor": {
+    "key": "corredor#corridor",
+    "kind": "word",
+    "lemma": "corredor",
+    "gloss": "corridor · hallway · (also) runner"
+  },
+  "correr#run": {
+    "key": "correr#run",
+    "kind": "verb",
+    "lemma": "correr",
+    "gloss": "to run · to rush",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Correr = to run, to hurry somewhere: corri para casa (I ran home). Correr atrás de = to chase, to go after something you want: correr atrás do sonho.",
+      "ex": [
+        ["Corri para pegar o ônibus.","I ran to catch the bus."],
+        ["Não corra, tem tempo.","Don't rush, there's time."],
+        ["Ele corre atrás dos sonhos dele.","He goes after his dreams."]
+      ]
+    }
+  },
+  "correr#turn-out": {
+    "key": "correr#turn-out",
+    "kind": "verb",
+    "lemma": "correr",
+    "gloss": "to go, turn out (of events) · to run",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Correr = to run. Of events: to go, turn out: as coisas correram bem = things went well. Tudo corre bem = everything's going fine.",
+      "ex": [
+        ["Como correu a prova?","How did the exam go?"],
+        ["Ele corre todo dia.","He runs every day."]
+      ]
+    }
+  },
+  "corromper#corrupt": {
+    "key": "corromper#corrupt",
+    "kind": "verb",
+    "lemma": "corromper",
+    "gloss": "to corrupt · to spoil",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To corrupt (a person, a text, a file), to bribe.",
+      "ex": [
+        ["O arquivo foi corrompido.","The file got corrupted."],
+        ["Tentaram corromper o juiz.","They tried to bribe the judge."]
+      ]
+    }
+  },
+  "cortejar#court": {
+    "key": "cortejar#court",
+    "kind": "verb",
+    "lemma": "cortejar",
+    "gloss": "to court · to woo",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To court someone, pay court to them; also to flatter (cortejar o poder). Formal; in speech: paquerar (flirt), dar em cima.",
+      "ex": [
+        ["Ele cortejou a moça por meses.","He courted the girl for months."],
+        ["Os políticos cortejam os eleitores.","Politicians court the voters."]
+      ]
+    }
+  },
+  "cortejar#greet": {
+    "key": "cortejar#greet",
+    "kind": "verb",
+    "lemma": "cortejar",
+    "gloss": "to greet · to salute (politely)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cortejar has two senses: to greet someone politely, with a bow or by raising your hat (old), and to court, woo, flatter. Only the second is used today, and it is formal. For greeting, Brazilians say 'cumprimentar'.",
+      "ex": [
+        ["Cumprimentou os vizinhos com o chapéu.","He greeted the neighbours with his hat."],
+        ["Ele cumprimenta todo mundo na rua.","He says hello to everyone in the street."]
+      ]
+    },
+    "note": "Old in this sense. Today: 'cumprimentar'."
+  },
+  "cortesia#courtesy": {
+    "key": "cortesia#courtesy",
+    "kind": "word",
+    "lemma": "cortesia",
+    "gloss": "courtesy · polite act",
+    "info": "De cortesia = free, on the house."
+  },
+  "coser#press-against": {
+    "key": "coser#press-against",
+    "kind": "verb",
+    "lemma": "coser (coser-se com / a)",
+    "gloss": "to press yourself (against) · to sew",
+    "note": "Today: 'me encostei na parede', 'me colei na parede'. For sewing Brazilians say 'costurar'.",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Coser = to sew (by hand). Coser-se à parede = to press yourself flat against the wall, as if sewn to it. In speech, sewing is 'costurar'.",
+      "ex": [
+        ["Cosi-me à parede.","I pressed myself against the wall (1899)."],
+        ["Me encostei na parede.","I leaned against the wall (today)."]
+      ]
+    }
+  },
+  "cosido-às-saias#phrase": {
+    "key": "cosido-às-saias#phrase",
+    "kind": "phrase",
+    "lemma": "cosido às saias (de alguém)",
+    "gloss": "tied to (someone's) apron strings · always at (someone's) side",
+    "info": "Literally 'sewn to her skirts': always beside her, never leaving her. Today: 'grudado nela', 'colado nela', 'agarrado à saia dela'.",
+    "note": "Today: 'vivia grudado nela'."
+  },
+  "cosme#cosme": {
+    "key": "cosme#cosme",
+    "kind": "name",
+    "lemma": "Cosme",
+    "gloss": "Cosme (Uncle Cosme)",
+    "info": "The narrator's uncle, his mother's brother."
+  },
+  "costas#back": {
+    "key": "costas#back",
+    "kind": "word",
+    "lemma": "costas",
+    "gloss": "back (of the body)",
+    "info": "Always plural: as costas. Pelas costas = behind someone's back. Dor nas costas = backache."
+  },
+  "costume#custom": {
+    "key": "costume#custom",
+    "kind": "word",
+    "lemma": "costume",
+    "gloss": "custom · habit",
+    "info": "A custom or habit: os costumes do tempo (the customs of the time). De costume = usual: como de costume (as usual). Careful: a costume to wear is 'fantasia'."
+  },
+  "crente#believing": {
+    "key": "crente#believing",
+    "kind": "word",
+    "lemma": "crente",
+    "gloss": "believing · (as a noun) believer",
+    "info": "From crer (to believe). Crente de que… = believing that, sure that. In Brazil today 'um crente' is an everyday word for an evangelical Protestant."
+  },
+  "crer#believe": {
+    "key": "crer#believe",
+    "kind": "verb",
+    "lemma": "crer",
+    "gloss": "to believe",
+    "note": "'Creio que' sounds formal today; everyday: 'acho que' or 'acredito que'.",
+    "verb": {
+      "form": "Irregular: creio, crê, cremos, creem (crêem in 1899); past cri, creu; subjunctive creia.",
+      "use": "Crer = to believe, formal or religious: creio em Deus. Creio que… = I believe that… In speech Brazilians say 'acreditar' (acredito em você) and 'achar' (acho que sim).",
+      "ex": [
+        ["Creio em Deus.","I believe in God."],
+        ["Acredito em você.","I believe you / I believe in you (everyday)."],
+        ["Acho que sim.","I think so."]
+      ]
+    }
+  },
+  "crescente#growing": {
+    "key": "crescente#growing",
+    "kind": "word",
+    "lemma": "crescente",
+    "gloss": "growing · increasing",
+    "info": "From crescer (to grow). Lua crescente = waxing moon."
+  },
+  "crescer#grow": {
+    "key": "crescer#grow",
+    "kind": "verb",
+    "lemma": "crescer",
+    "gloss": "to grow",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (cresço, cresça).",
+      "use": "Crescer = to grow (people, plants, numbers). Quando eu crescer… = when I grow up… Cresce e aparece! = grow up! (to someone acting like a child).",
+      "ex": [
+        ["Como você cresceu!","How you've grown!"],
+        ["Quando crescer, quero ser médica.","When I grow up, I want to be a doctor. (crescer: future subjunctive)"]
+      ]
+    }
+  },
+  "criação#creation": {
+    "key": "criação#creation",
+    "kind": "word",
+    "lemma": "criação",
+    "gloss": "creation · upbringing",
+    "info": "Creation (of the world, of art); also upbringing (uma boa criação) and the raising of animals (criação de gado)."
+  },
   "criado#servant": {
     "key": "criado#servant",
     "kind": "word",
@@ -9,26 +2151,43 @@
     "info": "A noun here: a household servant. The word is also the past participle of criar (to raise), so literally 'someone raised in the house'.",
     "note": "A household 'criado' is a 19th-century word; today 'empregado' or 'funcionário'."
   },
-  "casa#house": {"key":"casa#house","kind":"word","lemma":"casa","gloss":"house · home"},
-  "construir#to-build": {
-    "key": "construir#to-build",
-    "kind": "verb",
-    "lemma": "construir",
-    "gloss": "to build",
-    "verb": {
-      "form": "infinitivo",
-      "use": "Construir: a -uir verb, with constrói, constroem in the present.",
-      "ex": [["Vão construir um prédio aqui.","They're going to build a building here."]]
-    }
+  "criança#child": {
+    "key": "criança#child",
+    "kind": "word",
+    "lemma": "criança",
+    "gloss": "child",
+    "info": "A child (boy or girl): criança is always feminine: a criança, even for a boy."
   },
-  "criei#grew-up": {
-    "key": "criei#grew-up",
+  "criançola#big-kid": {
+    "key": "criançola#big-kid",
+    "kind": "word",
+    "lemma": "criançola",
+    "gloss": "overgrown child · big kid",
+    "info": "From criança (child) + -ola, a playful ending: a pair of big kids, harmless.",
+    "note": "Rare today. Brazilians say 'duas crianças' or 'dois pirralhos' (two brats, fond)."
+  },
+  "criar#create": {
+    "key": "criar#create",
     "kind": "verb",
     "lemma": "criar",
-    "gloss": "(I) grew up",
+    "gloss": "to create · to make",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To create, make something new: criar uma conta (make an account), criar coragem (pluck up courage).",
+      "ex": [
+        ["Criei uma conta nova.","I made a new account."],
+        ["Cria coragem e fala com ela!","Pluck up your courage and talk to her!"]
+      ]
+    }
+  },
+  "criar#grow-up": {
+    "key": "criar#grow-up",
+    "kind": "verb",
+    "lemma": "criar",
+    "gloss": "to grow up (criar-se) · to raise",
     "note": "Today: 'cresci' or 'fui criado'.",
     "verb": {
-      "form": "pretérito perfeito · eu. 'me criei' = I was raised / grew up (reflexive).",
+      "form": "Regular -ar verb. Reflexive criar-se (me criei) = to grow up.",
       "use": "Criar = to create, to raise (children, animals). Criar-se = to grow up. Its participle 'criado' also means 'servant' (someone raised in the house).",
       "ex": [
         ["Fui criada pela minha avó.","I was raised by my grandmother."],
@@ -38,35 +2197,189 @@
     "modern": {
       "line": "…a casa em que cresci, na antiga Rua de Mata-cavalos…",
       "how": "Crescer = to grow up (and to grow). Ser criado/criada por = to be raised by.",
-      "ex": [["Cresci no Rio.","I grew up in Rio."],["Fui criada pelos meus avós.","I was raised by my grandparents."]],
+      "ex": [
+        ["Cresci no Rio.","I grew up in Rio."],
+        ["Fui criada pelos meus avós.","I was raised by my grandparents."]
+      ],
       "left": "Me criei is still heard in the South and in the countryside: 'me criei na roça' = I grew up in the countryside."
     }
   },
-  "construtor#builder": {"key":"construtor#builder","kind":"word","lemma":"construtor","gloss":"builder"},
-  "cantos#corners": {
-    "key": "cantos#corners",
+  "criar#raise": {
+    "key": "criar#raise",
+    "kind": "verb",
+    "lemma": "criar",
+    "gloss": "to raise · to bring up",
+    "verb": {
+      "form": "Regular -ar verb; participle criado.",
+      "use": "Criar = to bring up (children), raise (animals), create. Ser criado por = to be brought up by. Foram criados juntos = they were brought up together.",
+      "ex": [
+        ["Fui criada pela minha avó.","I was brought up by my grandmother."],
+        ["Eles criam galinhas.","They keep chickens."]
+      ]
+    }
+  },
+  "criatura#soul": {
+    "key": "criatura#soul",
     "kind": "word",
-    "lemma": "canto",
-    "gloss": "corners",
-    "info": "Canto also means 'song' (from cantar)."
+    "lemma": "criatura",
+    "gloss": "creature · soul · person",
+    "info": "A living being, or a person: boa criatura = a good soul. In speech 'criatura!' can be an exasperated 'you!': criatura, fica quieta!"
   },
-  "centro#centre": {"key":"centro#centre","kind":"word","lemma":"centro","gloss":"centre · middle"},
-  "césar#julius-caesar": {
-    "key": "césar#julius-caesar",
-    "kind": "name",
-    "lemma": "César",
-    "gloss": "Julius Caesar",
-    "info": "Roman general and dictator."
-  },
-  "clássico#classical": {"key":"clássico#classical","kind":"word","lemma":"clássico","gloss":"classical"},
-  "chacarinha#a-little-garden": {
-    "key": "chacarinha#a-little-garden",
+  "crime#crime": {
+    "key": "crime#crime",
     "kind": "word",
-    "lemma": "chácara + -inha",
-    "gloss": "a little garden plot",
-    "info": "Chácara = a small country property with a garden. -inha makes it small and fond.",
-    "note": "Still used: 'chácara' is a weekend country place."
+    "lemma": "crime",
+    "gloss": "crime · (no crime) criminal law",
+    "info": "A crime. For a lawyer, 'trabalhar no crime' = to work in criminal law (today: 'na área criminal')."
   },
-  "casuarina#casuarina-tree": {"key":"casuarina#casuarina-tree","kind":"word","lemma":"casuarina","gloss":"casuarina tree (she-oak)"},
-  "contraste#contrast": {"key":"contraste#contrast","kind":"word","lemma":"contraste","gloss":"contrast"}
+  "crise#crisis": {
+    "key": "crise#crisis",
+    "kind": "word",
+    "lemma": "crise",
+    "gloss": "crisis",
+    "info": "Plural crises. Also 'crise de riso' = a fit of laughter, 'crise de choro' = a fit of crying."
+  },
+  "crítica#criticism": {
+    "key": "crítica#criticism",
+    "kind": "word",
+    "lemma": "crítica",
+    "gloss": "criticism · review",
+    "info": "Fault-finding, and a review of a book or film."
+  },
+  "cruz#cross": {
+    "key": "cruz#cross",
+    "kind": "word",
+    "lemma": "cruz",
+    "gloss": "cross",
+    "info": "A cross; the Christian cross. Plural cruzes. Cruz-credo! / Credo! = good grief!, heaven forbid!"
+  },
+  "cuidado#care": {
+    "key": "cuidado#care",
+    "kind": "word",
+    "lemma": "cuidado",
+    "gloss": "care · attention · (pl.) attentions",
+    "info": "Care, attention: os cuidados = the little attentions you give someone. Cuidado! = watch out! Tomar cuidado = to be careful."
+  },
+  "cuidar#look-after": {
+    "key": "cuidar#look-after",
+    "kind": "verb",
+    "lemma": "cuidar",
+    "gloss": "(cuidar de) to look after · to take care of · (+ infinitive) to see about (doing)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cuidar de = to look after, take care of: cuidar das crianças, cuidar da casa. Cuide-se! / Se cuida! = take care! Cuidado! = careful!",
+      "ex": [
+        ["Quem cuida do cachorro?","Who looks after the dog?"],
+        ["Se cuida!","Take care!"]
+      ]
+    }
+  },
+  "cuidar#suppose": {
+    "key": "cuidar#suppose",
+    "kind": "verb",
+    "lemma": "cuidar (cuidar que)",
+    "gloss": "to think · to suppose",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In 1899, cuidar que = to think, suppose: não cuide que… = don't think that… Today cuidar means to take care of: cuidar de alguém.",
+      "ex": [
+        ["Não cuide que me esqueci.","Don't think I've forgotten (1899 style)."],
+        ["Cuida bem dela.","Take good care of her (today)."]
+      ]
+    },
+    "modern": {
+      "line": "Meu caro Dom Casmurro, não pense que vou te liberar do teatro amanhã…",
+      "how": "Pensar que / achar que = to think that. Não pense que… / Nem pense que… = don't think that… Cuidar today: cuidar de = to look after; cuidado! = careful!",
+      "ex": [
+        ["Não pense que eu esqueci.","Don't think I've forgotten."],
+        ["Nem pensa em faltar!","Don't even think of missing it!"],
+        ["Eu cuido das crianças.","I look after the children."]
+      ],
+      "left": "The 'think' sense survives in 'cuidar' only in old books. The verb is very much alive as 'to take care of': cuida de você! (take care of yourself!), and in 'cuidado' (care, careful)."
+    }
+  },
+  "cumprimentar#greet": {
+    "key": "cumprimentar#greet",
+    "kind": "verb",
+    "lemma": "cumprimentar",
+    "gloss": "to greet",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Cumprimentar = to greet, say hello to, shake hands with. Cumprimento = a greeting.",
+      "ex": [
+        ["Ele cumprimentou todo mundo.","He said hello to everyone."],
+        ["Cumprimenta sua mãe por mim.","Say hello to your mother for me."]
+      ]
+    }
+  },
+  "cumprimento#compliment": {
+    "key": "cumprimento#compliment",
+    "kind": "word",
+    "lemma": "cumprimento",
+    "gloss": "compliment · greeting · congratulations",
+    "info": "A greeting or a compliment. Meus cumprimentos! = my congratulations! / my compliments. Careful: comprimento (with o) = length."
+  },
+  "cumprir#fulfil": {
+    "key": "cumprir#fulfil",
+    "kind": "verb",
+    "lemma": "cumprir",
+    "gloss": "to fulfil · to carry out · to keep (a promise)",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Cumprir = to fulfil, carry out: cumprir uma promessa (keep a promise), cumprir o dever (do your duty). Cumprir-se = to be fulfilled, come true.",
+      "ex": [
+        ["Cumpri minha promessa.","I kept my promise."],
+        ["A profecia se cumpriu.","The prophecy came true."]
+      ]
+    }
+  },
+  "curar#cure": {
+    "key": "curar#cure",
+    "kind": "verb",
+    "lemma": "curar",
+    "gloss": "to cure · to heal",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Curar = to cure, heal. Curar-se = to get better. Cura = cure.",
+      "ex": [
+        ["O remédio curou a febre.","The medicine cured the fever."],
+        ["Ela já se curou.","She's better now."]
+      ]
+    }
+  },
+  "curar#tend": {
+    "key": "curar#tend",
+    "kind": "verb",
+    "lemma": "curar",
+    "gloss": "to tend · to care for",
+    "note": "Old in this sense. Today: 'cuidar de' (mãos bem cuidadas).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Curar (old) = to look after, take care of. Today curar means to cure, heal, and 'to take care of' is cuidar de: mãos bem cuidadas = well-cared-for hands.",
+      "ex": [
+        ["Tinha as mãos bem cuidadas.","She had well-cared-for hands. (today)"],
+        ["Ela cuida muito do cabelo.","She really looks after her hair."]
+      ]
+    }
+  },
+  "curial#proper": {
+    "key": "curial#proper",
+    "kind": "word",
+    "lemma": "curial",
+    "gloss": "proper · fitting",
+    "info": "Originally 'of the (Church or law) court'; figuratively, proper, in good form. Menos curial = a bit improper. A rare, learned word."
+  },
+  "curioso#curious": {
+    "key": "curioso#curious",
+    "kind": "word",
+    "lemma": "curioso",
+    "gloss": "curious · inquisitive · odd",
+    "info": "Wanting to know (estou curiosa!), or strange, interesting (que curioso!)."
+  },
+  "curto#short": {
+    "key": "curto#short",
+    "kind": "word",
+    "lemma": "curto",
+    "gloss": "short"
+  }
 }

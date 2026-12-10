@@ -1,34 +1,201 @@
 {
-  "lhes#to-them": {
-    "key": "lhes#to-them",
-    "kind": "common",
-    "lemma": "lhes",
-    "gloss": "to them",
-    "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
-    "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
+  "lá-em-casa#phrase": {
+    "key": "lá-em-casa#phrase",
+    "kind": "phrase",
+    "lemma": "lá em casa",
+    "gloss": "at our house · at home",
+    "info": "Very common in Brazil for 'at my (our) home': lá em casa a gente almoça cedo."
   },
-  "levado#driven": {
-    "key": "levado#driven",
+  "lá#there": {
+    "key": "lá#there",
+    "kind": "common",
+    "lemma": "lá",
+    "gloss": "there (over there)",
+    "info": "Lá = there, away from both of us. Vai lá = go on, go there."
+  },
+  "lábio#lip": {
+    "key": "lábio#lip",
+    "kind": "word",
+    "lemma": "lábio",
+    "gloss": "lip",
+    "info": "Plural lábios. In speech also 'boca': um beijo na boca."
+  },
+  "lacuna#gap": {
+    "key": "lacuna#gap",
+    "kind": "word",
+    "lemma": "lacuna",
+    "gloss": "gap · something missing"
+  },
+  "ladeira-da-glória#phrase": {
+    "key": "ladeira-da-glória#phrase",
+    "kind": "phrase",
+    "lemma": "ladeira da Glória",
+    "gloss": "the Ladeira da Glória (a steep street in Rio)",
+    "info": "The steep way up the Outeiro da Glória hill in Rio, to the church of Nossa Senhora da Glória do Outeiro. Ladeira = a steep street."
+  },
+  "ladeira#steep-street": {
+    "key": "ladeira#steep-street",
+    "kind": "word",
+    "lemma": "ladeira",
+    "gloss": "steep street · slope · hill",
+    "info": "A steep slope or a street climbing a hill, a feature of Rio, Salvador and Ouro Preto. Ladeira abaixo = downhill."
+  },
+  "lado#side": {
+    "key": "lado#side",
+    "kind": "word",
+    "lemma": "lado",
+    "gloss": "side · direction",
+    "info": "Side. Para todos os lados = in every direction. Do lado de = next to. Por outro lado = on the other hand."
+  },
+  "lágrima#tear": {
+    "key": "lágrima#tear",
+    "kind": "word",
+    "lemma": "lágrima",
+    "gloss": "tear (from crying)",
+    "info": "Cousa de lágrimas = something to cry about."
+  },
+  "lança#spear": {
+    "key": "lança#spear",
+    "kind": "word",
+    "lemma": "lança",
+    "gloss": "spear · lance",
+    "info": "A long spear. In the Greek legend, Achilles wounded Telephus with his spear, and only rust scraped from the same spear could heal the wound."
+  },
+  "lance#moment": {
+    "key": "lance#moment",
+    "kind": "word",
+    "lemma": "lance",
+    "gloss": "moment · turn of events · move",
+    "info": "Nos lances graves = at serious moments. Today in slang 'lance' = a thing, a situation: qual é o lance? = what's the deal?"
+  },
+  "largo#broadly": {
+    "key": "largo#broadly",
+    "kind": "word",
+    "lemma": "largo",
+    "gloss": "broad · broadly · wide",
+    "info": "Rir largo = to laugh broadly, heartily. Careful: largo means wide, not 'large' (large = grande)."
+  },
+  "largo#long": {
+    "key": "largo#long",
+    "kind": "word",
+    "lemma": "largo",
+    "gloss": "long (of time) · lengthy",
+    "info": "For time, largo can mean long, drawn out: largos anos (long years). This is literary; usually largo = wide, broad (uma rua larga). It never means 'large' (= grande).",
+    "note": "Today for time: 'longo' or 'muito tempo': depois de longos instantes."
+  },
+  "latim#latin": {
+    "key": "latim#latin",
+    "kind": "word",
+    "lemma": "latim",
+    "gloss": "Latin",
+    "info": "The language of ancient Rome and, in 1899, of the Catholic mass."
+  },
+  "lavadouro#wash-house": {
+    "key": "lavadouro#wash-house",
+    "kind": "word",
+    "lemma": "lavadouro",
+    "gloss": "wash-house · washing place",
+    "info": "Where clothes were washed by hand.",
+    "note": "Today: 'tanque' or 'área de serviço'."
+  },
+  "lavar#wash": {
+    "key": "lavar#wash",
     "kind": "verb",
-    "lemma": "levar",
-    "gloss": "driven · carried",
+    "lemma": "lavar",
+    "gloss": "to wash · to wash away",
     "verb": {
-      "form": "particípio (past participle), agreeing with 'I' (masc.).",
-      "use": "Levar = to take, carry, lead. Levado por = driven by. Levar is also 'to take (time)': levou duas horas.",
+      "form": "Regular -ar verb.",
+      "use": "Lavar = to wash: lavar a louça (do the dishes), lavar as mãos. Lavar a alma = to feel cleansed, relieved (Brazil, informal).",
       "ex": [
-        ["Levado pela curiosidade, abri a porta.","Driven by curiosity, I opened the door."],
-        ["Leva um guarda-chuva!","Take an umbrella!"]
+        ["Vou lavar a louça.","I'll do the dishes."],
+        ["Esse gol lavou a alma.","That goal made it all worthwhile."]
       ]
     }
   },
-  "lembrou-me#it-occurred-to": {
-    "key": "lembrou-me#it-occurred-to",
+  "lazer#leisure": {
+    "key": "lazer#leisure",
+    "kind": "word",
+    "lemma": "lazer",
+    "gloss": "leisure · free time",
+    "info": "Free time, recreation: área de lazer (recreation area in a building)."
+  },
+  "legado#legacy": {
+    "key": "legado#legacy",
+    "kind": "word",
+    "lemma": "legado",
+    "gloss": "legacy · bequest"
+  },
+  "legitimar#justify": {
+    "key": "legitimar#justify",
+    "kind": "verb",
+    "lemma": "legitimar",
+    "gloss": "to make legitimate · to bear out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Legitimar = to make lawful or legitimate, to justify. Formal.",
+      "ex": [
+        ["O voto legitima o governo.","The vote makes the government legitimate."],
+        ["Nada legitima a violência.","Nothing justifies violence."]
+      ]
+    }
+  },
+  "legume#vegetables": {
+    "key": "legume#vegetables",
+    "kind": "word",
+    "lemma": "legume",
+    "gloss": "vegetables",
+    "info": "Singular used for 'vegetables' in general.",
+    "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
+  },
+  "lei#law": {
+    "key": "lei#law",
+    "kind": "word",
+    "lemma": "lei",
+    "gloss": "law",
+    "info": "A law. Estudar leis (old) = to study law; today 'estudar direito' or 'fazer direito'. São Paulo's law school (1827) trained much of Brazil's elite."
+  },
+  "leitão#suckling-pig": {
+    "key": "leitão#suckling-pig",
+    "kind": "word",
+    "lemma": "leitão",
+    "gloss": "suckling pig",
+    "info": "A young pig still feeding on milk (leite), roasted whole for a feast. Leitão à pururuca = roast suckling pig with crackling, a Brazilian favourite."
+  },
+  "leitor#reader": {
+    "key": "leitor#reader",
+    "kind": "word",
+    "lemma": "leitor",
+    "gloss": "reader",
+    "info": "A reader; feminine leitora. Leitor amigo / caro leitor = dear reader, the narrator speaking to you."
+  },
+  "leitura#reading": {
+    "key": "leitura#reading",
+    "kind": "word",
+    "lemma": "leitura",
+    "gloss": "reading"
+  },
+  "lembrar#bring-up": {
+    "key": "lembrar#bring-up",
     "kind": "verb",
     "lemma": "lembrar",
-    "gloss": "it occurred to me",
+    "gloss": "to bring up · to remind (people) of",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Lembrar algo (a alguém) = to bring something up, remind someone of it: lembrou o caso = he brought the matter up. Me lembra amanhã? = remind me tomorrow? The same verb also means 'to remember'.",
+      "ex": [
+        ["Ela lembrou que a reunião era às três.","She pointed out that the meeting was at three."],
+        ["Me lembra de ligar pra ele.","Remind me to call him."]
+      ]
+    }
+  },
+  "lembrar#occur-to": {
+    "key": "lembrar#occur-to",
+    "kind": "verb",
+    "lemma": "lembrar",
+    "gloss": "to occur to (someone)",
     "note": "Today: 'tive a ideia de…' or 'resolvi…'.",
     "verb": {
-      "form": "pretérito perfeito · ele + me. Literally 'it reminded me' → 'the idea came to me'.",
+      "form": "Regular -ar verb.",
       "use": "Lembrar has three patterns: lembrar algo (remember something), lembrar-se de algo (remember something, reflexive), and old-style 'lembrou-me + infinitive' (it occurred to me to…). Modern Brazilian: 'me lembrei de…' or 'tive a ideia de…'.",
       "ex": [
         ["Lembrei do seu aniversário.","I remembered your birthday."],
@@ -47,21 +214,301 @@
       "left": "In Portugal people still say 'lembrou-me de…' (it reminded me of / I remembered)."
     }
   },
-  "legume#vegetables": {
-    "key": "legume#vegetables",
-    "kind": "word",
-    "lemma": "legume",
-    "gloss": "vegetables",
-    "info": "Singular used for 'vegetables' in general.",
-    "note": "Today you'd say 'uma horta' (a vegetable patch) or 'legumes'."
+  "lembrar#remember": {
+    "key": "lembrar#remember",
+    "kind": "verb",
+    "lemma": "lembrar (não me lembra)",
+    "gloss": "to remember",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Today: lembrar (de) or lembrar-se de = to remember: lembro / me lembro disso. In 1899 the thing remembered could be the subject, with me: não me lembra = it doesn't come back to me, I don't remember.",
+      "ex": [
+        ["Não lembro.","I don't remember."],
+        ["Você se lembra de mim?","Do you remember me?"]
+      ]
+    },
+    "modern": {
+      "line": "…foi enorme, me disseram; eu não me lembro.",
+      "how": "Lembrar (de) = to remember; me lembro (de) is a little more careful. Não lembro = I don't remember. Lembrar alguém de algo = to remind someone of something.",
+      "ex": [
+        ["Não me lembro.","I don't remember."],
+        ["Lembra daquele dia?","Remember that day?"],
+        ["Me lembra de ligar pra ela.","Remind me to call her."]
+      ],
+      "left": "'Não me lembra' survives in Portugal and in very formal writing. In Brazil it sounds 1800s."
+    }
   },
-  "lavadouro#wash-house": {
-    "key": "lavadouro#wash-house",
+  "lentamente#slowly": {
+    "key": "lentamente#slowly",
     "kind": "word",
-    "lemma": "lavadouro",
-    "gloss": "wash-house · washing place",
-    "info": "Where clothes were washed by hand.",
-    "note": "Today: 'tanque' or 'área de serviço'."
+    "lemma": "lentamente",
+    "gloss": "slowly",
+    "info": "Lento + -mente (= -ly). Speech: devagar."
   },
-  "louça#china": {"key":"louça#china","kind":"word","lemma":"louça","gloss":"china · crockery"}
+  "lento#slow": {
+    "key": "lento#slow",
+    "kind": "word",
+    "lemma": "lento",
+    "gloss": "slow",
+    "info": "Slow. Devagar is the adverb (slowly); lento is the adjective: a internet está lenta."
+  },
+  "lépido#nimble": {
+    "key": "lépido#nimble",
+    "kind": "word",
+    "lemma": "lépido",
+    "gloss": "nimble · brisk",
+    "note": "Literary. Today: 'ágil', 'esperto'."
+  },
+  "ler#read": {
+    "key": "ler#read",
+    "kind": "verb",
+    "lemma": "ler",
+    "gloss": "to read",
+    "verb": {
+      "form": "Irregular: leio, lê, lemos, leem; past li, leu; participle lido.",
+      "use": "Ler = to read. Lido (read) can be an adjective for a person: um homem lido = a well-read man.",
+      "ex": [
+        ["Leio antes de dormir.","I read before going to sleep."],
+        ["Você já leu esse livro?","Have you read this book?"]
+      ]
+    }
+  },
+  "letra#words": {
+    "key": "letra#words",
+    "kind": "word",
+    "lemma": "letra",
+    "gloss": "words (of a song) · letter · handwriting",
+    "info": "The words of a song (a letra da música = the lyrics); a letter of the alphabet; handwriting (letra bonita)."
+  },
+  "levantar#get-up": {
+    "key": "levantar#get-up",
+    "kind": "verb",
+    "lemma": "levantar (levantar-se)",
+    "gloss": "to get up · to stand up · to lift",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Levantar-se = to get up, stand up. Levantar algo = to lift, raise. Brazilians often drop the se: levantei cedo.",
+      "ex": [
+        ["Levantei cedo hoje.","I got up early today."],
+        ["Ele se levantou da cadeira.","He got up from his chair."],
+        ["Levanta a mão!","Put your hand up!"]
+      ]
+    }
+  },
+  "levar#carry": {
+    "key": "levar#carry",
+    "kind": "verb",
+    "lemma": "levar",
+    "gloss": "to carry · to take · (levado de) driven by",
+    "verb": {
+      "form": "Regular -ar verb; participle levado.",
+      "use": "Levar = to take, carry, lead. Levado por = driven by. Levar is also 'to take (time)': levou duas horas.",
+      "ex": [
+        ["Levado pela curiosidade, abri a porta.","Driven by curiosity, I opened the door."],
+        ["Leva um guarda-chuva!","Take an umbrella!"]
+      ]
+    }
+  },
+  "leve#light": {
+    "key": "leve#light",
+    "kind": "word",
+    "lemma": "leve",
+    "gloss": "light (not heavy)"
+  },
+  "lhe#to-him": {
+    "key": "lhe#to-him",
+    "kind": "common",
+    "lemma": "lhe",
+    "gloss": "to him · to her · to it · to you",
+    "info": "An indirect object pronoun: TO or FOR someone. Dou-lhe = I give (to) you. In the book lhe often means 'you' when someone speaks politely to another person."
+  },
+  "lhes#to-them": {
+    "key": "lhes#to-them",
+    "kind": "common",
+    "lemma": "lhes",
+    "gloss": "to them",
+    "info": "'as indicações que lhes fiz' = the instructions I gave (to) them.",
+    "note": "Everyday Brazilian avoids 'lhes': 'que dei pra eles'."
+  },
+  "libreto#libretto": {
+    "key": "libreto#libretto",
+    "kind": "word",
+    "lemma": "libreto",
+    "gloss": "libretto · the words of an opera",
+    "info": "The text of an opera, the words that are sung."
+  },
+  "lição#lesson": {
+    "key": "lição#lesson",
+    "kind": "word",
+    "lemma": "lição",
+    "gloss": "lesson",
+    "info": "A lesson, or homework: fazer a lição (do your homework). Lição de vida = a life lesson. For a class, Brazilians usually say 'aula'."
+  },
+  "licor#liqueur": {
+    "key": "licor#liqueur",
+    "kind": "word",
+    "lemma": "licor",
+    "gloss": "liqueur",
+    "info": "A sweet alcoholic drink, often fruit-based: licor de jabuticaba."
+  },
+  "lidar#bustle": {
+    "key": "lidar#bustle",
+    "kind": "verb",
+    "lemma": "lidar",
+    "gloss": "to bustle about · to toil · (lidar com) to deal with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "In the book, lidar = to work hard, bustle about the house. Today it is almost always lidar com = to deal with, cope with: não sei lidar com isso (I don't know how to deal with this).",
+      "ex": [
+        ["Ela sabe lidar com crianças.","She's good with children."],
+        ["Não sei lidar com isso.","I don't know how to deal with this."]
+      ]
+    }
+  },
+  "ligeiro#light": {
+    "key": "ligeiro#light",
+    "kind": "word",
+    "lemma": "ligeiro",
+    "gloss": "light · swift",
+    "note": "Ele é ligeiro = he's quick / sharp; vai ligeiro! = be quick!"
+  },
+  "limpeza#cleanness": {
+    "key": "limpeza#cleanness",
+    "kind": "word",
+    "lemma": "limpeza",
+    "gloss": "cleanness · purity · cleaning",
+    "info": "From limpo (clean). A limpeza da intenção = the purity of the intention. Fazer a limpeza = to do the cleaning."
+  },
+  "lindo#beautiful": {
+    "key": "lindo#beautiful",
+    "kind": "word",
+    "lemma": "lindo",
+    "gloss": "beautiful · lovely",
+    "info": "Beautiful, gorgeous. Very common in Brazil, also for things: que lindo! (how lovely!)."
+  },
+  "língua#language": {
+    "key": "língua#language",
+    "kind": "word",
+    "lemma": "língua",
+    "gloss": "language · tongue"
+  },
+  "lisboa#lisbon": {
+    "key": "lisboa#lisbon",
+    "kind": "name",
+    "lemma": "Lisboa",
+    "gloss": "Lisbon"
+  },
+  "liso#smooth": {
+    "key": "liso#smooth",
+    "kind": "word",
+    "lemma": "liso",
+    "gloss": "smooth · plain · straight (hair)",
+    "info": "Cabelo liso = straight hair. In slang 'estar liso' = to be broke."
+  },
+  "lívido#livid": {
+    "key": "lívido#livid",
+    "kind": "word",
+    "lemma": "lívido",
+    "gloss": "livid · deathly pale",
+    "info": "Of the face: pale, drained of colour (with anger, fear or illness). Literary."
+  },
+  "livro-de-horas#phrase": {
+    "key": "livro-de-horas#phrase",
+    "kind": "phrase",
+    "lemma": "livro de Horas",
+    "gloss": "book of Hours",
+    "info": "A prayer book with the prayers for each hour of the day (the Hours), used by lay Catholics."
+  },
+  "livro#book": {
+    "key": "livro#book",
+    "kind": "word",
+    "lemma": "livro",
+    "gloss": "book"
+  },
+  "logo-que#phrase": {
+    "key": "logo-que#phrase",
+    "kind": "phrase",
+    "lemma": "logo que",
+    "gloss": "as soon as",
+    "info": "As soon as. Today 'assim que' is more common in speech: assim que chegar, me liga."
+  },
+  "logo#at-once": {
+    "key": "logo#at-once",
+    "kind": "word",
+    "lemma": "logo",
+    "gloss": "at once · soon · right away",
+    "info": "Straight away; soon (até logo = see you soon). Logo, logo = any minute now. Also 'therefore': penso, logo existo."
+  },
+  "longe#far": {
+    "key": "longe#far",
+    "kind": "word",
+    "lemma": "longe",
+    "gloss": "far · far away",
+    "info": "Far: fica longe? = is it far? Longe de = far from. Ao longe = in the distance."
+  },
+  "longo#long": {
+    "key": "longo#long",
+    "kind": "word",
+    "lemma": "longo",
+    "gloss": "long"
+  },
+  "loteria#lottery": {
+    "key": "loteria#lottery",
+    "kind": "word",
+    "lemma": "loteria",
+    "gloss": "lottery",
+    "info": "A lottery. Casa lotérica = the shop where you play the lottery in Brazil (and pay bills)."
+  },
+  "louça#china": {
+    "key": "louça#china",
+    "kind": "word",
+    "lemma": "louça",
+    "gloss": "china · crockery"
+  },
+  "louvor#praise": {
+    "key": "louvor#praise",
+    "kind": "word",
+    "lemma": "louvor",
+    "gloss": "praise"
+  },
+  "lua#moon": {
+    "key": "lua#moon",
+    "kind": "word",
+    "lemma": "lua",
+    "gloss": "moon"
+  },
+  "lúcido#clear-headed": {
+    "key": "lúcido#clear-headed",
+    "kind": "word",
+    "lemma": "lúcido",
+    "gloss": "clear-headed · lucid",
+    "info": "Thinking clearly; fully conscious. Ele está lúcido = he's in his right mind."
+  },
+  "lugar#place": {
+    "key": "lugar#place",
+    "kind": "word",
+    "lemma": "lugar",
+    "gloss": "place · seat"
+  },
+  "lutar#fight": {
+    "key": "lutar#fight",
+    "kind": "verb",
+    "lemma": "lutar",
+    "gloss": "to fight · to struggle",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Lutar = to fight, to struggle. Lutar por = to fight for. Ter muito que lutar = to have a hard fight ahead.",
+      "ex": [
+        ["Ela lutou muito por isso.","She fought hard for that."],
+        ["Ele luta judô.","He does judo."]
+      ]
+    }
+  },
+  "luz#light": {
+    "key": "luz#light",
+    "kind": "word",
+    "lemma": "luz",
+    "gloss": "light · lamp",
+    "info": "Light; plural luzes. Dar à luz = to give birth. In Brazil 'a luz' also means the electricity: acabou a luz (there's a power cut)."
+  }
 }

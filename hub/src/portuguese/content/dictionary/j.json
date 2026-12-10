@@ -1,4 +1,198 @@
 {
-  "já#already": {"key":"já#already","kind":"common","lemma":"já","gloss":"already"},
-  "janelas#windows": {"key":"janelas#windows","kind":"word","lemma":"janela","gloss":"windows"}
+  "já-agora#phrase": {
+    "key": "já-agora#phrase",
+    "kind": "phrase",
+    "lemma": "já agora",
+    "gloss": "by now · at this point",
+    "note": "Today: 'a essa altura'. In Portugal 'já agora' means 'while we're at it'."
+  },
+  "já-não#phrase": {
+    "key": "já-não#phrase",
+    "kind": "phrase",
+    "lemma": "já não",
+    "gloss": "no longer · not any more",
+    "info": "Já não podia = he could no longer. Today also 'não… mais': não podia mais."
+  },
+  "já#already": {
+    "key": "já#already",
+    "kind": "common",
+    "lemma": "já",
+    "gloss": "already"
+  },
+  "janela#window": {
+    "key": "janela#window",
+    "kind": "word",
+    "lemma": "janela",
+    "gloss": "window"
+  },
+  "jantar#dine": {
+    "key": "jantar#dine",
+    "kind": "verb",
+    "lemma": "jantar",
+    "gloss": "to dine · to have dinner",
+    "verb": {
+      "form": "Regular -ar verb. O jantar = dinner.",
+      "use": "Jantar = to have dinner. Jantar fora = to eat out. O jantar está pronto = dinner's ready.",
+      "ex": [
+        ["Vamos jantar fora?","Shall we go out for dinner?"],
+        ["Jantei tarde ontem.","I had dinner late yesterday."]
+      ]
+    }
+  },
+  "jardinar#garden": {
+    "key": "jardinar#garden",
+    "kind": "verb",
+    "lemma": "jardinar",
+    "gloss": "to garden",
+    "verb": {
+      "form": "Regular -ar verb (from jardim).",
+      "use": "Jardinar = to garden. Today Brazilians more often say 'cuidar do jardim' or 'mexer com jardinagem'.",
+      "ex": [
+        ["Ele gosta de jardinar.","He likes gardening."],
+        ["Mexo com jardinagem nos fins de semana.","I do some gardening at weekends."]
+      ]
+    }
+  },
+  "jeitoso#handy": {
+    "key": "jeitoso#handy",
+    "kind": "word",
+    "lemma": "jeitoso",
+    "gloss": "handy · deft · tactful",
+    "info": "Good at handling things and people, from jeito (knack, way). Very Brazilian: dar um jeito = to find a way round, sort something out."
+  },
+  "jó#job": {
+    "key": "jó#job",
+    "kind": "name",
+    "lemma": "Jó",
+    "gloss": "Job",
+    "info": "In the Bible, the patient man tested by suffering, in the Book of Job. A paciência de Jó = the patience of Job, still a common saying."
+  },
+  "joãozinho#joaozinho": {
+    "key": "joãozinho#joaozinho",
+    "kind": "name",
+    "lemma": "Joãozinho",
+    "gloss": "Joãozinho (little João, a pet name)",
+    "info": "João + -zinho: a pet name for João, used by family and close friends."
+  },
+  "jogar-o-siso#phrase": {
+    "key": "jogar-o-siso#phrase",
+    "kind": "phrase",
+    "lemma": "jogar o siso",
+    "gloss": "to play the staring game (whoever laughs first loses)",
+    "info": "Siso = good sense, a serious face. The game: two people look at each other with a straight face, and whoever laughs first loses.",
+    "note": "Today: 'brincar de sério' / 'o jogo do sério'."
+  },
+  "jogar#play": {
+    "key": "jogar#play",
+    "kind": "verb",
+    "lemma": "jogar",
+    "gloss": "to play (a game) · to throw",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (joguei).",
+      "use": "Jogar = to play a game or sport: jogar futebol, jogar cartas. Brincar is to play as children do. Jogar also means to throw: jogar fora (throw away).",
+      "ex": [
+        ["Vamos jogar baralho?","Shall we play cards?"],
+        ["Joga isso fora!","Throw that away!"]
+      ]
+    }
+  },
+  "jogo#game": {
+    "key": "jogo#game",
+    "kind": "word",
+    "lemma": "jogo",
+    "gloss": "game · match",
+    "info": "A game; in sport, a match: o jogo do Flamengo. Plural jogos (the o sounds open)."
+  },
+  "joia#jewel": {
+    "key": "joia#jewel",
+    "kind": "word",
+    "lemma": "joia",
+    "gloss": "jewel · piece of jewellery",
+    "info": "Written 'jóia' in the book (1899 spelling). Joias = jewellery. In Brazilian speech 'Joia!' = great, OK!, and 'tudo joia?' = how's it going?",
+    "note": "Spelled 'joia' since 2009."
+  },
+  "josé-dias#phrase": {
+    "key": "josé-dias#phrase",
+    "kind": "phrase",
+    "lemma": "José Dias",
+    "gloss": "José Dias",
+    "info": "The agregado: a man who lives with the family as a sort of permanent guest and helper."
+  },
+  "jovem#young": {
+    "key": "jovem#young",
+    "kind": "word",
+    "lemma": "jovem",
+    "gloss": "young · young person",
+    "info": "Young; also a noun: os jovens (young people). The same for masculine and feminine."
+  },
+  "junto#together": {
+    "key": "junto#together",
+    "kind": "word",
+    "lemma": "junto",
+    "gloss": "together · (junto de) next to",
+    "info": "Agrees like an adjective: sempre juntos (always together), juntas (two women together)."
+  },
+  "juramento#oath": {
+    "key": "juramento#oath",
+    "kind": "word",
+    "lemma": "juramento",
+    "gloss": "oath · vow",
+    "info": "A sworn promise. From jurar (to swear). Fazer um juramento = to take an oath."
+  },
+  "jurar#swear": {
+    "key": "jurar#swear",
+    "kind": "verb",
+    "lemma": "jurar",
+    "gloss": "to swear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To swear, promise solemnly: juro que não fui eu. Juro por Deus = I swear to God.",
+      "ex": [
+        ["Juro que não fui eu!","I swear it wasn't me!"],
+        ["Ele jurou voltar.","He swore he'd come back."]
+      ]
+    }
+  },
+  "júri#jury": {
+    "key": "júri#jury",
+    "kind": "word",
+    "lemma": "júri",
+    "gloss": "jury · jury court",
+    "info": "The jury, or the court where a jury sits (o Tribunal do Júri, for serious crimes)."
+  },
+  "jurisprudência#law": {
+    "key": "jurisprudência#law",
+    "kind": "word",
+    "lemma": "jurisprudência",
+    "gloss": "jurisprudence · law",
+    "info": "The study of law. Today it also means 'case law' (past court decisions)."
+  },
+  "justamente#exactly": {
+    "key": "justamente#exactly",
+    "kind": "word",
+    "lemma": "justamente",
+    "gloss": "exactly · precisely · just so",
+    "info": "Exactly, precisely: justamente! = exactly! Also 'fairly, rightly'. Speech: exatamente, isso mesmo."
+  },
+  "justina#justina": {
+    "key": "justina#justina",
+    "kind": "name",
+    "lemma": "Justina",
+    "gloss": "Justina (Cousin Justina)",
+    "info": "A widowed cousin who lives with the family."
+  },
+  "justo#right": {
+    "key": "justo#right",
+    "kind": "word",
+    "lemma": "justo",
+    "gloss": "right · fair · just",
+    "info": "Era justo = it was right, only fair. Also 'tight' (of clothes): a calça está justa."
+  },
+  "juventude#youth": {
+    "key": "juventude#youth",
+    "kind": "word",
+    "lemma": "juventude",
+    "gloss": "youth",
+    "info": "Youth (the time of life, or young people)."
+  }
 }

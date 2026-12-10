@@ -1,0 +1,447 @@
+{
+  "a": [
+    "a#it",
+    "a#that-which",
+    "a#the",
+    "a#to"
+  ],
+  "abrir": [
+    "abrir#carve",
+    "abrir#open"
+  ],
+  "acabar": [
+    "acabar#end-up",
+    "acabar#finish",
+    "acabar#have-just"
+  ],
+  "achar": [
+    "achar#find",
+    "achar#think"
+  ],
+  "acudir": [
+    "acudir#come-running",
+    "acudir#come-to-mind",
+    "acudir#reply"
+  ],
+  "alcançar": [
+    "alcançar#grasp",
+    "alcançar#manage",
+    "alcançar#reach"
+  ],
+  "amigo": [
+    "amigo#friend",
+    "amigo#friendly"
+  ],
+  "andar": [
+    "andar#get-going",
+    "andar#go-about"
+  ],
+  "antes": [
+    "antes#before",
+    "antes#rather"
+  ],
+  "antigo": [
+    "antigo#ancient",
+    "antigo#former"
+  ],
+  "as": [
+    "as#that-which",
+    "as#the",
+    "as#them"
+  ],
+  "baixo": [
+    "baixo#bass",
+    "baixo#short"
+  ],
+  "bastante": [
+    "bastante#enough",
+    "bastante#quite-a-few"
+  ],
+  "bilhete": [
+    "bilhete#note",
+    "bilhete#ticket"
+  ],
+  "bom": [
+    "bom#good",
+    "bom#well"
+  ],
+  "casar": [
+    "casar#marry",
+    "casar#match"
+  ],
+  "chegar": [
+    "chegar#arrive",
+    "chegar#go-so-far"
+  ],
+  "cheio": [
+    "cheio#full",
+    "cheio#plump"
+  ],
+  "como": [
+    "como#as",
+    "como#since"
+  ],
+  "contar": [
+    "contar#be-aged",
+    "contar#intend",
+    "contar#tell"
+  ],
+  "correr": [
+    "correr#run",
+    "correr#turn-out"
+  ],
+  "cortejar": [
+    "cortejar#court",
+    "cortejar#greet"
+  ],
+  "criar": [
+    "criar#create",
+    "criar#grow-up",
+    "criar#raise"
+  ],
+  "cuidar": [
+    "cuidar#look-after",
+    "cuidar#suppose"
+  ],
+  "curar": [
+    "curar#cure",
+    "curar#tend"
+  ],
+  "cálice": [
+    "cálice#chalice",
+    "cálice#glass"
+  ],
+  "dar": [
+    "dar#come-across",
+    "dar#give",
+    "dar#lead-to",
+    "dar#take-place"
+  ],
+  "de": [
+    "de#by",
+    "de#of"
+  ],
+  "deixar": [
+    "deixar#leave",
+    "deixar#stop-doing"
+  ],
+  "demais": [
+    "demais#besides",
+    "demais#the-rest",
+    "demais#too-much"
+  ],
+  "descobrir": [
+    "descobrir#discover",
+    "descobrir#reveal"
+  ],
+  "despedir": [
+    "despedir#dismiss",
+    "despedir#say-goodbye"
+  ],
+  "dever": [
+    "dever#duty",
+    "dever#must"
+  ],
+  "dispensar": [
+    "dispensar#do-without",
+    "dispensar#excuse"
+  ],
+  "divertir": [
+    "divertir#amuse",
+    "divertir#have-fun"
+  ],
+  "dom": [
+    "dom#dom",
+    "dom#gift"
+  ],
+  "enfim": [
+    "enfim#at-last",
+    "enfim#in-short"
+  ],
+  "entrar": [
+    "entrar#enter",
+    "entrar#start"
+  ],
+  "entretanto": [
+    "entretanto#however",
+    "entretanto#meanwhile"
+  ],
+  "esperar": [
+    "esperar#hope",
+    "esperar#wait"
+  ],
+  "exato": [
+    "exato#exact",
+    "exato#true"
+  ],
+  "fazer": [
+    "fazer#become",
+    "fazer#do",
+    "fazer#have-done",
+    "fazer#make",
+    "fazer#make-do",
+    "fazer#turn"
+  ],
+  "feio": [
+    "feio#ugly",
+    "feio#wrong"
+  ],
+  "ficar": [
+    "ficar#be-located",
+    "ficar#become",
+    "ficar#stay"
+  ],
+  "fim": [
+    "fim#aim",
+    "fim#end"
+  ],
+  "fino": [
+    "fino#fine",
+    "fino#thin"
+  ],
+  "gesto": [
+    "gesto#face",
+    "gesto#gesture"
+  ],
+  "glória": [
+    "glória#gloria",
+    "glória#glory"
+  ],
+  "gosto": [
+    "gosto#pleasure",
+    "gosto#taste"
+  ],
+  "grande": [
+    "grande#great",
+    "grande#large"
+  ],
+  "grosso": [
+    "grosso#stocky",
+    "grosso#thick"
+  ],
+  "haver": [
+    "haver#ago",
+    "haver#for",
+    "haver#have",
+    "haver#there-is",
+    "haver#will"
+  ],
+  "hábito": [
+    "hábito#appearance",
+    "hábito#habit"
+  ],
+  "interior": [
+    "interior#inner",
+    "interior#inside"
+  ],
+  "ir": [
+    "ir#go",
+    "ir#going-to"
+  ],
+  "largo": [
+    "largo#broadly",
+    "largo#long"
+  ],
+  "lembrar": [
+    "lembrar#bring-up",
+    "lembrar#occur-to",
+    "lembrar#remember"
+  ],
+  "mal": [
+    "mal#badly",
+    "mal#hardly",
+    "mal#harm"
+  ],
+  "mandar": [
+    "mandar#command",
+    "mandar#have-done",
+    "mandar#send"
+  ],
+  "meio": [
+    "meio#half",
+    "meio#means"
+  ],
+  "mesmo": [
+    "mesmo#really",
+    "mesmo#same",
+    "mesmo#self"
+  ],
+  "motivo": [
+    "motivo#motif",
+    "motivo#reason"
+  ],
+  "muito": [
+    "muito#many",
+    "muito#very"
+  ],
+  "naturalmente": [
+    "naturalmente#naturally",
+    "naturalmente#no-doubt"
+  ],
+  "nos": [
+    "nos#in-the",
+    "nos#us"
+  ],
+  "o": [
+    "o#him",
+    "o#that-which",
+    "o#the"
+  ],
+  "o-mais": [
+    "o-mais#most",
+    "o-mais#phrase"
+  ],
+  "ora": [
+    "ora#at-times",
+    "ora#well"
+  ],
+  "os": [
+    "os#that-which",
+    "os#the",
+    "os#them"
+  ],
+  "papel": [
+    "papel#paper",
+    "papel#role"
+  ],
+  "parte": [
+    "parte#part",
+    "parte#place"
+  ],
+  "passar": [
+    "passar#go-beyond",
+    "passar#go-by",
+    "passar#go-over",
+    "passar#hand-on",
+    "passar#happen",
+    "passar#move-on",
+    "passar#run-hand",
+    "passar#spend"
+  ],
+  "pegar": [
+    "pegar#appeal-to",
+    "pegar#catch-on",
+    "pegar#stick",
+    "pegar#take-up"
+  ],
+  "pequeno": [
+    "pequeno#kid",
+    "pequeno#small"
+  ],
+  "perder": [
+    "perder#lose",
+    "perder#miss"
+  ],
+  "pintura": [
+    "pintura#paint",
+    "pintura#painting"
+  ],
+  "ponto": [
+    "ponto#point",
+    "ponto#stitch"
+  ],
+  "preto": [
+    "preto#black",
+    "preto#black-man"
+  ],
+  "próprio": [
+    "próprio#own",
+    "próprio#self"
+  ],
+  "pé": [
+    "pé#foot",
+    "pé#plant"
+  ],
+  "que": [
+    "que#for",
+    "que#than",
+    "que#that",
+    "que#what"
+  ],
+  "querer": [
+    "querer#love",
+    "querer#want"
+  ],
+  "reparar": [
+    "reparar#make-amends",
+    "reparar#notice"
+  ],
+  "sair": [
+    "sair#come-up",
+    "sair#leave"
+  ],
+  "se": [
+    "se#if",
+    "se#one",
+    "se#self"
+  ],
+  "segundo": [
+    "segundo#as",
+    "segundo#second"
+  ],
+  "senhor": [
+    "senhor#lord",
+    "senhor#sir"
+  ],
+  "senhora": [
+    "senhora#lady",
+    "senhora#madam"
+  ],
+  "surdo": [
+    "surdo#deaf",
+    "surdo#silent"
+  ],
+  "só": [
+    "só#alone",
+    "só#only"
+  ],
+  "tamanho": [
+    "tamanho#size",
+    "tamanho#such-great"
+  ],
+  "tartaruga": [
+    "tartaruga#tortoise",
+    "tartaruga#tortoiseshell"
+  ],
+  "ter": [
+    "ter#consider",
+    "ter#have",
+    "ter#hold-back"
+  ],
+  "tomar": [
+    "tomar#hold",
+    "tomar#take-on"
+  ],
+  "trazer": [
+    "trazer#bring",
+    "trazer#wear"
+  ],
+  "usar": [
+    "usar#be-used-to",
+    "usar#use"
+  ],
+  "vagar": [
+    "vagar#slowness",
+    "vagar#wander"
+  ],
+  "valer": [
+    "valer#be-worth",
+    "valer#help"
+  ],
+  "vender": [
+    "vender#pass-off",
+    "vender#sell"
+  ],
+  "vestido": [
+    "vestido#clothes",
+    "vestido#dress"
+  ],
+  "vir": [
+    "vir#come",
+    "vir#come-to"
+  ],
+  "voltar": [
+    "voltar#come-back",
+    "voltar#turn"
+  ]
+}

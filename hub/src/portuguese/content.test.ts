@@ -7,14 +7,14 @@ describe("portuguese content loader", () => {
     const ch = await loadChapter(2);
     expect(ch).not.toBeNull();
     expect(ch!.label).toBe("CAPÍTULO II");
-    expect(ch!.paragraphs).toHaveLength(5);
+    expect(ch!.paragraphs).toHaveLength(9);
     expect(ch!.pages).toEqual([5, 7]);
-    expect(ch!.paragraphs.map((p) => p.words)).toEqual([23, 119, 34, 16, 58]);
-    expect(ch!.paragraphs.every((p) => p.page === 5)).toBe(true);
+    expect(ch!.paragraphs.map((p) => p.words)).toEqual([23, 119, 34, 16, 58, 183, 72, 126, 95]);
+    expect(ch!.paragraphs.map((p) => p.page)).toEqual([5, 5, 5, 5, 5, 5, 6, 6, 7]);
   });
 
   it("returns null for a chapter that is not annotated", async () => {
-    expect(await loadChapter(3)).toBeNull();
+    expect(await loadChapter(148)).toBeNull();
   });
 
   it("tokens reproduce each paragraph's text (word counts match)", async () => {
@@ -38,9 +38,10 @@ describe("portuguese content loader", () => {
     for (const g of ch.grammar) expect(grammar[g.id], `grammar ${g.id}`).toBeDefined();
   });
 
-  it("loads a verb entry with its form description", async () => {
+  it("loads a verb entry with its form description (phase 1 key, through aliases)", async () => {
     const e = await loadEntry("põem#put");
-    expect(e?.verb?.form).toContain("eles/elas");
+    expect(e?.key).toBe("pôr#put");
+    expect(e?.verb?.form).toContain("põem");
   });
 
   it("resolves aliases first", async () => {
@@ -48,7 +49,7 @@ describe("portuguese content loader", () => {
     const via = await loadEntry("old#x");
     expect(via).not.toBeNull();
     expect(via).toEqual(await loadEntry("pôr#put"));
-    expect(via!.key).toBe("põem#put");
+    expect(via!.key).toBe("pôr#put");
   });
 
   it("finds a word in the dictionary chunk of its first letter, accents stripped", async () => {
@@ -61,7 +62,7 @@ describe("portuguese content loader", () => {
     const occ = await occurrencesOf("criado#servant");
     expect(occ).toEqual([[2, 1]]);
     expect(await occurrencesOf("nope#x")).toEqual([]);
-    expect(BOOK).toEqual({ chapters: 148, pages: 308, annotated: [2] });
+    expect(BOOK).toEqual({ chapters: 148, pages: 310, annotated: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] });
   });
 });
 

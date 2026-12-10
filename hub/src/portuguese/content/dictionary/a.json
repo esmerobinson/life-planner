@@ -1,62 +1,1156 @@
 {
-  "agora#now": {"key":"agora#now","kind":"common","lemma":"agora","gloss":"now"},
-  "a#the": {"key":"a#the","kind":"common","lemma":"a","gloss":"the (f.) · to · her / it"},
-  "as#the": {"key":"as#the","kind":"common","lemma":"as","gloss":"the (f. pl.)"},
-  "as#them": {
-    "key": "as#them",
+  "à-beira-de#phrase": {
+    "key": "à-beira-de#phrase",
+    "kind": "phrase",
+    "lemma": "à beira de",
+    "gloss": "at the edge of · on the brink of",
+    "info": "Beira = edge, brink. À beira do rio = on the river bank; à beira-mar = by the sea. Figuratively: à beira de um ataque de nervos = on the verge of a nervous breakdown."
+  },
+  "a-cavalo#phrase": {
+    "key": "a-cavalo#phrase",
+    "kind": "phrase",
+    "lemma": "a cavalo",
+    "gloss": "on horseback",
+    "info": "Montar a cavalo = to ride a horse. Andar a cavalo = to go riding."
+  },
+  "a-certos-respeitos#phrase": {
+    "key": "a-certos-respeitos#phrase",
+    "kind": "phrase",
+    "lemma": "a certos respeitos",
+    "gloss": "in certain respects",
+    "note": "Today: 'em certos aspectos' or 'de certa forma'."
+  },
+  "a-despeito-de#phrase": {
+    "key": "a-despeito-de#phrase",
+    "kind": "phrase",
+    "lemma": "a despeito de",
+    "gloss": "in spite of · despite",
+    "info": "Formal. In speech: apesar de."
+  },
+  "à-espera#phrase": {
+    "key": "à-espera#phrase",
+    "kind": "phrase",
+    "lemma": "à espera",
+    "gloss": "waiting",
+    "info": "À espera (de) = waiting (for): ficou à espera = she was left waiting. Speech: esperando."
+  },
+  "a-este-propósito#phrase": {
+    "key": "a-este-propósito#phrase",
+    "kind": "phrase",
+    "lemma": "a este propósito",
+    "gloss": "on this subject · in this connection",
+    "info": "About this, on this matter. A propósito = by the way, very common in speech: a propósito, você viu o João?"
+  },
+  "a-fim-de#phrase": {
+    "key": "a-fim-de#phrase",
+    "kind": "phrase",
+    "lemma": "a fim de",
+    "gloss": "in order to · so as to",
+    "info": "A fim de + infinitive = in order to. Formal; in speech: pra. In Brazilian slang 'estar a fim de' means to feel like (tô a fim de sair) or to fancy someone (ele tá a fim de você)."
+  },
+  "à-força-de#phrase": {
+    "key": "à-força-de#phrase",
+    "kind": "phrase",
+    "lemma": "à força de",
+    "gloss": "through · by dint of",
+    "info": "By means of much of something: à força de repetição = through being repeated so often. Formal."
+  },
+  "a-gente#phrase": {
+    "key": "a-gente#phrase",
+    "kind": "phrase",
+    "lemma": "a gente",
+    "gloss": "us · people · (today) we",
+    "info": "In the book, 'olhando para a gente' = looking at people, at us (whoever looks at the portrait).",
+    "note": "Today 'a gente' is the everyday Brazilian 'we', with a 3rd person verb: a gente vai = we're going."
+  },
+  "à-medida-que#phrase": {
+    "key": "à-medida-que#phrase",
+    "kind": "phrase",
+    "lemma": "à medida que",
+    "gloss": "as (gradually) · in proportion as",
+    "info": "As, while (two things changing together): à medida que o tempo passa = as time goes by. Don't confuse with 'na medida em que' (insofar as)."
+  },
+  "a-modo-que#phrase": {
+    "key": "a-modo-que#phrase",
+    "kind": "phrase",
+    "lemma": "a modo que",
+    "gloss": "seemingly · it seems",
+    "info": "It seems, apparently (old, now rare or regional).",
+    "note": "Today: 'parece que', 'pelo jeito'."
+  },
+  "a-não-ser#phrase": {
+    "key": "a-não-ser#phrase",
+    "kind": "phrase",
+    "lemma": "a não ser (a não sermos nós)",
+    "gloss": "if it weren't for · except",
+    "info": "A não ser + personal infinitive = if it were not for: a não sermos nós = if it weren't for us. A não ser que = unless."
+  },
+  "a-pena-na-mão#phrase": {
+    "key": "a-pena-na-mão#phrase",
+    "kind": "phrase",
+    "lemma": "a pena na mão",
+    "gloss": "the pen in my hand",
+    "info": "'os motivos que me põem a pena na mão' = the reasons that make me take up the pen. Pena = quill pen (also 'pity': que pena!).",
+    "note": "Today: 'o que me levou a escrever'."
+  },
+  "a-pique-de#phrase": {
+    "key": "a-pique-de#phrase",
+    "kind": "phrase",
+    "lemma": "a pique de",
+    "gloss": "on the point of · about to",
+    "info": "Estive a pique de entrar = I was on the point of going in.",
+    "note": "Today: 'estive a ponto de' or 'quase entrei'."
+  },
+  "a-pretexto-de#phrase": {
+    "key": "a-pretexto-de#phrase",
+    "kind": "phrase",
+    "lemma": "a pretexto de",
+    "gloss": "on the pretext of · under the excuse of",
+    "info": "A pretexto de nada = for no reason at all, on no pretext. Today also 'com o pretexto de' or 'sob o pretexto de'."
+  },
+  "a-princípio#phrase": {
+    "key": "a-princípio#phrase",
+    "kind": "phrase",
+    "lemma": "a princípio",
+    "gloss": "at first",
+    "info": "At first, to begin with: a princípio não gostei = at first I didn't like it. Em princípio = in principle."
+  },
+  "a-tal-ponto#phrase": {
+    "key": "a-tal-ponto#phrase",
+    "kind": "phrase",
+    "lemma": "a tal ponto (que)",
+    "gloss": "so much (that) · to such a point (that)",
+    "info": "A tal ponto que = so much that, to such a point that. 1899 writing sometimes left the 'que' out."
+  },
+  "a-tempo#phrase": {
+    "key": "a-tempo#phrase",
+    "kind": "phrase",
+    "lemma": "a tempo",
+    "gloss": "in time",
+    "info": "Early enough: chegou a tempo (he arrived in time). Em tempo = in time, too."
+  },
+  "a-tentos#phrase": {
+    "key": "a-tentos#phrase",
+    "kind": "phrase",
+    "lemma": "a tentos",
+    "gloss": "for counters (not for money)",
+    "info": "Tento = a counter or chip for keeping the score in a game. Jogar a tentos = to play for points only, without money: a friendly game."
+  },
+  "a-trote#phrase": {
+    "key": "a-trote#phrase",
+    "kind": "phrase",
+    "lemma": "a trote",
+    "gloss": "at a trot",
+    "info": "Trote = a trot (a horse's pace between walking and galloping). Trote also means a prank call, and the hazing of new university students in Brazil."
+  },
+  "a-um-lado-e-outro#phrase": {
+    "key": "a-um-lado-e-outro#phrase",
+    "kind": "phrase",
+    "lemma": "a um lado e outro",
+    "gloss": "this way and that · to and fro",
+    "info": "Going from one side to the other.",
+    "note": "Today: 'de um lado pro outro'."
+  },
+  "a#it": {
+    "key": "a#it",
     "kind": "common",
-    "lemma": "as (pronoun)",
-    "gloss": "them (the garlands)",
-    "info": "An object pronoun. It comes BEFORE the verb here because 'que' pulls it forward. Even the book's formal 1899 Portuguese does this."
+    "lemma": "a (pronoun)",
+    "gloss": "it · her",
+    "info": "An object pronoun: it or her, for a feminine thing or person. After some verb endings it is written -la or -na."
   },
-  "ao#to-the": {
-    "key": "ao#to-the",
+  "a#that-which": {
+    "key": "a#that-which",
     "kind": "common",
-    "lemma": "ao = a + o",
-    "gloss": "to the · at the",
-    "info": "'ao centro' = in the middle."
+    "lemma": "a (a de, a que)",
+    "gloss": "the one · what",
+    "info": "Before 'de' or 'que', a means 'the one' (feminine): a casa era a da Rua de Mata-cavalos = the house was the one on Rua de Mata-cavalos."
   },
-  "assim#like-this": {"key":"assim#like-this","kind":"common","lemma":"assim","gloss":"like this · like that · so"},
-  "aqui#here": {"key":"aqui#here","kind":"common","lemma":"aqui","gloss":"here"},
-  "antes#before": {"key":"antes#before","kind":"common","lemma":"antes","gloss":"before"},
-  "anos#years": {"key":"anos#years","kind":"word","lemma":"ano","gloss":"years"},
-  "antiga#old": {
-    "key": "antiga#old",
+  "a#the": {
+    "key": "a#the",
+    "kind": "common",
+    "lemma": "a",
+    "gloss": "the (f.) · to · her / it"
+  },
+  "a#to": {
+    "key": "a#to",
+    "kind": "common",
+    "lemma": "a (preposition)",
+    "gloss": "to · at",
+    "info": "The preposition a: to, at. Joined with the article it becomes ao, à, aos, às. In 'não a mim' (not me) it marks a person as the object."
+  },
+  "à#to-the": {
+    "key": "à#to-the",
+    "kind": "common",
+    "lemma": "à = a + a",
+    "gloss": "to the (f.) · at the",
+    "info": "The preposition a (to) + the article a (the) joined; the grave accent (`) shows the join. À noite = at night; vou à praia = I'm going to the beach."
+  },
+  "abafar#muffle": {
+    "key": "abafar#muffle",
+    "kind": "verb",
+    "lemma": "abafar",
+    "gloss": "to muffle · to stifle",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abafar = to muffle, smother, hush up: abafar a voz (lower your voice), abafar um escândalo (hush up a scandal). Abafado = stuffy, muggy (of weather).",
+      "ex": [
+        ["Ele abafou a voz.","He lowered his voice."],
+        ["Hoje está abafado.","It's muggy today."]
+      ]
+    }
+  },
+  "abaixo-de-deus#phrase": {
+    "key": "abaixo-de-deus#phrase",
+    "kind": "phrase",
+    "lemma": "abaixo de Deus",
+    "gloss": "under God · after God",
+    "info": "Second only to God. 'Abaixo de Deus, a nossa família era tudo' = after God, our family was everything."
+  },
+  "abaixo#below": {
+    "key": "abaixo#below",
+    "kind": "common",
+    "lemma": "abaixo",
+    "gloss": "below · under · down",
+    "info": "Abaixo de = below, under. Abaixo! = down with…!"
+  },
+  "abanar#shake": {
+    "key": "abanar#shake",
+    "kind": "verb",
+    "lemma": "abanar",
+    "gloss": "to shake (the head) · to fan",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abanar a cabeça = to shake your head; abanar o rabo = to wag its tail; abanar-se = to fan yourself. For shaking your head, Brazil usually says 'balançar a cabeça'.",
+      "ex": [
+        ["O cachorro abanou o rabo.","The dog wagged its tail."],
+        ["Ela se abanava com o leque.","She fanned herself with her fan."]
+      ]
+    }
+  },
+  "abarcar#embrace": {
+    "key": "abarcar#embrace",
+    "kind": "verb",
+    "lemma": "abarcar",
+    "gloss": "to embrace · to take in · to encompass",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (abarquei).",
+      "use": "Abarcar = to put your arms around, to take in, to cover (a whole area or subject): o livro abarca dois séculos.",
+      "ex": [
+        ["O projeto abarca toda a cidade.","The project covers the whole city."],
+        ["Não dá pra abarcar tudo.","You can't take everything on."]
+      ]
+    }
+  },
+  "abaulado#rounded": {
+    "key": "abaulado#rounded",
     "kind": "word",
-    "lemma": "antigo",
-    "gloss": "old · former",
-    "info": "Before the noun it often means 'former'."
+    "lemma": "abaulado",
+    "gloss": "rounded · curved",
+    "info": "Curved like the lid of a trunk (baú). Costas abauladas = a rounded, hunched back."
   },
-  "aspecto#look": {"key":"aspecto#look","kind":"word","lemma":"aspecto","gloss":"look · appearance"},
-  "assobradado#two-storey": {
-    "key": "assobradado#two-storey",
-    "kind": "word",
-    "lemma": "assobradado",
-    "gloss": "two-storey",
-    "info": "From 'sobrado', the two-storey townhouse of colonial Rio."
-  },
-  "alcovas#alcoves": {
-    "key": "alcovas#alcoves",
-    "kind": "word",
-    "lemma": "alcova",
-    "gloss": "alcoves (small windowless bedrooms)",
-    "info": "Typical of old Rio houses."
-  },
-  "augusto#augustus": {
-    "key": "augusto#augustus",
+  "abel#abel": {
+    "key": "abel#abel",
     "kind": "name",
-    "lemma": "Augusto",
-    "gloss": "Augustus",
-    "info": "The first Roman emperor."
+    "lemma": "Abel",
+    "gloss": "Abel",
+    "info": "Abel, killed by his brother Cain in Genesis."
   },
-  "alcanço#i-fathom": {
-    "key": "alcanço#i-fathom",
+  "abolir#abolish": {
+    "key": "abolir#abolish",
+    "kind": "verb",
+    "lemma": "abolir",
+    "gloss": "to abolish",
+    "verb": {
+      "form": "Regular -ir verb, but with no eu presente form in the norm (abolo is avoided).",
+      "use": "Abolir = to abolish, do away with. A abolição = the abolition of slavery in Brazil (1888).",
+      "ex": [
+        ["A escravidão foi abolida em 1888.","Slavery was abolished in 1888."],
+        ["Querem abolir essa taxa.","They want to scrap this fee."]
+      ]
+    }
+  },
+  "abominação#abomination": {
+    "key": "abominação#abomination",
+    "kind": "word",
+    "lemma": "abominação",
+    "gloss": "abomination · horror",
+    "info": "Something hateful, especially in religious language."
+  },
+  "aborrecer#annoy": {
+    "key": "aborrecer#annoy",
+    "kind": "verb",
+    "lemma": "aborrecer",
+    "gloss": "to annoy · to upset · to bore",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (aborreço).",
+      "use": "Aborrecer = to annoy, upset, get someone down, or bore. Aborrecer-se = to get annoyed. Aborrecimento = annoyance. In everyday Brazilian, chatear is more common: isso me chateia.",
+      "ex": [
+        ["Não quero te aborrecer.","I don't want to bother you."],
+        ["Isso me chateia muito.","That really gets me down (everyday)."]
+      ]
+    }
+  },
+  "aborrecido#unpleasant": {
+    "key": "aborrecido#unpleasant",
+    "kind": "word",
+    "lemma": "aborrecido",
+    "gloss": "unpleasant · annoying · upset",
+    "info": "Of a thing: unpleasant, annoying. Of a person: annoyed, upset (ficou aborrecida). In Portugal also 'boring'."
+  },
+  "aborrecível#tiresome": {
+    "key": "aborrecível#tiresome",
+    "kind": "word",
+    "lemma": "aborrecível",
+    "gloss": "tiresome · irksome",
+    "info": "Annoying, boring: from aborrecer (to bore, annoy).",
+    "note": "Rare today; Brazilians say chato (boring, annoying)."
+  },
+  "abotoar#button": {
+    "key": "abotoar#button",
+    "kind": "verb",
+    "lemma": "abotoar",
+    "gloss": "to button (up)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abotoar = to do up buttons. Botão = button. Abotoado = buttoned up.",
+      "ex": [
+        ["Abotoa o casaco, está frio.","Button up your coat, it's cold."],
+        ["Ele andava sempre abotoado.","He always went about buttoned up."]
+      ]
+    }
+  },
+  "abrir-mão#phrase": {
+    "key": "abrir-mão#phrase",
+    "kind": "phrase",
+    "lemma": "abrir mão de",
+    "gloss": "to give up · to let go of",
+    "info": "To give something up, renounce it. Very common today: não abro mão disso (I won't give that up)."
+  },
+  "abrir#carve": {
+    "key": "abrir#carve",
+    "kind": "verb",
+    "lemma": "abrir",
+    "gloss": "to carve · to cut (into a surface)",
+    "verb": {
+      "form": "Regular -ir verb; past participle aberto.",
+      "use": "Abrir can mean to cut, carve, open up a line or a way: abrir letras na madeira (carve letters in wood), abrir uma estrada (build a road). Aberto ao prego = cut with a nail.",
+      "ex": [
+        ["Abriu as iniciais na árvore.","He carved his initials in the tree."],
+        ["Abriram uma estrada na mata.","They cut a road through the forest."]
+      ]
+    }
+  },
+  "abrir#open": {
+    "key": "abrir#open",
+    "kind": "verb",
+    "lemma": "abrir",
+    "gloss": "to open",
+    "verb": {
+      "form": "Regular -ir verb; irregular past participle aberto.",
+      "use": "To open: abrir a porta, abrir a boca. Abrir mão de = to give up.",
+      "ex": [
+        ["Abre a janela, por favor.","Open the window, please."],
+        ["A loja abre às nove.","The shop opens at nine."]
+      ]
+    }
+  },
+  "abrochar#fasten": {
+    "key": "abrochar#fasten",
+    "kind": "verb",
+    "lemma": "abrochar",
+    "gloss": "to fasten (with a brooch or clasp)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abrochar = to fasten with a broche (brooch) or clasp. Rare today: prender, fechar.",
+      "ex": [
+        ["Abrochou o xale com um camafeu.","She fastened the shawl with a cameo."],
+        ["Prendeu o xale com um broche.","She pinned the shawl with a brooch (everyday)."]
+      ]
+    }
+  },
+  "absolutamente#absolutely": {
+    "key": "absolutamente#absolutely",
+    "kind": "word",
+    "lemma": "absolutamente",
+    "gloss": "absolutely · utterly",
+    "info": "Completely. With a negative, 'not at all': absolutamente nada."
+  },
+  "abusar#take-advantage": {
+    "key": "abusar#take-advantage",
+    "kind": "verb",
+    "lemma": "abusar",
+    "gloss": "to take advantage · to abuse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Abusar (de) = to overdo, take advantage of: não abuse! = don't push your luck! Abusar da bondade = to take advantage of someone's kindness.",
+      "ex": [
+        ["Não abusa!","Don't push it!"],
+        ["Ele abusa da paciência dela.","He tries her patience."]
+      ]
+    }
+  },
+  "acabado#finished": {
+    "key": "acabado#finished",
+    "kind": "word",
+    "lemma": "acabado",
+    "gloss": "finished · well made · worn out",
+    "info": "Finished: bem acabado = well finished, well made. Of a person: worn out (ele está acabado)."
+  },
+  "acabar-de#have-just": {
+    "key": "acabar-de#have-just",
+    "kind": "common",
+    "lemma": "acabar de",
+    "gloss": "to have just (done)",
+    "info": "Acabar de + infinitive = to have just done: acabei de chegar = I've just arrived. Acabava de nascer = had just been born."
+  },
+  "acabar-por#end-up": {
+    "key": "acabar-por#end-up",
+    "kind": "common",
+    "lemma": "acabar por",
+    "gloss": "to end up (doing)",
+    "info": "Acabar por + infinitive = to end up doing: acabou por exaurir-me = it ended up wearing me out. Today Brazilians usually say acabar + -ndo: acabou me cansando."
+  },
+  "acabar#end-up": {
+    "key": "acabar#end-up",
+    "kind": "verb",
+    "lemma": "acabar (acabar + -ndo, acabar por)",
+    "gloss": "to end up (doing)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar + gerúndio (-ndo) or acabar por + infinitive = to end up doing, finally to do: acabou recitando = he ended up reciting. Acabar alone = to finish; acabar de + infinitive = to have just done.",
+      "ex": [
+        ["Acabei comprando o vestido.","I ended up buying the dress."],
+        ["Ele acabou por desistir.","He finally gave up (formal)."]
+      ]
+    }
+  },
+  "acabar#finish": {
+    "key": "acabar#finish",
+    "kind": "verb",
+    "lemma": "acabar",
+    "gloss": "to finish · to end",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar = to finish, to run out: já acabei (I've finished), acabou o leite (we're out of milk). Acabou! = it's over! Acabar de + infinitive = to have just done: acabei de chegar.",
+      "ex": [
+        ["Já acabei.","I've finished."],
+        ["Acabou o café.","We're out of coffee."],
+        ["A festa acabou tarde.","The party ended late."]
+      ]
+    }
+  },
+  "acabar#have-just": {
+    "key": "acabar#have-just",
+    "kind": "verb",
+    "lemma": "acabar (acabar de)",
+    "gloss": "to have just (done)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acabar de + infinitive = to have just done: acabei de comer (I've just eaten). Imperfeito: acabava de = had just: eu acabava de nascer = I had just been born.",
+      "ex": [
+        ["Acabei de chegar.","I've just arrived."],
+        ["Ela acabava de sair quando eu liguei.","She had just gone out when I called."]
+      ]
+    }
+  },
+  "acanhado#shy": {
+    "key": "acanhado#shy",
+    "kind": "word",
+    "lemma": "acanhado",
+    "gloss": "shy · timid · bashful",
+    "info": "Shy, held back; also cramped, small (um quarto acanhado). Speech: tímido, com vergonha."
+  },
+  "ação#action": {
+    "key": "ação#action",
+    "kind": "word",
+    "lemma": "ação",
+    "gloss": "action · effect",
+    "info": "Action, the working of something: a ação do tempo (the work of time). Also a share (on the stock market) and a lawsuit."
+  },
+  "acaso#perhaps": {
+    "key": "acaso#perhaps",
+    "kind": "word",
+    "lemma": "acaso",
+    "gloss": "perhaps · by chance · chance",
+    "info": "As an adverb: perhaps, maybe (formal). As a noun: chance, o acaso. Por acaso = by chance; por acaso você tem…? = do you happen to have…?"
+  },
+  "aceitar#accept": {
+    "key": "aceitar#accept",
+    "kind": "verb",
+    "lemma": "aceitar",
+    "gloss": "to accept",
+    "verb": {
+      "form": "Regular -ar verb; participles aceitado and aceito (aceito is the usual one in Brazil).",
+      "use": "Aceitar = to accept, take. Aceita um café? = Would you like a coffee? Se fazer aceito = to make yourself accepted.",
+      "ex": [
+        ["Aceita um café?","Would you like a coffee?"],
+        ["Aceitamos cartão.","We take cards."]
+      ]
+    }
+  },
+  "acender#light": {
+    "key": "acender#light",
+    "kind": "verb",
+    "lemma": "acender",
+    "gloss": "to light · to switch on",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Acender = to light (a fire, a candle) or switch on (a light): acende a luz! The opposite is apagar.",
+      "ex": [
+        ["Acende a luz, por favor.","Switch the light on, please."],
+        ["Acendeu uma vela.","She lit a candle."]
+      ]
+    }
+  },
+  "acentuar#stress": {
+    "key": "acentuar#stress",
+    "kind": "verb",
+    "lemma": "acentuar",
+    "gloss": "to stress · to emphasise · to accent",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acentuar = to stress, emphasise; also to put an accent on a letter. Acentuar-se = to get stronger: a crise se acentuou.",
+      "ex": [
+        ["Ela acentuou a importância do prazo.","She stressed the importance of the deadline."],
+        ["Não esqueça de acentuar 'você'.","Don't forget the accent on 'você'."]
+      ]
+    }
+  },
+  "acertado#right": {
+    "key": "acertado#right",
+    "kind": "word",
+    "lemma": "acertado",
+    "gloss": "right · wise · correct",
+    "info": "O mais acertado = the most correct thing (to say). From acertar, to get right."
+  },
+  "achar#find": {
+    "key": "achar#find",
+    "kind": "verb",
+    "lemma": "achar",
+    "gloss": "to find · to think",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Achar = to find (achei a chave), and very often 'to think, reckon': acho que sim (I think so), o que você acha? (what do you think?).",
+      "ex": [
+        ["Achei minha carteira!","I found my wallet!"],
+        ["Acho que vai chover.","I think it's going to rain."],
+        ["Você que acha?","What do you think? (1899 word order)"]
+      ]
+    }
+  },
+  "achar#think": {
+    "key": "achar#think",
+    "kind": "verb",
+    "lemma": "achar",
+    "gloss": "to think · to reckon",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Achar que = to think that, reckon: acho que sim (I think so), acho que não (I don't think so). O que você acha? = What do you think? The most common way to give an opinion in Brazil.",
+      "ex": [
+        ["Acho que sim.","I think so."],
+        ["Não acho.","I don't think so."],
+        ["O que você acha?","What do you think?"]
+      ]
+    }
+  },
+  "acima#above": {
+    "key": "acima#above",
+    "kind": "common",
+    "lemma": "acima",
+    "gloss": "above · over · up",
+    "info": "Acima de = above. Acima de tudo = above all."
+  },
+  "acionado#gesture": {
+    "key": "acionado#gesture",
+    "kind": "word",
+    "lemma": "acionado",
+    "gloss": "gesture · gesticulation",
+    "info": "An old noun: the gestures and movements of someone speaking or acting. Today 'acionado' is only the participle of acionar (to set off, to call in): acionar a polícia.",
+    "note": "Gone in this sense. Today: 'gestos', 'gesticulação'."
+  },
+  "aço#steel": {
+    "key": "aço#steel",
+    "kind": "word",
+    "lemma": "aço",
+    "gloss": "steel"
+  },
+  "acomodar#settle": {
+    "key": "acomodar#settle",
+    "kind": "verb",
+    "lemma": "acomodar",
+    "gloss": "to settle · to make comfortable · to fit in",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acomodar = to arrange, settle, make room for: acomodar as malas no carro (fit the bags in the car). Acomodar-se = to get comfortable; also to settle for less, get complacent.",
+      "ex": [
+        ["Acomodei as crianças no quarto.","I settled the children in the bedroom."],
+        ["Não se acomode!","Don't settle for less!"]
+      ]
+    }
+  },
+  "acompanhar#follow": {
+    "key": "acompanhar#follow",
+    "kind": "verb",
+    "lemma": "acompanhar",
+    "gloss": "to follow · to go with · to keep up with",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acompanhar = to go with someone, to follow (with your eyes), to keep up with: acompanhar uma série (follow a series), acompanhar o ritmo.",
+      "ex": [
+        ["Te acompanho até a porta.","I'll see you to the door."],
+        ["Você acompanha a novela?","Do you follow the soap?"]
+      ]
+    }
+  },
+  "acordar#wake": {
+    "key": "acordar#wake",
+    "kind": "verb",
+    "lemma": "acordar",
+    "gloss": "to wake up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acordar = to wake up (yourself) or to wake someone: me acorda às sete = wake me at seven. Acordado = awake.",
+      "ex": [
+        ["Acordei cedo.","I woke up early."],
+        ["Me acorda às sete?","Will you wake me at seven?"]
+      ]
+    }
+  },
+  "acostumar#get-used": {
+    "key": "acostumar#get-used",
+    "kind": "verb",
+    "lemma": "acostumar",
+    "gloss": "to get used to · to accustom",
+    "verb": {
+      "form": "Regular -ar verb; participle acostumado.",
+      "use": "Acostumar-se a / com = to get used to: me acostumei com o frio. Estar acostumado = to be used to it. Speech often drops the se: você acostuma (you get used to it).",
+      "ex": [
+        ["Você acaba se acostumando.","You end up getting used to it."],
+        ["Não estou acostumada com isso.","I'm not used to this."]
+      ]
+    }
+  },
+  "acrescentar#add": {
+    "key": "acrescentar#add",
+    "kind": "verb",
+    "lemma": "acrescentar",
+    "gloss": "to add",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To add something to what was said or to a thing: acrescentou que… (he added that…). Acrescentar sal = to add salt.",
+      "ex": [
+        ["Ela acrescentou que estava cansada.","She added that she was tired."],
+        ["Acrescenta um pouco de sal.","Add a bit of salt."]
+      ]
+    }
+  },
+  "acudir#come-running": {
+    "key": "acudir#come-running",
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to come running (to help) · to help, provide for",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "Acudir = to rush to help: acudam! (help!). Literary today; in speech: socorrer, correr pra ajudar.",
+      "ex": [
+        ["Os vizinhos acudiram.","The neighbours came running to help."],
+        ["Corri pra ajudar.","I ran to help. (everyday)"]
+      ]
+    }
+  },
+  "acudir#come-to-mind": {
+    "key": "acudir#come-to-mind",
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to come to (mind) · to come to the rescue",
+    "note": "Literary. Today: 'me veio à cabeça' (it came to mind), 'socorrer' (to help).",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "Acudir = to come running to help: acudam! (help!). Also, of ideas, to come to mind: as ideias me acudiram. Literary today; in speech 'socorrer' (to help) and 'me veio à cabeça' (it came to mind).",
+      "ex": [
+        ["Os vizinhos acudiram.","The neighbours came to help."],
+        ["Me veio uma ideia.","An idea came to me (everyday)."]
+      ]
+    }
+  },
+  "acudir#reply": {
+    "key": "acudir#reply",
+    "kind": "verb",
+    "lemma": "acudir",
+    "gloss": "to put in · to answer quickly",
+    "verb": {
+      "form": "Irregular like subir: acudo, acode, acudimos, acodem.",
+      "use": "In dialogue, acudir = to reply at once, to put in, to break in: acudi logo = I put in at once. Literary; speech says 'respondi logo', 'emendei'.",
+      "ex": [
+        ["— Não foi nada, acudiu ela.","\"It was nothing,\" she put in quickly. (written style)"],
+        ["— Não foi nada, respondeu ela logo.","\"It was nothing,\" she answered at once."]
+      ]
+    },
+    "note": "Literary. Today: 'respondi logo', 'emendei', 'atalhei'."
+  },
+  "acusar#accuse": {
+    "key": "acusar#accuse",
+    "kind": "verb",
+    "lemma": "acusar",
+    "gloss": "to accuse",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Acusar alguém de algo = to accuse someone of something. Acusar o recebimento = to acknowledge receipt.",
+      "ex": [
+        ["Me acusaram de mentir.","They accused me of lying."],
+        ["Ninguém te acusou de nada.","Nobody accused you of anything."]
+      ]
+    }
+  },
+  "adequado#suitable": {
+    "key": "adequado#suitable",
+    "kind": "word",
+    "lemma": "adequado",
+    "gloss": "suitable · appropriate · right",
+    "info": "Fit for the purpose or the occasion: roupa adequada. Inadequado = unsuitable."
+  },
+  "adereço#jewellery-set": {
+    "key": "adereço#jewellery-set",
+    "kind": "word",
+    "lemma": "adereço",
+    "gloss": "set of jewellery · adornment",
+    "info": "Old: a matching set of jewellery (necklace, earrings, brooch). Today adereço is any accessory or prop: adereços de carnaval, adereços de cena (stage props)."
+  },
+  "adiantar#get-ahead": {
+    "key": "adiantar#get-ahead",
+    "kind": "verb",
+    "lemma": "adiantar (adiantar-se)",
+    "gloss": "to get ahead · to bring forward",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To move forward in time or get ahead: adiantar o relógio, adiantar o trabalho. Não adianta = it's no use.",
+      "ex": [
+        ["Não adianta chorar.","It's no use crying."],
+        ["Vou adiantar o trabalho hoje.","I'm going to get ahead with the work today."]
+      ]
+    }
+  },
+  "adiante#ahead": {
+    "key": "adiante#ahead",
+    "kind": "common",
+    "lemma": "adiante",
+    "gloss": "ahead · forward · further on",
+    "info": "Correr adiante = to run on ahead. Mais adiante = further on, later. Ir adiante = to go ahead."
+  },
+  "adiar#put-off": {
+    "key": "adiar#put-off",
+    "kind": "verb",
+    "lemma": "adiar",
+    "gloss": "to put off · to postpone",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Adiar = to postpone, put off: adiar a reunião (postpone the meeting). Não adie! = don't put it off!",
+      "ex": [
+        ["Adiaram a viagem para março.","They put off the trip until March."],
+        ["Vivo adiando a academia.","I keep putting off the gym."]
+      ]
+    }
+  },
+  "adivinhar#guess": {
+    "key": "adivinhar#guess",
+    "kind": "verb",
+    "lemma": "adivinhar",
+    "gloss": "to guess · to divine",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Adivinhar = to guess, work out something not said: adivinha quem chegou! (guess who's here!). Adivinho = fortune-teller.",
+      "ex": [
+        ["Adivinha!","Guess!"],
+        ["Como você adivinhou?","How did you guess?"]
+      ]
+    }
+  },
+  "administração#administration": {
+    "key": "administração#administration",
+    "kind": "word",
+    "lemma": "administração",
+    "gloss": "administration · term in charge · management",
+    "info": "The running of something, or the time someone is in charge: na minha administração = while I was in charge. Administração de empresas = business administration."
+  },
+  "administrador#administrator": {
+    "key": "administrador#administrator",
+    "kind": "word",
+    "lemma": "administrador",
+    "gloss": "administrator · manager · head",
+    "info": "Someone in charge of running something: the head of a department, a manager. Administração = the running of something, or the post itself."
+  },
+  "administrar#run": {
+    "key": "administrar#run",
+    "kind": "verb",
+    "lemma": "administrar",
+    "gloss": "to run · to be in charge · to manage",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Administrar = to manage, run (a business, a department): administrar uma empresa. Also to give a medicine: administrar um remédio.",
+      "ex": [
+        ["Ela administra a loja da família.","She runs the family shop."],
+        ["Ele não sabe administrar o dinheiro.","He doesn't know how to manage money."]
+      ]
+    }
+  },
+  "admirar#surprise": {
+    "key": "admirar#surprise",
+    "kind": "verb",
+    "lemma": "admirar",
+    "gloss": "to surprise · to admire",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Admirar = to admire, and also to surprise: não admira que… = no wonder that… (followed by the subjunctive). Admirar-se de = to be surprised at. Me admira você! = I'm surprised at you!",
+      "ex": [
+        ["Não admira que ela esteja cansada.","No wonder she's tired."],
+        ["Admiro muito o seu trabalho.","I really admire your work."]
+      ]
+    }
+  },
+  "admirável#admirable": {
+    "key": "admirável#admirable",
+    "kind": "word",
+    "lemma": "admirável",
+    "gloss": "admirable · wonderful",
+    "info": "Worth admiring. Plural admiráveis."
+  },
+  "admitir#admit": {
+    "key": "admitir#admit",
+    "kind": "verb",
+    "lemma": "admitir",
+    "gloss": "to admit · to let in · to accept",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "To let in, accept (admitir na escola); to admit, own up (admito que errei).",
+      "ex": [
+        ["Admito que errei.","I admit I was wrong."],
+        ["Não admito isso na minha casa!","I won't put up with that in my house!"]
+      ]
+    }
+  },
+  "adoçar#sweeten": {
+    "key": "adoçar#sweeten",
+    "kind": "verb",
+    "lemma": "adoçar",
+    "gloss": "to sweeten · to soften",
+    "verb": {
+      "form": "Regular -ar verb; ç before a / o, c before e (adocei).",
+      "use": "Adoçar = to sweeten (adoçar o café) and to soften (words, a tone). From doce (sweet). Adoçante = sweetener.",
+      "ex": [
+        ["Você adoça o café?","Do you take sugar in your coffee?"],
+        ["Ela tentou adoçar a notícia.","She tried to soften the news."]
+      ]
+    }
+  },
+  "adoecer#fall-ill": {
+    "key": "adoecer#fall-ill",
+    "kind": "verb",
+    "lemma": "adoecer",
+    "gloss": "to fall ill · to get sick",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (adoeço).",
+      "use": "Adoecer = to fall ill (from doente, ill). In speech: ficar doente.",
+      "ex": [
+        ["Ele adoeceu no inverno.","He fell ill in the winter."],
+        ["Fiquei doente na viagem.","I got sick on the trip. (everyday)"]
+      ]
+    }
+  },
+  "adolescência#adolescence": {
+    "key": "adolescência#adolescence",
+    "kind": "word",
+    "lemma": "adolescência",
+    "gloss": "adolescence · youth"
+  },
+  "adolescente#adolescent": {
+    "key": "adolescente#adolescent",
+    "kind": "word",
+    "lemma": "adolescente",
+    "gloss": "adolescent · teenager",
+    "info": "The same for a boy or a girl: o / a adolescente. Brazilians joke that teenagers are 'aborrecentes' (aborrecer = to annoy)."
+  },
+  "adorno#ornament": {
+    "key": "adorno#ornament",
+    "kind": "word",
+    "lemma": "adorno",
+    "gloss": "ornament · decoration",
+    "info": "Something worn or added for decoration."
+  },
+  "adquirir#acquire": {
+    "key": "adquirir#acquire",
+    "kind": "verb",
+    "lemma": "adquirir",
+    "gloss": "to acquire · to gain",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Adquirir = to acquire, get (formal): adquirir experiência, adquirir um imóvel (buy a property).",
+      "ex": [
+        ["Adquiri experiência.","I gained experience."],
+        ["Ele adquiriu um apartamento.","He bought an apartment."]
+      ]
+    }
+  },
+  "advertir#notice": {
+    "key": "advertir#notice",
+    "kind": "verb",
+    "lemma": "advertir",
+    "gloss": "to notice · (today) to warn",
+    "note": "Today 'advertir' means to warn. For noticing: 'perceber' or 'notar'.",
+    "verb": {
+      "form": "Irregular in the eu form, like sentir: advirto, adverte, advertimos, advertem.",
+      "use": "Advertir (old) = to notice, become aware. Today advertir = to warn, give a formal warning: o professor advertiu o aluno. Advertência = a warning, a caution.",
+      "ex": [
+        ["Adverti que estava só.","I noticed I was alone. (old)"],
+        ["O juiz advertiu o jogador.","The referee cautioned the player. (today)"]
+      ]
+    }
+  },
+  "advogado#lawyer": {
+    "key": "advogado#lawyer",
+    "kind": "word",
+    "lemma": "advogado",
+    "gloss": "lawyer"
+  },
+  "afagar#stroke": {
+    "key": "afagar#stroke",
+    "kind": "verb",
+    "lemma": "afagar",
+    "gloss": "to stroke · to caress · to soothe",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (afaguei).",
+      "use": "Afagar = to stroke tenderly, pet, soothe. A little literary; in speech: fazer carinho (em).",
+      "ex": [
+        ["Afagou os cabelos do filho.","She stroked her son's hair."],
+        ["Ela fez carinho no cachorro.","She petted the dog (everyday)."]
+      ]
+    }
+  },
+  "afeiçoar#grow-fond": {
+    "key": "afeiçoar#grow-fond",
+    "kind": "verb",
+    "lemma": "afeiçoar (afeiçoar-se a)",
+    "gloss": "(afeiçoar-se a) to grow fond of · to get attached to",
+    "note": "Literary. Today: 'se apegar a' or 'gostar cada vez mais de'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Afeiçoar-se a = to become attached to, grow fond of; from afeição (affection). Literary; everyday Brazilian says se apegar a (ela se apegou ao cachorro) or pegar carinho por.",
+      "ex": [
+        ["Afeiçoou-se ao menino.","He grew fond of the boy. (literary)"],
+        ["Me apeguei muito a essa cidade.","I got really attached to this city. (everyday)"]
+      ]
+    }
+  },
+  "afeto#affection": {
+    "key": "afeto#affection",
+    "kind": "word",
+    "lemma": "afeto",
+    "gloss": "affection"
+  },
+  "afinal#in-the-end": {
+    "key": "afinal#in-the-end",
+    "kind": "word",
+    "lemma": "afinal",
+    "gloss": "in the end · after all",
+    "info": "Afinal = in the end, finally. Afinal, o que você quer? = So what do you actually want?"
+  },
+  "afirmação#statement": {
+    "key": "afirmação#statement",
+    "kind": "word",
+    "lemma": "afirmação",
+    "gloss": "statement · assertion",
+    "info": "Something you state firmly. From afirmar (to state). Plural afirmações."
+  },
+  "afirmar#claim": {
+    "key": "afirmar#claim",
+    "kind": "verb",
+    "lemma": "afirmar",
+    "gloss": "to claim · to state · to say",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To state firmly, claim: ele afirma que é inocente.",
+      "ex": [
+        ["Ele afirma que é inocente.","He claims he's innocent."],
+        ["A polícia afirmou que…","The police said that…"]
+      ]
+    }
+  },
+  "afirmativamente#yes": {
+    "key": "afirmativamente#yes",
+    "kind": "word",
+    "lemma": "afirmativamente",
+    "gloss": "yes · in the affirmative",
+    "info": "From afirmativo + -mente. Responder afirmativamente = to say yes (formal)."
+  },
+  "aflição#distress": {
+    "key": "aflição#distress",
+    "kind": "word",
+    "lemma": "aflição",
+    "gloss": "distress · anguish · anxiety",
+    "info": "Worry, anguish. Que aflição! = how nerve-racking! In speech also 'the creeps': me dá aflição ver isso (it makes me squirm)."
+  },
+  "afligir#distress": {
+    "key": "afligir#distress",
+    "kind": "verb",
+    "lemma": "afligir",
+    "gloss": "to distress · to trouble · to worry",
+    "verb": {
+      "form": "Regular -ir verb; g → j before a / o (aflijo, aflija). Participle aflito (adjective) or afligido.",
+      "use": "Afligir = to cause anguish, worry: o que te aflige? (what's troubling you?). Afligir-se = to get worried. Aflito = distressed; aflição = distress. Both still everyday.",
+      "ex": [
+        ["Essa notícia me afligiu muito.","That news really upset me."],
+        ["Não se aflija, vai dar tudo certo.","Don't worry, it'll all be fine."]
+      ]
+    }
+  },
+  "aflito#distressed": {
+    "key": "aflito#distressed",
+    "kind": "word",
+    "lemma": "aflito",
+    "gloss": "distressed · anxious",
+    "info": "Worried and upset, in anguish. Still common: fiquei aflita (I got really worried). From afligir (to distress)."
+  },
+  "agarrar#grab": {
+    "key": "agarrar#grab",
+    "kind": "verb",
+    "lemma": "agarrar",
+    "gloss": "to grab · to seize · to hold on to",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Agarrar = to grab hold of; agarrar-se a = to cling to. In speech also 'pegar': pega ele!",
+      "ex": [
+        ["Agarrou a minha mão.","She grabbed my hand."],
+        ["Se agarra em mim!","Hold on to me!"]
+      ]
+    }
+  },
+  "agitação#agitation": {
+    "key": "agitação#agitation",
+    "kind": "word",
+    "lemma": "agitação",
+    "gloss": "agitation · fuss · restlessness",
+    "info": "Restlessness, excitement, fuss. Plural agitações. A cidade tem muita agitação = the city is very lively."
+  },
+  "agora-mesmo#phrase": {
+    "key": "agora-mesmo#phrase",
+    "kind": "phrase",
+    "lemma": "agora mesmo",
+    "gloss": "right now · just now",
+    "info": "Mesmo stresses agora: this very moment. Very common: faço agora mesmo = I'll do it right now."
+  },
+  "agora#now": {
+    "key": "agora#now",
+    "kind": "common",
+    "lemma": "agora",
+    "gloss": "now"
+  },
+  "agradar#please": {
+    "key": "agradar#please",
+    "kind": "verb",
+    "lemma": "agradar",
+    "gloss": "to please",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Agradar (a) alguém = to please someone. Agradável = pleasant. Today in speech 'agradar alguém' without 'a' is normal.",
+      "ex": [
+        ["É difícil agradar todo mundo.","It's hard to please everyone."],
+        ["O presente agradou.","The present went down well."]
+      ]
+    }
+  },
+  "agradecer#thank": {
+    "key": "agradecer#thank",
+    "kind": "verb",
+    "lemma": "agradecer",
+    "gloss": "to thank (for)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (agradeço).",
+      "use": "Agradecer algo a alguém = to thank someone for something. Agradeço a ajuda = thank you for the help. Agradecer de cabeça = to nod your thanks.",
+      "ex": [
+        ["Agradeço o convite.","Thank you for the invitation."],
+        ["Quero agradecer a todos.","I want to thank everyone."]
+      ]
+    }
+  },
+  "agregado#dependant": {
+    "key": "agregado#dependant",
+    "kind": "word",
+    "lemma": "agregado",
+    "gloss": "agregado (a family dependant)",
+    "info": "In 19th-century Brazil an agregado was a free man or woman who lived with a family as a sort of permanent guest: housed and fed, doing small services, but neither a relative nor a servant.",
+    "note": "Still used for someone who lives with a family without being part of it: 'o namorado dela virou agregado da casa'."
+  },
+  "água-de-toucador#phrase": {
+    "key": "água-de-toucador#phrase",
+    "kind": "phrase",
+    "lemma": "água de toucador",
+    "gloss": "toilet water (light perfume)",
+    "info": "Toucador = dressing table. Águas de toucador = scented waters for the toilette, light perfumes. Today: água de colônia, colônia."
+  },
+  "água#water": {
+    "key": "água#water",
+    "kind": "word",
+    "lemma": "água",
+    "gloss": "water",
+    "info": "Feminine: a água. Água com gás / sem gás = sparkling / still water."
+  },
+  "aguentar#bear": {
+    "key": "aguentar#bear",
+    "kind": "verb",
+    "lemma": "aguentar",
+    "gloss": "to bear · to stand · to take",
+    "note": "Spelled 'aguenta' since 2009 (no ¨).",
+    "verb": {
+      "form": "Regular -ar verb. Spelled agüentar in the book (1899).",
+      "use": "Aguentar = to put up with, to hold out. Very common: não aguento mais = I can't take it any more. Aguenta firme! = hang in there!",
+      "ex": [
+        ["Não aguento mais esse calor.","I can't stand this heat any more."],
+        ["Aguenta aí, já vou.","Hang on, I'm coming."]
+      ]
+    }
+  },
+  "ah#ah": {
+    "key": "ah#ah",
+    "kind": "common",
+    "lemma": "ah",
+    "gloss": "ah! · oh!",
+    "info": "An exclamation of surprise, memory or feeling. Ah, sim! = Ah, yes!"
+  },
+  "aí#there": {
+    "key": "aí#there",
+    "kind": "common",
+    "lemma": "aí",
+    "gloss": "there · here (now)",
+    "info": "Aí = there (near you), or 'then, at that point'. In 'Aí vindes outra vez' it points at the moment: here you come again."
+  },
+  "ainda#still": {
+    "key": "ainda#still",
+    "kind": "common",
+    "lemma": "ainda",
+    "gloss": "still · even · yet",
+    "info": "Ainda = still, yet. Ainda agora = even now. Ainda não = not yet."
+  },
+  "ajudar#help": {
+    "key": "ajudar#help",
+    "kind": "verb",
+    "lemma": "ajudar",
+    "gloss": "to help",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ajudar = to help. Ajudar alguém a + infinitive. Me ajuda? = Can you help me?",
+      "ex": [
+        ["Me ajuda com isso?","Can you help me with this?"],
+        ["Ele ajudou a divulgar a ideia.","He helped spread the idea."]
+      ]
+    }
+  },
+  "alcançar#grasp": {
+    "key": "alcançar#grasp",
     "kind": "verb",
     "lemma": "alcançar",
-    "gloss": "I (can't) fathom",
+    "gloss": "to grasp · to fathom",
     "note": "Today: 'não entendo' or 'não faço ideia'.",
     "verb": {
-      "form": "presente · eu. Literally 'reach'; here 'grasp, understand'.",
+      "form": "Regular -ar verb. ç before a / o (alcanço), c before e (alcancei).",
       "use": "Alcançar = to reach, catch up with, achieve. Figuratively 'to grasp' (old). Spelling: ç keeps the soft 's' sound before o.",
       "ex": [
         ["Não alcanço a prateleira.","I can't reach the shelf."],
@@ -74,23 +1168,1286 @@
       "left": "Alcançar is very much alive, but for 'reach / achieve': alcançar a meta (reach the goal)."
     }
   },
-  "anterior#previous": {"key":"anterior#previous","kind":"word","lemma":"anterior","gloss":"previous"},
-  "antigas#ancient": {"key":"antigas#ancient","kind":"word","lemma":"antigo","gloss":"ancient · old"},
-  "americanas#american": {
-    "key": "americanas#american",
+  "alcançar#manage": {
+    "key": "alcançar#manage",
+    "kind": "verb",
+    "lemma": "alcançar",
+    "gloss": "to manage (to) · to succeed in",
+    "note": "Today: 'conseguir' + infinitive.",
+    "verb": {
+      "form": "Regular -ar verb. ç before a / o (alcanço), c before e (alcancei).",
+      "use": "Alcançar + infinitive = to manage to: não alcançavam reconstituir = they couldn't manage to rebuild. Today: conseguir. Alcançar today means to reach or achieve.",
+      "ex": [
+        ["Não alcancei entender.","I couldn't manage to understand (1899 style)."],
+        ["Não consegui entender.","I couldn't understand (today)."]
+      ]
+    }
+  },
+  "alcançar#reach": {
+    "key": "alcançar#reach",
+    "kind": "verb",
+    "lemma": "alcançar",
+    "gloss": "to reach · to achieve · to attain",
+    "verb": {
+      "form": "Regular -ar verb. ç before a / o (alcanço), c before e (alcancei).",
+      "use": "Alcançar = to reach (a place, a level, someone ahead of you) or to achieve an aim: alcançar a meta, alcançar o objetivo. Still everyday in Brazil, a little formal in speech, where people also say chegar a or conseguir.",
+      "ex": [
+        ["Ela alcançou a meta do mês.","She reached her target for the month."],
+        ["Não consigo alcançar a prateleira.","I can't reach the shelf."]
+      ]
+    }
+  },
+  "alçapão#bird-trap": {
+    "key": "alçapão#bird-trap",
+    "kind": "word",
+    "lemma": "alçapão",
+    "gloss": "bird trap · trapdoor",
+    "info": "A trap for catching birds; also a trapdoor in a floor. Plural alçapões."
+  },
+  "alcova#alcove": {
+    "key": "alcova#alcove",
+    "kind": "word",
+    "lemma": "alcova",
+    "gloss": "alcove (a small windowless bedroom)",
+    "info": "Typical of old Rio houses."
+  },
+  "alcunha#nickname": {
+    "key": "alcunha#nickname",
+    "kind": "word",
+    "lemma": "alcunha",
+    "gloss": "nickname",
+    "note": "Today: 'apelido' (nickname). Alcunha sounds old or legal."
+  },
+  "alcunhar#nickname": {
+    "key": "alcunhar#nickname",
+    "kind": "verb",
+    "lemma": "alcunhar",
+    "gloss": "to nickname",
+    "note": "Today: 'apelidar' (apelidar alguém de…).",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Alcunhar = to give someone a nickname. Rare today: Brazilians say 'apelidar' or 'chamar de'.",
+      "ex": [
+        ["Alcunharam-no de Dom Casmurro.","They nicknamed him Dom Casmurro (1899 style)."],
+        ["Apelidaram ele de Baixinho.","They nicknamed him Shorty (today)."]
+      ]
+    }
+  },
+  "alegre#happy": {
+    "key": "alegre#happy",
+    "kind": "word",
+    "lemma": "alegre",
+    "gloss": "happy · cheerful"
+  },
+  "alegria#cheerfulness": {
+    "key": "alegria#cheerfulness",
+    "kind": "word",
+    "lemma": "alegria",
+    "gloss": "cheerfulness · joy · happiness",
+    "info": "Joy, good spirits. From alegre (cheerful). Que alegria! = how lovely!, what a joy!"
+  },
+  "além-de#phrase": {
+    "key": "além-de#phrase",
+    "kind": "phrase",
+    "lemma": "além de",
+    "gloss": "besides · as well as",
+    "info": "Além de = besides, apart from: além de bonito, é barato (as well as being nice, it's cheap). Além disso = besides, what's more."
+  },
+  "além-disso#phrase": {
+    "key": "além-disso#phrase",
+    "kind": "phrase",
+    "lemma": "além disso",
+    "gloss": "besides · moreover · what's more",
+    "info": "Besides, in addition. Everyday in speech and writing."
+  },
+  "alguém#someone": {
+    "key": "alguém#someone",
+    "kind": "common",
+    "lemma": "alguém",
+    "gloss": "someone · anyone"
+  },
+  "algum#some": {
+    "key": "algum#some",
+    "kind": "common",
+    "lemma": "algum / alguma",
+    "gloss": "some · a few · any",
+    "info": "Alguns, algumas = some, a few. In a negative sentence it can mean 'none at all': sem dúvida alguma = without any doubt."
+  },
+  "alguma-vez#phrase": {
+    "key": "alguma-vez#phrase",
+    "kind": "phrase",
+    "lemma": "alguma vez",
+    "gloss": "sometimes · now and then · (today) ever",
+    "info": "In the book: on some occasions, now and then.",
+    "note": "Today 'alguma vez' mostly means 'ever': você já foi a Paris alguma vez? For 'sometimes': às vezes, de vez em quando."
+  },
+  "ali#there": {
+    "key": "ali#there",
+    "kind": "common",
+    "lemma": "ali",
+    "gloss": "there",
+    "info": "Ali = there (a place you can point to). Aí = there near you; lá = over there, far."
+  },
+  "aliás#on-the-other-hand": {
+    "key": "aliás#on-the-other-hand",
+    "kind": "word",
+    "lemma": "aliás",
+    "gloss": "on the other hand · moreover · by the way",
+    "info": "In the book: on the other hand, for that matter. In Brazil today mostly: by the way, actually, or rather: aliás, você viu…? / ele chega amanhã, aliás, depois de amanhã."
+  },
+  "aljube#aljube": {
+    "key": "aljube#aljube",
+    "kind": "name",
+    "lemma": "Aljube",
+    "gloss": "the Aljube (an old prison in Rio)",
+    "info": "An old church prison in the centre of Rio de Janeiro, at the foot of the Morro da Conceição. As a common noun, aljube (from Arabic al-jubb) was an old word for a prison for clergy, a dark jail."
+  },
+  "alma#soul": {
+    "key": "alma#soul",
+    "kind": "word",
+    "lemma": "alma",
+    "gloss": "soul"
+  },
+  "altar#altar": {
+    "key": "altar#altar",
+    "kind": "word",
+    "lemma": "altar",
+    "gloss": "altar",
+    "info": "The table in a church where the mass is said. Plural altares."
+  },
+  "alterar#change": {
+    "key": "alterar#change",
+    "kind": "verb",
+    "lemma": "alterar",
+    "gloss": "to change · to alter",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Alterar = to change, modify: alterar a senha (change the password). Alterar-se = to get upset, lose your calm. In speech also mudar.",
+      "ex": [
+        ["Preciso alterar minha senha.","I need to change my password."],
+        ["Não se altere!","Don't get worked up!"]
+      ]
+    }
+  },
+  "alto#high": {
+    "key": "alto#high",
+    "kind": "word",
+    "lemma": "alto",
+    "gloss": "high · tall · loud · deep",
+    "info": "Altos destinos = a high destiny. Um alto silêncio = a deep silence. Falar alto = to speak loudly."
+  },
+  "altura#height": {
+    "key": "altura#height",
+    "kind": "word",
+    "lemma": "altura",
+    "gloss": "height · heights",
+    "info": "Height. As alturas = the heights, i.e. heaven. Nessa altura = at that point; à altura de = equal to, worthy of."
+  },
+  "alugar#hire-out": {
+    "key": "alugar#hire-out",
+    "kind": "verb",
+    "lemma": "alugar",
+    "gloss": "to hire out · to rent",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (aluguei).",
+      "use": "Alugar = to rent, both ways: to let something out or to rent it from someone. Aluga-se = to let. In 1857 enslaved people were also hired out to others for a fee.",
+      "ex": [
+        ["Aluguei um apartamento em Copacabana.","I rented a flat in Copacabana."],
+        ["Aluga-se casa.","House to let."]
+      ]
+    }
+  },
+  "amador#fancier": {
+    "key": "amador#fancier",
+    "kind": "word",
+    "lemma": "amador",
+    "gloss": "enthusiast · fancier · amateur",
+    "info": "From amar (to love): someone who loves a hobby, for example a bird fancier. Today mostly 'amateur': teatro amador."
+  },
+  "amanhã#tomorrow": {
+    "key": "amanhã#tomorrow",
+    "kind": "word",
+    "lemma": "amanhã",
+    "gloss": "tomorrow"
+  },
+  "amar#love": {
+    "key": "amar#love",
+    "kind": "verb",
+    "lemma": "amar",
+    "gloss": "to love",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amar = to love (people, deeply), and to love things: amo chocolate. 'Te amo' is for strong love; for friends Brazilians say 'adoro você'.",
+      "ex": [
+        ["Te amo.","I love you."],
+        ["Ela ama histórias antigas.","She loves old stories."]
+      ]
+    }
+  },
+  "amarelado#yellowed": {
+    "key": "amarelado#yellowed",
+    "kind": "word",
+    "lemma": "amarelado",
+    "gloss": "yellowed · yellowish",
+    "info": "From amarelo (yellow): gone yellow with age, or a bit yellow. -ado / -ada here = 'gone…, -ish'."
+  },
+  "amargo#bitter": {
+    "key": "amargo#bitter",
+    "kind": "word",
+    "lemma": "amargo",
+    "gloss": "bitter",
+    "info": "Amaríssimo = most bitter, very bitter: the -íssimo superlative, built on the Latin form amar-."
+  },
+  "ambos#both": {
+    "key": "ambos#both",
+    "kind": "common",
+    "lemma": "ambos / ambas",
+    "gloss": "both",
+    "info": "Ambos = both (a little formal). In speech: os dois, as duas."
+  },
+  "ameaça#threat": {
+    "key": "ameaça#threat",
+    "kind": "word",
+    "lemma": "ameaça",
+    "gloss": "threat",
+    "info": "A threat, or a danger that may come: ameaça de chuva. From ameaçar (to threaten)."
+  },
+  "ameaçar#threaten": {
+    "key": "ameaçar#threaten",
+    "kind": "verb",
+    "lemma": "ameaçar",
+    "gloss": "to threaten",
+    "verb": {
+      "form": "Regular -ar verb; ç → c before e (ameace).",
+      "use": "Ameaçar = to threaten someone, or (of things) to look as if something will happen: ameaça chover = it looks like rain. Ameaçar + infinitive = to threaten to do, to start to.",
+      "ex": [
+        ["Está ameaçando chover.","It looks like it's going to rain."],
+        ["Ele ameaçou ir embora.","He threatened to leave."]
+      ]
+    }
+  },
+  "americano#american": {
+    "key": "americano#american",
     "kind": "word",
     "lemma": "americano",
     "gloss": "American (of the Americas)",
     "info": "Here: from this side of the Atlantic, i.e. Brazilian, not 'from the USA'."
   },
-  "análogo#analogous": {"key":"análogo#analogous","kind":"word","lemma":"análogo","gloss":"analogous · similar"},
-  "a-pena-na-mão#phrase": {
-    "key": "a-pena-na-mão#phrase",
-    "kind": "phrase",
-    "lemma": "a pena na mão",
-    "gloss": "the pen in my hand",
-    "info": "'os motivos que me põem a pena na mão' = the reasons that make me take up the pen. Pena = quill pen (also 'pity': que pena!).",
-    "note": "Today: 'o que me levou a escrever'."
+  "amigo#friend": {
+    "key": "amigo#friend",
+    "kind": "word",
+    "lemma": "amigo / amiga",
+    "gloss": "friend",
+    "info": "Amiga = a female friend. 'Os amigos' can be all friends, or the men only when set against 'as amigas'."
   },
-  "ao-fundo#phrase": {"key":"ao-fundo#phrase","kind":"phrase","lemma":"ao fundo","gloss":"at the back"}
+  "amigo#friendly": {
+    "key": "amigo#friendly",
+    "kind": "word",
+    "lemma": "amigo (adj.)",
+    "gloss": "friendly",
+    "info": "As an adjective: friendly, from a friend. Colaboração amiga = friendly cooperation."
+  },
+  "amontoar#pile-up": {
+    "key": "amontoar#pile-up",
+    "kind": "verb",
+    "lemma": "amontoar",
+    "gloss": "(amontoar-se) to pile up · to heap up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amontoar = to heap up (from monte, a heap); amontoar-se = to pile up, accumulate: as contas se amontoam.",
+      "ex": [
+        ["A louça se amontoava na pia.","The dishes were piling up in the sink."],
+        ["Ele amontoou os livros no canto.","He piled the books in the corner."]
+      ]
+    }
+  },
+  "amor#love": {
+    "key": "amor#love",
+    "kind": "word",
+    "lemma": "amor",
+    "gloss": "love",
+    "info": "Love. Also an endearment: meu amor (my love), amor! (darling!)."
+  },
+  "amparar#steady": {
+    "key": "amparar#steady",
+    "kind": "verb",
+    "lemma": "amparar",
+    "gloss": "to steady · to support · to hold up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Amparar = to hold up, support (a person who might fall), and to protect, help: amparar os pobres. Amparar-se = to steady yourself, lean on something: amparou-se na parede.",
+      "ex": [
+        ["Ela me amparou quando eu tropecei.","She held me up when I tripped."],
+        ["Ele se amparou no corrimão.","He steadied himself on the banister."]
+      ]
+    }
+  },
+  "amuado#sulky": {
+    "key": "amuado#sulky",
+    "kind": "word",
+    "lemma": "amuado",
+    "gloss": "sulky · in a huff",
+    "info": "From amuar, to sulk.",
+    "note": "Rare in speech today: Brazilians say 'emburrado' or 'de cara amarrada'."
+  },
+  "análogo#analogous": {
+    "key": "análogo#analogous",
+    "kind": "word",
+    "lemma": "análogo",
+    "gloss": "analogous · similar"
+  },
+  "andaço#outbreak": {
+    "key": "andaço#outbreak",
+    "kind": "word",
+    "lemma": "andaço",
+    "gloss": "outbreak (of illness)",
+    "info": "A short, mild epidemic that goes around.",
+    "note": "Popular and rare today; Brazilians say 'surto' (outbreak) or 'tá dando uma virose por aí' (there's a bug going around)."
+  },
+  "andar#get-going": {
+    "key": "andar#get-going",
+    "kind": "verb",
+    "lemma": "andar (ande! anda!)",
+    "gloss": "come on! · get going!",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "The command ande! / anda! = come on, hurry up! Still very common: anda logo! = hurry up!",
+      "ex": [
+        ["Anda logo, vamos chegar atrasados!","Hurry up, we'll be late!"],
+        ["Ande, vá buscar o gamão.","Go on, go and fetch the backgammon (1899)."]
+      ]
+    }
+  },
+  "andar#go-about": {
+    "key": "andar#go-about",
+    "kind": "verb",
+    "lemma": "andar",
+    "gloss": "to go about · to be (always) · to walk",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Andar = to walk, and also 'to be (going around)': ando cansada (I've been tired lately), anda metido nos cantos (he's always off in corners). Andar com alguém = to hang out with someone.",
+      "ex": [
+        ["Ando muito cansada.","I've been really tired lately."],
+        ["Ele anda com uns amigos estranhos.","He's been hanging out with some strange friends."]
+      ]
+    }
+  },
+  "andarilho#great-walker": {
+    "key": "andarilho#great-walker",
+    "kind": "word",
+    "lemma": "andarilho",
+    "gloss": "fond of walking · (as a noun) great walker, wanderer",
+    "info": "From andar (to walk): someone who walks a lot, a wanderer. In Brazil today also a homeless drifter who walks from town to town."
+  },
+  "anedota#story": {
+    "key": "anedota#story",
+    "kind": "word",
+    "lemma": "anedota",
+    "gloss": "story · anecdote",
+    "info": "A short, often funny story. Today 'anedota' usually means a joke; Brazilians say 'piada' or 'história'."
+  },
+  "ânimo#courage": {
+    "key": "ânimo#courage",
+    "kind": "word",
+    "lemma": "ânimo",
+    "gloss": "courage · spirit · heart",
+    "info": "Spirit, courage, the will to act: faltar ânimo = to lack the heart (to do something). Ânimo! = cheer up! Estar sem ânimo = to feel low."
+  },
+  "anjo#angel": {
+    "key": "anjo#angel",
+    "kind": "word",
+    "lemma": "anjo",
+    "gloss": "angel",
+    "info": "Also a term of endearment: meu anjo = my angel, darling."
+  },
+  "ano-da-graça#phrase": {
+    "key": "ano-da-graça#phrase",
+    "kind": "phrase",
+    "lemma": "ano da graça",
+    "gloss": "year of grace (year of our Lord)",
+    "info": "A solemn, slightly ironic way to give a year: no ano da graça de 1857 = in the year of our Lord 1857. Used today only as a joke."
+  },
+  "ano#year": {
+    "key": "ano#year",
+    "kind": "word",
+    "lemma": "ano",
+    "gloss": "year"
+  },
+  "anterior#previous": {
+    "key": "anterior#previous",
+    "kind": "word",
+    "lemma": "anterior",
+    "gloss": "previous"
+  },
+  "antes-que#phrase": {
+    "key": "antes-que#phrase",
+    "kind": "phrase",
+    "lemma": "antes que",
+    "gloss": "before (+ subjunctive)",
+    "info": "Antes que + subjunctive = before something happens: antes que seja tarde (before it's too late). Always the subjunctive. With the same subject, speech prefers antes de + infinitive."
+  },
+  "antes#before": {
+    "key": "antes#before",
+    "kind": "common",
+    "lemma": "antes",
+    "gloss": "before"
+  },
+  "antes#rather": {
+    "key": "antes#rather",
+    "kind": "common",
+    "lemma": "antes (antes… que)",
+    "gloss": "rather (than)",
+    "info": "Antes… que… = rather… than…: vinham antes do cálculo que da índole = they came from calculation rather than from his nature."
+  },
+  "antigo#ancient": {
+    "key": "antigo#ancient",
+    "kind": "word",
+    "lemma": "antigo",
+    "gloss": "ancient · old"
+  },
+  "antigo#former": {
+    "key": "antigo#former",
+    "kind": "word",
+    "lemma": "antigo",
+    "gloss": "former · old",
+    "info": "Before the noun it often means 'former'."
+  },
+  "ao-cabo#phrase": {
+    "key": "ao-cabo#phrase",
+    "kind": "phrase",
+    "lemma": "ao cabo",
+    "gloss": "in the end · all in all",
+    "info": "Cabo = end. Ao cabo de = at the end of.",
+    "note": "Today: 'no fim das contas'. 'Levar a cabo' (carry out) is still used."
+  },
+  "ao-contrário-de#phrase": {
+    "key": "ao-contrário-de#phrase",
+    "kind": "phrase",
+    "lemma": "ao contrário de",
+    "gloss": "unlike · contrary to",
+    "info": "Ao contrário das pessoas = unlike the people. Ao contrário = the other way round, on the contrary."
+  },
+  "ao-fundo#phrase": {
+    "key": "ao-fundo#phrase",
+    "kind": "phrase",
+    "lemma": "ao fundo",
+    "gloss": "at the back"
+  },
+  "ao-ganho#phrase": {
+    "key": "ao-ganho#phrase",
+    "kind": "phrase",
+    "lemma": "ao ganho (pôr ao ganho)",
+    "gloss": "out to earn (for the owner)",
+    "info": "Pôr escravos ao ganho = to send enslaved people out to work in the streets (as porters, sellers, craftsmen) and hand over a fixed sum to the owner each day. They were called escravos de ganho."
+  },
+  "ao-lado-de#phrase": {
+    "key": "ao-lado-de#phrase",
+    "kind": "phrase",
+    "lemma": "ao lado de",
+    "gloss": "beside · next to",
+    "info": "Ao lado de = next to: ao lado da janela."
+  },
+  "ao-menos#phrase": {
+    "key": "ao-menos#phrase",
+    "kind": "phrase",
+    "lemma": "ao menos",
+    "gloss": "at least",
+    "info": "Today 'pelo menos' is more common."
+  },
+  "ao-pé-de#phrase": {
+    "key": "ao-pé-de#phrase",
+    "kind": "phrase",
+    "lemma": "ao pé (de)",
+    "gloss": "next to · close by · next door",
+    "info": "Literally 'at the foot (of)': close beside. Ao pé de mim = next to me. A casa ao pé = the house next door.",
+    "note": "Today: 'do lado (de)', 'perto (de)', 'a casa vizinha'. 'Ao pé da letra' (literally) is still common."
+  },
+  "ao-tempo-em-que#phrase": {
+    "key": "ao-tempo-em-que#phrase",
+    "kind": "phrase",
+    "lemma": "ao tempo em que",
+    "gloss": "at the time when",
+    "info": "At the time when. Today: na época em que, quando."
+  },
+  "ao#to-the": {
+    "key": "ao#to-the",
+    "kind": "common",
+    "lemma": "ao = a + o",
+    "gloss": "to the · at the",
+    "info": "'ao centro' = in the middle."
+  },
+  "aonde#where-to": {
+    "key": "aonde#where-to",
+    "kind": "common",
+    "lemma": "aonde",
+    "gloss": "where (to)",
+    "info": "Aonde = to where, with verbs of movement: vá aonde quiser = go wherever you like. In speech Brazilians often use 'onde' for both."
+  },
+  "aos#to-the": {
+    "key": "aos#to-the",
+    "kind": "common",
+    "lemma": "aos = a + os",
+    "gloss": "to the (m. pl.)"
+  },
+  "apagar#fade": {
+    "key": "apagar#fade",
+    "kind": "verb",
+    "lemma": "apagar",
+    "gloss": "to fade · to put out · to erase",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (apaguei).",
+      "use": "Apagar = to put out (a light, a fire), to erase. Apagar-se = to go out, fade: a luz se apagou. Nunca se me apagou do espírito = it never faded from my mind.",
+      "ex": [
+        ["Apaga a luz!","Turn off the light!"],
+        ["A lembrança nunca se apagou.","The memory never faded."]
+      ]
+    }
+  },
+  "apanhar#gather": {
+    "key": "apanhar#gather",
+    "kind": "verb",
+    "lemma": "apanhar",
+    "gloss": "to gather up · to pick up · to catch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apanhar = to pick up, gather, catch: apanhar flores (pick flowers), apanhar o cabelo (put your hair up). In Brazil it very often means to get a beating: apanhar = to be hit; o time apanhou (the team got thrashed).",
+      "ex": [
+        ["Apanhou o cabelo num coque.","She put her hair up in a bun."],
+        ["O menino apanhou do irmão.","The boy got hit by his brother."]
+      ]
+    }
+  },
+  "aparecer#appear": {
+    "key": "aparecer#appear",
+    "kind": "verb",
+    "lemma": "aparecer",
+    "gloss": "to appear · to show up · to go out (and be seen)",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (apareço, apareça).",
+      "use": "Aparecer = to appear, show up. 'Aparece lá em casa!' = come round sometime! Pouco apareço = I'm seldom seen, I rarely go out.",
+      "ex": [
+        ["Ele apareceu de repente.","He showed up out of nowhere."],
+        ["Aparece lá em casa!","Come round to my place sometime!"]
+      ]
+    }
+  },
+  "aparência#appearance": {
+    "key": "aparência#appearance",
+    "kind": "word",
+    "lemma": "aparência",
+    "gloss": "appearance · show",
+    "info": "The look of something. Com alguma aparência de razão = with some show of reason. As aparências enganam = looks can be deceiving."
+  },
+  "apear#lift-down": {
+    "key": "apear#lift-down",
+    "kind": "verb",
+    "lemma": "apear",
+    "gloss": "to lift down (from a horse) · to dismount",
+    "verb": {
+      "form": "Regular -ar verb, but e → ei in the stressed forms: apeio, apeia, apeiam (like passear).",
+      "use": "Apear = to get down or help someone down from a horse or a vehicle (a + pé: to put on foot). Apear-se = to dismount. Rare today; in speech: descer, tirar.",
+      "ex": [
+        ["Apeou a criança do cavalo.","She lifted the child down from the horse."],
+        ["Desce do cavalo!","Get off the horse! (everyday)"]
+      ]
+    }
+  },
+  "apenas#only": {
+    "key": "apenas#only",
+    "kind": "common",
+    "lemma": "apenas",
+    "gloss": "only · just · merely",
+    "info": "Apenas = only, a bit more formal than 'só'. Apenas isso = just that."
+  },
+  "apertar#squeeze": {
+    "key": "apertar#squeeze",
+    "kind": "verb",
+    "lemma": "apertar",
+    "gloss": "to squeeze · to press · to tighten",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apertar = to squeeze, press, tighten: apertar a mão (shake hands), apertar o botão (press the button), apertar o cinto (tighten your belt). O sapato está apertando = the shoe pinches.",
+      "ex": [
+        ["Aperta o botão do elevador.","Press the lift button."],
+        ["Ele me apertou a mão.","He shook my hand."]
+      ]
+    }
+  },
+  "apesar-de#phrase": {
+    "key": "apesar-de#phrase",
+    "kind": "phrase",
+    "lemma": "apesar de",
+    "gloss": "in spite of · despite",
+    "info": "Apesar de = despite: apesar da chuva (despite the rain). With a clause: apesar de que…, or more often 'mesmo assim' (even so)."
+  },
+  "aplicar#apply": {
+    "key": "aplicar#apply",
+    "kind": "verb",
+    "lemma": "aplicar",
+    "gloss": "to apply · to put on",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (apliquei).",
+      "use": "Aplicar = to apply (a treatment, a rule, a cream); aplicar uma injeção = to give an injection. Also to invest money.",
+      "ex": [
+        ["A enfermeira aplicou a vacina.","The nurse gave the vaccine."],
+        ["Aplique o creme duas vezes ao dia.","Apply the cream twice a day."]
+      ]
+    }
+  },
+  "apólice#bond": {
+    "key": "apólice#bond",
+    "kind": "word",
+    "lemma": "apólice",
+    "gloss": "bond · (insurance) policy",
+    "info": "Here a government bond (apólice da dívida pública) that paid interest: a common bequest. Today mostly an insurance policy: apólice de seguro."
+  },
+  "após#after": {
+    "key": "após#after",
+    "kind": "common",
+    "lemma": "após",
+    "gloss": "after",
+    "info": "Após = after, a little formal: após o jantar. In speech: depois de (depois do jantar)."
+  },
+  "apregoar#cry-wares": {
+    "key": "apregoar#cry-wares",
+    "kind": "verb",
+    "lemma": "apregoar",
+    "gloss": "to cry (wares) · to announce loudly",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apregoar = to cry out, announce in the street, as sellers did: apregoar o peixe. Figuratively: to proclaim, boast about. From pregão (a street cry).",
+      "ex": [
+        ["O vendedor apregoava as frutas na feira.","The seller was crying his fruit at the market."],
+        ["Ele vive apregoando as próprias virtudes.","He's always boasting about his own virtues."]
+      ]
+    }
+  },
+  "aprender#learn": {
+    "key": "aprender#learn",
+    "kind": "verb",
+    "lemma": "aprender",
+    "gloss": "to learn",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Aprender = to learn. Aprender a + infinitive = to learn to do: aprendi a nadar. To teach is ensinar.",
+      "ex": [
+        ["Aprendi a dirigir com dezoito anos.","I learned to drive at eighteen."],
+        ["Estou aprendendo português.","I'm learning Portuguese."]
+      ]
+    }
+  },
+  "apresentar#present": {
+    "key": "apresentar#present",
+    "kind": "verb",
+    "lemma": "apresentar",
+    "gloss": "to present · to introduce · to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Apresentar = to present, show; and to introduce people: deixa eu te apresentar a Ana. Apresentar-se = to introduce yourself, or to perform.",
+      "ex": [
+        ["Quero te apresentar minha irmã.","I want to introduce you to my sister."],
+        ["A banda se apresenta hoje.","The band is playing today."]
+      ]
+    }
+  },
+  "aprovar#approve": {
+    "key": "aprovar#approve",
+    "kind": "verb",
+    "lemma": "aprovar",
+    "gloss": "to approve · to pass (an exam)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Aprovar = to approve of. Ser aprovado = to pass (an exam): fui aprovada!",
+      "ex": [
+        ["Ela sorriu, aprovando.","She smiled her approval."],
+        ["Fui aprovada no exame!","I passed the exam!"]
+      ]
+    }
+  },
+  "àquela#to-that": {
+    "key": "àquela#to-that",
+    "kind": "common",
+    "lemma": "àquela (= a + aquela)",
+    "gloss": "to that (f.)",
+    "info": "The preposition a + aquela (that) joined; the grave accent (`) marks the join. Also àquele, àqueles, àquilo."
+  },
+  "aquele#that": {
+    "key": "aquele#that",
+    "kind": "common",
+    "lemma": "aquele / aquela",
+    "gloss": "that (over there, back then)",
+    "info": "Aquele, aquela = that, for things far from you in space or time: aquela vida = that life (long ago). Joined with em it becomes naquele, naquela; with de, daquele, daquela."
+  },
+  "aqui-mesmo#phrase": {
+    "key": "aqui-mesmo#phrase",
+    "kind": "phrase",
+    "lemma": "aqui mesmo",
+    "gloss": "right here",
+    "info": "Mesmo after a place word = right, exactly: aqui mesmo (right here), agora mesmo (right now)."
+  },
+  "aqui#here": {
+    "key": "aqui#here",
+    "kind": "common",
+    "lemma": "aqui",
+    "gloss": "here"
+  },
+  "aquietar#calm-down": {
+    "key": "aquietar#calm-down",
+    "kind": "verb",
+    "lemma": "aquietar (aquietar-se)",
+    "gloss": "to calm · (-se) to calm down",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To quiet, calm; aquietar-se = to calm down. In speech: acalmar-se, se acalmar, sossegar.",
+      "ex": [
+        ["As crianças se aquietaram.","The children settled down."],
+        ["Se acalma, vai dar tudo certo.","Calm down, it'll all work out."]
+      ]
+    }
+  },
+  "aquiles#achilles": {
+    "key": "aquiles#achilles",
+    "kind": "name",
+    "lemma": "Aquiles",
+    "gloss": "Achilles",
+    "info": "The Greek hero of the Trojan War, in Homer's Iliad. Calcanhar de Aquiles = Achilles' heel, a weak spot, also used in Portuguese."
+  },
+  "aquilo#that": {
+    "key": "aquilo#that",
+    "kind": "word",
+    "lemma": "aquilo",
+    "gloss": "that (thing)",
+    "info": "That, for things, ideas, far away: o que é aquilo? Here: 'that (saying)' of Scripture."
+  },
+  "ar#air": {
+    "key": "ar#air",
+    "kind": "word",
+    "lemma": "ar",
+    "gloss": "air · (an air) a look",
+    "info": "The air we breathe (ao ar livre = in the open air), and the look on someone's face: um ar de riso = a look of laughter, an air of laughing. Ar-condicionado = air conditioning."
+  },
+  "arco#hoop": {
+    "key": "arco#hoop",
+    "kind": "word",
+    "lemma": "arco",
+    "gloss": "hoop · arch · bow"
+  },
+  "ardor#ardour": {
+    "key": "ardor#ardour",
+    "kind": "word",
+    "lemma": "ardor",
+    "gloss": "ardour · passion · burning",
+    "info": "Passion, eagerness; also a burning feeling (from arder, to burn)."
+  },
+  "área#courtyard": {
+    "key": "área#courtyard",
+    "kind": "word",
+    "lemma": "área",
+    "gloss": "courtyard · open space · area",
+    "info": "In an old house, the open courtyard inside. Today área = area; in a Brazilian flat, área de serviço = the laundry area."
+  },
+  "ária#aria": {
+    "key": "ária#aria",
+    "kind": "word",
+    "lemma": "ária",
+    "gloss": "aria",
+    "info": "A solo song in an opera."
+  },
+  "árido#arid": {
+    "key": "árido#arid",
+    "kind": "word",
+    "lemma": "árido",
+    "gloss": "arid · dry and dull"
+  },
+  "armar#set": {
+    "key": "armar#set",
+    "kind": "verb",
+    "lemma": "armar",
+    "gloss": "to set (a trap) · to set up · to arm",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Armar = to set up: armar uma armadilha (set a trap), armar a barraca (pitch the tent). Brazilian slang: armar um barraco = to make a scene.",
+      "ex": [
+        ["Armamos a barraca perto do rio.","We pitched the tent near the river."],
+        ["Ela armou o maior barraco.","She made a huge scene."]
+      ]
+    }
+  },
+  "arrancar#get-out-of": {
+    "key": "arrancar#get-out-of",
+    "kind": "verb",
+    "lemma": "arrancar",
+    "gloss": "to get (something) out of (someone) · to pull out · to tear off",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (arranquei).",
+      "use": "Arrancar = to pull out, tear off: arrancar um dente (pull a tooth), arrancar uma folha. Arrancar algo de / a alguém = to drag something out of someone: arrancar uma confissão. Of a car: to pull away suddenly.",
+      "ex": [
+        ["Não consegui arrancar nada dele.","I couldn't get anything out of him."],
+        ["O dentista arrancou o dente.","The dentist pulled the tooth."]
+      ]
+    }
+  },
+  "arranjar#set-up": {
+    "key": "arranjar#set-up",
+    "kind": "verb",
+    "lemma": "arranjar",
+    "gloss": "to set up · to arrange · (today) to get, find",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arranjar = to arrange, set up, put in order. In Brazil it very often means to get, find, come up with: arranjar um emprego (find a job), arranjar tempo (make time), arranjar confusão (get into trouble).",
+      "ex": [
+        ["Arranjei um emprego novo.","I found a new job."],
+        ["Vou arranjar um tempinho pra você.","I'll make a little time for you."]
+      ]
+    }
+  },
+  "arrastar#drag": {
+    "key": "arrastar#drag",
+    "kind": "verb",
+    "lemma": "arrastar",
+    "gloss": "to drag",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arrastar = to drag, pull along the ground. Arrastado = dragging, slow (of a walk or voice). Arrastar a cadeira = to drag the chair.",
+      "ex": [
+        ["Não arrasta a cadeira!","Don't drag the chair!"],
+        ["Ele fala arrastado.","He drawls (speaks in a drawn-out way)."]
+      ]
+    }
+  },
+  "arredar#move-aside": {
+    "key": "arredar#move-aside",
+    "kind": "verb",
+    "lemma": "arredar",
+    "gloss": "to move aside · to push back",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Arredar = to move something out of the way. Old; it survives in 'não arredar pé' = not to budge, to stand your ground. Everyday: afastar, tirar do caminho.",
+      "ex": [
+        ["Ela não arredou pé da porta.","She didn't budge from the door."],
+        ["Afasta essa cadeira, por favor.","Move that chair out of the way, please. (speech)"]
+      ]
+    }
+  },
+  "arrependido#sorry": {
+    "key": "arrependido#sorry",
+    "kind": "word",
+    "lemma": "arrependido",
+    "gloss": "sorry · regretful · repentant",
+    "info": "Sorry for something you did. From arrepender-se (to regret). Estou arrependida = I regret it."
+  },
+  "arrepio#shiver": {
+    "key": "arrepio#shiver",
+    "kind": "word",
+    "lemma": "arrepio",
+    "gloss": "shiver · goosebumps",
+    "info": "A shiver of cold, fear or emotion. Me deu arrepio = it gave me goosebumps. Very common in speech."
+  },
+  "arte#art": {
+    "key": "arte#art",
+    "kind": "word",
+    "lemma": "arte",
+    "gloss": "art · skill",
+    "info": "Art; skill. Com arte = skilfully. In Brazil, fazer arte = (of children) to get up to mischief."
+  },
+  "artificialmente#artificially": {
+    "key": "artificialmente#artificially",
+    "kind": "word",
+    "lemma": "artificialmente",
+    "gloss": "artificially · by effort",
+    "info": "Artificial + -mente (= -ly): not by nature, by art or effort."
+  },
+  "às-escondidas#phrase": {
+    "key": "às-escondidas#phrase",
+    "kind": "phrase",
+    "lemma": "às escondidas",
+    "gloss": "secretly · on the sly",
+    "info": "Without being seen: fumava às escondidas = he smoked in secret. Still common; also 'escondido' in speech (fez escondido)."
+  },
+  "às-vezes#phrase": {
+    "key": "às-vezes#phrase",
+    "kind": "phrase",
+    "lemma": "às vezes",
+    "gloss": "sometimes",
+    "info": "Sometimes. Very common: às vezes eu esqueço. Note the accent: às = a + as."
+  },
+  "as#that-which": {
+    "key": "as#that-which",
+    "kind": "common",
+    "lemma": "as",
+    "gloss": "the ones · those (f. pl.)",
+    "info": "Before 'de' or 'que', as means 'the ones' (feminine): as do amar = those (the rules) of loving; as que eu vi = the ones I saw."
+  },
+  "as#the": {
+    "key": "as#the",
+    "kind": "common",
+    "lemma": "as",
+    "gloss": "the (f. pl.)"
+  },
+  "as#them": {
+    "key": "as#them",
+    "kind": "common",
+    "lemma": "as (pronoun)",
+    "gloss": "them (f. pl.)",
+    "info": "An object pronoun: them, for feminine things or people (here, the garlands). After 'que' it comes BEFORE the verb: 'que as tomam'. Even the book's formal 1899 Portuguese does this."
+  },
+  "às#to-the": {
+    "key": "às#to-the",
+    "kind": "common",
+    "lemma": "às = a + as",
+    "gloss": "to the (f. pl.) · at the",
+    "info": "A + as joined. Às pessoas = to the people. Às oito = at eight o'clock."
+  },
+  "aspecto#look": {
+    "key": "aspecto#look",
+    "kind": "word",
+    "lemma": "aspecto",
+    "gloss": "look · appearance"
+  },
+  "assentar-a-mão#phrase": {
+    "key": "assentar-a-mão#phrase",
+    "kind": "phrase",
+    "lemma": "assentar a mão",
+    "gloss": "to get your hand in · to practise",
+    "info": "Literally 'to settle the hand': to practise until you are steady and sure.",
+    "note": "Today: 'pegar o jeito' or 'treinar a mão'."
+  },
+  "assentar#settle": {
+    "key": "assentar#settle",
+    "kind": "verb",
+    "lemma": "assentar",
+    "gloss": "to settle · to steady",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Assentar = to settle, to lay firmly, to set down. Assentar a mão = to get your hand in. Today 'assentar' is used for dust settling (a poeira assentou) and for laying tiles or bricks.",
+      "ex": [
+        ["Assentei a mão com exercícios.","I got my hand in with exercises."],
+        ["Espera a poeira assentar.","Wait for the dust to settle."]
+      ]
+    }
+  },
+  "assim-mesmo#phrase": {
+    "key": "assim-mesmo#phrase",
+    "kind": "phrase",
+    "lemma": "assim mesmo",
+    "gloss": "just so · just like that · even so",
+    "info": "É assim mesmo = that's just how it is. Assim mesmo also means 'even so, all the same': estava cansada, mas foi assim mesmo. Both everyday."
+  },
+  "assim#like-this": {
+    "key": "assim#like-this",
+    "kind": "common",
+    "lemma": "assim",
+    "gloss": "like this · like that · so"
+  },
+  "assoar#blow-nose": {
+    "key": "assoar#blow-nose",
+    "kind": "verb",
+    "lemma": "assoar (assoar-se)",
+    "gloss": "to blow (your nose)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Assoar o nariz = to blow your nose. Assoar-se alone (1899) = to blow your nose.",
+      "ex": [
+        ["Assoa o nariz!","Blow your nose!"],
+        ["Ela assoou-se sem responder.","She blew her nose without answering (1899)."]
+      ]
+    }
+  },
+  "assobradado#two-storey": {
+    "key": "assobradado#two-storey",
+    "kind": "word",
+    "lemma": "assobradado",
+    "gloss": "two-storey",
+    "info": "From 'sobrado', the two-storey townhouse of colonial Rio."
+  },
+  "assombrar#frighten": {
+    "key": "assombrar#frighten",
+    "kind": "verb",
+    "lemma": "assombrar",
+    "gloss": "to frighten · to haunt · to amaze",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Assombrar = to frighten, haunt (casa assombrada = haunted house), or to amaze. Assombração = a ghost.",
+      "ex": [
+        ["Dizem que a casa é assombrada.","They say the house is haunted."],
+        ["Aquele quadro me assombrava.","That painting used to frighten me."]
+      ]
+    }
+  },
+  "assustado#frightened": {
+    "key": "assustado#frightened",
+    "kind": "word",
+    "lemma": "assustado",
+    "gloss": "frightened · startled · scared",
+    "info": "Scared, startled. From assustar (to frighten); susto = a fright. Everyday."
+  },
+  "astronômico#astronomical": {
+    "key": "astronômico#astronomical",
+    "kind": "word",
+    "lemma": "astronômico",
+    "gloss": "astronomical",
+    "info": "Of astronomy; today also huge: um preço astronômico. Portugal spells it astronómico."
+  },
+  "atalhar#cut-in": {
+    "key": "atalhar#cut-in",
+    "kind": "verb",
+    "lemma": "atalhar",
+    "gloss": "to cut in · to interrupt",
+    "note": "Literary as 'cut in'. Today: 'cortar' (ele me cortou) or 'interromper'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atalhar = to cut short, cut in (in a conversation). Atalho = a short cut. In speech: 'cortar' or 'interromper'.",
+      "ex": [
+        ["'Mentira!', atalhou ele.","'Lies!' he cut in."],
+        ["Peguei um atalho.","I took a short cut."]
+      ]
+    }
+  },
+  "atar#tie": {
+    "key": "atar#tie",
+    "kind": "verb",
+    "lemma": "atar",
+    "gloss": "to tie (together)",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atar = to tie, to join. Literary; in speech Brazilians say 'amarrar' (amarrar o sapato, tie your shoe). Atar survives in 'atar as pontas' and 'não ata nem desata' (he can't make up his mind).",
+      "ex": [
+        ["Ele atou as duas pontas da corda.","He tied the two ends of the rope."],
+        ["Amarra o cadarço!","Tie your shoelace! (everyday verb)"]
+      ]
+    }
+  },
+  "até-que#phrase": {
+    "key": "até-que#phrase",
+    "kind": "phrase",
+    "lemma": "até que",
+    "gloss": "until",
+    "info": "Until: espere até que eu volte. In speech also 'até que enfim!' = at last!"
+  },
+  "até#until": {
+    "key": "até#until",
+    "kind": "common",
+    "lemma": "até",
+    "gloss": "until · up to · even",
+    "info": "Até = until, as far as: até amanhã (see you tomorrow). Até ao fim is the 1899 and Portugal form; Brazil says até o fim."
+  },
+  "atenção#attention": {
+    "key": "atenção#attention",
+    "kind": "word",
+    "lemma": "atenção",
+    "gloss": "attention",
+    "info": "Atenção! = look out! Chamar a atenção = to attract attention, or to tell someone off."
+  },
+  "atender#heed": {
+    "key": "atender#heed",
+    "kind": "verb",
+    "lemma": "atender",
+    "gloss": "(atender a) to heed · to pay attention to · to attend to",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Atender is everyday in Brazil: atender o telefone (answer the phone), atender um cliente (serve a customer), o médico atende às terças (the doctor sees patients on Tuesdays). Atender a = to heed, take notice of (formal): atender a um pedido.",
+      "ex": [
+        ["Pode atender o telefone?","Can you answer the phone?"],
+        ["O médico não atende hoje.","The doctor isn't seeing patients today."],
+        ["Não atendeu aos conselhos da mãe.","He didn't heed his mother's advice."]
+      ]
+    },
+    "note": "For 'he wouldn't listen to anything', speech today: 'ele não escutava nada', 'não dava ouvidos a nada'.",
+    "modern": {
+      "line": "…mas ele não escutava nada (or: não dava ouvidos a ninguém).",
+      "how": "Escutar / ouvir = to listen to: ele não escuta ninguém. Dar ouvidos a = to listen to, take notice of (lit. 'give ears to'): não dá ouvidos a ele. Não querer saber de = to refuse to hear about.",
+      "ex": [
+        ["Ele não escuta ninguém.","He doesn't listen to anyone."],
+        ["Não dá ouvidos a fofoca.","Don't pay attention to gossip."],
+        ["Ela não quis saber de nada.","She wouldn't hear of anything."]
+      ],
+      "left": "Atender a (to heed) lives in formal and official writing: atender aos requisitos (to meet the requirements), atender a um pedido (to grant a request)."
+    }
+  },
+  "atenuar#lessen": {
+    "key": "atenuar#lessen",
+    "kind": "verb",
+    "lemma": "atenuar",
+    "gloss": "to lessen · to soften · to ease",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atenuar = to make weaker or less: atenuar a dor (ease the pain). Circunstância atenuante = mitigating circumstance (law).",
+      "ex": [
+        ["O remédio atenuou a dor.","The medicine eased the pain."],
+        ["Ele tentou atenuar o problema.","He tried to play down the problem."]
+      ]
+    }
+  },
+  "atingir#reach": {
+    "key": "atingir#reach",
+    "kind": "verb",
+    "lemma": "atingir",
+    "gloss": "to reach · to attain · to hit",
+    "verb": {
+      "form": "Regular -ir verb; g → j before a / o (atinjo, atinja).",
+      "use": "Atingir = to reach a level or a goal (atingir a meta), or to hit, affect: a crise atingiu todo mundo. A bit formal; speech: chegar a, alcançar.",
+      "ex": [
+        ["A temperatura atingiu 40 graus.","The temperature reached 40 degrees."],
+        ["A crise atingiu muita gente.","The crisis hit a lot of people."]
+      ]
+    }
+  },
+  "atirar#throw": {
+    "key": "atirar#throw",
+    "kind": "verb",
+    "lemma": "atirar",
+    "gloss": "(atirar-se a) to throw oneself into · to throw · to shoot",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Atirar = to throw (atirar uma pedra) or to shoot (atirar em alguém). Atirar-se a = to throw yourself into something, or at someone: ela se atirou nos braços dele. In speech, for throwing things, 'jogar' is more usual.",
+      "ex": [
+        ["Atirou-se ao trabalho.","He threw himself into his work."],
+        ["Não atire lixo na rua.","Don't throw rubbish in the street."]
+      ]
+    }
+  },
+  "atordoado#dazed": {
+    "key": "atordoado#dazed",
+    "kind": "word",
+    "lemma": "atordoado",
+    "gloss": "dazed · stunned",
+    "info": "From atordoar (to stun). Fiquei atordoado com a notícia = I was stunned by the news."
+  },
+  "atrapalhado#flustered": {
+    "key": "atrapalhado#flustered",
+    "kind": "word",
+    "lemma": "atrapalhado",
+    "gloss": "flustered · in a muddle",
+    "info": "Confused, flustered, caught out. From atrapalhar = to get in the way, mess up: não atrapalha! = don't get in the way!"
+  },
+  "atrás#behind": {
+    "key": "atrás#behind",
+    "kind": "common",
+    "lemma": "atrás",
+    "gloss": "behind",
+    "info": "Atrás de = behind: atrás da porta (behind the door)."
+  },
+  "atrasados#arrears": {
+    "key": "atrasados#arrears",
+    "kind": "word",
+    "lemma": "atrasados",
+    "gloss": "arrears · back payments",
+    "info": "Os atrasados = what you owe from before, unpaid debts. From atrasado (late, behind)."
+  },
+  "atrever#dare": {
+    "key": "atrever#dare",
+    "kind": "verb",
+    "lemma": "atrever-se",
+    "gloss": "to dare",
+    "verb": {
+      "form": "Regular -er verb, used with se: atrever-se a.",
+      "use": "Atrever-se a + infinitive = to dare to. Atrevido = cheeky, bold. In speech 'ter coragem de': não tive coragem de dizer.",
+      "ex": [
+        ["Não me atrevi a perguntar.","I didn't dare ask."],
+        ["Não tive coragem de falar.","I didn't have the nerve to say it (everyday)."]
+      ]
+    }
+  },
+  "atrevido#bold": {
+    "key": "atrevido#bold",
+    "kind": "word",
+    "lemma": "atrevido",
+    "gloss": "bold · daring · cheeky",
+    "info": "Daring, bold; of a person's manner, cheeky, forward: que atrevido! = what a cheek! From atrever-se (to dare)."
+  },
+  "atribuir#attribute": {
+    "key": "atribuir#attribute",
+    "kind": "verb",
+    "lemma": "atribuir",
+    "gloss": "to attribute · to credit with",
+    "verb": {
+      "form": "Like other -uir verbs: atribuo, atribui, atribuímos, atribuem.",
+      "use": "Atribuir algo a alguém = to attribute, credit someone with something. Atribuir-me fumos de fidalgo = to give me airs of nobility.",
+      "ex": [
+        ["Atribuem o quadro a um pintor famoso.","The painting is attributed to a famous painter."],
+        ["Ela atribuiu o erro ao cansaço.","She put the mistake down to tiredness."]
+      ]
+    }
+  },
+  "aturdido#stunned": {
+    "key": "aturdido#stunned",
+    "kind": "word",
+    "lemma": "aturdido",
+    "gloss": "stunned · dazed · bewildered",
+    "info": "Knocked senseless by a blow, a noise or a shock. Literary; speech: atordoado, chocado, passado (Fiquei passada! = I was stunned)."
+  },
+  "audiência#hearing": {
+    "key": "audiência#hearing",
+    "kind": "word",
+    "lemma": "audiência",
+    "gloss": "hearing · audience",
+    "info": "Certa audiência = people listened to him. Today also a court hearing, and TV ratings."
+  },
+  "augusto#augustus": {
+    "key": "augusto#augustus",
+    "kind": "name",
+    "lemma": "Augusto",
+    "gloss": "Augustus",
+    "info": "The first Roman emperor."
+  },
+  "ausente#absent": {
+    "key": "ausente#absent",
+    "kind": "word",
+    "lemma": "ausente",
+    "gloss": "absent · not there · imaginary",
+    "info": "Not present. Um doce ausente = a sweet that isn't there (an imaginary one, in a game)."
+  },
+  "autópsia#autopsy": {
+    "key": "autópsia#autopsy",
+    "kind": "word",
+    "lemma": "autópsia",
+    "gloss": "autopsy"
+  },
+  "autor#author": {
+    "key": "autor#author",
+    "kind": "word",
+    "lemma": "autor",
+    "gloss": "author"
+  },
+  "autoral#authors": {
+    "key": "autoral#authors",
+    "kind": "word",
+    "lemma": "autoral",
+    "gloss": "author's · (direitos autorais) royalties",
+    "info": "Of the author: direitos autorais = copyright, royalties. Still the usual Brazilian term."
+  },
+  "autoridade#authority": {
+    "key": "autoridade#authority",
+    "kind": "word",
+    "lemma": "autoridade",
+    "gloss": "authority"
+  },
+  "autos#court-records": {
+    "key": "autos#court-records",
+    "kind": "word",
+    "lemma": "autos",
+    "gloss": "court records · case files",
+    "info": "Os autos = the papers of a court case. Also autos = cars (short for automóveis), a later meaning."
+  },
+  "auxílio#help": {
+    "key": "auxílio#help",
+    "kind": "word",
+    "lemma": "auxílio",
+    "gloss": "help · aid",
+    "info": "Help, assistance (a bit formal). In Brazil today also a state benefit: auxílio-doença (sick pay). Everyday word: ajuda."
+  },
+  "ave-maria#hail-mary": {
+    "key": "ave-maria#hail-mary",
+    "kind": "word",
+    "lemma": "ave-maria",
+    "gloss": "Hail Mary",
+    "info": "The prayer to the Virgin Mary, from its first words, Ave Maria (Hail Mary). Plural ave-marias. In speech 'Ave Maria!' (or 'Ave!') is also an exclamation of surprise, common in Minas Gerais and the Northeast."
+  },
+  "aventura#adventure": {
+    "key": "aventura#adventure",
+    "kind": "word",
+    "lemma": "aventura",
+    "gloss": "adventure",
+    "info": "Also a short love affair: uma aventura."
+  }
 }

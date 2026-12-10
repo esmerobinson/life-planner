@@ -88,5 +88,23 @@ for (const width of [1280, 390]) {
       await page.goto("/");
       await expect(page.getByRole("checkbox", { name: "Done: Portuguese" }).first()).toBeChecked();
     });
+
+    test("a fresh start opens chapter 1; phrases keep their spaces and a word links to its phrase", async ({ page }) => {
+      await page.goto("/portuguese");
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      const para = page.locator(".pt-text").filter({ hasText: "alcunhando-me" });
+      // what she sees (innerText follows the layout): spaces inside phrases are there
+      const shown = await para.evaluate((el) => (el as HTMLElement).innerText);
+      expect(shown).toContain("alcunhando-me Dom Casmurro.");
+      expect(shown).toContain("deram curso à alcunha");
+
+      await para.getByRole("button", { name: "Dom", exact: true }).first().click();
+      const panel = page.getByRole("dialog");
+      await panel.getByRole("button", { name: /Part of the phrase “Dom Casmurro”/ }).click();
+      await expect(panel.getByText("TURN OF PHRASE")).toBeVisible();
+      await expect(panel.getByText("Lord Sulky", { exact: false })).toBeVisible();
+      await noSideways(page);
+      await shoot(page, `portuguese-phrase-${width}`);
+    });
   });
 }

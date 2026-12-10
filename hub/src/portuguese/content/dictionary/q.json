@@ -1,4 +1,121 @@
 {
+  "qualquer#any": {
+    "key": "qualquer#any",
+    "kind": "common",
+    "lemma": "qualquer",
+    "gloss": "any · any… at all",
+    "info": "Plural quaisquer. Qualquer coisa = anything. Qualquer um = anyone. In a negative sentence: no… at all."
+  },
+  "quando#when": {
+    "key": "quando#when",
+    "kind": "common",
+    "lemma": "quando",
+    "gloss": "when"
+  },
+  "quantia#amount": {
+    "key": "quantia#amount",
+    "kind": "word",
+    "lemma": "quantia",
+    "gloss": "amount · quantity · sum (of money)",
+    "info": "An amount, usually of money: uma quantia razoável. Also the number or quantity of things."
+  },
+  "quanto-a#phrase": {
+    "key": "quanto-a#phrase",
+    "kind": "phrase",
+    "lemma": "quanto a",
+    "gloss": "as for · as to",
+    "info": "Quanto a + noun: quanto ao pequeno = as for the boy. Joins up with the article: quanto ao, quanto à, quanto às."
+  },
+  "quanto-antes#phrase": {
+    "key": "quanto-antes#phrase",
+    "kind": "phrase",
+    "lemma": "quanto antes",
+    "gloss": "as soon as possible",
+    "info": "O quanto antes = as soon as possible. Still used, especially in writing."
+  },
+  "quanto#as": {
+    "key": "quanto#as",
+    "kind": "common",
+    "lemma": "quanto",
+    "gloss": "as · (quanto que) since",
+    "info": "In comparisons: tanto… quanto = as much… as. After 'tanto mais', quanto (que) gives the reason: all the more… since. On its own, quanto? = how much?"
+  },
+  "quarenta#forty": {
+    "key": "quarenta#forty",
+    "kind": "common",
+    "lemma": "quarenta",
+    "gloss": "forty"
+  },
+  "quarto#room": {
+    "key": "quarto#room",
+    "kind": "word",
+    "lemma": "quarto",
+    "gloss": "room · bedroom",
+    "info": "Quarto = bedroom. Also 'quarter' (um quarto = a quarter)."
+  },
+  "quase-que#phrase": {
+    "key": "quase-que#phrase",
+    "kind": "phrase",
+    "lemma": "quase que",
+    "gloss": "almost · hardly",
+    "info": "Quase que não sai = he hardly ever leaves. The 'que' adds emphasis; still said in speech."
+  },
+  "quase#almost": {
+    "key": "quase#almost",
+    "kind": "common",
+    "lemma": "quase",
+    "gloss": "almost · nearly"
+  },
+  "quatorze#fourteen": {
+    "key": "quatorze#fourteen",
+    "kind": "common",
+    "lemma": "quatorze",
+    "gloss": "fourteen",
+    "info": "Also spelled catorze. Fez quatorze = she turned fourteen."
+  },
+  "quatro#four": {
+    "key": "quatro#four",
+    "kind": "common",
+    "lemma": "quatro",
+    "gloss": "four"
+  },
+  "quatuor#quartet": {
+    "key": "quatuor#quartet",
+    "kind": "word",
+    "lemma": "quatuor",
+    "gloss": "quartet",
+    "info": "A piece for four voices or players (from Latin / French quatuor).",
+    "modern": {
+      "line": "Cantei um dueto terníssimo, depois um trio, depois um quarteto…",
+      "how": "A group or piece of four is a quarteto today: quarteto de cordas (string quartet).",
+      "ex": [
+        ["Ela toca num quarteto de cordas.","She plays in a string quartet."],
+        ["Os Beatles eram um quarteto.","The Beatles were a foursome."]
+      ],
+      "left": "Quatuor survives only as a learned musical term."
+    }
+  },
+  "que-é-um-desespero#phrase": {
+    "key": "que-é-um-desespero#phrase",
+    "kind": "phrase",
+    "lemma": "que é um desespero",
+    "gloss": "so much it's maddening",
+    "info": "After a verb, 'que é um…' says how much: escrevo que é um desespero = I write so much it's maddening. Compare ela canta que é uma beleza (she sings beautifully)."
+  },
+  "que#for": {
+    "key": "que#for",
+    "kind": "common",
+    "lemma": "que",
+    "gloss": "for · because",
+    "info": "At the start of a sentence or clause, que can mean 'for, because': Que as pernas também são pessoas = for legs are people too. In speech this is 'porque' or 'é que'."
+  },
+  "que#than": {
+    "key": "que#than",
+    "kind": "common",
+    "lemma": "que (comparing)",
+    "gloss": "than",
+    "info": "After mais / menos, que means 'than': menos seca que = less dry than. Also 'do que': mais alto do que eu."
+  },
   "que#that": {
     "key": "que#that",
     "kind": "common",
@@ -6,6 +123,125 @@
     "gloss": "that · which · who",
     "info": "The all-purpose linking word. Here it joins a clause: 'now that…', 'the house that…'."
   },
-  "quando#when": {"key":"quando#when","kind":"common","lemma":"quando","gloss":"when"},
-  "quatro#four": {"key":"quatro#four","kind":"common","lemma":"quatro","gloss":"four"}
+  "que#what": {
+    "key": "que#what",
+    "kind": "common",
+    "lemma": "que (question)",
+    "gloss": "what",
+    "info": "In a question or exclamation: Que dificuldade? = What difficulty? Que é isso? = What's this?",
+    "note": "Today Brazilians usually say 'o que': O que você acha? O que é isso?"
+  },
+  "quê#what": {
+    "key": "quê#what",
+    "kind": "word",
+    "lemma": "quê",
+    "gloss": "what",
+    "info": "Que takes an accent when it stands alone or ends a sentence: o quê? (what?), por quê? (why?), de quê? (of what?). Alone it can be an exclamation: quê?! (what?!)."
+  },
+  "queimar#burn": {
+    "key": "queimar#burn",
+    "kind": "verb",
+    "lemma": "queimar",
+    "gloss": "to burn",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To burn; queimar-se = to burn yourself, get sunburnt.",
+      "ex": [
+        ["Queimei a mão no fogão.","I burned my hand on the stove."],
+        ["A lâmpada queimou.","The bulb blew."]
+      ]
+    }
+  },
+  "queixar#complain": {
+    "key": "queixar#complain",
+    "kind": "verb",
+    "lemma": "queixar-se",
+    "gloss": "to complain",
+    "verb": {
+      "form": "Regular -ar verb, used with se: queixo-me, queixa-se.",
+      "use": "Queixar-se de = to complain about. In speech Brazilians prefer reclamar (de): ele vive reclamando. Uma queixa = a complaint (also a police report: dar queixa).",
+      "ex": [
+        ["Ela se queixou do barulho.","She complained about the noise."],
+        ["Para de reclamar!","Stop complaining! (everyday)"]
+      ]
+    }
+  },
+  "queixo#chin": {
+    "key": "queixo#chin",
+    "kind": "word",
+    "lemma": "queixo",
+    "gloss": "chin",
+    "info": "Ficar de queixo caído = to be open-mouthed with amazement (literally 'with your chin dropped')."
+  },
+  "quem-dirá#phrase": {
+    "key": "quem-dirá#phrase",
+    "kind": "phrase",
+    "lemma": "quem dirá",
+    "gloss": "who would think · who'd believe",
+    "info": "A surprised question: who would say…?",
+    "note": "Today: 'quem diria' (quem diria que ela tem quatorze anos?)."
+  },
+  "quem#who": {
+    "key": "quem#who",
+    "kind": "common",
+    "lemma": "quem",
+    "gloss": "who · whoever"
+  },
+  "querer-dizer#phrase": {
+    "key": "querer-dizer#phrase",
+    "kind": "phrase",
+    "lemma": "querer dizer",
+    "gloss": "to mean",
+    "info": "Literally 'to want to say'. O que quer dizer isso? = What does that mean? Very common today."
+  },
+  "querer-saber-de#phrase": {
+    "key": "querer-saber-de#phrase",
+    "kind": "phrase",
+    "lemma": "não querer saber de",
+    "gloss": "to want nothing to do with",
+    "info": "Não quero saber de… = I won't hear of…, I want nothing to do with. Very common today: não quero saber de desculpa!"
+  },
+  "querer#love": {
+    "key": "querer#love",
+    "kind": "verb",
+    "lemma": "querer (querer alguém)",
+    "gloss": "to love · to be fond of",
+    "verb": {
+      "form": "Irregular: quero, quer, queremos, querem; past quis, quis.",
+      "use": "Querer + a person = to love, care for: como esta moça me quer = how this girl loves me. Querer bem a alguém = to be fond of someone. 'Te quero' is said in love songs; in everyday speech 'te amo' (I love you) is more usual.",
+      "ex": [
+        ["Eu te quero bem.","I'm very fond of you."],
+        ["Te amo.","I love you (everyday)."]
+      ]
+    }
+  },
+  "querer#want": {
+    "key": "querer#want",
+    "kind": "verb",
+    "lemma": "querer",
+    "gloss": "to want · (quis) to decide",
+    "verb": {
+      "form": "Irregular: quero, quer, queremos, querem; past quis, quis, quisemos, quiseram; subjunctive queira; quisesse; quiser.",
+      "use": "Querer = to want. In the pretérito perfeito it often means 'decided to / tried to': quis variar = I decided I wanted a change. Não quis = refused. Quiser (future subjunctive): como quiser = as you like.",
+      "ex": [
+        ["Quero um café.","I'd like a coffee."],
+        ["Ele não quis vir.","He refused to come."],
+        ["Faça como quiser.","Do as you like."]
+      ]
+    }
+  },
+  "quintal#yard": {
+    "key": "quintal#yard",
+    "kind": "word",
+    "lemma": "quintal",
+    "gloss": "back yard · garden (behind a house)",
+    "info": "The yard or garden behind a house, often with fruit trees and washing lines. Plural quintais."
+  },
+  "quinze#fifteen": {
+    "key": "quinze#fifteen",
+    "kind": "common",
+    "lemma": "quinze",
+    "gloss": "fifteen",
+    "info": "'Quinze dias' (fifteen days) is the usual way to say 'two weeks' or 'a fortnight'."
+  }
 }

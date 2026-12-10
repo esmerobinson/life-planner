@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
-    "e2e:sync": "playwright test -c playwright.sync.config.ts"
+    "e2e:sync": "playwright test -c playwright.sync.config.ts",
+    "pt:build": "tsx ../scripts/portuguese/build.ts",
+    "pt:find": "tsx ../scripts/portuguese/find.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

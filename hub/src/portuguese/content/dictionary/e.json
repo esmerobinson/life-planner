@@ -1,67 +1,23 @@
 {
-  "e#and": {"key":"e#and","kind":"common","lemma":"e","gloss":"and"},
-  "em#in": {"key":"em#in","kind":"common","lemma":"em","gloss":"in · on · at"},
-  "ela#she": {
-    "key": "ela#she",
+  "é-que#phrase": {
+    "key": "é-que#phrase",
+    "kind": "phrase",
+    "lemma": "é que",
+    "gloss": "(it) is… that · it's… who",
+    "info": "'É que' after a word puts the stress on it: o ano é que é remoto = it's the YEAR that is remote; Deus é que sabe = only GOD knows. Still very common in speech."
+  },
+  "e#and": {
+    "key": "e#and",
     "kind": "common",
-    "lemma": "ela",
-    "gloss": "she · it (f.)",
-    "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
+    "lemma": "e",
+    "gloss": "and"
   },
-  "é#is": {
-    "key": "é#is",
-    "kind": "verb",
-    "lemma": "ser",
-    "gloss": "is",
-    "verb": {
-      "form": "presente · ele/ela (3rd person singular)",
-      "use": "Ser is for what something IS (identity, ownership, what it's made of, permanent traits). Estar is for states that can change. A casa é própria (it's mine, a fact) vs a casa está suja (it's dirty right now).",
-      "ex": [
-        ["A casa é minha.","The house is mine."],
-        ["Ela é carioca.","She's from Rio."],
-        ["Isso é difícil.","That's hard."]
-      ]
-    }
-  },
-  "era#was": {
-    "key": "era#was",
-    "kind": "verb",
-    "lemma": "ser",
-    "gloss": "was",
-    "verb": {
-      "form": "imperfeito · ele/ela. The imperfect describes how things were, a background state.",
-      "use": "The imperfect (era, estava, tinha, vinha) paints how things were, or what used to happen. The pretérito perfeito (foi, esteve, teve) tells you what happened, once, done.",
-      "ex": [
-        ["Quando eu era criança, morava no Rio.","When I was a child, I lived in Rio."],
-        ["Era tarde.","It was late."],
-        ["Foi um dia ótimo.","It was a great day (one event, over: perfeito)."]
-      ]
-    }
-  },
-  "expliquei#i-explained": {
-    "key": "expliquei#i-explained",
-    "kind": "verb",
-    "lemma": "explicar",
-    "gloss": "I explained",
-    "verb": {
-      "form": "pretérito perfeito · eu. Spelling: c → qu before e (expliquei), to keep the hard 'k' sound.",
-      "use": "Explicar is regular, but c becomes qu before e so the sound stays 'k': expliquei, explique.",
-      "ex": [
-        ["Já te expliquei isso.","I've already explained that to you."],
-        ["Me explica de novo?","Can you explain it to me again? (spoken)"]
-      ]
-    }
-  },
-  "escrever#to-write": {
-    "key": "escrever#to-write",
-    "kind": "verb",
-    "lemma": "escrever",
-    "gloss": "to write",
-    "verb": {
-      "form": "infinitivo",
-      "use": "Regular -er verb. Past participle is irregular: escrito.",
-      "ex": [["Gosto de escrever.","I like writing."],["Ela escreveu uma carta.","She wrote a letter."]]
-    }
+  "eclesiástico#church": {
+    "key": "eclesiástico#church",
+    "kind": "word",
+    "lemma": "eclesiástico",
+    "gloss": "ecclesiastical · to do with the Church",
+    "info": "Of the Church and its clergy. 'Projetos eclesiásticos' = plans for (her son to enter) the Church."
   },
   "economia#layout": {
     "key": "economia#layout",
@@ -80,34 +36,493 @@
       "left": "Economia now means economy or savings: fazer economia = to save money."
     }
   },
-  "entenderam#understood": {
-    "key": "entenderam#understood",
-    "kind": "verb",
-    "lemma": "entender",
-    "gloss": "(they) understood",
-    "verb": {
-      "form": "pretérito perfeito · eles",
-      "use": "Regular -er. Entender = to understand; 'dar a entender' = to imply.",
-      "ex": [["Vocês entenderam?","Did you (all) understand?"],["Não entendi nada.","I didn't understand a thing."]]
-    }
+  "éden#eden": {
+    "key": "éden#eden",
+    "kind": "name",
+    "lemma": "Éden",
+    "gloss": "Eden",
+    "info": "The Garden of Eden."
   },
-  "estações#seasons": {
-    "key": "estações#seasons",
+  "efeito#effect": {
+    "key": "efeito#effect",
     "kind": "word",
-    "lemma": "estação",
-    "gloss": "seasons",
-    "info": "Also 'stations' (de trem, de rádio)."
+    "lemma": "efeito",
+    "gloss": "effect"
   },
-  "estava#was": {
-    "key": "estava#was",
+  "efetivo#permanent-holder": {
+    "key": "efetivo#permanent-holder",
+    "kind": "word",
+    "lemma": "efetivo",
+    "gloss": "permanent holder (of a post) · permanent",
+    "info": "As a noun: the person who holds a post permanently, as opposed to a stand-in. Ser efetivado = to be made permanent in a job. As an adjective, efetivo also means effective, real."
+  },
+  "eia#come-on": {
+    "key": "eia#come-on",
+    "kind": "word",
+    "lemma": "eia",
+    "gloss": "come on! · up!",
+    "note": "Literary and old. Today: 'Vamos!' or 'Bora!' (slang)."
+  },
+  "ela#she": {
+    "key": "ela#she",
+    "kind": "common",
+    "lemma": "ela",
+    "gloss": "she · it (f.)",
+    "info": "Here 'it' = a casa. 'já ela estava' puts the subject after 'já', which sounds bookish now; today: 'ela já estava'."
+  },
+  "elas#they": {
+    "key": "elas#they",
+    "kind": "common",
+    "lemma": "elas",
+    "gloss": "they · them (f. pl.)",
+    "info": "Elas = they, for women or feminine things. For a mixed group, eles."
+  },
+  "ele#he": {
+    "key": "ele#he",
+    "kind": "common",
+    "lemma": "ele",
+    "gloss": "he · him · it (m.)",
+    "info": "In speech Brazilians also use ele as an object: vi ele = I saw him (written: eu o vi)."
+  },
+  "elegância#elegance": {
+    "key": "elegância#elegance",
+    "kind": "word",
+    "lemma": "elegância",
+    "gloss": "elegance"
+  },
+  "eleger#elect": {
+    "key": "eleger#elect",
     "kind": "verb",
-    "lemma": "estar",
-    "gloss": "was",
+    "lemma": "eleger",
+    "gloss": "to elect",
     "verb": {
-      "form": "imperfeito · ela. Estar for a state at that time: it was (already) decorated.",
-      "use": "Estar for states and locations: está cansada, está em casa. Imperfeito estava = was (at that time).",
-      "ex": [["Eu estava em casa.","I was at home."],["Estava chovendo.","It was raining."]]
+      "form": "Regular -er verb; g → j before a / o (elejo); participles elegido and eleito (eleito with ser).",
+      "use": "Eleger = to elect. Ser eleito = to be elected: foi eleito deputado. Eleição = election.",
+      "ex": [
+        ["Ela foi eleita prefeita.","She was elected mayor."],
+        ["O povo elege o presidente.","The people elect the president."]
+      ]
     }
+  },
+  "eles#they": {
+    "key": "eles#they",
+    "kind": "common",
+    "lemma": "eles / elas",
+    "gloss": "they · them"
+  },
+  "elifás#eliphaz": {
+    "key": "elifás#eliphaz",
+    "kind": "name",
+    "lemma": "Elifás",
+    "gloss": "Eliphaz",
+    "info": "In the Bible, one of Job's three friends, who come to comfort him in his suffering."
+  },
+  "elogiar#praise": {
+    "key": "elogiar#praise",
+    "kind": "verb",
+    "lemma": "elogiar",
+    "gloss": "to praise · to compliment",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Elogiar = to praise, compliment: elogiou o meu cabelo. Ser elogiado = to be praised.",
+      "ex": [
+        ["O chefe elogiou o trabalho dela.","The boss praised her work."],
+        ["Ele adora ser elogiado.","He loves being praised."]
+      ]
+    }
+  },
+  "elogio#compliment": {
+    "key": "elogio#compliment",
+    "kind": "word",
+    "lemma": "elogio",
+    "gloss": "compliment · praise",
+    "info": "A compliment, words of praise: fazer elogios = to pay compliments. From elogiar."
+  },
+  "em-cena#phrase": {
+    "key": "em-cena#phrase",
+    "kind": "phrase",
+    "lemma": "em cena",
+    "gloss": "on stage",
+    "info": "Entrar em cena = to come on stage, to enter the scene; also figuratively, to appear and take part."
+  },
+  "em-cima-de#phrase": {
+    "key": "em-cima-de#phrase",
+    "kind": "phrase",
+    "lemma": "em cima de",
+    "gloss": "on top of · on",
+    "info": "Em cima de = on, on top of: em cima da mesa (on the table). Em cima alone = up, upstairs. With the article it joins: em cima do, em cima da."
+  },
+  "em-comissão#phrase": {
+    "key": "em-comissão#phrase",
+    "kind": "phrase",
+    "lemma": "em comissão",
+    "gloss": "on an official assignment",
+    "info": "Sent by the government on a special task for a time. Comissão also means a committee, and a commission (a percentage paid on a sale)."
+  },
+  "em-demasia#phrase": {
+    "key": "em-demasia#phrase",
+    "kind": "phrase",
+    "lemma": "em demasia",
+    "gloss": "too · overly · to excess",
+    "info": "Too much, to excess. Formal; in speech: demais (doce demais = too sweet)."
+  },
+  "em-frente#phrase": {
+    "key": "em-frente#phrase",
+    "kind": "phrase",
+    "lemma": "em frente",
+    "gloss": "in front · opposite",
+    "info": "In front, opposite: parou em frente = stopped in front. Em frente a / de = opposite. Siga em frente = go straight on."
+  },
+  "em-meio-de#phrase": {
+    "key": "em-meio-de#phrase",
+    "kind": "phrase",
+    "lemma": "em meio a / de",
+    "gloss": "in the middle of · amid",
+    "info": "In the middle of, amid: em meio à crise. Brazil today says 'em meio a' (em meio à confusão) or 'no meio de'."
+  },
+  "em-pé#phrase": {
+    "key": "em-pé#phrase",
+    "kind": "phrase",
+    "lemma": "em pé",
+    "gloss": "standing (up)",
+    "info": "Standing, on your feet: ficar em pé = to stand. Still everyday: fiquei em pé no ônibus (I stood on the bus)."
+  },
+  "em-pequeno#phrase": {
+    "key": "em-pequeno#phrase",
+    "kind": "phrase",
+    "lemma": "em pequeno",
+    "gloss": "as a child · when little",
+    "info": "Em + a stage of life = when (I) was…: em pequeno = as a little boy.",
+    "note": "Today: 'quando eu era pequeno' or 'quando criança'."
+  },
+  "em-presença-de#phrase": {
+    "key": "em-presença-de#phrase",
+    "kind": "phrase",
+    "lemma": "em presença de",
+    "gloss": "in the presence of",
+    "info": "In front of, with someone watching. Today more often 'na presença de'."
+  },
+  "em-rapaz#phrase": {
+    "key": "em-rapaz#phrase",
+    "kind": "phrase",
+    "lemma": "em rapaz",
+    "gloss": "as a young man",
+    "info": "Em + a stage of life = when he was…: em rapaz (as a young man), em pequeno (as a child).",
+    "note": "Today: 'quando era jovem', 'quando ele era moço'."
+  },
+  "em-resumo#phrase": {
+    "key": "em-resumo#phrase",
+    "kind": "phrase",
+    "lemma": "em resumo",
+    "gloss": "in short · to sum up",
+    "info": "In short. In speech also: resumindo."
+  },
+  "em-segredinhos#phrase": {
+    "key": "em-segredinhos#phrase",
+    "kind": "phrase",
+    "lemma": "em segredinhos",
+    "gloss": "whispering secrets",
+    "info": "Segredo = secret; -inho makes it small and cosy: little secrets, whispering together.",
+    "note": "Today: 'cheios de segredinhos' or 'de cochicho' (whispering)."
+  },
+  "em-tal-maneira#phrase": {
+    "key": "em-tal-maneira#phrase",
+    "kind": "phrase",
+    "lemma": "em tal maneira (que)",
+    "gloss": "in such a way (that)",
+    "info": "In such a way that, so much that.",
+    "note": "Today: 'de tal maneira que' or 'de um jeito que'."
+  },
+  "em-todo-caso#phrase": {
+    "key": "em-todo-caso#phrase",
+    "kind": "phrase",
+    "lemma": "em todo caso",
+    "gloss": "in any case",
+    "info": "Still used; also 'de qualquer forma' or 'de todo jeito'."
+  },
+  "em-verdade#phrase": {
+    "key": "em-verdade#phrase",
+    "kind": "phrase",
+    "lemma": "em verdade",
+    "gloss": "in truth · truly",
+    "note": "Today: 'na verdade' (actually, in fact)."
+  },
+  "em-vez-de#phrase": {
+    "key": "em-vez-de#phrase",
+    "kind": "phrase",
+    "lemma": "em vez de",
+    "gloss": "instead of",
+    "info": "Instead of: em vez da parede = instead of the wall. Em vez de + infinitive = instead of doing. Also 'ao invés de'."
+  },
+  "em-voz-alta#phrase": {
+    "key": "em-voz-alta#phrase",
+    "kind": "phrase",
+    "lemma": "em voz alta",
+    "gloss": "out loud · aloud",
+    "info": "Aloud: ler em voz alta = to read aloud. Em voz baixa = quietly, under your breath."
+  },
+  "em#in": {
+    "key": "em#in",
+    "kind": "common",
+    "lemma": "em",
+    "gloss": "in · on · at"
+  },
+  "embaixo#below": {
+    "key": "embaixo#below",
+    "kind": "common",
+    "lemma": "embaixo",
+    "gloss": "below · underneath · downstairs",
+    "info": "Lá embaixo = down there. Embaixo de = under: embaixo da mesa (under the table)."
+  },
+  "embarcar#board": {
+    "key": "embarcar#board",
+    "kind": "verb",
+    "lemma": "embarcar",
+    "gloss": "to board · to embark",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (embarquei).",
+      "use": "Embarcar = to get on (a ship, plane, train): embarcar no voo. In speech also 'to go along with, fall for': embarcar numa ideia, embarcar numa furada (fall for a con).",
+      "ex": [
+        ["O voo embarca às dez.","The flight boards at ten."],
+        ["Não embarca nessa!","Don't fall for that!"]
+      ]
+    }
+  },
+  "embruscar#cloud-over": {
+    "key": "embruscar#cloud-over",
+    "kind": "verb",
+    "lemma": "embruscar",
+    "gloss": "(embruscar-se) to cloud over · to darken",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (embrusquei).",
+      "use": "Embruscar-se = to grow dark, cloud over (of the sky). Rare and literary; speech: fechar, nublar: o tempo fechou (the weather turned), o céu está nublado.",
+      "ex": [
+        ["O céu fechou de repente.","The sky suddenly clouded over. (speech)"],
+        ["Está nublado hoje.","It's cloudy today."]
+      ]
+    },
+    "note": "Rare. Today: 'o céu fechou', 'ficou nublado'."
+  },
+  "emendar#correct": {
+    "key": "emendar#correct",
+    "kind": "verb",
+    "lemma": "emendar",
+    "gloss": "to correct · to amend · to revise",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To correct, amend; also to join two things (emendar um fio). Emendar um feriado = to make a long weekend by taking the day between off.",
+      "ex": [
+        ["Vamos emendar o feriado?","Shall we make a long weekend of the holiday?"],
+        ["O editor emendou o texto.","The editor corrected the text."]
+      ]
+    }
+  },
+  "emoção#emotion": {
+    "key": "emoção#emotion",
+    "kind": "word",
+    "lemma": "emoção",
+    "gloss": "emotion · feeling"
+  },
+  "empenhar#pledge": {
+    "key": "empenhar#pledge",
+    "kind": "verb",
+    "lemma": "empenhar",
+    "gloss": "to pledge · to pawn · to put in debt",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Empenhar = to pawn, give as a pledge, put in debt: empenhar as joias. Empenhar a palavra = to give your word. Empenhar-se = to make an effort, commit yourself: ela se empenhou muito.",
+      "ex": [
+        ["Ela se empenhou no projeto.","She threw herself into the project."],
+        ["Empenhou o relógio para pagar a dívida.","He pawned his watch to pay the debt."]
+      ]
+    }
+  },
+  "empenho#influence": {
+    "key": "empenho#influence",
+    "kind": "word",
+    "lemma": "empenho",
+    "gloss": "influence · intercession · advocate",
+    "info": "In 1899, someone's influence used on your behalf, or the person who uses it: um bom empenho = a good advocate, a useful connection. Today empenho usually means effort, commitment: com muito empenho.",
+    "note": "Today for this sense: 'pistolão' (an influential backer), 'quem indique', 'um padrinho'.",
+    "modern": {
+      "line": "Ele pode ser um bom padrinho pra você.",
+      "how": "Padrinho = godfather; also a powerful backer who helps you get on. Pistolão = string-pulling, a backer with influence. Quem indica = 'who recommends you': conseguiu o emprego por indicação. Empenho today = effort, dedication.",
+      "ex": [
+        ["Conseguiu o emprego por indicação.","He got the job through a recommendation."],
+        ["Ele tem um padrinho na empresa.","He's got someone pulling strings for him at the company."],
+        ["Ela estudou com muito empenho.","She studied very hard."]
+      ],
+      "left": "'Empenho' as influence still appears in formal writing (os empenhos de um amigo). Empenhar-se = to make an effort; empenhar = to pawn (empenhar as joias)."
+    }
+  },
+  "empregado#employee": {
+    "key": "empregado#employee",
+    "kind": "word",
+    "lemma": "empregado",
+    "gloss": "employee · clerk",
+    "info": "Someone who works for an employer: um empregado do banco. Empregado público = a civil servant. In Brazil 'empregada' alone often means a housemaid."
+  },
+  "emprego#job": {
+    "key": "emprego#job",
+    "kind": "word",
+    "lemma": "emprego",
+    "gloss": "job · employment",
+    "info": "A job: procurar emprego (look for work), perder o emprego (lose your job). Also 'use': o emprego de uma palavra."
+  },
+  "empresário#impresario": {
+    "key": "empresário#impresario",
+    "kind": "word",
+    "lemma": "empresário",
+    "gloss": "impresario · manager",
+    "info": "In the book: the manager of an opera company. Today: a businessman, or an artist's manager."
+  },
+  "empurrar#push": {
+    "key": "empurrar#push",
+    "kind": "verb",
+    "lemma": "empurrar",
+    "gloss": "to push",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Empurrar = to push. On doors in Brazil: empurre (push) / puxe (pull). Empurrar com a barriga = to put something off (literally 'push it with your belly').",
+      "ex": [
+        ["Empurra a porta!","Push the door!"],
+        ["Ele vai empurrando com a barriga.","He keeps putting it off."]
+      ]
+    }
+  },
+  "encaixilhar#frame": {
+    "key": "encaixilhar#frame",
+    "kind": "verb",
+    "lemma": "encaixilhar",
+    "gloss": "to frame (a picture)",
+    "note": "Rare. Today: 'emoldurar', 'enquadrar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encaixilhar = to put in a frame (caixilho). Rare today: Brazilians say 'emoldurar' or 'mandar enquadrar'.",
+      "ex": [
+        ["Encaixilhou o retrato.","He framed the portrait (1899 style)."],
+        ["Mandei emoldurar a foto.","I had the photo framed (today)."]
+      ]
+    }
+  },
+  "encantado#enchanted": {
+    "key": "encantado#enchanted",
+    "kind": "word",
+    "lemma": "encantado",
+    "gloss": "enchanted · delighted",
+    "info": "Charmed, delighted: encantado com / de = delighted with. Encantada! = delighted (to meet you)!"
+  },
+  "encanto#charm": {
+    "key": "encanto#charm",
+    "kind": "word",
+    "lemma": "encanto",
+    "gloss": "charm · delight"
+  },
+  "encardido#grime": {
+    "key": "encardido#grime",
+    "kind": "word",
+    "lemma": "encardido",
+    "gloss": "grime · dinginess",
+    "info": "As a noun, the grime or yellowing that old things get. As an adjective (very common): dingy, grubby: uma camiseta encardida."
+  },
+  "enchente#flood": {
+    "key": "enchente#flood",
+    "kind": "word",
+    "lemma": "enchente",
+    "gloss": "flood"
+  },
+  "encher#fill": {
+    "key": "encher#fill",
+    "kind": "verb",
+    "lemma": "encher",
+    "gloss": "to fill",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "To fill (a glass, a tank). In Brazilian slang, encher o saco = to annoy someone.",
+      "ex": [
+        ["Enche o copo, por favor.","Fill the glass, please."],
+        ["Para de encher o saco!","Stop bugging me!"]
+      ]
+    }
+  },
+  "encobrir#obscure": {
+    "key": "encobrir#obscure",
+    "kind": "verb",
+    "lemma": "encobrir",
+    "gloss": "to obscure · to cover up · to hide",
+    "verb": {
+      "form": "Like cobrir: encubro, encobre; participle encoberto.",
+      "use": "To hide, cover, cover up (a crime, the sun).",
+      "ex": [
+        ["As nuvens encobriram o sol.","The clouds hid the sun."],
+        ["Ele tentou encobrir o erro.","He tried to cover up the mistake."]
+      ]
+    }
+  },
+  "encontrar#meet": {
+    "key": "encontrar#meet",
+    "kind": "verb",
+    "lemma": "encontrar",
+    "gloss": "to meet · to find",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encontrar = to meet (by chance or by plan) and to find. Encontrar-se com = to meet up with. A gente se encontra lá = we'll meet there.",
+      "ex": [
+        ["Encontrei um amigo no metrô.","I ran into a friend on the metro."],
+        ["Não encontro meus óculos.","I can't find my glasses."],
+        ["A gente se encontra às oito?","Shall we meet at eight?"]
+      ]
+    }
+  },
+  "encostar#lean": {
+    "key": "encostar#lean",
+    "kind": "verb",
+    "lemma": "encostar",
+    "gloss": "to lean (against) · to put against",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Encostar = to lean something against; encostar-se = to lean back on: encostou-se na parede. Encostar a porta = to push the door to (not quite shut).",
+      "ex": [
+        ["Encosta a porta, por favor.","Push the door to, please."],
+        ["Ele se encostou no carro.","He leaned against the car."]
+      ]
+    }
+  },
+  "enfadar#bore": {
+    "key": "enfadar#bore",
+    "kind": "verb",
+    "lemma": "enfadar",
+    "gloss": "to bore · to weary · to annoy",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enfadar = to bore, tire, irritate. Literary; speech: chatear, entediar, encher (o saco) (vulgar).",
+      "ex": [
+        ["Esse discurso me enfadou.","That speech bored me."],
+        ["Essa conversa me chateia.","This conversation is getting on my nerves. (speech)"]
+      ]
+    },
+    "note": "Literary. Today: 'chatear', 'entediar'."
+  },
+  "enfeixar#gather": {
+    "key": "enfeixar#gather",
+    "kind": "verb",
+    "lemma": "enfeixar",
+    "gloss": "to gather up · to bundle together",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enfeixar = to tie in a bundle (feixe = bundle), to gather together what was scattered. A literary word; in speech: juntar, reunir.",
+      "ex": [
+        ["Enfeixou a lenha.","He tied the firewood in a bundle."],
+        ["Juntou todas as forças e pulou.","He gathered all his strength and jumped (everyday)."]
+      ]
+    }
+  },
+  "enfim#at-last": {
+    "key": "enfim#at-last",
+    "kind": "word",
+    "lemma": "enfim",
+    "gloss": "at last · finally",
+    "info": "Enfim = at last, finally, after a long wait: enfim sós! (alone at last!). It can also mean 'in short, anyway', summing up."
   },
   "enfim#in-short": {
     "key": "enfim#in-short",
@@ -116,12 +531,1255 @@
     "gloss": "in short · anyway",
     "note": "Very common today too, especially 'mas enfim…'."
   },
-  "exterior#outer": {"key":"exterior#outer","kind":"word","lemma":"exterior","gloss":"outer"},
+  "enganar#deceive": {
+    "key": "enganar#deceive",
+    "kind": "verb",
+    "lemma": "enganar",
+    "gloss": "to deceive · to fool",
+    "verb": {
+      "form": "Regular -ar verb. Enganar-se = to be mistaken.",
+      "use": "Enganar = to fool, trick. Enganar-se / estar enganado = to be wrong: você está enganado = you're mistaken. Me enganei = I made a mistake.",
+      "ex": [
+        ["Ele enganou todo mundo.","He fooled everyone."],
+        ["Desculpa, me enganei.","Sorry, my mistake."]
+      ]
+    }
+  },
   "engenho-novo#phrase": {
     "key": "engenho-novo#phrase",
     "kind": "phrase",
     "lemma": "Engenho Novo",
     "gloss": "Engenho Novo (a neighbourhood)",
     "info": "A neighbourhood in Rio's North Zone. 'Engenho' = sugar mill: the area grew up around one."
+  },
+  "engomar#starch": {
+    "key": "engomar#starch",
+    "kind": "verb",
+    "lemma": "engomar",
+    "gloss": "to starch",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Engomar = to starch (and iron) clothes. Engomado = starched, stiff. Today in Brazil people mostly just 'passar' (iron) clothes.",
+      "ex": [
+        ["Ela engomava as camisas.","She used to starch the shirts."],
+        ["Preciso passar essa camisa.","I need to iron this shirt."]
+      ]
+    }
+  },
+  "engrolar#mumble": {
+    "key": "engrolar#mumble",
+    "kind": "verb",
+    "lemma": "engrolar",
+    "gloss": "to gabble · to mumble · to do badly and in a hurry",
+    "note": "Rare today. In speech: 'enrolar' (to mumble, also to stall) or 'falar embolado'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Engrolar = to say or do something badly and in a rush; also to half-cook food. Rare in speech; everyday Brazilian has enrolar (to mumble, to stall) and falar embolado (to slur your words).",
+      "ex": [
+        ["Engrolou umas desculpas.","He mumbled some excuses. (literary)"],
+        ["Ele fala tão embolado que ninguém entende.","He slurs his words so much nobody understands. (everyday)"]
+      ]
+    }
+  },
+  "enojar#upset": {
+    "key": "enojar#upset",
+    "kind": "verb",
+    "lemma": "enojar",
+    "gloss": "to upset · to sicken · to disgust",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enojar = to disgust, sicken; figuratively, to upset, annoy. Literary today. The noun nojo (disgust) is everyday: que nojo! (gross!). Don't confuse with enjoar (to feel sick).",
+      "ex": [
+        ["Aquela cena me enojou.","That scene disgusted me."],
+        ["Que nojo!","Gross!"]
+      ]
+    }
+  },
+  "enorme#enormous": {
+    "key": "enorme#enormous",
+    "kind": "word",
+    "lemma": "enorme",
+    "gloss": "enormous · huge"
+  },
+  "enquanto#while": {
+    "key": "enquanto#while",
+    "kind": "common",
+    "lemma": "enquanto",
+    "gloss": "while · as long as",
+    "info": "Enquanto = while (at the same time): enquanto ele comia, eu lia. Enquanto isso = meanwhile."
+  },
+  "enriquecer#get-rich": {
+    "key": "enriquecer#get-rich",
+    "kind": "verb",
+    "lemma": "enriquecer",
+    "gloss": "to get rich · to enrich",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (enriqueço).",
+      "use": "Enriquecer = to grow rich (ele enriqueceu com o comércio) or to make richer (a leitura enriquece). Everyday speech also says 'ficar rico'.",
+      "ex": [
+        ["Ele enriqueceu vendendo café.","He got rich selling coffee."],
+        ["Ler enriquece o vocabulário.","Reading enriches your vocabulary."]
+      ]
+    }
+  },
+  "ensaiar#rehearse": {
+    "key": "ensaiar#rehearse",
+    "kind": "verb",
+    "lemma": "ensaiar",
+    "gloss": "to rehearse · to practise · to try out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Ensaiar = to rehearse (a play, a song): a banda ensaia toda sexta. Ensaio = rehearsal, and also a photo shoot (ensaio fotográfico).",
+      "ex": [
+        ["A gente ensaia toda sexta.","We rehearse every Friday."],
+        ["Ensaiei o discurso em casa.","I practised the speech at home."]
+      ]
+    }
+  },
+  "ensaio#rehearsal": {
+    "key": "ensaio#rehearsal",
+    "kind": "word",
+    "lemma": "ensaio",
+    "gloss": "rehearsal · essay · trial",
+    "info": "A rehearsal; also an essay and a photo shoot (ensaio fotográfico)."
+  },
+  "ensinar#teach": {
+    "key": "ensinar#teach",
+    "kind": "verb",
+    "lemma": "ensinar",
+    "gloss": "to teach · to show",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To teach something to someone: ensinar português a alguém; ensinar a + infinitive = to teach how to.",
+      "ex": [
+        ["Ela me ensinou a dirigir.","She taught me to drive."],
+        ["Ele ensina matemática.","He teaches maths."]
+      ]
+    }
+  },
+  "então#then": {
+    "key": "então#then",
+    "kind": "common",
+    "lemma": "então",
+    "gloss": "then · at that time · so",
+    "info": "Then (at that time) or so (as a result). In speech 'então' is everywhere: Então, o que você acha? = So, what do you think?"
+  },
+  "entender#understand": {
+    "key": "entender#understand",
+    "kind": "verb",
+    "lemma": "entender",
+    "gloss": "to understand",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Regular -er. Entender = to understand; 'dar a entender' = to imply.",
+      "ex": [
+        ["Vocês entenderam?","Did you (all) understand?"],
+        ["Não entendi nada.","I didn't understand a thing."]
+      ]
+    }
+  },
+  "enterrar#bury": {
+    "key": "enterrar#bury",
+    "kind": "verb",
+    "lemma": "enterrar",
+    "gloss": "to bury",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enterrar = to bury (in the earth, terra), a person or a thing: enterrar um tesouro. Figuratively: to bury, forget for ever: enterrar o passado. O enterro = the funeral.",
+      "ex": [
+        ["Ele foi enterrado no Rio.","He was buried in Rio."],
+        ["Vamos enterrar esse assunto.","Let's bury this subject."]
+      ]
+    }
+  },
+  "entrada#entrance": {
+    "key": "entrada#entrance",
+    "kind": "word",
+    "lemma": "entrada",
+    "gloss": "entrance · coming in",
+    "info": "The act of coming in, or the way in. Also a ticket (comprar entrada), a starter on a menu, and a down payment."
+  },
+  "entrar-a#start": {
+    "key": "entrar-a#start",
+    "kind": "common",
+    "lemma": "entrar a",
+    "gloss": "to start (doing)",
+    "info": "Entrar a + infinitive = to start doing. Today Brazilians say 'começar a': começou a falar."
+  },
+  "entrar#enter": {
+    "key": "entrar#enter",
+    "kind": "verb",
+    "lemma": "entrar",
+    "gloss": "to go in · to enter",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Entrar em = to go into: entrar na sala (go into the room). Entra! = come in! Brazilians also say 'entrar no ônibus' (get on the bus).",
+      "ex": [
+        ["Pode entrar!","Come in!"],
+        ["Ele entrou na sala.","He went into the room."]
+      ]
+    }
+  },
+  "entrar#start": {
+    "key": "entrar#start",
+    "kind": "verb",
+    "lemma": "entrar (entrar a)",
+    "gloss": "to start (doing)",
+    "note": "Today: 'começar a'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Entrar usually means 'to go in'. In 1899 Portuguese, entrar a + infinitive meant 'to start doing': entrou a dizer = he started saying. Today: começar a.",
+      "ex": [
+        ["Os bustos entraram a falar.","The busts began to speak (1899 style)."],
+        ["Começou a chover.","It started to rain (today)."]
+      ]
+    },
+    "modern": {
+      "line": "Foi então que os bustos pintados nas paredes começaram a falar comigo…",
+      "how": "Começar a + infinitive = to start doing. Pôr-se a + infinitive (formal) = to set about. Desatar a + infinitive = to burst out: desatou a chorar.",
+      "ex": [
+        ["Ele começou a rir.","He started laughing."],
+        ["Ela se pôs a cantar.","She began to sing."],
+        ["Desatou a chorar.","She burst into tears."]
+      ],
+      "left": "Entrar a + infinitive is gone from Brazilian speech. Entrar means 'to go in' (entra!, come in) and, in slang, 'to get into something': entrei numa de correr (I got into running)."
+    }
+  },
+  "entre#between": {
+    "key": "entre#between",
+    "kind": "common",
+    "lemma": "entre",
+    "gloss": "between · among",
+    "info": "Entre = between, among. Entre! = come in! (from the verb entrar)."
+  },
+  "entreaberto#half-open": {
+    "key": "entreaberto#half-open",
+    "kind": "word",
+    "lemma": "entreaberto",
+    "gloss": "half-open · ajar",
+    "info": "Entre (between) + aberto (open): partly open. A porta entreaberta = the door ajar."
+  },
+  "entretanto#however": {
+    "key": "entretanto#however",
+    "kind": "common",
+    "lemma": "entretanto",
+    "gloss": "however · still",
+    "info": "Entretanto = however, nevertheless. In Portugal it also means 'meanwhile'.",
+    "note": "Today in speech: 'mas' or 'só que'."
+  },
+  "entretanto#meanwhile": {
+    "key": "entretanto#meanwhile",
+    "kind": "common",
+    "lemma": "entretanto",
+    "gloss": "meanwhile · in the meantime",
+    "info": "As an adverb of time, entretanto = meanwhile, in that interval. The same word also means 'however'.",
+    "note": "In Brazil today entretanto is almost always 'however'. For 'meanwhile': 'enquanto isso' or 'nesse meio-tempo'."
+  },
+  "enviuvar#be-widowed": {
+    "key": "enviuvar#be-widowed",
+    "kind": "verb",
+    "lemma": "enviuvar",
+    "gloss": "to be widowed · to become a widow(er)",
+    "verb": {
+      "form": "Regular -ar verb: enviúvo, enviúva (the u takes an accent in the stressed forms).",
+      "use": "Enviuvar = to lose your husband or wife. It is active in Portuguese: ela enviuvou cedo = she was widowed young. In everyday speech people also say 'ficar viúvo / viúva'.",
+      "ex": [
+        ["Minha avó enviuvou aos quarenta anos.","My grandmother was widowed at forty."],
+        ["Ele ficou viúvo muito cedo.","He was widowed very young (everyday)."]
+      ]
+    }
+  },
+  "envolver#wrap": {
+    "key": "envolver#wrap",
+    "kind": "verb",
+    "lemma": "envolver",
+    "gloss": "to wrap (up) · to envelop · to involve",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Envolver = to wrap, surround; and to involve: o projeto envolve muita gente. Envolver-se com alguém = to get involved with someone.",
+      "ex": [
+        ["Envolveu o bebê no cobertor.","She wrapped the baby in the blanket."],
+        ["Não quero me envolver nisso.","I don't want to get involved in that."]
+      ]
+    }
+  },
+  "enxovalhar#soil": {
+    "key": "enxovalhar#soil",
+    "kind": "verb",
+    "lemma": "enxovalhar",
+    "gloss": "to soil · to stain · to sully",
+    "note": "Literary. Today: 'sujar', 'estragar'.",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Enxovalhar = to make dirty, crumple; figuratively, to disgrace. Literary; today 'sujar', 'amassar'.",
+      "ex": [
+        ["Enxovalhou a roupa nova.","He soiled his new clothes (literary)."],
+        ["Sujei a camisa.","I got my shirt dirty (everyday)."]
+      ]
+    }
+  },
+  "enxugar#dry": {
+    "key": "enxugar#dry",
+    "kind": "verb",
+    "lemma": "enxugar",
+    "gloss": "to dry · to wipe dry",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (enxuguei).",
+      "use": "Enxugar = to dry with a cloth: enxugar a louça (dry the dishes), enxugar as lágrimas (dry your tears). Secar is also used: secar o cabelo. Enxugar a máquina = to slim down an organisation.",
+      "ex": [
+        ["Enxuga a louça pra mim?","Will you dry the dishes for me?"],
+        ["Ela enxugou as lágrimas.","She dried her tears."]
+      ]
+    }
+  },
+  "epístola#epistle": {
+    "key": "epístola#epistle",
+    "kind": "word",
+    "lemma": "epístola",
+    "gloss": "Epistle (reading at mass)",
+    "info": "A letter of the Apostles in the New Testament, read at mass. In the old mass the Epistle was read on one side of the altar and the Gospel on the other."
+  },
+  "equilibrado#level-headed": {
+    "key": "equilibrado#level-headed",
+    "kind": "word",
+    "lemma": "equilibrado",
+    "gloss": "level-headed · balanced",
+    "info": "Of a person: sensible, calm, balanced. Uma dieta equilibrada = a balanced diet."
+  },
+  "equitação#riding": {
+    "key": "equitação#riding",
+    "kind": "word",
+    "lemma": "equitação",
+    "gloss": "horse riding · horsemanship",
+    "info": "The art or sport of riding (equestrian). Aula de equitação = a riding lesson."
+  },
+  "erguer#raise": {
+    "key": "erguer#raise",
+    "kind": "verb",
+    "lemma": "erguer",
+    "gloss": "to raise · to lift",
+    "verb": {
+      "form": "Regular -er verb; gu → g before a / o (ergo, erga).",
+      "use": "Erguer = to raise, lift up (a little formal): erguer os olhos (look up), erguer um prédio (put up a building). In speech: levantar.",
+      "ex": [
+        ["Ergueu os olhos do livro.","She looked up from her book."],
+        ["Levanta a mão!","Raise your hand! (everyday)"]
+      ]
+    }
+  },
+  "erro#mistake": {
+    "key": "erro#mistake",
+    "kind": "word",
+    "lemma": "erro",
+    "gloss": "mistake · error",
+    "info": "Erro de ortografia = spelling mistake. Cometer um erro = to make a mistake."
+  },
+  "esburacar#make-holes": {
+    "key": "esburacar#make-holes",
+    "kind": "verb",
+    "lemma": "esburacar",
+    "gloss": "to make holes in",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (esburaquei).",
+      "use": "Esburacar = to dig or poke holes in something (from buraco, hole). Uma rua esburacada = a road full of potholes, a common complaint in Brazil.",
+      "ex": [
+        ["Essa rua está toda esburacada.","This road is full of potholes."],
+        ["O cachorro esburacou o jardim.","The dog dug holes all over the garden."]
+      ]
+    }
+  },
+  "escanchar#sit-astride": {
+    "key": "escanchar#sit-astride",
+    "kind": "verb",
+    "lemma": "escanchar",
+    "gloss": "to sit (someone) astride",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escanchar = to open your legs as if mounting a horse, to sit astride something; escanchar alguém em = to plonk someone astride. A rare word; in speech: sentar de perna aberta, montar.",
+      "ex": [
+        ["Escanchou o menino no cavalo.","He sat the boy astride the horse."],
+        ["Ela montou na garupa da moto.","She climbed on the back of the motorbike (everyday)."]
+      ]
+    }
+  },
+  "escola#school": {
+    "key": "escola#school",
+    "kind": "word",
+    "lemma": "escola",
+    "gloss": "school · school of thought",
+    "info": "A school; also a school of thought or style: a nova escola = the new school (of medicine, homeopathy)."
+  },
+  "escolher#choose": {
+    "key": "escolher#choose",
+    "kind": "verb",
+    "lemma": "escolher",
+    "gloss": "to choose · to pick",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Escolher = to choose, pick: pode escolher (you can choose). A escolha = the choice. Escolhido = chosen.",
+      "ex": [
+        ["Escolhe um filme pra gente ver.","Pick a film for us to watch."],
+        ["Não escolhi esse caminho.","I didn't choose this path."]
+      ]
+    }
+  },
+  "escolhido#chosen": {
+    "key": "escolhido#chosen",
+    "kind": "word",
+    "lemma": "escolhido",
+    "gloss": "chosen",
+    "info": "From escolher (to choose): os escolhidos = the chosen."
+  },
+  "esconder#hide": {
+    "key": "esconder#hide",
+    "kind": "verb",
+    "lemma": "esconder",
+    "gloss": "to hide",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Esconder = to hide (something); esconder-se = to hide yourself. Esconde-esconde = hide-and-seek.",
+      "ex": [
+        ["Ele se escondeu atrás da porta.","He hid behind the door."],
+        ["Onde você escondeu o presente?","Where did you hide the present?"]
+      ]
+    }
+  },
+  "esconderijo#hiding-place": {
+    "key": "esconderijo#hiding-place",
+    "kind": "word",
+    "lemma": "esconderijo",
+    "gloss": "hiding place",
+    "info": "From esconder (to hide). Brincar de esconde-esconde = to play hide-and-seek."
+  },
+  "escovar#brush": {
+    "key": "escovar#brush",
+    "kind": "verb",
+    "lemma": "escovar",
+    "gloss": "to brush",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escovar = to brush: escovar os dentes (brush your teeth), escovar o cabelo. Escova = brush; 'fazer escova' = to have a blow-dry.",
+      "ex": [
+        ["Escova os dentes!","Brush your teeth!"],
+        ["Ele escovava o casaco velho.","He used to brush his old coat."]
+      ]
+    }
+  },
+  "escravatura#slaves": {
+    "key": "escravatura#slaves",
+    "kind": "word",
+    "lemma": "escravatura",
+    "gloss": "the enslaved people (of a household) · slavery",
+    "info": "Here 'a nossa escravatura' = the people the family held in slavery on the estate. Escravatura also means the system of slavery: a abolição da escravatura."
+  },
+  "escravidão#slavery": {
+    "key": "escravidão#slavery",
+    "kind": "word",
+    "lemma": "escravidão",
+    "gloss": "slavery",
+    "info": "Slavery. Brazil abolished it in 1888, eleven years before the book came out (1899); the last country in the Americas to do so."
+  },
+  "escravo#enslaved-person": {
+    "key": "escravo#enslaved-person",
+    "kind": "word",
+    "lemma": "escravo / escrava",
+    "gloss": "enslaved person · slave",
+    "info": "Brazil was the last country in the Americas to abolish slavery, on 13 May 1888 (the Lei Áurea). In 1857 the narrator's family owned enslaved people.",
+    "note": "Historians and the press today often say 'escravizado / escravizada' (enslaved), to stress that it was done to people."
+  },
+  "escrever#write": {
+    "key": "escrever#write",
+    "kind": "verb",
+    "lemma": "escrever",
+    "gloss": "to write",
+    "verb": {
+      "form": "Regular -er verb; irregular participle escrito.",
+      "use": "Regular -er verb. Past participle is irregular: escrito.",
+      "ex": [
+        ["Gosto de escrever.","I like writing."],
+        ["Ela escreveu uma carta.","She wrote a letter."]
+      ]
+    }
+  },
+  "escrito#writing": {
+    "key": "escrito#writing",
+    "kind": "word",
+    "lemma": "escrito",
+    "gloss": "writing · what was written",
+    "info": "The past participle of escrever used as a noun: o escrito = the writing. Por escrito = in writing."
+  },
+  "escritório#office": {
+    "key": "escritório#office",
+    "kind": "word",
+    "lemma": "escritório",
+    "gloss": "office",
+    "info": "An office: escritório de advocacia (a law firm). Also a study at home."
+  },
+  "escritura#scripture": {
+    "key": "escritura#scripture",
+    "kind": "word",
+    "lemma": "Escritura",
+    "gloss": "Scripture · the Bible · deed",
+    "info": "A Escritura / as Escrituras = the Bible. Lower case escritura = a property deed today."
+  },
+  "escrituração#books": {
+    "key": "escrituração#books",
+    "kind": "word",
+    "lemma": "escrituração",
+    "gloss": "books · bookkeeping · accounts",
+    "info": "The keeping of accounts, the account books. Fechar a escrituração = to close the books."
+  },
+  "escurecer#darken": {
+    "key": "escurecer#darken",
+    "kind": "verb",
+    "lemma": "escurecer",
+    "gloss": "to darken · to get dark",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (escureço).",
+      "use": "Escurecer = to get dark, to darken: já escureceu (it's already dark). No escurecer = at dusk.",
+      "ex": [
+        ["No inverno escurece cedo.","In winter it gets dark early."],
+        ["A foto escureceu com o tempo.","The photo darkened with time."]
+      ]
+    }
+  },
+  "escuro#dark": {
+    "key": "escuro#dark",
+    "kind": "word",
+    "lemma": "escuro",
+    "gloss": "dark",
+    "info": "Dark. No escuro = in the dark. Azul-escuro = dark blue."
+  },
+  "escusado#pointless": {
+    "key": "escusado#pointless",
+    "kind": "word",
+    "lemma": "escusado",
+    "gloss": "pointless · no use · unnecessary",
+    "info": "Unnecessary, useless. É escusado + infinitive = it's no use…, there's no point…",
+    "note": "Formal or European today. Brazilians say 'não adianta'.",
+    "modern": {
+      "line": "…não adianta eles insistirem comigo, não vou.",
+      "how": "Não adianta + infinitive = it's no use (doing): não adianta chorar. Não tem por que = there's no reason to. Não precisa = there's no need. Escusado and escusar sound formal or Portuguese.",
+      "ex": [
+        ["Não adianta insistir.","It's no use insisting."],
+        ["Não adianta chorar agora.","There's no point crying now."],
+        ["Não precisa se preocupar.","There's no need to worry."]
+      ],
+      "left": "'Escusado será dizer que…' (needless to say…) is still used in formal and European writing. The noun escusa (an excuse, a refusal) is formal."
+    }
+  },
+  "escusar#excuse": {
+    "key": "escusar#excuse",
+    "kind": "verb",
+    "lemma": "escusar",
+    "gloss": "to excuse · to overlook · to do without",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Escusar = to excuse, pardon, overlook; also to do without. Formal and rare in Brazil; speech: desculpar, perdoar, relevar.",
+      "ex": [
+        ["Desculpa o atraso.","Sorry I'm late. (speech: desculpar)"],
+        ["Dá pra relevar isso.","You can overlook that."]
+      ]
+    }
+  },
+  "escutar#listen": {
+    "key": "escutar#listen",
+    "kind": "verb",
+    "lemma": "escutar",
+    "gloss": "to listen (to) · to hear",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To listen to, with attention: escutar música. In Brazil also used for 'to hear': não escutei (I didn't hear).",
+      "ex": [
+        ["Escuta o que eu estou dizendo!","Listen to what I'm saying!"],
+        ["Gosto de escutar rádio.","I like listening to the radio."]
+      ]
+    }
+  },
+  "esforço#effort": {
+    "key": "esforço#effort",
+    "kind": "word",
+    "lemma": "esforço",
+    "gloss": "effort"
+  },
+  "espantar#astonish": {
+    "key": "espantar#astonish",
+    "kind": "verb",
+    "lemma": "espantar",
+    "gloss": "to astonish · to frighten off",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Espantar = to astonish, amaze; also to scare away: espantar as moscas. De espantar = astonishing, to be wondered at. Espantar-se = to be amazed.",
+      "ex": [
+        ["Não é de espantar.","It's not surprising."],
+        ["O cachorro espantou os pássaros.","The dog scared the birds away."]
+      ]
+    }
+  },
+  "especial#special": {
+    "key": "especial#special",
+    "kind": "word",
+    "lemma": "especial",
+    "gloss": "special",
+    "info": "Special; plural especiais."
+  },
+  "espécie#kind": {
+    "key": "espécie#kind",
+    "kind": "word",
+    "lemma": "espécie",
+    "gloss": "kind · sort · species",
+    "info": "Da mesma espécie = of the same kind. Uma espécie de = a sort of."
+  },
+  "específico#specific": {
+    "key": "específico#specific",
+    "kind": "word",
+    "lemma": "específico",
+    "gloss": "specific · (in the book, as a joke) of the species",
+    "info": "Specific, particular. In 'idéias públicas e específicas' it plays on 'espécie' (species): ideas to do with carrying on the species, i.e. sex, as against politics."
+  },
+  "esperança#hope": {
+    "key": "esperança#hope",
+    "kind": "word",
+    "lemma": "esperança",
+    "gloss": "hope",
+    "info": "Hope. A esperança é a última que morre = hope is the last thing to die (a common saying)."
+  },
+  "esperar#hope": {
+    "key": "esperar#hope",
+    "kind": "verb",
+    "lemma": "esperar",
+    "gloss": "to hope (for) · to expect",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Esperar = to hope, to expect: espero que sim (I hope so), espero que você venha (I hope you come: subjunctive after esperar que). Esperar um bebê = to be expecting a baby. The same verb also means 'to wait'.",
+      "ex": [
+        ["Espero que dê certo.","I hope it works out."],
+        ["Ela está esperando um menino.","She's expecting a boy."]
+      ]
+    }
+  },
+  "esperar#wait": {
+    "key": "esperar#wait",
+    "kind": "verb",
+    "lemma": "esperar",
+    "gloss": "to wait (for) · to await",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Esperar = to wait (for): espera aí! (wait there! hang on!). Esperar alguém / esperar por alguém = to wait for someone. Esperar que + subjunctive = to wait for something to happen. The same verb also means 'to hope'.",
+      "ex": [
+        ["Espera um pouquinho!","Wait a moment!"],
+        ["Te espero na porta.","I'll wait for you at the door."],
+        ["Esperei que a chuva passasse.","I waited for the rain to stop."]
+      ]
+    }
+  },
+  "espinho#thorn": {
+    "key": "espinho#thorn",
+    "kind": "word",
+    "lemma": "espinho",
+    "gloss": "thorn"
+  },
+  "espírito#mind": {
+    "key": "espírito#mind",
+    "kind": "word",
+    "lemma": "espírito",
+    "gloss": "mind · spirit"
+  },
+  "espiritual#spiritual": {
+    "key": "espiritual#spiritual",
+    "kind": "word",
+    "lemma": "espiritual",
+    "gloss": "spiritual",
+    "info": "Of the spirit or the soul, religious. Plural espirituais."
+  },
+  "espontaneamente#of-her-own-accord": {
+    "key": "espontaneamente#of-her-own-accord",
+    "kind": "word",
+    "lemma": "espontaneamente",
+    "gloss": "of one's own accord · spontaneously",
+    "info": "Espontâneo + -mente (= -ly): freely, without being asked."
+  },
+  "espreitar#watch": {
+    "key": "espreitar#watch",
+    "kind": "verb",
+    "lemma": "espreitar",
+    "gloss": "to watch (for) · to spy on · to peep at",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Espreitar = to watch secretly, peep, look out for: espreitar pela janela. Literary in Brazil; in speech: espiar, ficar de olho.",
+      "ex": [
+        ["Espreitou pela fechadura.","He peeped through the keyhole."],
+        ["Fica de olho nele.","Keep an eye on him. (everyday)"]
+      ]
+    }
+  },
+  "esquecer#forget": {
+    "key": "esquecer#forget",
+    "kind": "verb",
+    "lemma": "esquecer",
+    "gloss": "to forget",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (esqueço, esqueça).",
+      "use": "Three patterns: esquecer algo (esqueci a chave), esquecer-se de algo (me esqueci da chave), and the old pattern where the thing forgotten is the subject: esqueceu-me = it slipped my mind. Nunca me esqueceu = I never forgot it.",
+      "ex": [
+        ["Esqueci seu nome.","I forgot your name."],
+        ["Não se esqueça de ligar!","Don't forget to call!"],
+        ["Nunca esqueci aquele dia.","I never forgot that day."]
+      ]
+    },
+    "modern": {
+      "line": "…uma tarde de novembro que eu nunca esqueci.",
+      "how": "Today the person forgets: eu esqueci + noun, or eu me esqueci de + noun (a bit more formal). Esquecer de + infinitive is everyday: esqueci de ligar.",
+      "ex": [
+        ["Nunca esqueci aquela tarde.","I never forgot that afternoon."],
+        ["Esqueci de trancar a porta.","I forgot to lock the door."],
+        ["Me esqueci do aniversário dela.","I forgot her birthday."]
+      ],
+      "left": "The thing-as-subject pattern (esqueceu-me) survives in Portugal and formal writing: 'esqueceu-me o nome dele' (his name escapes me)."
+    }
+  },
+  "esquecido#forgotten": {
+    "key": "esquecido#forgotten",
+    "kind": "word",
+    "lemma": "esquecido",
+    "gloss": "forgotten · forgetful",
+    "info": "The past participle of esquecer used as an adjective: forgotten, or forgetful (sou muito esquecida = I'm very forgetful). De esquecidas = from forgetting (about it)."
+  },
+  "esquecimento#lapse": {
+    "key": "esquecimento#lapse",
+    "kind": "word",
+    "lemma": "esquecimento",
+    "gloss": "lapse · forgetting · oblivion",
+    "info": "A lapse of memory, a forgetting; also oblivion: cair no esquecimento = to be forgotten."
+  },
+  "esquerda#left": {
+    "key": "esquerda#left",
+    "kind": "word",
+    "lemma": "esquerda",
+    "gloss": "left (side)",
+    "info": "The left-hand side: à esquerda = on/to the left. Also the political left."
+  },
+  "esse#that": {
+    "key": "esse#that",
+    "kind": "common",
+    "lemma": "esse / essa",
+    "gloss": "that (near you) · this",
+    "info": "Esse, essa = that (near the person you talk to): essa caverna = that cave of yours. In Brazilian speech esse also does the job of este (this)."
+  },
+  "essencial#main-thing": {
+    "key": "essencial#main-thing",
+    "kind": "word",
+    "lemma": "essencial",
+    "gloss": "(o essencial) the main thing",
+    "info": "Essential. O essencial = the main thing, what matters most."
+  },
+  "essencialmente#essentially": {
+    "key": "essencialmente#essentially",
+    "kind": "word",
+    "lemma": "essencialmente",
+    "gloss": "essentially · at heart",
+    "info": "From essencial + -mente (= -ly)."
+  },
+  "estação#season": {
+    "key": "estação#season",
+    "kind": "word",
+    "lemma": "estação",
+    "gloss": "season",
+    "info": "Also 'stations' (de trem, de rádio)."
+  },
+  "estacar#stop-short": {
+    "key": "estacar#stop-short",
+    "kind": "verb",
+    "lemma": "estacar",
+    "gloss": "to stop short · to stop dead",
+    "note": "Literary today. In speech: 'parar de repente' or 'travar'.",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (estaquei).",
+      "use": "Estacar = to stop dead, stand still all of a sudden, as a horse does: o cavalo estacou. From estaca (a stake). In speech: parar de repente, travar (to freeze).",
+      "ex": [
+        ["O cavalo estacou diante do muro.","The horse stopped dead in front of the wall."],
+        ["Travei na frente de todo mundo.","I froze in front of everyone. (everyday)"]
+      ]
+    }
+  },
+  "estar-com-vontade-de#phrase": {
+    "key": "estar-com-vontade-de#phrase",
+    "kind": "phrase",
+    "lemma": "estar com vontade de",
+    "gloss": "to feel like · to be longing to",
+    "info": "Very common today: estou com vontade de comer pizza = I feel like pizza. Also ter vontade de."
+  },
+  "estar-para#phrase": {
+    "key": "estar-para#phrase",
+    "kind": "phrase",
+    "lemma": "estar para",
+    "gloss": "to be meaning to · to be about to",
+    "info": "Há algum tempo estou para lhe dizer = I've been meaning to tell you for some time.",
+    "note": "Today: 'faz tempo que eu quero te dizer'."
+  },
+  "estar#be": {
+    "key": "estar#be",
+    "kind": "verb",
+    "lemma": "estar",
+    "gloss": "to be (a state, a place)",
+    "verb": {
+      "form": "Irregular: estou, está, estamos, estão; imperfect estava; past esteve.",
+      "use": "Estar for states and locations: está cansada, está em casa. Imperfeito estava = was (at that time).",
+      "ex": [
+        ["Eu estava em casa.","I was at home."],
+        ["Estava chovendo.","It was raining."]
+      ]
+    }
+  },
+  "este#this": {
+    "key": "este#this",
+    "kind": "common",
+    "lemma": "este / esta",
+    "gloss": "this",
+    "info": "Este, esta, estes, estas = this, these (near me). Isto = this (thing). In speech Brazilians mostly use esse / essa for 'this' too."
+  },
+  "estender#hold-out": {
+    "key": "estender#hold-out",
+    "kind": "verb",
+    "lemma": "estender",
+    "gloss": "to hold out · to stretch out · to extend",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Estender = to stretch out, hold out (estender a mão = hold out your hand), extend (estender o prazo), hang out (estender a roupa = hang out the washing).",
+      "ex": [
+        ["Estendeu a mão pra mim.","He held out his hand to me."],
+        ["Vou estender a roupa.","I'll hang the washing out."]
+      ]
+    }
+  },
+  "esticar#stretch": {
+    "key": "esticar#stretch",
+    "kind": "verb",
+    "lemma": "esticar",
+    "gloss": "to stretch · to pull tight",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (estiquei).",
+      "use": "Esticar = to stretch, pull taut. Esticado = taut, stretched. Esticar as pernas = to stretch your legs. Slang: 'esticar' = to go on somewhere after a party.",
+      "ex": [
+        ["Estica o lençol.","Pull the sheet tight."],
+        ["Vamos esticar num bar?","Shall we carry on at a bar? (slang)"]
+      ]
+    }
+  },
+  "estilo#style": {
+    "key": "estilo#style",
+    "kind": "word",
+    "lemma": "estilo",
+    "gloss": "style",
+    "info": "The way something is written or done. Ter estilo = to be stylish."
+  },
+  "estima#esteem": {
+    "key": "estima#esteem",
+    "kind": "word",
+    "lemma": "estima",
+    "gloss": "esteem · regard"
+  },
+  "estio#summer": {
+    "key": "estio#summer",
+    "kind": "word",
+    "lemma": "estio",
+    "gloss": "summer (the hot season)",
+    "info": "An old, poetic word for summer. Today: verão.",
+    "note": "Today: 'verão'."
+  },
+  "estipêndio#pay": {
+    "key": "estipêndio#pay",
+    "kind": "word",
+    "lemma": "estipêndio",
+    "gloss": "pay · stipend",
+    "note": "Very formal. Today: 'salário', 'pagamento'."
+  },
+  "estragar#spoil": {
+    "key": "estragar#spoil",
+    "kind": "verb",
+    "lemma": "estragar",
+    "gloss": "to spoil · to ruin · to damage",
+    "verb": {
+      "form": "Regular -ar verb; g → gu before e (estraguei, estrague).",
+      "use": "Estragar = to spoil, ruin, damage. Of food: to go off (o leite estragou). Estragar a surpresa = to ruin the surprise.",
+      "ex": [
+        ["O leite estragou.","The milk has gone off."],
+        ["Não estraga a surpresa!","Don't spoil the surprise!"]
+      ]
+    }
+  },
+  "estranho#stranger": {
+    "key": "estranho#stranger",
+    "kind": "word",
+    "lemma": "estranho",
+    "gloss": "stranger · strange",
+    "info": "As a noun: a stranger. As an adjective: strange, odd (que estranho! = how strange!)."
+  },
+  "estremecer#tremble": {
+    "key": "estremecer#tremble",
+    "kind": "verb",
+    "lemma": "estremecer",
+    "gloss": "to tremble · to shudder · to start",
+    "verb": {
+      "form": "Regular -er verb; c → ç before a / o (estremeço).",
+      "use": "Estremecer = to shake, shudder, jump (with fear or emotion). Also of a relationship, to be shaken: a amizade estremeceu.",
+      "ex": [
+        ["Estremeci quando ouvi meu nome.","I started when I heard my name."],
+        ["A casa estremeceu com o trovão.","The house shook with the thunder."]
+      ]
+    }
+  },
+  "estribilho#refrain": {
+    "key": "estribilho#refrain",
+    "kind": "word",
+    "lemma": "estribilho",
+    "gloss": "refrain · chorus (of a song)",
+    "info": "The repeated part of a song. Today usually refrão."
+  },
+  "estribo#stirrup": {
+    "key": "estribo#stirrup",
+    "kind": "word",
+    "lemma": "estribo",
+    "gloss": "stirrup",
+    "info": "The metal loop for the rider's foot. Also the step of a carriage or old tram."
+  },
+  "estudante#student": {
+    "key": "estudante#student",
+    "kind": "word",
+    "lemma": "estudante",
+    "gloss": "student",
+    "info": "The same for a man or a woman: o / a estudante."
+  },
+  "estudar#study": {
+    "key": "estudar#study",
+    "kind": "verb",
+    "lemma": "estudar",
+    "gloss": "to study",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Estudar = to study. 'Foram estudar a geologia dos campos-santos' is a joke for 'they died': they went off to study the soil of the cemeteries.",
+      "ex": [
+        ["Estudo português todo dia.","I study Portuguese every day."],
+        ["Ele estudou muito para a prova.","He studied hard for the exam."]
+      ]
+    }
+  },
+  "etc#etc": {
+    "key": "etc#etc",
+    "kind": "word",
+    "lemma": "etc.",
+    "gloss": "etc.",
+    "info": "Et cetera; said 'etcétera'."
+  },
+  "eternidade#eternity": {
+    "key": "eternidade#eternity",
+    "kind": "word",
+    "lemma": "eternidade",
+    "gloss": "eternity",
+    "info": "Forever; also, jokingly, a very long time: esperei uma eternidade."
+  },
+  "eterno#eternal": {
+    "key": "eterno#eternal",
+    "kind": "word",
+    "lemma": "eterno",
+    "gloss": "eternal · everlasting",
+    "info": "Eternal; in speech, endless, always the same: um eterno vestido escuro = the same dark dress, forever."
+  },
+  "eu#i": {
+    "key": "eu#i",
+    "kind": "common",
+    "lemma": "eu",
+    "gloss": "I"
+  },
+  "europa#europe": {
+    "key": "europa#europe",
+    "kind": "name",
+    "lemma": "Europa",
+    "gloss": "Europe"
+  },
+  "evangelho#gospel": {
+    "key": "evangelho#gospel",
+    "kind": "word",
+    "lemma": "evangelho",
+    "gloss": "Gospel",
+    "info": "One of the four books of Jesus's life, read at mass. Evangélico = evangelical."
+  },
+  "evidente#obvious": {
+    "key": "evidente#obvious",
+    "kind": "word",
+    "lemma": "evidente",
+    "gloss": "obvious · evident"
+  },
+  "evidentemente#evidently": {
+    "key": "evidentemente#evidently",
+    "kind": "word",
+    "lemma": "evidentemente",
+    "gloss": "evidently · obviously",
+    "info": "Obviously, of course."
+  },
+  "evitar#avoid": {
+    "key": "evitar#avoid",
+    "kind": "verb",
+    "lemma": "evitar",
+    "gloss": "to avoid · to prevent",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To avoid, prevent: evitar problemas. Evito sair à noite = I avoid going out at night.",
+      "ex": [
+        ["Evite o centro na hora do rush.","Avoid the centre at rush hour."],
+        ["Isso teria evitado o acidente.","That would have prevented the accident."]
+      ]
+    }
+  },
+  "evocação#evocation": {
+    "key": "evocação#evocation",
+    "kind": "word",
+    "lemma": "evocação",
+    "gloss": "evocation · calling up (the past)",
+    "info": "From evocar, to call up a memory or a spirit."
+  },
+  "exaltado#hot-headed": {
+    "key": "exaltado#hot-headed",
+    "kind": "word",
+    "lemma": "exaltado",
+    "gloss": "hot-headed · fiery · worked up",
+    "info": "Fiery, passionate, easily worked up. Ficar exaltado = to get heated."
+  },
+  "examinar#examine": {
+    "key": "examinar#examine",
+    "kind": "verb",
+    "lemma": "examinar",
+    "gloss": "to examine · to look into",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Examinar = to examine, look into carefully. Exame = exam, medical test.",
+      "ex": [
+        ["O médico examinou o paciente.","The doctor examined the patient."],
+        ["Examinei tudo com cuidado.","I looked into everything carefully."]
+      ]
+    }
+  },
+  "exato#exact": {
+    "key": "exato#exact",
+    "kind": "word",
+    "lemma": "exato",
+    "gloss": "exact · precise",
+    "info": "Exact, precise: a hora exata = the exact time. Exato! = exactly! The 'c' of the old spelling 'exacto' is gone in Brazil."
+  },
+  "exato#true": {
+    "key": "exato#true",
+    "kind": "word",
+    "lemma": "exato",
+    "gloss": "true · exact",
+    "info": "'É exato que…' = it's true that… Today 'exato' mostly means 'exact', and 'Exato!' = Exactly!",
+    "note": "Today: 'é verdade que…'."
+  },
+  "exaurir#exhaust": {
+    "key": "exaurir#exhaust",
+    "kind": "verb",
+    "lemma": "exaurir",
+    "gloss": "to exhaust · to wear out",
+    "verb": {
+      "form": "Regular -ir verb, but some forms are missing (no eu form in the present).",
+      "use": "Exaurir = to drain, exhaust. Formal; in speech 'esgotar' or 'cansar': estou esgotado (I'm worn out).",
+      "ex": [
+        ["O calor exauriu os soldados.","The heat exhausted the soldiers."],
+        ["Estou esgotada.","I'm worn out (everyday)."]
+      ]
+    }
+  },
+  "excelente#excellent": {
+    "key": "excelente#excellent",
+    "kind": "word",
+    "lemma": "excelente",
+    "gloss": "excellent",
+    "info": "Excellent; the same for masculine and feminine."
+  },
+  "exclamar#exclaim": {
+    "key": "exclamar#exclaim",
+    "kind": "verb",
+    "lemma": "exclamar",
+    "gloss": "to exclaim",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Exclamar = to cry out, exclaim. Ponto de exclamação = exclamation mark.",
+      "ex": [
+        ["Que lindo!, exclamou ela.","'How lovely!' she exclaimed."],
+        ["Ele exclamou de surpresa.","He cried out in surprise."]
+      ]
+    }
+  },
+  "exclusivamente#exclusively": {
+    "key": "exclusivamente#exclusively",
+    "kind": "word",
+    "lemma": "exclusivamente",
+    "gloss": "exclusively · only",
+    "info": "From exclusivo + -mente."
+  },
+  "exclusivismo#exclusiveness": {
+    "key": "exclusivismo#exclusiveness",
+    "kind": "word",
+    "lemma": "exclusivismo",
+    "gloss": "exclusiveness · single-mindedness",
+    "info": "Shutting everything else out. Com exclusivismo = to the exclusion of everything else."
+  },
+  "excrescência#excrescence": {
+    "key": "excrescência#excrescence",
+    "kind": "word",
+    "lemma": "excrescência",
+    "gloss": "excrescence · superfluous addition",
+    "info": "Something growing out where it doesn't belong; an unnecessary addition."
+  },
+  "executar#perform": {
+    "key": "executar#perform",
+    "kind": "verb",
+    "lemma": "executar",
+    "gloss": "to perform · to carry out",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To perform (music), carry out (a task, a plan), run (a program); also to execute (a person).",
+      "ex": [
+        ["A orquestra executou a sinfonia.","The orchestra performed the symphony."],
+        ["Ele executou o plano à risca.","He carried out the plan to the letter."]
+      ]
+    }
+  },
+  "exigir#require": {
+    "key": "exigir#require",
+    "kind": "verb",
+    "lemma": "exigir",
+    "gloss": "to require · to demand",
+    "verb": {
+      "form": "Regular -ir verb; g → j before a / o (exijo, exija).",
+      "use": "Exigir = to demand, require: o trabalho exige atenção (the job demands attention). Exigente = demanding.",
+      "ex": [
+        ["Esse trabalho exige paciência.","This job requires patience."],
+        ["Ele exigiu uma explicação.","He demanded an explanation."]
+      ]
+    }
+  },
+  "existência#existence": {
+    "key": "existência#existence",
+    "kind": "word",
+    "lemma": "existência",
+    "gloss": "existence · life",
+    "info": "Existence, a person's life."
+  },
+  "êxito#success": {
+    "key": "êxito#success",
+    "kind": "word",
+    "lemma": "êxito",
+    "gloss": "success · hit",
+    "info": "Success; a hit. Not 'exit' (that is saída). Portugal spells it the same."
+  },
+  "exortar#urge": {
+    "key": "exortar#urge",
+    "kind": "verb",
+    "lemma": "exortar",
+    "gloss": "to urge · to exhort",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Exortar = to urge, exhort. Formal; in speech 'pedir', 'insistir'.",
+      "ex": [
+        ["O padre exortou os fiéis.","The priest exhorted the faithful."],
+        ["Ela insistiu para eu ficar.","She urged me to stay (everyday)."]
+      ]
+    }
+  },
+  "experimentar#try": {
+    "key": "experimentar#try",
+    "kind": "verb",
+    "lemma": "experimentar",
+    "gloss": "to try · to try out · to taste",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Experimentar = to try out, test: experimentar uma roupa (try on clothes), experimentar a comida (taste the food). Also to experience: experimentar uma emoção. For 'to attempt', speech says 'tentar'.",
+      "ex": [
+        ["Posso experimentar essa calça?","Can I try on these trousers?"],
+        ["Experimenta o molho!","Taste the sauce!"]
+      ]
+    }
+  },
+  "explicar#explain": {
+    "key": "explicar#explain",
+    "kind": "verb",
+    "lemma": "explicar",
+    "gloss": "to explain",
+    "verb": {
+      "form": "Regular -ar verb. c → qu before e (expliquei, explique), to keep the hard 'k' sound.",
+      "use": "Explicar is regular, but c becomes qu before e so the sound stays 'k': expliquei, explique.",
+      "ex": [
+        ["Já te expliquei isso.","I've already explained that to you."],
+        ["Me explica de novo?","Can you explain it to me again? (spoken)"]
+      ]
+    }
+  },
+  "explosão#outburst": {
+    "key": "explosão#outburst",
+    "kind": "word",
+    "lemma": "explosão",
+    "gloss": "outburst · explosion",
+    "info": "An explosion; of feelings, an outburst. Plural explosões."
+  },
+  "expor#set-out": {
+    "key": "expor#set-out",
+    "kind": "verb",
+    "lemma": "expor",
+    "gloss": "to set out · to lay before · to explain",
+    "verb": {
+      "form": "Irregular, built on pôr: exponho, expõe; pretérito expus, expôs; imperfeito expunha.",
+      "use": "To lay out (facts, an argument) for someone; to exhibit (art); to expose (to risk): expor a ideia, expor quadros.",
+      "ex": [
+        ["Ela expôs o problema ao chefe.","She laid out the problem for her boss."],
+        ["Ele vai expor os quadros no museu.","He is going to exhibit his paintings at the museum."]
+      ]
+    }
+  },
+  "expressão#expression": {
+    "key": "expressão#expression",
+    "kind": "word",
+    "lemma": "expressão",
+    "gloss": "expression",
+    "info": "A look on the face, or a phrase: uma expressão popular (a popular saying)."
+  },
+  "expulsar#expel": {
+    "key": "expulsar#expel",
+    "kind": "verb",
+    "lemma": "expulsar",
+    "gloss": "to expel · to throw out",
+    "verb": {
+      "form": "Regular -ar verb with two past participles: expulsado (with ter) and expulso (with ser, estar).",
+      "use": "To throw someone out of a school, a game, a country: foi expulso do jogo (he was sent off).",
+      "ex": [
+        ["O jogador foi expulso.","The player was sent off."],
+        ["A escola tinha expulsado o aluno.","The school had expelled the student."]
+      ]
+    }
+  },
+  "exterior#outer": {
+    "key": "exterior#outer",
+    "kind": "word",
+    "lemma": "exterior",
+    "gloss": "outer"
+  },
+  "externo#external": {
+    "key": "externo#external",
+    "kind": "word",
+    "lemma": "externo",
+    "gloss": "external · outward"
+  },
+  "extinto#defunct": {
+    "key": "extinto#defunct",
+    "kind": "word",
+    "lemma": "extinto",
+    "gloss": "defunct · no longer existing · extinct",
+    "info": "Something that no longer exists: o extinto Aljube = the Aljube, which is gone now. Also extinct (animals) and put out (a fire)."
+  },
+  "extraordinário#extraordinary": {
+    "key": "extraordinário#extraordinary",
+    "kind": "word",
+    "lemma": "extraordinário",
+    "gloss": "extraordinary",
+    "info": "Out of the ordinary. Plural extraordinários."
   }
 }

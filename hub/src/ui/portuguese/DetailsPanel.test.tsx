@@ -83,6 +83,21 @@ describe("<DetailsPanel> word", () => {
     expect(repo.unsaveCard).toHaveBeenCalledWith("vocab", "agora#now");
   });
 
+  it("a card saved under a phase 1 key (põem#put) shows as saved on the põem token, and unsaving removes that card", async () => {
+    const token = chapter.paragraphs[0].tokens.find((t) => t[0] === "põem")!;
+    expect(token[1]).toBe("pôr#put");
+    const vocab = { id: cardId("vocab", "põem#put"), kind: "vocab", ref: "põem#put", chapter: 2, para: 0, savedAt: 1 } as PtCardRow;
+    const conj = { id: cardId("conjugation", "põem#put"), kind: "conjugation", ref: "põem#put", chapter: 2, para: 0, savedAt: 1 } as PtCardRow;
+    setup(pick({ key: token[1]! }), { cards: [vocab, conj] });
+    expect(await screen.findByRole("button", { name: "Saved ✓" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Flagged ✓" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Saved ✓" }));
+    await waitFor(() => expect(repo.unsaveCard).toHaveBeenCalledWith("vocab", "põem#put"));
+    fireEvent.click(screen.getByRole("button", { name: "Flagged ✓" }));
+    await waitFor(() => expect(repo.unsaveCard).toHaveBeenCalledWith("conjugation", "põem#put"));
+    expect(repo.saveCard).not.toHaveBeenCalled();
+  });
+
   it("a removed card is not saved; phrases say Turns of phrase", async () => {
     const row = { id: cardId("phrase", "a-pena-na-mão#phrase"), kind: "phrase", ref: "a-pena-na-mão#phrase", chapter: 2, para: 0, savedAt: 1, removed: true } as PtCardRow;
     setup(pick({ key: "a-pena-na-mão#phrase", phrase: true, text: "a pena na mão", why: undefined }), { cards: [row] });
@@ -136,6 +151,22 @@ describe("<DetailsPanel> word", () => {
   it("an entry that fails to load shows the calm message", async () => {
     setup(pick({ key: "nope#nothing", text: "nope", why: undefined }));
     expect(await screen.findByText("We couldn't load this word.")).toBeTruthy();
+  });
+});
+
+describe("<DetailsPanel> a word inside a turn of phrase", () => {
+  it("links to the phrase, and the link opens the phrase", async () => {
+    const onPick = vi.fn();
+    const p = pick({ key: "dom#dom", text: "Dom", why: undefined, inPhrase: { key: "dom-casmurro#phrase", text: "Dom Casmurro" } });
+    render(<DetailsPanel pick={p} chapter={chapter} unlockedUpTo={2} cards={[]} onClear={() => {}} onPick={onPick} />);
+    fireEvent.click(await screen.findByRole("button", { name: /Part of the phrase “Dom Casmurro”/ }));
+    expect(onPick).toHaveBeenCalledWith({ key: "dom-casmurro#phrase", phrase: true, text: "Dom Casmurro", para: 0 });
+  });
+
+  it("shows no phrase link for a word that is not in a phrase", async () => {
+    setup(pick());
+    await screen.findByText("How it's used");
+    expect(screen.queryByRole("button", { name: /Part of the phrase/ })).toBeNull();
   });
 });
 

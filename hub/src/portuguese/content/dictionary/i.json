@@ -1,17 +1,600 @@
 {
-  "imprimi-lo#to-print-it": {
-    "key": "imprimi-lo#to-print-it",
+  "idade#age": {
+    "key": "idade#age",
+    "kind": "word",
+    "lemma": "idade",
+    "gloss": "age"
+  },
+  "ideia#idea": {
+    "key": "ideia#idea",
+    "kind": "word",
+    "lemma": "ideia",
+    "gloss": "idea",
+    "info": "Written 'idéia' in the book (1899 spelling).",
+    "note": "Spelled 'ideia' since 2009."
+  },
+  "idoso#old": {
+    "key": "idoso#old",
+    "kind": "word",
+    "lemma": "idoso",
+    "gloss": "old · elderly",
+    "info": "Elderly; the polite word for old people today: os idosos (the elderly), fila para idosos. Here used playfully of a piece of music."
+  },
+  "igreja#church": {
+    "key": "igreja#church",
+    "kind": "word",
+    "lemma": "igreja",
+    "gloss": "church"
+  },
+  "igual#the-same": {
+    "key": "igual#the-same",
+    "kind": "word",
+    "lemma": "igual",
+    "gloss": "the same · equal"
+  },
+  "ilusão#illusion": {
+    "key": "ilusão#illusion",
+    "kind": "word",
+    "lemma": "ilusão",
+    "gloss": "illusion"
+  },
+  "imagem#image": {
+    "key": "imagem#image",
+    "kind": "word",
+    "lemma": "imagem",
+    "gloss": "image · picture · (religious) statue",
+    "info": "Plural imagens. In a Catholic home, uma imagem de santo is a picture or small statue of a saint."
+  },
+  "imaginação#fancy": {
+    "key": "imaginação#fancy",
+    "kind": "word",
+    "lemma": "imaginação",
+    "gloss": "imagination · fancy",
+    "info": "São imaginações = they're just fancies, things you've imagined."
+  },
+  "imenso#immense": {
+    "key": "imenso#immense",
+    "kind": "word",
+    "lemma": "imenso",
+    "gloss": "immense · huge",
+    "info": "Enormous. Imensamente = immensely."
+  },
+  "imitar#imitate": {
+    "key": "imitar#imitate",
     "kind": "verb",
-    "lemma": "imprimir + o",
-    "gloss": "to print it",
-    "note": "Today: 'colocar isso no papel' or 'publicar'. The -lo form survives in formal writing.",
+    "lemma": "imitar",
+    "gloss": "to imitate · to copy",
     "verb": {
-      "form": "imprimir + o → imprimi-lo: the final r drops and 'o' becomes 'lo'.",
-      "use": "Imprimir = to print. With o/a, the -r drops: imprimir + o → imprimi-lo.",
-      "ex": [["Preciso imprimir o boleto.","I need to print the payment slip."]]
+      "form": "Regular -ar verb.",
+      "use": "To imitate someone or something; to do an impression of.",
+      "ex": [
+        ["Ele imita a voz do professor.","He does an impression of the teacher's voice."],
+        ["As crianças imitam os pais.","Children copy their parents."]
+      ]
     }
   },
-  "indicações#instructions": {"key":"indicações#instructions","kind":"word","lemma":"indicação","gloss":"instructions · directions"},
-  "igual#the-same": {"key":"igual#the-same","kind":"word","lemma":"igual","gloss":"the same · equal"},
-  "interior#inner": {"key":"interior#inner","kind":"word","lemma":"interior","gloss":"inner · indoor"}
+  "imobilizar#hold-stiff": {
+    "key": "imobilizar#hold-stiff",
+    "kind": "verb",
+    "lemma": "imobilizar",
+    "gloss": "to hold still · to immobilize",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Imobilizar = to make something unable to move: imobilizar o braço (put the arm in a sling / splint).",
+      "ex": [
+        ["O médico imobilizou o braço dele.","The doctor immobilized his arm."],
+        ["A gravata imobilizava o pescoço.","The tie held his neck stiff."]
+      ]
+    }
+  },
+  "imoral#immoral": {
+    "key": "imoral#immoral",
+    "kind": "word",
+    "lemma": "imoral",
+    "gloss": "immoral",
+    "info": "Plural imorais."
+  },
+  "imparcial#impartial": {
+    "key": "imparcial#impartial",
+    "kind": "word",
+    "lemma": "imparcial",
+    "gloss": "impartial · (os imparciais) neutral people",
+    "info": "Fair, neutral; plural imparciais, here as a noun: the impartial."
+  },
+  "impedir#prevent": {
+    "key": "impedir#prevent",
+    "kind": "verb",
+    "lemma": "impedir",
+    "gloss": "to prevent · to stop",
+    "verb": {
+      "form": "Irregular in the eu form: impeço, impede; subjunctive impeça.",
+      "use": "Impedir alguém de + infinitive (or impedir que + subjunctive) = to stop someone doing. Quem lhe impede que vá? = who's stopping you from going?",
+      "ex": [
+        ["A chuva me impediu de sair.","The rain stopped me from going out."],
+        ["Nada impede que você vá.","Nothing's stopping you from going."]
+      ]
+    }
+  },
+  "imperfeição#imperfection": {
+    "key": "imperfeição#imperfection",
+    "kind": "word",
+    "lemma": "imperfeição",
+    "gloss": "imperfection · flaw",
+    "info": "A flaw, a fault. Plural imperfeições."
+  },
+  "império#empire": {
+    "key": "império#empire",
+    "kind": "word",
+    "lemma": "Império",
+    "gloss": "the Empire (of Brazil) · empire",
+    "info": "Brazil was an empire from 1822 to 1889, ruled by Pedro I and Pedro II."
+  },
+  "importar#matter": {
+    "key": "importar#matter",
+    "kind": "verb",
+    "lemma": "importar",
+    "gloss": "to matter · to import",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Importar = to matter: não importa (it doesn't matter), o que importa é… (what matters is…). Importar-se com = to care about: não me importo (I don't mind). Also to import goods.",
+      "ex": [
+        ["Não importa o preço.","The price doesn't matter."],
+        ["Você se importa se eu abrir a janela?","Do you mind if I open the window?"]
+      ]
+    }
+  },
+  "impressão#impression": {
+    "key": "impressão#impression",
+    "kind": "word",
+    "lemma": "impressão",
+    "gloss": "impression · effect",
+    "info": "The effect something makes on someone. Tenho a impressão de que… = I have a feeling that… Also printing."
+  },
+  "imprimir#print": {
+    "key": "imprimir#print",
+    "kind": "verb",
+    "lemma": "imprimir",
+    "gloss": "to print · to put in print",
+    "note": "For 'put into print' Brazilians today say 'publicar' or 'colocar no papel'. The -lo ending after an infinitive (imprimi-lo) survives in formal writing.",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Imprimir = to print. With the pronoun o / a, the final -r drops: imprimir + o → imprimi-lo.",
+      "ex": [
+        ["Preciso imprimir o boleto.","I need to print the payment slip."],
+        ["Você pode imprimir isso pra mim?","Can you print this for me?"]
+      ]
+    }
+  },
+  "impropério#insult": {
+    "key": "impropério#insult",
+    "kind": "word",
+    "lemma": "impropério",
+    "gloss": "insult · term of abuse",
+    "info": "An insulting word, abuse. Usually plural: dizer impropérios. Speech: xingamento, palavrão (swear word)."
+  },
+  "impróprio#unbecoming": {
+    "key": "impróprio#unbecoming",
+    "kind": "word",
+    "lemma": "impróprio",
+    "gloss": "unbecoming · unfit · improper",
+    "info": "Not suited to, unworthy of: impróprio de = unbecoming to. Impróprio para menores = unsuitable for children; impróprio para banho = not safe for swimming (beach signs)."
+  },
+  "impulso#heave": {
+    "key": "impulso#heave",
+    "kind": "word",
+    "lemma": "impulso",
+    "gloss": "heave · push · impulse",
+    "info": "A push or thrust: dar um impulso = to give a push, to heave yourself up. Also an impulse: comprei por impulso (I bought it on impulse)."
+  },
+  "incitar#urge": {
+    "key": "incitar#urge",
+    "kind": "verb",
+    "lemma": "incitar",
+    "gloss": "to urge · to spur on",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Incitar alguém a + infinitive = to urge someone to do. Formal; in speech 'animar' or 'incentivar'.",
+      "ex": [
+        ["Ele me incitou a escrever.","He urged me to write."],
+        ["Ela me incentivou a estudar.","She encouraged me to study (everyday)."]
+      ]
+    }
+  },
+  "indicação#instruction": {
+    "key": "indicação#instruction",
+    "kind": "word",
+    "lemma": "indicação",
+    "gloss": "instruction · direction"
+  },
+  "indicar#prescribe": {
+    "key": "indicar#prescribe",
+    "kind": "verb",
+    "lemma": "indicar",
+    "gloss": "to prescribe · to recommend · to point out",
+    "verb": {
+      "form": "Regular -ar verb; c → qu before e (indiquei).",
+      "use": "Indicar = to point out, recommend: me indica um restaurante? (can you recommend a restaurant?). Of a medicine: to prescribe, to be indicated for. Remédios indicados nos livros = remedies the books prescribe.",
+      "ex": [
+        ["Me indica um bom médico?","Can you recommend a good doctor?"],
+        ["O remédio é indicado para febre.","The medicine is for fever."]
+      ]
+    }
+  },
+  "índole#nature": {
+    "key": "índole#nature",
+    "kind": "word",
+    "lemma": "índole",
+    "gloss": "nature · character",
+    "info": "Your natural character: uma pessoa de boa índole = a good-natured person."
+  },
+  "infância#childhood": {
+    "key": "infância#childhood",
+    "kind": "word",
+    "lemma": "infância",
+    "gloss": "childhood",
+    "info": "Amigo de infância = childhood friend."
+  },
+  "infeliz#unfortunate": {
+    "key": "infeliz#unfortunate",
+    "kind": "word",
+    "lemma": "infeliz",
+    "gloss": "unfortunate · unhappy · poor (soul)",
+    "info": "Unhappy, unlucky. As a noun: an unfortunate person, a poor soul. In speech it can be an insult: aquele infeliz! (that wretch!). Plural infelizes."
+  },
+  "inferior#inferior": {
+    "key": "inferior#inferior",
+    "kind": "word",
+    "lemma": "inferior",
+    "gloss": "inferior · lower",
+    "info": "Inferior a = inferior to. Also 'lower': o andar inferior = the floor below."
+  },
+  "inferno#hell": {
+    "key": "inferno#hell",
+    "kind": "word",
+    "lemma": "inferno",
+    "gloss": "hell",
+    "info": "Hell. Vai pro inferno! = go to hell! Que inferno! = what a nightmare!"
+  },
+  "infinito#endless": {
+    "key": "infinito#endless",
+    "kind": "word",
+    "lemma": "infinito",
+    "gloss": "endless · infinite",
+    "info": "Without end. As a noun: o infinito = infinity, the infinite."
+  },
+  "inglês#english": {
+    "key": "inglês#english",
+    "kind": "word",
+    "lemma": "inglês",
+    "gloss": "English",
+    "info": "English; feminine inglesa. Para inglês ver = for show (just to impress)."
+  },
+  "inicial#starting": {
+    "key": "inicial#starting",
+    "kind": "word",
+    "lemma": "inicial",
+    "gloss": "starting · initial · first",
+    "info": "First, at the beginning: o ponto inicial = the starting point. As a noun: an initial (letter); a página inicial = a home page."
+  },
+  "iniquidade#iniquity": {
+    "key": "iniquidade#iniquity",
+    "kind": "word",
+    "lemma": "iniquidade (1899: iniqüidade)",
+    "gloss": "iniquity · great injustice",
+    "info": "Great wickedness or injustice; formal. 1899 spelling iniqüidade, with the ü that marked a spoken u; dropped in 2009."
+  },
+  "injúria#insult": {
+    "key": "injúria#insult",
+    "kind": "word",
+    "lemma": "injúria",
+    "gloss": "insult · offence · abuse",
+    "info": "Careful: not 'injury'. Injúria = an insult, offensive words; in law, an insult to someone's honour. An injury is 'ferimento' or 'lesão'."
+  },
+  "injustiça#injustice": {
+    "key": "injustiça#injustice",
+    "kind": "word",
+    "lemma": "injustiça",
+    "gloss": "injustice",
+    "info": "Que injustiça! = how unfair!"
+  },
+  "inquieto#restless": {
+    "key": "inquieto#restless",
+    "kind": "word",
+    "lemma": "inquieto",
+    "gloss": "restless · uneasy"
+  },
+  "inquirir#question": {
+    "key": "inquirir#question",
+    "kind": "verb",
+    "lemma": "inquirir",
+    "gloss": "to question · to quiz · to inquire",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Inquirir = to question someone closely, interrogate (formal; also in law, of witnesses). Inquérito = an official inquiry. Speech: perguntar, interrogar.",
+      "ex": [
+        ["O juiz inquiriu as testemunhas.","The judge questioned the witnesses."],
+        ["Ela me encheu de perguntas.","She bombarded me with questions. (speech)"]
+      ]
+    }
+  },
+  "insistir#insist": {
+    "key": "insistir#insist",
+    "kind": "verb",
+    "lemma": "insistir",
+    "gloss": "to insist",
+    "verb": {
+      "form": "Regular -ir verb.",
+      "use": "Insistir = to insist; insistir em + noun or infinitive = to keep on (doing): insiste em chegar tarde. Não insista! = don't push it!",
+      "ex": [
+        ["Ele insistiu em pagar.","He insisted on paying."],
+        ["Se insistir, eu vou.","If you insist, I'll go."]
+      ]
+    }
+  },
+  "instantâneo#instant": {
+    "key": "instantâneo#instant",
+    "kind": "word",
+    "lemma": "instantâneo",
+    "gloss": "instant · instantaneous",
+    "info": "Fotografia instantânea = a snapshot. Café instantâneo = instant coffee."
+  },
+  "instante#moment": {
+    "key": "instante#moment",
+    "kind": "word",
+    "lemma": "instante",
+    "gloss": "moment · instant",
+    "info": "Um instante! = Just a moment!"
+  },
+  "inteiramente#entirely": {
+    "key": "inteiramente#entirely",
+    "kind": "word",
+    "lemma": "inteiramente",
+    "gloss": "entirely · altogether"
+  },
+  "inteiro#whole": {
+    "key": "inteiro#whole",
+    "kind": "word",
+    "lemma": "inteiro",
+    "gloss": "whole · entire",
+    "info": "A casa inteira = the whole house. Por inteiro = completely."
+  },
+  "intenção#intention": {
+    "key": "intenção#intention",
+    "kind": "word",
+    "lemma": "intenção",
+    "gloss": "intention",
+    "info": "Plural intenções. Com boa intenção = with good intentions. Sem intenção = unintentionally."
+  },
+  "intenso#intense": {
+    "key": "intenso#intense",
+    "kind": "word",
+    "lemma": "intenso",
+    "gloss": "intense · strong",
+    "info": "Strong, powerful. In speech 'intenso' also describes a passionate person: ela é muito intensa."
+  },
+  "interessante#interesting": {
+    "key": "interessante#interesting",
+    "kind": "word",
+    "lemma": "interessante",
+    "gloss": "interesting · curious",
+    "info": "Interesting. Before or after a noun: um fenômeno interessante = a curious phenomenon."
+  },
+  "interessar#take-interest": {
+    "key": "interessar#take-interest",
+    "kind": "verb",
+    "lemma": "interessar",
+    "gloss": "(interessar-se por) to take an interest in · to interest",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Interessar-se por = to take an interest in: ela se interessa por música. Without se, the thing that interests you is the subject: isso me interessa (that interests me). Não interessa = it doesn't matter, none of your business.",
+      "ex": [
+        ["Ele se interessa por política.","He's interested in politics."],
+        ["Isso não me interessa.","That doesn't interest me."]
+      ]
+    }
+  },
+  "interesse#interest": {
+    "key": "interesse#interest",
+    "kind": "word",
+    "lemma": "interesse",
+    "gloss": "interest · motive",
+    "info": "Interest, curiosity, or a personal motive, a gain: que interesse ele tem? = what's in it for him? Interesseiro = self-seeking."
+  },
+  "interinidade#acting-post": {
+    "key": "interinidade#acting-post",
+    "kind": "word",
+    "lemma": "interinidade",
+    "gloss": "acting post · temporary tenure",
+    "info": "The state of holding a post as a stand-in, for a time. From interino (acting, temporary). A formal word."
+  },
+  "interino#acting": {
+    "key": "interino#acting",
+    "kind": "word",
+    "lemma": "interino",
+    "gloss": "acting · temporary",
+    "info": "Holding a post for a time, as a stand-in: presidente interino = acting president. Interina is the feminine."
+  },
+  "interior#inner": {
+    "key": "interior#inner",
+    "kind": "word",
+    "lemma": "interior",
+    "gloss": "inner · indoor"
+  },
+  "interior#inside": {
+    "key": "interior#inside",
+    "kind": "word",
+    "lemma": "interior",
+    "gloss": "inside · the back (of a house) · the interior",
+    "info": "O interior da casa = the inner part of the house, away from the street. O interior also means the countryside, inland Brazil."
+  },
+  "interno#inside": {
+    "key": "interno#inside",
+    "kind": "word",
+    "lemma": "interno",
+    "gloss": "internal · (o interno) the inside",
+    "info": "'O interno' = what is inside, the inner part."
+  },
+  "interromper#interrupt": {
+    "key": "interromper#interrupt",
+    "kind": "verb",
+    "lemma": "interromper",
+    "gloss": "to interrupt · to break off",
+    "verb": {
+      "form": "Regular -er verb.",
+      "use": "Interromper = to interrupt, to stop something halfway. Desculpa interromper = sorry to interrupt.",
+      "ex": [
+        ["Desculpa interromper.","Sorry to interrupt."],
+        ["Ele interrompeu a leitura.","He broke off his reading."]
+      ]
+    }
+  },
+  "intervalo#interval": {
+    "key": "intervalo#interval",
+    "kind": "word",
+    "lemma": "intervalo",
+    "gloss": "interval · break",
+    "info": "A gap in time; the interval at a show; the break at school or work."
+  },
+  "intimar#order": {
+    "key": "intimar#order",
+    "kind": "verb",
+    "lemma": "intimar",
+    "gloss": "to order · to summon",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "Intimar = to order formally; in law, to summon (to court): foi intimado a depor (he was summoned to testify). In Brazilian slang, 'intimar' someone = to put pressure on them, to call them out.",
+      "ex": [
+        ["Ele foi intimado pela justiça.","He was summoned by the court."],
+        ["Ela me intimou a voltar cedo.","She ordered me to come back early."]
+      ]
+    }
+  },
+  "intimidade#closeness": {
+    "key": "intimidade#closeness",
+    "kind": "word",
+    "lemma": "intimidade",
+    "gloss": "closeness · intimacy · familiarity",
+    "info": "A close, familiar relationship. Ter intimidade com alguém = to be close to someone. Na intimidade = in private."
+  },
+  "inútil#useless": {
+    "key": "inútil#useless",
+    "kind": "word",
+    "lemma": "inútil",
+    "gloss": "useless",
+    "info": "Useless, pointless; plural inúteis. Por inúteis = as useless."
+  },
+  "inventar#invent": {
+    "key": "inventar#invent",
+    "kind": "verb",
+    "lemma": "inventar",
+    "gloss": "to invent · to make up",
+    "verb": {
+      "form": "Regular -ar verb.",
+      "use": "To invent; also to make up (a story, an excuse): não inventa! = don't make things up / don't get any ideas!",
+      "ex": [
+        ["Quem inventou o avião?","Who invented the aeroplane?"],
+        ["Ele inventou uma desculpa.","He made up an excuse."]
+      ]
+    }
+  },
+  "ir-embora#phrase": {
+    "key": "ir-embora#phrase",
+    "kind": "phrase",
+    "lemma": "ir(-se) embora",
+    "gloss": "to go away · to leave",
+    "info": "To go away, leave: vou embora = I'm off. In 1899 with se: vá-se embora; Brazil today drops the se: vai embora!, vou embora."
+  },
+  "ir-ter-com#phrase": {
+    "key": "ir-ter-com#phrase",
+    "kind": "phrase",
+    "lemma": "ir ter com",
+    "gloss": "to go to (someone) · to go and join",
+    "info": "Foi ter com ela = went over to her.",
+    "note": "Today: 'foi até ela' or 'foi falar com ela'. Still used in Portugal."
+  },
+  "ir#go": {
+    "key": "ir#go",
+    "kind": "verb",
+    "lemma": "ir",
+    "gloss": "to go · (here) to move",
+    "verb": {
+      "form": "Irregular: vou, vai, vamos, vão; past fui, foi, fomos, foram (the same as ser).",
+      "use": "Ir and ser share the whole pretérito: fui, foi, fomos, foram, and future subjunctive (for, formos). Look at what follows: a place (para, a) means ir; a description means ser.",
+      "ex": [
+        ["Fomos à praia.","We went to the beach (ir)."],
+        ["Fomos felizes ali.","We were happy there (ser)."],
+        ["Quando formos ao Rio…","When we go to Rio… (future subjunctive)"]
+      ]
+    }
+  },
+  "ir#going-to": {
+    "key": "ir#going-to",
+    "kind": "verb",
+    "lemma": "ir + infinitive",
+    "gloss": "to be going to · (ia) was about to",
+    "verb": {
+      "form": "Irregular: vou, vais (tu), vai, vamos, vão; imperfeito ia, ia, íamos, iam. The second verb stays in the infinitive.",
+      "use": "Ir + infinitive = the everyday future: vou jantar = I'm going to have dinner, I'll have dinner. In the imperfeito, ia + infinitive = was going to, was about to: ia entrar = I was about to go in. Much more common in speech than the one-word future (jantarei).",
+      "ex": [
+        ["Vou jantar com você domingo.","I'll have dinner with you on Sunday."],
+        ["Você vai entender.","You'll understand."],
+        ["Eu ia te ligar agora!","I was just about to call you!"]
+      ]
+    }
+  },
+  "irmão#brother": {
+    "key": "irmão#brother",
+    "kind": "word",
+    "lemma": "irmão / irmã",
+    "gloss": "brother · sister",
+    "info": "Irmão = brother, irmã = sister, irmãos = brothers and sisters, siblings."
+  },
+  "ironia#irony": {
+    "key": "ironia#irony",
+    "kind": "word",
+    "lemma": "ironia",
+    "gloss": "irony"
+  },
+  "irritado#angry": {
+    "key": "irritado#angry",
+    "kind": "word",
+    "lemma": "irritado",
+    "gloss": "angry · irritated · cross",
+    "info": "Annoyed, angry. From irritar. Ficar irritado com = to get annoyed with. Also of skin: irritated, sore."
+  },
+  "israelita#israelite": {
+    "key": "israelita#israelite",
+    "kind": "word",
+    "lemma": "israelita",
+    "gloss": "Israelite · Hebrew · Jewish",
+    "info": "Of the ancient people of Israel, the people of the Old Testament. For the modern state, Brazilians say israelense."
+  },
+  "isso#that": {
+    "key": "isso#that",
+    "kind": "common",
+    "lemma": "isso",
+    "gloss": "that (thing)",
+    "info": "Isso = that (near you, or just mentioned). Por isso = so, that's why. Isso! = That's it!"
+  },
+  "isto#this": {
+    "key": "isto#this",
+    "kind": "common",
+    "lemma": "isto",
+    "gloss": "this (thing)",
+    "info": "Isto = this, a thing near me or what I'm about to say. Speech today mostly uses 'isso' for both 'this' and 'that'."
+  },
+  "itaguaí#itaguai": {
+    "key": "itaguaí#itaguai",
+    "kind": "name",
+    "lemma": "Itaguaí",
+    "gloss": "Itaguaí",
+    "info": "A town in Rio de Janeiro state, west of the city, then an area of large estates."
+  },
+  "italiano#italian": {
+    "key": "italiano#italian",
+    "kind": "word",
+    "lemma": "italiano",
+    "gloss": "Italian",
+    "info": "Italian (person, language). Many Italians emigrated to Brazil, especially to São Paulo."
+  }
 }
