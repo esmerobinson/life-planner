@@ -1316,6 +1316,13 @@
     "gloss": "by means of · through",
     "info": "Meio = means, way. Por meio de = by means of: paguei por meio de transferência (I paid by bank transfer)."
   },
+  "por-utilidade-astronômica#phrase": {
+    "key": "por-utilidade-astronômica#phrase",
+    "kind": "phrase",
+    "lemma": "por utilidade astronômica",
+    "gloss": "for astronomical purposes",
+    "info": "A joke on 'desapropriação por utilidade pública' (compulsory purchase for public use), the legal wording used to pull down buildings in Rio: here the 'theatre' (the Earth) is pulled down for astronomy."
+  },
   "por#for": {
     "key": "por#for",
     "kind": "common",
