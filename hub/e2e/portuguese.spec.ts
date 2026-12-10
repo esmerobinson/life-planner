@@ -89,6 +89,38 @@ for (const width of [1280, 390]) {
       await expect(page.getByRole("checkbox", { name: "Done: Portuguese" }).first()).toBeChecked();
     });
 
+    test("only the chapter text scrolls: the strip, steps and title stay; the place is kept on reload", async ({ page }) => {
+      await page.goto("/portuguese");
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      const scroller = page.locator(".pt-scroll");
+      await expect(page.locator(".pt-body.is-fit")).toBeVisible();
+      // the text box is taller inside than it shows: it scrolls on its own
+      expect(await scroller.evaluate((el) => el.scrollHeight > el.clientHeight + 50)).toBe(true);
+
+      await scroller.hover();
+      await page.mouse.wheel(0, 2500);
+      await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(500);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      const inView = async (sel: string) => {
+        const box = await page.locator(sel).first().boundingBox();
+        return !!box && box.y >= 0 && box.y + box.height <= (page.viewportSize()?.height ?? 0);
+      };
+      expect(await inView(".pt-strip")).toBe(true);
+      expect(await inView(".pt-steps")).toBe(true);
+      expect(await inView(".pt-title")).toBe(true);
+      await expect(page.locator(".pt-progress")).not.toContainText("Paragraph 1 of");
+      await noSideways(page);
+      await shoot(page, `portuguese-scrolled-${width}`);
+
+      const where = (await page.locator(".pt-progress").textContent())!.match(/Paragraph \d+ of \d+/)![0];
+      await page.reload();
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      await expect(page.locator(".pt-progress")).toContainText(where);
+      // and it stays there (the saved place is not overwritten by paragraph 1 once things settle)
+      await page.waitForTimeout(2000);
+      await expect(page.locator(".pt-progress")).toContainText(where);
+    });
+
     test("a fresh start opens chapter 1; phrases keep their spaces and a word links to its phrase", async ({ page }) => {
       await page.goto("/portuguese");
       await expect(page.getByText("Chapter 1 of")).toBeVisible();

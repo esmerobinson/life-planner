@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useSearchParams } from "react-router-dom";
 import { finishChapter } from "../../data/portugueseRepo";
 import { BOOK, loadEntry, type Chapter, type EntryKind } from "../../portuguese/content";
@@ -61,6 +61,41 @@ function useNarrow(el: HTMLElement | null, min: number): boolean {
   return narrow;
 }
 
+/** The shortest the reading row gets; on a shorter window the page scrolls as before. */
+export const FIT_MIN = 320;
+
+/**
+ * Esme, 2026-12-09: "only the chapter text scrolls so we dont lose the rest of the features".
+ * The height left for the reading row: from its top to the bottom of the window, less the app
+ * content's own bottom padding (the room it keeps for the floating + button). Null where
+ * ResizeObserver is missing (jsdom), so the page just flows.
+ */
+function useFitHeight(el: HTMLElement | null): number | null {
+  const [fit, setFit] = useState<number | null>(null);
+  useEffect(() => {
+    if (!el || typeof ResizeObserver === "undefined") {
+      setFit(null);
+      return;
+    }
+    const measure = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const content = el.closest(".app-content");
+      const pad = content ? parseFloat(getComputedStyle(content).paddingBottom) || 0 : 0;
+      setFit(Math.max(FIT_MIN, Math.floor(window.innerHeight - top - pad)));
+    };
+    measure();
+    // what sits above the row (strip, folder tabs, steps) can change height as it wraps
+    const ro = new ResizeObserver(measure);
+    if (el.parentElement) ro.observe(el.parentElement);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [el]);
+  return fit;
+}
+
 /**
  * The Portuguese page (spec section 4, layout B of Sample.dc.html): the folder column, then the
  * streak strip, the steps row, the reader and the details panel. On the phone the folder is a
@@ -71,6 +106,7 @@ export function PortuguesePage() {
   const phone = usePhone();
   const [bodyEl, setBodyEl] = useState<HTMLDivElement | null>(null);
   const narrow = useNarrow(bodyEl, BODY_MIN_SIDE_BY_SIDE);
+  const fit = useFitHeight(bodyEl);
   /** The details live in the sheet on the phone, and wherever they can't sit beside the reader. */
   const inSheet = phone || narrow;
   const { pt, chapter, loading, error, n, goTo, habits } = usePortuguese();
@@ -147,7 +183,11 @@ export function PortuguesePage() {
     );
   } else if (chapter) {
     body = (
-      <div className="pt-body" ref={setBodyEl}>
+      <div
+        className={fit ? "pt-body is-fit" : "pt-body"}
+        ref={setBodyEl}
+        style={fit ? ({ "--pt-fit": `${fit}px` } as CSSProperties) : undefined}
+      >
         <div className="pt-reading" ref={readerRoot}>
           <Reader
             key={chapter.n}
