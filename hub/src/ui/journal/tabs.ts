@@ -7,6 +7,9 @@ export const JOURNAL_TABS = [
   // Weekly review v2 (Esme, 17 Nov 2026: "its own tab"): submitted as a Mental health exercise, so
   // next to it (PROVISIONAL place, for Design). Weekly, so no daily tick or streak of its own.
   { id: "weekly-review", path: "/journal/weekly-review", title: "Weekly review" },
+  // Monthly review (Esme, 3 Nov 2026: "2B month letter" plus reflections saved in the journal).
+  // Next to the weekly review (PROVISIONAL place, for Design). Monthly, so no daily tick or streak.
+  { id: "monthly-review", path: "/journal/monthly-review", title: "Monthly review" },
   // Therapy homework (Esme, 1 Dec 2026): its own tab, next to the weekly review (PROVISIONAL place,
   // for Design). Weekly, so no daily tick or streak of its own: a done item ticks the Mental health
   // exercise's.
@@ -26,9 +29,9 @@ export type JournalTabId = (typeof JOURNAL_TABS)[number]["id"];
  * The tabs that tick themselves and show a streak (Read back, Notes to myself and the weekly
  * review never do: a done review ticks the Mental health exercise's).
  */
-export type TickingTabId = Exclude<JournalTabId, "read-back" | "notes" | "weekly-review" | "therapy" | "triggers">;
+export type TickingTabId = Exclude<JournalTabId, "read-back" | "notes" | "weekly-review" | "monthly-review" | "therapy" | "triggers">;
 export const ticks = (id: JournalTabId): id is TickingTabId =>
-  id !== "read-back" && id !== "notes" && id !== "weekly-review" && id !== "therapy" && id !== "triggers";
+  id !== "read-back" && id !== "notes" && id !== "weekly-review" && id !== "monthly-review" && id !== "therapy" && id !== "triggers";
 
 export const tabPath = (id: JournalTabId): string => JOURNAL_TABS.find((t) => t.id === id)!.path;
 
@@ -43,14 +46,15 @@ export const TAB_FOR_HASH: Record<string, JournalTabId> = {
  * A Journal part Read back shows (every tab but Read back itself, and her highlights). Weekly
  * reviews (both kinds) read back inside the Mental health exercise part, as before.
  */
-export type ReadBackPart = Exclude<JournalTabId, "read-back" | "weekly-review" | "therapy" | "triggers"> | "highlights";
+export type ReadBackPart = Exclude<JournalTabId, "read-back" | "weekly-review" | "monthly-review" | "therapy" | "triggers"> | "highlights";
 
 /**
  * Read back's parts (2026-11-05, option B): every tab with something to read back, in the
  * tabs' order, then Highlights. Each opens at `/journal/read-back?part=<id>`; with no part, the tiles.
  */
 export const READ_BACK_PARTS = [
-  ...(JOURNAL_TABS.filter((t) => t.id !== "read-back" && t.id !== "weekly-review" && t.id !== "therapy" && t.id !== "triggers") as { id: ReadBackPart; title: string }[]),
+  // The monthly review's reflections read back in its own tab (Past reflections).
+  ...(JOURNAL_TABS.filter((t) => t.id !== "read-back" && t.id !== "weekly-review" && t.id !== "monthly-review" && t.id !== "therapy" && t.id !== "triggers") as { id: ReadBackPart; title: string }[]),
   // Highlights (2026-11-06): a fifth part after the tabs' four; its tile's place is Esme's pick 3·4 A (2026-11-17).
   { id: "highlights", title: "Highlights" },
 ] as { id: ReadBackPart; title: string }[];

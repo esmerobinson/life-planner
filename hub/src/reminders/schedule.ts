@@ -31,6 +31,11 @@ export const MONTHLY_WHENS: readonly MonthlyWhen[] = ["first", "last-sunday"];
 export interface ReminderSettings {
   morning: { on: boolean; time: string };
   checkin: { on: boolean; time: string };
+  /**
+   * Today's Mental health exercise (the workbook card) not done yet by this time (Esme's brief,
+   * 2 Dec 2026: the Due Worker can't read the sealed journal, so this device checks). Default 6pm.
+   */
+  exercise: { on: boolean; time: string };
   /** To-dos on their "Do it on" day and deadlines; `dayBefore`: deadlines also the day before. */
   todos: { on: boolean; time: string; dayBefore: boolean };
   /** A project session planned for that day. */
@@ -45,6 +50,7 @@ export type ReminderKind = keyof ReminderSettings;
 export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
   morning: { on: true, time: "08:30" },
   checkin: { on: true, time: "20:00" },
+  exercise: { on: true, time: "18:00" },
   todos: { on: true, time: "09:00", dayBefore: true },
   session: { on: true, time: "10:00" },
   weekly: { on: true, day: "sun", time: "16:00" },
@@ -74,7 +80,15 @@ export interface ScheduleInput {
   morningDone: ReadonlySet<ISODate> | null;
   /** App-days checked in; null when this device can't tell (journal locked). */
   checkinDone: ReadonlySet<ISODate> | null;
-  /** Reviews already done: weeks by their Monday, months as "YYYY-MM". Not built yet; absent = none. */
+  /**
+   * App-days with Mental health work done (a card done, or a weekly review done: the Journal's green
+   * row); null or absent when this device can't tell (journal locked): then it reminds.
+   */
+  exerciseDone?: ReadonlySet<ISODate> | null;
+  /**
+   * Reviews already done: weeks by their Monday; months as "YYYY-MM" (the month letters opened on
+   * this device, review/seen.ts). Absent = none.
+   */
   reviewsDone?: { weeks: ReadonlySet<ISODate>; months: ReadonlySet<string> };
   /** The furthest it looks, in app-days, today included (default MAX_DAYS). */
   days?: number;
@@ -89,8 +103,12 @@ export const MAX_SCHEDULED = 60;
 /** How far ahead it looks at most (app-days), however few reminders are on. */
 export const MAX_DAYS = 92;
 
-/** Where the reviews open. The reviews are being built separately: Home until then. */
+/** Where the weekly review reminder opens (Home, as before). */
 export const REVIEW_PATH = "/";
+/** Where the monthly review reminder opens: the Journal's Monthly review tab (last month's letter). */
+export const MONTHLY_REVIEW_PATH = "/journal/monthly-review";
+/** Where the workbook card reminder opens. */
+export const EXERCISE_PATH = "/journal/exercise";
 
 /** "03:00": a reminder time before it belongs to the end of its app-day (after midnight). */
 export const DAY_CHANGE_TIME = `${String(DAY_ENDS_AT_HOUR).padStart(2, "0")}:00`;
@@ -118,6 +136,7 @@ export function normalizeReminderSettings(raw: unknown): ReminderSettings {
   return {
     morning: { on: on("morning"), time: time("morning") },
     checkin: { on: on("checkin"), time: time("checkin") },
+    exercise: { on: on("exercise"), time: time("exercise") },
     todos: {
       on: on("todos"),
       time: time("todos"),
@@ -188,6 +207,11 @@ export function remindersOn(input: Omit<ScheduleInput, "now" | "days">, day: ISO
   if (s.checkin.on && !input.checkinDone?.has(day)) {
     out.push({ id: `checkin:${day}`, at: at(s.checkin.time), title: "Daily check-in", body: "A few questions to close the day.", path: "/journal/check-in" });
   }
+  // The workbook card: only "done or not" is known here, never what she wrote. Gone once it's done.
+  // A neutral banner (fix round 2): nothing on her screen says what it is about.
+  if (s.exercise.on && !input.exerciseDone?.has(day)) {
+    out.push({ id: `exercise:${day}`, at: at(s.exercise.time), title: "Esmeworld", body: "Your card is waiting.", path: EXERCISE_PATH });
+  }
 
   if (s.todos.on) {
     const tomorrow = addDays(day, 1);
@@ -232,14 +256,16 @@ export function remindersOn(input: Omit<ScheduleInput, "now" | "days">, day: ISO
 
   if (s.monthly.on) {
     const isDay = s.monthly.when === "first" ? day.endsWith("-01") : day === lastSundayOf(day);
-    const month = s.monthly.when === "first" ? previousMonth(day) : day.slice(0, 7);
+    // The letter it opens is always the month before the reminder's day (the Monthly review tab opens
+    // last month's), so the name, the "done" check and the tap all mean that month (fix round 2, M1).
+    const month = previousMonth(day);
     if (isDay && !input.reviewsDone?.months.has(month)) {
       out.push({
         id: `monthly:${day}`,
         at: at(s.monthly.time),
         title: `${MONTHS[Number(month.slice(5, 7)) - 1]} review`,
         body: "Your month is ready to look back on.",
-        path: REVIEW_PATH,
+        path: MONTHLY_REVIEW_PATH,
       });
     }
   }

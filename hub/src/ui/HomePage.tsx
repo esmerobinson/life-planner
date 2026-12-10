@@ -20,9 +20,10 @@ import { useHomeTab, type HomeTab } from "./homeTab";
 import { HOME_WORDS, HomeTabList, panelId, tabId } from "./HomeTabs";
 import { WeekView } from "./WeekView";
 import { AppointmentsSection } from "./AppointmentsSection";
+import { MonthLetterNotice } from "./MonthLetterNotice";
 
 /**
- * What Today's list starts with on Home: her Appointments/meetings (Meetings Phase 1; placement
+ * What Today's list starts with on Home: last month's letter early in a month (monthly review), her Appointments/meetings (Meetings Phase 1; placement
  * provisional, for Esme and Design), then the three Journal rows.
  */
 /**
@@ -35,6 +36,8 @@ const todayTail = <LogTriggerLink className="home-trigger-log" />;
 function TodayLead({ today }: { today: ISODate }) {
   return (
     <>
+      {/* Monthly review: last month's letter, the first days of a month (placement provisional, for Design). */}
+      <MonthLetterNotice today={today} />
       <AppointmentsSection today={today} />
       <JournalRows today={today} />
     </>

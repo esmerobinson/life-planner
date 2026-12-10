@@ -1,0 +1,85 @@
+/* PLACEHOLDER look for the monthly review and its Home notice (nothing here is designed): magenta,
+   the system font, no easing. Its pieces follow mockup 2B's layout only as far as "a sentence with
+   a small chart beside it (below it on the phone)"; sizes, colours and spacing are NOT choices.
+   The Design session decides the real look; nothing here may be taken as one. */
+.month-placeholder,
+.month-placeholder * {
+  font-family: system-ui, sans-serif;
+  transition: none !important;
+  animation: none !important;
+}
+.month-placeholder {
+  border: 2px dashed magenta;
+  padding: 8px;
+  margin: 16px 0;
+}
+.month-placeholder h2,
+.month-placeholder h3 {
+  color: magenta;
+}
+.month-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.month-para {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 12px;
+  align-items: start;
+}
+.month-para p {
+  margin: 0;
+}
+.month-para.no-chart {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .month-para {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.month-chart {
+  border: 1px dashed magenta;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.month-chart .bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.month-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+.month-cal span {
+  border: 1px solid magenta;
+  text-align: center;
+  font-size: 10px;
+}
+.month-cal span.on {
+  background: magenta;
+  color: white;
+}
+.month-cal span.blank {
+  border: none;
+}
+.month-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.month-notice {
+  border: 2px dashed magenta;
+  padding: 8px;
+  margin: 0 0 16px;
+  font-family: system-ui, sans-serif;
+}
+.month-notice strong {
+  color: magenta;
+}

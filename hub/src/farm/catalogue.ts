@@ -76,10 +76,11 @@ export type Source =
 /** Journal-derived: only counted while the journal key is confirmed on this device. */
 export const JOURNAL_SOURCES: ReadonlySet<Source> = new Set<Source>([
   "morning-pages", "checkins", "exercise-days", "chapters", "workbook:dbt", "workbook:bpd", "short-pages", "checkin-after-gap",
+  "monthly-reviews",
 ]);
 
 /** Sources whose part of the app isn't built yet: their stickers are defined but not earnable. */
-export const NOT_BUILT: ReadonlySet<Source> = new Set<Source>(["weekly-reviews", "monthly-reviews"]);
+export const NOT_BUILT: ReadonlySet<Source> = new Set<Source>(["weekly-reviews"]);
 
 export interface Rule { source: Source; at: number }
 

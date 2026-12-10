@@ -61,7 +61,7 @@ test.describe("Reminders", () => {
     await page.goto("/");
     await page.locator(".sidebar-footer").getByRole("link", { name: "Reminders" }).click();
     await expect(page.getByRole("heading", { name: "Reminders", exact: true })).toBeVisible();
-    await expect(page.locator(".rem-row")).toHaveCount(6);
+    await expect(page.locator(".rem-row")).toHaveCount(7);
     await expect(page.getByText(/pop up from the Esmeworld Mac app/)).toBeVisible();
 
     await page.getByRole("button", { name: "Monthly review: Off" }).click();
@@ -123,7 +123,7 @@ test.describe("Reminders", () => {
   test("on the phone: the same list, and a note that phone reminders come with the iPhone app", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/reminders");
-    await expect(page.locator(".rem-row")).toHaveCount(6);
+    await expect(page.locator(".rem-row")).toHaveCount(7);
     await expect(page.getByText(/Reminders on the phone come with the iPhone app/)).toBeVisible();
     // The time moves under the name.
     const row = page.locator(".rem-row").first();
@@ -132,3 +132,23 @@ test.describe("Reminders", () => {
     expect(time!.y).toBeGreaterThan(name!.y);
   });
 });
+
+// The workbook card reminder (2 Dec 2026): on at 6pm by default, its time and On / Off kept on
+// this device. WRITTEN, NOT RUN in the build environment (no browser there).
+for (const width of [390, 1280]) {
+  test(`the workbook card reminder: on at 6pm, can be moved and turned off (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/reminders");
+    await expect(page.getByText("“Esmeworld: Your card is waiting.”")).toBeVisible();
+    await expect(page.getByLabel("Workbook card time")).toHaveValue("18:00");
+    await page.getByLabel("Workbook card time").fill("19:30");
+    await page.getByRole("button", { name: "Workbook card: On" }).click();
+    await expect(page.getByRole("button", { name: "Workbook card: Off" })).toBeVisible();
+    await page.waitForTimeout(500);
+    await page.reload();
+    await expect(page.getByLabel("Workbook card time")).toHaveValue("19:30");
+    await expect(page.getByRole("button", { name: "Workbook card: Off" })).toBeVisible();
+    const m = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, w: window.innerWidth }));
+    expect(m.s).toBeLessThanOrEqual(m.w);
+  });
+}

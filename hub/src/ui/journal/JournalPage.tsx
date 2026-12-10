@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { db } from "../../data/db";
 import { isKeychainError, unlockJournal, unlockJournalWithSecret, type UnlockResult } from "../../journal/keyStore";
@@ -34,6 +34,10 @@ import { DailyLog } from "./RoutineForms";
 import { WeeklyReviewTab } from "./WeeklyReviewTab";
 import { TherapyHomeworkTab } from "./TherapyHomeworkTab";
 import { LogTriggerLink, TriggersTab } from "./TriggersTab";
+
+// The monthly review (its letter, the Rio sticker pop-in and the reflections box) loads only when
+// its tab opens: the sticker art and the letter's reads stay out of the main bundle.
+const MonthlyReviewTab = lazy(() => import("./MonthlyReviewTab").then((m) => ({ default: m.MonthlyReviewTab })));
 import { RoutineDayLine } from "../together/RoutineDayLine";
 import { TOGETHER_WORDS } from "../together/wording";
 
@@ -74,7 +78,7 @@ const isTab = (t: string | undefined): t is JournalTabId => JOURNAL_TABS.some((x
 
 /**
  * The Journal (journal brief; Journal v2): big tabs, in her order: Mental health exercise ·
- * Weekly review (v2, its own tab) · Morning pages · Daily check-in · Read back · Notes to myself,
+ * Weekly review (v2, its own tab) · Monthly review · Morning pages · Daily check-in · Read back · Notes to myself,
  * each at its own address (`/journal`
  * opens the exercise); stacked when they don't fit in a row. Once the journal is open, "Hard
  * moment" (top right, every tab) opens her notes to herself at once. Each of the first three shows a small read-only tick when that part is done
@@ -191,6 +195,11 @@ export function JournalPage({ today, controller = syncController }: { today: ISO
           {tab === "exercise" && <PrivateDayTick jk={open.jk} date={today} part="exercise" />}
           {tab === "weekly-review" && <WeeklyReviewTab jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "therapy" && <TherapyHomeworkTab jk={open.jk} today={today} deviceId={open.deviceId} />}
+          {tab === "monthly-review" && (
+            <Suspense fallback={<p className="journal-muted" role="status">{LOADING_LINE}</p>}>
+              <MonthlyReviewTab jk={open.jk} today={today} deviceId={open.deviceId} />
+            </Suspense>
+          )}
           {tab === "morning" && <MorningPages jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "check-in" && <DailyCheckIn jk={open.jk} today={today} deviceId={open.deviceId} />}
           {tab === "check-in" && (

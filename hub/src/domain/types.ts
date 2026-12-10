@@ -454,6 +454,9 @@ export interface FileRow {
  *                                          (journal/therapy.ts), filed under the session's day
  * - "trigger"  `trigger:<filed day>:<tid>_<deviceId>_<vid>` one version of one trigger entry
  *                                          (journal/triggers.ts, data/triggerRepo.ts)
+ * - "month-reflection" `month-reflection:<YYYY-MM-01>:<deviceId>_<vid>` one version of a month's
+ *                                          reflections (monthly review; journal/monthReflection.ts),
+ *                                          filed under the month's first day. Never sent to Together.
  *
  * An app version that doesn't know a kind refuses the row (validJournal), so sync keeps it in
  * quarantine until an update can read it: never stored, never fatal.
@@ -462,6 +465,8 @@ export const JOURNAL_KINDS = [
   "page", "photo", "draft", "answer", "set", "settings", "verifier", "morning", "checkin", "cards", "exercise", "stars",
   "exercise-entry", "note", "note-read", "keywrap", "share", "learned",
   "highlight", "day-log", "week-review", "weekly-review", "therapy",
+  // A month's reflections (monthly review; journal/monthReflection.ts).
+  "month-reflection",
   // The Claude inbox's private key (inbox/keys.ts): `inbox-key:<16 hex kid>`.
   "inbox-key",
   // Triggers (journal/triggers.ts): one version of one entry.

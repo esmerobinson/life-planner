@@ -21,6 +21,8 @@ function rows(lastMonth: string): { kind: ReminderKind; name: string; sample: st
   return [
     { kind: "morning", name: "Morning pages", sample: "Morning pages: Three pages, before anything else." },
     { kind: "checkin", name: "Daily check-in", sample: "Daily check-in: A few questions to close the day." },
+    // The workbook card (2 Dec 2026): PROVISIONAL wording and place, for Esme.
+    { kind: "exercise", name: "Workbook card", sample: "Esmeworld: Your card is waiting." },
     { kind: "todos", name: "To-dos and deadlines", sample: "3 to-dos today: Finish the draft, Book the dentist and 1 more" },
     { kind: "session", name: "Project session today", sample: "Your project: Session 3 of 4 is planned for today." },
     { kind: "weekly", name: "Weekly review", sample: "Weekly review: Your week is ready to look back on." },

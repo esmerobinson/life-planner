@@ -50,7 +50,7 @@ describe("locked", () => {
     expect(await screen.findByRole("heading", { name: "Unlock journal" })).toBeInTheDocument();
     const tabs = screen.getByRole("navigation", { name: "Journal parts" });
     expect(within(tabs).getAllByRole("link").map((l) => l.textContent)).toEqual([
-      "Mental health exercise", "Weekly review", "Therapy homework", "Morning pages", "Daily check-in", "Read back", "Notes to myself", "Triggers",
+      "Mental health exercise", "Weekly review", "Monthly review", "Therapy homework", "Morning pages", "Daily check-in", "Read back", "Notes to myself", "Triggers",
     ]);
     expect(within(tabs).queryByRole("checkbox")).toBeNull();
     expect(tabs.querySelectorAll(".tick-auto.is-done")).toHaveLength(0);

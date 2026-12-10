@@ -117,7 +117,7 @@ describe("sending to the Mac", () => {
     expect(msg.reminders.length).toBeGreaterThan(0);
     for (const r of msg.reminders) expect(Object.keys(r).sort()).toEqual(["at", "body", "id", "path", "title"]);
     expect(msg.today).toBe(WED);
-    expect(msg.keepToday).toEqual([`morning:${WED}`, `checkin:${WED}`]);
+    expect(msg.keepToday).toEqual([`morning:${WED}`, `exercise:${WED}`, `checkin:${WED}`]);
   });
 
   it("an unchanged schedule isn't sent again; a forced one is", async () => {

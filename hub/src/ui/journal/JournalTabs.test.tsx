@@ -28,7 +28,7 @@ it("on the phone the tabs stack (full-width rows), every tab listed, Triggers la
   const tabs = await nav();
   expect(tabs).toHaveClass("journal-tabs", "is-stacked");
   expect(within(tabs).getAllByRole("link").map((l) => l.querySelector(".journal-tab-label")?.textContent)).toEqual([
-    "Mental health exercise", "Weekly review", "Therapy homework", "Morning pages", "Daily check-in", "Read back", "Notes to myself", "Triggers",
+    "Mental health exercise", "Weekly review", "Monthly review", "Therapy homework", "Morning pages", "Daily check-in", "Read back", "Notes to myself", "Triggers",
   ]);
 });
 
