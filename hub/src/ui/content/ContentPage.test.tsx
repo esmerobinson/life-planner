@@ -25,7 +25,7 @@ describe("the Content area's tabs", () => {
   it("opens on Board & to-dos; Reel Lab and Posting schedule are tabs; the tab goes in the URL and is remembered", async () => {
     renderApp("/area/content", TODAY);
     const tabs = await screen.findByRole("tablist", { name: "Content" });
-    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice"]);
+    expect(within(tabs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Board & to-dos", "Reel Lab", "Posting schedule", "Creator advice", "Style"]);
     expect(within(tabs).getByRole("tab", { name: "Board & to-dos" })).toHaveAttribute("aria-selected", "true");
     await user().click(within(tabs).getByRole("tab", { name: "Posting schedule" }));
     expect(currentUrl).toContain("tab=schedule");

@@ -8,7 +8,7 @@ import type { ISODate } from "../../domain/types";
  */
 export const CONTENT_WORDS = {
   // The tabs on the Content area page (her three, then the area's usual page)
-  tabs: { board: "Board & to-dos", reellab: "Reel Lab", schedule: "Posting schedule", advice: "Creator advice" },
+  tabs: { board: "Board & to-dos", reellab: "Reel Lab", schedule: "Posting schedule", advice: "Creator advice", style: "Style" },
   /** Under the Board on the first tab: the Content area page (her content to-dos, ideas, habits, goals). */
   todosHeading: "Content to-dos",
   tabList: "Content",
@@ -186,6 +186,37 @@ export const CONTENT_WORDS = {
   updated: (when: string) => `Updated ${when}.`,
   dont: "Don't: ",
   eg: (example: string) => ` e.g. ${example}`,
+  // Style: her style board and moodboard (10 Dec 2026)
+  styleBoard: "Style board",
+  noStyle: "No style board yet. Run /reel-lab, then Import from Reel Lab.",
+  why: "Why",
+  palette: "Palette",
+  /** A swatch whose colour in the file isn't a #hex colour: its name only. */
+  noColour: "(no colour)",
+  type: "Type",
+  fontsNotLoaded: "Font names only: Esmeworld doesn't load fonts from the web, so these show in the app's own font.",
+  motifs: "Motifs",
+  materials: "Materials",
+  light: "Light",
+  whereItGoes: "Where it goes",
+  where: "Where",
+  how: "How",
+  creators: "Creators",
+  creator: "Creator",
+  takeCol: "Take",
+  leaveCol: "Leave",
+  donts: "Don'ts",
+  next: "Next",
+  moodboard: "Moodboard",
+  moodPins: "Mood pins",
+  allPins: "All pins",
+  noPins: "No pins on the moodboard yet.",
+  pinCount: (mood: number, all: number) => `${mood} mood ${mood === 1 ? "pin" : "pins"} · ${all} ${all === 1 ? "pin" : "pins"} in all`,
+  /** A pin's link (its picture has no words of its own). */
+  openPin: (n: number, board?: string) => `Open pin ${n} on Pinterest${board ? ` (${board})` : ""}`,
+  pinPicture: (n: number, board?: string) => `Pin ${n}${board ? ` (${board})` : ""}`,
+  noMoodboard: (root: string | null) =>
+    `No moodboard pictures found${root ? ` in ${root}` : ""}. Run /reel-lab in Claude Code (it copies your pins), or choose the video-library folder.`,
   // The Coach (it stays on claude.ai)
   coach: "Open the Coach",
   coachWhy: "The Coach lives on the claude.ai Reel Lab page, because it runs on your Claude plan.",
