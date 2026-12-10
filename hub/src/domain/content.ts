@@ -221,6 +221,12 @@ export interface ReelLabSnapshot {
   library?: LibraryReel[];
   /** Creator advice: the playbook as the exporter wrote it (read with care: any shape). */
   playbook?: Record<string, unknown>;
+  /**
+   * Her style board (10 Dec 2026): strategy/style.json as the exporter wrote it, minus its
+   * evidence_pins (read with care: any shape; ui/content/style/style.ts). Not checked by
+   * validContent, like any field a later version adds: the Worker takes it as one (no Worker change).
+   */
+  style?: Record<string, unknown>;
   updatedAt?: number;
 }
 
@@ -588,6 +594,8 @@ export const MAX_PLANNER_POSTS = 300;
  * 1,000,000 bytes: review M2). Leaves room for the request's own fields.
  */
 export const MAX_REELLAB_BYTES = 900_000;
+/** The most the style board may weigh as JSON (hers is about 6 KB): bigger is left out of the import. */
+export const MAX_STYLE_BYTES = 64_000;
 const PLANNER_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** A Planner post's card id: from the post's own, so it is never made twice, on any device. */
@@ -713,9 +721,10 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
     series: series.length ? series : undefined,
     library: library.length ? library : undefined,
     playbook: isObj(raw.playbook) ? raw.playbook : undefined,
+    style: isObj(raw.style) && new TextEncoder().encode(JSON.stringify(raw.style)).length <= MAX_STYLE_BYTES ? raw.style : undefined,
   });
   // Too big for one sync row (the Worker refuses rows over 1 MB): the library is cut from its end
-  // (the oldest saves) until it fits; the briefs, picks, playbook and posts always come in whole.
+  // (the oldest saves) until it fits; the briefs, picks, playbook, style and posts always come in whole.
   const bytes = (row: ReelLabSnapshot) => new TextEncoder().encode(JSON.stringify(JSON.stringify(row))).length;
   let libraryCut = 0;
   if (bytes(snapshot) > MAX_REELLAB_BYTES && snapshot.library) {

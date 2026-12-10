@@ -133,6 +133,8 @@ export const VALID_CONTENT: [string, Record<string, unknown>][] = [
   ["an unstarred reel (kept, on: false)", star({ on: false })],
   ["a Reel Lab snapshot without library, playbook or series (an older export)", r({ library: undefined, playbook: undefined, series: undefined })],
   ["2000 library reels", r({ library: Array.from({ length: 2000 }, (_, i) => ({ code: `L${i}` })) })],
+  // The style board (10 Dec 2026) is a field the Worker takes as a later one: no Worker change.
+  ["a Reel Lab snapshot with a style board", r({ style: { name: "Pretend look", palette: [{ name: "Pretend red", hex: "#aa0000" }] } })],
   ["a library reel from the guidance collection", lib({ collection: "guidance" })],
   ["100 briefs and 200 picks", r({ briefs: Array.from({ length: 100 }, (_, i) => ({ id: `I-${i}`, title: "t", status: "idea" })), picks: Array.from({ length: 200 }, (_, i) => ({ code: `P${i}` })) })],
 ];

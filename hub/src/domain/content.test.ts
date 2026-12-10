@@ -1,6 +1,6 @@
 import { GOOD_CARD, INVALID_CONTENT, VALID_CONTENT } from "../../../sync/shared/contentRows";
 import {
-  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, cardFromReel, cardsInSeries, defaultPostTime, MAX_REELLAB_BYTES, NO_SERIES, plannerCardId,
+  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, cardFromReel, cardsInSeries, defaultPostTime, MAX_REELLAB_BYTES, MAX_STYLE_BYTES, NO_SERIES, plannerCardId,
   lateCards, monthReview, POST_DAYS, postedLog, readReelLabExport, scheduleWeeks, seriesGroups, seriesOptions, shiftMonth, starId,
   stageOfBrief, stagePatch, undatedScheduled, unplannedCards, validContent, type ContentCard,
 } from "./content";
@@ -352,6 +352,32 @@ describe("Reel Lab, folded into the Content area (3 Dec 2026): library, playbook
     expect(r.libraryCut).toBe(2000 - r.snapshot.library!.length);
     expect(new TextEncoder().encode(JSON.stringify(JSON.stringify(r.snapshot))).length).toBeLessThanOrEqual(MAX_REELLAB_BYTES);
     expect(validContent(r.snapshot)).toBe(true);
+  });
+
+  it("the style board (10 Dec 2026) comes in whole, as the exporter wrote it, and syncs in the row", () => {
+    const style = { name: "Pretend look", palette: [{ name: "Pretend red", hex: "#aa0000" }], dont: ["pretend"] };
+    const r = readReelLabExport({ ...base, style }, today);
+    expect(r.ok && r.snapshot.style).toEqual(style);
+    expect(r.ok && validContent(r.snapshot)).toBe(true);
+  });
+
+  it("a style that isn't an object, or one over its cap, is left out (the rest still imports)", () => {
+    for (const style of ["no", ["no"], null]) {
+      const r = readReelLabExport({ ...base, style }, today);
+      expect(r.ok && r.snapshot.style).toBeUndefined();
+    }
+    const huge = readReelLabExport({ ...base, style: { why: "w".repeat(MAX_STYLE_BYTES) } }, today);
+    expect(huge.ok).toBe(true);
+    expect(huge.ok && huge.snapshot.style).toBeUndefined();
+  });
+
+  it("with a style, a library too big for one row is still cut to fit, and the style kept", () => {
+    const library = Array.from({ length: 2000 }, (_, i) => ({ code: `L${i}`, premise: "p".repeat(600), take: "t".repeat(300), hook: "h".repeat(300), account: "a".repeat(80) }));
+    const r = readReelLabExport({ ...base, library, style: { name: "Pretend look", why: "w".repeat(5000) } }, today);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.snapshot.style?.name).toBe("Pretend look");
+    expect(new TextEncoder().encode(JSON.stringify(JSON.stringify(r.snapshot))).length).toBeLessThanOrEqual(MAX_REELLAB_BYTES);
   });
 
   it("a star's row id comes from the reel's code (one row per reel, on any device)", () => {
