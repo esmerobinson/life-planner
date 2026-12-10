@@ -49,7 +49,7 @@ function Palette({ palette }: { palette: Board["palette"] }) {
 }
 
 /**
- * Her fonts, each with a sample. The three of "Modern relics" (Esme chose the look for Content,
+ * Her fonts, each with a sample. The three of her look (Esme chose the look for Content,
  * 10 Dec 2026) come with the app as local files (OFL; never fetched from another site); any other
  * font is named and shows in the app's own.
  */

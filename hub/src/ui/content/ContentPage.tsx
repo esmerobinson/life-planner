@@ -120,7 +120,7 @@ function AdviceTab() {
  * this device. Everything from before is here, regrouped: the Board with her content to-dos (Make ›
  * Planner), the Posting schedule, the Reel library and its import (Study › Reel library), Creator
  * advice and Style. The Board, Schedule, Projects and Results all show the SAME cards.
- * The look ("Modern relics") is scoped to `.cs` (content.css): nothing leaks into other areas.
+ * The look is scoped to `.cs` (content.css): nothing leaks into other areas.
  */
 export function ContentPage({ today }: { today: ISODate }) {
   const [params, setParams] = useSearchParams();

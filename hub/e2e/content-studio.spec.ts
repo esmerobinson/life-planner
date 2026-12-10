@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
    reordered, ticked, deleted on a second tap, a shot from the bank, all surviving a reload);
    results on a card and the Results view; Creators on the Mac (a fake bridge serving made-up
    catalogues and a sprite) and off it; Visual inspo with a picture of her own added (this device
-   only); the Coach's links; the Modern relics look scoped to Content (the bundled fonts in use, the
+   only); the Coach's links; the board's look scoped to Content (the bundled fonts in use, the
    rest of the app untouched); nothing scrolls sideways; every button at least 44px tall. The clock
    is fixed at 10:00 on Thursday 10 December 2026. All data is made up. SHOTS_DIR saves screenshots. */
 

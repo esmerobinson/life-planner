@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// The Content area's "Modern relics" look (10 Dec 2026): its fonts are bundled, never fetched, and
+// The Content area's look (the claude.ai board's) (10 Dec 2026): its fonts are bundled, never fetched, and
 // every rule is scoped to Content (.cs, .content-peek) so nothing leaks into other areas.
 const here = resolve(__dirname);
 const css = readFileSync(resolve(here, "contentStudio.css"), "utf8");
