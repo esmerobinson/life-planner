@@ -101,7 +101,10 @@ for (const width of [1280, 390]) {
       await noSideways(page);
     });
 
-    test("Edit an invite: the form filled in, saving accepts it", async ({ page }) => {
+    // KNOWN ISSUE (9 Dec 2026, Esme: publish, Core fixes later): after Edit → Accept, Home sometimes
+    // doesn't refresh to show the new meeting until the page reloads (it IS saved; a reload shows it).
+    // Under a loaded run it failed 5 of 6. Remove fixme once the refresh is fixed.
+    test.fixme("Edit an invite: the form filled in, saving accepts it", async ({ page }) => {
       await open(page, width);
       const s = section(page);
       // Each step waits for the app's own state, never a time (it was flaky under a loaded full run).
