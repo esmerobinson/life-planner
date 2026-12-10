@@ -1216,3 +1216,16 @@
     font-size: 40px;
   }
 }
+
+/* The Coach link on Reel library and Creator advice: the board's pill. */
+.cs .content-coach-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 2px solid var(--cs-accent);
+  border-radius: 999px;
+  color: var(--cs-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
