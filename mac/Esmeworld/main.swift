@@ -195,10 +195,10 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
         stopped.insert(ObjectIdentifier(task))
     }
 
-    /// A Reel Lab file (reels.json, about 1 MB, or a reel's picture): looked up, checked and read off
-    /// the main thread, answered on it. Anything not on ReelLabFiles' allowlist is 404, as is
-    /// everything before a folder is held. The type comes from the RESOLVED real file (after any
-    /// symlink), and only a JPEG or reels.json's JSON is ever served, within its size cap.
+    /// A Reel Lab file (reels.json, about 1 MB, a reel's picture, inspo.json or a moodboard picture):
+    /// looked up, checked and read off the main thread, answered on it. Anything not on ReelLabFiles'
+    /// allowlist is 404, as is everything before a folder is held. The type comes from the RESOLVED
+    /// real file (after any symlink): a JPEG/PNG/WebP picture or a list's JSON, within its size cap.
     private func serveReelLab(_ task: WKURLSchemeTask, url: URL) {
         guard let root = reelLabRoot() else {
             respond(task, url: url, status: 404, body: Data("Not found".utf8), mime: Self.mimeTypes["txt"]!)
@@ -275,8 +275,12 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
 ///   reel-lab-files/reels.json                 → <root>/esmeworld/reels.json (written by the exporter)
 ///   reel-lab-files/reels/<code>/<name>.jpg    → <root>/reels/<code>/<name>.jpg, name one of
 ///                                               hook f1 f2 f3 strip sheet, code ^[A-Za-z0-9_-]{5,20}$
-/// Everything else is 404: transcript.txt, meta.json, any other file, "." or "..", and any path
-/// (a symlink included) that resolves outside the root.
+///   reel-lab-files/inspo.json                 → <root>/esmeworld/inspo.json (the moodboard's list,
+///                                               written by the exporter; 10 Dec 2026)
+///   reel-lab-files/inspo/<file>               → <root>/esmeworld/inspo/<file>, a picture: file
+///                                               ^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}$ ending .jpg .jpeg .png .webp
+/// Everything else is 404: transcript.txt, meta.json, any other file, "." or "..", anything in
+/// inspo/ that isn't a picture, and any path (a symlink included) that resolves outside the root.
 enum ReelLabFiles {
     static let prefix = "/reel-lab-files/"
     static let imageNames: Set<String> = ["hook", "f1", "f2", "f3", "strip", "sheet"]
@@ -290,11 +294,14 @@ enum ReelLabFiles {
     }
 
     /// The type to serve a RESOLVED file as, from its own real extension (never the requested
-    /// name, which a symlink may dress up): JPEG or JSON only, and within its size cap; else nil (404).
+    /// name, which a symlink may dress up): JPEG, PNG, WebP or JSON only, and within its size cap;
+    /// else nil (404). (A reel's picture is only ever a real .jpg/.jpeg: resolve checks that.)
     static func servedType(_ file: URL) -> String? {
         let type: String
         switch file.pathExtension.lowercased() {
         case "jpg", "jpeg": type = "image/jpeg"
+        case "png": type = "image/png"
+        case "webp": type = "image/webp"
         case "json": type = "application/json; charset=utf-8"
         default: return nil
         }
@@ -313,28 +320,49 @@ enum ReelLabFiles {
         }
     }
 
+    /// The moodboard's picture types (by real extension).
+    static let inspoImageExts: Set<String> = ["jpg", "jpeg", "png", "webp"]
+
+    /// A moodboard picture's file name: letters, digits, "_", "-" and "." (never first), at most
+    /// 100 characters, ending in a picture extension. So never "", ".", "..", a hidden file or a path.
+    static func validInspoFile(_ s: String) -> Bool {
+        guard (1...100).contains(s.count), let first = s.unicodeScalars.first, first != ".",
+              inspoImageExts.contains((s as NSString).pathExtension.lowercased()) else { return false }
+        return s.unicodeScalars.allSatisfy { c in
+            (c >= "A" && c <= "Z") || (c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c == "_" || c == "-" || c == "."
+        }
+    }
+
     /// The file for a (percent-decoded) URL path, or nil for 404.
     static func resolve(_ path: String, root: URL) -> URL? {
         guard path.hasPrefix(prefix), !path.contains("\0"), !path.contains("\\") else { return nil }
         let parts = path.dropFirst(prefix.count).split(separator: "/", omittingEmptySubsequences: false).map(String.init)
         let candidate: URL
-        let wantJSON: Bool
-        if parts == ["reels.json"] {
-            candidate = root.appendingPathComponent("esmeworld").appendingPathComponent("reels.json")
-            wantJSON = true
+        /// The real extensions the resolved file may have.
+        let wantExts: Set<String>
+        if parts == ["reels.json"] || parts == ["inspo.json"] {
+            candidate = root.appendingPathComponent("esmeworld").appendingPathComponent(parts[0])
+            wantExts = ["json"]
         } else if parts.count == 3, parts[0] == "reels", validCode(parts[1]),
                   parts[2].hasSuffix(".jpg"), imageNames.contains(String(parts[2].dropLast(4))) {
             candidate = root.appendingPathComponent("reels").appendingPathComponent(parts[1]).appendingPathComponent(parts[2])
-            wantJSON = false
+            wantExts = ["jpg", "jpeg"]
+        } else if parts.count == 2, parts[0] == "inspo", validInspoFile(parts[1]) {
+            candidate = root.appendingPathComponent("esmeworld").appendingPathComponent("inspo").appendingPathComponent(parts[1])
+            wantExts = inspoImageExts
         } else {
             return nil
         }
         let resolved = candidate.standardizedFileURL.resolvingSymlinksInPath()
-        // The real file must be what was asked for: a picture asked for is a real .jpg/.jpeg, the
-        // export a real .json (a symlink named hook.jpg to page.html or transcript.txt is 404).
-        let realExt = resolved.pathExtension.lowercased()
-        guard wantJSON ? realExt == "json" : (realExt == "jpg" || realExt == "jpeg") else { return nil }
+        // The real file must be what was asked for: a picture asked for is a real picture file, the
+        // lists a real .json (a symlink named hook.jpg to page.html or transcript.txt is 404).
+        guard wantExts.contains(resolved.pathExtension.lowercased()) else { return nil }
         guard FilesBridge.isInside(resolved, root), resolved.path != root.resolvingSymlinksInPath().standardizedFileURL.path else { return nil }
+        // A moodboard picture stays inside esmeworld/inspo/ itself (the exporter copies real files there).
+        if parts.first == "inspo" {
+            let folder = root.appendingPathComponent("esmeworld").appendingPathComponent("inspo")
+            guard FilesBridge.isInside(resolved, folder) else { return nil }
+        }
         var isDir: ObjCBool = false
         guard FileManager.default.fileExists(atPath: resolved.path, isDirectory: &isDir), !isDir.boolValue else { return nil }
         return resolved
@@ -2837,6 +2865,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             let big = root.appendingPathComponent("reels/BIGcode001", isDirectory: true)
             try fm.createDirectory(at: big, withIntermediateDirectories: true)
             try Data(count: ReelLabFiles.maxImageBytes + 1).write(to: big.appendingPathComponent("hook.jpg"))
+            // The moodboard (10 Dec 2026): inspo.json and pictures in esmeworld/inspo/, plus what must be
+            // refused there: a symlink out of the root, a symlink to a picture elsewhere in the root, a
+            // text file, a symlink dressed as a picture to an HTML page, a picture over 2 MB, a sub-folder.
+            let inspo = root.appendingPathComponent("esmeworld/inspo", isDirectory: true)
+            try fm.createDirectory(at: inspo.appendingPathComponent("sub"), withIntermediateDirectories: true)
+            try Data(#"{"version":1,"pins":[]}"#.utf8).write(to: root.appendingPathComponent("esmeworld/inspo.json"))
+            try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: inspo.appendingPathComponent("pin_a.jpg"))
+            try Data([0x89, 0x50, 0x4E, 0x47]).write(to: inspo.appendingPathComponent("pin_b.png"))
+            try Data("RIFFpretendWEBP".utf8).write(to: inspo.appendingPathComponent("pin_c.webp"))
+            try Data("pretend words".utf8).write(to: inspo.appendingPathComponent("notes.txt"))
+            try Data("<script>pretend</script>".utf8).write(to: inspo.appendingPathComponent("page.html"))
+            try fm.createSymbolicLink(at: inspo.appendingPathComponent("out.jpg"), withDestinationURL: outside)
+            try fm.createSymbolicLink(at: inspo.appendingPathComponent("reel.jpg"), withDestinationURL: reel.appendingPathComponent("hook.jpg"))
+            try fm.createSymbolicLink(at: inspo.appendingPathComponent("html.png"), withDestinationURL: inspo.appendingPathComponent("page.html"))
+            try Data(count: ReelLabFiles.maxImageBytes + 1).write(to: inspo.appendingPathComponent("big.png"))
+            try Data([0xFF, 0xD8]).write(to: inspo.appendingPathComponent("sub/deep.jpg"))
             let missingJS = String(data: try JSONSerialization.data(withJSONObject: [base.appendingPathComponent("missing").path]), encoding: .utf8)!
             let rootJS = String(data: try JSONSerialization.data(withJSONObject: [root.path]), encoding: .utf8)!
             let r = try await js("""
@@ -2864,6 +2908,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
               linkTxt: await get("/reel-lab-files/reels/LINKin0001/f1.jpg"),
               oversize: await get("/reel-lab-files/reels/BIGcode001/hook.jpg"),
               nosniff: (await fetch("/reel-lab-files/reels.json", { cache: "no-store" })).headers.get("x-content-type-options"),
+              inspoJson: await get("/reel-lab-files/inspo.json"),
+              inspoJpg: await get("/reel-lab-files/inspo/pin_a.jpg"),
+              inspoPng: await get("/reel-lab-files/inspo/pin_b.png"),
+              inspoWebp: await get("/reel-lab-files/inspo/pin_c.webp"),
+              inspoTxt: await get("/reel-lab-files/inspo/notes.txt"),
+              inspoHtml: await get("/reel-lab-files/inspo/page.html"),
+              inspoOut: await get("/reel-lab-files/inspo/out.jpg"),
+              inspoReel: await get("/reel-lab-files/inspo/reel.jpg"),
+              inspoDressed: await get("/reel-lab-files/inspo/html.png"),
+              inspoBig: await get("/reel-lab-files/inspo/big.png"),
+              inspoDeep: await get("/reel-lab-files/inspo/sub/deep.jpg"),
+              inspoDots: await get("/reel-lab-files/inspo/%2E%2E%2Freels.json"),
+              inspoUp: await get("/reel-lab-files/inspo/%2E%2E/%2E%2E/outside.jpg"),
+              inspoHidden: await get("/reel-lab-files/inspo/.pin_a.jpg"),
+              inspoOther: await get("/reel-lab-files/esmeworld/inspo.json"),
+              inspoNosniff: (await fetch("/reel-lab-files/inspo/pin_a.jpg", { cache: "no-store" })).headers.get("x-content-type-options"),
               gone: await (async () => {
                 await h.postMessage({ action: "chooseRoot", selfTestRoot: \(missingJS)[0] });
                 const st = await h.postMessage({ action: "status" });
@@ -2890,6 +2950,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             check(s("linkTxt").hasPrefix("404"), "reel lab: a symlink named f1.jpg to a transcript is refused (404)")
             check(s("oversize").hasPrefix("404"), "reel lab: a picture over 2 MB is refused (404)")
             check(s("nosniff") == "nosniff", "reel lab: answers say nosniff")
+            say("reellab.inspo json=\(s("inspoJson")) jpg=\(s("inspoJpg")) png=\(s("inspoPng")) webp=\(s("inspoWebp"))")
+            say("reellab.inspo.refused txt=\(s("inspoTxt")) html=\(s("inspoHtml")) out=\(s("inspoOut")) reel=\(s("inspoReel")) dressed=\(s("inspoDressed")) big=\(s("inspoBig")) deep=\(s("inspoDeep")) dots=\(s("inspoDots")) up=\(s("inspoUp")) hidden=\(s("inspoHidden")) other=\(s("inspoOther"))")
+            check(s("inspoJson").hasPrefix("200 application/json"), "moodboard: inspo.json is served as JSON")
+            check(s("inspoJpg").hasPrefix("200 image/jpeg"), "moodboard: a .jpg picture is served as image/jpeg")
+            check(s("inspoPng").hasPrefix("200 image/png"), "moodboard: a .png picture is served as image/png")
+            check(s("inspoWebp").hasPrefix("200 image/webp"), "moodboard: a .webp picture is served as image/webp")
+            check(s("inspoNosniff") == "nosniff", "moodboard: answers say nosniff")
+            check(s("inspoTxt").hasPrefix("404") && s("inspoHtml").hasPrefix("404"), "moodboard: a non-picture in inspo/ (.txt, .html) is refused (404)")
+            check(s("inspoOut").hasPrefix("404"), "moodboard: a symlink in inspo/ pointing out of the folder is refused (404)")
+            check(s("inspoReel").hasPrefix("404"), "moodboard: a symlink in inspo/ to a picture elsewhere in the folder is refused (404)")
+            check(s("inspoDressed").hasPrefix("404"), "moodboard: a symlink named .png to an HTML page is refused (404), never served as HTML")
+            check(s("inspoBig").hasPrefix("404"), "moodboard: a picture over 2 MB is refused (404)")
+            for k in ["inspoDeep", "inspoDots", "inspoUp", "inspoHidden", "inspoOther"] {
+                check(s(k).hasPrefix("404"), "moodboard: \(k) is refused (404)")
+            }
             let gone = r["gone"] as? [String: Any] ?? [:]
             check(gone["found"] as? Bool == false && (gone["json"] as? String ?? "").hasPrefix("404") && (gone["jpg"] as? String ?? "").hasPrefix("404"),
                   "reel lab: a chosen folder that doesn't exist: not found, and nothing is served (404)")

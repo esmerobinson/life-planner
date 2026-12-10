@@ -177,6 +177,11 @@ page's address, which is `esmeworld://app`.
   (`~/Documents/content-research/video-library` by default) is held by the app
   (`ReelLabBridge`, `esmeworldReelLab`, UserDefaults `EsmeworldReelLabRoot`), only set through
   the Mac's folder picker. macOS asks once before the app reads Documents.
+  The moodboard (Content > Style, 10 Dec 2026) adds two more, nothing else: `inspo.json` (from
+  `<folder>/esmeworld/inspo.json`) and `inspo/<file>` (from `<folder>/esmeworld/inspo/<file>`, a
+  plain file name ending `.jpg`/`.jpeg`/`.png`/`.webp`, served as image/jpeg, image/png or
+  image/webp by the real file's extension, at most 2 MB). A moodboard picture must resolve inside
+  `esmeworld/inspo/` itself; a symlink out, a sub-folder or a non-picture there is 404.
 
 - "What I did" files (the sheet after ticking a to-do, its side panel section):
   **Attach files** opens the standard Open panel and COPIES each chosen file (never
@@ -272,7 +277,10 @@ folder is chosen; then `reels.json` (application/json) and the `.jpg` (image/jpe
 `transcript.txt`, `meta.json`, `..`, the symlink, an unknown picture name and a code that isn't
 one are all 404. So are symlinks inside the folder named like pictures that lead to an `.html` page
 or a transcript, and a picture over 2 MB; answers say `nosniff`; a chosen folder that doesn't
-exist is "not found" and serves nothing.
+exist is "not found" and serves nothing. The moodboard: `inspo.json` and a `.jpg`, `.png` and `.webp`
+in `esmeworld/inspo/` load with their types; a `.txt` and an `.html` there, a symlink out of the
+folder, a symlink to a reel's picture, a symlink named `.png` to an HTML page, a picture over 2 MB,
+a sub-folder's picture, `..`, a hidden name and `esmeworld/inspo.json` asked for directly are 404.
 
 "What I did" files: through the real bridge, two copies of a made-up file go into a
 temporary root (never your Desktop): the area and project folders are made, the source
