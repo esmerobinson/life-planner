@@ -120,12 +120,15 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
   // changes size, scrolling the box itself, until she scrolls on her own.
   useEffect(() => {
     if (start <= 0) return;
+    /** Where go() last left the box: a scroll event there is ours, not hers. */
+    let landedTop: number | null = null;
     const go = () => {
       const target = refs.current[start];
       const box = scrollRef.current;
       if (!target) return;
       if (box && box.scrollHeight > box.clientHeight) {
         box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        landedTop = box.scrollTop;
         // an earlier try (before the box had its height) may have scrolled the page itself;
         // undo that only when the page now fits the window (on a short window it still scrolls)
         const doc = document.documentElement;
@@ -140,11 +143,22 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
       ro = new ResizeObserver(() => restoring.current && go());
       ro.observe(scrollRef.current);
     }
-    // her own scroll: a wheel, touch, key or press, then the text moves within a second
+    // Her own scroll of the text: the text box moves (or, when the page doesn't fit and the box
+    // doesn't scroll, the page does) away from where go() put it, right after a wheel, touch, key
+    // or press, or by a long way (a scrollbar drag, find in page). Scrolling the details panel,
+    // the folder tabs or a sheet never counts, nor does go() re-aiming after a resize.
     let intent = 0;
     const onIntent = () => (intent = Date.now());
-    const onScroll = () => {
-      if (!restoring.current || Date.now() - intent > 1000) return;
+    const onScroll = (e: Event) => {
+      if (!restoring.current) return;
+      const box = scrollRef.current;
+      const boxScrolls = !!box && box.scrollHeight > box.clientHeight;
+      const reading = boxScrolls ? e.target === box : e.target === document;
+      if (!reading) return;
+      const moved = boxScrolls && landedTop !== null ? Math.abs(box!.scrollTop - landedTop) : Infinity;
+      if (moved <= 2) return;
+      if (moved < 40 && Date.now() - intent > 1000) return;
+      if (moved === Infinity && Date.now() - intent > 1000) return;
       restoring.current = false;
       ro?.disconnect();
       sync.current();

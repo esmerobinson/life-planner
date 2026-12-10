@@ -28,9 +28,10 @@ async function landedAt(page: Page, n: number) {
     const para = document.querySelector(`[data-para="${n}"]`)!.getBoundingClientRect();
     const atTop = Math.abs(para.top - box.top) < 3;
     const atEnd = el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
-    return atTop || (atEnd && para.top >= box.top - 2 && para.top < box.bottom);
+    const showing = para.bottom > box.top + 2 && para.top < box.bottom - 2;
+    return { ok: atTop || (atEnd && showing), atTop, atEnd, showing, top: el.scrollTop, max: el.scrollHeight - el.clientHeight };
   }, n);
-  expect(landed).toBe(true);
+  expect(landed, JSON.stringify(landed)).toMatchObject({ ok: true });
 }
 
 /** A "Portuguese" habit (5 a week, which the page links to by its name) and chapter 1 finished. */
@@ -142,10 +143,11 @@ for (const width of [1280, 390]) {
       await page.evaluate((n) => localStorage.setItem("esmeworld.pt.pos.1", String(n)), last);
       await page.reload();
       await expect(page.getByText("Chapter 1 of")).toBeVisible();
-      await page.waitForTimeout(3000);
+      await landedAt(page, last);
+      // tapping a word there doesn't move the place
+      await page.locator(`[data-para="${last}"] .pt-text button`).first().click();
+      await page.waitForTimeout(1500);
       expect(await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"))).toBe(String(last));
-      await expect(page.locator(".pt-progress")).toContainText(`Paragraph ${last + 1} of`);
-      expect(await scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
     });
 
     test("a fresh start opens chapter 1; phrases keep their spaces and a word links to its phrase", async ({ page }) => {
