@@ -182,6 +182,10 @@ page's address, which is `esmeworld://app`.
   plain file name ending `.jpg`/`.jpeg`/`.png`/`.webp`, served as image/jpeg, image/png or
   image/webp by the real file's extension, at most 2 MB). A moodboard picture must resolve inside
   `esmeworld/inspo/` itself; a symlink out, a sub-folder or a non-picture there is 404.
+  Creator catalogues (10 Dec 2026) add two more, same rules: `creators/catalogues.json` (from
+  `<folder>/esmeworld/creators/catalogues.json`, JSON, at most 5 MB) and `creators/<file>` (a sprite
+  from `<folder>/esmeworld/creators/<file>`, same name and type rules as `inspo/`, at most 2 MB).
+  Both must resolve inside `esmeworld/creators/` itself; anything else there is 404.
 
 - "What I did" files (the sheet after ticking a to-do, its side panel section):
   **Attach files** opens the standard Open panel and COPIES each chosen file (never
@@ -280,7 +284,9 @@ or a transcript, and a picture over 2 MB; answers say `nosniff`; a chosen folder
 exist is "not found" and serves nothing. The moodboard: `inspo.json` and a `.jpg`, `.png` and `.webp`
 in `esmeworld/inspo/` load with their types; a `.txt` and an `.html` there, a symlink out of the
 folder, a symlink to a reel's picture, a symlink named `.png` to an HTML page, a picture over 2 MB,
-a sub-folder's picture, `..`, a hidden name and `esmeworld/inspo.json` asked for directly are 404.
+a sub-folder's picture, `..`, a hidden name and `esmeworld/inspo.json` asked for directly are 404. The same
+set for `creators/` (`catalogues.json` and sprites), plus a `catalogues.json` that is a symlink to a
+text file, which is 404.
 
 "What I did" files: through the real bridge, two copies of a made-up file go into a
 temporary root (never your Desktop): the area and project folders are made, the source

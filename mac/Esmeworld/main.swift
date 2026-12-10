@@ -195,7 +195,8 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
         stopped.insert(ObjectIdentifier(task))
     }
 
-    /// A Reel Lab file (reels.json, about 1 MB, a reel's picture, inspo.json or a moodboard picture):
+    /// A Reel Lab file (reels.json, about 1 MB, a reel's picture, inspo.json, a moodboard picture,
+    /// creators/catalogues.json or a creator sprite):
     /// looked up, checked and read off the main thread, answered on it. Anything not on ReelLabFiles'
     /// allowlist is 404, as is everything before a folder is held. The type comes from the RESOLVED
     /// real file (after any symlink): a JPEG/PNG/WebP picture or a list's JSON, within its size cap.
@@ -279,8 +280,14 @@ final class WebAppSchemeHandler: NSObject, WKURLSchemeHandler {
 ///                                               written by the exporter; 10 Dec 2026)
 ///   reel-lab-files/inspo/<file>               → <root>/esmeworld/inspo/<file>, a picture: file
 ///                                               ^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}$ ending .jpg .jpeg .png .webp
-/// Everything else is 404: transcript.txt, meta.json, any other file, "." or "..", anything in
-/// inspo/ that isn't a picture, and any path (a symlink included) that resolves outside the root.
+///   reel-lab-files/creators/catalogues.json   → <root>/esmeworld/creators/catalogues.json (the creator
+///                                               catalogues, written by the exporter; 10 Dec 2026)
+///   reel-lab-files/creators/<file>            → <root>/esmeworld/creators/<file>, a sprite picture,
+///                                               same name rule as inspo/
+/// Everything else is 404: transcript.txt, meta.json, any other file, "." or "..", sub-folders,
+/// anything in inspo/ or creators/ that isn't a picture (or catalogues.json), any inspo/ or
+/// creators/ file whose real file is not inside that folder itself, and any path (a symlink
+/// included) that resolves outside the root.
 enum ReelLabFiles {
     static let prefix = "/reel-lab-files/"
     static let imageNames: Set<String> = ["hook", "f1", "f2", "f3", "strip", "sheet"]
@@ -325,7 +332,7 @@ enum ReelLabFiles {
 
     /// A moodboard picture's file name: letters, digits, "_", "-" and "." (never first), at most
     /// 100 characters, ending in a picture extension. So never "", ".", "..", a hidden file or a path.
-    static func validInspoFile(_ s: String) -> Bool {
+    static func validPictureFile(_ s: String) -> Bool {
         guard (1...100).contains(s.count), let first = s.unicodeScalars.first, first != ".",
               inspoImageExts.contains((s as NSString).pathExtension.lowercased()) else { return false }
         return s.unicodeScalars.allSatisfy { c in
@@ -347,8 +354,14 @@ enum ReelLabFiles {
                   parts[2].hasSuffix(".jpg"), imageNames.contains(String(parts[2].dropLast(4))) {
             candidate = root.appendingPathComponent("reels").appendingPathComponent(parts[1]).appendingPathComponent(parts[2])
             wantExts = ["jpg", "jpeg"]
-        } else if parts.count == 2, parts[0] == "inspo", validInspoFile(parts[1]) {
+        } else if parts.count == 2, parts[0] == "inspo", validPictureFile(parts[1]) {
             candidate = root.appendingPathComponent("esmeworld").appendingPathComponent("inspo").appendingPathComponent(parts[1])
+            wantExts = inspoImageExts
+        } else if parts == ["creators", "catalogues.json"] {
+            candidate = root.appendingPathComponent("esmeworld").appendingPathComponent("creators").appendingPathComponent(parts[1])
+            wantExts = ["json"]
+        } else if parts.count == 2, parts[0] == "creators", validPictureFile(parts[1]) {
+            candidate = root.appendingPathComponent("esmeworld").appendingPathComponent("creators").appendingPathComponent(parts[1])
             wantExts = inspoImageExts
         } else {
             return nil
@@ -358,9 +371,10 @@ enum ReelLabFiles {
         // lists a real .json (a symlink named hook.jpg to page.html or transcript.txt is 404).
         guard wantExts.contains(resolved.pathExtension.lowercased()) else { return nil }
         guard FilesBridge.isInside(resolved, root), resolved.path != root.resolvingSymlinksInPath().standardizedFileURL.path else { return nil }
-        // A moodboard picture stays inside esmeworld/inspo/ itself (the exporter copies real files there).
-        if parts.first == "inspo" {
-            let folder = root.appendingPathComponent("esmeworld").appendingPathComponent("inspo")
+        // A moodboard picture stays inside esmeworld/inspo/ itself, and a creators file (catalogues.json
+        // or a sprite) inside esmeworld/creators/ itself (the exporter copies real files there).
+        if let first = parts.first, first == "inspo" || first == "creators" {
+            let folder = root.appendingPathComponent("esmeworld").appendingPathComponent(first)
             guard FilesBridge.isInside(resolved, folder) else { return nil }
         }
         var isDir: ObjCBool = false
@@ -2881,6 +2895,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             try fm.createSymbolicLink(at: inspo.appendingPathComponent("html.png"), withDestinationURL: inspo.appendingPathComponent("page.html"))
             try Data(count: ReelLabFiles.maxImageBytes + 1).write(to: inspo.appendingPathComponent("big.png"))
             try Data([0xFF, 0xD8]).write(to: inspo.appendingPathComponent("sub/deep.jpg"))
+            // Creator catalogues (10 Dec 2026): catalogues.json and sprites in esmeworld/creators/, with
+            // the same refusals as the moodboard, and a second root whose catalogues.json is a symlink
+            // to a text file.
+            let creators = root.appendingPathComponent("esmeworld/creators", isDirectory: true)
+            try fm.createDirectory(at: creators.appendingPathComponent("sub"), withIntermediateDirectories: true)
+            try Data(#"{"version":1,"creators":{"pretend_a":{"sheets":1}}}"#.utf8).write(to: creators.appendingPathComponent("catalogues.json"))
+            try Data([0xFF, 0xD8, 0xFF, 0xD9]).write(to: creators.appendingPathComponent("pretend_a-0.jpg"))
+            try Data([0x89, 0x50, 0x4E, 0x47]).write(to: creators.appendingPathComponent("pretend_b-0.png"))
+            try Data("RIFFpretendWEBP".utf8).write(to: creators.appendingPathComponent("pretend_c-0.webp"))
+            try Data("pretend words".utf8).write(to: creators.appendingPathComponent("notes.txt"))
+            try Data("<script>pretend</script>".utf8).write(to: creators.appendingPathComponent("page.html"))
+            try fm.createSymbolicLink(at: creators.appendingPathComponent("out.jpg"), withDestinationURL: outside)
+            try fm.createSymbolicLink(at: creators.appendingPathComponent("reel.jpg"), withDestinationURL: reel.appendingPathComponent("hook.jpg"))
+            try fm.createSymbolicLink(at: creators.appendingPathComponent("html.png"), withDestinationURL: creators.appendingPathComponent("page.html"))
+            try Data(count: ReelLabFiles.maxImageBytes + 1).write(to: creators.appendingPathComponent("big.png"))
+            try Data([0xFF, 0xD8]).write(to: creators.appendingPathComponent("sub/deep.jpg"))
+            let root2 = base.appendingPathComponent("library2", isDirectory: true)
+            let creators2 = root2.appendingPathComponent("esmeworld/creators", isDirectory: true)
+            try fm.createDirectory(at: creators2, withIntermediateDirectories: true)
+            try Data(#"{"version":1,"exportedAt":"2026-12-01T00:00:00Z","reels":[]}"#.utf8).write(to: root2.appendingPathComponent("esmeworld/reels.json"))
+            try Data("pretend words".utf8).write(to: creators2.appendingPathComponent("notes.txt"))
+            try fm.createSymbolicLink(at: creators2.appendingPathComponent("catalogues.json"), withDestinationURL: creators2.appendingPathComponent("notes.txt"))
+            let root2JS = String(data: try JSONSerialization.data(withJSONObject: [root2.path]), encoding: .utf8)!
             let missingJS = String(data: try JSONSerialization.data(withJSONObject: [base.appendingPathComponent("missing").path]), encoding: .utf8)!
             let rootJS = String(data: try JSONSerialization.data(withJSONObject: [root.path]), encoding: .utf8)!
             let r = try await js("""
@@ -2924,6 +2961,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
               inspoHidden: await get("/reel-lab-files/inspo/.pin_a.jpg"),
               inspoOther: await get("/reel-lab-files/esmeworld/inspo.json"),
               inspoNosniff: (await fetch("/reel-lab-files/inspo/pin_a.jpg", { cache: "no-store" })).headers.get("x-content-type-options"),
+              crJson: await get("/reel-lab-files/creators/catalogues.json"),
+              crJpg: await get("/reel-lab-files/creators/pretend_a-0.jpg"),
+              crPng: await get("/reel-lab-files/creators/pretend_b-0.png"),
+              crWebp: await get("/reel-lab-files/creators/pretend_c-0.webp"),
+              crTxt: await get("/reel-lab-files/creators/notes.txt"),
+              crHtml: await get("/reel-lab-files/creators/page.html"),
+              crOut: await get("/reel-lab-files/creators/out.jpg"),
+              crReel: await get("/reel-lab-files/creators/reel.jpg"),
+              crDressed: await get("/reel-lab-files/creators/html.png"),
+              crBig: await get("/reel-lab-files/creators/big.png"),
+              crDeep: await get("/reel-lab-files/creators/sub/deep.jpg"),
+              crDots: await get("/reel-lab-files/creators/%2E%2E%2Freels.json"),
+              crUp: await get("/reel-lab-files/creators/%2E%2E/%2E%2E/outside.jpg"),
+              crUpJson: await get("/reel-lab-files/creators/%2E%2E%2Finspo.json"),
+              crHidden: await get("/reel-lab-files/creators/.pretend_a-0.jpg"),
+              crOther: await get("/reel-lab-files/esmeworld/creators/catalogues.json"),
+              crFolder: await get("/reel-lab-files/creators"),
+              crNosniff: (await fetch("/reel-lab-files/creators/pretend_a-0.jpg", { cache: "no-store" })).headers.get("x-content-type-options"),
+              crLinkJson: await (async () => {
+                await h.postMessage({ action: "chooseRoot", selfTestRoot: \(root2JS)[0] });
+                const v = await get("/reel-lab-files/creators/catalogues.json");
+                await h.postMessage({ action: "chooseRoot", selfTestRoot: \(rootJS)[0] });
+                return v;
+              })(),
               gone: await (async () => {
                 await h.postMessage({ action: "chooseRoot", selfTestRoot: \(missingJS)[0] });
                 const st = await h.postMessage({ action: "status" });
@@ -2964,6 +3025,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             check(s("inspoBig").hasPrefix("404"), "moodboard: a picture over 2 MB is refused (404)")
             for k in ["inspoDeep", "inspoDots", "inspoUp", "inspoHidden", "inspoOther"] {
                 check(s(k).hasPrefix("404"), "moodboard: \(k) is refused (404)")
+            }
+            say("reellab.creators json=\(s("crJson")) jpg=\(s("crJpg")) png=\(s("crPng")) webp=\(s("crWebp"))")
+            say("reellab.creators.refused txt=\(s("crTxt")) html=\(s("crHtml")) out=\(s("crOut")) reel=\(s("crReel")) dressed=\(s("crDressed")) big=\(s("crBig")) deep=\(s("crDeep")) dots=\(s("crDots")) up=\(s("crUp")) upJson=\(s("crUpJson")) hidden=\(s("crHidden")) other=\(s("crOther")) folder=\(s("crFolder")) linkJson=\(s("crLinkJson"))")
+            check(s("crJson").hasPrefix("200 application/json"), "creators: catalogues.json is served as JSON")
+            check(s("crJpg").hasPrefix("200 image/jpeg"), "creators: a .jpg sprite is served as image/jpeg")
+            check(s("crPng").hasPrefix("200 image/png"), "creators: a .png sprite is served as image/png")
+            check(s("crWebp").hasPrefix("200 image/webp"), "creators: a .webp sprite is served as image/webp")
+            check(s("crNosniff") == "nosniff", "creators: answers say nosniff")
+            check(s("crTxt").hasPrefix("404") && s("crHtml").hasPrefix("404"), "creators: a non-picture in creators/ (.txt, .html) is refused (404)")
+            check(s("crOut").hasPrefix("404"), "creators: a symlink in creators/ pointing out of the folder is refused (404)")
+            check(s("crReel").hasPrefix("404"), "creators: a symlink in creators/ to a picture elsewhere in the folder is refused (404)")
+            check(s("crDressed").hasPrefix("404"), "creators: a symlink named .png to an HTML page is refused (404), never served as HTML")
+            check(s("crBig").hasPrefix("404"), "creators: a sprite over 2 MB is refused (404)")
+            check(s("crLinkJson").hasPrefix("404"), "creators: catalogues.json that is a symlink to a text file is refused (404)")
+            for k in ["crDeep", "crDots", "crUp", "crUpJson", "crHidden", "crOther", "crFolder"] {
+                check(s(k).hasPrefix("404"), "creators: \(k) is refused (404)")
             }
             let gone = r["gone"] as? [String: Any] ?? [:]
             check(gone["found"] as? Bool == false && (gone["json"] as? String ?? "").hasPrefix("404") && (gone["jpg"] as? String ?? "").hasPrefix("404"),
