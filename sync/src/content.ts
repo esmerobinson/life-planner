@@ -8,13 +8,18 @@
 //       notes?, link? (https), postedOn?, postedUrl? (https), goalId? (Goals v2 hook),
 //       reminderId? (unused since fix round 1: the reminder is the to-do "post:<card id>"),
 //       noReminder? (she switched the post reminder off), from? { kind "brief" | "pick" | "planner", ref },
-//       series?, format?, sound?, hook?, refs? [reel codes] (3 Dec 2026), createdAt, deletedAt?, updatedAt? }
+//       series?, format?, sound?, hook?, refs? [reel codes] (3 Dec 2026),
+//       shots? [{ id, shot, framing?, light?, action?, len?, ref?, done? }] (its shot list, at most 60),
+//       views?, likes?, sends?, saves?, follows? (whole numbers ≥ 0), skip? (0–100), learned? (its
+//       results, logged after posting) (Content studio, 10 Dec 2026),
+//       createdAt, deletedAt?, updatedAt? }
 //
 //   kind "reellab"  ONE row, id "reellab": the last Reel Lab export she imported (her briefs and
 //                   starred picks), replaced whole on each import. Never in the repo: the data
 //                   arrives at run time from a file the reel-lab workflow writes outside it.
 //     { id: "reellab", kind: "reellab", createdAt, importedAt, exportedAt?, boardUrl?, briefs[], picks[],
-//       series? [names], library? [reels, text only], playbook? {any object} }   (the last three: 3 Dec 2026)
+//       series? [names], library? [reels, text only], playbook? {any object} (the last three: 3 Dec 2026),
+//       style? {any object} (10 Dec 2026), shotbank? {any object} (Content studio, 10 Dec 2026) }
 //
 //   kind "star"     a reel she starred in the Library (3 Dec 2026): id "star-<code>", one per reel;
 //                   unstarring keeps the row with on: false (so it syncs).
@@ -50,6 +55,12 @@ export const CONTENT_LIMITS = {
   refs: 20,
   library: 2000,
   series: 30,
+  // Content studio (10 Dec 2026): a card's shot list and results.
+  shots: 60,
+  shotText: 600,
+  shotLen: 20,
+  shotId: 32,
+  learned: 1000,
 } as const;
 
 export const CONTENT_STAGES = ["idea", "scripted", "filmed", "edited", "scheduled", "posted"] as const;
@@ -63,6 +74,7 @@ const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 export const CARD_TOMBSTONE_EMPTY = [
   "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
   "series", "format", "sound", "hook", "refs",
+  "shots", "views", "likes", "sends", "saves", "follows", "skip", "learned",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -90,6 +102,31 @@ export const isContentTime = (v: unknown): v is string => isStr(v) && HHMM.test(
 export const isContentLink = (v: unknown): v is string =>
   isStr(v) && v.length <= CONTENT_LIMITS.link && /^https:\/\/[^\s/?#]+[^\s]*$/.test(v);
 
+const SHOT_ID = /^[A-Za-z0-9_-]{1,32}$/;
+const REF_CODE = /^[A-Za-z0-9_-]{1,64}$/;
+
+/** One shot of a card's shot list (blank words allowed: a shot just added). */
+const validShot = (v: unknown) =>
+  isObj(v) &&
+  isStr(v.id) && SHOT_ID.test(v.id) &&
+  upTo(CONTENT_LIMITS.shotText)(v.shot) &&
+  opt(v.framing, upTo(CONTENT_LIMITS.shotText)) &&
+  opt(v.light, upTo(CONTENT_LIMITS.shotText)) &&
+  opt(v.action, upTo(CONTENT_LIMITS.shotText)) &&
+  opt(v.len, upTo(CONTENT_LIMITS.shotLen)) &&
+  opt(v.ref, (x) => isStr(x) && REF_CODE.test(x)) &&
+  opt(v.done, (x) => typeof x === "boolean");
+
+/** A shot list: at most 60 shots, each id once. */
+const validShots = (v: unknown) =>
+  Array.isArray(v) && v.length <= CONTENT_LIMITS.shots && v.every(validShot) &&
+  new Set(v.map((x) => (x as { id: string }).id)).size === v.length;
+
+/** A result count (views, likes…): a whole number, 0 or more. */
+const count = (v: unknown) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
+/** A skip rate in percent. */
+const percent = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100;
+
 const validFrom = (v: unknown) =>
   isObj(v) && (CONTENT_FROM as readonly unknown[]).includes(v.kind) && text(CONTENT_LIMITS.ref)(v.ref);
 
@@ -116,7 +153,11 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.format, upTo(CONTENT_LIMITS.short)) &&
     opt(r.sound, upTo(CONTENT_LIMITS.sound)) &&
     opt(r.hook, upTo(CONTENT_LIMITS.hook)) &&
-    opt(r.refs, list(CONTENT_LIMITS.refs, text(CONTENT_LIMITS.ref)))
+    opt(r.refs, list(CONTENT_LIMITS.refs, text(CONTENT_LIMITS.ref))) &&
+    opt(r.shots, validShots) &&
+    ["views", "likes", "sends", "saves", "follows"].every((k) => opt(r[k], count)) &&
+    opt(r.skip, percent) &&
+    opt(r.learned, upTo(CONTENT_LIMITS.learned))
   );
 }
 
@@ -176,8 +217,11 @@ function validReelLab(r: Record<string, unknown>): boolean {
     list(CONTENT_LIMITS.picks, validPick)(r.picks) &&
     opt(r.series, list(CONTENT_LIMITS.series, text(CONTENT_LIMITS.short))) &&
     opt(r.library, list(CONTENT_LIMITS.library, validLibraryReel)) &&
-    // The playbook's shape is the exporter's: any object (the row's 1 MB cap bounds it).
-    opt(r.playbook, isObj)
+    // The playbook's, style board's and shot bank's shapes are the exporter's: any object (the
+    // row's 1 MB cap bounds them).
+    opt(r.playbook, isObj) &&
+    opt(r.style, isObj) &&
+    opt(r.shotbank, isObj)
   );
 }
 

@@ -17,10 +17,12 @@ import {
   type ContentCard, type LibraryReel, type PlannerPost, type ContentRow, type ContentStage, type ReelLabSnapshot, type ReelStar,
 } from "../domain/content";
 import type { ISODate, Item } from "../domain/types";
+import { isResultCount, isSkipRate, RESULT_COUNTS, type Shot } from "../domain/content";
+import { tidyShots } from "../domain/contentShots";
 
 /** What she fills in when adding a card; the rest (id, status, dates) is the app's. */
 export type CardInput = Pick<ContentCard, "title"> &
-  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId" | "series" | "format" | "sound" | "hook" | "refs">>;
+  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId" | "series" | "format" | "sound" | "hook" | "refs" | "shots" | "views" | "likes" | "sends" | "saves" | "follows" | "skip" | "learned">>;
 
 /** An edit: a field given as undefined is removed. */
 export type CardPatch = Partial<{ [K in Exclude<keyof CardInput, "id">]: CardInput[K] | undefined }>;
@@ -51,6 +53,17 @@ function tidy<T extends CardPatch>(p: T): T {
   if ("notes" in out) {
     const v = typeof out.notes === "string" ? (out.notes as string).trimEnd().slice(0, CONTENT_LIMITS.notes) : "";
     out.notes = v || undefined;
+  }
+  // Content studio (10 Dec 2026): the shot list made valid; results kept only when they are ones.
+  if ("shots" in out) {
+    const shots = tidyShots(out.shots);
+    out.shots = shots.length ? shots : undefined;
+  }
+  for (const k of RESULT_COUNTS) if (k in out && !isResultCount(out[k])) out[k] = undefined;
+  if ("skip" in out && !isSkipRate(out.skip)) out.skip = undefined;
+  if ("learned" in out) {
+    const v = typeof out.learned === "string" ? (out.learned as string).trim().slice(0, CONTENT_LIMITS.learned) : "";
+    out.learned = v || undefined;
   }
   // A time means something only on a day.
   if ("postDate" in out && !out.postDate) out.postTime = undefined;
@@ -177,6 +190,20 @@ export async function updateCard(id: string, patch: CardPatch, today: ISODate): 
       leftPosted: c.stage === "posted" && next.stage !== "posted",
       dayChanged: next.postDate !== undefined && next.postDate !== c.postDate,
     });
+  });
+}
+
+/**
+ * Changes a card's shot list (Projects): `change` gets the list as saved NOW (read inside the write,
+ * so two quick edits never undo each other) and gives the new one.
+ */
+export async function changeShots(id: string, change: (shots: Shot[]) => Shot[], today: ISODate): Promise<void> {
+  await db.transaction("rw", db.content, db.items, async () => {
+    const c = await getCard(id);
+    if (!c || c.status !== "on") return;
+    const next = change(c.shots ?? []);
+    if (next === c.shots) return;
+    await updateCard(id, { shots: next }, today);
   });
 }
 

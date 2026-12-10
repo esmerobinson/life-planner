@@ -2,7 +2,7 @@ import { db } from "./db";
 import {
   addCardTodo, cardFrom, cardTodos, createCard, deleteCard, deleteItem, emptyBin, getCard, getReelLab, importReelLab, listCardBin, listCards,
   importPlannerPosts, importStars, listStars, makeCardFrom, planReel, postReminderTitle, setStar, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
-  updateCard,
+  updateCard, changeShots,
 } from "./repo";
 import { exportBackup, NEWER_BACKUP, parseBackup, restoreBackup } from "./backup";
 import { cardFromReel, cardsInSeries, defaultPostTime, seriesGroups, type ContentCard, type ReelLabSnapshot } from "../domain/content";
@@ -402,5 +402,44 @@ describe("backup and restore", () => {
     const file = JSON.parse(JSON.stringify(await exportBackup(today)));
     file.content = [{ id: "x", kind: "sticker", createdAt: today }];
     expect(() => parseBackup(file)).toThrow(NEWER_BACKUP);
+  });
+});
+
+describe("content studio (10 Dec 2026): shot lists and results on the card", () => {
+  it("a shot list is saved on the card, made valid, and synced", async () => {
+    const c = await createCard({ title: "Pretend episode", series: "Pretend series" }, today);
+    await changeShots(c.id, () => [{ id: "s1", shot: "Pretend dial" }, { id: "s1", shot: "dupe" }, { id: "bad id!", shot: "x".repeat(700) }], today);
+    const got = await getCard(c.id);
+    expect(got!.shots!.map((s) => s.shot)).toEqual(["Pretend dial", "dupe", "x".repeat(600)]);
+    expect(new Set(got!.shots!.map((s) => s.id)).size).toBe(3);
+    expect(await db.pending.get(["content", c.id])).toBeTruthy();
+  });
+
+  it("two quick changes both land (each reads the saved list)", async () => {
+    const c = await createCard({ title: "Pretend episode" }, today);
+    await Promise.all([
+      changeShots(c.id, (s) => [...s, { id: "a", shot: "one" }], today),
+      changeShots(c.id, (s) => [...s, { id: "b", shot: "two" }], today),
+    ]);
+    expect((await getCard(c.id))!.shots!.map((s) => s.id).sort()).toEqual(["a", "b"]);
+  });
+
+  it("an empty list leaves no shots field; results that aren't ones are dropped", async () => {
+    const c = await createCard({ title: "Pretend post", shots: [{ id: "a", shot: "x" }] }, today);
+    await changeShots(c.id, () => [], today);
+    expect(await getCard(c.id)).not.toHaveProperty("shots");
+    await updateCard(c.id, { views: 1200, sends: -2, skip: 140, learned: "  Pretend lesson  " }, today);
+    const got = await getCard(c.id);
+    expect(got).toMatchObject({ views: 1200, learned: "Pretend lesson" });
+    expect(got).not.toHaveProperty("sends");
+    expect(got).not.toHaveProperty("skip");
+  });
+
+  it("emptying the Bin leaves none of the shots or results", async () => {
+    const c = await createCard({ title: "Pretend post", shots: [{ id: "a", shot: "x" }], views: 5, learned: "y" }, today);
+    await deleteCard(c.id, today);
+    await emptyBin(today);
+    const row = await db.content.get(c.id);
+    expect(row).toEqual({ id: c.id, kind: "card", status: "purged", createdAt: today, updatedAt: expect.any(Number) });
   });
 });

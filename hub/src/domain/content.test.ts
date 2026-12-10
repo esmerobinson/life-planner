@@ -1,6 +1,6 @@
 import { GOOD_CARD, INVALID_CONTENT, VALID_CONTENT } from "../../../sync/shared/contentRows";
 import {
-  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, cardFromReel, cardsInSeries, defaultPostTime, MAX_REELLAB_BYTES, MAX_STYLE_BYTES, NO_SERIES, plannerCardId,
+  boardColumns, cardFromBrief, cardFromPick, cardFromPlannerPost, cardFromReel, cardsInSeries, defaultPostTime, MAX_REELLAB_BYTES, MAX_SHOTBANK_BYTES, MAX_STYLE_BYTES, NO_SERIES, plannerCardId,
   lateCards, monthReview, POST_DAYS, postedLog, readReelLabExport, scheduleWeeks, seriesGroups, seriesOptions, shiftMonth, starId,
   stageOfBrief, stagePatch, undatedScheduled, unplannedCards, validContent, type ContentCard,
 } from "./content";
@@ -369,6 +369,28 @@ describe("Reel Lab, folded into the Content area (3 Dec 2026): library, playbook
     const huge = readReelLabExport({ ...base, style: { why: "w".repeat(MAX_STYLE_BYTES) } }, today);
     expect(huge.ok).toBe(true);
     expect(huge.ok && huge.snapshot.style).toBeUndefined();
+  });
+
+  it("the shot bank (Content studio, 10 Dec 2026) comes in whole and syncs in the row; a non-object or one over its cap is left out", () => {
+    const shotbank = { lead: "Pretend lead", stages: [{ id: "hook", name: "Pretend hook", shots: [{ name: "Pretend shot", how: "Pretend how" }] }] };
+    const r = readReelLabExport({ ...base, shotbank }, today);
+    expect(r.ok && r.snapshot.shotbank).toEqual(shotbank);
+    expect(r.ok && validContent(r.snapshot)).toBe(true);
+    for (const bad of ["no", ["no"], null]) {
+      const x = readReelLabExport({ ...base, shotbank: bad }, today);
+      expect(x.ok && x.snapshot.shotbank).toBeUndefined();
+    }
+    const huge = readReelLabExport({ ...base, shotbank: { lead: "w".repeat(MAX_SHOTBANK_BYTES) } }, today);
+    expect(huge.ok && huge.snapshot.shotbank).toBeUndefined();
+  });
+
+  it("with a shot bank, a library too big for one row is still cut to fit, and the shot bank kept", () => {
+    const library = Array.from({ length: 2000 }, (_, i) => ({ code: `L${i}`, premise: "p".repeat(600), take: "t".repeat(300), hook: "h".repeat(300), account: "a".repeat(80) }));
+    const r = readReelLabExport({ ...base, library, shotbank: { stages: [], lead: "l".repeat(40_000) } }, today);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.snapshot.shotbank?.lead).toHaveLength(40_000);
+    expect(new TextEncoder().encode(JSON.stringify(JSON.stringify(r.snapshot))).length).toBeLessThanOrEqual(MAX_REELLAB_BYTES);
   });
 
   it("with a style, a library too big for one row is still cut to fit, and the style kept", () => {

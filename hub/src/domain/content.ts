@@ -34,6 +34,16 @@ export const CONTENT_LIMITS = {
   library: 2000,
   /** Her series names in the import. */
   series: 30,
+  // Content studio (10 Dec 2026): a card's shot list and results.
+  /** Shots in one card's shot list. */
+  shots: 60,
+  /** Each of a shot's words fields. */
+  shotText: 600,
+  /** A shot's length ("2", "1.5 s"). */
+  shotLen: 20,
+  shotId: 32,
+  /** What she learned from a post. */
+  learned: 1000,
 } as const;
 
 /** The Board's columns, in order. */
@@ -130,11 +140,46 @@ export interface ContentCard {
   hook?: string;
   /** The Reel Lab reels it is made from (their codes). */
   refs?: string[];
+  /** Its shot list (Projects, 10 Dec 2026), in filming order. */
+  shots?: Shot[];
+  // Its results (10 Dec 2026), logged 2–3 days after it went out, from Instagram Insights. The
+  // post's link is postedUrl.
+  views?: number;
+  likes?: number;
+  /** Sends (shares). */
+  sends?: number;
+  saves?: number;
+  follows?: number;
+  /** Skip rate, in percent (0–100). */
+  skip?: number;
+  /** What she learned from it. */
+  learned?: string;
   createdAt: ISODate;
   deletedAt?: ISODate;
   /** Sync stamp, as on Item. */
   updatedAt?: number;
 }
+
+/** One shot of a card's shot list (Projects): words she types, and whether it is filmed. */
+export interface Shot {
+  /** Its own id within the list (a list is reordered; React and edits follow the id). */
+  id: string;
+  /** What the shot is (blank while she is about to type it). */
+  shot: string;
+  framing?: string;
+  light?: string;
+  action?: string;
+  /** How long, in seconds, as she writes it. */
+  len?: string;
+  /** A reel it comes from (a code). */
+  ref?: string;
+  /** Filmed. */
+  done?: boolean;
+}
+
+/** The result fields a card can hold (whole numbers, 0 or more), in the order the form shows them. */
+export const RESULT_COUNTS = ["views", "likes", "sends", "saves", "follows"] as const;
+export type ResultCount = (typeof RESULT_COUNTS)[number];
 
 /** One brief from Reel Lab's `ideas/` (her filmable plans). */
 export interface ReelLabBrief {
@@ -227,6 +272,11 @@ export interface ReelLabSnapshot {
    * validContent, like any field a later version adds: the Worker takes it as one (no Worker change).
    */
   style?: Record<string, unknown>;
+  /**
+   * Her shot bank (Content studio, 10 Dec 2026): strategy/shotbank.json as the exporter wrote it
+   * (read with care: any shape; domain/contentShots.ts readShotBank). At most MAX_SHOTBANK_BYTES.
+   */
+  shotbank?: Record<string, unknown>;
   updatedAt?: number;
 }
 
@@ -239,6 +289,7 @@ const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const TOMBSTONE_EMPTY = [
   "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
   "series", "format", "sound", "hook", "refs",
+  "shots", "views", "likes", "sends", "saves", "follows", "skip", "learned",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -254,6 +305,31 @@ export const isContentTime = (v: unknown): v is string => isStr(v) && HHMM.test(
 /** One https address, no spaces. */
 export const isContentLink = (v: unknown): v is string =>
   isStr(v) && v.length <= CONTENT_LIMITS.link && /^https:\/\/[^\s/?#]+[^\s]*$/.test(v);
+
+const SHOT_ID = /^[A-Za-z0-9_-]{1,32}$/;
+export const isShotId = (v: unknown): v is string => isStr(v) && SHOT_ID.test(v);
+
+/** One shot (blank words allowed: a shot just added). */
+const validShot = (v: unknown) =>
+  isObj(v) &&
+  isShotId(v.id) &&
+  upTo(CONTENT_LIMITS.shotText)(v.shot) &&
+  opt(v.framing, upTo(CONTENT_LIMITS.shotText)) &&
+  opt(v.light, upTo(CONTENT_LIMITS.shotText)) &&
+  opt(v.action, upTo(CONTENT_LIMITS.shotText)) &&
+  opt(v.len, upTo(CONTENT_LIMITS.shotLen)) &&
+  opt(v.ref, isReelCode) &&
+  opt(v.done, (x) => typeof x === "boolean");
+
+/** A shot list: at most 60 shots, each id once. */
+export const validShots = (v: unknown): v is Shot[] =>
+  Array.isArray(v) && v.length <= CONTENT_LIMITS.shots && v.every(validShot) &&
+  new Set(v.map((x) => (x as Shot).id)).size === v.length;
+
+/** A result count (views, likes…): a whole number, 0 or more. */
+export const isResultCount = (v: unknown): v is number => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
+/** A skip rate in percent. */
+export const isSkipRate = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100;
 
 function validCard(r: Record<string, unknown>): boolean {
   if (!STATUSES.includes(r.status as string) || !opt(r.deletedAt, isContentDate)) return false;
@@ -275,7 +351,11 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.format, upTo(CONTENT_LIMITS.short)) &&
     opt(r.sound, upTo(CONTENT_LIMITS.sound)) &&
     opt(r.hook, upTo(CONTENT_LIMITS.hook)) &&
-    opt(r.refs, list(CONTENT_LIMITS.refs, text(CONTENT_LIMITS.ref)))
+    opt(r.refs, list(CONTENT_LIMITS.refs, text(CONTENT_LIMITS.ref))) &&
+    opt(r.shots, validShots) &&
+    RESULT_COUNTS.every((k) => opt(r[k], isResultCount)) &&
+    opt(r.skip, isSkipRate) &&
+    opt(r.learned, upTo(CONTENT_LIMITS.learned))
   );
 }
 
@@ -341,7 +421,9 @@ export function validContent(r: unknown): r is ContentRow {
       list(CONTENT_LIMITS.picks, validPick)(r.picks) &&
       opt(r.series, list(CONTENT_LIMITS.series, text(CONTENT_LIMITS.short))) &&
       opt(r.library, list(CONTENT_LIMITS.library, validLibraryReel)) &&
-      opt(r.playbook, isObj)
+      opt(r.playbook, isObj) &&
+      opt(r.style, isObj) &&
+      opt(r.shotbank, isObj)
     );
   }
   return false;
@@ -596,6 +678,9 @@ export const MAX_PLANNER_POSTS = 300;
 export const MAX_REELLAB_BYTES = 900_000;
 /** The most the style board may weigh as JSON (hers is about 6 KB): bigger is left out of the import. */
 export const MAX_STYLE_BYTES = 64_000;
+/** The most the shot bank may weigh as JSON (hers is about 44 KB): bigger is left out of the import. */
+export const MAX_SHOTBANK_BYTES = 96_000;
+const jsonBytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
 const PLANNER_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** A Planner post's card id: from the post's own, so it is never made twice, on any device. */
@@ -721,10 +806,11 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
     series: series.length ? series : undefined,
     library: library.length ? library : undefined,
     playbook: isObj(raw.playbook) ? raw.playbook : undefined,
-    style: isObj(raw.style) && new TextEncoder().encode(JSON.stringify(raw.style)).length <= MAX_STYLE_BYTES ? raw.style : undefined,
+    style: isObj(raw.style) && jsonBytes(raw.style) <= MAX_STYLE_BYTES ? raw.style : undefined,
+    shotbank: isObj(raw.shotbank) && jsonBytes(raw.shotbank) <= MAX_SHOTBANK_BYTES ? raw.shotbank : undefined,
   });
   // Too big for one sync row (the Worker refuses rows over 1 MB): the library is cut from its end
-  // (the oldest saves) until it fits; the briefs, picks, playbook, style and posts always come in whole.
+  // (the oldest saves) until it fits; the briefs, picks, playbook, style, shot bank and posts always come in whole.
   const bytes = (row: ReelLabSnapshot) => new TextEncoder().encode(JSON.stringify(JSON.stringify(row))).length;
   let libraryCut = 0;
   if (bytes(snapshot) > MAX_REELLAB_BYTES && snapshot.library) {
