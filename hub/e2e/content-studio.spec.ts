@@ -255,3 +255,113 @@ for (const width of [390, 1280]) {
     });
   });
 }
+
+/* The checker's notes (14 Dec 2026): Projects opens on the next episode to film; nothing sits
+   under the floating +; the parchment swatch shows on the parchment page; the Reel library's
+   header is one tidy action row (pills, helper text wrapping); a picture pasted or dropped into
+   Visual inspo comes in (synthetic clipboard and drag events, as a real browser sends them). */
+for (const width of [390, 1280]) {
+  test.describe(`Content studio checker fixes at ${width}px`, () => {
+    test("Projects opens on the next episode to film (Today's pick), not the first in the list", async ({ page }) => {
+      await open(page, width, "/area/content?tab=projects");
+      await expect(page.locator("h2.cs-eptitle")).toHaveText("Pretend phone · 01");
+      await expect(page.getByRole("navigation", { name: "Episodes" }).getByRole("button", { name: /Pretend phone · 01/ })).toHaveAttribute("aria-current", "true");
+    });
+
+    test("nothing in Content ends under the floating +, scrolled to the bottom", async ({ page }) => {
+      for (const tab of ["today", "board", "schedule", "projects", "reellab", "creators", "inspo", "advice", "style", "coach"]) {
+        await open(page, width, `/area/content?tab=${tab}`);
+        await page.waitForTimeout(300);
+        await page.evaluate(() => {
+          window.scrollTo(0, document.documentElement.scrollHeight);
+          const main = document.querySelector("main.app-content");
+          if (main) main.scrollTop = main.scrollHeight;
+        });
+        const fab = (await page.getByRole("button", { name: "Add", exact: true }).boundingBox())!;
+        const lastBottom = await page.evaluate(() => {
+          const kids = [...document.querySelectorAll(".cs *")].filter(
+            (e) => !e.closest(".add-fab, .add-pop, .add-shade, .did-sheet, .shell-undo, .peek, .farm-nook, .visually-hidden, [role=dialog]") && e.getBoundingClientRect().height > 0 && e.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true }),
+          );
+          return Math.max(...kids.map((e) => e.getBoundingClientRect().bottom));
+        });
+        expect(lastBottom, `tab ${tab}`).toBeLessThanOrEqual(fab.y);
+        // Mid-page too: a row brought into view (a Tab, a scrollIntoView) stops clear of the +.
+        const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0);
+        expect(pad, `tab ${tab}`).toBeGreaterThanOrEqual(page.viewportSize()!.height - fab.y);
+      }
+    });
+
+    test("palette swatches have a 1px border in the line colour (the parchment one shows)", async ({ page }) => {
+      await open(page, width, "/area/content?tab=style");
+      const chip = page.locator(".content-swatch-chip").first();
+      await expect(chip).toHaveCSS("border-top-width", "1px");
+      await expect(chip).toHaveCSS("border-top-style", "solid");
+      const [border, line] = await chip.evaluate((el) => {
+        const probe = document.createElement("span");
+        probe.style.color = "var(--cs-line)";
+        el.closest(".cs")!.appendChild(probe);
+        const l = getComputedStyle(probe).color;
+        probe.remove();
+        return [getComputedStyle(el).borderTopColor, l];
+      });
+      expect(border).toBe(line);
+      await shoot(page, `fix-style-${width}`);
+    });
+
+    test("the Reel library header: one action row of pills, helper text wraps, nothing clipped", async ({ page }) => {
+      await open(page, width, "/area/content?tab=reellab");
+      const row = page.locator(".content-actions");
+      await expect(row).toBeVisible();
+      const coach = row.getByRole("link", { name: "Open the Coach" });
+      const board = row.getByRole("link", { name: "Open the Reel Lab board" });
+      const imp = row.getByText("Import from Reel Lab");
+      for (const el of [coach, board, imp]) {
+        await expect(el).toBeVisible();
+        await expect(el).toHaveCSS("border-top-left-radius", "999px");
+        expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+      }
+      // Helper lines wrap inside the page: nothing runs past its box or the window.
+      const clipped = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>(".content-reellab-head *")]
+          .filter((e) => e.offsetParent !== null && !e.closest(".visually-hidden"))
+          .filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > window.innerWidth - 8)
+          .map((e) => e.className + ": " + (e.textContent ?? "").slice(0, 40)),
+      );
+      expect(clipped).toEqual([]);
+      await noSideways(page);
+      await targets44(page);
+      await shoot(page, `fix-library-head-${width}`);
+    });
+
+    for (const how of ["paste on the page", "paste in the drop zone", "drop"] as const) {
+      test(`Visual inspo: a picture comes in by ${how}`, async ({ page }) => {
+        await open(page, width, "/area/content?tab=inspo");
+        await expect(page.getByText(/stay on this device only/)).toBeVisible();
+        const zone = page.getByLabel(/drop/i).and(page.locator(".cs-drop"));
+        if (how === "paste in the drop zone") await zone.focus();
+        await page.evaluate(
+          async ({ b64, how }) => {
+            const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+            const dt = new DataTransfer();
+            dt.items.add(new File([bytes], "pretend.png", { type: "image/png" }));
+            const zone = document.querySelector(".cs-drop")!;
+            if (how === "drop") {
+              zone.dispatchEvent(new DragEvent("dragenter", { bubbles: true, cancelable: true, dataTransfer: dt }));
+              zone.dispatchEvent(new DragEvent("dragover", { bubbles: true, cancelable: true, dataTransfer: dt }));
+              zone.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: dt }));
+            } else {
+              const target = how === "paste in the drop zone" ? zone : document.body;
+              target.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: dt }));
+            }
+          },
+          { b64: PNG.toString("base64"), how },
+        );
+        const dlg = page.getByRole("dialog", { name: "Picture" });
+        await expect(dlg).toBeVisible();
+        await dlg.getByRole("textbox", { name: "Note" }).fill(`Pretend ${how}`);
+        await dlg.getByRole("button", { name: "Save" }).click();
+        await expect(page.getByRole("list", { name: "Wall" })).toContainText(`Pretend ${how}`);
+      });
+    }
+  });
+}

@@ -7,7 +7,7 @@ import type { ISODate } from "../../domain/types";
 import { DATA_ERROR, useSaveError } from "../messages";
 import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
-import { CoachLink } from "./reelLab/CoachLink";
+import { CoachButton } from "./reelLab/CoachLink";
 import { useReelLab } from "./useReelLab";
 import { fromPicks, fromSynced } from "./reelLab/reels";
 
@@ -116,21 +116,32 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
   const synced = useMemo(() => (lab?.library ? fromSynced(lab.library) : fromPicks(lab?.picks ?? [])), [labStamp]);
   return (
     <div className="content-reellab">
-      <p>{W.reelLabIntro}</p>
-      <CoachLink url={lab?.boardUrl} />
-      <div className="form-row content-import">
-        <label className="btn-secondary content-import-button">
-          {W.importButton}
-          <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
-        </label>
-        {lab?.boardUrl && (
-          <a className="quiet-link" href={lab.boardUrl} target="_blank" rel="noreferrer">
-            {W.openBoard}
-          </a>
-        )}
+      <div className="content-reellab-head">
+        <p>{W.reelLabIntro}</p>
+        {/* One action row (checker, 14 Dec): the import, the board and the Coach as the studio's pills. */}
+        <div className="cs-btnrow content-actions">
+          <label className="cs-btn cs-pri content-import-button">
+            {W.importButton}
+            <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
+          </label>
+          {lab?.boardUrl && (
+            <a className="cs-btn content-board-link" href={lab.boardUrl} target="_blank" rel="noreferrer">
+              {W.openBoard}
+            </a>
+          )}
+          <CoachButton url={lab?.boardUrl} />
+        </div>
+        <p className="strip-meta content-actions-help">
+          {(imported || loaded) && (
+            <>
+              <span>{imported ? W.lastImported(imported) : W.nothingImported}</span>
+              {" · "}
+            </>
+          )}
+          <span>{W.importHelp}</span>
+        </p>
+        {lab?.boardUrl && <p className="strip-meta content-actions-help">{W.coachWhy}</p>}
       </div>
-      <p className="strip-meta">{imported ? W.lastImported(imported) : loaded ? W.nothingImported : ""}</p>
-      <p className="strip-meta">{W.importHelp}</p>
       {message && (
         <p className="form-message" role="status">
           {message}

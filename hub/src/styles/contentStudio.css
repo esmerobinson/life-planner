@@ -671,16 +671,24 @@
   border-radius: 12px;
   padding: 6px 8px;
 }
+/* The Reel library's header: the import, the board and the Coach in one row of the studio's pills
+   (.cs-btn; the import is the filled one), the helper lines wrapping under it. */
+.cs .content-reellab-head {
+  margin-bottom: 18px;
+}
+.cs .content-actions {
+  margin: 10px 0 6px;
+}
 .cs .content-import-button {
-  border: 2px solid var(--cs-accent);
-  color: var(--cs-accent);
-  background: transparent;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-weight: 700;
+  cursor: pointer;
+}
+.cs .content-actions-help,
+.cs .content-coach-why {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.cs .content-coach {
+  margin: 0 0 14px;
 }
 
 /* The Reel library: each reel a card with a film strip (the board's contact-sheet wall) */
@@ -1217,15 +1225,17 @@
   }
 }
 
-/* The Coach link on Reel library and Creator advice: the board's pill. */
-.cs .content-coach-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 7px 14px;
-  border: 2px solid var(--cs-accent);
-  border-radius: 999px;
-  color: var(--cs-accent);
-  font-weight: 700;
-  text-decoration: none;
+/* Palette chips: a 1px line so a chip the page's own colour (parchment) still shows. */
+.cs .content-swatch-chip {
+  border: 1px solid var(--cs-line);
+  box-sizing: border-box;
+}
+
+/* Safe room for the floating +: a row brought into view (Tab, a jump) stops clear of it, as the
+   page's bottom padding does for the last row (add.css). */
+html:has(.cs) {
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+html:has(.is-phone .cs) {
+  scroll-padding-bottom: calc(126px + env(safe-area-inset-bottom));
 }
