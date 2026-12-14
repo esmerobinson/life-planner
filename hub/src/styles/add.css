@@ -46,6 +46,15 @@ button.add-fab {
   padding-bottom: calc(126px + env(safe-area-inset-bottom));
 }
 
+/* Content (14 Dec checker note): a row brought into view mid-page (Tab, a jump) also stops clear of
+   the button, with the same room as above. Content only for now; other pages could follow. */
+html:has(.cs) {
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+html:has(.is-phone .cs) {
+  scroll-padding-bottom: calc(126px + env(safe-area-inset-bottom));
+}
+
 /* Desktop: the card just above the button. */
 .add-pop {
   position: fixed;

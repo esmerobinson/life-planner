@@ -1230,12 +1230,3 @@
   border: 1px solid var(--cs-line);
   box-sizing: border-box;
 }
-
-/* Safe room for the floating +: a row brought into view (Tab, a jump) stops clear of it, as the
-   page's bottom padding does for the last row (add.css). */
-html:has(.cs) {
-  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
-}
-html:has(.is-phone .cs) {
-  scroll-padding-bottom: calc(126px + env(safe-area-inset-bottom));
-}
