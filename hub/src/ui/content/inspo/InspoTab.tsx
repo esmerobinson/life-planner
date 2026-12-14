@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ClipboardEvent as ReactClipboardEvent, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { seriesOptions, type ContentCard } from "../../../domain/content";
 import { CONTENT_WORDS as W } from "../contentWords";
@@ -211,7 +211,6 @@ export function InspoTab({ cards }: { cards: ContentCard[] }) {
         className={over ? "cs-drop is-over" : "cs-drop"}
         tabIndex={0}
         aria-label={W.dropZone}
-        onPaste={(e: ReactClipboardEvent) => e.stopPropagation()}
         onDragOver={(e: DragEvent) => {
           e.preventDefault();
           setOver(true);
