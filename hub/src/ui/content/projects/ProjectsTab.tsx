@@ -5,6 +5,7 @@ import { CONTENT_LIMITS, reelUrl, seriesOptions, sortCards, type ContentCard, ty
 import {
   addBankShot, addShot, moveShot, readShotBank, removeShot, shotListText, shotProgress, updateShot, type BankShot,
 } from "../../../domain/contentShots";
+import { nextToFilm } from "../../../domain/contentToday";
 import { shortDate } from "../../../domain/display";
 import type { ISODate } from "../../../domain/types";
 import { useSaveError } from "../../messages";
@@ -282,9 +283,13 @@ export function ProjectsTab({ cards, today, onChanged }: { cards: ContentCard[];
   const [project, setProject] = useState<string | undefined>(fromUrl?.series);
   const [adding, setAdding] = useState<"project" | "episode" | null>(null);
   const [message, setMessage] = useState("");
-  const shownProject = project && names.includes(project) ? project : fromUrl?.series ?? names[0];
+  // With no episode asked for, open on the next one to film (Today's own pick, nextToFilm), and in a
+  // chosen project on its next one; the first in the list only when nothing there is next.
+  const next = nextToFilm(live, today);
+  const nextProject = next?.series && names.includes(next.series) ? next.series : undefined;
+  const shownProject = project && names.includes(project) ? project : fromUrl?.series ?? nextProject ?? names[0];
   const episodes = live.filter((c) => c.series === shownProject);
-  const ep = (fromUrl && fromUrl.series === shownProject ? fromUrl : undefined) ?? episodes[0];
+  const ep = (fromUrl && fromUrl.series === shownProject ? fromUrl : undefined) ?? nextToFilm(episodes, today) ?? episodes[0];
 
   function openEpisode(id: string) {
     const next = new URLSearchParams(params);

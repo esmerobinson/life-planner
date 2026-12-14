@@ -112,6 +112,34 @@ describe("Projects: series → episodes, each with its shot list", () => {
     expect(await screen.findByText("1 of 2 shots filmed")).toBeInTheDocument();
   });
 
+  it("opens on the next episode to film (the same pick as Today), not the first in the list", async () => {
+    await db.content.bulkPut([
+      // "Another series" sorts first; nothing in it is next to film.
+      card("other1", { title: "Pretend other 1", series: "Another series" }),
+      // The posted one sorts first in its series (its day is earlier); ep9 is next (posts 15 Dec).
+      card("past", { title: "Pretend posted one", series: "Zed series", stage: "posted", postDate: "2026-12-08" }),
+      card("ep9", { title: "Pretend episode 9", series: "Zed series", postDate: "2026-12-15" }),
+    ]);
+    renderApp("/area/content?tab=projects", TODAY);
+    expect(await screen.findByRole("heading", { name: "Pretend episode 9" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Project" })).toHaveValue("Zed series");
+    const eps = screen.getByRole("navigation", { name: "Episodes" });
+    expect(within(eps).getByRole("button", { name: /Pretend episode 9/ })).toHaveAttribute("aria-current", "true");
+  });
+
+  it("choosing another project opens its next episode to film", async () => {
+    await db.content.bulkPut([
+      card("past", { title: "Pretend posted one", series: "Zed series", stage: "posted", postDate: "2026-12-08" }),
+      card("ep9", { title: "Pretend episode 9", series: "Zed series", postDate: "2026-12-15" }),
+      card("ep2", { title: "Pretend episode 2", series: "Pretend series", postDate: "2026-12-17" }),
+      card("ep0", { title: "Pretend episode 0", series: "Pretend series", stage: "posted", postDate: "2026-12-01" }),
+    ]);
+    renderApp("/area/content?tab=projects", TODAY);
+    expect(await screen.findByRole("heading", { name: "Pretend episode 9" })).toBeInTheDocument();
+    await user().selectOptions(screen.getByRole("combobox", { name: "Project" }), "Pretend series");
+    expect(await screen.findByRole("heading", { name: "Pretend episode 2" })).toBeInTheDocument();
+  });
+
   it("add, reorder, and delete only on a second tap", async () => {
     renderApp("/area/content?tab=projects", TODAY);
     await user().click(await screen.findByRole("button", { name: "+ Add shot" }));
