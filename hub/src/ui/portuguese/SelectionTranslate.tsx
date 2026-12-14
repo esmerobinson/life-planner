@@ -104,6 +104,14 @@ export function SelectionTranslate({ root, chapter, onShow }: SelectionTranslate
       // (A test browser without layout has no boxes: the pill still shows.)
       const rects = typeof range.getClientRects === "function" ? range.getClientRects() : [];
       const box = rects.length ? rects[rects.length - 1]! : typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect() : { bottom: 0, left: 0 };
+      // only the chapter text scrolls (.pt-scroll): once the selection has scrolled out of that
+      // box the pill would float over the title or the strip, so it hides until she scrolls back
+      const start = range.startContainer;
+      const scroller = (start instanceof Element ? start : start.parentElement)?.closest(".pt-scroll");
+      if (scroller && rects.length && !pressing.current) {
+        const frame = scroller.getBoundingClientRect();
+        if (frame.height > 0 && (box.bottom < frame.top || box.bottom > frame.bottom)) return setState(null);
+      }
       const top = box.bottom + 6;
       const left = Math.max(8, Math.min(box.left, window.innerWidth - 140));
       setState((s) => (s && s.top === top && s.left === left && s.pick.para === pick.para && s.pick.start === pick.start && s.pick.end === pick.end ? s : { pick, top, left }));

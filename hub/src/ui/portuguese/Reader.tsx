@@ -94,19 +94,83 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
   const [lastInView, setLastInView] = useState(false);
   const visible = useRef(new Set<number>());
   const refs = useRef<(HTMLDivElement | null)[]>([]);
-  // true until the restore scroll has landed: early observer reports (paragraph 0) must not overwrite the saved spot
-  const settling = useRef(savedPos(chapter) > 0);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  /** The saved paragraph this chapter opened at (Reader remounts per chapter: key={chapter.n}). */
+  const start = useRef(savedPos(chapter)).current;
+  /**
+   * True while she is being put back at `start`. Her place is never written from what happens to
+   * be on screen then (the page is still fitting the window; a background tab runs no observers;
+   * near the end of a chapter the box can't bring `start` to its top): it only starts following
+   * the text once she scrolls it herself. Esme's rule: never lose what she had.
+   */
+  const restoring = useRef(start > 0);
+  /** Read the paragraphs on screen into the place and the Finished button. */
+  const sync = useRef(() => {});
+  sync.current = () => {
+    setLastInView(visible.current.has(paras.length - 1));
+    if (restoring.current) return;
+    if (visible.current.size > 0) setCurrent(Math.min(...visible.current));
+  };
   const noObserver = typeof IntersectionObserver === "undefined";
 
   const built = useMemo(() => paras.map((p) => pieces(p.tokens)), [paras]);
 
-  // restore the saved paragraph once
+  // Put her back at the saved paragraph. When the page fits the window only .pt-scroll scrolls,
+  // and it gets its height a moment after this first runs: go there again each time the box
+  // changes size, scrolling the box itself, until she scrolls on her own.
   useEffect(() => {
-    const start = savedPos(chapter);
-    if (start > 0) refs.current[start]?.scrollIntoView?.();
-    // if the saved paragraph never reports, stop waiting
-    const t = setTimeout(() => (settling.current = false), 1500);
-    return () => clearTimeout(t);
+    if (start <= 0) return;
+    /** Where go() last left the box: a scroll event there is ours, not hers. */
+    let landedTop: number | null = null;
+    const go = () => {
+      const target = refs.current[start];
+      const box = scrollRef.current;
+      if (!target) return;
+      if (box && box.scrollHeight > box.clientHeight) {
+        box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        landedTop = box.scrollTop;
+        // an earlier try (before the box had its height) may have scrolled the page itself;
+        // undo that only when the page now fits the window (on a short window it still scrolls)
+        const doc = document.documentElement;
+        if (window.scrollY && doc.scrollHeight <= window.innerHeight + 1) window.scrollTo(0, 0);
+      } else {
+        target.scrollIntoView?.();
+      }
+    };
+    go();
+    let ro: ResizeObserver | undefined;
+    if (scrollRef.current && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => restoring.current && go());
+      ro.observe(scrollRef.current);
+    }
+    // Her own scroll of the text: the text box moves (or, when the page doesn't fit and the box
+    // doesn't scroll, the page does) away from where go() put it, right after a wheel, touch, key
+    // or press, or by a long way (a scrollbar drag, find in page). Scrolling the details panel,
+    // the folder tabs or a sheet never counts, nor does go() re-aiming after a resize.
+    let intent = 0;
+    const onIntent = () => (intent = Date.now());
+    const onScroll = (e: Event) => {
+      if (!restoring.current) return;
+      const box = scrollRef.current;
+      const boxScrolls = !!box && box.scrollHeight > box.clientHeight;
+      const reading = boxScrolls ? e.target === box : e.target === document;
+      if (!reading) return;
+      const moved = boxScrolls && landedTop !== null ? Math.abs(box!.scrollTop - landedTop) : Infinity;
+      if (moved <= 2) return;
+      if (moved < 40 && Date.now() - intent > 1000) return;
+      if (moved === Infinity && Date.now() - intent > 1000) return;
+      restoring.current = false;
+      ro?.disconnect();
+      sync.current();
+    };
+    const intents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    intents.forEach((e) => window.addEventListener(e, onIntent, { capture: true, passive: true }));
+    window.addEventListener("scroll", onScroll, true);
+    return () => {
+      ro?.disconnect();
+      intents.forEach((e) => window.removeEventListener(e, onIntent, true));
+      window.removeEventListener("scroll", onScroll, true);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapter.n]);
 
@@ -119,12 +183,7 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
         if (e.isIntersecting) visible.current.add(i);
         else visible.current.delete(i);
       }
-      if (settling.current) {
-        if (!visible.current.has(savedPos(chapter))) return;
-        settling.current = false;
-      }
-      if (visible.current.size > 0) setCurrent(Math.min(...visible.current));
-      setLastInView(visible.current.has(paras.length - 1));
+      sync.current();
     });
     refs.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
@@ -160,6 +219,8 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
           Paragraph {current + 1} of {paras.length} · about {minutesLeft(chapter, current)} min left
         </span>
       </div>
+      {/* only this part scrolls when the page fits the window (portuguese.css .is-fit) */}
+      <div className="pt-scroll" ref={scrollRef}>
       {paras.map((p, i) => (
         <div className="pt-para" key={i} data-para={i} ref={(el) => (refs.current[i] = el)}>
           {(i === 0 || p.page !== paras[i - 1].page) && <div className="pt-pagemark">— p. {p.page} —</div>}
@@ -200,6 +261,7 @@ export function Reader({ chapter, selected, onPick, onFinished, finished, kinds 
           {finished ? "Finished ✓" : "Finished chapter"}
         </button>
       )}
+      </div>
     </article>
   );
 }

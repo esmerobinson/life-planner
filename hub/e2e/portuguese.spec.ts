@@ -14,6 +14,26 @@ async function noSideways(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 }
 
+/** After a reload: the text box itself scrolled to paragraph n (its top at the box's top), and
+ *  past the time any settling could take, the saved place is still n. */
+async function landedAt(page: Page, n: number) {
+  await page.waitForTimeout(3000);
+  expect(await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"))).toBe(String(n));
+  await expect(page.locator(".pt-progress")).toContainText(`Paragraph ${n + 1} of`);
+  // at the top of the box, or (near the end, where it can't go higher) the box scrolled to its
+  // end with the paragraph showing
+  const landed = await page.evaluate((n) => {
+    const el = document.querySelector(".pt-scroll")!;
+    const box = el.getBoundingClientRect();
+    const para = document.querySelector(`[data-para="${n}"]`)!.getBoundingClientRect();
+    const atTop = Math.abs(para.top - box.top) < 3;
+    const atEnd = el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+    const showing = para.bottom > box.top + 2 && para.top < box.bottom - 2;
+    return { ok: atTop || (atEnd && showing), atTop, atEnd, showing, top: el.scrollTop, max: el.scrollHeight - el.clientHeight };
+  }, n);
+  expect(landed, JSON.stringify(landed)).toMatchObject({ ok: true });
+}
+
 /** A "Portuguese" habit (5 a week, which the page links to by its name) and chapter 1 finished. */
 async function seed(page: Page) {
   await page.goto("/");
@@ -87,6 +107,47 @@ for (const width of [1280, 390]) {
       // Home: the habit is ticked
       await page.goto("/");
       await expect(page.getByRole("checkbox", { name: "Done: Portuguese" }).first()).toBeChecked();
+    });
+
+    test("only the chapter text scrolls: the strip, steps and title stay; the place is kept on reload", async ({ page }) => {
+      await page.goto("/portuguese");
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      const scroller = page.locator(".pt-scroll");
+      await expect(page.locator(".pt-body.is-fit")).toBeVisible();
+      // the text box is taller inside than it shows: it scrolls on its own
+      expect(await scroller.evaluate((el) => el.scrollHeight > el.clientHeight + 50)).toBe(true);
+
+      await scroller.hover();
+      await page.mouse.wheel(0, 2500);
+      await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(500);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      const inView = async (sel: string) => {
+        const box = await page.locator(sel).first().boundingBox();
+        return !!box && box.y >= 0 && box.y + box.height <= (page.viewportSize()?.height ?? 0);
+      };
+      expect(await inView(".pt-strip")).toBe(true);
+      expect(await inView(".pt-steps")).toBe(true);
+      expect(await inView(".pt-title")).toBe(true);
+      await expect(page.locator(".pt-progress")).not.toContainText("Paragraph 1 of");
+      await noSideways(page);
+      await shoot(page, `portuguese-scrolled-${width}`);
+
+      const saved = await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"));
+      expect(Number(saved)).toBeGreaterThan(0);
+      await page.reload();
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      await landedAt(page, Number(saved));
+
+      // a place at the very last paragraph (which can't reach the top of the box) is kept too
+      const last = (await page.locator(".pt-para").count()) - 1;
+      await page.evaluate((n) => localStorage.setItem("esmeworld.pt.pos.1", String(n)), last);
+      await page.reload();
+      await expect(page.getByText("Chapter 1 of")).toBeVisible();
+      await landedAt(page, last);
+      // tapping a word there doesn't move the place
+      await page.locator(`[data-para="${last}"] .pt-text button`).first().click();
+      await page.waitForTimeout(1500);
+      expect(await page.evaluate(() => localStorage.getItem("esmeworld.pt.pos.1"))).toBe(String(last));
     });
 
     test("a fresh start opens chapter 1; phrases keep their spaces and a word links to its phrase", async ({ page }) => {

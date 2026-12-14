@@ -764,7 +764,7 @@
   "ir#go": {
     "kind": "verb",
     "lemma": "ir",
-    "gloss": "to go · (here) to move",
+    "gloss": "to go · to move",
     "verb": {
       "form": "Irregular: vou, vai, vamos, vão; past fui, foi, fomos, foram (the same as ser).",
       "use": "Ir and ser share the whole pretérito: fui, foi, fomos, foram, and future subjunctive (for, formos). Look at what follows: a place (para, a) means ir; a description means ser.",
@@ -1500,7 +1500,7 @@
   "vir#come": {
     "kind": "verb",
     "lemma": "vir",
-    "gloss": "to come · (here) to date from",
+    "gloss": "to come · to date from",
     "verb": {
       "form": "Irregular: venho, vem, vimos, vêm; past vim, veio.",
       "use": "Vir is irregular: venho, vem, vimos, vêm; past vim, veio; imperfect vinha; future subjunctive vier ('quando você vier' = when you come).",
@@ -2586,9 +2586,9 @@
     "kind": "verb",
     "lemma": "aguentar",
     "gloss": "to bear · to stand · to take",
-    "note": "Spelled 'aguenta' since 2009 (no ¨).",
+    "note": "The book's text spells it agüentar, with ¨: a 20th-century spelling. Aguentar since 2009.",
     "verb": {
-      "form": "Regular -ar verb. Spelled agüentar in the book (1899).",
+      "form": "Regular -ar verb.",
       "use": "Aguentar = to put up with, to hold out. Very common: não aguento mais = I can't take it any more. Aguenta firme! = hang in there!",
       "ex": [
         [
@@ -13051,7 +13051,13 @@
     "kind": "word",
     "lemma": "utilidade",
     "gloss": "use · usefulness · purpose",
-    "info": "Usefulness, use: por utilidade astronômica = for some astronomical purpose. Probably a joke on 'desapropriação por utilidade pública' (compulsory purchase for public use), the legal formula used to pull down buildings in Rio: here the 'theatre' (the Earth) is pulled down for astronomy."
+    "info": "Usefulness, use; what something is for."
+  },
+  "por-utilidade-astronômica#phrase": {
+    "kind": "phrase",
+    "lemma": "por utilidade astronômica",
+    "gloss": "for astronomical purposes",
+    "info": "A joke on 'desapropriação por utilidade pública' (compulsory purchase for public use), the legal wording used to pull down buildings in Rio: here the 'theatre' (the Earth) is pulled down for astronomy."
   },
   "astronômico#astronomical": {
     "kind": "word",

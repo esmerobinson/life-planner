@@ -98,6 +98,15 @@
 .pt-reading { flex: 3 1 440px; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-stack); align-items: flex-start; }
 .pt-reading > .pt-reader { align-self: stretch; }
 
+/* Esme, 2026-12-09: only the chapter text scrolls. The row takes the window height left under
+   the steps (--pt-fit, PortuguesePage useFitHeight); the reader card keeps its title and progress
+   line and scrolls its paragraphs; the panel beside it scrolls on its own if it is longer. */
+.pt-body.is-fit { height: var(--pt-fit); align-items: stretch; }
+.pt-body.is-fit .pt-reading { height: 100%; }
+.pt-body.is-fit .pt-reading > .pt-reader { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.pt-body.is-fit .pt-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.pt-body.is-fit > .pt-details { align-self: flex-start; max-height: 100%; overflow-y: auto; }
+
 /* a saved list (folder tab): the reader's panel values, the details panel's 10px gap */
 .pt-saved { background: #fff4d8; border-radius: 16px; padding: 28px 36px; display: flex; flex-direction: column; gap: 10px; }
 .pt-saved > .pt-title, .pt-saved > .pt-muted { margin: 0; }
