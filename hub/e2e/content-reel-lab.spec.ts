@@ -93,6 +93,8 @@ async function onMac(page: Page) {
 }
 
 async function open(page: Page, width: number, path: string) {
+  // Instagram's embed (the in-app player) never reaches the network in a test.
+  await page.route("https://www.instagram.com/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<p>Pretend player</p>" }));
   await page.clock.setFixedTime(new Date(`${DAY}T10:00:00`));
   await page.setViewportSize({ width, height: 900 });
   await page.goto(path);
@@ -126,7 +128,7 @@ for (const width of [390, 1280]) {
       expect(await grid.getByRole("button", { name: /^Open: / }).count()).toBeLessThan(62);
       await expect(page.getByRole("button", { name: "Star: Pretend lamp at night" })).toHaveAttribute("aria-pressed", "true");
       await page.getByRole("searchbox", { name: "Search reels" }).fill("tiny phone");
-      await expect(page.getByText("1 of 62 reels")).toBeVisible();
+      await expect(page.getByText("1 reel", { exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Star: Pretend tiny phone game" }).click();
       await page.getByRole("button", { name: "Open: Pretend tiny phone game" }).click();
       const reel = page.getByRole("dialog", { name: "Pretend tiny phone game" });
@@ -134,14 +136,14 @@ for (const width of [390, 1280]) {
       await noSideways(page);
       await shoot(page, `content-reellab-library-${width}`);
       await reel.getByRole("button", { name: "Plan this: Pretend tiny phone game" }).click();
-      await expect(page.getByRole("complementary", { name: "Pretend tiny phone game (@pretend_maker)" })).toContainText("From starred reel FAKEcode01");
+      await expect(page.getByRole("complementary", { name: "My version: Pretend tiny phone game" })).toContainText("From starred reel FAKEcode01");
 
       await page.reload();
       await expect(page.getByRole("tablist", { name: "Content spaces" })).toBeVisible();
       await expect(page.getByRole("button", { name: "Star: Pretend tiny phone game" })).toHaveAttribute("aria-pressed", "true");
       // The card Plan this made is still open after the reload (?open= in the URL, as everywhere in the
       // app); on a phone that panel covers the page, so close it (Back there, Close on a computer) first.
-      const card = page.getByRole("complementary", { name: "Pretend tiny phone game (@pretend_maker)" });
+      const card = page.getByRole("complementary", { name: "My version: Pretend tiny phone game" });
       await expect(card).toBeVisible();
       await card.getByRole("button", { name: width === 390 ? "Back" : "Close", exact: true }).click();
       await expect(card).toHaveCount(0);
@@ -151,7 +153,7 @@ for (const width of [390, 1280]) {
       // The reel panel is full width on a phone: close it before going to the Board.
       await reelAgain.getByRole("button", { name: "Close", exact: true }).click();
       await goTab(page, "Make", "Planner");
-      await expect(page.getByRole("region", { name: /^Idea, / }).getByText("Pretend tiny phone game (@pretend_maker)")).toBeVisible();
+      await expect(page.getByRole("region", { name: /^Idea, / }).getByText("My version: Pretend tiny phone game")).toBeVisible();
     });
 
     test("on the Mac: the pictures come from the Mac app; the reel's frames and transcript", async ({ page }) => {
@@ -159,12 +161,13 @@ for (const width of [390, 1280]) {
       await open(page, width, "/area/content?tab=reellab");
       await importExport(page);
       const grid = page.getByRole("list", { name: "Reel library" });
-      await expect(grid.locator("img").first()).toHaveAttribute("src", "/reel-lab-files/reels/FAKEcode01/hook.jpg");
+      // The board's film strip: the clean frames, never the contact sheet (hook.jpg) (15 Dec 2026).
+      await expect(grid.locator("img").first()).toHaveAttribute("src", "/reel-lab-files/reels/FAKEcode01/f1.jpg");
       await expect(page.getByText("Open on your Mac for pictures.")).toHaveCount(0);
       await page.getByRole("button", { name: "Open: Pretend tiny phone game" }).click();
       const reel = page.getByRole("dialog", { name: "Pretend tiny phone game" });
-      // Its three frames; the contact sheet is a fourth picture, folded away until "Contact sheet" opens.
-      await expect(reel.locator(".content-reel-frames img")).toHaveCount(3);
+      // Instagram's player in the app (stubbed here); the contact sheet folded away until "Contact sheet" opens.
+      await expect(reel.locator("iframe.cs-player-frame")).toHaveAttribute("src", "https://www.instagram.com/reel/FAKEcode01/embed/");
       await expect(reel.locator("img.content-reel-sheet")).toBeHidden();
       await reel.getByText("Contact sheet").click();
       await expect(reel.locator("img.content-reel-sheet")).toBeVisible();
@@ -183,7 +186,8 @@ for (const width of [390, 1280]) {
       await goTab(page, "Guide", "Creator advice");
       await expect(page).toHaveURL(/tab=advice/);
       await expect(page.getByRole("navigation", { name: "Creator advice sections" }).getByRole("link")).toHaveCount(4);
-      await expect(page.getByRole("region", { name: "Pretend week" })).toContainText("Tue Pretend type: Pretend what");
+      // The board's look (15 Dec 2026): the week as day cards.
+      await expect(page.getByRole("region", { name: "Pretend week" }).locator(".cs-wday").first()).toContainText("Pretend what");
       await expect(page.getByRole("region", { name: "Pretend table" }).getByRole("table")).toContainText("a1");
       await expect(page.getByRole("region", { name: "Every tip from your Guidance saves (1)" })).toContainText("Pretend tip");
       await expect(page.getByRole("link", { name: "Open the Coach" })).toBeVisible();

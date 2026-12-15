@@ -145,7 +145,7 @@ for (const width of [390, 1280]) {
       await goTab(page, "Make");
       await expect(page.getByRole("tab", { name: "Projects" })).toHaveAttribute("aria-selected", "true");
       await goTab(page, "Guide");
-      await expect(page.getByRole("tablist", { name: "Guide tabs" }).getByRole("tab")).toHaveText(["Creator advice", "Style", "Coach"]);
+      await expect(page.getByRole("tablist", { name: "Guide tabs" }).getByRole("tab")).toHaveText(["Direction", "Creator advice", "Style", "Coach"]);
       await noSideways(page);
 
       // Another area keeps its own look.
@@ -195,7 +195,7 @@ for (const width of [390, 1280]) {
       await panel.getByRole("textbox", { name: "Sends (shares)" }).fill("31");
       await panel.getByRole("textbox", { name: "Skip rate %" }).fill("38");
       await panel.getByRole("textbox", { name: "What I learned" }).fill("Pretend lesson");
-      await panel.getByRole("button", { name: "Save" }).click();
+      await panel.getByRole("button", { name: "Done" }).click();
       await expect(panel).toHaveCount(0);
       await page.getByRole("button", { name: "Results" }).click();
       await expect(page).toHaveURL(/view=results/);

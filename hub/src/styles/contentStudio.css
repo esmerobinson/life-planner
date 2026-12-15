@@ -1319,13 +1319,22 @@
   object-fit: contain;
 }
 .cs .cs-reelbody {
-  padding: 13px 16px 16px;
+  padding: 8px 16px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   min-height: 0;
   flex: 1;
+  overflow: hidden;
+}
+/* Each line keeps its height (the card is a fixed height: the take is what gives way). */
+.cs .cs-reelbody > * {
+  flex-shrink: 0;
+}
+.cs .cs-reelbody > .cs-take {
+  flex-shrink: 1;
+  min-height: 0;
   overflow: hidden;
 }
 .cs .cs-reeltop {
@@ -1583,8 +1592,14 @@
 
 /* A Board card made from a reel: thumbnail · title, key line, hook, Watch · the icons. */
 .cs .strip.no-tick.has-reel {
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
+  gap: 4px 10px;
+}
+/* The Board's columns are narrow: the icons get their own row, so the title keeps its width. */
+.cs .strip.no-tick.has-reel > .strip-actions {
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 .cs .cs-cardhook {
   font-style: italic;

@@ -2384,24 +2384,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             decisionHandler(.download)
             return
         }
-        guard let url = navigationAction.request.url, let scheme = url.scheme?.lowercased() else {
+        let choice = AppDelegate.navigationChoice(
+            url: navigationAction.request.url,
+            isMainFrame: navigationAction.targetFrame?.isMainFrame ?? true,
+            linkActivated: navigationAction.navigationType == .linkActivated)
+        switch choice {
+        case .allow:
+            decisionHandler(.allow)
+        case .cancel:
             decisionHandler(.cancel)
-            return
+        case .openOutside:
+            if let url = navigationAction.request.url { NSWorkspace.shared.open(url) }
+            decisionHandler(.cancel)
         }
+    }
+
+    enum NavigationChoice: Equatable { case allow, cancel, openOutside }
+
+    /// Where a navigation goes. The app's own pages load in the window; http(s), mailto and anything
+    /// else never replace them: a top-level load, or a link she taps (in the page or inside an
+    /// embed), opens in her browser. A SUBFRAME's own https load stays in its frame: that is how the
+    /// Content area's in-app reel player works (Instagram's embed, https://www.instagram.com/reel/
+    /// <code>/embed/, in an iframe; 15 Dec 2026). Plain http in a subframe is never loaded.
+    nonisolated static func navigationChoice(url: URL?, isMainFrame: Bool, linkActivated: Bool) -> NavigationChoice {
+        guard let url = url, let scheme = url.scheme?.lowercased() else { return .cancel }
         switch scheme {
         case kScheme:
-            decisionHandler(url.host?.lowercased() == kHost ? .allow : .cancel)
+            return url.host?.lowercased() == kHost ? .allow : .cancel
         case "blob", "data", "about":
-            decisionHandler(.allow)
+            return .allow
         default:
-            // http, https, mailto, anything else: never inside the app window.
-            let isMainFrame = navigationAction.targetFrame?.isMainFrame ?? true
-            if isMainFrame || navigationAction.navigationType == .linkActivated {
-                NSWorkspace.shared.open(url)
-                decisionHandler(.cancel)
-            } else {
-                decisionHandler(.allow) // a subframe's own resource load (the app has none today)
-            }
+            if isMainFrame || linkActivated { return .openOutside }
+            return scheme == "https" ? .allow : .cancel
         }
     }
 
@@ -3050,6 +3064,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         }
     }
 
+    /// The in-app reel player (15 Dec 2026): Instagram's embed may load in its iframe; a tap on a link
+    /// inside it, or any top-level https load, goes to her browser; the app's own origin stays in.
+    private func runPlayerPolicySelfTest(_ check: (Bool, String) -> Void) {
+        let embed = URL(string: "https://www.instagram.com/reel/PRETEND01/embed/")
+        check(AppDelegate.navigationChoice(url: embed, isMainFrame: false, linkActivated: false) == .allow,
+              "player: Instagram's embed loads inside its iframe")
+        check(AppDelegate.navigationChoice(url: URL(string: "https://www.instagram.com/reel/PRETEND01/"), isMainFrame: false, linkActivated: true) == .openOutside,
+              "player: a link tapped inside the embed opens in the browser")
+        check(AppDelegate.navigationChoice(url: embed, isMainFrame: true, linkActivated: false) == .openOutside,
+              "player: a top-level https load never replaces the app")
+        check(AppDelegate.navigationChoice(url: URL(string: "http://example.com/x"), isMainFrame: false, linkActivated: false) == .cancel,
+              "player: plain http in a frame is never loaded")
+        check(AppDelegate.navigationChoice(url: kStartURL, isMainFrame: true, linkActivated: false) == .allow
+              && AppDelegate.navigationChoice(url: URL(string: "esmeworld://other/"), isMainFrame: true, linkActivated: false) == .cancel,
+              "player: the app's own origin loads; another esmeworld host never does")
+    }
+
     /// "What I did" files (FilesBridge): through the real bridge, files are COPIED into a
     /// temporary root (never her Desktop): the area and project folders are made, the source
     /// stays, a second copy is " (2)", unsafe folder names and any root outside the temporary
@@ -3693,6 +3724,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             await runFilesSelfTest(check)
             await runCalendarSelfTest(check)
             await runReelLabSelfTest(check)
+            runPlayerPolicySelfTest(check)
         } catch {
             check(false, "error \(error.localizedDescription)")
         }

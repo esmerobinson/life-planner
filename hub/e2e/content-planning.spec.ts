@@ -115,7 +115,7 @@ for (const width of [1280, 390]) {
       await page.getByRole("button", { name: "Pretend zine flip-through", exact: true }).click();
       let panel = page.getByRole("complementary", { name: "Pretend zine flip-through" });
       await panel.getByLabel("Post on").fill(DAY);
-      await panel.getByRole("button", { name: "Save" }).click();
+      await panel.getByRole("button", { name: "Done" }).click();
       await expect(panel).toBeHidden();
       await page.getByRole("button", { name: "Pretend zine flip-through", exact: true }).click();
       panel = page.getByRole("complementary", { name: "Pretend zine flip-through" });

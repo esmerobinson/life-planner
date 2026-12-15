@@ -187,19 +187,19 @@ describe("the Library keeps its place (review content-reel-lab I2)", () => {
     renderApp("/area/content?tab=reellab", TODAY);
     await screen.findByRole("button", { name: "Open: Pretend reel 0" });
     const grid = document.querySelector<HTMLDivElement>(".content-library-grid")!;
-    // Far down: 3 columns of text-only cards in jsdom's default 1024 wide, rows 268 apart.
-    grid.scrollTop = 14204;
+    // Far down: 3 columns of text-only cards in jsdom's default 1024 wide, rows 276 apart.
+    grid.scrollTop = 14628;
     fireEvent.scroll(grid);
     const star = await screen.findByRole("button", { name: "Star: Pretend reel 160" });
     await user().click(star);
     await waitFor(async () => expect(await db.content.get("star-PRETEND160")).toMatchObject({ on: true }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Star: Pretend reel 160" })).toHaveAttribute("aria-pressed", "true"));
-    expect(grid.scrollTop).toBe(14204);
+    expect(grid.scrollTop).toBe(14628);
     // A write anywhere (a sync, another tab) changes nothing either.
     await db.items.put({ id: "t-bg", kind: "task", title: "Pretend background write", links: [], areaId: "content", priority: 2, status: "open", createdAt: TODAY, touchedAt: TODAY });
     await db.content.put({ ...((await db.content.get("reellab")) as ReelLabSnapshot) });
     await new Promise((r) => setTimeout(r, 50));
-    expect(grid.scrollTop).toBe(14204);
+    expect(grid.scrollTop).toBe(14628);
     expect(screen.getByRole("button", { name: "Open: Pretend reel 160" })).toBeInTheDocument();
     // A new search is a new list: back to the top.
     await user().type(screen.getByRole("searchbox", { name: "Search reels" }), "reel 1");

@@ -18,7 +18,7 @@ import type { MacReelsState } from "./useMacReels";
 // height, so scrolling never jumps): every line of a card is clamped to its place.
 const CARD_MIN_WIDTH = 300;
 /** A card with its film strip (on the Mac), and text only (anywhere else). */
-const ROW_HEIGHT = { pictures: 436, text: 250 };
+const ROW_HEIGHT = { pictures: 458, text: 258 };
 const GAP = 18;
 /** Rows rendered beyond the visible ones, above and below. */
 const OVERSCAN = 2;
