@@ -85,6 +85,19 @@ const draftOf = (c: ContentCard): Draft => ({
   refs: (c.refs ?? []).join(" "),
 });
 
+/**
+ * Two drafts of a field store the same (review 2): counts as parsed ("1.2K" = "1200"), the skip rate
+ * as a percent, links with https://, refs as codes, the rest trimmed. So saving as she types never
+ * rewrites what she is typing with its stored form.
+ */
+export function sameStored(k: keyof Draft, a: string, b: string): boolean {
+  if (k === "refs") return refsFromText(a).join(" ") === refsFromText(b).join(" ");
+  if ((RESULT_COUNTS as readonly string[]).includes(k)) return parseCount(a) === parseCount(b);
+  if (k === "skip") return parsePercent(a) === parsePercent(b);
+  if (k === "link" || k === "postedUrl") return withHttps(a) === withHttps(b);
+  return a.trim() === b.trim();
+}
+
 const pick = <T extends object>(o: T, keys: (keyof T)[]): Partial<T> => Object.fromEntries(keys.map((k) => [k, o[k]])) as Partial<T>;
 
 /** The Reel Lab board's address and her series names from the last import (never kept in the repo). */
@@ -173,70 +186,70 @@ export function ContentCardPanel({
   const reminderOn = isReminderOn(items, card);
   // The card changed beside the panel (the Board, the Schedule, another device): the fields she
   // hasn't touched follow it; the ones she has keep what she typed.
-  const fresh = draftOf(card);
-  // As stored, a field is trimmed (and refs tidied): what she typed and saved counts as unchanged, so
-  // saving as she types never rewrites the field under her cursor.
-  const same = (k: keyof Draft, a: string, b: string) => (k === "refs" ? refsFromText(a).join(" ") === refsFromText(b).join(" ") : a.trim() === b.trim());
-  const changed = (Object.keys(fresh) as (keyof Draft)[]).some((k) => !same(k, fresh[k], base[k]));
+  // The card changed beside the panel (the Board, the Schedule, another device, or our own save
+  // coming back): only the fields that changed in the STORED card since the panel last saw it are
+  // looked at, and each follows it unless she has typed something else there. Our own save comes back
+  // as what she typed (stored form), so it never rewrites the field she is in (review 1–2).
+  const seen = useRef<Draft>(draftOf(card));
   useEffect(() => {
-    if (!changed) return;
-    setD((cur) => {
+    const fresh = draftOf(card);
+    const prev = seen.current;
+    seen.current = fresh;
+    const moved = (Object.keys(fresh) as (keyof Draft)[]).filter((k) => !sameStored(k, fresh[k], prev[k]));
+    if (!moved.length) return;
+    const follow = (cur: Draft) => {
       const next = { ...cur } as Record<keyof Draft, string>;
-      for (const k of Object.keys(fresh) as (keyof Draft)[]) if (cur[k] === base[k] && !same(k, fresh[k], base[k])) next[k] = fresh[k];
+      for (const k of moved) if (sameStored(k, cur[k], prev[k])) next[k] = fresh[k];
       return next as Draft;
-    });
-    setBase((b) => {
-      const next = { ...b } as Record<keyof Draft, string>;
-      for (const k of Object.keys(fresh) as (keyof Draft)[]) if (!same(k, fresh[k], b[k])) next[k] = fresh[k];
-      return next as Draft;
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [changed]);
+    };
+    setD(follow);
+    setBase(follow);
+  }, [card]);
 
   /**
    * The draft's changes as a patch (only what she changed: never a stage or day changed beside it,
    * review I3), or why it can't be saved yet.
    */
-  function patchOf(dr: Draft, from: Draft): { patch: CardPatch } | { error: string } {
-    const title = dr.title.trim();
-    if (!title) return { error: W.needsTitle };
-    const link = dr.link.trim() ? withHttps(dr.link) : "";
-    const postedUrl = dr.postedUrl.trim() ? withHttps(dr.postedUrl) : "";
-    if ((link && !isContentLink(link)) || (postedUrl && !isContentLink(postedUrl))) return { error: W.badLink };
-    const counts: Partial<Record<ResultCount, number | undefined>> = {};
-    for (const k of RESULT_COUNTS) {
-      const v = parseCount(dr[k]);
-      if (v === null) return { error: W.badCount(W.resultFields[k]) };
-      counts[k] = v;
-    }
-    const skip = parsePercent(dr.skip);
-    if (skip === null) return { error: W.badSkip };
-    const all: CardPatch = {
-      title,
-      stage: dr.stage,
-      postDate: dr.postDate || undefined,
-      postTime: dr.postDate && isContentTime(dr.postTime) ? dr.postTime : undefined,
-      notes: dr.notes,
-      link: link || undefined,
-      postedUrl: postedUrl || undefined,
-      series: dr.series,
-      format: dr.format,
-      sound: dr.sound,
-      hook: dr.hook,
-      ...counts,
-      skip,
-      learned: dr.learned,
-      mine: dr.mine,
-      why: dr.why,
-      structure: dr.structure,
-      refs: refsFromText(dr.refs),
-    };
+  function patchOf(dr: Draft, from: Draft): { patch: CardPatch; error?: string; held: (keyof Draft)[] } {
+    // Field by field (review 3): one she is still typing that isn't valid yet (a blank title, "1.",
+    // half a link) is held back with a message; everything else she changed still saves.
+    const changed = (k: keyof Draft) => dr[k] !== from[k];
     const patch: CardPatch = {};
-    for (const k of Object.keys(all) as (keyof CardPatch)[]) {
-      const field = (k === "postTime" ? "postTime" : k) as keyof Draft;
-      if (dr[field] !== from[field] || (k === "postTime" && dr.postDate !== from.postDate)) (patch as Record<string, unknown>)[k] = all[k];
+    const held: (keyof Draft)[] = [];
+    let error: string | undefined;
+    const hold = (k: keyof Draft, why: string) => {
+      held.push(k);
+      error ??= why;
+    };
+    if (changed("title")) {
+      if (dr.title.trim()) patch.title = dr.title.trim();
+      else hold("title", W.needsTitle);
     }
-    return { patch };
+    if (changed("stage")) patch.stage = dr.stage;
+    if (changed("postDate") || (changed("postTime") && dr.postDate)) {
+      patch.postDate = dr.postDate || undefined;
+      patch.postTime = dr.postDate && isContentTime(dr.postTime) ? dr.postTime : undefined;
+    }
+    for (const k of ["link", "postedUrl"] as const) {
+      if (!changed(k)) continue;
+      const v = dr[k].trim() ? withHttps(dr[k]) : "";
+      if (v && !isContentLink(v)) hold(k, W.badLink);
+      else patch[k] = v || undefined;
+    }
+    for (const k of RESULT_COUNTS) {
+      if (!changed(k)) continue;
+      const v = parseCount(dr[k]);
+      if (v === null) hold(k, W.badCount(W.resultFields[k]));
+      else patch[k] = v;
+    }
+    if (changed("skip")) {
+      const v = parsePercent(dr.skip);
+      if (v === null) hold("skip", W.badSkip);
+      else patch.skip = v;
+    }
+    for (const k of ["notes", "series", "format", "sound", "hook", "learned", "mine", "why", "structure"] as const) if (changed(k)) patch[k] = dr[k];
+    if (changed("refs")) patch.refs = refsFromText(dr.refs);
+    return { patch, error, held };
   }
 
   /** Saves what changed (as she types, on leaving, and on Done). Returns false when it couldn't. */
@@ -244,12 +257,8 @@ export function ContentCardPanel({
     const snapshot = latest.current.d;
     const from = latest.current.base;
     const got = patchOf(snapshot, from);
-    if ("error" in got) {
-      setMessage(got.error);
-      return false;
-    }
-    if (!Object.keys(got.patch).length) return true;
-    setMessage("");
+    setMessage(got.error ?? "");
+    if (!Object.keys(got.patch).length) return !got.error;
     setStatus("saving");
     try {
       await updateCard(card.id, got.patch, today);
@@ -258,12 +267,13 @@ export function ContentCardPanel({
       setMessage(SAVE_ERROR);
       return false;
     }
-    // What was saved is the new base: only later typing saves again.
-    setBase((b) => ({ ...b, ...pick(snapshot, Object.keys(snapshot) as (keyof Draft)[]) }));
-    latest.current.base = snapshot;
+    // What was saved is the new base (a field held back keeps its old one, so it saves once valid).
+    const saved = (Object.keys(snapshot) as (keyof Draft)[]).filter((k) => !got.held.includes(k));
+    setBase((b) => ({ ...b, ...pick(snapshot, saved) }));
+    latest.current.base = { ...from, ...pick(snapshot, saved) };
     setStatus("saved");
     await onChanged();
-    return true;
+    return !got.error;
   }
 
   // Saves as she types (Esme, 15 Dec 2026: "i can rename and add info"): shortly after the last key.

@@ -32,14 +32,20 @@ export function AutoField({
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latest = useRef({ draft, save });
   latest.current = { draft, save };
+  /** What was last saved from here: its stored (trimmed) echo never rewrites the field (review 1). */
+  const sent = useRef<string | null>(null);
   useEffect(() => {
-    if (!dirty.current) setDraft(value);
+    if (dirty.current) return;
+    const mine = sent.current;
+    if (mine !== null && (value === mine || value === mine.trim() || value === mine.trimEnd())) return;
+    setDraft(value);
   }, [value]);
   const flush = () => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
     if (!dirty.current) return;
     dirty.current = false;
+    sent.current = latest.current.draft;
     void latest.current.save(latest.current.draft);
   };
   useEffect(() => flush, []);

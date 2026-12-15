@@ -1,6 +1,6 @@
 import { db } from "./db";
 import {
-  clearInbox, getCard, getFocus, getInbox, importPlannerPosts, listCards, listTriage, planReady, reminderIdFor, setFocus, setTriage, updateCard,
+  clearInbox, deleteCard, getCard, getFocus, getInbox, importPlannerPosts, listCards, listTriage, planReady, reminderIdFor, setFocus, setTriage, updateCard,
 } from "./repo";
 import { validContent } from "../domain/content";
 
@@ -40,6 +40,16 @@ describe("the inbox mark only moves forward", () => {
   });
 });
 
+describe("the inbox mark across devices (review 4)", () => {
+  it("its sync stamp is the mark itself, so a later mark from any device wins under last-write-wins", async () => {
+    await clearInbox("2026-12-15T07:00:00Z", today);
+    expect((await getInbox())?.updatedAt).toBe(Date.parse("2026-12-15T07:00:00Z"));
+    await clearInbox("2026-12-15T09:00:00.250Z", today);
+    expect((await getInbox())?.updatedAt).toBe(Date.parse("2026-12-15T09:00:00.250Z"));
+    expect(await db.pending.get(["content", "inbox"])).toBeTruthy();
+  });
+});
+
 describe("this month's focus", () => {
   it("saved per month, blank allowed, synced", async () => {
     await setFocus("2026-12", "  Pretend focus  ", today);
@@ -74,6 +84,14 @@ describe("a ready card (Make this week, Make someday, Plan this)", () => {
     await planReady(reel, { when: "week" }, today);
     const second = await planReady({ ...reel, code: "PRETEND02" }, { when: "week" }, today);
     expect(second.postDate).toBe("2026-12-17");
+  });
+
+  it("planned again after its card went to the Bin: the next fixed id, the same on every device (never two)", async () => {
+    const a = await planReady(reel, { when: "someday" }, today);
+    await deleteCard(a.id, today);
+    const b = await planReady(reel, { when: "someday" }, today);
+    expect(b.id).toBe("reel-PRETEND01-2");
+    expect((await planReady(reel, { when: "week" }, today)).id).toBe("reel-PRETEND01-2");
   });
 
   it("a card she already gave a day keeps it", async () => {

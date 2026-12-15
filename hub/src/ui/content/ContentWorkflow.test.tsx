@@ -143,6 +143,36 @@ describe("the card panel saves as she types", () => {
   }, 20_000);
 });
 
+describe("saving as she types never rewrites what she is typing (review 1–3)", () => {
+  it("a pause after a space or a new line keeps it; a half-typed count isn't rounded under her; an invalid field never blocks the rest", async () => {
+    await db.content.put(card("lamp"));
+    renderApp("/area/content?tab=board&open=lamp", TODAY);
+    const panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
+    const mine = within(panel).getByLabelText("My version");
+    await user().type(mine, "I will ");
+    await waitFor(async () => expect(((await row("lamp")) as ContentCard).mine).toBe("I will"), { timeout: 3000 });
+    await new Promise((r) => setTimeout(r, 100));
+    await user().type(mine, "film it");
+    await waitFor(async () => expect(((await row("lamp")) as ContentCard).mine).toBe("I will film it"), { timeout: 3000 });
+    expect(mine).toHaveValue("I will film it");
+
+    const views = within(panel).getByLabelText("Views");
+    await user().type(views, "1.2");
+    await waitFor(async () => expect(((await row("lamp")) as ContentCard).views).toBe(1), { timeout: 3000 });
+    await new Promise((r) => setTimeout(r, 100));
+    expect(views).toHaveValue("1.2");
+    await user().type(views, "K");
+    await waitFor(async () => expect(((await row("lamp")) as ContentCard).views).toBe(1200), { timeout: 3000 });
+
+    // A blank title (she is retyping it) is held back; the notes typed beside it still save.
+    await user().clear(within(panel).getByLabelText("Title"));
+    await user().type(within(panel).getByLabelText("Notes"), "Pretend notes");
+    await waitFor(async () => expect(((await row("lamp")) as ContentCard).notes).toBe("Pretend notes"), { timeout: 3000 });
+    expect(((await row("lamp")) as ContentCard).title).toBe("Pretend lamp");
+    expect(within(panel).getByText("A title is needed.")).toBeInTheDocument();
+  }, 30_000);
+});
+
 describe("Projects: a planned reel as an episode, its reference beside the shot list", () => {
   it("adds a planned reel to the project; the episode shows its reference reel with Watch, and My version saves", async () => {
     await db.content.bulkPut([

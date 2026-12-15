@@ -43,17 +43,20 @@ export function ReelEmbed({ code, url, title }: { code: string; url?: string; ti
 /** The player in a dialog over the page (Watch on a card, a reel link in Creator advice). */
 export function PlayerDialog({ code, url, title, onClose }: { code: string; url?: string; title: string; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
-  const back = useRef<Element | null>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+  // Once, on open (review: a parent re-render must never move her focus): focus Close; Escape
+  // closes; on close, focus goes back where it was, if that is still on the page.
   useEffect(() => {
-    back.current = document.activeElement;
+    const back = document.activeElement as HTMLElement | null;
     box.current?.querySelector<HTMLElement>("button")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close.current();
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      (back.current as HTMLElement | null)?.focus?.();
+      if (back?.isConnected) back.focus();
     };
-  }, [onClose]);
+  }, []);
   // On the page's own layer (never inside a draggable card), and its clicks stop here: a click in the
   // player never also opens the card it was started from.
   return createPortal(

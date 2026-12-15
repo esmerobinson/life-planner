@@ -495,7 +495,11 @@ export async function clearInbox(upTo: string, today: ISODate): Promise<void> {
   await db.transaction("rw", db.content, async () => {
     const before = await getInbox();
     if (before && momentMs(before.clearedAt) >= momentMs(upTo)) return;
-    await db.content.put({ id: INBOX_ID, kind: "inbox", clearedAt: upTo, createdAt: before?.createdAt ?? today });
+    // Its sync stamp is the mark itself (review 4): of two devices' marks the later one always wins,
+    // whichever synced last (last write wins by stamp), so the inbox never moves back.
+    keepOwnStamps();
+    const stamp = Math.max(1, Math.floor(momentMs(upTo)), (before?.updatedAt ?? 0) + 1);
+    await db.content.put({ id: INBOX_ID, kind: "inbox", clearedAt: upTo, createdAt: before?.createdAt ?? today, updatedAt: stamp });
   });
 }
 
@@ -546,7 +550,11 @@ export async function planReady(
       return (await getCard(there.id)) ?? there;
     }
     const input = readyCardFromReel(reel, { postDate: day, postTime: time, series: opts.series, shotbank: opts.shotbank });
-    const id = reelCardId(reel.code);
-    return createCard({ ...input, id: (await db.content.get(id)) ? newId() : id }, today, { lowStamp: true });
+    // The reel's own id, else the next one free after a binned card (reel-<code>-2, -3…): the same on
+    // every device, so two devices planning it again still make one card (review: never two).
+    let id = reelCardId(reel.code);
+    for (let n = 2; (await db.content.get(id)) && n < 50; n++) id = `${reelCardId(reel.code)}-${n}`;
+    if (await db.content.get(id)) id = newId();
+    return createCard({ ...input, id }, today, { lowStamp: true });
   });
 }
