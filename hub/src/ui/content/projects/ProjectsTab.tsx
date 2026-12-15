@@ -359,6 +359,7 @@ function NameBox({ label, placeholder, onDone }: { label: string; placeholder: s
  */
 export function ProjectsTab({ cards, today, onChanged }: { cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
   const { lab } = useReelLab();
+  const reels = useReels();
   const [params, setParams] = useSearchParams();
   const { attempt, saveError } = useSaveError();
   const live = useMemo(() => sortCards(cards.filter((c) => c.status === "on")), [cards]);
@@ -443,7 +444,7 @@ export function ProjectsTab({ cards, today, onChanged }: { cards: ContentCard[];
           <nav className="cs-eplist" aria-label={W.episodes}>
             {episodes.map((c) => (
               <button key={c.id} type="button" aria-current={c.id === ep?.id ? "true" : undefined} onClick={() => openEpisode(c.id)}>
-                {c.title}
+                {reels ? cardTitleShown(c, reels.byCode) : c.title}
                 <span className="cs-quiet">{W.episodeLine(W.stages[c.stage], c.postDate && shortDate(c.postDate, today), c.shots?.length ?? 0)}</span>
               </button>
             ))}

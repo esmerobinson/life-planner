@@ -1601,6 +1601,19 @@
   grid-column: 1 / -1;
   justify-self: end;
 }
+/* A card narrower than 260px (the Board's columns at 1280): the title takes the whole width; the
+   thumbnail steps aside (Watch is still on the card). */
+.cs .content-card.has-reel {
+  container-type: inline-size;
+}
+@container (max-width: 260px) {
+  .cs .content-card.has-reel .cs-thumb {
+    display: none;
+  }
+  .cs .content-card.has-reel .strip-body {
+    grid-column: 1 / -1;
+  }
+}
 .cs .cs-cardhook {
   font-style: italic;
   white-space: nowrap;
@@ -1895,7 +1908,7 @@
   padding: 5px 8px;
   border-radius: 8px;
   font-size: 14px;
-  min-height: 34px;
+  min-height: 44px;
   display: flex;
   align-items: center;
 }
@@ -1919,8 +1932,9 @@
   color: var(--cs-quiet);
   margin: 0 0 12px;
 }
+/* The north star: a dark banner in light and dark (the film's colour; ink text in dark). */
 .cs .cs-north {
-  background: var(--cs-ink);
+  background: var(--cs-film);
   color: var(--cs-bg);
   border-radius: 16px;
   padding: 18px 20px;
@@ -2023,6 +2037,12 @@
   color: var(--cs-quiet);
   font-size: 13px;
   margin-top: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  .cs .cs-north {
+    color: var(--cs-ink);
+    border: 1px solid var(--cs-line);
+  }
 }
 @media (max-width: 760px) {
   .cs .cs-adv {

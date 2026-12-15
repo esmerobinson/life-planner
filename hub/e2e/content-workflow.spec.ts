@@ -270,7 +270,10 @@ for (const width of [390, 1280]) {
       const strip = page.locator("li[data-card='old']");
       await expect(strip).toContainText("Reveal");
       await expect(strip).toContainText("pretend card hook");
-      await expect(strip.locator(".cs-thumb img")).toHaveAttribute("src", "/reel-lab-files/reels/DfPRETEND9/f1.jpg");
+      // The thumbnail on a card with room for it (a phone's full-width card); a narrow Board column
+      // (1280: six columns) gives the title the whole width instead.
+      if (width === 390) await expect(strip.locator(".cs-thumb img")).toHaveAttribute("src", "/reel-lab-files/reels/DfPRETEND9/f1.jpg");
+      else await expect(strip.locator(".cs-thumb")).toBeHidden();
       const box = await strip.boundingBox();
       expect(box!.height).toBeLessThan(260);
       await noSideways(page);
@@ -308,6 +311,9 @@ for (const width of [390, 1280]) {
       await open(page, width, "/area/content?tab=projects", { mac: true });
       await page.getByLabel("Add a planned reel").selectOption("old");
       await expect(page.getByRole("heading", { name: "Pretend sprite premise", level: 2 })).toBeVisible();
+      // The episode list names it by its premise too, never by its code.
+      await expect(page.getByRole("navigation", { name: "Episodes" })).toContainText("Pretend sprite premise");
+      await expect(page.getByRole("navigation", { name: "Episodes" })).not.toContainText("DfPRETEND9");
       const ref = page.locator(".cs-ref");
       await expect(ref).toContainText("Pretend sprite premise");
       await expect(ref.getByRole("button", { name: "Watch: Pretend sprite premise" })).toBeVisible();
@@ -346,6 +352,8 @@ for (const width of [390, 1280]) {
         if (width === 1280) await expect(nav).toHaveCSS("position", "sticky");
         else await expect(nav).toHaveCSS("flex-direction", "row");
         await expect(page.locator(".cs-north")).toContainText("Pretend north star");
+        // A dark banner in light and dark alike (the film's colour).
+        await expect(page.locator(".cs-north")).toHaveCSS("background-color", dark ? "rgb(14, 6, 5)" : "rgb(41, 16, 12)");
         await expect(page.locator(".cs-rule.is-do")).toHaveCSS("border-left-width", "4px");
         await expect(page.locator(".cs-rule.is-dont")).toHaveCSS("border-left-width", "4px");
         await expect(page.locator(".cs-rule.is-do .cs-why")).toHaveText("pretend why");
