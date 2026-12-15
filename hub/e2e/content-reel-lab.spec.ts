@@ -276,7 +276,9 @@ for (const width of [390, 1280]) {
       await expect(panel.getByLabel("Series")).toHaveValue("Pretend phone series");
       await expect(panel.getByLabel("Sound")).toHaveValue("Pretend sound");
       await expect(panel.getByLabel("Hook")).toHaveValue("Pretend hook 1");
-      await expect(panel.getByRole("link", { name: "FAKEcode01" })).toBeVisible();
+      // The reel it is made from plays in the app (15 Dec 2026), never a link out.
+      await expect(panel.getByRole("button", { name: "Watch: FAKEcode01" })).toBeVisible();
+      await expect(panel.getByRole("link", { name: "FAKEcode01" })).toHaveCount(0);
     });
   });
 }
