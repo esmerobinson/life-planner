@@ -106,6 +106,34 @@ export const GOOD_REELLAB: Record<string, unknown> = {
   updatedAt: 1_790_000_000_000,
 };
 
+/**
+ * Content workflow (15 Dec 2026): her morning triage of a new save (one row per reel, like a star),
+ * the New saves inbox's "cleared up to" mark (one row), and a month's focus note (one row a month).
+ */
+export const GOOD_TRIAGE: Record<string, unknown> = {
+  id: "triage-PRETEND01",
+  kind: "triage",
+  code: "PRETEND01",
+  choice: "week",
+  createdAt: "2026-12-15",
+  updatedAt: 1_790_000_000_000,
+};
+export const GOOD_INBOX: Record<string, unknown> = {
+  id: "inbox",
+  kind: "inbox",
+  clearedAt: "2026-12-15T08:30:00Z",
+  createdAt: "2026-12-15",
+  updatedAt: 1_790_000_000_000,
+};
+export const GOOD_FOCUS: Record<string, unknown> = {
+  id: "focus-2026-12",
+  kind: "focus",
+  month: "2026-12",
+  text: "Pretend focus: finish the pretend phone series",
+  createdAt: "2026-12-15",
+  updatedAt: 1_790_000_000_000,
+};
+
 const c = (p: Record<string, unknown>, drop: string[] = []) => {
   const row: Record<string, unknown> = { ...GOOD_CARD, ...p };
   for (const k of drop) delete row[k];
@@ -115,6 +143,11 @@ const r = (p: Record<string, unknown>) => ({ ...GOOD_REELLAB, ...p });
 const brief = (p: Record<string, unknown>) => r({ briefs: [{ id: "I-1", title: "t", status: "idea", ...p }] });
 const pick = (p: Record<string, unknown>) => r({ picks: [{ code: "X1", ...p }] });
 const lib = (p: Record<string, unknown>) => r({ library: [{ code: "X1", ...p }] });
+const triage = (p: Record<string, unknown>, drop: string[] = []) => {
+  const row: Record<string, unknown> = { ...GOOD_TRIAGE, ...p };
+  for (const k of drop) delete row[k];
+  return row;
+};
 const star = (p: Record<string, unknown>, drop: string[] = []) => {
   const row: Record<string, unknown> = { ...GOOD_STAR, ...p };
   for (const k of drop) delete row[k];
@@ -156,6 +189,22 @@ export const VALID_CONTENT: [string, Record<string, unknown>][] = [
   ["what she learned, 1000 characters", c({ learned: "l".repeat(1000) })],
   ["a Reel Lab snapshot with a shot bank", r({ shotbank: { lead: "Pretend lead", stages: [{ id: "hook", name: "Pretend hook", shots: [{ name: "Pretend shot", how: "Pretend how" }] }] } })],
   ["a library reel from the guidance collection", lib({ collection: "guidance" })],
+  // Content workflow (15 Dec 2026): triage, the inbox mark, the focus note, a ready card's words,
+  // creator catalogue reels and the day a reel was first fetched (Worker first).
+  ["a reel triaged for this week", GOOD_TRIAGE],
+  ["a reel triaged someday, inspo and skip", triage({ choice: "someday" })],
+  ["a reel triaged as inspo", triage({ choice: "inspo" })],
+  ["a skipped reel", triage({ choice: "skip" })],
+  ["the New saves inbox mark", GOOD_INBOX],
+  ["the inbox mark as a day only", { ...GOOD_INBOX, clearedAt: "2026-12-15" }],
+  ["a month's focus note", GOOD_FOCUS],
+  ["an empty focus note (she cleared it)", { ...GOOD_FOCUS, text: "" }],
+  ["a 2000-character focus note", { ...GOOD_FOCUS, text: "f".repeat(2000) }],
+  ["a ready card with My version, why it works and structure", c({ mine: "Pretend: my lamp, my desk", why: "Pretend: the payoff comes first", structure: "0-2 Pretend hook\n2-8 Pretend build" })],
+  ["My version at 4000 characters", c({ mine: "m".repeat(4000) })],
+  ["a library reel from a creator catalogue", lib({ collection: "creators" })],
+  ["a library reel with the moment it was first fetched", lib({ added: "2026-12-14T18:53:34.408Z" })],
+  ["a library reel with the day it was first fetched", lib({ added: "2026-12-14" })],
   ["100 briefs and 200 picks", r({ briefs: Array.from({ length: 100 }, (_, i) => ({ id: `I-${i}`, title: "t", status: "idea" })), picks: Array.from({ length: 200 }, (_, i) => ({ code: `P${i}` })) })],
 ];
 
@@ -255,4 +304,29 @@ export const INVALID_CONTENT: [string, Record<string, unknown>][] = [
   ["an emptied card that still carries what she learned", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", learned: "x" }],
   ["a shot bank that isn't an object", r({ shotbank: ["shots"] })],
   ["a style board that isn't an object", r({ style: "Pretend look" })],
+  // Content workflow (15 Dec 2026)
+  ["a triage whose id isn't triage-<code>", triage({ id: "triage-OTHER" })],
+  ["a triage with no code", triage({}, ["code"])],
+  ["a triage whose code has a slash", triage({ id: "triage-a/b", code: "a/b" })],
+  ["a triage with an unknown choice", triage({ choice: "maybe" })],
+  ["a triage with no choice", triage({}, ["choice"])],
+  ["an inbox mark under another id", { ...GOOD_INBOX, id: "inbox-2" }],
+  ["an inbox mark with no clearedAt", { ...GOOD_INBOX, clearedAt: undefined }],
+  ["an inbox mark whose clearedAt isn't a moment", { ...GOOD_INBOX, clearedAt: "yesterday" }],
+  ["a focus note whose id isn't focus-<month>", { ...GOOD_FOCUS, id: "focus-2026-11" }],
+  ["a focus note whose month isn't one", { ...GOOD_FOCUS, id: "focus-2026-13", month: "2026-13" }],
+  ["a focus note over 2000 characters", { ...GOOD_FOCUS, text: "f".repeat(2001) }],
+  ["a focus note with no text field", { ...GOOD_FOCUS, text: undefined }],
+  ["a card called inbox", c({ id: "inbox" })],
+  ["a card called triage-something", c({ id: "triage-PRETEND01" })],
+  ["a card called focus-something", c({ id: "focus-2026-12" })],
+  ["My version over 4000 characters", c({ mine: "m".repeat(4001) })],
+  ["why it works over 1200 characters", c({ why: "w".repeat(1201) })],
+  ["a structure over 1200 characters", c({ structure: "s".repeat(1201) })],
+  ["My version that isn't text", c({ mine: 3 })],
+  ["an emptied card that still carries My version", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", mine: "x" }],
+  ["an emptied card that still carries why it works", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", why: "x" }],
+  ["an emptied card that still carries its structure", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", structure: "x" }],
+  ["a library reel whose first-fetched moment isn't one", lib({ added: "soon" })],
+  ["a library reel whose first-fetched moment is over 40 characters", lib({ added: "2026-12-14T18:53:34.408Z".padEnd(41, "0") })],
 ];

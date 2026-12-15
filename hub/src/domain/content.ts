@@ -44,6 +44,16 @@ export const CONTENT_LIMITS = {
   shotId: 32,
   /** What she learned from a post. */
   learned: 1000,
+  // Content workflow (15 Dec 2026): a ready card's words and the month's focus note.
+  /** "My version": her notes on what she will do. */
+  mine: 4000,
+  /** Why the reference reel works (copied in). */
+  why: 1200,
+  /** The reference reel's structure, beat by beat (copied in). */
+  structure: 1200,
+  focus: 2000,
+  /** An ISO day or moment (a reel's first-fetched time, the inbox mark). */
+  moment: 40,
 } as const;
 
 /** The Board's columns, in order. */
@@ -154,6 +164,14 @@ export interface ContentCard {
   skip?: number;
   /** What she learned from it. */
   learned?: string;
+  // A ready card (Content workflow, 15 Dec 2026): her own notes, and what was copied in from the
+  // reference reel so the card reads like a plan.
+  /** "My version": what she will do. */
+  mine?: string;
+  /** Why the reference reel works. */
+  why?: string;
+  /** The reference reel's structure (its beats). */
+  structure?: string;
   createdAt: ISODate;
   deletedAt?: ISODate;
   /** Sync stamp, as on Item. */
@@ -214,11 +232,55 @@ export interface LibraryReel {
   fit?: number;
   hook?: string;
   take?: string;
-  collection?: "making" | "guidance";
+  /** Which collection: her "Reels making" saves, her Guidance saves, or a creator's catalogue. */
+  collection?: LibraryCollection;
   /** Its place in the saved order (0 first). */
   saved?: number;
   date?: ISODate;
+  /** When it was first fetched (an ISO day or moment): "New saves" are the ones after the inbox mark. */
+  added?: string;
 }
+
+export const LIBRARY_COLLECTIONS = ["making", "guidance", "creators"] as const;
+export type LibraryCollection = (typeof LIBRARY_COLLECTIONS)[number];
+export const isLibraryCollection = (v: unknown): v is LibraryCollection => (LIBRARY_COLLECTIONS as readonly unknown[]).includes(v);
+
+/** Her morning triage of a reel (15 Dec 2026). */
+export const TRIAGE_CHOICES = ["week", "someday", "inspo", "skip"] as const;
+export type TriageChoice = (typeof TRIAGE_CHOICES)[number];
+
+/** A reel she triaged (New saves): one row per reel (id triage-<code>); a new choice replaces the last. */
+export interface ReelTriage {
+  id: string;
+  kind: "triage";
+  code: string;
+  choice: TriageChoice;
+  createdAt: ISODate;
+  updatedAt?: number;
+}
+export const triageId = (code: string) => `triage-${code}`;
+
+/** The New saves inbox: cleared up to this first-fetched moment (one row). */
+export interface InboxMark {
+  id: typeof INBOX_ID;
+  kind: "inbox";
+  clearedAt: string;
+  createdAt: ISODate;
+  updatedAt?: number;
+}
+export const INBOX_ID = "inbox";
+
+/** "This month's focus" (Direction): one row a month. */
+export interface FocusNote {
+  id: string;
+  kind: "focus";
+  /** "YYYY-MM". */
+  month: string;
+  text: string;
+  createdAt: ISODate;
+  updatedAt?: number;
+}
+export const focusId = (month: string) => `focus-${month}`;
 
 /** A reel she starred in the Library: one row per reel (id star-<code>); unstarring keeps it, off. */
 export interface ReelStar {
@@ -280,7 +342,7 @@ export interface ReelLabSnapshot {
   updatedAt?: number;
 }
 
-export type ContentRow = ContentCard | ReelLabSnapshot | ReelStar;
+export type ContentRow = ContentCard | ReelLabSnapshot | ReelStar | ReelTriage | InboxMark | FocusNote;
 
 const STATUSES = ["on", "deleted", "purged"];
 const FROM = ["brief", "pick", "planner"];
@@ -290,6 +352,7 @@ const TOMBSTONE_EMPTY = [
   "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
   "series", "format", "sound", "hook", "refs",
   "shots", "views", "likes", "sends", "saves", "follows", "skip", "learned",
+  "mine", "why", "structure",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -302,6 +365,15 @@ const stamp = (v: unknown) => typeof v === "number" && Number.isSafeInteger(v) &
 const anId = text(CONTENT_LIMITS.id);
 export const isContentDate = (v: unknown): v is string => isStr(v) && isValidISODate(v);
 export const isContentTime = (v: unknown): v is string => isStr(v) && HHMM.test(v);
+const MOMENT = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?)?$/;
+/** An ISO day, or a moment on a real day ("2026-12-14T18:53:34.408Z"), at most 40 characters. */
+export function isContentMoment(v: unknown): v is string {
+  if (!isStr(v) || v.length > CONTENT_LIMITS.moment) return false;
+  const m = MOMENT.exec(v);
+  return m !== null && isValidISODate(m[1]);
+}
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+export const isContentMonth = (v: unknown): v is string => isStr(v) && MONTH.test(v);
 /** One https address, no spaces. */
 export const isContentLink = (v: unknown): v is string =>
   isStr(v) && v.length <= CONTENT_LIMITS.link && /^https:\/\/[^\s/?#]+[^\s]*$/.test(v);
@@ -355,7 +427,10 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.shots, validShots) &&
     RESULT_COUNTS.every((k) => opt(r[k], isResultCount)) &&
     opt(r.skip, isSkipRate) &&
-    opt(r.learned, upTo(CONTENT_LIMITS.learned))
+    opt(r.learned, upTo(CONTENT_LIMITS.learned)) &&
+    opt(r.mine, upTo(CONTENT_LIMITS.mine)) &&
+    opt(r.why, upTo(CONTENT_LIMITS.why)) &&
+    opt(r.structure, upTo(CONTENT_LIMITS.structure))
   );
 }
 
@@ -370,9 +445,10 @@ const validLibraryReel = (x: unknown) =>
   opt(x.fit, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 5) &&
   opt(x.hook, upTo(CONTENT_LIMITS.hook)) &&
   opt(x.take, upTo(CONTENT_LIMITS.pickText)) &&
-  opt(x.collection, (v) => v === "making" || v === "guidance") &&
+  opt(x.collection, isLibraryCollection) &&
   opt(x.saved, (v) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0) &&
-  opt(x.date, isContentDate);
+  opt(x.date, isContentDate) &&
+  opt(x.added, isContentMoment);
 
 const validBrief = (b: unknown) =>
   isObj(b) &&
@@ -409,7 +485,7 @@ const validPick = (p: unknown) =>
  */
 export function validContent(r: unknown): r is ContentRow {
   if (!isObj(r) || !anId(r.id) || !isContentDate(r.createdAt) || !opt(r.updatedAt, stamp)) return false;
-  if (r.kind === "card") return r.id !== REELLAB_ID && !String(r.id).startsWith("star-") && validCard(r);
+  if (r.kind === "card") return !isReservedId(String(r.id)) && validCard(r);
   if (r.kind === "star") return isReelCode(r.code) && r.id === starId(r.code) && typeof r.on === "boolean";
   if (r.kind === "reellab") {
     return (
@@ -426,8 +502,15 @@ export function validContent(r: unknown): r is ContentRow {
       opt(r.shotbank, isObj)
     );
   }
+  if (r.kind === "triage") return isReelCode(r.code) && r.id === triageId(r.code) && (TRIAGE_CHOICES as readonly unknown[]).includes(r.choice);
+  if (r.kind === "inbox") return r.id === INBOX_ID && isContentMoment(r.clearedAt);
+  if (r.kind === "focus") return isContentMonth(r.month) && r.id === focusId(r.month) && upTo(CONTENT_LIMITS.focus)(r.text);
   return false;
 }
+
+/** Ids a card can never have: the one-row kinds', and the per-reel / per-month rows' prefixes. */
+const isReservedId = (id: string) =>
+  id === REELLAB_ID || id === INBOX_ID || id.startsWith("star-") || id.startsWith("triage-") || id.startsWith("focus-");
 
 export const isCard = (r: ContentRow | undefined): r is ContentCard => r?.kind === "card";
 export const isLiveCard = (r: ContentRow | undefined): r is ContentCard => isCard(r) && r.status === "on";
@@ -764,9 +847,10 @@ export function readReelLabExport(raw: unknown, today: ISODate): ReelLabImport {
       fit: typeof x.fit === "number" && Number.isInteger(x.fit) && x.fit >= 0 && x.fit <= 5 ? x.fit : undefined,
       hook: str(x.hook, CONTENT_LIMITS.hook),
       take: str(x.take, CONTENT_LIMITS.pickText),
-      collection: x.collection === "making" || x.collection === "guidance" ? x.collection : undefined,
+      collection: isLibraryCollection(x.collection) ? x.collection : undefined,
       saved: typeof x.saved === "number" && Number.isSafeInteger(x.saved) && x.saved >= 0 ? x.saved : undefined,
       date: date(x.date),
+      added: isContentMoment(x.added) ? x.added : undefined,
     }));
   }
   const series = [...new Set(strList(raw.series, 1000, CONTENT_LIMITS.short) ?? [])].slice(0, CONTENT_LIMITS.series);

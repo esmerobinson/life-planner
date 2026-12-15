@@ -21,6 +21,17 @@
 //       series? [names], library? [reels, text only], playbook? {any object} (the last three: 3 Dec 2026),
 //       style? {any object} (10 Dec 2026), shotbank? {any object} (Content studio, 10 Dec 2026) }
 //
+//   kind "triage"   her morning triage of a reel (Content workflow, 15 Dec 2026): id "triage-<code>",
+//                   one per reel; choice "week" | "someday" | "inspo" | "skip".
+//     { id: "triage-<code>", kind: "triage", code, choice, createdAt, updatedAt? }
+//
+//   kind "inbox"    ONE row, id "inbox": the New saves inbox was cleared up to `clearedAt` (the newest
+//                   first-fetched moment it showed; an ISO day or moment).
+//     { id: "inbox", kind: "inbox", clearedAt, createdAt, updatedAt? }
+//
+//   kind "focus"    one row a month, id "focus-<YYYY-MM>": "This month's focus" (Direction).
+//     { id: "focus-YYYY-MM", kind: "focus", month, text (0–2000), createdAt, updatedAt? }
+//
 //   kind "star"     a reel she starred in the Library (3 Dec 2026): id "star-<code>", one per reel;
 //                   unstarring keeps the row with on: false (so it syncs).
 //     { id: "star-<code>", kind: "star", code, on, createdAt, updatedAt? }
@@ -61,11 +72,19 @@ export const CONTENT_LIMITS = {
   shotLen: 20,
   shotId: 32,
   learned: 1000,
+  // Content workflow (15 Dec 2026): a ready card's words, and the focus note.
+  mine: 4000,
+  why: 1200,
+  structure: 1200,
+  focus: 2000,
+  moment: 40,
 } as const;
 
 export const CONTENT_STAGES = ["idea", "scripted", "filmed", "edited", "scheduled", "posted"] as const;
 export const CONTENT_STATUSES = ["on", "deleted", "purged"] as const;
 export const CONTENT_FROM = ["brief", "pick", "planner"] as const;
+export const TRIAGE_CHOICES = ["week", "someday", "inspo", "skip"] as const;
+export const LIBRARY_COLLECTIONS = ["making", "guidance", "creators"] as const;
 
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -75,6 +94,7 @@ export const CARD_TOMBSTONE_EMPTY = [
   "title", "notes", "link", "postDate", "postTime", "postedOn", "postedUrl", "from", "goalId", "reminderId", "noReminder",
   "series", "format", "sound", "hook", "refs",
   "shots", "views", "likes", "sends", "saves", "follows", "skip", "learned",
+  "mine", "why", "structure",
 ] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -95,6 +115,16 @@ export function isContentDate(v: unknown): v is string {
   const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
   return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
 }
+
+const MOMENT = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?)?$/;
+/** An ISO day, or a moment on a real day ("2026-12-14T18:53:34.408Z"), at most 40 characters. */
+export function isContentMoment(v: unknown): v is string {
+  if (!isStr(v) || v.length > CONTENT_LIMITS.moment) return false;
+  const m = MOMENT.exec(v);
+  return m !== null && isContentDate(m[1]);
+}
+
+const MONTH = /^(\d{4})-(0[1-9]|1[0-2])$/;
 
 export const isContentTime = (v: unknown): v is string => isStr(v) && HHMM.test(v);
 
@@ -157,7 +187,10 @@ function validCard(r: Record<string, unknown>): boolean {
     opt(r.shots, validShots) &&
     ["views", "likes", "sends", "saves", "follows"].every((k) => opt(r[k], count)) &&
     opt(r.skip, percent) &&
-    opt(r.learned, upTo(CONTENT_LIMITS.learned))
+    opt(r.learned, upTo(CONTENT_LIMITS.learned)) &&
+    opt(r.mine, upTo(CONTENT_LIMITS.mine)) &&
+    opt(r.why, upTo(CONTENT_LIMITS.why)) &&
+    opt(r.structure, upTo(CONTENT_LIMITS.structure))
   );
 }
 
@@ -175,9 +208,10 @@ const validLibraryReel = (x: unknown) =>
   opt(x.fit, (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 5) &&
   opt(x.hook, upTo(CONTENT_LIMITS.hook)) &&
   opt(x.take, upTo(CONTENT_LIMITS.pickText)) &&
-  opt(x.collection, (v) => v === "making" || v === "guidance") &&
+  opt(x.collection, (v) => (LIBRARY_COLLECTIONS as readonly unknown[]).includes(v)) &&
   opt(x.saved, (v) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0) &&
-  opt(x.date, isContentDate);
+  opt(x.date, isContentDate) &&
+  opt(x.added, isContentMoment);
 
 const validBrief = (b: unknown) =>
   isObj(b) &&
@@ -225,12 +259,25 @@ function validReelLab(r: Record<string, unknown>): boolean {
   );
 }
 
+export const INBOX_ID = "inbox";
+
+/** Ids a card can never have: the one-row kinds' and the per-reel / per-month rows' prefixes. */
+const isReservedId = (id: string) =>
+  id === REELLAB_ID || id === INBOX_ID || id.startsWith("star-") || id.startsWith("triage-") || id.startsWith("focus-");
+
 /** A content row is well formed (every known field, when present, is valid; the needed ones are there). */
 export function validContentRow(r: unknown, id: string): boolean {
   if (!isObj(r) || r.id !== id || !anId(r.id)) return false;
   if (!isContentDate(r.createdAt) || !opt(r.updatedAt, stamp)) return false;
-  if (r.kind === "card") return r.id !== REELLAB_ID && !r.id.startsWith("star-") && validCard(r);
+  if (r.kind === "card") return !isReservedId(r.id) && validCard(r);
   if (r.kind === "star") return isReelCode(r.code) && r.id === `star-${r.code}` && typeof r.on === "boolean";
   if (r.kind === "reellab") return validReelLab(r);
+  if (r.kind === "triage") {
+    return isReelCode(r.code) && r.id === `triage-${r.code}` && (TRIAGE_CHOICES as readonly unknown[]).includes(r.choice);
+  }
+  if (r.kind === "inbox") return r.id === INBOX_ID && isContentMoment(r.clearedAt);
+  if (r.kind === "focus") {
+    return isStr(r.month) && MONTH.test(r.month) && r.id === `focus-${r.month}` && upTo(CONTENT_LIMITS.focus)(r.text);
+  }
   return false;
 }
