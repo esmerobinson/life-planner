@@ -9,6 +9,10 @@ import { useSaveError } from "../messages";
 import { useOpenOnBodyClick } from "../TaskRow";
 import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
+import { cardReelCode, cardTitleShown } from "../../domain/contentWorkflow";
+import { ReelThumb, WatchButton } from "./reelLab/ReelPlayer";
+import { useReels } from "./reelLab/reelsContext";
+import { RenameTitle } from "./workflow/RenameTitle";
 
 /** The drag's data type on the Board (a card id). */
 export const CARD_DRAG_TYPE = "application/x-esmeworld-card";
@@ -26,7 +30,8 @@ export function CardLine({
 }: { card: ContentCard; today: ISODate; showStage?: boolean; hideSeries?: boolean }) {
   const parts: ReactNode[] = [];
   if (showStage) parts.push(<span key="stage" className="chip content-stage-chip">{W.stages[card.stage]}</span>);
-  // Its series (3 Dec 2026), unless the view is of one series already.
+  // Its format (15 Dec 2026: key info on the card), then its series, unless the view is of one already.
+  if (card.format) parts.push(<span key="format">{card.format}</span>);
   if (card.series && !hideSeries) parts.push(<span key="series" className="content-series">{card.series}</span>);
   const went = card.stage === "posted" ? postedDay(card) : undefined;
   if (went) parts.push(<span key="posted">{W.postedLine(went, today)}</span>);
@@ -38,7 +43,7 @@ export function CardLine({
       </span>,
     );
   }
-  if (card.from) parts.push(<span key="from" className="content-from">{card.from.kind === "planner" ? W.fromPlanner : W.fromReelLab}</span>);
+  if (card.from?.kind === "planner") parts.push(<span key="from" className="content-from">{W.fromPlanner}</span>);
   if (!parts.length) return null;
   return (
     <div className="strip-meta content-line">
@@ -140,24 +145,31 @@ export function CardStrip({
   hideSeries?: boolean;
   extra?: ReactNode;
 }) {
-  const panel = usePanel();
   const openOnClick = useOpenOnBodyClick(card.id);
+  const reels = useReels();
+  // A card made from a reel reads like a plan (Esme, 15 Dec 2026): its thumbnail, a human title (a
+  // bare code title shows the reel's premise), its key line, its hook and Watch.
+  const code = cardReelCode(card);
+  const reel = code ? reels?.byCode.get(code) : undefined;
+  const shown = reels ? cardTitleShown(card, reels.byCode) : card.title;
   function onDragStart(e: DragEvent<HTMLLIElement>) {
     e.dataTransfer.setData(CARD_DRAG_TYPE, card.id);
     e.dataTransfer.setData("text/plain", card.title);
     e.dataTransfer.effectAllowed = "move";
   }
   return (
-    <li className="strip no-tick content-card" draggable={draggable || undefined} onDragStart={draggable ? onDragStart : undefined} data-card={card.id}>
+    <li
+      className={code ? "strip no-tick content-card has-reel" : "strip no-tick content-card"}
+      draggable={draggable || undefined}
+      onDragStart={draggable ? onDragStart : undefined}
+      data-card={card.id}
+    >
+      {code && <ReelThumb reel={reel} code={code} pictures={!!reels?.pictures} />}
       <div className={openOnClick ? "strip-body openable" : "strip-body"} onClick={openOnClick}>
-        {panel ? (
-          <button type="button" className="strip-title strip-open" onClick={() => panel.open(card.id)}>
-            {card.title}
-          </button>
-        ) : (
-          <div className="strip-title">{card.title}</div>
-        )}
+        <RenameTitle card={card} shown={shown} today={today} onChanged={onChanged} />
         <CardLine card={card} today={today} showStage={showStage} hideSeries={hideSeries} />
+        {card.hook && <div className="strip-meta cs-cardhook">“{card.hook}”</div>}
+        {code && <WatchButton code={code} url={reel?.url ?? card.link} title={shown} className="cs-watchlink" />}
       </div>
       <div className="strip-actions">
         {extra}

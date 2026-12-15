@@ -8,7 +8,7 @@ export const CONTENT_SPACES = [
   { id: "today", tabs: ["today"] },
   { id: "make", tabs: ["board", "schedule", "projects"] },
   { id: "study", tabs: ["reellab", "creators", "inspo"] },
-  { id: "guide", tabs: ["advice", "style", "coach"] },
+  { id: "guide", tabs: ["direction", "advice", "style", "coach"] },
 ] as const;
 
 export type ContentSpace = (typeof CONTENT_SPACES)[number]["id"];

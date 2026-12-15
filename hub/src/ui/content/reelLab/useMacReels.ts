@@ -51,5 +51,6 @@ export function useMacReels(): { state: MacReelsState; reload: () => void } {
     };
   }, [load]);
 
-  return { state, reload: () => void load() };
+  const reload = useCallback(() => void load(), [load]);
+  return { state, reload };
 }

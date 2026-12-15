@@ -13,6 +13,11 @@ import { inspoImageUrl } from "../style/inspo";
 import { readStyle } from "../style/style";
 import { useMacInspo } from "../style/useMacInspo";
 import { useReelLab } from "../useReelLab";
+import { cardReelCode, cardTitleShown } from "../../../domain/contentWorkflow";
+import { WatchButton } from "../reelLab/ReelPlayer";
+import { useReels } from "../reelLab/reelsContext";
+import { NewSaves } from "../workflow/NewSaves";
+import { RenameTitle } from "../workflow/RenameTitle";
 
 type Go = (t: ContentTab, extra?: Record<string, string>) => void;
 
@@ -29,8 +34,9 @@ function TodayCard({ title, className = "", children }: { title: string; classNa
   );
 }
 
-function NextToFilm({ card, today, go }: { card: ContentCard | undefined; today: ISODate; go: Go }) {
+function NextToFilm({ card, today, go, onChanged }: { card: ContentCard | undefined; today: ISODate; go: Go; onChanged: () => Promise<void> }) {
   const panel = usePanel();
+  const reels = useReels();
   if (!card) {
     return (
       <TodayCard title={W.nextToFilm} className="cs-tdnext">
@@ -48,7 +54,9 @@ function NextToFilm({ card, today, go }: { card: ContentCard | undefined; today:
   const meta = [card.postDate && W.postsOn(shortDate(card.postDate, today)), card.series, card.format].filter(Boolean).join(" · ");
   return (
     <TodayCard title={W.nextToFilm} className="cs-tdnext">
-      <p className="cs-tdtitle">{card.title}</p>
+      <p className="cs-tdtitle">
+        <RenameTitle card={card} shown={reels ? cardTitleShown(card, reels.byCode) : card.title} today={today} onChanged={onChanged} as="text" className="" />
+      </p>
       {meta && <p className="cs-quiet">{meta}</p>}
       {card.hook && (
         <p className="cs-hook">
@@ -79,6 +87,7 @@ function NextToFilm({ card, today, go }: { card: ContentCard | undefined; today:
             {W.editCard}
           </button>
         )}
+        {cardReelCode(card) && <WatchButton code={cardReelCode(card)!} url={card.link} title={card.title} className="cs-btn" />}
       </div>
     </TodayCard>
   );
@@ -90,7 +99,7 @@ function NextToFilm({ card, today, go }: { card: ContentCard | undefined; today:
  * the latest results, her look (name, palette, moodboard pictures: the Mac's mood pins and her own
  * hearted ones on this device) and a tip a day from her playbook.
  */
-export function TodayTab({ cards, today, go }: { cards: ContentCard[]; today: ISODate; go: Go }) {
+export function TodayTab({ cards, today, go, onChanged }: { cards: ContentCard[]; today: ISODate; go: Go; onChanged: () => Promise<void> }) {
   const panel = usePanel();
   const { lab } = useReelLab();
   const style = useMemo(() => readStyle(lab?.style), [lab?.style]);
@@ -114,7 +123,8 @@ export function TodayTab({ cards, today, go }: { cards: ContentCard[]; today: IS
         {style?.line && <p className="cs-tdmotto">{style.line}</p>}
       </div>
       <div className="cs-tdgrid">
-        <NextToFilm card={next} today={today} go={go} />
+        <NewSaves cards={cards} today={today} onChanged={onChanged} />
+        <NextToFilm card={next} today={today} go={go} onChanged={onChanged} />
         <TodayCard title={W.thisWeekSlots}>
           {slots.map((s) => (
             <div key={s.date} className="cs-tdslot">

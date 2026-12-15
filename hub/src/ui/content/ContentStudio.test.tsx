@@ -203,7 +203,7 @@ describe("Planner › Results", () => {
     await user().type(screen.getByRole("textbox", { name: "Sends (shares)" }), "30");
     await user().type(screen.getByRole("textbox", { name: "Skip rate %" }), "38.5");
     await user().type(screen.getByRole("textbox", { name: "What I learned" }), "Pretend lesson");
-    await user().click(screen.getByRole("button", { name: "Save" }));
+    await user().click(screen.getByRole("button", { name: "Done" }));
     await waitFor(async () => expect(await db.content.get("p1")).toMatchObject({ views: 1200, sends: 30, skip: 38.5, learned: "Pretend lesson" }));
   });
 
@@ -211,7 +211,7 @@ describe("Planner › Results", () => {
     await db.content.put(card("p1", { stage: "posted", postedOn: "2026-12-08" }));
     renderApp("/area/content?tab=board&open=p1", TODAY);
     await user().type(await screen.findByRole("textbox", { name: "Views" }), "lots");
-    await user().click(screen.getByRole("button", { name: "Save" }));
+    await user().click(screen.getByRole("button", { name: "Done" }));
     expect(await screen.findByText("Views: a number, like 1.2K or 12400.")).toBeInTheDocument();
     expect(await db.content.get("p1")).not.toHaveProperty("views");
   });

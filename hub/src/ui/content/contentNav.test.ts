@@ -6,7 +6,7 @@ beforeEach(() => localStorage.clear());
 
 describe("the Content area's spaces and sub-tabs", () => {
   it("four spaces with the board's sub-tabs, in its order", () => {
-    expect(CONTENT_TABS).toEqual(["today", "board", "schedule", "projects", "reellab", "creators", "inspo", "advice", "style", "coach"]);
+    expect(CONTENT_TABS).toEqual(["today", "board", "schedule", "projects", "reellab", "creators", "inspo", "direction", "advice", "style", "coach"]);
     expect(spaceOf("projects")).toBe("make");
     expect(spaceOf("inspo")).toBe("study");
     expect(spaceOf("coach")).toBe("guide");

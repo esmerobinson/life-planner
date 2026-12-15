@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   addCardTodo, cardTodos, deleteCard, getReelLab, reminderOn as isReminderOn, setPostReminder, tickItem, untickItem, updateCard, type CardPatch,
 } from "../../data/repo";
@@ -12,7 +12,11 @@ import { SAVE_ERROR, useSaveError } from "../messages";
 import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
 import { parseCount, parsePercent } from "../../domain/contentResults";
-import { RESULT_COUNTS, type ResultCount } from "../../domain/content";
+import { RESULT_COUNTS, isReelCode, type ResultCount } from "../../domain/content";
+import { cardReelCode, cardTitleShown } from "../../domain/contentWorkflow";
+import { ReelThumb, WatchButton } from "./reelLab/ReelPlayer";
+import { ReelsOrOwn } from "./reelLab/reelsContext";
+import { SAVE_AFTER_MS } from "./workflow/AutoField";
 
 interface Draft {
   title: string;
@@ -34,6 +38,24 @@ interface Draft {
   follows: string;
   skip: string;
   learned: string;
+  // A ready card (15 Dec 2026)
+  mine: string;
+  why: string;
+  structure: string;
+  /** Its reference reels, as she types them (codes or links, separated by spaces or commas). */
+  refs: string;
+}
+
+/** Reel codes from what she typed: bare codes, or Instagram links (their code). */
+export function refsFromText(t: string): string[] {
+  const out: string[] = [];
+  for (const bit of t.split(/[\s,]+/)) {
+    if (!bit) continue;
+    const m = /instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/.exec(bit);
+    const code = m ? m[1] : bit;
+    if (isReelCode(code) && !out.includes(code)) out.push(code);
+  }
+  return out.slice(0, CONTENT_LIMITS.refs);
 }
 
 const num = (n: number | undefined) => (n === undefined ? "" : String(n));
@@ -57,7 +79,13 @@ const draftOf = (c: ContentCard): Draft => ({
   follows: num(c.follows),
   skip: num(c.skip),
   learned: c.learned ?? "",
+  mine: c.mine ?? "",
+  why: c.why ?? "",
+  structure: c.structure ?? "",
+  refs: (c.refs ?? []).join(" "),
 });
+
+const pick = <T extends object>(o: T, keys: (keyof T)[]): Partial<T> => Object.fromEntries(keys.map((k) => [k, o[k]])) as Partial<T>;
 
 /** The Reel Lab board's address and her series names from the last import (never kept in the repo). */
 function useImported(): { boardUrl?: string; series: string[] } {
@@ -140,74 +168,128 @@ export function ContentCardPanel({
   const [base, setBase] = useState<Draft>(() => draftOf(card));
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<"" | "saving" | "saved">("");
   const set = (p: Partial<Draft>) => setD((cur) => ({ ...cur, ...p }));
   const reminderOn = isReminderOn(items, card);
   // The card changed beside the panel (the Board, the Schedule, another device): the fields she
   // hasn't touched follow it; the ones she has keep what she typed.
   const fresh = draftOf(card);
-  const changed = (Object.keys(fresh) as (keyof Draft)[]).some((k) => fresh[k] !== base[k]);
+  // As stored, a field is trimmed (and refs tidied): what she typed and saved counts as unchanged, so
+  // saving as she types never rewrites the field under her cursor.
+  const same = (k: keyof Draft, a: string, b: string) => (k === "refs" ? refsFromText(a).join(" ") === refsFromText(b).join(" ") : a.trim() === b.trim());
+  const changed = (Object.keys(fresh) as (keyof Draft)[]).some((k) => !same(k, fresh[k], base[k]));
   useEffect(() => {
     if (!changed) return;
     setD((cur) => {
       const next = { ...cur } as Record<keyof Draft, string>;
-      for (const k of Object.keys(fresh) as (keyof Draft)[]) if (cur[k] === base[k]) next[k] = fresh[k];
+      for (const k of Object.keys(fresh) as (keyof Draft)[]) if (cur[k] === base[k] && !same(k, fresh[k], base[k])) next[k] = fresh[k];
       return next as Draft;
     });
-    setBase(fresh);
+    setBase((b) => {
+      const next = { ...b } as Record<keyof Draft, string>;
+      for (const k of Object.keys(fresh) as (keyof Draft)[]) if (!same(k, fresh[k], b[k])) next[k] = fresh[k];
+      return next as Draft;
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [changed]);
 
-  async function save(e: FormEvent) {
-    e.preventDefault();
-    if (busy) return;
-    const title = d.title.trim();
-    if (!title) return setMessage(W.needsTitle);
-    const link = d.link.trim() ? withHttps(d.link) : "";
-    const postedUrl = d.postedUrl.trim() ? withHttps(d.postedUrl) : "";
-    if ((link && !isContentLink(link)) || (postedUrl && !isContentLink(postedUrl))) return setMessage(W.badLink);
+  /**
+   * The draft's changes as a patch (only what she changed: never a stage or day changed beside it,
+   * review I3), or why it can't be saved yet.
+   */
+  function patchOf(dr: Draft, from: Draft): { patch: CardPatch } | { error: string } {
+    const title = dr.title.trim();
+    if (!title) return { error: W.needsTitle };
+    const link = dr.link.trim() ? withHttps(dr.link) : "";
+    const postedUrl = dr.postedUrl.trim() ? withHttps(dr.postedUrl) : "";
+    if ((link && !isContentLink(link)) || (postedUrl && !isContentLink(postedUrl))) return { error: W.badLink };
     const counts: Partial<Record<ResultCount, number | undefined>> = {};
     for (const k of RESULT_COUNTS) {
-      const v = parseCount(d[k]);
-      if (v === null) return setMessage(W.badCount(W.resultFields[k]));
+      const v = parseCount(dr[k]);
+      if (v === null) return { error: W.badCount(W.resultFields[k]) };
       counts[k] = v;
     }
-    const skip = parsePercent(d.skip);
-    if (skip === null) return setMessage(W.badSkip);
-    // Only what she changed in the panel (review I3): never a stage or day changed beside it.
+    const skip = parsePercent(dr.skip);
+    if (skip === null) return { error: W.badSkip };
     const all: CardPatch = {
       title,
-      stage: d.stage,
-      postDate: d.postDate || undefined,
-      postTime: d.postDate && isContentTime(d.postTime) ? d.postTime : undefined,
-      notes: d.notes,
+      stage: dr.stage,
+      postDate: dr.postDate || undefined,
+      postTime: dr.postDate && isContentTime(dr.postTime) ? dr.postTime : undefined,
+      notes: dr.notes,
       link: link || undefined,
       postedUrl: postedUrl || undefined,
-      series: d.series,
-      format: d.format,
-      sound: d.sound,
-      hook: d.hook,
+      series: dr.series,
+      format: dr.format,
+      sound: dr.sound,
+      hook: dr.hook,
       ...counts,
       skip,
-      learned: d.learned,
+      learned: dr.learned,
+      mine: dr.mine,
+      why: dr.why,
+      structure: dr.structure,
+      refs: refsFromText(dr.refs),
     };
     const patch: CardPatch = {};
     for (const k of Object.keys(all) as (keyof CardPatch)[]) {
       const field = (k === "postTime" ? "postTime" : k) as keyof Draft;
-      if (d[field] !== base[field] || (k === "postTime" && d.postDate !== base.postDate)) (patch as Record<string, unknown>)[k] = all[k];
+      if (dr[field] !== from[field] || (k === "postTime" && dr.postDate !== from.postDate)) (patch as Record<string, unknown>)[k] = all[k];
     }
-    setMessage("");
-    setBusy(true);
-    try {
-      await updateCard(card.id, patch, today);
-    } catch {
-      setBusy(false);
-      return setMessage(SAVE_ERROR);
-    }
-    setBusy(false);
-    await onChanged();
-    panel?.close();
+    return { patch };
   }
 
+  /** Saves what changed (as she types, on leaving, and on Done). Returns false when it couldn't. */
+  async function saveNow(): Promise<boolean> {
+    const snapshot = latest.current.d;
+    const from = latest.current.base;
+    const got = patchOf(snapshot, from);
+    if ("error" in got) {
+      setMessage(got.error);
+      return false;
+    }
+    if (!Object.keys(got.patch).length) return true;
+    setMessage("");
+    setStatus("saving");
+    try {
+      await updateCard(card.id, got.patch, today);
+    } catch {
+      setStatus("");
+      setMessage(SAVE_ERROR);
+      return false;
+    }
+    // What was saved is the new base: only later typing saves again.
+    setBase((b) => ({ ...b, ...pick(snapshot, Object.keys(snapshot) as (keyof Draft)[]) }));
+    latest.current.base = snapshot;
+    setStatus("saved");
+    await onChanged();
+    return true;
+  }
+
+  // Saves as she types (Esme, 15 Dec 2026: "i can rename and add info"): shortly after the last key.
+  const latest = useRef({ d, base });
+  latest.current.d = d;
+  latest.current.base = base;
+  const dirty = (Object.keys(d) as (keyof Draft)[]).some((k) => d[k] !== base[k]);
+  useEffect(() => {
+    if (!dirty) return;
+    const t = setTimeout(() => void saveNow(), SAVE_AFTER_MS);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d, dirty]);
+  // Never lose what she typed: whatever is waiting saves when the panel closes.
+  const saveRef = useRef(saveNow);
+  saveRef.current = saveNow;
+  useEffect(() => () => void saveRef.current(), []);
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    const ok = await saveNow();
+    setBusy(false);
+    if (ok) panel?.close();
+  }
   async function remind(on: boolean) {
     if (busy) return;
     setBusy(true);
@@ -257,7 +339,25 @@ export function ContentCardPanel({
         </span>
       </div>
       <form className="form-grid content-form" noValidate onSubmit={(e) => void save(e)}>
-        <h2 className="form-full">{card.title}</h2>
+        <ReelsOrOwn>
+          {(reels) => {
+            const code = cardReelCode(card);
+            const reel = code ? reels.byCode.get(code) : undefined;
+            const shown = cardTitleShown(card, reels.byCode);
+            return (
+              <div className="form-full cs-panelhead">
+                {code && <ReelThumb reel={reel} code={code} pictures={reels.pictures} />}
+                <div>
+                  <h2>{shown}</h2>
+                  {code && <WatchButton code={code} url={reel?.url ?? card.link} title={shown} />}
+                </div>
+              </div>
+            );
+          }}
+        </ReelsOrOwn>
+        <p className="form-full strip-meta cs-savestate" role="status">
+          {status === "saving" ? W.saving : status === "saved" ? W.saved : ""}
+        </p>
         {card.from && (
           <p className="form-full strip-meta content-from">
             {card.from.kind === "brief" ? W.fromBrief(card.from.ref) : card.from.kind === "pick" ? W.fromPick(card.from.ref) : W.fromPlannerPanel}
@@ -274,6 +374,10 @@ export function ContentCardPanel({
         <label className="form-field form-full">
           <span className="form-label">{W.title}</span>
           <input type="text" maxLength={CONTENT_LIMITS.title} value={d.title} onChange={(e) => set({ title: e.target.value })} />
+        </label>
+        <label className="form-field form-full cs-mine">
+          <span className="form-label">{W.myVersion}</span>
+          <textarea rows={4} maxLength={CONTENT_LIMITS.mine} placeholder={W.myVersionPlaceholder} value={d.mine} onChange={(e) => set({ mine: e.target.value })} />
         </label>
         <label className="form-field">
           <span className="form-label">{W.stage}</span>
@@ -348,9 +452,12 @@ export function ContentCardPanel({
           <span className="form-label">{W.sound}</span>
           <input type="text" maxLength={CONTENT_LIMITS.sound} value={d.sound} onChange={(e) => set({ sound: e.target.value })} />
         </label>
+        <label className="form-field form-full">
+          <span className="form-label">{W.references}</span>
+          <input type="text" autoComplete="off" value={d.refs} onChange={(e) => set({ refs: e.target.value })} />
+        </label>
         {card.refs && card.refs.length > 0 && (
           <div className="form-full content-refs">
-            <span className="form-label">{W.refs}</span>{" "}
             {card.refs.map((code, i) => (
               <span key={code}>
                 {i > 0 && " · "}
@@ -361,6 +468,14 @@ export function ContentCardPanel({
             ))}
           </div>
         )}
+        <label className="form-field form-full">
+          <span className="form-label">{W.whyWorks}</span>
+          <textarea rows={3} maxLength={CONTENT_LIMITS.why} value={d.why} onChange={(e) => set({ why: e.target.value })} />
+        </label>
+        <label className="form-field form-full">
+          <span className="form-label">{W.structure}</span>
+          <textarea rows={3} maxLength={CONTENT_LIMITS.structure} value={d.structure} onChange={(e) => set({ structure: e.target.value })} />
+        </label>
         <details className="form-full content-results" open={card.stage === "posted" || card.views !== undefined}>
           <summary>{W.results}</summary>
           <p className="strip-meta">{W.resultsHelp}</p>
@@ -380,7 +495,7 @@ export function ContentCardPanel({
         {message && <p className="form-message form-full">{message}</p>}
         <div className="form-actions form-full">
           <button type="submit" disabled={busy}>
-            {W.save}
+            {W.done}
           </button>
           <button type="button" className="icon" aria-label={`${W.delete}: ${card.title}`} title={W.delete} disabled={busy} onClick={() => void remove()}>
             {BIN_GLYPH}

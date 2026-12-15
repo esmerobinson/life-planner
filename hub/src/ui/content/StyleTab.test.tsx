@@ -74,13 +74,13 @@ function onMac(inspo: unknown = INSPO, handler = "esmeworldReelLab") {
 }
 
 describe("the Style tab", () => {
-  it("is Guide's second sub-tab, in the URL; it links to the moodboard", async () => {
+  it("is Guide's third sub-tab (after Direction, 15 Dec), in the URL; it links to the moodboard", async () => {
     await db.content.put(lab());
     renderApp("/area/content", TODAY);
     const spaces = await screen.findByRole("tablist", { name: "Content spaces" });
     await userEvent.setup().click(within(spaces).getByRole("tab", { name: "Guide" }));
     const subs = await screen.findByRole("tablist", { name: "Guide tabs" });
-    expect(within(subs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Creator advice", "Style", "Coach"]);
+    expect(within(subs).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Direction", "Creator advice", "Style", "Coach"]);
     await userEvent.setup().click(within(subs).getByRole("tab", { name: "Style" }));
     expect(await screen.findByRole("region", { name: "Pretend look" })).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole("button", { name: "Open the moodboard" }));

@@ -13,6 +13,7 @@ import { ContentSchedule } from "./ContentSchedule";
 import { CONTENT_WORDS as W } from "./contentWords";
 import { ReelLabTab } from "./ReelLabTab";
 import { useReelLab } from "./useReelLab";
+import { ReelsProvider } from "./reelLab/reelsContext";
 
 export { CONTENT_TAB_KEY, TAB_PARAM, type ContentTab } from "./contentNav";
 
@@ -24,6 +25,7 @@ const ProjectsTab = lazy(() => import("./projects/ProjectsTab").then((m) => ({ d
 const ResultsView = lazy(() => import("./results/ResultsView").then((m) => ({ default: m.ResultsView })));
 const CreatorsTab = lazy(() => import("./creators/CreatorsTab").then((m) => ({ default: m.CreatorsTab })));
 const InspoTab = lazy(() => import("./inspo/InspoTab").then((m) => ({ default: m.InspoTab })));
+const DirectionTab = lazy(() => import("./workflow/DirectionTab").then((m) => ({ default: m.DirectionTab })));
 const CoachTab = lazy(() => import("./coach/CoachTab").then((m) => ({ default: m.CoachTab })));
 
 /** The Planner's view: the Board (with her content to-dos) or Results (`?view=results`). */
@@ -155,7 +157,7 @@ export function ContentPage({ today }: { today: ISODate }) {
     if (!loaded) return null;
     switch (tab) {
       case "today":
-        return <TodayTab cards={cards} today={today} go={go} />;
+        return <TodayTab cards={cards} today={today} go={go} onChanged={changed} />;
       case "board":
         return (
           <>
@@ -181,6 +183,8 @@ export function ContentPage({ today }: { today: ISODate }) {
         return <CreatorsTab />;
       case "inspo":
         return <InspoTab cards={cards} />;
+      case "direction":
+        return <DirectionTab cards={cards} today={today} go={go} />;
       case "advice":
         return <AdviceTab />;
       case "style":
@@ -218,7 +222,10 @@ export function ContentPage({ today }: { today: ISODate }) {
         )}
       </nav>
       <div role="tabpanel" id={panelId} aria-labelledby={subs.length > 1 ? tabId(tab) : spaceId(space)} className="content-panel">
-        <Suspense fallback={null}>{panel()}</Suspense>
+        {/* One copy of the reels for every view (the Mac's reels.json, else the synced library). */}
+        <ReelsProvider>
+          <Suspense fallback={null}>{panel()}</Suspense>
+        </ReelsProvider>
       </div>
     </section>
   );

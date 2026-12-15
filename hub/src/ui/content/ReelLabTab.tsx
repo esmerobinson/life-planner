@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, type ChangeEvent } from "react";
+import { lazy, Suspense, useState, type ChangeEvent } from "react";
 import { cardFrom, importPlannerPosts, importReelLab, importStars, makeCardFrom } from "../../data/repo";
 import { cardFromBrief, readReelLabExport, type ContentCard, type ReelLabBrief } from "../../domain/content";
 import { isValidISODate } from "../../domain/dates";
@@ -9,7 +9,6 @@ import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
 import { CoachButton } from "./reelLab/CoachLink";
 import { useReelLab } from "./useReelLab";
-import { fromPicks, fromSynced } from "./reelLab/reels";
 
 /** The Library (and the Mac bridge it reads pictures through) loads only when this tab opens. */
 const LibrarySection = lazy(() => import("./reelLab/Library"));
@@ -110,10 +109,6 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
   }
 
   const imported = lab && isValidISODate(lab.importedAt) ? dayLabel(lab.importedAt, today) : undefined;
-  // Made again only when the import row itself changes (its stamp), never on another write (review I2).
-  const labStamp = `${lab?.updatedAt ?? ""}|${lab?.importedAt ?? ""}|${lab?.exportedAt ?? ""}`;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const synced = useMemo(() => (lab?.library ? fromSynced(lab.library) : fromPicks(lab?.picks ?? [])), [labStamp]);
   return (
     <div className="content-reellab">
       <div className="content-reellab-head">
@@ -176,7 +171,7 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
       )}
       {loaded && (
         <Suspense fallback={null}>
-          <LibrarySection synced={synced} cards={cards} today={today} onChanged={onChanged} />
+          <LibrarySection cards={cards} today={today} onChanged={onChanged} />
         </Suspense>
       )}
     </div>

@@ -7,7 +7,7 @@
 // Checked before use: a file this version can't read is refused, never thrown; a reel it can't
 // read is dropped.
 
-import { isReelCode, reelUrl, type LibraryReel, type ReelLabPick } from "../../../domain/content";
+import { isContentMoment, isLibraryCollection, isReelCode, reelUrl, type LibraryCollection, type LibraryReel, type ReelLabPick } from "../../../domain/content";
 
 export const IMAGE_NAMES = ["hook", "f1", "f2", "f3", "strip", "sheet"] as const;
 export type ImageName = (typeof IMAGE_NAMES)[number];
@@ -33,6 +33,10 @@ export interface ReelAdvice {
 export interface ShownReel extends LibraryReel {
   url: string;
   likes?: number;
+  /** Its length in seconds. */
+  duration?: number;
+  /** Seconds between cuts, on average. */
+  avgShot?: number;
   hookType?: string;
   caption?: string;
   transcript?: string;
@@ -70,7 +74,10 @@ function readMacReel(v: unknown, categories: Record<string, string>): ShownReel 
     date: typeof v.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.date) ? v.date : undefined,
     likes: num(v.likes),
     saved: saved !== undefined && saved >= 0 ? saved : undefined,
-    collection: v.collection === "guidance" ? ("guidance" as const) : ("making" as const),
+    collection: isLibraryCollection(v.collection) ? v.collection : ("making" as const),
+    added: isContentMoment(v.added) ? v.added : undefined,
+    duration: num(v.duration) !== undefined && (v.duration as number) > 0 ? (v.duration as number) : undefined,
+    avgShot: num(v.avgShot) !== undefined && (v.avgShot as number) > 0 ? (v.avgShot as number) : undefined,
     premise: str(v.premise),
     category: cat ? categories[cat] ?? cat : undefined,
     formats: strs(v.formats),
@@ -162,7 +169,8 @@ export interface ReelFilters {
   query?: string;
   category?: string;
   format?: string;
-  collection?: "making" | "guidance";
+  /** One collection; none: all of them. The Library starts on "making" (her Reels making saves). */
+  collection?: LibraryCollection;
   starred?: boolean;
 }
 
@@ -191,8 +199,22 @@ export function sortReels(reels: readonly ShownReel[], by: ReelSort): ShownReel[
 
 /** Where a reel's picture is served (the Mac app, ReelLabFiles). */
 export const imageUrl = (code: string, name: ImageName) => `/reel-lab-files/reels/${code}/${name}.jpg`;
-/** The card's one picture: hook.jpg, else f1.jpg, else none (a text-only card). */
-export const cardImage = (r: ShownReel): ImageName | null => (r.images.includes("hook") ? "hook" : r.images.includes("f1") ? "f1" : null);
+/**
+ * A card's film strip (15 Dec 2026, the board's card): three clean 9:16 frames (f1, f2, f3), else the
+ * wide strip.jpg, else none (a text-only card). Never the squashed contact sheet (hook.jpg).
+ */
+export function cardFrames(r: ShownReel): { frames: ImageName[]; wide: boolean } {
+  const frames = (["f1", "f2", "f3"] as const).filter((n) => r.images.includes(n));
+  if (frames.length) return { frames, wide: false };
+  return r.images.includes("strip") ? { frames: ["strip"], wide: true } : { frames: [], wide: false };
+}
+
+/** "12.4K" for a count. */
+export function shortCount(n: number): string {
+  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "")}M`;
+  if (n >= 1e3) return `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "")}K`;
+  return String(n);
+}
 
 /** A reel's name on its card and panel: its premise, else the start of its caption, else its account or code. */
 export const reelTitle = (r: ShownReel) => r.premise || r.caption?.slice(0, 80) || r.account || r.code;

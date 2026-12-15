@@ -1,22 +1,25 @@
 import Dexie from "dexie";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type UIEvent } from "react";
-import { cardFrom, listStars, planReel, setStar } from "../../../data/repo";
-import type { ContentCard } from "../../../domain/content";
+import { cardFrom, listStars, listTriage, planReady, setStar, setTriage, type ReadyWhen } from "../../../data/repo";
+import type { ContentCard, TriageChoice } from "../../../domain/content";
 import type { ISODate } from "../../../domain/types";
 import { useSaveError } from "../../messages";
 import { usePanel } from "../../panelContext";
 import { CONTENT_WORDS as W } from "../contentWords";
 import { chooseReelLabFolder } from "./bridge";
 import { ReelPanel } from "./ReelPanel";
-import { buildIndex, cardImage, filterReels, imageUrl, reelTitle, sortReels, type ReelFilters, type ReelSort, type ShownReel } from "./reels";
-import { useMacReels, type MacReelsState } from "./useMacReels";
+import { useReelLab } from "../useReelLab";
+import { buildIndex, cardFrames, filterReels, imageUrl, reelTitle, shortCount, sortReels, type ReelFilters, type ReelSort, type ShownReel } from "./reels";
+import { ReelsOrOwn, type Reels } from "./reelsContext";
+import type { MacReelsState } from "./useMacReels";
 
-// 🟪 Esme to choose in a Design session: card size and layout. Fixed sizes keep the hand-made
-// virtual grid simple (no row ever changes height, so scrolling never jumps).
-const CARD_MIN_WIDTH = 220;
-/** A card with its picture (on the Mac), and text only (anywhere else). */
-const ROW_HEIGHT = { pictures: 300, text: 140 };
-const GAP = 12;
+// The board's card (15 Dec 2026, Esme: "looks so bad"): a dark film strip of three 9:16 frames, then
+// the reel's details. Fixed sizes keep the hand-made virtual grid simple (no row ever changes
+// height, so scrolling never jumps): every line of a card is clamped to its place.
+const CARD_MIN_WIDTH = 300;
+/** A card with its film strip (on the Mac), and text only (anywhere else). */
+const ROW_HEIGHT = { pictures: 436, text: 250 };
+const GAP = 18;
 /** Rows rendered beyond the visible ones, above and below. */
 const OVERSCAN = 2;
 const NO_STARS: ReadonlySet<string> = new Set();
@@ -41,6 +44,26 @@ export function useStars(): Set<string> {
   return stars;
 }
 
+/** Her triage of each reel, re-read after every write. */
+export function useTriage(): Map<string, TriageChoice> {
+  const [triage, setTriageState] = useState<Map<string, TriageChoice>>(() => new Map());
+  useEffect(() => {
+    let live = true;
+    let seq = 0;
+    const read = () => {
+      const mine = ++seq;
+      listTriage().then((t) => live && mine === seq && setTriageState(t), () => {});
+    };
+    read();
+    Dexie.on.storagemutated.subscribe(read);
+    return () => {
+      live = false;
+      Dexie.on.storagemutated.unsubscribe(read);
+    };
+  }, []);
+  return triage;
+}
+
 /** Why there are no pictures here (and, on the Mac, a way to fix it). */
 function PictureNote({ mac, reload }: { mac: MacReelsState; reload: () => void }) {
   if (mac.phase === "ready" || mac.phase === "loading") return null;
@@ -58,30 +81,23 @@ function PictureNote({ mac, reload }: { mac: MacReelsState; reload: () => void }
 }
 
 /**
- * The Reel library (Reel Lab folded into the Content area, 3 Dec 2026; from reel-lab-spec): search,
- * filters and sort over her reels, in a virtualised grid (only the rows on screen and a little
- * beyond are rendered). On the Mac: reels.json with pictures, served by the Mac app. Anywhere else:
- * the synced library's text, with "Open on your Mac for pictures". Star a reel; Plan this makes
- * one card from it (never two). A card opens the reel's panel.
+ * The Reel library (Reel Lab folded into the Content area, 3 Dec 2026; the board's card look, 15 Dec
+ * 2026): search, filters and sort over her reels, in a virtualised grid (only the rows on screen and
+ * a little beyond are rendered). It opens on her Reels making saves; Guidance and creator catalogue
+ * reels are their own collections. On the Mac: reels.json with pictures, served by the Mac app.
+ * Anywhere else: the synced library's text. Star a reel; open it to watch it, read its breakdown,
+ * triage it or Plan this (one card per reel, ever).
  */
-export function Library({
-  synced, mac, reload, cards, today, onChanged,
-}: {
-  /** The library's text from the synced row (or the picks of an older import). */
-  synced: ShownReel[];
-  mac: MacReelsState;
-  reload: () => void;
-  cards: ContentCard[];
-  today: ISODate;
-  onChanged: () => Promise<void>;
-}) {
-  const reels = mac.phase === "ready" && mac.file.reels.length ? mac.file.reels : synced;
-  const pictures = mac.phase === "ready" && reels === mac.file.reels;
+export function Library({ reels: all, cards, today, onChanged }: { reels: Reels; cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
+  const { reels, pictures, mac, reload } = all;
   const stars = useStars();
+  const triage = useTriage();
+  const { lab } = useReelLab();
   const panel = usePanel();
   const { attempt, saveError } = useSaveError();
   const [query, setQuery] = useState("");
-  const [filters, setFilters] = useState<Omit<ReelFilters, "query">>({});
+  // Her Reels making saves by default (Esme, 15 Dec 2026): Guidance and creators are a choice away.
+  const [filters, setFilters] = useState<Omit<ReelFilters, "query">>({ collection: "making" });
   const [sort, setSort] = useState<ReelSort>("saved");
   const [open, setOpen] = useState<string | null>(null);
   const deferred = useDeferredValue(query);
@@ -100,11 +116,15 @@ export function Library({
   async function star(code: string, on: boolean) {
     await attempt(() => setStar(code, on, today));
   }
-  async function plan(reel: ShownReel) {
+  async function plan(reel: ShownReel, when: ReadyWhen) {
     let made: ContentCard | undefined;
-    if (!(await attempt(async () => (made = await planReel(reel, today))))) return;
+    if (!(await attempt(async () => (made = await planReady(reel, { when, shotbank: lab?.shotbank }, today))))) return;
     await onChanged();
     if (made) panel?.open(made.id);
+  }
+  async function choose(reel: ShownReel, choice: TriageChoice) {
+    if (choice === "week" || choice === "someday") return plan(reel, choice);
+    await attempt(() => setTriage(reel.code, choice, today));
   }
 
   return (
@@ -116,9 +136,21 @@ export function Library({
       ) : (
         <>
           <div className="content-library-controls">
-            <input type="search" aria-label={W.searchReels} placeholder={W.searchReels} value={query} onChange={(e) => setQuery(e.target.value)} />
-            <label>
-              {W.category}{" "}
+            <input type="search" className="cs-search" aria-label={W.searchReels} placeholder={W.searchReels} value={query} onChange={(e) => setQuery(e.target.value)} />
+            <label className="cs-field cs-inline">
+              <span className="cs-label">{W.collection}</span>
+              <select
+                value={filters.collection ?? ""}
+                onChange={(e) => setFilters({ ...filters, collection: (e.target.value || undefined) as ReelFilters["collection"] })}
+              >
+                <option value="making">{W.making}</option>
+                <option value="guidance">{W.guidance}</option>
+                <option value="creators">{W.creatorsCollection}</option>
+                <option value="">{W.allCollections}</option>
+              </select>
+            </label>
+            <label className="cs-field cs-inline">
+              <span className="cs-label">{W.category}</span>
               <select value={filters.category ?? ""} onChange={(e) => setFilters({ ...filters, category: e.target.value || undefined })}>
                 <option value="">{W.all}</option>
                 {categories.map((c) => (
@@ -128,8 +160,8 @@ export function Library({
                 ))}
               </select>
             </label>
-            <label>
-              {W.formatFilter}{" "}
+            <label className="cs-field cs-inline">
+              <span className="cs-label">{W.formatFilter}</span>
               <select value={filters.format ?? ""} onChange={(e) => setFilters({ ...filters, format: e.target.value || undefined })}>
                 <option value="">{W.all}</option>
                 {formats.map((f) => (
@@ -139,37 +171,31 @@ export function Library({
                 ))}
               </select>
             </label>
-            <label>
-              {W.collection}{" "}
-              <select
-                value={filters.collection ?? ""}
-                onChange={(e) => setFilters({ ...filters, collection: (e.target.value || undefined) as ReelFilters["collection"] })}
-              >
-                <option value="">{W.all}</option>
-                <option value="making">{W.making}</option>
-                <option value="guidance">{W.guidance}</option>
-              </select>
-            </label>
-            <label>
-              <input type="checkbox" checked={!!filters.starred} onChange={(e) => setFilters({ ...filters, starred: e.target.checked || undefined })} /> {W.starredOnly}
-            </label>
-            <label>
-              {W.sort}{" "}
+            <label className="cs-field cs-inline">
+              <span className="cs-label">{W.sort}</span>
               <select value={sort} onChange={(e) => setSort(e.target.value as ReelSort)}>
                 <option value="saved">{W.sortSaved}</option>
                 <option value="date">{W.sortDate}</option>
                 <option value="likes">{W.sortLikes}</option>
               </select>
             </label>
+            <button
+              type="button"
+              className="cs-pill"
+              aria-pressed={!!filters.starred}
+              onClick={() => setFilters({ ...filters, starred: filters.starred ? undefined : true })}
+            >
+              ★ {W.starredOnly}
+            </button>
           </div>
           <p className="strip-meta" role="status">
-            {W.reelCount(list.length, reels.length)}
+            {W.reelsShown(list.length)}
           </p>
           {saveError && <p className="form-message">{saveError}</p>}
           {list.length === 0 ? (
             <p>{W.noReelsMatch}</p>
           ) : (
-            <VirtualGrid reels={list} listKey={listKey} pictures={pictures} stars={stars} onOpen={setOpen} onStar={(code, on) => void star(code, on)} />
+            <VirtualGrid reels={list} listKey={listKey} pictures={pictures} stars={stars} triage={triage} onOpen={setOpen} onStar={(code, on) => void star(code, on)} />
           )}
         </>
       )}
@@ -178,9 +204,11 @@ export function Library({
           reel={openReel}
           pictures={pictures}
           starred={stars.has(openReel.code)}
+          triaged={triage.get(openReel.code)}
           planned={cardFrom(cards, "pick", openReel.code)}
           onStar={(on) => void star(openReel.code, on)}
-          onPlan={() => plan(openReel)}
+          onPlan={() => plan(openReel, "plan")}
+          onTriage={(c) => choose(openReel, c)}
           onClose={() => setOpen(null)}
         />
       )}
@@ -189,13 +217,14 @@ export function Library({
 }
 
 function VirtualGrid({
-  reels, listKey, pictures, stars, onOpen, onStar,
+  reels, listKey, pictures, stars, triage, onOpen, onStar,
 }: {
   reels: ShownReel[];
   /** Changes only when she searches, filters or sorts. */
   listKey: string;
   pictures: boolean;
   stars: Set<string>;
+  triage: Map<string, TriageChoice>;
   onOpen: (code: string) => void;
   onStar: (code: string, on: boolean) => void;
 }) {
@@ -246,7 +275,7 @@ function VirtualGrid({
         {shown.map(({ reel, row, col }) => (
           <li
             key={reel.code}
-            className="content-reel"
+            className="content-reel cs-reel"
             style={{
               position: "absolute",
               top: row * rowStride,
@@ -255,7 +284,7 @@ function VirtualGrid({
               height: rowHeight,
             }}
           >
-            <ReelCard reel={reel} pictures={pictures} starred={stars.has(reel.code)} onOpen={onOpen} onStar={onStar} />
+            <ReelCard reel={reel} pictures={pictures} starred={stars.has(reel.code)} triaged={triage.get(reel.code)} onOpen={onOpen} onStar={onStar} />
           </li>
         ))}
       </ul>
@@ -263,34 +292,108 @@ function VirtualGrid({
   );
 }
 
+/** Adaptability 1–5 as five dots (filled in the board's green). */
+export function FitDots({ fit }: { fit: number }) {
+  return (
+    <span className="cs-dots" role="img" aria-label={W.fitLabel(fit)}>
+      {"●".repeat(fit)}
+      <i>{"●".repeat(5 - fit)}</i>
+    </span>
+  );
+}
+
+/** "3.2K likes · 20s · a cut every 1.9s". */
+export function reelMeta(reel: ShownReel): string {
+  return [
+    reel.likes !== undefined && W.likesShort(shortCount(reel.likes)),
+    reel.duration !== undefined && W.seconds(reel.duration),
+    reel.avgShot !== undefined && W.cutEvery(reel.avgShot),
+    reel.category,
+  ].filter(Boolean).join(" · ");
+}
+
+/** The account's Instagram page ("@handle" → its address). */
+export const accountUrl = (account: string) => `https://www.instagram.com/${encodeURIComponent(account.replace(/^@/, ""))}/`;
+
+/** The board's film strip: three 9:16 frames on dark film, or the wide strip. */
+export function FilmStrip({ reel, className = "" }: { reel: ShownReel; className?: string }) {
+  const { frames, wide } = cardFrames(reel);
+  const [broken, setBroken] = useState<string[]>([]);
+  return (
+    <span className={`cs-film ${wide ? "is-wide" : ""} ${className}`}>
+      {frames.map((n) =>
+        broken.includes(n) ? (
+          <span key={n} className="cs-frame" />
+        ) : (
+          <span key={n} className="cs-frame">
+            <img src={imageUrl(reel.code, n)} alt="" loading="lazy" decoding="async" onError={() => setBroken((b) => [...b, n])} />
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 function ReelCard({
-  reel, pictures, starred, onOpen, onStar,
-}: { reel: ShownReel; pictures: boolean; starred: boolean; onOpen: (code: string) => void; onStar: (code: string, on: boolean) => void }) {
-  const image = pictures ? cardImage(reel) : null;
-  const [broken, setBroken] = useState(false);
+  reel, pictures, starred, triaged, onOpen, onStar,
+}: {
+  reel: ShownReel; pictures: boolean; starred: boolean; triaged: TriageChoice | undefined;
+  onOpen: (code: string) => void; onStar: (code: string, on: boolean) => void;
+}) {
   const title = reelTitle(reel);
+  const meta = reelMeta(reel);
+  const chips = [...(reel.formats ?? []).slice(0, 3)];
   return (
     <>
-      <button type="button" className="content-reel-open" aria-label={W.openReel(title)} onClick={() => onOpen(reel.code)}>
-        {pictures && (
-          <span className="content-reel-pic">
-            {image && !broken && <img src={imageUrl(reel.code, image)} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} />}
-          </span>
+      {pictures && (
+        <button type="button" className="cs-filmbtn" aria-label={W.openReel(title)} onClick={() => onOpen(reel.code)}>
+          <FilmStrip reel={reel} />
+        </button>
+      )}
+      <div className="cs-reelbody">
+        <div className="cs-reeltop">
+          {reel.account ? (
+            <a className="cs-acct" href={accountUrl(reel.account)} target="_blank" rel="noopener noreferrer" aria-label={W.accountLink(reel.account)}>
+              {reel.account}
+            </a>
+          ) : (
+            <span />
+          )}
+          <button type="button" className="content-reel-star cs-star" aria-pressed={starred} aria-label={W.star(title)} onClick={() => onStar(reel.code, !starred)}>
+            {starred ? "★" : "☆"}
+          </button>
+        </div>
+        {meta && <p className="cs-reelmeta">{meta}</p>}
+        <button type="button" className="cs-premise" aria-label={pictures ? undefined : W.openReel(title)} onClick={() => onOpen(reel.code)}>
+          {title}
+        </button>
+        {(chips.length > 0 || reel.hookType || triaged) && (
+          <p className="cs-tags">
+            {triaged && <span className="cs-tag is-triage">{W.triaged[triaged]}</span>}
+            {chips.map((f) => (
+              <span key={f} className="cs-tag is-format">
+                {f}
+              </span>
+            ))}
+            {reel.hookType && <span className="cs-tag">{W.hookType(reel.hookType)}</span>}
+          </p>
         )}
-        <span className="content-reel-text">
-          <span className="content-reel-title">{title}</span>
-          <span className="strip-meta">{[reel.account, reel.category].filter(Boolean).join(" · ")}</span>
-        </span>
-      </button>
-      <button type="button" className="content-reel-star" aria-pressed={starred} aria-label={W.star(title)} onClick={() => onStar(reel.code, !starred)}>
-        {starred ? "★" : "☆"}
-      </button>
+        {(reel.take || reel.fit !== undefined) && (
+          <div className="cs-take">
+            {reel.take && (
+              <p className="cs-taketext">
+                <b>{W.take}:</b> {reel.take}
+              </p>
+            )}
+            {reel.fit !== undefined && reel.fit > 0 && <FitDots fit={reel.fit} />}
+          </div>
+        )}
+      </div>
     </>
   );
 }
 
-/** The Library with the Mac's reels.json when there is one (the Reel Lab tab loads this lazily). */
-export default function LibrarySection(props: { synced: ShownReel[]; cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
-  const { state, reload } = useMacReels();
-  return <Library {...props} mac={state} reload={reload} />;
+/** The Library with the page's reels (the Mac's reels.json when there is one; the Reel Lab tab loads this lazily). */
+export default function LibrarySection(props: { cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
+  return <ReelsOrOwn>{(reels) => <Library {...props} reels={reels} />}</ReelsOrOwn>;
 }

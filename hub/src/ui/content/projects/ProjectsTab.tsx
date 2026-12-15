@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { changeShots, createCard } from "../../../data/repo";
+import { changeShots, createCard, updateCard } from "../../../data/repo";
 import { CONTENT_LIMITS, reelUrl, seriesOptions, sortCards, type ContentCard, type Shot } from "../../../domain/content";
 import {
   addBankShot, addShot, moveShot, readShotBank, removeShot, shotListText, shotProgress, updateShot, type BankShot,
@@ -12,6 +12,12 @@ import { useSaveError } from "../../messages";
 import { usePanel } from "../../panelContext";
 import { CONTENT_WORDS as W } from "../contentWords";
 import { useReelLab } from "../useReelLab";
+import { cardReelCode, cardTitleShown } from "../../../domain/contentWorkflow";
+import { ReelThumb, WatchButton } from "../reelLab/ReelPlayer";
+import { reelTitle } from "../reelLab/reels";
+import { useReels } from "../reelLab/reelsContext";
+import { AutoField } from "../workflow/AutoField";
+import { RenameTitle } from "../workflow/RenameTitle";
 
 /** The URL parameter naming the open episode (`?tab=projects&ep=<card id>`, from Today). */
 export const EP_PARAM = "ep";
@@ -121,8 +127,32 @@ function ShotRow({
   );
 }
 
-function Episode({ card, today, change, message }: { card: ContentCard; today: ISODate; change: (f: (s: Shot[]) => Shot[]) => void; message: string }) {
+/** The episode's reference reel, beside its shot list: thumbnail, its premise, Watch. */
+function Reference({ card }: { card: ContentCard }) {
+  const reels = useReels();
+  const code = cardReelCode(card);
+  if (!code) return null;
+  const reel = reels?.byCode.get(code);
+  const name = reel ? reelTitle(reel) : code;
+  return (
+    <div className="cs-ref" aria-label={W.reference}>
+      <ReelThumb reel={reel} code={code} pictures={!!reels?.pictures} />
+      <div className="cs-refbody">
+        <span className="cs-label">{W.reference}</span>
+        <span className="cs-reftitle">{name}</span>
+        {reel?.account && <span className="cs-quiet">{reel.account}</span>}
+        <WatchButton code={code} url={reel?.url ?? card.link} title={name} />
+      </div>
+    </div>
+  );
+}
+
+function Episode({
+  card, today, change, message, onChanged,
+}: { card: ContentCard; today: ISODate; change: (f: (s: Shot[]) => Shot[]) => void; message: string; onChanged: () => Promise<void> }) {
   const panel = usePanel();
+  const reels = useReels();
+  const { attempt, saveError } = useSaveError();
   const [copied, setCopied] = useState("");
   const shots = card.shots ?? [];
   const p = shotProgress(shots);
@@ -137,8 +167,24 @@ function Episode({ card, today, change, message }: { card: ContentCard; today: I
   }
   return (
     <div className="cs-epmain">
-      <h2 className="cs-eptitle">{card.title}</h2>
+      <RenameTitle card={card} shown={reels ? cardTitleShown(card, reels.byCode) : card.title} today={today} onChanged={onChanged} as="heading" className="cs-eptitle" />
       {meta && <p className="cs-quiet">{meta}</p>}
+      <Reference card={card} />
+      <label className="cs-field cs-mine">
+        <span className="cs-label">{W.myVersion}</span>
+        <AutoField
+          multiline
+          rows={3}
+          value={card.mine ?? ""}
+          label={W.myVersion}
+          placeholder={W.myVersionPlaceholder}
+          max={CONTENT_LIMITS.mine}
+          save={async (v) => {
+            if (await attempt(() => updateCard(card.id, { mine: v }, today))) await onChanged();
+          }}
+        />
+      </label>
+      {saveError && <p className="form-message">{saveError}</p>}
       {card.hook && (
         <p className="cs-hook">
           <b>{W.hookLabel}</b> {card.hook}
@@ -176,6 +222,18 @@ function Episode({ card, today, change, message }: { card: ContentCard; today: I
         <details className="cs-details">
           <summary>{W.notesFromPlan}</summary>
           <p className="cs-pre">{card.notes}</p>
+        </details>
+      )}
+      {card.why && (
+        <details className="cs-details">
+          <summary>{W.whyWorks}</summary>
+          <p className="cs-pre">{card.why}</p>
+        </details>
+      )}
+      {card.structure && (
+        <details className="cs-details">
+          <summary>{W.structure}</summary>
+          <p className="cs-pre">{card.structure}</p>
         </details>
       )}
     </div>
@@ -235,6 +293,32 @@ function Bank({ raw, onAdd }: { raw: unknown; onAdd: (s: BankShot) => void }) {
         </>
       )}
     </aside>
+  );
+}
+
+/** "Add a planned reel": a card made from a reel, not in this project yet, becomes one of its episodes. */
+function AddPlanned({ cards, onAdd }: { cards: ContentCard[]; onAdd: (c: ContentCard) => Promise<void> }) {
+  const reels = useReels();
+  if (!cards.length) return null;
+  return (
+    <label className="cs-field cs-addplanned">
+      <span className="cs-label">{W.addPlanned}</span>
+      <select
+        value=""
+        onChange={(e) => {
+          const c = cards.find((x) => x.id === e.target.value);
+          if (c) void onAdd(c);
+        }}
+      >
+        <option value="">{W.addToProject}…</option>
+        {cards.map((c) => (
+          <option key={c.id} value={c.id}>
+            {reels ? cardTitleShown(c, reels.byCode) : c.title}
+            {c.series ? ` (${c.series})` : ""}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -377,8 +461,21 @@ export function ProjectsTab({ cards, today, onChanged }: { cards: ContentCard[];
                 {W.addEpisode}
               </button>
             )}
+            <AddPlanned
+              cards={live.filter((c) => c.series !== shownProject && c.stage !== "posted" && cardReelCode(c))}
+              onAdd={async (c) => {
+                if (await attempt(() => updateCard(c.id, { series: shownProject }, today))) {
+                  await onChanged();
+                  openEpisode(c.id);
+                }
+              }}
+            />
           </nav>
-          {ep ? <Episode key={ep.id} card={ep} today={today} change={change} message={message} /> : <p className="cs-quiet">{W.pickEpisode}</p>}
+          {ep ? (
+            <Episode key={ep.id} card={ep} today={today} change={change} message={message} onChanged={onChanged} />
+          ) : (
+            <p className="cs-quiet">{W.pickEpisode}</p>
+          )}
           <Bank
             raw={lab?.shotbank}
             onAdd={(sh) => {

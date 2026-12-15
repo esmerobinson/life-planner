@@ -23,8 +23,8 @@ const lab = (p: Partial<ReelLabSnapshot> = {}): ReelLabSnapshot => ({
     updated: "pretend day",
     north: { title: "Pretend north", text: "Pretend one line" },
     sections: [
-      { id: "week", title: "Pretend week", lead: "Pretend lead", week: [{ day: "Tue", type: "Pretend type", what: "Pretend what" }], rules: [{ kind: "dont", rule: "Pretend rule", why: "pretend why" }] },
-      { id: "hooks", title: "Pretend hooks", cards: [{ name: "Pretend hook card", text: "Pretend hook text", example: "pretend example" }] },
+      { id: "week", title: "Pretend week", lead: "Pretend lead", week: [{ day: "Tue", type: "Pretend type", what: "Pretend what" }], rules: [{ kind: "dont", rule: "Pretend rule", why: "pretend why", ref: "PRETEND01" }] },
+      { id: "hooks", title: "Pretend hooks", cards: [{ name: "Pretend hook card", text: "Pretend hook text", example: "pretend example", ref: "NOTINLIB1" }] },
       { id: "table", title: "Pretend table", table: { head: ["A", "B"], rows: [["a1", "b1"]] } },
       { id: "saves", title: "Every tip from your Guidance saves (1)", cards: [{ name: "Hooks · @pretend_other", text: "Pretend tip summary" }] },
     ],
@@ -71,10 +71,14 @@ describe("the Reel library", () => {
     const grid = await screen.findByRole("list", { name: "Reel library" });
     expect(await screen.findByText("Open on your Mac for pictures.")).toBeInTheDocument();
     expect(grid.querySelectorAll("img")).toHaveLength(0);
-    expect(within(grid).getAllByRole("button", { name: /^Open: / })).toHaveLength(2);
+    // Her Reels making saves by default (15 Dec 2026): the Guidance reel is a choice away.
+    expect(within(grid).getAllByRole("button", { name: /^Open: / })).toHaveLength(1);
+    expect(screen.getByText("1 reel")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Collection/), { target: { value: "" } });
+    await waitFor(() => expect(within(grid).getAllByRole("button", { name: /^Open: / })).toHaveLength(2));
     await user().type(screen.getByRole("searchbox", { name: "Search reels" }), "lamp");
     await waitFor(() => expect(within(grid).getAllByRole("button", { name: /^Open: / })).toHaveLength(1));
-    expect(screen.getByText("1 of 2 reels")).toBeInTheDocument();
+    expect(screen.getByText("1 reel")).toBeInTheDocument();
     await user().clear(screen.getByRole("searchbox", { name: "Search reels" }));
     fireEvent.change(screen.getByLabelText(/Collection/), { target: { value: "guidance" } });
     await waitFor(() => expect(within(grid).getByRole("button", { name: "Open: Pretend lamp at night" })).toBeInTheDocument());
@@ -89,8 +93,10 @@ describe("the Reel library", () => {
     await waitFor(async () => expect(await db.content.get("star-PRETEND01")).toMatchObject({ kind: "star", on: true }));
     expect(await db.pending.get(["content", "star-PRETEND01"])).toBeTruthy();
     await waitFor(() => expect(screen.getByRole("button", { name: "Star: Pretend tiny phone game" })).toHaveAttribute("aria-pressed", "true"));
-    await user().click(screen.getByRole("checkbox", { name: "Starred" }));
-    await waitFor(() => expect(screen.getByText("1 of 2 reels")).toBeInTheDocument());
+    fireEvent.change(screen.getByLabelText(/Collection/), { target: { value: "" } });
+    await waitFor(() => expect(screen.getByText("2 reels")).toBeInTheDocument());
+    await user().click(screen.getByRole("button", { name: "★ Starred" }));
+    await waitFor(() => expect(screen.getByText("1 reel")).toBeInTheDocument());
   });
 
   it("Plan this makes one card with the reel as its source and opens it; then the reel says On the Board", async () => {
@@ -103,8 +109,10 @@ describe("the Reel library", () => {
     await waitFor(async () => expect(await db.content.get("reel-PRETEND01")).toBeTruthy());
     expect((await db.content.get("reel-PRETEND01")) as ContentCard).toMatchObject({
       stage: "idea", from: { kind: "pick", ref: "PRETEND01" }, refs: ["PRETEND01"], hook: "look at this", link: "https://www.instagram.com/reel/PRETEND01/",
+      // A ready card (15 Dec 2026): it reads like a plan, on the next free posting day.
+      title: "My version: Pretend tiny phone game", notes: "Take: Do it with a projector", postDate: "2026-12-01",
     });
-    expect(await screen.findByRole("complementary", { name: "Pretend tiny phone game (@pretend_maker)" })).toHaveTextContent("From starred reel PRETEND01");
+    expect(await screen.findByRole("complementary", { name: "My version: Pretend tiny phone game" })).toHaveTextContent("From starred reel PRETEND01");
     expect(await within(reel).findByRole("button", { name: "On the Board: Pretend tiny phone game" })).toBeInTheDocument();
     expect((await db.content.toArray()).filter((r) => r.kind === "card")).toHaveLength(1);
   }, 20_000);
@@ -115,13 +123,16 @@ describe("the Reel library", () => {
     renderApp("/area/content?tab=reellab", TODAY);
     await screen.findByRole("button", { name: "Open: Pretend Mac-only reel" });
     expect(screen.queryByText("Open on your Mac for pictures.")).toBeNull();
-    const pic = document.querySelector<HTMLImageElement>(".content-reel-pic img")!;
-    expect(pic.getAttribute("src")).toBe("/reel-lab-files/reels/PRETEND01/hook.jpg");
+    // The board's film strip: the clean frames, never the squashed contact sheet (hook.jpg).
+    const pics = [...document.querySelectorAll<HTMLImageElement>(".cs-film img")].map((i) => i.getAttribute("src"));
+    expect(pics).toEqual(["/reel-lab-files/reels/PRETEND01/f1.jpg"]);
     await user().click(screen.getByRole("button", { name: "Open: Pretend tiny phone game" }));
     const reel = screen.getByRole("dialog", { name: "Pretend tiny phone game" });
     expect(reel).toHaveTextContent("Pretend builds");
     expect(reel).toHaveTextContent("pretend spoken words");
-    expect(reel.querySelector("img")?.getAttribute("src")).toBe("/reel-lab-files/reels/PRETEND01/f1.jpg");
+    // Instagram's own player, in the app, with Open on Instagram beside it.
+    expect(within(reel).getByTitle("Instagram reel: Pretend tiny phone game")).toHaveAttribute("src", "https://www.instagram.com/reel/PRETEND01/embed/");
+    expect(within(reel).getByRole("link", { name: /Open on Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/reel/PRETEND01/");
   });
 
   it("on the Mac with no reels.json: the synced text, a note and Choose folder", async () => {
@@ -176,19 +187,19 @@ describe("the Library keeps its place (review content-reel-lab I2)", () => {
     renderApp("/area/content?tab=reellab", TODAY);
     await screen.findByRole("button", { name: "Open: Pretend reel 0" });
     const grid = document.querySelector<HTMLDivElement>(".content-library-grid")!;
-    // Far down: 4 columns of text-only cards in jsdom's default 1024 wide, rows 152 apart.
-    grid.scrollTop = 6080;
+    // Far down: 3 columns of text-only cards in jsdom's default 1024 wide, rows 268 apart.
+    grid.scrollTop = 14204;
     fireEvent.scroll(grid);
     const star = await screen.findByRole("button", { name: "Star: Pretend reel 160" });
     await user().click(star);
     await waitFor(async () => expect(await db.content.get("star-PRETEND160")).toMatchObject({ on: true }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Star: Pretend reel 160" })).toHaveAttribute("aria-pressed", "true"));
-    expect(grid.scrollTop).toBe(6080);
+    expect(grid.scrollTop).toBe(14204);
     // A write anywhere (a sync, another tab) changes nothing either.
     await db.items.put({ id: "t-bg", kind: "task", title: "Pretend background write", links: [], areaId: "content", priority: 2, status: "open", createdAt: TODAY, touchedAt: TODAY });
     await db.content.put({ ...((await db.content.get("reellab")) as ReelLabSnapshot) });
     await new Promise((r) => setTimeout(r, 50));
-    expect(grid.scrollTop).toBe(6080);
+    expect(grid.scrollTop).toBe(14204);
     expect(screen.getByRole("button", { name: "Open: Pretend reel 160" })).toBeInTheDocument();
     // A new search is a new list: back to the top.
     await user().type(screen.getByRole("searchbox", { name: "Search reels" }), "reel 1");
@@ -204,14 +215,29 @@ describe("Creator advice", () => {
     expect(within(nav).getAllByRole("link").map((l) => l.textContent)).toEqual([
       "Pretend week", "Pretend hooks", "Pretend table", "Every tip from your Guidance saves (1)",
     ]);
-    expect(screen.getByText("Pretend north")).toBeInTheDocument();
+    // The board's look (15 Dec 2026): the north star banner, rule cards with a do / don't edge, the
+    // week as day cards, hook cards, a scrolling table, the Guidance tips grouped by topic.
+    expect(screen.getByText("Pretend north").closest(".cs-north")).not.toBeNull();
     const week = screen.getByRole("region", { name: "Pretend week" });
-    expect(week).toHaveTextContent("Tue Pretend type: Pretend what");
-    expect(week).toHaveTextContent("Don't: Pretend rule (pretend why)");
-    expect(screen.getByRole("region", { name: "Pretend hooks" })).toHaveTextContent("Pretend hook card Pretend hook text e.g. pretend example");
+    expect(within(week).getByText("Pretend what").closest(".cs-wday")).toHaveTextContent("Tue");
+    const rule = within(week).getByText(/Pretend rule/).closest(".cs-rule")!;
+    expect(rule).toHaveClass("is-dont");
+    expect(rule).toHaveTextContent("Don't: Pretend rule");
+    expect(within(rule as HTMLElement).getByText("pretend why")).toHaveClass("cs-why");
+    const hook = within(screen.getByRole("region", { name: "Pretend hooks" })).getByText("Pretend hook card").closest(".cs-hk")!;
+    expect(hook).toHaveTextContent("Pretend hook text");
+    expect(hook).toHaveTextContent("pretend example");
     expect(within(screen.getByRole("region", { name: "Pretend table" })).getByRole("table")).toHaveTextContent("a1");
-    expect(screen.getByRole("region", { name: "Every tip from your Guidance saves (1)" })).toHaveTextContent("Pretend tip summary");
+    const saves = screen.getByRole("region", { name: "Every tip from your Guidance saves (1)" });
+    expect(within(saves).getByRole("heading", { name: "Hooks (1)" })).toBeInTheDocument();
+    expect(saves).toHaveTextContent("Pretend tip summary");
     expect(screen.getByRole("link", { name: "Open the Coach" })).toHaveAttribute("href", "https://example.com/pretend-board");
+    // A rule's reel in her library opens the in-app player; one not in it links to Instagram.
+    await user().click(within(week).getByRole("button", { name: "Watch: Pretend tiny phone game" }));
+    expect(await screen.findByRole("dialog", { name: "Instagram reel: Pretend tiny phone game" })).toBeInTheDocument();
+    expect(screen.getByTitle("Instagram reel: Pretend tiny phone game")).toHaveAttribute("src", "https://www.instagram.com/reel/PRETEND01/embed/");
+    await user().click(screen.getByRole("button", { name: "Close" }));
+    expect(within(screen.getByRole("region", { name: "Pretend hooks" })).getByRole("link", { name: "see reel ↗" })).toHaveAttribute("href", "https://www.instagram.com/reel/NOTINLIB1/");
   });
 
   it("no playbook yet: says how to get one", async () => {
@@ -273,7 +299,7 @@ describe("series on the Board", () => {
     await user().type(within(panel).getByLabelText("Format"), "Pretend format");
     await user().type(within(panel).getByLabelText("Sound"), "Pretend sound");
     await user().type(within(panel).getByLabelText("Hook"), "Pretend hook");
-    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await user().click(within(panel).getByRole("button", { name: "Done" }));
     await waitFor(async () =>
       expect(await db.content.get("lamp")).toMatchObject({ series: "Pretend phone series", format: "Pretend format", sound: "Pretend sound", hook: "Pretend hook" }),
     );

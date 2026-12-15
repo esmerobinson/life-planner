@@ -140,7 +140,7 @@ describe("the Board", () => {
     expect(within(panel).getByText("Pick a post day to get a reminder.")).toBeInTheDocument();
     fireEvent.change(within(panel).getByLabelText("Post on"), { target: { value: "2026-12-04" } });
     fireEvent.change(within(panel).getByLabelText("Time (optional)"), { target: { value: "18:00" } });
-    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await user().click(within(panel).getByRole("button", { name: "Done" }));
     await waitFor(async () => expect(await db.items.get("post:lamp")).toBeTruthy());
     expect(await db.items.get("post:lamp")).toMatchObject({ title: "Post: Pretend lamp", pinnedDate: "2026-12-04", time: "18:00", areaId: "content", contentId: "lamp", status: "open" });
     // Save closes the panel (Back): let that finish before opening it again.
@@ -176,7 +176,7 @@ describe("the card panel's Save (review I3)", () => {
     // The panel follows what she hasn't touched.
     await waitFor(() => expect((within(panel).getByLabelText("Stage") as HTMLSelectElement).value).toBe("posted"));
     await user().type(within(panel).getByLabelText("Notes"), "Pretend note");
-    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await user().click(within(panel).getByRole("button", { name: "Done" }));
     await waitFor(async () => expect(((await db.content.get("lamp")) as ContentCard).notes).toBe("Pretend note"));
     const after = (await db.content.get("lamp")) as ContentCard;
     expect(after).toMatchObject({ stage: "posted", postedOn: TODAY, postDate: "2026-12-04" });
@@ -192,7 +192,7 @@ describe("the card panel's Save (review I3)", () => {
     // Another device (sync) gives it a day meanwhile.
     await db.content.put({ ...((await db.content.get("zine")) as ContentCard), postDate: "2026-12-11" });
     await waitFor(() => expect((within(panel).getByLabelText("Post on") as HTMLInputElement).value).toBe("2026-12-11"));
-    await user().click(within(panel).getByRole("button", { name: "Save" }));
+    await user().click(within(panel).getByRole("button", { name: "Done" }));
     await waitFor(async () => expect(((await db.content.get("zine")) as ContentCard).stage).toBe("scripted"));
     expect(((await db.content.get("zine")) as ContentCard).postDate).toBe("2026-12-11");
   }, 20_000);

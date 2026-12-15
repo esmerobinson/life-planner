@@ -1,4 +1,4 @@
-import { buildIndex, cardImage, filterReels, fromPicks, fromSynced, normalise, parseReelsFile, reelTitle, sortReels, type ShownReel } from "./reels";
+import { buildIndex, cardFrames, shortCount, filterReels, fromPicks, fromSynced, normalise, parseReelsFile, reelTitle, sortReels, type ShownReel } from "./reels";
 import { readPlaybook } from "./playbook";
 
 // Made-up reels only (the repo is public).
@@ -53,15 +53,29 @@ describe("search, filters, sort", () => {
     expect(filterReels(index, { starred: true }, new Set(["C3"])).map((r) => r.code)).toEqual(["C3"]);
   });
 
+  it("reads a creator catalogue reel, its first-fetched moment, length and cut pace (15 Dec 2026)", () => {
+    const parsed = parseReelsFile(JSON.stringify({ version: 1, reels: [
+      { code: "PRETENDc1", collection: "creators", added: "2026-12-09T10:00:00.123Z", duration: 19.9, avgShot: 1.9 },
+      { code: "PRETENDc2", collection: "other", added: "soon", duration: -1 },
+    ] }));
+    expect(parsed.ok && parsed.file.reels.map((r) => [r.collection, r.added, r.duration, r.avgShot])).toEqual([
+      ["creators", "2026-12-09T10:00:00.123Z", 19.9, 1.9],
+      ["making", undefined, undefined, undefined],
+    ]);
+    expect(filterReels(buildIndex(parsed.ok ? parsed.file.reels : []), { collection: "creators" }, new Set()).map((r) => r.code)).toEqual(["PRETENDc1"]);
+    expect([shortCount(950), shortCount(12_400), shortCount(1_250_000)]).toEqual(["950", "12K", "1.3M"]);
+  });
+
   it("sorts by saved order, newest, most liked", () => {
     expect(sortReels(reels, "saved").map((r) => r.code)).toEqual(["B2", "A1", "C3"]);
     expect(sortReels(reels, "date").map((r) => r.code)).toEqual(["B2", "A1", "C3"]);
     expect(sortReels(reels, "likes").map((r) => r.code)).toEqual(["B2", "A1", "C3"]);
   });
 
-  it("a card's picture is hook.jpg, else f1.jpg, else none; its title the premise, else the caption, account or code", () => {
-    expect(cardImage(reel("X", { images: ["f1", "hook"] }))).toBe("hook");
-    expect(cardImage(reel("X", { images: ["sheet"] }))).toBeNull();
+  it("a card's film strip is three clean frames, else the wide strip, never the contact sheet; its title the premise, else the caption, account or code", () => {
+    expect(cardFrames(reel("X", { images: ["hook", "f1", "f2", "f3", "strip", "sheet"] }))).toEqual({ frames: ["f1", "f2", "f3"], wide: false });
+    expect(cardFrames(reel("X", { images: ["hook", "strip"] }))).toEqual({ frames: ["strip"], wide: true });
+    expect(cardFrames(reel("X", { images: ["hook", "sheet"] }))).toEqual({ frames: [], wide: false });
     expect(reelTitle(reel("X", { caption: "Pretend caption" }))).toBe("Pretend caption");
     expect(reelTitle(reel("X"))).toBe("X");
   });
