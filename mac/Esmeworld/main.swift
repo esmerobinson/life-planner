@@ -1858,6 +1858,232 @@ final class RemindersBridge: NSObject, WKScriptMessageHandlerWithReply {
 /// the ids on disk with the ones it is running: a new web build means "save, then reload the
 /// page"; a new app build means "save, then quit and reopen". Never mid-typing: see
 /// AppDelegate.checkForNewVersion.
+// MARK: - Claude panel (the Coach inside Esmeworld, 15 Dec 2026)
+
+/// Her claude.ai Reel Lab page (the Coach, Generate ideas) in a panel beside the app, inside the
+/// window (Esme, 15 Dec 2026: "we don't want to be taken out of the app"). The page asks for it with
+/// window.webkit.messageHandlers.esmeworldOpenPanel.postMessage({ url }) → Promise ({ opened: true }
+/// or a refusal). Only https://claude.ai/… is ever opened: exactly that host, no other.
+///
+/// The panel is a SEPARATE web view: its own persistent website data store (she signs in to
+/// claude.ai once and stays signed in; nothing of hers is shared with the app's store, and nothing
+/// of claude.ai's reaches the app), no message handlers, no injected scripts, no esmeworld:// scheme
+/// handler. The app's own navigation rules are untouched (other links still go to her browser).
+/// Needs macOS 14 (WKWebsiteDataStore(forIdentifier:)); before that the bridge is not added and the
+/// page opens claude.ai in her browser as before.
+@MainActor
+final class ClaudePanel: NSObject, WKNavigationDelegate, WKUIDelegate {
+    /// Her panel's store. Fixed, so the sign-in survives relaunches. Never the app's store.
+    static let storeID = UUID(uuidString: "C1A0DE00-5E55-4000-8000-00000000C1A0")!
+    /// The self-test's panel store (never hers).
+    static let selfTestStoreID = UUID(uuidString: "C1A0DE00-5E1F-4000-8000-00000000E5E1")!
+
+    /// The only pages the page may ask for: https, host exactly claude.ai, no user, password or port.
+    nonisolated static func isAllowedURL(_ url: URL?) -> Bool {
+        guard let url, url.scheme?.lowercased() == "https", url.host?.lowercased() == "claude.ai",
+              url.user == nil, url.password == nil, url.port == nil || url.port == 443
+        else { return false }
+        return true
+    }
+
+    /// Hosts the panel's own top-level pages may be on (claude.ai and its sign-in pages).
+    nonisolated static func isPanelHost(_ host: String?) -> Bool {
+        guard let h = host?.lowercased() else { return false }
+        if h == "claude.ai" || h.hasSuffix(".claude.ai") || h == "anthropic.com" || h.hasSuffix(".anthropic.com") { return true }
+        return ["accounts.google.com", "appleid.apple.com"].contains(h)
+    }
+
+    enum Choice: Equatable { case allow, cancel, openOutside }
+
+    /// Where a navigation INSIDE the panel goes: claude.ai (and its sign-in pages) load in the panel;
+    /// a subframe's https load stays in its frame (claude.ai's own frames, a sign-in check); any other
+    /// https page she taps, or is sent to, opens in her browser; anything else is never loaded. The
+    /// app's own esmeworld:// pages never load here.
+    nonisolated static func navigationChoice(url: URL?, isMainFrame: Bool, linkActivated: Bool) -> Choice {
+        guard let url, let scheme = url.scheme?.lowercased() else { return .cancel }
+        switch scheme {
+        case "about", "blob", "data": return .allow
+        case "https":
+            if isPanelHost(url.host) { return .allow }
+            if isMainFrame || linkActivated { return .openOutside }
+            return .allow
+        case "mailto": return .openOutside
+        default: return .cancel
+        }
+    }
+
+    weak var split: NSSplitView?
+    private(set) var view: NSView?
+    private(set) var webView: WKWebView?
+    /// What the page last asked for (the self-test checks it; it never loads claude.ai).
+    private(set) var requested: URL?
+    private var store: WKWebsiteDataStore?
+
+    var isOpen: Bool { view?.superview != nil }
+
+    private func dataStore() -> WKWebsiteDataStore? {
+        if let store { return store }
+        guard #available(macOS 14.0, *) else { return nil }
+        let s = WKWebsiteDataStore(forIdentifier: isSelfTest ? Self.selfTestStoreID : Self.storeID)
+        store = s
+        return s
+    }
+
+    /// Opens (or brings to) the given claude.ai page. False when it isn't allowed.
+    @discardableResult
+    func open(_ url: URL) -> Bool {
+        guard Self.isAllowedURL(url), let split, let store = dataStore() else { return false }
+        requested = url
+        if view == nil { build(store: store) }
+        guard let view, let webView else { return false }
+        if view.superview == nil {
+            split.addArrangedSubview(view)
+            split.setHoldingPriority(NSLayoutConstraint.Priority(260), forSubviewAt: 1)
+            split.setHoldingPriority(NSLayoutConstraint.Priority(250), forSubviewAt: 0)
+            split.layoutSubtreeIfNeeded()
+            let total = split.bounds.width
+            let width = total < 800 ? total * 0.6 : max(400, min(600, total * 0.42))
+            split.setPosition(total - width, ofDividerAt: 0)
+        }
+        if isSelfTest {
+            // Never claude.ai in a self-test: a local page stands in.
+            webView.loadHTMLString("<!doctype html><title>Pretend panel</title><p>Pretend panel</p>", baseURL: nil)
+        } else if webView.url != url {
+            webView.load(URLRequest(url: url))
+        }
+        return true
+    }
+
+    /// Close: the panel goes; its sign-in stays in its own store.
+    @objc func close(_ sender: Any?) {
+        view?.removeFromSuperview()
+        webView?.stopLoading()
+        webView = nil
+        view = nil
+        split?.adjustSubviews()
+    }
+
+    private func build(store: WKWebsiteDataStore) {
+        // A fresh configuration: its own store, a fresh content controller (no handlers, no
+        // scripts), no esmeworld:// handler.
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = store
+        config.userContentController = WKUserContentController()
+        let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 420, height: 600), configuration: config)
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.allowsBackForwardNavigationGestures = true
+        web.translatesAutoresizingMaskIntoConstraints = false
+
+        let title = NSTextField(labelWithString: "Claude") // placeholder wording
+        let back = NSButton(title: "Back", target: self, action: #selector(goBack(_:)))
+        let closeButton = NSButton(title: "Close", target: self, action: #selector(close(_:)))
+        closeButton.identifier = NSUserInterfaceItemIdentifier("claude-panel-close")
+        closeButton.keyEquivalent = "\u{1b}"
+        let bar = NSStackView(views: [title, NSView(), back, closeButton])
+        bar.orientation = .horizontal
+        bar.edgeInsets = NSEdgeInsets(top: 6, left: 10, bottom: 6, right: 10)
+        bar.translatesAutoresizingMaskIntoConstraints = false
+
+        let box = NSView(frame: NSRect(x: 0, y: 0, width: 420, height: 600))
+        box.addSubview(bar)
+        box.addSubview(web)
+        NSLayoutConstraint.activate([
+            bar.topAnchor.constraint(equalTo: box.topAnchor),
+            bar.leadingAnchor.constraint(equalTo: box.leadingAnchor),
+            bar.trailingAnchor.constraint(equalTo: box.trailingAnchor),
+            web.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            web.leadingAnchor.constraint(equalTo: box.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: box.trailingAnchor),
+            web.bottomAnchor.constraint(equalTo: box.bottomAnchor),
+            box.widthAnchor.constraint(greaterThanOrEqualToConstant: 280),
+        ])
+        view = box
+        webView = web
+    }
+
+    @objc func goBack(_ sender: Any?) { if webView?.canGoBack == true { webView?.goBack() } }
+
+    // Its own navigation rules (never the app's).
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void)
+    {
+        if navigationAction.shouldPerformDownload { decisionHandler(.cancel); return }
+        switch Self.navigationChoice(url: navigationAction.request.url,
+                                     isMainFrame: navigationAction.targetFrame?.isMainFrame ?? true,
+                                     linkActivated: navigationAction.navigationType == .linkActivated) {
+        case .allow: decisionHandler(.allow)
+        case .cancel: decisionHandler(.cancel)
+        case .openOutside:
+            if !isSelfTest, let url = navigationAction.request.url { NSWorkspace.shared.open(url) }
+            decisionHandler(.cancel)
+        }
+    }
+
+    // A new window (target=_blank, window.open): claude.ai's own pages in the panel, others in her browser.
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView?
+    {
+        if let url = navigationAction.request.url {
+            switch Self.navigationChoice(url: url, isMainFrame: true, linkActivated: true) {
+            case .allow: if url.scheme?.lowercased() == "https" { webView.load(URLRequest(url: url)) }
+            case .openOutside: if !isSelfTest { NSWorkspace.shared.open(url) }
+            case .cancel: break
+            }
+        }
+        return nil
+    }
+
+    // Attachments she adds in claude.ai.
+    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor ([URL]?) -> Void)
+    {
+        if isSelfTest { completionHandler(nil); return }
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = parameters.allowsMultipleSelection
+        panel.begin { response in completionHandler(response == .OK ? panel.urls : nil) }
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor (Bool) -> Void)
+    {
+        if isSelfTest { completionHandler(false); return }
+        let alert = NSAlert()
+        alert.messageText = message
+        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: "Cancel")
+        completionHandler(alert.runModal() == .alertFirstButtonReturn)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
+}
+
+/// The page's way to ask for the Claude panel: { url } → { opened: true }, or refused. Only the
+/// app's own page (main frame, esmeworld://app) may ask, and only for an https://claude.ai/ page.
+final class ClaudePanelBridge: NSObject, WKScriptMessageHandlerWithReply {
+    static let name = "esmeworldOpenPanel"
+    let panel: ClaudePanel
+    init(panel: ClaudePanel) { self.panel = panel }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping @MainActor (Any?, String?) -> Void)
+    {
+        let origin = message.frameInfo.securityOrigin
+        guard message.frameInfo.isMainFrame, origin.protocol == kScheme, origin.host == kHost,
+              let body = message.body as? [String: Any], let text = body["url"] as? String, text.count <= 2000,
+              let url = URL(string: text), ClaudePanel.isAllowedURL(url)
+        else {
+            replyHandler(nil, "not allowed")
+            return
+        }
+        MainActor.assumeIsolated {
+            if panel.open(url) { replyHandler(["opened": true], nil) } else { replyHandler(nil, "not available") }
+        }
+    }
+}
+
 struct BuildID: Equatable {
     let web: String
     let shell: String
@@ -1941,6 +2167,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
     let files = FilesBridge()
     let calendarBridge = CalendarBridge()
     let reelLab = ReelLabBridge()
+    /// The Coach's claude.ai page, in a panel inside the window (ClaudePanel; its own web view and store).
+    let claudePanel = ClaudePanel()
     /// A reminder clicked before the window existed (the click launched the app): opened first.
     private var launchPath: String?
 
@@ -2271,6 +2499,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         config.userContentController.addScriptMessageHandler(calendarBridge, contentWorld: .page, name: CalendarBridge.name)
         // Reel Lab: its folder (status, choose, reset); its files are served by the scheme handler.
         config.userContentController.addScriptMessageHandler(reelLab, contentWorld: .page, name: ReelLabBridge.name)
+        // The Claude panel (15 Dec 2026): the page may ask for an https://claude.ai/ page in a panel
+        // beside it (ClaudePanel: a separate web view with its own store, no bridges). macOS 14+ only.
+        if #available(macOS 14.0, *) {
+            config.userContentController.addScriptMessageHandler(
+                ClaudePanelBridge(panel: claudePanel), contentWorld: .page, name: ClaudePanelBridge.name)
+        }
         if isSelfTest || isDebug {
             config.userContentController.add(console, name: ConsoleBridge.name)
             config.userContentController.addUserScript(
@@ -2294,7 +2528,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             defer: false)
         window.title = kAppName
         window.minSize = NSSize(width: 480, height: 400)
-        window.contentView = webView
+        // The app's page, and beside it (only while open) the Claude panel.
+        let split = NSSplitView(frame: NSRect(x: 0, y: 0, width: 1100, height: 760))
+        split.isVertical = true
+        split.dividerStyle = .thin
+        split.addArrangedSubview(webView)
+        window.contentView = split
+        claudePanel.split = split
         window.delegate = self
         window.isReleasedWhenClosed = false
         window.center()
@@ -3064,6 +3304,85 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         }
     }
 
+    /// The Claude panel (15 Dec 2026): the bridge opens ONLY https://claude.ai/ pages, refusing
+    /// anything else; the panel opens beside the app and closes; it is its own web view with its own
+    /// persistent store, and none of the app's bridges or scripts reach it. claude.ai is never loaded
+    /// (a local page stands in), and the self-test's panel store is never hers.
+    @MainActor
+    private func runClaudePanelSelfTest(_ check: (Bool, String) -> Void) async {
+        let allowed = ClaudePanel.isAllowedURL
+        check(allowed(URL(string: "https://claude.ai/project/pretend")) && allowed(URL(string: "https://CLAUDE.ai/new")),
+              "claude panel: an https://claude.ai/ page is allowed")
+        for bad in ["http://claude.ai/", "https://claude.ai.example.com/", "https://www.claude.ai/", "https://example.com/?claude.ai",
+                    "https://example.com/claude.ai", "https://user@claude.ai/", "https://claude.ai:8443/", "esmeworld://app/",
+                    "javascript:alert(1)", "file:///etc/hosts", "https://anthropic.com/"] {
+            check(!allowed(URL(string: bad)), "claude panel: \(bad) is refused")
+        }
+        check(ClaudePanel.navigationChoice(url: kStartURL, isMainFrame: true, linkActivated: false) == .cancel,
+              "claude panel: the app's own esmeworld:// pages never load in the panel")
+        check(ClaudePanel.navigationChoice(url: URL(string: "https://example.com/x"), isMainFrame: true, linkActivated: true) == .openOutside
+              && ClaudePanel.navigationChoice(url: URL(string: "https://claude.ai/chat/x"), isMainFrame: true, linkActivated: true) == .allow
+              && ClaudePanel.navigationChoice(url: URL(string: "http://claude.ai/"), isMainFrame: true, linkActivated: false) == .cancel,
+              "claude panel: claude.ai loads in it, other sites go to the browser, plain http never loads")
+        guard #available(macOS 14.0, *) else {
+            say("claudePanel=skipped (needs macOS 14)")
+            return
+        }
+        do {
+            let r = try await js("""
+            const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.\(ClaudePanelBridge.name);
+            if (!h) return JSON.stringify({ bridge: false });
+            const ask = async (m) => { try { return JSON.stringify(await h.postMessage(m)); } catch (e) { return "refused"; } };
+            const refused = {};
+            for (const u of ["https://example.com/", "http://claude.ai/", "https://claude.ai.example.com/", "https://www.claude.ai/", "https://user@claude.ai/", "esmeworld://app/", "javascript:alert(1)"]) refused[u] = await ask({ url: u });
+            const noUrl = await ask({});
+            const notText = await ask({ url: 7 });
+            const opened = await ask({ url: "https://claude.ai/project/pretend" });
+            return JSON.stringify({ bridge: true, refused, noUrl, notText, opened });
+            """)
+            check(r["bridge"] as? Bool == true, "claude panel bridge exists")
+            let refused = r["refused"] as? [String: String] ?? [:]
+            check(refused.count == 7 && refused.values.allSatisfy { $0 == "refused" }, "claude panel: the bridge refuses every page that isn't https://claude.ai/ (\(refused))")
+            check(r["noUrl"] as? String == "refused" && r["notText"] as? String == "refused", "claude panel: a message with no url, or a url that isn't text, is refused")
+            check((r["opened"] as? String)?.contains("opened") == true, "claude panel: the bridge opens an https://claude.ai/ page")
+            check(claudePanel.isOpen && claudePanel.requested?.absoluteString == "https://claude.ai/project/pretend",
+                  "claude panel: the panel is open in the window with the page asked for")
+            if let pw = claudePanel.webView {
+                check(pw !== webView, "claude panel: its own web view")
+                check(pw.configuration.websiteDataStore !== webView.configuration.websiteDataStore
+                      && pw.configuration.websiteDataStore.isPersistent,
+                      "claude panel: its own persistent store, never the app's")
+                check(pw.configuration.userContentController.userScripts.isEmpty, "claude panel: no injected scripts")
+                check(pw.configuration.urlSchemeHandler(forURLScheme: kScheme) == nil, "claude panel: no esmeworld:// handler")
+                for _ in 0..<100 where pw.isLoading || pw.url == nil { try await Task.sleep(nanoseconds: 50_000_000) }
+                let names = [RemindersBridge.name, DeviceOwnerBridge.name, FilesBridge.name, CalendarBridge.name,
+                             ReelLabBridge.name, ClaudePanelBridge.name, ConsoleBridge.name]
+                let seen: Any? = try await pw.callAsyncJavaScript("""
+                const m = window.webkit && window.webkit.messageHandlers;
+                return JSON.stringify(names.filter((n) => m && m[n] !== undefined));
+                """, arguments: ["names": names], in: nil, contentWorld: .page)
+                check((seen as? String) == "[]", "claude panel: none of the app's bridges reach it (\(String(describing: seen)))")
+            } else {
+                check(false, "claude panel: no web view")
+            }
+            // Close, as her Close button does.
+            let closeButton = claudePanel.view.flatMap { findButton($0, "claude-panel-close") }
+            check(closeButton != nil, "claude panel: it has a Close button")
+            closeButton?.performClick(nil)
+            check(!claudePanel.isOpen && claudePanel.webView == nil, "claude panel: Close closes it")
+            check((window.contentView as? NSSplitView)?.arrangedSubviews.first === webView, "claude panel: the app's page is still in the window")
+            say("claudePanel=ok")
+        } catch {
+            check(false, "claude panel: \(error.localizedDescription)")
+        }
+    }
+
+    private func findButton(_ view: NSView, _ id: String) -> NSButton? {
+        if let b = view as? NSButton, b.identifier?.rawValue == id { return b }
+        for sub in view.subviews { if let b = findButton(sub, id) { return b } }
+        return nil
+    }
+
     /// The in-app reel player (15 Dec 2026): Instagram's embed may load in its iframe; a tap on a link
     /// inside it, or any top-level https load, goes to her browser; the app's own origin stays in.
     private func runPlayerPolicySelfTest(_ check: (Bool, String) -> Void) {
@@ -3725,6 +4044,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
             await runCalendarSelfTest(check)
             await runReelLabSelfTest(check)
             runPlayerPolicySelfTest(check)
+            await runClaudePanelSelfTest(check)
         } catch {
             check(false, "error \(error.localizedDescription)")
         }
