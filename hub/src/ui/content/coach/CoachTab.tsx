@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONTENT_WORDS as W } from "../contentWords";
 import { useReelLab } from "../useReelLab";
+import { ClaudeButton, opensInApp } from "./claudePanel";
 
 /**
  * The coach's quick asks (PROVISIONAL WORDING, from the claude.ai board's, made general: the repo is
@@ -48,8 +49,9 @@ function CopyLine({ title, text }: { title: string; text: string }) {
 /**
  * Content › Guide › Coach (10 Dec 2026). The Coach and the idea generator need Claude, and
  * Esmeworld has no way to ask it (no API key, by design): they live on her claude.ai Reel Lab page
- * (its address comes from the Reel Lab import, never the repo). Here: clear buttons to open them,
- * and the quick asks to copy across.
+ * (its address comes from the Reel Lab import, never the repo). Here: clear buttons to open them (on
+ * the Mac in the app's panel, beside this page, so the quick asks can be copied across while it is
+ * open; elsewhere claude.ai in the browser, said so), and the quick asks.
  */
 export function CoachTab() {
   const { lab, loaded } = useReelLab();
@@ -59,14 +61,13 @@ export function CoachTab() {
     <div className="cs-coach">
       <p>{W.coachIntro}</p>
       {url ? (
-        <div className="cs-btnrow">
-          <a className="cs-btn cs-pri" href={url} target="_blank" rel="noopener noreferrer">
-            {W.openCoach}
-          </a>
-          <a className="cs-btn" href={url} target="_blank" rel="noopener noreferrer">
-            {W.openGenerator}
-          </a>
-        </div>
+        <>
+          <div className="cs-btnrow">
+            <ClaudeButton url={url} className="cs-btn cs-pri" inApp={W.coach} outside={W.coachOutside} />
+            <ClaudeButton url={url} className="cs-btn" inApp={W.openGenerator} outside={W.generatorOutside} />
+          </div>
+          <p className="cs-quiet">{opensInApp(url) ? W.coachWhereMac : W.coachWhereOutside}</p>
+        </>
       ) : (
         <p className="cs-note">{W.noBoardUrl}</p>
       )}

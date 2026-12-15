@@ -252,8 +252,8 @@ describe("Reel Lab", () => {
     const file = new File([JSON.stringify(exportFile)], "esmeworld-export.json", { type: "application/json" });
     await user().upload(input, file);
     expect(await screen.findByText("Imported 1 brief and 1 starred reel.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open the Reel Lab board" })).toHaveAttribute("href", "https://example.com/pretend-board");
-    const briefs = screen.getByRole("list", { name: "Briefs" });
+    expect(screen.queryByRole("link", { name: /Reel Lab board/ })).toBeNull();
+    const briefs = screen.getByRole("list", { name: "Video plans (briefs from Reel Lab)" });
     expect(briefs).toHaveTextContent("scripted · Make · Effort M · Target 8 Dec");
     // An export with no library: its starred reels stand in, text only (not on the Mac).
     const library = await screen.findByRole("list", { name: "Reel library" });
@@ -295,7 +295,7 @@ describe("Reel Lab", () => {
     const older = { ...exportFile, exportedAt: "2026-11-30T10:00:00Z", briefs: [] };
     await user().upload(input, new File([JSON.stringify(older)], "b.json", { type: "application/json" }));
     expect(await screen.findByText("That export is older than the one already here. Nothing changed.")).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "Briefs" })).toHaveTextContent("Pretend lamp build");
+    expect(screen.getByRole("list", { name: "Video plans (briefs from Reel Lab)" })).toHaveTextContent("Pretend lamp build");
   });
 
   it("a file that isn't an export changes nothing", async () => {

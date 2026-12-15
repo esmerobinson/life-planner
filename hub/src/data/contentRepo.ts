@@ -23,6 +23,7 @@ import { momentMs, nextFreeSlot, readyCardFromReel, type ReelForCard } from "../
 import {
   defaultPostTime, focusId, INBOX_ID, isContentMoment, isContentMonth, TRIAGE_CHOICES, triageId,
   type FocusNote, type InboxMark, type ReelTriage, type TriageChoice,
+  briefRowId, type BriefRow, type ReelLabBrief,
 } from "../domain/content";
 
 /** What she fills in when adding a card; the rest (id, status, dates) is the app's. */
@@ -558,3 +559,46 @@ export async function planReady(
     return createCard({ ...input, id }, today, { lowStamp: true });
   });
 }
+
+// ---- Deleted briefs (15 Dec 2026): one synced row per brief, so an import never brings one back ----
+
+const briefRow = async (id: string): Promise<BriefRow | undefined> => {
+  const r = (await db.content.get(id)) as ContentRow | undefined;
+  return r?.kind === "brief" ? r : undefined;
+};
+
+/** The briefs she deleted (in the Bin, or emptied from it): their brief ids. */
+export async function hiddenBriefs(): Promise<Set<string>> {
+  const rows = (await db.content.where("kind").equals("brief").toArray()) as BriefRow[];
+  return new Set(rows.filter((r) => r.status === "deleted" || r.status === "purged").map((r) => r.brief));
+}
+
+/** Delete: the brief is hidden and goes to the Bin (its title kept there). A card made from it is never touched. */
+export async function deleteBrief(brief: Pick<ReelLabBrief, "id" | "title">, today: ISODate): Promise<void> {
+  const id = briefRowId(brief.id);
+  await db.transaction("rw", db.content, async () => {
+    const before = await briefRow(id);
+    if (before?.status === "deleted") return;
+    const title = brief.title.trim().slice(0, CONTENT_LIMITS.briefTitle) || brief.id;
+    await db.content.put({ id, kind: "brief", brief: brief.id, status: "deleted", title, deletedAt: today, createdAt: before?.createdAt ?? today });
+  });
+}
+
+/** Deleted briefs in the Bin, newest deletion first. */
+export async function listBriefBin(): Promise<BriefRow[]> {
+  const rows = ((await db.content.where("kind").equals("brief").toArray()) as BriefRow[]).filter((r) => r.status === "deleted");
+  return rows.sort((a, b) => (b.deletedAt ?? "").localeCompare(a.deletedAt ?? "") || (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+}
+
+/** Restore: the brief shows again (its row stays, on, so the restore syncs). */
+export async function restoreBriefFromBin(id: string): Promise<void> {
+  await db.transaction("rw", db.content, async () => {
+    const r = await briefRow(id);
+    if (!r || r.status !== "deleted") return;
+    const { title: _t, deletedAt: _d, ...rest } = strip(r);
+    await db.content.put({ ...rest, status: "on" } as BriefRow);
+  });
+}
+
+/** The tombstone of an emptied brief: still hidden, none of its words (repo.ts emptyBin). */
+export const briefTombstone = (r: BriefRow): BriefRow => ({ id: r.id, kind: "brief", brief: r.brief, status: "purged", createdAt: r.createdAt });

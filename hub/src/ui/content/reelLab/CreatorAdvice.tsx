@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { isReelCode, reelUrl } from "../../../domain/content";
+import { isReelCode } from "../../../domain/content";
 import { CONTENT_WORDS as W } from "../contentWords";
-import { CoachButton } from "./CoachLink";
+import { CoachButton, coachWhy } from "./CoachLink";
 import { readPlaybook, type PlaybookSection } from "./playbook";
 import { PlayerDialog } from "./ReelPlayer";
 import { reelTitle } from "./reels";
@@ -13,28 +13,21 @@ const anchor = (id: string) => `advice-${id.replace(/[^A-Za-z0-9_-]/g, "-")}`;
 const SAVES_ID = "saves";
 
 /**
- * "see reel": the in-app player when the reel is in her library (Esme, 15 Dec 2026), else the reel
- * on Instagram.
+ * "see reel": the in-app player (Esme, 15 Dec 2026: stay in the app), titled from her library when
+ * the reel is in it, else by its code.
  */
 function ReelLink({ code }: { code: string }) {
   const reels = useReels();
   const [open, setOpen] = useState(false);
   if (!isReelCode(code)) return null;
   const reel = reels?.byCode.get(code);
-  if (!reel) {
-    return (
-      <a href={reelUrl(code)} target="_blank" rel="noopener noreferrer">
-        {W.seeReel}
-      </a>
-    );
-  }
-  const title = reelTitle(reel);
+  const title = reel ? reelTitle(reel) : code;
   return (
     <>
       <button type="button" className="cs-linkbtn cs-reellink" aria-label={W.watchLabel(title)} onClick={() => setOpen(true)}>
         {W.watchReel}
       </button>
-      {open && <PlayerDialog code={code} url={reel.url} title={title} onClose={() => setOpen(false)} />}
+      {open && <PlayerDialog code={code} url={reel?.url} title={title} onClose={() => setOpen(false)} />}
     </>
   );
 }
@@ -111,7 +104,7 @@ export function CreatorAdvice({ playbook: raw, boardUrl }: { playbook: unknown; 
       {boardUrl && (
         <div className="cs-btnrow content-coach">
           <CoachButton url={boardUrl} />
-          <span className="cs-quiet content-coach-why">{W.coachWhy}</span>
+          <span className="cs-quiet content-coach-why">{coachWhy(boardUrl)}</span>
         </div>
       )}
       {!playbook ? (

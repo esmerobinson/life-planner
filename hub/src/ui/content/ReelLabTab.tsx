@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type ChangeEvent } from "react";
-import { cardFrom, importPlannerPosts, importReelLab, importStars, makeCardFrom } from "../../data/repo";
+import { cardFrom, deleteBrief, hiddenBriefs, importPlannerPosts, importReelLab, importStars, makeCardFrom } from "../../data/repo";
 import { cardFromBrief, readReelLabExport, type ContentCard, type ReelLabBrief } from "../../domain/content";
 import { isValidISODate } from "../../domain/dates";
 import { dayLabel, shortDate } from "../../domain/display";
@@ -7,8 +7,9 @@ import type { ISODate } from "../../domain/types";
 import { DATA_ERROR, useSaveError } from "../messages";
 import { usePanel } from "../panelContext";
 import { CONTENT_WORDS as W } from "./contentWords";
-import { CoachButton } from "./reelLab/CoachLink";
+import { CoachButton, coachWhy } from "./reelLab/CoachLink";
 import { useReelLab } from "./useReelLab";
+import { useHiddenBriefs } from "./workflow/useContentRows";
 
 /** The Library (and the Mac bridge it reads pictures through) loads only when this tab opens. */
 const LibrarySection = lazy(() => import("./reelLab/Library"));
@@ -46,6 +47,28 @@ function CardButton({
   );
 }
 
+/** Delete a brief: two taps (the first only asks); it goes to the Bin. A card made from it stays. */
+function DeleteBrief({ brief, onDelete }: { brief: ReelLabBrief; onDelete: () => Promise<void> }) {
+  const [sure, setSure] = useState(false);
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      type="button"
+      className={sure ? "btn-secondary content-brief-delete is-sure" : "btn-secondary content-brief-delete"}
+      aria-label={sure ? W.sureDeleteBrief(brief.title) : W.deleteBrief(brief.title)}
+      disabled={busy}
+      onBlur={() => setSure(false)}
+      onClick={() => {
+        if (!sure) return setSure(true);
+        setBusy(true);
+        void onDelete().finally(() => setBusy(false));
+      }}
+    >
+      {sure ? W.sureDelete : W.delete}
+    </button>
+  );
+}
+
 function briefMeta(b: ReelLabBrief, today: ISODate): string {
   const bits = [b.status, b.pillar, b.effort && `Effort ${b.effort}`, b.targetPost && W.target(shortDate(b.targetPost, today))];
   return bits.filter(Boolean).join(" · ");
@@ -61,6 +84,9 @@ function briefMeta(b: ReelLabBrief, today: ISODate): string {
  */
 export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
   const { lab, loaded, failed } = useReelLab();
+  // The briefs she deleted (synced rows): an import never brings them back (15 Dec 2026).
+  const hidden = useHiddenBriefs().value;
+  const briefs = lab ? lab.briefs.filter((b) => !hidden?.has(b.id)) : [];
   const { attempt, saveError } = useSaveError();
   const panel = usePanel();
   const [message, setMessage] = useState("");
@@ -84,7 +110,9 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
     if (here && read.snapshot.exportedAt && read.snapshot.exportedAt < here) return setMessage(W.olderExport);
     let made = 0;
     let starred = 0;
+    let gone = new Set<string>();
     try {
+      gone = await hiddenBriefs();
       await importReelLab(read.snapshot);
       if (read.posts.length) made = await importPlannerPosts(read.posts, today);
       if (read.stars.length) starred = await importStars(read.stars, today);
@@ -92,7 +120,7 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
       return setMessage(W.importFailed);
     }
     setMessage(
-      W.imported(read.snapshot.briefs.length, read.snapshot.picks.length, read.skipped) +
+      W.imported(read.snapshot.briefs.filter((b) => !gone.has(b.id)).length, read.snapshot.picks.length, read.skipped) +
         (read.posts.length ? W.plannerImported(read.posts.length, made) : "") +
         W.starsImported(starred) +
         (read.libraryCut ? W.libraryCut(read.libraryCut) : ""),
@@ -113,17 +141,12 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
     <div className="content-reellab">
       <div className="content-reellab-head">
         <p>{W.reelLabIntro}</p>
-        {/* One action row (checker, 14 Dec): the import, the board and the Coach as the studio's pills. */}
+        {/* One action row (checker, 14 Dec): the import and the Coach as the studio's pills (the board link went 15 Dec). */}
         <div className="cs-btnrow content-actions">
           <label className="cs-btn cs-pri content-import-button">
             {W.importButton}
             <input type="file" accept=".json,application/json" className="visually-hidden" onChange={(e) => void onFile(e)} />
           </label>
-          {lab?.boardUrl && (
-            <a className="cs-btn content-board-link" href={lab.boardUrl} target="_blank" rel="noreferrer">
-              {W.openBoard}
-            </a>
-          )}
           <CoachButton url={lab?.boardUrl} />
         </div>
         <p className="strip-meta content-actions-help">
@@ -135,7 +158,7 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
           )}
           <span>{W.importHelp}</span>
         </p>
-        {lab?.boardUrl && <p className="strip-meta content-actions-help">{W.coachWhy}</p>}
+        {lab?.boardUrl && <p className="strip-meta content-actions-help">{coachWhy(lab.boardUrl)}</p>}
       </div>
       {message && (
         <p className="form-message" role="status">
@@ -148,11 +171,12 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
         <>
           <section aria-labelledby="reellab-briefs">
             <h2 id="reellab-briefs">{W.briefs}</h2>
-            {lab.briefs.length === 0 ? (
+            <p className="strip-meta content-briefs-help">{W.briefsHelp}</p>
+            {briefs.length === 0 ? (
               <p>{W.noBriefs}</p>
             ) : (
               <ul className="strip-list" aria-label={W.briefs}>
-                {lab.briefs.map((b) => (
+                {briefs.map((b) => (
                   <li key={b.id} className="strip no-tick content-brief">
                     <div className="strip-body">
                       <div className="strip-title">{b.title}</div>
@@ -161,6 +185,12 @@ export function ReelLabTab({ cards, today, onChanged }: { cards: ContentCard[]; 
                     </div>
                     <div className="strip-actions">
                       <CardButton title={b.title} made={cardFrom(cards, "brief", b.id)} make={() => make(cardFromBrief(b, today))} />
+                      <DeleteBrief
+                        brief={b}
+                        onDelete={async () => {
+                          await attempt(() => deleteBrief(b, today));
+                        }}
+                      />
                     </div>
                   </li>
                 ))}

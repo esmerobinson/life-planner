@@ -130,9 +130,9 @@ describe("the Reel library", () => {
     const reel = screen.getByRole("dialog", { name: "Pretend tiny phone game" });
     expect(reel).toHaveTextContent("Pretend builds");
     expect(reel).toHaveTextContent("pretend spoken words");
-    // Instagram's own player, in the app, with Open on Instagram beside it.
+    // Instagram's own player, in the app; Open on Instagram only if it doesn't load (15 Dec 2026).
     expect(within(reel).getByTitle("Instagram reel: Pretend tiny phone game")).toHaveAttribute("src", "https://www.instagram.com/reel/PRETEND01/embed/");
-    expect(within(reel).getByRole("link", { name: /Open on Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/reel/PRETEND01/");
+    expect(within(reel).queryByRole("link", { name: /Open on Instagram/ })).toBeNull();
   });
 
   it("on the Mac with no reels.json: the synced text, a note and Choose folder", async () => {
@@ -151,10 +151,10 @@ describe("the Reel library", () => {
     expect(await screen.findByText("Update the Mac app for pictures.")).toBeInTheDocument();
   });
 
-  it("the Coach button opens her Reel Lab page outside the app, its address from the import (never in the repo)", async () => {
+  it("off the Mac the Coach button opens her Reel Lab page on claude.ai, its address from the import (never in the repo)", async () => {
     await db.content.put(lab());
     renderApp("/area/content?tab=reellab", TODAY);
-    const coach = await screen.findByRole("link", { name: "Open the Coach" });
+    const coach = await screen.findByRole("link", { name: "Open the Coach on claude.ai" });
     expect(coach).toHaveAttribute("href", "https://example.com/pretend-board");
     expect(coach).toHaveAttribute("target", "_blank");
   });
@@ -163,7 +163,7 @@ describe("the Reel library", () => {
     await db.content.put(lab({ boardUrl: undefined }));
     renderApp("/area/content?tab=reellab", TODAY);
     await screen.findByRole("list", { name: "Reel library" });
-    expect(screen.queryByRole("link", { name: "Open the Coach" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Open the Coach/ })).toBeNull();
   });
 
   it("an import brings the library, stars the board's starred reels once and says so", async () => {
@@ -231,13 +231,16 @@ describe("Creator advice", () => {
     const saves = screen.getByRole("region", { name: "Every tip from your Guidance saves (1)" });
     expect(within(saves).getByRole("heading", { name: "Hooks (1)" })).toBeInTheDocument();
     expect(saves).toHaveTextContent("Pretend tip summary");
-    expect(screen.getByRole("link", { name: "Open the Coach" })).toHaveAttribute("href", "https://example.com/pretend-board");
-    // A rule's reel in her library opens the in-app player; one not in it links to Instagram.
+    expect(screen.getByRole("link", { name: "Open the Coach on claude.ai" })).toHaveAttribute("href", "https://example.com/pretend-board");
+    // A rule's reel opens the in-app player, in her library or not (15 Dec 2026: stay in the app).
     await user().click(within(week).getByRole("button", { name: "Watch: Pretend tiny phone game" }));
     expect(await screen.findByRole("dialog", { name: "Instagram reel: Pretend tiny phone game" })).toBeInTheDocument();
     expect(screen.getByTitle("Instagram reel: Pretend tiny phone game")).toHaveAttribute("src", "https://www.instagram.com/reel/PRETEND01/embed/");
     await user().click(screen.getByRole("button", { name: "Close" }));
-    expect(within(screen.getByRole("region", { name: "Pretend hooks" })).getByRole("link", { name: "see reel ↗" })).toHaveAttribute("href", "https://www.instagram.com/reel/NOTINLIB1/");
+    const hooks = screen.getByRole("region", { name: "Pretend hooks" });
+    expect(within(hooks).queryByRole("link")).toBeNull();
+    await user().click(within(hooks).getByRole("button", { name: "Watch: NOTINLIB1" }));
+    expect(await screen.findByTitle("Instagram reel: NOTINLIB1")).toHaveAttribute("src", "https://www.instagram.com/reel/NOTINLIB1/embed/");
   });
 
   it("no playbook yet: says how to get one", async () => {
@@ -294,7 +297,9 @@ describe("series on the Board", () => {
     renderApp("/area/content?tab=board", TODAY);
     await user().click(await screen.findByRole("button", { name: "Pretend lamp" }));
     const panel = await screen.findByRole("complementary", { name: "Pretend lamp" });
-    expect(within(panel).getByRole("link", { name: "PRETEND01" })).toHaveAttribute("href", "https://www.instagram.com/reel/PRETEND01/");
+    // A reel it is made from plays in the app (15 Dec 2026).
+    await user().click(within(panel).getByRole("button", { name: "Watch: PRETEND01" }));
+    expect(await screen.findByTitle("Instagram reel: PRETEND01")).toHaveAttribute("src", "https://www.instagram.com/reel/PRETEND01/embed/");
     await user().type(within(panel).getByLabelText("Series"), "Pretend phone series");
     await user().type(within(panel).getByLabelText("Format"), "Pretend format");
     await user().type(within(panel).getByLabelText("Sound"), "Pretend sound");

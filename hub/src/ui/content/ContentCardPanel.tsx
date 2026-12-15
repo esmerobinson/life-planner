@@ -3,7 +3,7 @@ import {
   addCardTodo, cardTodos, deleteCard, getReelLab, reminderOn as isReminderOn, setPostReminder, tickItem, untickItem, updateCard, type CardPatch,
 } from "../../data/repo";
 import {
-  CONTENT_LIMITS, CONTENT_STAGES, isContentLink, isContentTime, reelUrl, seriesOptions, type ContentCard, type ContentStage,
+  CONTENT_LIMITS, CONTENT_STAGES, isContentLink, isContentTime, seriesOptions, type ContentCard, type ContentStage,
 } from "../../domain/content";
 import type { ISODate, Item } from "../../domain/types";
 import { withHttps } from "../../data/meetingsRepo";
@@ -101,11 +101,11 @@ export function sameStored(k: keyof Draft, a: string, b: string): boolean {
 const pick = <T extends object>(o: T, keys: (keyof T)[]): Partial<T> => Object.fromEntries(keys.map((k) => [k, o[k]])) as Partial<T>;
 
 /** The Reel Lab board's address and her series names from the last import (never kept in the repo). */
-function useImported(): { boardUrl?: string; series: string[] } {
-  const [got, setGot] = useState<{ boardUrl?: string; series: string[] }>({ series: [] });
+function useImported(): { series: string[] } {
+  const [got, setGot] = useState<{ series: string[] }>({ series: [] });
   useEffect(() => {
     let live = true;
-    getReelLab().then((r) => live && setGot({ boardUrl: r?.boardUrl, series: r?.series ?? [] }), () => {});
+    getReelLab().then((r) => live && setGot({ series: r?.series ?? [] }), () => {});
     return () => {
       live = false;
     };
@@ -175,7 +175,7 @@ export function ContentCardPanel({
   card, items, today, phone, onChanged,
 }: { card: ContentCard; items: Item[]; today: ISODate; phone: boolean; onChanged: () => Promise<void> }) {
   const panel = usePanel();
-  const { boardUrl, series: importedSeries } = useImported();
+  const { series: importedSeries } = useImported();
   const [d, setD] = useState<Draft>(() => draftOf(card));
   /** The card as the draft last saw it: a field equal to it is one she hasn't touched (review I3). */
   const [base, setBase] = useState<Draft>(() => draftOf(card));
@@ -371,14 +371,6 @@ export function ContentCardPanel({
         {card.from && (
           <p className="form-full strip-meta content-from">
             {card.from.kind === "brief" ? W.fromBrief(card.from.ref) : card.from.kind === "pick" ? W.fromPick(card.from.ref) : W.fromPlannerPanel}
-            {boardUrl && (
-              <>
-                {" · "}
-                <a className="quiet-link" href={boardUrl} target="_blank" rel="noreferrer">
-                  {W.openBoard}
-                </a>
-              </>
-            )}
           </p>
         )}
         <label className="form-field form-full">
@@ -471,9 +463,7 @@ export function ContentCardPanel({
             {card.refs.map((code, i) => (
               <span key={code}>
                 {i > 0 && " · "}
-                <a className="quiet-link" href={reelUrl(code)} target="_blank" rel="noreferrer">
-                  {code}
-                </a>
+                <WatchButton code={code} title={code} label={code} className="quiet-link" />
               </span>
             ))}
           </div>

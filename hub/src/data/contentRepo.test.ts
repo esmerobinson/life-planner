@@ -2,8 +2,10 @@ import { db } from "./db";
 import {
   addCardTodo, cardFrom, cardTodos, createCard, deleteCard, deleteItem, emptyBin, getCard, getReelLab, importReelLab, listCardBin, listCards,
   importPlannerPosts, importStars, listStars, makeCardFrom, planReel, postReminderTitle, setStar, reminderIdFor, restoreCardFromBin, restoreFromBin, setCardStage, setPostDate, setPostReminder, tickItem,
-  updateCard, changeShots,
+  updateCard, changeShots, deleteBrief, hiddenBriefs, listBriefBin, restoreBriefFromBin,
 } from "./repo";
+import { applyUntracked } from "./changeTracking";
+import { GOOD_BRIEF } from "../../../sync/shared/contentRows";
 import { exportBackup, NEWER_BACKUP, parseBackup, restoreBackup } from "./backup";
 import { cardFromReel, cardsInSeries, defaultPostTime, seriesGroups, type ContentCard, type ReelLabSnapshot } from "../domain/content";
 import type { Item } from "../domain/types";
@@ -441,5 +443,80 @@ describe("content studio (10 Dec 2026): shot lists and results on the card", () 
     await emptyBin(today);
     const row = await db.content.get(c.id);
     expect(row).toEqual({ id: c.id, kind: "card", status: "purged", createdAt: today, updatedAt: expect.any(Number) });
+  });
+});
+
+// Deleting a Reel Lab brief (Esme, 15 Dec 2026: "i should be able to delete them"). Briefs come from
+// the import, so a delete is a synced row per brief that every later import respects.
+describe("deleting a brief: a synced row, the Bin, Restore, and the import never brings it back", () => {
+  const brief = { id: "I-901", title: "Pretend lamp build", status: "scripted" };
+  const other = { id: "I-902", title: "Pretend other plan", status: "idea" };
+  const snapshot = (briefs = [brief, other]): ReelLabSnapshot => ({
+    id: "reellab", kind: "reellab", createdAt: today, importedAt: today, exportedAt: "2026-12-01T10:00:00Z", briefs, picks: [],
+  });
+
+  it("Delete hides the brief, puts it in the Bin with its title, and syncs; the snapshot keeps it whole", async () => {
+    await importReelLab(snapshot());
+    await deleteBrief(brief, today);
+    expect(await hiddenBriefs()).toEqual(new Set(["I-901"]));
+    expect(await db.content.get("brief-I-901")).toMatchObject({ kind: "brief", brief: "I-901", status: "deleted", title: "Pretend lamp build", deletedAt: today });
+    expect(await db.pending.get(["content", "brief-I-901"])).toBeTruthy();
+    expect((await listBriefBin()).map((b) => b.title)).toEqual(["Pretend lamp build"]);
+    expect((await getReelLab())?.briefs.map((b) => b.id)).toEqual(["I-901", "I-902"]);
+  });
+
+  it("delete → re-import: still gone; Restore brings it back", async () => {
+    await importReelLab(snapshot());
+    await deleteBrief(brief, today);
+    await importReelLab({ ...snapshot(), exportedAt: "2026-12-02T10:00:00Z" });
+    expect(await hiddenBriefs()).toEqual(new Set(["I-901"]));
+    await restoreBriefFromBin("brief-I-901");
+    expect(await hiddenBriefs()).toEqual(new Set());
+    expect(await db.content.get("brief-I-901")).toEqual(expect.objectContaining({ status: "on" }));
+    expect(await db.content.get("brief-I-901")).not.toHaveProperty("title");
+    expect(await listBriefBin()).toEqual([]);
+  });
+
+  it("emptying the Bin keeps it hidden for good, with none of its words", async () => {
+    await deleteBrief(brief, today);
+    expect(await emptyBin(today)).toBe(1);
+    expect(await hiddenBriefs()).toEqual(new Set(["I-901"]));
+    const row = await db.content.get("brief-I-901");
+    expect(row).toMatchObject({ kind: "brief", brief: "I-901", status: "purged" });
+    expect(row).not.toHaveProperty("title");
+    expect(row).not.toHaveProperty("deletedAt");
+    expect(await listBriefBin()).toEqual([]);
+  });
+
+  it("emptying with a list (what the confirmation showed) leaves a brief deleted since in the Bin", async () => {
+    await deleteBrief(brief, today);
+    await deleteBrief(other, today);
+    await emptyBin(today, { items: [], goals: [], cards: [], briefs: ["brief-I-901"] });
+    expect((await listBriefBin()).map((b) => b.id)).toEqual(["brief-I-902"]);
+  });
+
+  it("deleting a brief that became a card never touches the card", async () => {
+    const card = await makeCardFrom({ title: brief.title, from: { kind: "brief", ref: brief.id } }, today);
+    const before = await getCard(card.id);
+    await deleteBrief(brief, today);
+    expect(await getCard(card.id)).toEqual(before);
+    expect(await listCardBin()).toEqual([]);
+  });
+
+  it("two devices: one arriving by sync hides it here too; a later restore from another device shows it again", async () => {
+    await importReelLab(snapshot());
+    await applyUntracked(db, () => db.content.put({ ...GOOD_BRIEF, updatedAt: 10 } as never));
+    expect(await hiddenBriefs()).toEqual(new Set(["I-901"]));
+    await importReelLab({ ...snapshot(), exportedAt: "2026-12-03T10:00:00Z" });
+    expect(await hiddenBriefs()).toEqual(new Set(["I-901"]));
+    await applyUntracked(db, () => db.content.put({ id: "brief-I-901", kind: "brief", brief: "I-901", status: "on", createdAt: today, updatedAt: 20 } as never));
+    expect(await hiddenBriefs()).toEqual(new Set());
+  });
+
+  it("deleting again after a restore puts it back in the Bin", async () => {
+    await deleteBrief(brief, today);
+    await restoreBriefFromBin("brief-I-901");
+    await deleteBrief(brief, "2026-12-02");
+    expect(await db.content.get("brief-I-901")).toMatchObject({ status: "deleted", deletedAt: "2026-12-02", createdAt: today });
   });
 });

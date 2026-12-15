@@ -1,6 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { reelUrl } from "../../../domain/content";
 import { formatK } from "../../../domain/contentResults";
+import { PlayerDialog, WatchButton } from "../reelLab/ReelPlayer";
 import { CONTENT_WORDS as W } from "../contentWords";
 import { chooseReelLabFolder, reelLabStatus } from "../reelLab/bridge";
 import {
@@ -150,9 +150,7 @@ function Breakdown({ handle, reel, onClose }: { handle: string; reel: CatReel; o
           </>
         )}
         <p>
-          <a className="cs-btn cs-pri" href={reelUrl(reel.code)} target="_blank" rel="noopener noreferrer">
-            {W.watchOnInstagram}
-          </a>
+          <WatchButton code={reel.code} title={W.watchReelOn(handle, reel.date)} className="cs-btn cs-pri" />
         </p>
       </div>
     </div>
@@ -160,6 +158,7 @@ function Breakdown({ handle, reel, onClose }: { handle: string; reel: CatReel; o
 }
 
 function Tile({ handle, reel, tile, onOpen }: { handle: string; reel: CatReel; tile: Catalogues["tile"]; onOpen: (r: CatReel) => void }) {
+  const [watching, setWatching] = useState(false);
   const cover = (
     <>
       <span className="cs-cover" style={spriteStyle(handle, reel, tile)}>
@@ -180,9 +179,12 @@ function Tile({ handle, reel, tile, onOpen }: { handle: string; reel: CatReel; t
           {cover}
         </button>
       ) : (
-        <a href={reelUrl(reel.code)} target="_blank" rel="noopener noreferrer" aria-label={W.openReelOn(handle, reel.date)}>
-          {cover}
-        </a>
+        <>
+          <button type="button" aria-label={W.watchReelOn(handle, reel.date)} onClick={() => setWatching(true)}>
+            {cover}
+          </button>
+          {watching && <PlayerDialog code={reel.code} title={W.watchReelOn(handle, reel.date)} onClose={() => setWatching(false)} />}
+        </>
       )}
     </li>
   );

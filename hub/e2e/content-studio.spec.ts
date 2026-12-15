@@ -313,9 +313,10 @@ for (const width of [390, 1280]) {
       const row = page.locator(".content-actions");
       await expect(row).toBeVisible();
       const coach = row.getByRole("link", { name: "Open the Coach" });
-      const board = row.getByRole("link", { name: "Open the Reel Lab board" });
+      // No Reel Lab board link (15 Dec 2026: "we don't want to be taken out of the app").
+      await expect(row.getByRole("link", { name: /Reel Lab board/ })).toHaveCount(0);
       const imp = row.getByText("Import from Reel Lab");
-      for (const el of [coach, board, imp]) {
+      for (const el of [coach, imp]) {
         await expect(el).toBeVisible();
         await expect(el).toHaveCSS("border-top-left-radius", "999px");
         expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);

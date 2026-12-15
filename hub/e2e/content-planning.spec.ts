@@ -140,7 +140,7 @@ for (const width of [1280, 390]) {
       };
       await page.locator('input[type="file"]').setInputFiles({ name: "esmeworld-export.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
       await expect(page.getByText(/Imported 1 brief and 1 starred reel\. 1 Planner post: 1 new card on the Board\./)).toBeVisible();
-      await expect(page.getByRole("list", { name: "Briefs" })).toContainText("Target 8 Dec");
+      await expect(page.getByRole("list", { name: "Video plans (briefs from Reel Lab)" })).toContainText("Target 8 Dec");
       // No library in this export: its starred reel stands in, text only (a browser is not the Mac).
       await expect(page.getByRole("list", { name: "Reel library" })).toContainText("Someone builds a pretend lamp.");
       await expect(page.getByText("Open on your Mac for pictures.")).toBeVisible();

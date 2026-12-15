@@ -129,7 +129,7 @@ async function onMac(page: Page) {
 
 async function stubInstagram(page: Page) {
   await page.route("https://www.instagram.com/**", (r) =>
-    r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Pretend embed</title><p>Pretend Instagram player</p>" }),
+    r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Pretend embed</title><p>Pretend Instagram player</p><script>parent.postMessage('{\"type\":\"MEASURE\"}', '*')</script>" }),
   );
 }
 
@@ -208,13 +208,13 @@ for (const width of [390, 1280]) {
         await expect(grid).toContainText("Pretend catalogue reel");
         await page.getByLabel("Collection").selectOption("making");
 
-        // Open a reel: Instagram's player, Open on Instagram, then its breakdown.
+        // Open a reel: Instagram's player (no link out while it plays: 15 Dec 2026), then its breakdown.
         await first.getByRole("button", { name: /^Open: Pretend new lamp build/ }).click();
         const panel = page.getByRole("dialog", { name: /Pretend new lamp build/ });
         const player = panel.locator("iframe.cs-player-frame");
         await expect(player).toHaveAttribute("src", "https://www.instagram.com/reel/PRETENDn1/embed/");
         await expect(page.frameLocator("iframe.cs-player-frame").getByText("Pretend Instagram player")).toBeVisible();
-        await expect(panel.getByRole("link", { name: /Open on Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/reel/PRETENDn1/");
+        await expect(panel.getByRole("link", { name: /Open on Instagram/ })).toHaveCount(0);
         await expect(panel.getByRole("table", { name: "Script" })).toContainText("pretend caption");
         await expect(panel.getByRole("table", { name: "Shot list" })).toContainText("Pretend close-up");
         await expect(panel).toContainText("Pretend: the payoff comes first.");

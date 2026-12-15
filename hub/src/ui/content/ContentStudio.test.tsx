@@ -146,6 +146,9 @@ describe("Projects: series → episodes, each with its shot list", () => {
     await waitFor(async () => expect(await shots()).toHaveLength(3));
     await user().click(screen.getByRole("button", { name: "Move shot 2 up" }));
     await waitFor(async () => expect((await shots()).map((s) => s.shot)).toEqual(["Second", "First", ""]));
+    // The rows on screen follow the save (never click a row before it has moved).
+    const shown = () => [...document.querySelectorAll<HTMLInputElement>(".cs-shot .cs-shotcell-shot input, .cs-shot .cs-shotcell-shot textarea")].map((i) => i.value);
+    await waitFor(() => expect(shown()).toEqual(["Second", "First", ""]));
     await user().click(screen.getByRole("button", { name: "Remove shot 1" }));
     expect(await shots()).toHaveLength(3);
     await user().click(screen.getByRole("button", { name: "Sure? Remove shot 1" }));
@@ -273,7 +276,11 @@ describe("Study › Creators (Mac only)", () => {
     const grid = screen.getByRole("list", { name: "@pretend_maker · 2" });
     const covers = grid.querySelectorAll<HTMLElement>(".cs-cover");
     expect(covers[0].style.backgroundImage).toContain("/reel-lab-files/creators/pretend_maker-0.jpg");
-    expect(within(grid).getByRole("link", { name: "Open on Instagram: @pretend_maker, 2026-11-01" })).toHaveAttribute("href", "https://www.instagram.com/reel/PRETENDa01/");
+    // A reel with no breakdown plays in the app (15 Dec 2026), never a link out.
+    await user().click(within(grid).getByRole("button", { name: "Watch: @pretend_maker, 2026-11-01" }));
+    expect(await screen.findByTitle("Instagram reel: Watch: @pretend_maker, 2026-11-01")).toHaveAttribute("src", "https://www.instagram.com/reel/PRETENDa01/embed/");
+    await user().click(screen.getByRole("button", { name: "Close" }));
+    expect(within(grid).queryByRole("link")).toBeNull();
     await user().type(screen.getByRole("searchbox", { name: "Search captions" }), "phone");
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 shown"));
     await user().click(screen.getByRole("button", { name: "Breakdown: @pretend_maker, 2026-06-10" }));

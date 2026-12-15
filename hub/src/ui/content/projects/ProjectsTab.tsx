@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { changeShots, createCard, updateCard } from "../../../data/repo";
-import { CONTENT_LIMITS, reelUrl, seriesOptions, sortCards, type ContentCard, type Shot } from "../../../domain/content";
+import { CONTENT_LIMITS, seriesOptions, sortCards, type ContentCard, type Shot } from "../../../domain/content";
 import {
   addBankShot, addShot, moveShot, readShotBank, removeShot, shotListText, shotProgress, updateShot, type BankShot,
 } from "../../../domain/contentShots";
@@ -101,9 +101,7 @@ function ShotRow({
           </label>
         ))}
         {shot.ref && (
-          <a className="cs-link" href={reelUrl(shot.ref)} target="_blank" rel="noreferrer noopener">
-            {W.refLink}
-          </a>
+          <WatchButton code={shot.ref} title={shot.ref} label={W.refLink} className="cs-linkbtn cs-reellink" />
         )}
       </div>
       <div className="cs-shotbtns">
@@ -277,10 +275,13 @@ function Bank({ raw, onAdd }: { raw: unknown; onAdd: (s: BankShot) => void }) {
                     {sh.why && <span className="cs-quiet">{W.whyLine(sh.why)}</span>}
                     <span className="cs-btnrow">
                       {sh.refs.slice(0, 3).map((r) => (
-                        <a key={r.code} className="cs-link" href={reelUrl(r.code)} target="_blank" rel="noreferrer noopener">
-                          {r.account ? `@${r.account.replace(/^@/, "")}` : r.code}
-                          {r.t ? ` ${r.t}` : ""} ↗
-                        </a>
+                        <WatchButton
+                          key={r.code}
+                          code={r.code}
+                          title={r.account ? `@${r.account.replace(/^@/, "")}` : r.code}
+                          label={`▶ ${r.account ? `@${r.account.replace(/^@/, "")}` : r.code}${r.t ? ` ${r.t}` : ""}`}
+                          className="cs-linkbtn cs-reellink"
+                        />
                       ))}
                       <button type="button" className="cs-btn cs-small" aria-label={W.addToEpisode(sh.name)} onClick={() => onAdd(sh)}>
                         {W.addBankShot}

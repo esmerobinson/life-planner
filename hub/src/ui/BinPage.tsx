@@ -1,8 +1,9 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import {
-  emptyBin, listBin, listCardBin, listGoalBin, listMeetingBin, restoreCardFromBin, restoreFromBin, restoreGoalFromBin, restoreMeetingFromBin,
+  emptyBin, listBin, listBriefBin, listCardBin, listGoalBin, listMeetingBin, restoreBriefFromBin, restoreCardFromBin, restoreFromBin, restoreGoalFromBin,
+  restoreMeetingFromBin,
 } from "../data/repo";
-import type { ContentCard } from "../domain/content";
+import type { BriefRow, ContentCard } from "../domain/content";
 import { CONTENT_WORDS } from "./content/contentWords";
 import type { Goal, ISODate, Item, Meeting } from "../domain/types";
 import { MEETING_WORDS } from "./meetingWords";
@@ -10,15 +11,20 @@ import { DATA_ERROR, useSaveError } from "./messages";
 import { ShellContext } from "./shellContext";
 import { useHubData } from "./useHubData";
 
-type Binned = { what: "item"; row: Item } | { what: "goal"; row: Goal } | { what: "meeting"; row: Meeting } | { what: "card"; row: ContentCard };
+/** A deleted Reel Lab brief, shown by its title (15 Dec 2026). */
+type BinnedBrief = BriefRow & { title: string };
+type Binned =
+  | { what: "item"; row: Item } | { what: "goal"; row: Goal } | { what: "meeting"; row: Meeting } | { what: "card"; row: ContentCard }
+  | { what: "brief"; row: BinnedBrief };
 
-/** Items, goals, meetings and content cards together, newest deletion first. */
-function merge(items: Item[], goals: Goal[], meetings: Meeting[] = [], cards: ContentCard[] = []): Binned[] {
+/** Items, goals, meetings, content cards and deleted briefs together, newest deletion first. */
+function merge(items: Item[], goals: Goal[], meetings: Meeting[] = [], cards: ContentCard[] = [], briefs: BriefRow[] = []): Binned[] {
   const all: Binned[] = [
     ...items.map((row) => ({ what: "item" as const, row })),
     ...goals.map((row) => ({ what: "goal" as const, row })),
     ...meetings.map((row) => ({ what: "meeting" as const, row })),
     ...cards.map((row) => ({ what: "card" as const, row })),
+    ...briefs.map((row) => ({ what: "brief" as const, row: { ...row, title: row.title ?? row.brief } })),
   ];
   return all.sort(
     (a, b) =>
@@ -38,7 +44,7 @@ export function BinPage({ today }: { today: ISODate }) {
   const [loaded, setLoaded] = useState(false);
   const [readError, setReadError] = useState(false);
   /** The rows the confirmation names (snapshot when it opens): only these are emptied. */
-  const [asking, setAsking] = useState<{ items: string[]; goals: string[]; meetings: string[]; cards: string[] } | null>(null);
+  const [asking, setAsking] = useState<{ items: string[]; goals: string[]; meetings: string[]; cards: string[]; briefs: string[] } | null>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const { attempt, saveError } = useSaveError();
   const busy = useRef(false);
@@ -46,10 +52,10 @@ export function BinPage({ today }: { today: ISODate }) {
 
   useEffect(() => {
     let live = true;
-    Promise.all([listBin(), listGoalBin(), listMeetingBin(), listCardBin()]).then(
-      ([items, goals, meetings, cards]) => {
+    Promise.all([listBin(), listGoalBin(), listMeetingBin(), listCardBin(), listBriefBin()]).then(
+      ([items, goals, meetings, cards, briefs]) => {
         if (!live) return;
-        setBin(merge(items, goals, meetings, cards));
+        setBin(merge(items, goals, meetings, cards, briefs));
         setReadError(false);
         setLoaded(true);
       },
@@ -77,7 +83,7 @@ export function BinPage({ today }: { today: ISODate }) {
   }
 
   const n = bin.length;
-  const askedN = asking ? asking.items.length + asking.goals.length + asking.meetings.length + asking.cards.length : 0;
+  const askedN = asking ? asking.items.length + asking.goals.length + asking.meetings.length + asking.cards.length + asking.briefs.length : 0;
   // The question replaces the focused Empty bin button: focus lands on Cancel, so it is heard.
   useEffect(() => {
     if (asking) cancelRef.current?.focus();
@@ -98,6 +104,7 @@ export function BinPage({ today }: { today: ISODate }) {
               goals: bin.filter((b) => b.what === "goal").map((b) => b.row.id),
               meetings: bin.filter((b) => b.what === "meeting").map((b) => b.row.id),
               cards: bin.filter((b) => b.what === "card").map((b) => b.row.id),
+              briefs: bin.filter((b) => b.what === "brief").map((b) => b.row.id),
             })
           }
         >
@@ -149,6 +156,11 @@ export function BinPage({ today }: { today: ISODate }) {
                     <span className="chip">{CONTENT_WORDS.binChip}</span>
                   </div>
                 )}
+                {what === "brief" && (
+                  <div className="strip-meta">
+                    <span className="chip">{CONTENT_WORDS.briefBinChip}</span>
+                  </div>
+                )}
               </div>
               <div className="strip-actions">
                 <button
@@ -163,7 +175,9 @@ export function BinPage({ today }: { today: ISODate }) {
                           ? restoreMeetingFromBin(it.id)
                           : what === "card"
                             ? restoreCardFromBin(it.id, today)
-                            : restoreFromBin(it.id, today),
+                            : what === "brief"
+                              ? restoreBriefFromBin(it.id)
+                              : restoreFromBin(it.id, today),
                     )
                   }
                 >

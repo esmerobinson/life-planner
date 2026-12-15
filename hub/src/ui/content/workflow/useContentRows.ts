@@ -1,6 +1,6 @@
 import Dexie from "dexie";
 import { useEffect, useState } from "react";
-import { getFocus, getInbox } from "../../../data/repo";
+import { getFocus, getInbox, hiddenBriefs } from "../../../data/repo";
 import type { FocusNote, InboxMark } from "../../../domain/content";
 
 /** A value read from the database, read again after every write (here, another tab, a sync). */
@@ -26,6 +26,9 @@ function useLive<T>(read: () => Promise<T>, deps: unknown[]): { value: T | undef
 
 /** The New saves inbox mark. */
 export const useInbox = (): { value: InboxMark | undefined; loaded: boolean } => useLive(getInbox, []);
+
+/** The Reel Lab briefs she deleted (their brief ids): never shown, whatever the import says. */
+export const useHiddenBriefs = (): { value: Set<string> | undefined; loaded: boolean } => useLive(hiddenBriefs, []);
 
 /** A month's focus note. */
 export const useFocus = (month: string): { value: FocusNote | undefined; loaded: boolean } => useLive(() => getFocus(month), [month]);

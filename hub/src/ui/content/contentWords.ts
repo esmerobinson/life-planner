@@ -101,7 +101,6 @@ export const CONTENT_WORDS = {
   fromBrief: (id: string) => `From Reel Lab brief ${id}`,
   fromPick: (code: string) => `From starred reel ${code}`,
   fromPlannerPanel: "From Reel Lab planner (made once; later changes there don't come across yet)",
-  openBoard: "Open the Reel Lab board",
   // Reel Lab
   reelLabIntro: "Your reel library and briefs from Reel Lab. Plan a reel or make a brief a card to put it on the Board.",
   importButton: "Import from Reel Lab",
@@ -117,7 +116,12 @@ export const CONTENT_WORDS = {
   importFailed: "The import didn't work. Nothing changed.",
   lastImported: (day: string) => `Last imported ${day}`,
   nothingImported: "Nothing imported yet.",
-  briefs: "Briefs",
+  // Briefs (15 Dec 2026, PROVISIONAL WORDING): the section says what they are; she can delete one.
+  briefs: "Video plans (briefs from Reel Lab)",
+  briefsHelp: "Full written plans for a single video. Make one a card to put it on your Board.",
+  deleteBrief: (title: string) => `Delete brief: ${title}`,
+  sureDeleteBrief: (title: string) => `Tap again to delete: ${title}`,
+  briefBinChip: "Content brief",
   picks: "Starred reels",
   noBriefs: "No briefs in the last import.",
   noPicks: "No starred reels in the last import.",
@@ -224,9 +228,11 @@ export const CONTENT_WORDS = {
   pinPicture: (n: number, board?: string) => `Pin ${n}${board ? ` (${board})` : ""}`,
   noMoodboard: (root: string | null) =>
     `No moodboard pictures found${root ? ` in ${root}` : ""}. Run /reel-lab in Claude Code (it copies your pins), or choose the video-library folder.`,
-  // The Coach (it stays on claude.ai)
+  // The Coach (15 Dec 2026: on the Mac it opens in a panel inside the app; elsewhere claude.ai in the browser)
   coach: "Open the Coach",
-  coachWhy: "The Coach lives on the claude.ai Reel Lab page, because it runs on your Claude plan.",
+  coachOutside: "Open the Coach on claude.ai",
+  coachWhyMac: "The Coach is your claude.ai Reel Lab page, on your Claude plan: it opens in a panel beside this page. Sign in to claude.ai there once.",
+  coachWhyOutside: "The Coach is your claude.ai Reel Lab page, on your Claude plan: it opens claude.ai in your browser.",
   // ---- Content studio (10 Dec 2026). PROVISIONAL WORDING, mostly the claude.ai board's own. ----
   // Today
   nextToFilm: "Next to film",
@@ -266,7 +272,8 @@ export const CONTENT_WORDS = {
   groupNames: { format: "format", series: "series", sound: "sound" },
   cols: { date: "Date", post: "Post", posts: "Posts", views: "Views", sends: "Sends", per1k: "Sends/1K", medianViews: "Median views", sendsPer1K: "Sends per 1K views", skip: "Skip %", follows: "Follows", learned: "Learned" },
   resultsNote: "Sends per 1K views: how often people forward your video (Instagram calls sends one of its most important signals). Skip rate: how many scroll away in the first 3 seconds; lower is better, it grades your hook.",
-  askWhatsWorking: "What's working for me? (on claude.ai)",
+  askWhatsWorking: "What's working for me? Ask the Coach",
+  askWhatsWorkingOutside: "What's working for me? (on claude.ai)",
   // Projects
   project: "Project",
   newProject: "+ New project",
@@ -316,12 +323,11 @@ export const CONTENT_WORDS = {
   showMore: "Show more",
   analysedBadge: "analysed",
   openBreakdown: (handle: string, date: string) => `Breakdown: @${handle}, ${date}`,
-  openReelOn: (handle: string, date: string) => `Open on Instagram: @${handle}, ${date}`,
+  watchReelOn: (handle: string, date: string) => `Watch: @${handle}, ${date}`,
   breakdownTitle: (handle: string, date: string, views?: string) => `@${handle} · ${date}${views ? ` · ${views} views` : ""}`,
   editNotes: "Edit notes",
   scriptCols: { t: "Time", beat: "Beat", said: "Said", onScreen: "On screen" },
   shotCols2: { t: "Time", shot: "Shot", framing: "Framing", action: "Action" },
-  watchOnInstagram: "▶ Watch on Instagram",
   noCatalogues: (root: string | null) =>
     `No creator catalogues found${root ? ` in ${root}` : ""}. Run /reel-lab in Claude Code (it copies them), or choose the video-library folder.`,
   noCreators: "The catalogues are empty.",
@@ -363,8 +369,10 @@ export const CONTENT_WORDS = {
   fontsBundled: "Blackletter, Libre Caslon and Cormorant SC come with Esmeworld (no web requests); any other font shows in the app's own.",
   // Coach (it needs Claude: on claude.ai)
   coachIntro: "The Coach and the idea generator talk to Claude, which Esmeworld doesn't (it has no Claude key, by design). They live on your claude.ai Reel Lab page, on your Claude plan.",
-  openCoach: "Open the Coach on claude.ai",
-  openGenerator: "Generate ideas on claude.ai",
+  coachWhereMac: "Here they open in a panel beside this page, so you stay in Esmeworld. Sign in to claude.ai there once; it remembers you.",
+  coachWhereOutside: "Off the Mac app, the buttons open claude.ai in your browser.",
+  openGenerator: "Generate ideas",
+  generatorOutside: "Generate ideas on claude.ai",
   noBoardUrl: "Import from Reel Lab once (Study › Reel library) to get the link to your claude.ai Reel Lab page.",
   quickAsks: "Ask the coach",
   quickAsksHelp: "Copy one, open the Coach and paste it. Finish the ones that end in “:”.",
@@ -386,7 +394,7 @@ export const CONTENT_WORDS = {
   watchBtn: "▶ Watch",
   watchLabel: (title: string) => `Watch: ${title}`,
   playerTitle: (title: string) => `Instagram reel: ${title}`,
-  playerHelp: "Instagram's own player. If it stays blank, open it on Instagram.",
+  playerFailed: "The player didn't load.",
   breakdown: "Breakdown",
   // Triage (New saves)
   newSaves: "New saves",
@@ -446,7 +454,6 @@ export const CONTENT_WORDS = {
   focus: "This month's focus",
   focusPlaceholder: "One or two lines: what this month is for.",
   // Creator advice (the board's look)
-  seeReel: "see reel ↗",
   watchReel: "▶ see reel",
   guidanceTopic: "Other",
   // Elsewhere

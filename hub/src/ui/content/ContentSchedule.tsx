@@ -11,6 +11,7 @@ import { CALENDAR_GLYPH, IconPopover } from "../IconPopover";
 import { useSaveError } from "../messages";
 import { CardStrip } from "./CardStrip";
 import { CONTENT_WORDS as W } from "./contentWords";
+import { instagramCode, WatchButton } from "./reelLab/ReelPlayer";
 
 /** An open posting day's "Plan a card": the cards with no day yet; choosing one gives it this day. */
 function PlanCard({ date, cards, today, onChanged }: { date: ISODate; cards: ContentCard[]; today: ISODate; onChanged: () => Promise<void> }) {
@@ -179,7 +180,10 @@ export function ContentSchedule({ cards, today, onChanged }: { cards: ContentCar
                 today={today}
                 onChanged={onChanged}
                 extra={
-                  c.postedUrl ? (
+                  // Her own post on Instagram plays in the app (15 Dec 2026); any other link opens outside.
+                  c.postedUrl && instagramCode(c.postedUrl) ? (
+                    <WatchButton code={instagramCode(c.postedUrl)!} url={c.postedUrl} title={c.title} label={W.openPost} className="quiet-link" />
+                  ) : c.postedUrl ? (
                     <a className="quiet-link" href={c.postedUrl} target="_blank" rel="noreferrer">
                       {W.openPost}
                     </a>

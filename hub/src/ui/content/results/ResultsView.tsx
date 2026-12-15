@@ -4,6 +4,7 @@ import { shortDate } from "../../../domain/display";
 import type { ISODate } from "../../../domain/types";
 import { usePanel } from "../../panelContext";
 import { CONTENT_WORDS as W } from "../contentWords";
+import { ClaudeButton } from "../coach/claudePanel";
 import { useReelLab } from "../useReelLab";
 
 const one = (n: number | undefined) => (n === undefined ? "—" : n.toFixed(1));
@@ -56,9 +57,7 @@ export function ResultsView({ cards, today }: { cards: ContentCard[]; today: ISO
     <div className="cs-results">
       {lab?.boardUrl && (
         <div className="cs-btnrow">
-          <a className="cs-btn cs-pri" href={lab.boardUrl} target="_blank" rel="noopener noreferrer">
-            {W.askWhatsWorking}
-          </a>
+          <ClaudeButton url={lab.boardUrl} className="cs-btn cs-pri" inApp={W.askWhatsWorking} outside={W.askWhatsWorkingOutside} />
         </div>
       )}
       <section className="cs-ressec" aria-label={W.everyPost}>
