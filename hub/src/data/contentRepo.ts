@@ -19,10 +19,15 @@ import {
 import type { ISODate, Item } from "../domain/types";
 import { isResultCount, isSkipRate, RESULT_COUNTS, type Shot } from "../domain/content";
 import { tidyShots } from "../domain/contentShots";
+import { momentMs, nextFreeSlot, readyCardFromReel, type ReelForCard } from "../domain/contentWorkflow";
+import {
+  defaultPostTime, focusId, INBOX_ID, isContentMoment, isContentMonth, TRIAGE_CHOICES, triageId,
+  type FocusNote, type InboxMark, type ReelTriage, type TriageChoice,
+} from "../domain/content";
 
 /** What she fills in when adding a card; the rest (id, status, dates) is the app's. */
 export type CardInput = Pick<ContentCard, "title"> &
-  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId" | "series" | "format" | "sound" | "hook" | "refs" | "shots" | "views" | "likes" | "sends" | "saves" | "follows" | "skip" | "learned">>;
+  Partial<Pick<ContentCard, "id" | "stage" | "postDate" | "postTime" | "notes" | "link" | "postedUrl" | "from" | "goalId" | "series" | "format" | "sound" | "hook" | "refs" | "shots" | "views" | "likes" | "sends" | "saves" | "follows" | "skip" | "learned" | "mine" | "why" | "structure">>;
 
 /** An edit: a field given as undefined is removed. */
 export type CardPatch = Partial<{ [K in Exclude<keyof CardInput, "id">]: CardInput[K] | undefined }>;
@@ -61,6 +66,11 @@ function tidy<T extends CardPatch>(p: T): T {
   }
   for (const k of RESULT_COUNTS) if (k in out && !isResultCount(out[k])) out[k] = undefined;
   if ("skip" in out && !isSkipRate(out.skip)) out.skip = undefined;
+  for (const [k, max] of [["mine", CONTENT_LIMITS.mine], ["why", CONTENT_LIMITS.why], ["structure", CONTENT_LIMITS.structure]] as const) {
+    if (!(k in out)) continue;
+    const v = typeof out[k] === "string" ? (out[k] as string).trimEnd().slice(0, max) : "";
+    out[k] = v || undefined;
+  }
   if ("learned" in out) {
     const v = typeof out.learned === "string" ? (out.learned as string).trim().slice(0, CONTENT_LIMITS.learned) : "";
     out.learned = v || undefined;
@@ -452,5 +462,91 @@ export async function importPlannerPosts(posts: readonly PlannerPost[], today: I
       made++;
     }
     return made;
+  });
+}
+
+// ---- Content workflow (15 Dec 2026): triage, the New saves inbox, a ready card, the month's focus ----
+
+/** Her triage of each reel (code → choice). */
+export async function listTriage(): Promise<Map<string, TriageChoice>> {
+  const rows = (await db.content.where("kind").equals("triage").toArray()) as ReelTriage[];
+  return new Map(rows.map((r) => [r.code, r.choice]));
+}
+
+/** Triages a reel (Make this week, Make someday, Just inspo, Skip): one row per reel, the last choice wins. */
+export async function setTriage(code: string, choice: TriageChoice, today: ISODate): Promise<void> {
+  if (!isReelCode(code) || !TRIAGE_CHOICES.includes(choice)) throw new Error("not a reel code or a choice");
+  await db.transaction("rw", db.content, async () => {
+    const r = (await db.content.get(triageId(code))) as ContentRow | undefined;
+    if (r?.kind === "triage" && r.choice === choice) return;
+    await db.content.put({ id: triageId(code), kind: "triage", code, choice, createdAt: r?.createdAt ?? today });
+  });
+}
+
+/** The New saves inbox mark, if she ever cleared it. */
+export async function getInbox(): Promise<InboxMark | undefined> {
+  const r = (await db.content.get(INBOX_ID)) as ContentRow | undefined;
+  return r?.kind === "inbox" ? r : undefined;
+}
+
+/** Clears New saves up to `upTo` (the newest first-fetched moment shown). Only ever moves forward. */
+export async function clearInbox(upTo: string, today: ISODate): Promise<void> {
+  if (!isContentMoment(upTo)) throw new Error("not a moment");
+  await db.transaction("rw", db.content, async () => {
+    const before = await getInbox();
+    if (before && momentMs(before.clearedAt) >= momentMs(upTo)) return;
+    await db.content.put({ id: INBOX_ID, kind: "inbox", clearedAt: upTo, createdAt: before?.createdAt ?? today });
+  });
+}
+
+/** This month's focus note ("YYYY-MM"), if she wrote one. */
+export async function getFocus(month: string): Promise<FocusNote | undefined> {
+  const r = (await db.content.get(focusId(month))) as ContentRow | undefined;
+  return r?.kind === "focus" ? r : undefined;
+}
+
+/** Saves a month's focus note (trimmed; blank keeps the row, empty, so the clearing syncs). */
+export async function setFocus(month: string, text: string, today: ISODate): Promise<void> {
+  if (!isContentMonth(month)) throw new Error("not a month");
+  const t = text.trim().slice(0, CONTENT_LIMITS.focus);
+  await db.transaction("rw", db.content, async () => {
+    const before = await getFocus(month);
+    if (before?.text === t) return;
+    await db.content.put({ id: focusId(month), kind: "focus", month, text: t, createdAt: before?.createdAt ?? today });
+  });
+}
+
+/** What a ready card is for: this week (a day), someday (no day), or Plan this (a day, like this week). */
+export type ReadyWhen = "week" | "someday" | "plan";
+
+/**
+ * A ready card from a reel (domain/contentWorkflow.ts readyCardFromReel), never two for one reel: an
+ * existing live card from it is used (and, for this week with no day yet, gets the next free slot).
+ * A new one takes its id from the reel's code and a low stamp (like Plan this), so a copy another
+ * device made or edited first always wins. Make this week / someday also triage the reel.
+ */
+export async function planReady(
+  reel: ReelForCard,
+  opts: { when: ReadyWhen; series?: string; shotbank?: unknown },
+  today: ISODate,
+  zone?: string,
+): Promise<ContentCard> {
+  return db.transaction("rw", db.content, db.items, async () => {
+    if (opts.when !== "plan") await setTriage(reel.code, opts.when === "week" ? "week" : "someday", today);
+    const cards = await listCards();
+    const there = cardFrom(cards, "pick", reel.code);
+    const dated = opts.when !== "someday";
+    const day = dated ? nextFreeSlot(cards, today) : undefined;
+    const time = day ? defaultPostTime(day, zone) : undefined;
+    if (there) {
+      const patch: CardPatch = {};
+      if (day && !there.postDate) Object.assign(patch, { postDate: day, postTime: time });
+      if (opts.series?.trim() && !there.series) patch.series = opts.series;
+      if (Object.keys(patch).length) await updateCard(there.id, patch, today);
+      return (await getCard(there.id)) ?? there;
+    }
+    const input = readyCardFromReel(reel, { postDate: day, postTime: time, series: opts.series, shotbank: opts.shotbank });
+    const id = reelCardId(reel.code);
+    return createCard({ ...input, id: (await db.content.get(id)) ? newId() : id }, today, { lowStamp: true });
   });
 }
