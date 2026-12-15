@@ -342,7 +342,28 @@ export interface ReelLabSnapshot {
   updatedAt?: number;
 }
 
-export type ContentRow = ContentCard | ReelLabSnapshot | ReelStar | ReelTriage | InboxMark | FocusNote;
+/**
+ * A Reel Lab brief she deleted (Esme, 15 Dec 2026: "i should be able to delete them"). Briefs come
+ * from the import, so deleting one is a row of its own (id brief-<brief id>, one per brief, synced)
+ * that every import and the briefs list respect. status "deleted": hidden, in the Bin (with its
+ * title, to show there); "on": restored (shown); "purged": the Bin was emptied (still hidden, a
+ * tombstone with none of its words). A card made from the brief is never touched.
+ */
+export interface BriefRow {
+  id: string;
+  kind: "brief";
+  /** The brief's own id (Reel Lab's ideas/ file). */
+  brief: string;
+  status: "on" | "deleted" | "purged";
+  title?: string;
+  deletedAt?: ISODate;
+  createdAt: ISODate;
+  updatedAt?: number;
+}
+export const briefRowId = (briefId: string) => `brief-${briefId}`;
+const BRIEF_STATUSES = ["on", "deleted", "purged"] as const;
+
+export type ContentRow = ContentCard | ReelLabSnapshot | ReelStar | ReelTriage | InboxMark | FocusNote | BriefRow;
 
 const STATUSES = ["on", "deleted", "purged"];
 const FROM = ["brief", "pick", "planner"];
@@ -505,12 +526,22 @@ export function validContent(r: unknown): r is ContentRow {
   if (r.kind === "triage") return isReelCode(r.code) && r.id === triageId(r.code) && (TRIAGE_CHOICES as readonly unknown[]).includes(r.choice);
   if (r.kind === "inbox") return r.id === INBOX_ID && isContentMoment(r.clearedAt);
   if (r.kind === "focus") return isContentMonth(r.month) && r.id === focusId(r.month) && upTo(CONTENT_LIMITS.focus)(r.text);
+  if (r.kind === "brief") {
+    return (
+      text(CONTENT_LIMITS.ref)(r.brief) &&
+      r.id === briefRowId(r.brief as string) &&
+      (BRIEF_STATUSES as readonly unknown[]).includes(r.status) &&
+      opt(r.title, text(CONTENT_LIMITS.briefTitle)) &&
+      opt(r.deletedAt, isContentDate) &&
+      (r.status !== "purged" || (r.title === undefined && r.deletedAt === undefined))
+    );
+  }
   return false;
 }
 
 /** Ids a card can never have: the one-row kinds', and the per-reel / per-month rows' prefixes. */
 const isReservedId = (id: string) =>
-  id === REELLAB_ID || id === INBOX_ID || id.startsWith("star-") || id.startsWith("triage-") || id.startsWith("focus-");
+  id === REELLAB_ID || id === INBOX_ID || id.startsWith("star-") || id.startsWith("triage-") || id.startsWith("focus-") || id.startsWith("brief-");
 
 export const isCard = (r: ContentRow | undefined): r is ContentCard => r?.kind === "card";
 export const isLiveCard = (r: ContentRow | undefined): r is ContentCard => isCard(r) && r.status === "on";

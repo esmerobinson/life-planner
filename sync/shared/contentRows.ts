@@ -134,6 +134,22 @@ export const GOOD_FOCUS: Record<string, unknown> = {
   updatedAt: 1_790_000_000_000,
 };
 
+/**
+ * A Reel Lab brief she deleted (15 Dec 2026): one row per brief (id brief-<brief id>), so the next
+ * import never brings it back. "deleted" = in the Bin (with its title, to show there); "on" =
+ * restored; "purged" = the Bin was emptied (a tombstone: still hidden, none of its words).
+ */
+export const GOOD_BRIEF: Record<string, unknown> = {
+  id: "brief-I-901",
+  kind: "brief",
+  brief: "I-901",
+  status: "deleted",
+  title: "Pretend lamp build",
+  deletedAt: "2026-12-15",
+  createdAt: "2026-12-15",
+  updatedAt: 1_790_000_000_000,
+};
+
 const c = (p: Record<string, unknown>, drop: string[] = []) => {
   const row: Record<string, unknown> = { ...GOOD_CARD, ...p };
   for (const k of drop) delete row[k];
@@ -205,6 +221,12 @@ export const VALID_CONTENT: [string, Record<string, unknown>][] = [
   ["a library reel from a creator catalogue", lib({ collection: "creators" })],
   ["a library reel with the moment it was first fetched", lib({ added: "2026-12-14T18:53:34.408Z" })],
   ["a library reel with the day it was first fetched", lib({ added: "2026-12-14" })],
+  // Deleted briefs (15 Dec 2026, Worker first)
+  ["a brief she deleted (in the Bin)", GOOD_BRIEF],
+  ["a brief she restored", { id: "brief-I-901", kind: "brief", brief: "I-901", status: "on", createdAt: "2026-12-15", updatedAt: 5 }],
+  ["a deleted brief after the Bin was emptied (a tombstone)", { id: "brief-I-901", kind: "brief", brief: "I-901", status: "purged", createdAt: "2026-12-15", updatedAt: 5 }],
+  ["a deleted brief with a 200-character title", { ...GOOD_BRIEF, title: "t".repeat(200) }],
+  ["a deleted brief whose id is a file name", { ...GOOD_BRIEF, id: "brief-I-012-pretend-lamp.md", brief: "I-012-pretend-lamp.md" }],
   ["100 briefs and 200 picks", r({ briefs: Array.from({ length: 100 }, (_, i) => ({ id: `I-${i}`, title: "t", status: "idea" })), picks: Array.from({ length: 200 }, (_, i) => ({ code: `P${i}` })) })],
 ];
 
@@ -327,6 +349,18 @@ export const INVALID_CONTENT: [string, Record<string, unknown>][] = [
   ["an emptied card that still carries My version", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", mine: "x" }],
   ["an emptied card that still carries why it works", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", why: "x" }],
   ["an emptied card that still carries its structure", { id: "c-1", kind: "card", status: "purged", createdAt: "2026-12-01", structure: "x" }],
+  // Deleted briefs (15 Dec 2026)
+  ["a deleted brief whose id isn't brief-<brief id>", { ...GOOD_BRIEF, id: "brief-I-902" }],
+  ["a deleted brief with no brief id", { ...GOOD_BRIEF, brief: undefined }],
+  ["a deleted brief with a blank brief id", { ...GOOD_BRIEF, id: "brief-", brief: "" }],
+  ["a deleted brief whose brief id is over 64 characters", { ...GOOD_BRIEF, id: `brief-${"b".repeat(65)}`, brief: "b".repeat(65) }],
+  ["a deleted brief with an unknown status", { ...GOOD_BRIEF, status: "hidden" }],
+  ["a deleted brief with no status", { ...GOOD_BRIEF, status: undefined }],
+  ["a deleted brief whose title is over 200 characters", { ...GOOD_BRIEF, title: "t".repeat(201) }],
+  ["a deleted brief whose deleted day isn't one", { ...GOOD_BRIEF, deletedAt: "today" }],
+  ["an emptied brief that still carries its title", { id: "brief-I-901", kind: "brief", brief: "I-901", status: "purged", createdAt: "2026-12-15", title: "Pretend" }],
+  ["an emptied brief that still carries its deleted day", { id: "brief-I-901", kind: "brief", brief: "I-901", status: "purged", createdAt: "2026-12-15", deletedAt: "2026-12-15" }],
+  ["a card called brief-something", c({ id: "brief-I-901" })],
   ["a library reel whose first-fetched moment isn't one", lib({ added: "soon" })],
   ["a library reel whose first-fetched moment is over 40 characters", lib({ added: "2026-12-14T18:53:34.408Z".padEnd(41, "0") })],
 ];

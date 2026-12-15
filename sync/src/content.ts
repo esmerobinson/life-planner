@@ -32,6 +32,10 @@
 //   kind "focus"    one row a month, id "focus-<YYYY-MM>": "This month's focus" (Direction).
 //     { id: "focus-YYYY-MM", kind: "focus", month, text (0–2000), createdAt, updatedAt? }
 //
+//   kind "brief"    a Reel Lab brief she deleted (15 Dec 2026): id "brief-<brief id>", one per brief, so
+//                   the next import never brings it back. status "deleted" (in the Bin, title shown
+//                   there), "on" (restored) or "purged" (Bin emptied: no title or deletedAt).
+//     { id: "brief-<brief id>", kind: "brief", brief, status, title?, deletedAt?, createdAt, updatedAt? }
 //   kind "star"     a reel she starred in the Library (3 Dec 2026): id "star-<code>", one per reel;
 //                   unstarring keeps the row with on: false (so it syncs).
 //     { id: "star-<code>", kind: "star", code, on, createdAt, updatedAt? }
@@ -263,7 +267,7 @@ export const INBOX_ID = "inbox";
 
 /** Ids a card can never have: the one-row kinds' and the per-reel / per-month rows' prefixes. */
 const isReservedId = (id: string) =>
-  id === REELLAB_ID || id === INBOX_ID || id.startsWith("star-") || id.startsWith("triage-") || id.startsWith("focus-");
+  id === REELLAB_ID || id === INBOX_ID || id.startsWith("star-") || id.startsWith("triage-") || id.startsWith("focus-") || id.startsWith("brief-");
 
 /** A content row is well formed (every known field, when present, is valid; the needed ones are there). */
 export function validContentRow(r: unknown, id: string): boolean {
@@ -278,6 +282,16 @@ export function validContentRow(r: unknown, id: string): boolean {
   if (r.kind === "inbox") return r.id === INBOX_ID && isContentMoment(r.clearedAt);
   if (r.kind === "focus") {
     return isStr(r.month) && MONTH.test(r.month) && r.id === `focus-${r.month}` && upTo(CONTENT_LIMITS.focus)(r.text);
+  }
+  if (r.kind === "brief") {
+    return (
+      text(CONTENT_LIMITS.ref)(r.brief) &&
+      r.id === `brief-${r.brief}` &&
+      (CONTENT_STATUSES as readonly unknown[]).includes(r.status) &&
+      opt(r.title, text(CONTENT_LIMITS.briefTitle)) &&
+      opt(r.deletedAt, isContentDate) &&
+      (r.status !== "purged" || (r.title === undefined && r.deletedAt === undefined))
+    );
   }
   return false;
 }

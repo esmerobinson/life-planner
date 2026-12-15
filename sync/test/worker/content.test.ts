@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOOD_CARD, GOOD_FOCUS, GOOD_INBOX, GOOD_REELLAB, GOOD_STAR, GOOD_TRIAGE, INVALID_CONTENT, VALID_CONTENT } from "../../shared/contentRows";
+import { GOOD_BRIEF, GOOD_CARD, GOOD_FOCUS, GOOD_INBOX, GOOD_REELLAB, GOOD_STAR, GOOD_TRIAGE, INVALID_CONTENT, VALID_CONTENT } from "../../shared/contentRows";
 import { CONTENT_TABLE, validContentRow } from "../../src/content";
 import { FAKE_DUE_TOKEN, FAKE_DUE_URL } from "./due/fakeDue";
 import { call, change, DEVICE_A, errorOf, pullAll, storedRows, sync, T0 } from "./helpers";
@@ -45,6 +45,14 @@ describe("content rows (content planning)", () => {
     const { changes } = await pullAll("device-cccc");
     expect(changes.find((c: { id: string }) => c.id === "triage-PRETEND01")).toEqual({ table: "content", id: "triage-PRETEND01", updatedAt: T0 - 1, data: { ...GOOD_TRIAGE, choice: "skip" } });
     expect(changes.map((c: { id: string }) => c.id).sort()).toEqual(["focus-2026-12", "inbox", "triage-PRETEND01"]);
+  });
+
+  it("a deleted brief travels to another device; a later restore on a second device is the last word (15 Dec 2026)", async () => {
+    await sync(DEVICE_A, 0, [change("brief-I-901", T0 - 3, GOOD_BRIEF, CONTENT_TABLE)]);
+    const restored = { id: "brief-I-901", kind: "brief", brief: "I-901", status: "on", createdAt: "2026-12-15" };
+    await sync("device-bbbb", 0, [change("brief-I-901", T0 - 1, restored, CONTENT_TABLE)]);
+    const { changes } = await pullAll("device-cccc");
+    expect(changes).toEqual([{ table: "content", id: "brief-I-901", updatedAt: T0 - 1, data: restored }]);
   });
 
   it("a malformed card is refused (400 bad_change) and nothing in the request is applied", async () => {
