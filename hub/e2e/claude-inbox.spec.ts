@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { FakeInboxServer } from "../src/inbox/fakeInboxServer";
 import { sendEntries } from "../src/inbox/sender";
+import { FAKE_CARD_FILE_TRACKS } from "../src/test/exerciseCards";
 import { FakeSyncServer } from "../src/sync/fakeServer";
 import { deriveToken } from "../src/sync/token";
 
@@ -111,6 +112,40 @@ for (const width of [1280, 390]) {
 
       // Every inbox request the app made used its sync token, never the inbox token.
       expect(inbox.calls.filter((c) => c.path === "/v1/inbox/pending").every((c) => c.token !== INBOX_TOKEN)).toBe(true);
+    });
+
+    test("a workbook card Claude files on a missed day moves its workbook on, and stays after a reload", async ({ page }) => {
+      const { inbox } = await servers(page);
+      await unlocked(page);
+      await page.goto("/journal");
+      const s = page.getByRole("region", { name: "Mental health exercise" });
+      await s.getByLabel("Exercise card file").setInputFiles({ name: "pretend.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(FAKE_CARD_FILE_TRACKS)) });
+      const card = s.getByRole("article", { name: "Today's card" });
+      await expect(card.getByText("Pretend first one", { exact: true })).toBeVisible();
+      await expect.poll(async () => (await syncNow(page), inbox.keys.length), { timeout: 30_000 }).toBe(1);
+
+      const { today, yesterdayIso, yesterday } = await days(page);
+      const { sent } = await sendEntries(
+        { serverUrl: ADDRESS, token: INBOX_TOKEN },
+        [{ date: yesterdayIso, title: "Pretend first two", text: "", cardId: "first-002", answer: "Pretend catch-up words" }],
+        inbox.fetch,
+        { today: today as never },
+      );
+      await expect.poll(async () => (await syncNow(page), inbox.drops.get(sent[0]!.id)!.state), { timeout: 30_000 }).toBe("filed");
+
+      const check = async () => {
+        await expect(card.getByText("Pretend first one", { exact: true })).toBeVisible(); // today's card stays today's
+        await expect(s.getByRole("button", { name: /Pretend first workbook · 1 card done · 2 to go/ })).toBeVisible(); // the book's bar moved on
+        await s.getByText("Past exercises", { exact: true }).click();
+        const item = s.locator("details", { has: page.locator("summary", { hasText: "Pretend first two" }) }).last();
+        await expect(item.locator("summary")).toContainText(yesterday);
+        await item.locator("summary").click();
+        await expect(item.getByText("Pretend catch-up words")).toBeVisible();
+      };
+      await check();
+      await shoot(page, `claude-inbox-card-${width}`);
+      await page.reload();
+      await check();
     });
   });
 }
