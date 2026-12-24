@@ -12,7 +12,7 @@ import { confirmedDevice, keyFor } from "../test/journalKey";
 import { checkDrop } from "./drop";
 import { FakeInboxServer } from "./fakeInboxServer";
 import { runInbox } from "./filer";
-import { entryProblems, sendEntries, type EntryToSend } from "./sender";
+import { entryProblems, inboxStatus, sendEntries, type EntryToSend, type SendLedger } from "./sender";
 
 // Workbook cards through the Claude inbox (24 Dec 2026): filed as her answer to that card on the
 // missed day, so the workbook moves on. Made-up cards and words only.
@@ -108,11 +108,50 @@ it("two cards on one day both count", async () => {
   expect([...(await plan()).doneThisRound].sort()).toEqual(["pretend-1", "pretend-2"]);
 });
 
-it("refuses an unknown card, a missing answer and an option the card doesn't have; nothing is filed", async () => {
+it("a card or answers this device's card file doesn't fit wait, never refused; an updated file then files them", async () => {
   const { run, send } = await ready();
   await send([entry({ cardId: "pretend-9" }), entry({ answer: answers("  ") }), entry({ answer: answers("Pretend", "Three") }), entry({ answer: "just text" })]);
-  expect((await run()).invalid.map((d) => d.reason).sort()).toEqual(["bad_answers", "bad_answers", "bad_answers", "unknown_card"]);
+  expect(await run()).toMatchObject({ filed: 0, reported: 0, waitingForCards: 4, invalid: [] });
   expect((await listExerciseEntries(jk, TODAY)).entries).toEqual([]);
+  const newer = checkCardFile({ app: "esmeworld", kind: "exercise-cards", version: 2, source: "Pretend", tracks: set.tracks, cards: [card(1), card(2), card(3), { ...card(9) }] })!;
+  await importExerciseCards(jk, newer, TODAY);
+  expect(await run()).toMatchObject({ filed: 1, waitingForCards: 3 });
+});
+
+it("a card already filed is reported filed even by a device whose card file has since been reworded", async () => {
+  const { inbox, run, sync, send } = await ready();
+  const { sent } = await send([entry()]);
+  await run();
+  await sync();
+  const reworded = { ...card(1), parts: [{ prompt: "Reworded?", kind: "text" }] };
+  await importExerciseCards(jk, checkCardFile({ app: "esmeworld", kind: "exercise-cards", version: 2, source: "Pretend", tracks: set.tracks, cards: [reworded] })!, TODAY);
+  expect(await run()).toMatchObject({ reported: 1, invalid: [] });
+  expect(inbox.drops.get(sent[0]!.id)!.state).toBe("filed");
+});
+
+it("a card an older build refused goes again as a new drop, once; freeform work and accepted cards never do", async () => {
+  const { inbox, run, sync } = await ready();
+  const log: { id: string; hash: string; accepted: boolean }[] = [];
+  const ledger: SendLedger = {
+    find: (hash) => log.findLast((l) => l.hash === hash),
+    sending: ({ id, hash }) => void log.push({ id, hash, accepted: false }),
+    accepted: (id) => log.forEach((l) => l.id === id && (l.accepted = true)),
+  };
+  const go = async () => {
+    const refused = new Set((await inboxStatus(claude, inbox.fetch)).filter((d) => d.state === "invalid").map((d) => d.id));
+    return (await sendEntries(claude, [entry()], inbox.fetch, { today: TODAY, ledger, refused })).sent[0]!;
+  };
+  const first = await go();
+  Object.assign(inbox.drops.get(first.id)!, { state: "invalid", reason: "bad_shape" }); // an older build's answer
+  const second = await go();
+  expect(second).toMatchObject({ state: "waiting" });
+  expect(second.id).not.toBe(first.id);
+  expect(await go()).toMatchObject({ id: second.id, state: "sent before" });
+  expect(await run()).toMatchObject({ filed: 1 });
+  await sync();
+  await run();
+  expect(await go()).toMatchObject({ id: second.id, state: "sent before" });
+  expect((await listExerciseEntries(jk, TODAY)).entries).toHaveLength(1);
 });
 
 it("waits while this device has no card file, then files", async () => {

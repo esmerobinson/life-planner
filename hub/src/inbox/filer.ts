@@ -9,7 +9,7 @@
 //    reported invalid with a reason code: kept whole on the server, shown here and to Claude.
 // 4. File it as Freeform work (journalRepo fileInboxEntry: one row id on every device).
 //    A workbook card (drop.ts CardDropPayload) is filed as her answer to that card instead; it
-//    waits while this device has no readable card file.
+//    waits while this device has no card file it fits.
 // 5. Report a drop filed ONLY once its entry row is here and no longer waiting to sync, i.e. the
 //    server has her words (her top rule: never lose her words). Until then it stays waiting.
 
@@ -50,7 +50,7 @@ export type InboxOutcome =
       reported: number;
       /** Waiting for their inbox key to reach this device. */
       waitingForKey: number;
-      /** Workbook cards waiting for her card file to reach this device. */
+      /** Workbook cards waiting for a card file they fit to reach this device (they stay "waiting" in Claude's status). */
       waitingForCards: number;
       /** Filed here, waiting for sync before they are reported filed. */
       waitingForSync: number;
@@ -165,12 +165,16 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
         continue;
       }
       const card = cards.set.cards.find((x) => x.id === cardId);
-      if (!card || !answersCard(card, answer)) {
-        refuse(card ? "bad_answers" : "unknown_card");
+      if (!card) {
+        waitingForCards++; // never refused: this device's card file may be the older one
         continue;
       }
       const cardRow = await inboxCardRowId(jk, date, cardRef(card), drop.id);
       if (!(await db.journal.get(cardRow))) {
+        if (!answersCard(card, answer)) {
+          waitingForCards++; // as above (and one another device filed is never judged again)
+          continue;
+        }
         if (date === today && todayId === null) todayId = await planExerciseToday(jk, today, deviceId).catch(() => undefined);
         try {
           if (await fileInboxCard(jk, date, deviceId, card, drop.id, answer, sentAt, date === today ? (todayId ?? undefined) : undefined)) filed++;

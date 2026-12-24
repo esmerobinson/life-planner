@@ -136,7 +136,7 @@ async function send(cfg: ScriptConfig, configPath: string, file: string, newKeyO
   const log = readJson<SentRecord[]>(logPath, []);
   const ledger: SendLedger = {
     find: (hash) => {
-      const r = log.find((l) => l.hash === hash && l.server === cfg.serverUrl);
+      const r = log.findLast((l) => l.hash === hash && l.server === cfg.serverUrl);
       return r ? { id: r.id, accepted: r.state === "sent" } : undefined;
     },
     sending: ({ id, hash, entry }) => {
@@ -148,7 +148,8 @@ async function send(cfg: ScriptConfig, configPath: string, file: string, newKeyO
       writePrivate(logPath, log);
     },
   };
-  const { kid, sent } = await sendEntries(cfg, entries, f, { ledger });
+  const refused = new Set((await inboxStatus(cfg, f)).filter((d) => d.state === "invalid").map((d) => d.id));
+  const { kid, sent } = await sendEntries(cfg, entries, f, { ledger, refused });
   for (const s of sent) console.log(`sent ${s.id}  ${s.date}  ${s.title}  (${s.state})`);
   console.log(`${sent.length} sent to key ${kid}. They are filed when one of Esme's devices with the journal unlocked next syncs.`);
 }

@@ -108,10 +108,11 @@ export interface SendLedger {
 
 /**
  * Seals and sends each entry as its own drop, in order. Stops at the first refusal or network
- * failure; with a ledger, running it again picks up exactly where it stopped.
+ * failure; with a ledger, running it again picks up exactly where it stopped. `refused`: the
+ * drops the server holds as invalid.
  */
 export async function sendEntries(
-  cfg: InboxConfig, entries: EntryToSend[], f: Fetch, opts: { now?: () => number; today?: ISODate; ledger?: SendLedger } = {},
+  cfg: InboxConfig, entries: EntryToSend[], f: Fetch, opts: { now?: () => number; today?: ISODate; ledger?: SendLedger; refused?: ReadonlySet<string> } = {},
 ): Promise<{ kid: string; sent: SentDrop[] }> {
   const problems = entryProblems(entries, opts.today);
   if (problems.length) throw new InboxError(`Nothing sent. ${problems.join("; ")}`, "invalid_entries");
@@ -120,7 +121,10 @@ export async function sendEntries(
   const sent: SentDrop[] = [];
   for (const e of entries) {
     const hash = await entryHash(e);
-    const known = opts.ledger?.find(hash);
+    // A workbook card a device refused (one on a build from before cards) is sent again as a new
+    // drop: the same card and answers, so should both ever be filed they read as one answer.
+    const before = opts.ledger?.find(hash);
+    const known = before && e.cardId !== undefined && opts.refused?.has(before.id) ? undefined : before;
     if (known?.accepted) {
       sent.push({ id: known.id, date: e.date, title: e.title, state: "sent before" });
       continue;

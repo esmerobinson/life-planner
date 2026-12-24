@@ -69,12 +69,14 @@ known kind); drops are not (they live on the server until filed, then are ordina
 Esme catches up missed days with her own workbook cards on a private page; Claude files them so the
 BPD / DBT bars move on. A second payload, sealed and sent exactly as above (no Worker change):
 `{v:2, date, cardId, answer, sentAt}`, `answer` = her one text or each part's `{prompt, kind, answer}`.
-- **Checks**: the day as for Freeform work; the card is in her card file (`unknown_card`); the answers
-  are exactly that card's parts, each filled in as Submit asks (`bad_answers`). No readable card file
-  on a device yet: the drop waits.
+- **Checks**: the day as for Freeform work; the answers are answers (`bad_answers`). Then against
+  this device's card file: the card is in it, and the answers are exactly its parts, each filled in as
+  Submit asks. If not (no card file yet, or an older one), the drop WAITS, never refused; one already
+  filed is only reported. Claude checks against the current card file before sending.
 - **Filing**: her submitted answer to that card on `date`, row `exercise-entry:<date>:<cardKey>:claude-inbox-c<dropId>`
   (the same on every device), and the card's done mark on this device's row for that day; a card
   already shown that day stays that day's card. Nothing she wrote is touched. Together: as any card.
 - **Older builds** refuse v 2 whole (`bad_shape`; the ciphertext stays on the server) and never file it as
-  Freeform work. So send only once every device in use runs this build; a refused one is sent again.
+  Freeform work. So send only once every device in use runs this build; running `send` again with
+  the same file sends a refused card as a new drop.
 - They carry no "Added by Claude": the words are her own answers, only carried across.

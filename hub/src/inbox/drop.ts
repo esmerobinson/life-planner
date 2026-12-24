@@ -48,9 +48,7 @@ export type DropProblem =
   | "title_too_long"
   | "no_text"
   | "text_too_long"
-  /** Her card file has no card with this id. */
-  | "unknown_card"
-  /** The answers don't match the card's parts, or one of them isn't filled in. */
+  /** A workbook card's answers aren't answers at all (ones that don't fit her card file wait instead). */
   | "bad_answers";
 
 export type Checked = { ok: true; entry: DropPayload } | { ok: false; reason: DropProblem };
