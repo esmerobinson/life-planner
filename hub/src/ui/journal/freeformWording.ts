@@ -53,4 +53,6 @@ const INBOX_REASONS: Record<string, string> = {
   title_too_long: `its title is longer than ${MAX_FREEFORM_TITLE} characters`,
   no_text: "it has no words",
   text_too_long: `it is longer than ${MAX_FREEFORM_TEXT.toLocaleString("en-GB")} characters`,
+  unknown_card: "its workbook card isn't in your cards",
+  bad_answers: "its answers don't fit the workbook card",
 };

@@ -3,6 +3,8 @@
 
 import { addDays, isValidISODate } from "../domain/dates";
 import type { ISODate } from "../domain/types";
+import { validPartAnswers, type PartAnswer } from "../journal/entries";
+import { MAX_CARD_ID } from "../journal/exercise";
 import { cleanTitle, FREEFORM_PREFIX, MAX_FREEFORM_TEXT, MAX_FREEFORM_TITLE } from "../journal/freeform";
 
 /** A drop's date may be at most this many days before today. */
@@ -14,6 +16,21 @@ export interface DropPayload {
   date: ISODate;
   title: string;
   text: string;
+  sentAt: number;
+}
+
+/**
+ * A workbook card she did (24 Dec 2026: catching up missed days), filed as her answer to that
+ * card on `date`, exactly as if she had submitted it that day, so its workbook moves on. Version 2
+ * on purpose: a build from before it refuses it whole (bad_shape, kept on the server), never
+ * files it as Freeform work. Each part's answer is checked against her own card file when filed.
+ */
+export interface CardDropPayload {
+  v: 2;
+  date: ISODate;
+  cardId: string;
+  /** Her one text, or (a card with parts) each part's answer. */
+  answer: string | PartAnswer[];
   sentAt: number;
 }
 
@@ -30,9 +47,15 @@ export type DropProblem =
   | "no_title"
   | "title_too_long"
   | "no_text"
-  | "text_too_long";
+  | "text_too_long"
+  /** Her card file has no card with this id. */
+  | "unknown_card"
+  /** The answers don't match the card's parts, or one of them isn't filled in. */
+  | "bad_answers";
 
 export type Checked = { ok: true; entry: DropPayload } | { ok: false; reason: DropProblem };
+
+export type CheckedCard = { ok: true; entry: CardDropPayload } | { ok: false; reason: DropProblem };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -54,15 +77,43 @@ export function checkDrop(value: unknown, refDay: ISODate, leeway = INBOX_DATE_L
     return { ok: false, reason: "bad_shape" };
   }
   const { date, title, text, sentAt } = value;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isValidISODate(date)) return { ok: false, reason: "bad_date" };
-  if (date > addDays(refDay, leeway)) return { ok: false, reason: "future_date" };
-  if (date < addDays(refDay, -INBOX_DAYS_BACK - leeway)) return { ok: false, reason: "too_old" };
+  const problem = dayProblem(date, refDay, leeway);
+  if (problem) return { ok: false, reason: problem };
   const t = cleanTitle(title);
   if (t === "") return { ok: false, reason: "no_title" };
   if (t.length > MAX_FREEFORM_TITLE) return { ok: false, reason: "title_too_long" };
   if (text.trim() === "") return { ok: false, reason: "no_text" };
   if (text.length > MAX_FREEFORM_TEXT) return { ok: false, reason: "text_too_long" };
   return { ok: true, entry: { v: 1, date: date as ISODate, title: t, text, sentAt } };
+}
+
+function dayProblem(date: string, refDay: ISODate, leeway: number): DropProblem | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isValidISODate(date)) return "bad_date";
+  if (date > addDays(refDay, leeway)) return "future_date";
+  if (date < addDays(refDay, -INBOX_DAYS_BACK - leeway)) return "too_old";
+  return null;
+}
+
+/** Whether an opened drop is a workbook card (else it is checked as Freeform work). */
+export const isCardDrop = (value: unknown): boolean => isObj(value) && value.v === 2;
+
+/** Checks an opened workbook card drop, as checkDrop; its answers against the card come later (filer.ts). */
+export function checkCardDrop(value: unknown, refDay: ISODate, leeway = INBOX_DATE_LEEWAY): CheckedCard {
+  if (!isObj(value) || value.v !== 2 || typeof value.date !== "string" || typeof value.cardId !== "string" || value.cardId.trim() === "" ||
+    value.cardId.length > MAX_CARD_ID || value.cardId.startsWith(FREEFORM_PREFIX) ||
+    typeof value.sentAt !== "number" || !Number.isSafeInteger(value.sentAt) || value.sentAt <= 0) {
+    return { ok: false, reason: "bad_shape" };
+  }
+  const reason = dayProblem(value.date, refDay, leeway);
+  if (reason) return { ok: false, reason };
+  const { answer } = value;
+  if (typeof answer === "string") {
+    if (answer.trim() === "") return { ok: false, reason: "no_text" };
+    if (answer.length > MAX_FREEFORM_TEXT) return { ok: false, reason: "text_too_long" };
+  } else if (!validPartAnswers(answer) || answer.length === 0) {
+    return { ok: false, reason: "bad_answers" };
+  }
+  return { ok: true, entry: { v: 2, date: value.date as ISODate, cardId: value.cardId, answer, sentAt: value.sentAt } };
 }
 
 /** The marker between a Claude entry's time and its drop id (never in an id the app makes). */

@@ -277,6 +277,7 @@ const cardId = (v: unknown): v is string => isStr(v) && v !== "" && v.length <= 
 const partValue = (v: unknown): v is PartValue =>
   v === null || isStr(v) || (Array.isArray(v) && (v.every(isStr) || v.every((r) => Array.isArray(r) && r.every(isStr)))) ||
   (Number.isInteger(v) && Math.abs(v as number) <= 1000);
+export const validPartAnswers = (v: unknown): v is PartAnswer[] => partAnswers(v);
 const partAnswers = (v: unknown): v is PartAnswer[] =>
   Array.isArray(v) && v.length <= MAX_PARTS &&
   v.every((p) => isObj(p) && isStr(p.prompt) && PART_KINDS.includes(p.kind as PartKind) && partValue(p.answer));

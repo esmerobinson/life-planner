@@ -8,11 +8,13 @@
 // 3. Open and check each (drop.ts). One that won't open with its key, or fails a check, is
 //    reported invalid with a reason code: kept whole on the server, shown here and to Claude.
 // 4. File it as Freeform work (journalRepo fileInboxEntry: one row id on every device).
+//    A workbook card (drop.ts CardDropPayload) is filed as her answer to that card instead; it
+//    waits while this device has no readable card file.
 // 5. Report a drop filed ONLY once its entry row is here and no longer waiting to sync, i.e. the
 //    server has her words (her top rule: never lose her words). Until then it stays waiting.
 
 import { db } from "../data/db";
-import { fileInboxEntry, inboxEntryRowId, readExerciseCards, readExerciseProgress } from "../data/repo";
+import { answersCard, cardRef, fileInboxCard, fileInboxEntry, inboxCardRowId, inboxEntryRowId, readExerciseCards, readExerciseProgress } from "../data/repo";
 import { todayISO } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import type { JournalKey } from "../journal/crypto";
@@ -20,7 +22,7 @@ import { planExercise } from "../journal/exercise";
 import { loadJournalKey } from "../journal/keyStore";
 import { getDeviceId, getMeta } from "../sync/engine";
 import { openDrop, type SealedDrop } from "./crypto";
-import { checkDrop, claudeFreeformId, utcDay, type DropProblem } from "./drop";
+import { checkCardDrop, checkDrop, claudeFreeformId, isCardDrop, utcDay, type DropProblem } from "./drop";
 import { ensureInboxKey, type HeldInboxKey } from "./keys";
 
 /** Where this device remembers which keys the server already has (per server address). */
@@ -48,6 +50,8 @@ export type InboxOutcome =
       reported: number;
       /** Waiting for their inbox key to reach this device. */
       waitingForKey: number;
+      /** Workbook cards waiting for her card file to reach this device. */
+      waitingForCards: number;
       /** Filed here, waiting for sync before they are reported filed. */
       waitingForSync: number;
       invalid: InvalidDrop[];
@@ -124,6 +128,7 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
   let filed = 0;
   let waitingForKey = 0;
   let waitingForSync = 0;
+  let waitingForCards = 0;
   const deviceId = await getDeviceId(db);
   let todayId: string | undefined | null = null; // worked out once, when a drop is for today
 
@@ -141,6 +146,40 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
     } catch {
       results.push({ id: drop.id, state: "invalid", reason: "cannot_open" });
       invalid.push({ id: drop.id, reason: "cannot_open", sentAt: drop.sentAt });
+      continue;
+    }
+    if (isCardDrop(opened)) {
+      const refuse = (reason: DropProblem) => {
+        results.push({ id: drop.id, state: "invalid", reason });
+        invalid.push({ id: drop.id, reason, sentAt: drop.sentAt });
+      };
+      const c = checkCardDrop(opened, utcDay(drop.sentAt));
+      if (!c.ok) {
+        refuse(c.reason);
+        continue;
+      }
+      const { date, cardId, answer, sentAt } = c.entry;
+      const cards = await readExerciseCards(jk);
+      if (cards.state !== "ok") {
+        waitingForCards++;
+        continue;
+      }
+      const card = cards.set.cards.find((x) => x.id === cardId);
+      if (!card || !answersCard(card, answer)) {
+        refuse(card ? "bad_answers" : "unknown_card");
+        continue;
+      }
+      const cardRow = await inboxCardRowId(jk, date, cardRef(card), drop.id);
+      if (!(await db.journal.get(cardRow))) {
+        if (date === today && todayId === null) todayId = await planExerciseToday(jk, today, deviceId).catch(() => undefined);
+        try {
+          if (await fileInboxCard(jk, date, deviceId, card, drop.id, answer, sentAt, date === today ? (todayId ?? undefined) : undefined)) filed++;
+        } catch {
+          continue; // as below: it waits for the next run
+        }
+      }
+      if (await filedForGood(cardRow)) results.push({ id: drop.id, state: "filed" });
+      else waitingForSync++;
       continue;
     }
     // Against the day the server took it (its clock, not this device's today): review 2.
@@ -171,7 +210,7 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
     const r = await call("/v1/inbox/report", { results: part });
     if (r?.ok) reported += part.filter((x) => x.state === "filed").length;
   }
-  return { kind: "ok", filed, reported, waitingForKey, waitingForSync, invalid };
+  return { kind: "ok", filed, reported, waitingForKey, waitingForCards, waitingForSync, invalid };
 }
 
 /** The entry's row is here and the server has it (nothing about it waits to sync). */

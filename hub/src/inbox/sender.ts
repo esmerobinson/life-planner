@@ -5,7 +5,8 @@
 import { todayISO } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import { newDropId, sealDrop } from "./crypto";
-import { checkDrop, type DropPayload } from "./drop";
+import type { PartAnswer } from "../journal/entries";
+import { checkCardDrop, checkDrop, type CardDropPayload, type DropPayload } from "./drop";
 
 export interface InboxConfig {
   /** The sync Worker's address, e.g. "https://esmeworld-sync.example.workers.dev". */
@@ -19,6 +20,9 @@ export interface EntryToSend {
   date: string;
   title: string;
   text: string;
+  /** Not on Freeform work: a workbook card's id and her answers, filed as that card (`title` is only for the log, `text` is ""). */
+  cardId?: string;
+  answer?: string | PartAnswer[];
 }
 
 export interface SentDrop {
@@ -75,7 +79,9 @@ export function entryProblems(entries: unknown, today: ISODate = todayISO()): st
   entries.forEach((e, i) => {
     const o = (typeof e === "object" && e !== null ? e : {}) as Record<string, unknown>;
     // Strict here (no leeway): her devices allow a day either way for clocks and time zones.
-    const checked = checkDrop({ v: 1, date: o.date, title: o.title, text: o.text, sentAt: 1 }, today, 0);
+    const checked = o.cardId !== undefined
+      ? checkCardDrop({ v: 2, date: o.date, cardId: o.cardId, answer: o.answer, sentAt: 1 }, today, 0)
+      : checkDrop({ v: 1, date: o.date, title: o.title, text: o.text, sentAt: 1 }, today, 0);
     if (!checked.ok) out.push(`Entry ${i + 1}: ${checked.reason}`);
   });
   return out;
@@ -83,7 +89,7 @@ export function entryProblems(entries: unknown, today: ISODate = todayISO()): st
 
 /** What makes two entries the same entry (hex SHA-256 of its day, title and words). */
 export async function entryHash(e: EntryToSend): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([e.date, e.title, e.text])));
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(e.cardId === undefined ? [e.date, e.title, e.text] : [e.date, e.cardId, e.answer])));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -121,7 +127,9 @@ export async function sendEntries(
     }
     const id = known?.id ?? newDropId();
     if (!known) opts.ledger?.sending({ id, hash, entry: e });
-    const payload: DropPayload = { v: 1, date: e.date as ISODate, title: e.title, text: e.text, sentAt: now() };
+    const payload: DropPayload | CardDropPayload = e.cardId !== undefined
+      ? { v: 2, date: e.date as ISODate, cardId: e.cardId, answer: e.answer!, sentAt: now() }
+      : { v: 1, date: e.date as ISODate, title: e.title, text: e.text, sentAt: now() };
     const drop = await sealDrop(key.pub, id, payload);
     if (drop.kid !== key.kid) throw new InboxError("The server's key id doesn't match its key.", "kid_mismatch");
     let answer: { status: number; json: Record<string, unknown> };

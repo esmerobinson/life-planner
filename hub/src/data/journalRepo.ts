@@ -27,7 +27,7 @@ import {
 import { JOURNAL_KEY_META } from "../journal/keyStore";
 import { formerDeviceIds, ownDevices } from "./deviceIds";
 import {
-  legacyCardId, MAX_PARTS, mergeStars, readStoredSet, storedCards, storedTracks, tableUpTo, type CardSet, type ExerciseCard, type ExerciseMark, type StarMark,
+  legacyCardId, MAX_PARTS, mergeStars, partFilled, readStoredSet, storedCards, storedTracks, tableUpTo, type CardSet, type ExerciseCard, type ExerciseMark, type StarMark,
 } from "../journal/exercise";
 import type { FileRow, ISODate, JournalKind, JournalRow } from "../domain/types";
 import { cleanTitle, freeformReady, isFreeformId, newFreeformId } from "../journal/freeform";
@@ -1565,6 +1565,46 @@ export async function fileInboxEntry(
     const mark = await freeformMarked(jk, date, deviceId, id, true, todayId);
     const response = await seal(jk, "exercise-entry", date, rowId.slice(`${ENTRY_PREFIX}${date}:`.length), responseEntry(ref, text, at, at));
     return write(jk, [response, ...(mark ? [mark] : [])], { absent: [rowId] });
+  });
+}
+
+/**
+ * The response row a workbook card from a drop is filed in: the drop's own row (never one of her
+ * devices' rows, nor another drop's), the same on every device.
+ */
+export function inboxCardRowId(jk: JournalKey, date: ISODate, card: ExerciseCardRef, dropId: string): Promise<string> {
+  return entryRowId(jk, date, card, `${INBOX_ROW_SUFFIX}-c${dropId}`);
+}
+
+/** Whether `value` answers exactly this card's parts, each filled in (what Submit asks for). */
+export function answersCard(card: ExerciseCard, value: ResponseValue): boolean {
+  if (typeof value === "string") return card.parts.length === 0 && responseComplete(value);
+  return value.length === card.parts.length && card.parts.every((p, i) => {
+    const a = value[i]!;
+    return a.kind === p.kind && a.prompt === p.prompt && partFilled(p, a.answer) &&
+      (p.kind !== "checklist" || (a.answer as string[][]).every((r, k) => r[0] === p.items![k]));
+  });
+}
+
+/**
+ * Files one workbook card from the inbox as her submitted answer on `date`, with the card's done
+ * mark on this device's row for that day, in ONE transaction and only while its row isn't here
+ * yet (as fileInboxEntry). A card already shown that day keeps its place: this one is a further
+ * card done. Nothing she wrote for the card is touched. False when it was already here.
+ */
+export async function fileInboxCard(
+  jk: JournalKey, date: ISODate, deviceId: string, card: ExerciseCard, dropId: string, value: ResponseValue, at: number, todayId?: string,
+): Promise<boolean> {
+  if (!answersCard(card, value)) throw new Error("The answers don't match the card.");
+  deviceId = await writerId(deviceId);
+  const ref = cardRef(card);
+  const rowId = await inboxCardRowId(jk, date, ref, dropId);
+  return oneAtATime(async () => {
+    if (await db.journal.get(rowId)) return false;
+    const prev = await ownMarks(jk, date, deviceId);
+    const mark = await seal(jk, "exercise", date, deviceId, marked(prev, prev?.id ?? todayId ?? card.id, card.id, true));
+    const response = await seal(jk, "exercise-entry", date, rowId.slice(`${ENTRY_PREFIX}${date}:`.length), responseEntry(ref, value, at, at));
+    return write(jk, [response, mark], { absent: [rowId] });
   });
 }
 
