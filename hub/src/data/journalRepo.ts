@@ -93,12 +93,12 @@ async function write(
 export const highlightRows = {
   open: (jk: JournalKey, row: JournalRow) => openRow(jk, row, "highlight"),
   seal: (jk: JournalKey, date: ISODate, suffix: string, entry: unknown) => seal(jk, "highlight", date, suffix, entry),
-  write: async (jk: JournalKey, rows: JournalRow[]) => {
+  write: async (jk: JournalKey, rows: JournalRow[], opts: { onlyIfAbsent?: boolean } = {}) => {
     // Only highlight rows, under highlight ids (review M1: never a row of another kind's id).
     if (rows.some((r) => r.kind !== "highlight" || !r.id.startsWith("highlight:") || !validJournal(r))) {
       throw new Error("Only highlight rows are written here.");
     }
-    return write(jk, rows);
+    return write(jk, rows, { onlyIfAbsent: opts.onlyIfAbsent });
   },
 } as const;
 

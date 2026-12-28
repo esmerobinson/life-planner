@@ -9,20 +9,21 @@
 //    reported invalid with a reason code: kept whole on the server, shown here and to Claude.
 // 4. File it as Freeform work (journalRepo fileInboxEntry: one row id on every device).
 //    A workbook card (drop.ts CardDropPayload) is filed as her answer to that card instead; it
-//    waits while this device has no card file it fits.
+//    waits while this device has no card file it fits. A highlight on a card likewise.
 // 5. Report a drop filed ONLY once its entry row is here and no longer waiting to sync, i.e. the
 //    server has her words (her top rule: never lose her words). Until then it stays waiting.
 
 import { db } from "../data/db";
-import { answersCard, cardRef, fileInboxCard, fileInboxEntry, inboxCardRowId, inboxEntryRowId, readExerciseCards, readExerciseProgress } from "../data/repo";
+import { answersCard, cardRef, fileInboxCard, fileInboxEntry, fileInboxHighlight, inboxCardRowId, inboxEntryRowId, inboxHighlightRowId, readExerciseCards, readExerciseProgress } from "../data/repo";
 import { todayISO } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import type { JournalKey } from "../journal/crypto";
 import { planExercise } from "../journal/exercise";
+import { cardFieldTexts, highlightCard, locateAnchor } from "../journal/highlights";
 import { loadJournalKey } from "../journal/keyStore";
 import { getDeviceId, getMeta } from "../sync/engine";
 import { openDrop, type SealedDrop } from "./crypto";
-import { checkCardDrop, checkDrop, claudeFreeformId, isCardDrop, utcDay, type DropProblem } from "./drop";
+import { checkCardDrop, checkDrop, checkHighlightDrop, claudeFreeformId, isCardDrop, isHighlightDrop, utcDay, type DropProblem } from "./drop";
 import { ensureInboxKey, type HeldInboxKey } from "./keys";
 
 /** Where this device remembers which keys the server already has (per server address). */
@@ -50,7 +51,7 @@ export type InboxOutcome =
       reported: number;
       /** Waiting for their inbox key to reach this device. */
       waitingForKey: number;
-      /** Workbook cards waiting for a card file they fit to reach this device (they stay "waiting" in Claude's status). */
+      /** Workbook cards (and highlights on them) waiting for a card file they fit to reach this device (they stay "waiting" in Claude's status). */
       waitingForCards: number;
       /** Filed here, waiting for sync before they are reported filed. */
       waitingForSync: number;
@@ -148,11 +149,37 @@ export async function runInbox(env: InboxEnv): Promise<InboxOutcome> {
       invalid.push({ id: drop.id, reason: "cannot_open", sentAt: drop.sentAt });
       continue;
     }
+    const refuse = (reason: DropProblem) => {
+      results.push({ id: drop.id, state: "invalid", reason });
+      invalid.push({ id: drop.id, reason, sentAt: drop.sentAt });
+    };
+    if (isHighlightDrop(opened)) {
+      const h = checkHighlightDrop(opened, utcDay(drop.sentAt));
+      if (!h.ok) {
+        refuse(h.reason);
+        continue;
+      }
+      const { date, cardId, anchor, note, sentAt } = h.entry;
+      const row = inboxHighlightRowId(date, drop.id);
+      if (!(await db.journal.get(row))) {
+        const cards = await readExerciseCards(jk);
+        const card = cards.state === "ok" ? cards.set.cards.find((x) => x.id === cardId) : undefined;
+        if (cards.state !== "ok" || !card || !locateAnchor(anchor, cardFieldTexts(card))) {
+          waitingForCards++; // as a card: this device's card file may be the older one
+          continue;
+        }
+        const book = cards.set.tracks.find((t) => t.id === card.track)?.title ?? "";
+        try {
+          if (await fileInboxHighlight(jk, date, drop.id, highlightCard(card, book), anchor, note, sentAt)) filed++;
+        } catch {
+          continue; // as below: it waits for the next run
+        }
+      }
+      if (await filedForGood(row)) results.push({ id: drop.id, state: "filed" });
+      else waitingForSync++;
+      continue;
+    }
     if (isCardDrop(opened)) {
-      const refuse = (reason: DropProblem) => {
-        results.push({ id: drop.id, state: "invalid", reason });
-        invalid.push({ id: drop.id, reason, sentAt: drop.sentAt });
-      };
       const c = checkCardDrop(opened, utcDay(drop.sentAt));
       if (!c.ok) {
         refuse(c.reason);

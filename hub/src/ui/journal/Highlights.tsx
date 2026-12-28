@@ -10,13 +10,13 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
-  createHighlight, listHighlights, openNoteSession, removeHighlight, saveHighlightNote, type Highlight, type HighlightCard, type NoteSession,
+  createHighlight, listHighlights, openNoteSession, removeHighlight, saveHighlightNote, type Highlight, type NoteSession,
 } from "../../data/repo";
 import type { ISODate } from "../../domain/types";
 import type { JournalKey } from "../../journal/crypto";
 import type { ExerciseCard } from "../../journal/exercise";
 import {
-  cardFieldTexts, describeAnchor, markRuns, MAX_HIGHLIGHT_NOTE, resolveCard, type HighlightField, type Located,
+  cardFieldTexts, describeAnchor, highlightCard, markRuns, MAX_HIGHLIGHT_NOTE, resolveCard, type HighlightField, type Located,
 } from "../../journal/highlights";
 import { AUTOSAVE_MS, useHiddenFlush } from "../useDraft";
 import { JournalSheet } from "./JournalSheet";
@@ -50,11 +50,6 @@ const NOTE_GLYPH = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 3.5h11v7.5H7l-3 2.5V11H2.5z" /><path d="M5 6h6M5 8.5h4" /></svg>
 );
 const SAVE_PROBLEM = "That didn't save. Try again.";
-
-/** The card a highlight keeps (so it reads back even after the card set changes). */
-export const highlightCard = (c: ExerciseCard, book: string): HighlightCard => ({
-  id: c.id, track: c.track, book, day: c.day, chapter: c.chapter, chapterTitle: c.chapterTitle, theme: c.theme,
-});
 
 /** One highlight where it is on its card now; `noted`: it has a note (its own, or another device's). */
 type Placed = Located & { key: string; exact: string; noted: boolean };

@@ -5,14 +5,14 @@ import { db } from "../../data/db";
 import { createHighlight, importExerciseCards, listHighlights, openNoteSession, saveHighlightNote } from "../../data/repo";
 import type { JournalKey } from "../../journal/crypto";
 import { parseCardFile } from "../../journal/exercise";
-import { cardFieldTexts, describeAnchor, type HighlightField } from "../../journal/highlights";
+import { cardFieldTexts, describeAnchor, highlightCard, type HighlightField } from "../../journal/highlights";
 import { getDeviceId } from "../../sync/engine";
 import { FAKE_CARD_TEXT_V2 } from "../../test/exerciseCards";
 import { confirmedDevice, keyFor } from "../../test/journalKey";
 import { findReadBackTile, openReadBackPart } from "../../test/readBack";
 import { currentUrl, renderApp } from "../../test/renderApp";
 import {
-  highlightCard, HIGHLIGHT_ACTION, HIGHLIGHTS_HERE, NOTE_LABEL, OPEN_HIGHLIGHT, OTHER_NOTE, REMOVE_HIGHLIGHT, REMOVE_NO, REMOVE_QUESTION, REMOVE_YES,
+  HIGHLIGHT_ACTION, HIGHLIGHTS_HERE, NOTE_LABEL, OPEN_HIGHLIGHT, OTHER_NOTE, REMOVE_HIGHLIGHT, REMOVE_NO, REMOVE_QUESTION, REMOVE_YES,
 } from "./Highlights";
 import { CARDS_CANT_OPEN, NOT_FOUND, NOTE_OR_REMOVE } from "./HighlightsReadBack";
 import { FAKE_CARD_FILE_V2 } from "../../test/exerciseCards";

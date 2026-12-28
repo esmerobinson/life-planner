@@ -80,3 +80,12 @@ BPD / DBT bars move on. A second payload, sealed and sent exactly as above (no W
   Freeform work. So send only once every device in use runs this build; running `send` again with
   the same file sends a refused card as a new drop.
 - They carry no "Added by Claude": the words are her own answers, only carried across.
+
+## Highlights (28 Dec 2026)
+Esme: highlight the book's words on the catch-up page, with a note, as in the app. A third payload:
+`{v:3, date, cardId, anchor, note, sentAt}`, one per highlight (`anchor`: journal/highlights.ts).
+- **Checks**: the day; the anchor's shape and the note's length (`bad_highlight`). Words not found on
+  this device's card (locateAnchor, never a guess) make the drop WAIT, as a card does.
+- **Filing**: row `highlight:<date>:<drop id 0-16>_claude-inbox_<drop id 16-24>`, the same on every
+  device, written only if absent. From then on an ordinary highlight: hers to change or remove.
+- Older builds refuse v 3 whole (`bad_shape`), and `send` again makes a new drop, as for cards.

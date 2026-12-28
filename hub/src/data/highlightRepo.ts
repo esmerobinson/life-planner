@@ -157,6 +157,23 @@ export async function createHighlight(
   return hid;
 }
 
+/** The row a highlight from a Claude inbox drop is filed in: made from the drop's id, so the same on every device. */
+export function inboxHighlightRowId(date: ISODate, dropId: string): string {
+  return rowIdFor(journalId("highlight", date, dropId.slice(0, 16)), "claude-inbox", dropId.slice(16, 24));
+}
+
+/**
+ * Files a highlight she made on the catch-up page (28 Dec 2026) under `date`, with its note, only
+ * while its row isn't here yet. A highlight like any other from then on. False when already here.
+ */
+export async function fileInboxHighlight(
+  jk: JournalKey, date: ISODate, dropId: string, card: HighlightCard, anchor: TextAnchor, note: string, at: number,
+): Promise<boolean> {
+  const id = inboxHighlightRowId(date, dropId);
+  const entry = checked({ v: 1, card, anchor, note, createdAt: at, at, vid: dropId.slice(16, 24), seen: [] });
+  return highlightRows.write(jk, [await highlightRows.seal(jk, date, id.slice(`highlight:${date}:`.length), entry)], { onlyIfAbsent: true });
+}
+
 /**
  * A note box while it is open (review I3): per highlight id, the versions its next save is
  * written over. Every save is a NEW version row (like notes): the first over the versions she

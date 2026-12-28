@@ -54,4 +54,5 @@ const INBOX_REASONS: Record<string, string> = {
   no_text: "it has no words",
   text_too_long: `it is longer than ${MAX_FREEFORM_TEXT.toLocaleString("en-GB")} characters`,
   bad_answers: "its answers don't fit the workbook card",
+  bad_highlight: "its highlight isn't in the right form",
 };

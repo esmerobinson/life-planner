@@ -281,7 +281,8 @@ const count = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 const smallInt = (v: unknown) => v === null || (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1000);
 
-function validAnchor(a: unknown): a is TextAnchor {
+/** An anchor of the shape a highlight keeps. */
+export function validAnchor(a: unknown): a is TextAnchor {
   return (
     isObj(a) && HIGHLIGHT_FIELDS.includes(a.field as HighlightField) &&
     str(a.exact, MAX_MORE) && a.exact !== "" && str(a.prefix, CONTEXT_CHARS * 2) && str(a.suffix, CONTEXT_CHARS * 2) &&
@@ -295,6 +296,11 @@ function validCard(c: unknown): c is HighlightCard {
     smallInt(c.day) && smallInt(c.chapter) && str(c.chapterTitle, MAX_CARD_FIELD) && str(c.theme, MAX_CARD_FIELD)
   );
 }
+
+/** The card a highlight keeps (so it reads back even after the card set changes); `book`: its track's title. */
+export const highlightCard = (c: Pick<ExerciseCard, "id" | "track" | "day" | "chapter" | "chapterTitle" | "theme">, book: string): HighlightCard => ({
+  id: c.id, track: c.track, book, day: c.day, chapter: c.chapter, chapterTitle: c.chapterTitle, theme: c.theme,
+});
 
 /** A highlight version, once opened, has this shape (else it counts as "can't open"). */
 export function isHighlightEntry(v: unknown): v is HighlightEntry {

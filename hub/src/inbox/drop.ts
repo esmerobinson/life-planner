@@ -5,6 +5,7 @@ import { addDays, isValidISODate } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import { validPartAnswers, type PartAnswer } from "../journal/entries";
 import { MAX_CARD_ID } from "../journal/exercise";
+import { MAX_HIGHLIGHT_NOTE, validAnchor, type TextAnchor } from "../journal/highlights";
 import { cleanTitle, FREEFORM_PREFIX, MAX_FREEFORM_TEXT, MAX_FREEFORM_TITLE } from "../journal/freeform";
 
 /** A drop's date may be at most this many days before today. */
@@ -35,6 +36,19 @@ export interface CardDropPayload {
 }
 
 /**
+ * Words she highlighted in a workbook card's own text on the catch-up page (28 Dec 2026), with her
+ * note ("" for none), filed as a highlight made on `date`. Version 3: older builds refuse it whole.
+ */
+export interface HighlightDropPayload {
+  v: 3;
+  date: ISODate;
+  cardId: string;
+  anchor: TextAnchor;
+  note: string;
+  sentAt: number;
+}
+
+/**
  * Why a drop could not be filed (kept on the server, shown to Esme and in Claude's `status`).
  * Codes only: never any of the words.
  */
@@ -49,11 +63,15 @@ export type DropProblem =
   | "no_text"
   | "text_too_long"
   /** A workbook card's answers aren't answers at all (ones that don't fit her card file wait instead). */
-  | "bad_answers";
+  | "bad_answers"
+  /** A highlight's words or note aren't the right shape (words not in this device's card wait instead). */
+  | "bad_highlight";
 
 export type Checked = { ok: true; entry: DropPayload } | { ok: false; reason: DropProblem };
 
 export type CheckedCard = { ok: true; entry: CardDropPayload } | { ok: false; reason: DropProblem };
+
+export type CheckedHighlight = { ok: true; entry: HighlightDropPayload } | { ok: false; reason: DropProblem };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -112,6 +130,23 @@ export function checkCardDrop(value: unknown, refDay: ISODate, leeway = INBOX_DA
     return { ok: false, reason: "bad_answers" };
   }
   return { ok: true, entry: { v: 2, date: value.date as ISODate, cardId: value.cardId, answer, sentAt: value.sentAt } };
+}
+
+/** Whether an opened drop is a highlight. */
+export const isHighlightDrop = (value: unknown): boolean => isObj(value) && value.v === 3;
+
+/** Checks an opened highlight drop, as checkDrop; whether its words are on the card comes later (filer.ts). */
+export function checkHighlightDrop(value: unknown, refDay: ISODate, leeway = INBOX_DATE_LEEWAY): CheckedHighlight {
+  if (!isObj(value) || value.v !== 3 || typeof value.date !== "string" || typeof value.cardId !== "string" || value.cardId.trim() === "" ||
+    value.cardId.length > MAX_CARD_ID || typeof value.sentAt !== "number" || !Number.isSafeInteger(value.sentAt) || value.sentAt <= 0) {
+    return { ok: false, reason: "bad_shape" };
+  }
+  const reason = dayProblem(value.date, refDay, leeway);
+  if (reason) return { ok: false, reason };
+  const { anchor: a, note } = value;
+  if (!validAnchor(a) || typeof note !== "string" || note.length > MAX_HIGHLIGHT_NOTE) return { ok: false, reason: "bad_highlight" };
+  const anchor: TextAnchor = { field: a.field, exact: a.exact, prefix: a.prefix, suffix: a.suffix, start: a.start, end: a.end };
+  return { ok: true, entry: { v: 3, date: value.date as ISODate, cardId: value.cardId, anchor, note, sentAt: value.sentAt } };
 }
 
 /** The marker between a Claude entry's time and its drop id (never in an id the app makes). */

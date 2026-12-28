@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { checkCardFile } from "../src/journal/exercise";
+import { cardFieldTexts, describeAnchor } from "../src/journal/highlights";
 import { FakeInboxServer } from "../src/inbox/fakeInboxServer";
 import { sendEntries } from "../src/inbox/sender";
 import { FAKE_CARD_FILE_TRACKS } from "../src/test/exerciseCards";
@@ -114,7 +116,7 @@ for (const width of [1280, 390]) {
       expect(inbox.calls.filter((c) => c.path === "/v1/inbox/pending").every((c) => c.token !== INBOX_TOKEN)).toBe(true);
     });
 
-    test("a workbook card Claude files on a missed day moves its workbook on, and stays after a reload", async ({ page }) => {
+    test("a workbook card Claude files on a missed day moves its workbook on, a highlight and its note come too, and both stay after a reload", async ({ page }) => {
       const { inbox } = await servers(page);
       await unlocked(page);
       await page.goto("/journal");
@@ -125,16 +127,20 @@ for (const width of [1280, 390]) {
       await expect.poll(async () => (await syncNow(page), inbox.keys.length), { timeout: 30_000 }).toBe(1);
 
       const { today, yesterdayIso, yesterday } = await days(page);
+      const learn = cardFieldTexts(checkCardFile(FAKE_CARD_FILE_TRACKS)!.cards.find((c) => c.id === "first-001")!).learn;
+      const anchor = describeAnchor("learn", learn, 0, learn.indexOf(" ", 8))!;
       const { sent } = await sendEntries(
         { serverUrl: ADDRESS, token: INBOX_TOKEN },
-        [{ date: yesterdayIso, title: "Pretend first two", text: "", cardId: "first-002", answer: "Pretend catch-up words" }],
+        [{ date: yesterdayIso, title: "Pretend first two", text: "", cardId: "first-002", answer: "Pretend catch-up words" },
+          { date: yesterdayIso, title: "Pretend first one", text: "", cardId: "first-001", highlight: { anchor, note: "Pretend catch-up note" } }],
         inbox.fetch,
         { today: today as never },
       );
-      await expect.poll(async () => (await syncNow(page), inbox.drops.get(sent[0]!.id)!.state), { timeout: 30_000 }).toBe("filed");
+      await expect.poll(async () => (await syncNow(page), sent.map((d) => inbox.drops.get(d.id)!.state).join()), { timeout: 30_000 }).toBe("filed,filed");
 
       const check = async () => {
         await expect(card.getByText("Pretend first one", { exact: true })).toBeVisible(); // today's card stays today's
+        await expect(card.locator("mark.hl-mark").first()).toHaveText(anchor.exact); // her highlight, on the words
         await expect(s.getByRole("button", { name: /Pretend first workbook · 1 card done · 2 to go/ })).toBeVisible(); // the book's bar moved on
         await s.getByText("Past exercises", { exact: true }).click();
         const item = s.locator("details", { has: page.locator("summary", { hasText: "Pretend first two" }) }).last();
@@ -146,6 +152,8 @@ for (const width of [1280, 390]) {
       await shoot(page, `claude-inbox-card-${width}`);
       await page.reload();
       await check();
+      await card.locator("mark.hl-mark").first().click();
+      await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue("Pretend catch-up note");
     });
   });
 }
