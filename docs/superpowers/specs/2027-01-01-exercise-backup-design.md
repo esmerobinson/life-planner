@@ -29,6 +29,8 @@ homework, reviews, learned notes, highlights, morning pages, notes, goals, to-do
 - **Never from a device that is behind.** A save carries the sync cursor it was built at. In the same statement as the
   write, the server refuses it (`409 backup_behind`) if a private tick or exercise row newer than that exists, so a stale
   device or a save that arrives late can't bring private words back. Unsent ticks or exercises here also wait.
+- **From the moment a private tick reaches the server**, reading shows no answers or Freeform titles on any day, until a
+  copy made with that tick is saved (she may close the app in between).
 - **Starts off.** Turning it on shares past days too, so the box has a private tick for any day first.
 - **Off** (Sync page): deletes the copy and stops every device saving, until On.
 - The save replaces everything, so an edit, deletion or private tick leaves nothing old behind. (Cloudflare's own

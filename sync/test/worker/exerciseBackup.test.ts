@@ -39,6 +39,23 @@ describe("a device that is behind", () => {
     }
   });
 
+  it("from the moment a private tick is here, no answer shows on any day, until a copy made with it is saved", async () => {
+    const seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
+    const own = day({ date: "2026-12-29", exercises: [{ kind: "freeform", title: "Pretend own title", answers: [{ question: "", answer: "Pretend own words" }] }] });
+    await save(snap([day(), own]), T0, seen);
+    const tick = (id: string) => change(id, T0, { id, kind: "share", date: "2026-12-30", fp: "0".repeat(16), iv: "A".repeat(16), ct: "pretend", updatedAt: T0 }, "journal");
+    await syncOk(DEVICE_A, seen, [tick("share:2026-12-30:checkin")]); // the check-in's tick: nothing to do with it
+    expect(await (await read()).text()).toContain("Pretend own words");
+    const now = (await syncOk(DEVICE_A, seen, [tick("share:2026-12-30:exercise")])).cursor;
+    for (const q of ["", "?format=text"]) {
+      const text = await (await read(q)).text();
+      expect(text).not.toMatch(/Pretend (answer|question|own)/);
+      expect(text).toContain("Pretend card");
+    }
+    await save(snap([day({ words: "private", exercises: [{ kind: "workbook", title: "Pretend card", answers: [] }] }), own]), T0, now);
+    expect(await (await read()).text()).toContain("Pretend own words");
+  });
+
   it("anything else it hasn't pulled doesn't matter; a cursor from another database, or none, is refused", async () => {
     const seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
     await syncOk(DEVICE_A, seen, [change("t2", T0)]);

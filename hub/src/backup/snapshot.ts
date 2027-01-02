@@ -84,7 +84,9 @@ export async function buildBackup(jk: JournalKey, now: number, maxBytes = MAX_BA
   let size = bytes(out) + 1;
   for (const date of [...ids.keys()].sort().reverse()) {
     // Work filed or edited later than its day waits from when it was written, so she can still tick it private.
-    const written = entries.filter((e) => e.date === date).map((e) => wordsFrom(todayISO(new Date(e.at))));
+    // (A row's own stamp too: the Claude inbox files an entry later than the time inside it.)
+    const stamps = (await db.journal.where("date").equals(date).toArray()).filter((r) => r.kind === "exercise-entry").map((r) => r.updatedAt ?? 0);
+    const written = [...stamps, ...entries.filter((e) => e.date === date).map((e) => e.at)].map((t) => wordsFrom(todayISO(new Date(t))));
     const words: BackupDay["words"] = (await isPrivate(date)) ? "private" : now < Math.max(wordsFrom(date), ...written) ? "waiting" : "shared";
     const exercises: BackupExercise[] = [];
     for (const id of [...ids.get(date)!].sort((a, b) => place(a) - place(b) || a.localeCompare(b))) {

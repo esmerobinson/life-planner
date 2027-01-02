@@ -80,9 +80,10 @@ export async function runBackup(env: BackupEnv): Promise<BackupOutcome> {
     const jk = await loadJournalKey(db);
     const cursor = await getMeta<number>(db, "cursor");
     if (!jk || typeof cursor !== "number") return null;
-    // A tick or exercise of hers still to be sent from here: after the sync that sends it.
+    // A tick or exercise of hers still to be sent from here: after the sync that sends it. (One the
+    // server refuses doesn't hold up the rest: this copy has it anyway.)
     const unsent = await db.pending.where("[table+id]").between(["journal", "exercise"], ["journal", "sharf"]).toArray();
-    if (unsent.some((p) => /^(share|exercise|exercise-entry):/.test(p.id))) return null;
+    if (unsent.some((p) => !p.stuck && /^(share|exercise|exercise-entry):/.test(p.id))) return null;
     return { backup: await buildBackup(jk, now), cursor };
   });
   if (!built) return { kind: "waiting" };

@@ -2,7 +2,7 @@
 // her finished Mental health exercises. Her devices (sync token) save, switch and check it; her
 // partner's reader key opens readExercises and nothing else. Never logs any of it.
 
-import { MAX_BACKUP_BYTES, readBackup, type ExerciseBackup } from "../shared/exerciseBackup";
+import { FREEFORM_NAME, MAX_BACKUP_BYTES, readBackup, type ExerciseBackup } from "../shared/exerciseBackup";
 import { sha256Hex } from "./auth";
 import { HttpError, json, readJsonBody, utf8Length } from "./http";
 
@@ -21,7 +21,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object
 // device nor a save that was slow to arrive can ever bring back words since made private, edited
 // or deleted, or a copy since switched off. (A journal row's kind is in clear in its id.)
 const SAVE_SQL = `
-UPDATE exercise_backup SET body = ?1, hash = ?2, days = ?3, saved_at = ?4
+UPDATE exercise_backup SET body = ?1, hash = ?2, days = ?3, saved_at = ?4, built_at = ?5
 WHERE id = 1 AND is_on = 1
   AND ?5 <= (SELECT value FROM meta WHERE key = 'seq')
   AND NOT EXISTS (
@@ -71,7 +71,7 @@ export async function switchBackup(db: D1Database, request: Request): Promise<Re
 const WORDS_NOTE = {
   shared: "",
   private: " (answers kept private)",
-  waiting: " (answers follow the next morning)",
+  waiting: " (answers not shown yet)",
 } as const;
 
 function asText(backup: ExerciseBackup, savedAt: number): string {
@@ -85,14 +85,35 @@ function asText(backup: ExerciseBackup, savedAt: number): string {
   return `${out.join("\n\n")}\n`;
 }
 
+/**
+ * The copy with no answers and no Freeform titles on any day: what shows from the moment a private
+ * tick reaches the server until a device saves a copy made with it (she may close the app between
+ * the two). Every day, since a tracker card can carry an earlier day's words.
+ */
+const withoutWords = (b: ExerciseBackup): ExerciseBackup => ({
+  ...b,
+  days: b.days.map((d) => ({
+    ...d,
+    words: d.words === "shared" ? "waiting" : d.words,
+    exercises: d.exercises.map((e) => ({ kind: e.kind, title: e.kind === "freeform" ? FREEFORM_NAME : e.title, answers: [] })),
+  })),
+});
+
 /** GET /v1/exercises (reader key): the last copy, as JSON or `?format=text`. */
 export async function readExercises(db: D1Database, url: URL): Promise<Response> {
-  const row = await db.prepare("SELECT is_on, body, saved_at FROM exercise_backup WHERE id = 1").first<Pick<Row, "is_on" | "body" | "saved_at">>();
+  const row = await db
+    .prepare(
+      `SELECT is_on, body, saved_at,
+         EXISTS (SELECT 1 FROM rows WHERE seq > built_at AND tbl = 'journal' AND id LIKE 'share:%:exercise') AS newer_tick
+       FROM exercise_backup WHERE id = 1`,
+    )
+    .first<Pick<Row, "is_on" | "body" | "saved_at"> & { newer_tick: number }>();
   if (!row || row.is_on !== 1) throw new HttpError(404, "backup_off");
   if (row.body === null || row.saved_at === null) throw new HttpError(404, "no_backup_yet");
   // Checked once more on the way out: only this format ever leaves.
-  const backup = readBackup(JSON.parse(row.body));
-  if (!backup) throw new HttpError(500, "internal");
+  const stored = readBackup(JSON.parse(row.body));
+  if (!stored) throw new HttpError(500, "internal");
+  const backup = row.newer_tick ? withoutWords(stored) : stored;
   if (url.searchParams.get("format") === "text") {
     return new Response(asText(backup, row.saved_at), { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }

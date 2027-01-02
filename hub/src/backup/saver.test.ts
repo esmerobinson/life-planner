@@ -68,6 +68,18 @@ it("saves; unchanged, not again until an hour has passed; a change saves at once
   expect(s.body).not.toContain("Pretend exercise answer");
 });
 
+it("an exercise the server refuses doesn't hold up a private tick", async () => {
+  const s = server();
+  const { jk } = await journalDay(DAY, { exercise: true });
+  await sent();
+  await run(s);
+  await saveSharePrivate(jk, DAY, "exercise", true);
+  await sent();
+  await db.pending.put({ table: "journal", id: `exercise-entry:${DAY}:pretend`, stuck: true } as never);
+  expect(await run(s)).toEqual({ kind: "ok", saved: true });
+  expect(s.body).not.toContain("Pretend exercise answer");
+});
+
 it("another device's older copy is put right, though nothing changed here", async () => {
   const s = server();
   await journalDay(DAY, { exercise: true });

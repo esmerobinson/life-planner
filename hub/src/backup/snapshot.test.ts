@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { db } from "../data/db";
 import {
-  addFreeform, addMorningPhoto, cardRef, deleteFreeform, finishMorningPage, importExerciseCards, logExerciseEntry, newTriggerId, readExerciseCards, saveExerciseDraft, saveLearned, saveMonthReflection,
+  addFreeform, addMorningPhoto, cardRef, deleteFreeform, fileInboxEntry, finishMorningPage, importExerciseCards, logExerciseEntry, newTriggerId, readExerciseCards, saveExerciseDraft, saveLearned, saveMonthReflection,
   saveMorningDraft, saveNote, saveSharePrivate, saveTherapySession, saveTrigger, saveWeeklyReview, saveWeekReview, shareId, submitExerciseEntry,
 } from "../data/repo";
 import { journalId } from "../data/validate";
@@ -10,6 +10,7 @@ import { EMPTY_WEEK_REVIEW } from "../journal/routine";
 import { newItem } from "../journal/therapy";
 import { newTrigger } from "../journal/triggers";
 import { EMPTY_WEEKLY_REVIEW } from "../journal/weeklyReview";
+import { claudeFreeformId } from "../inbox/drop";
 import { parseCardFile } from "../journal/exercise";
 import { FAKE_CARD_FILE_KINDS } from "../test/exerciseCards";
 import { keyFor } from "../test/journalKey";
@@ -169,6 +170,16 @@ it("work filed late for an earlier day waits from when it was written, so she ca
   expect(JSON.stringify(await buildBackup(jk, LATER))).toContain("Zorrel late words");
 });
 
+it("an entry the Claude inbox files long after it was written still waits until the next morning", async () => {
+  const { jk } = await journalDay("2026-11-20", { checkin: true });
+  const made = at("2026-11-23T10:00:00");
+  await fileInboxEntry(jk, "2026-11-22", DEVICE, claudeFreeformId("0".repeat(32), made), "Zorrel filed", "Zorrel filed words", made);
+  const soon = await buildBackup(jk, at(`${DAY}T12:05:00`));
+  expect(soon.days.map((d) => [d.date, d.words])).toEqual([["2026-11-22", "waiting"]]);
+  expect(JSON.stringify(soon)).not.toContain("Zorrel");
+  expect(JSON.stringify(await buildBackup(jk, LATER))).toContain("Zorrel filed words");
+});
+
 it("a tracker card finished on an open day never brings out the day of it she logged and ticked private", async () => {
   const { jk } = await journalDay("2026-11-20", { checkin: true });
   await importExerciseCards(jk, parseCardFile(JSON.stringify(FAKE_CARD_FILE_KINDS))!, "2026-11-20");
@@ -197,7 +208,9 @@ it("the reader imports only the exercise readers, and the format is the server's
   const from = (m: string) => new RegExp(`import \\{([^}]*)\\} from "${m}"`).exec(src)?.[1]!.split(",").map((s) => s.trim()).filter(Boolean);
   expect(from("../data/journalRepo")).toEqual(["listExerciseEntries", "readExerciseCards", "readExerciseProgress", "readSharePrivate", "shareId", "unreadableExerciseDates"]);
   expect(from("../together/journalNotes")).toEqual(["cardQAs", "isNA"]);
-  expect(src).not.toMatch(/db\.(journal|items|goals|prefs|files|meetings|content)\b/);
+  expect(src).not.toMatch(/db\.(items|goals|prefs|files|meetings|content)\b/);
+  // One look at journal rows themselves, for when they were written only (still sealed).
+  expect(src.match(/db\.journal\b.*/g)).toEqual(['db.journal.where("date").equals(date).toArray()).filter((r) => r.kind === "exercise-entry").map((r) => r.updatedAt ?? 0);']);
   const copy = readFileSync("src/backup/format.ts", "utf8");
   expect(copy.slice(copy.indexOf("\n") + 1)).toBe(readFileSync("../sync/shared/exerciseBackup.ts", "utf8"));
 });
