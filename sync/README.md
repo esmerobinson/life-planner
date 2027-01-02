@@ -31,6 +31,11 @@ decisions, the security-review fixes and what has not been verified.
   only asks when its own copy is older than 15 minutes or on "Refresh". After deploy, two authenticated calls a minute
   apart with different `fetchedAt` confirm the cache is inert (acceptable for one user).
 
+- **Exercise backup** (`src/exerciseBackup.ts`, spec `docs/superpowers/specs/2027-01-01-exercise-backup-design.md`):
+  the last copy of her finished Mental health exercises, and nothing else. `POST /v1/exercise-backup`,
+  `GET /v1/exercise-backup/state` and `POST /v1/exercise-backup/switch` take the Bearer sync token;
+  `GET /v1/exercises` (`?format=text`) takes the separate reader key (`EXERCISE_READER_HASH`), which opens nothing else.
+
 Errors are always `{"error":"<code>"}`. Every response carries `Cache-Control: no-store`.
 
 Client limits:

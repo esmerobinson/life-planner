@@ -16,6 +16,10 @@ const TEST_TOKEN_HASH = createHash("sha256").update(TEST_TOKEN).digest("hex");
 const TEST_INBOX_TOKEN = "1nb0x".padEnd(64, "7");
 const TEST_INBOX_TOKEN_HASH = createHash("sha256").update(TEST_INBOX_TOKEN).digest("hex");
 
+// The exercise backup's (fake) reader key.
+const TEST_READER_KEY = "pretend-reader-key".padEnd(64, "9");
+const TEST_READER_HASH = createHash("sha256").update(TEST_READER_KEY).digest("hex");
+
 export default defineConfig({
   test: {
     projects: [
@@ -31,6 +35,8 @@ export default defineConfig({
                 TEST_TOKEN,
                 INBOX_TOKEN_HASH: TEST_INBOX_TOKEN_HASH,
                 TEST_INBOX_TOKEN,
+                EXERCISE_READER_HASH: TEST_READER_HASH,
+                TEST_READER_KEY,
                 TEST_MIGRATIONS: await readD1Migrations(`${here}migrations`),
               },
             },

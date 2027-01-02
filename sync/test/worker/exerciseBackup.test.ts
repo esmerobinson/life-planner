@@ -1,0 +1,110 @@
+import { env } from "cloudflare:workers";
+import { describe, expect, it } from "vitest";
+import { MAX_BACKUP_BYTES } from "../../shared/exerciseBackup";
+import { sha256Hex } from "../../src/auth";
+import { call, errorOf, T0 } from "./helpers";
+
+// The exercise backup (src/exerciseBackup.ts): the reader key opens one path; only the named
+// format is ever stored; off deletes it. Made-up words only.
+
+const reader = () => env.TEST_READER_KEY;
+const day = (over: Record<string, unknown> = {}) => ({
+  date: "2026-12-30", words: "shared",
+  exercises: [{ kind: "workbook", title: "Pretend card", answers: [{ question: "Pretend question?", answer: "Pretend answer" }] }], ...over,
+});
+const snap = (days: unknown[] = [day()], over: Record<string, unknown> = {}) => ({ v: 1, olderLeftOut: false, days, ...over });
+const save = (body: unknown, now = T0) => call("/v1/exercise-backup", { method: "POST", body, now });
+const read = (query = "", opts = {}) => call(`/v1/exercises${query}`, { token: reader(), ...opts });
+const turn = (on: unknown) => call("/v1/exercise-backup/switch", { method: "POST", body: { on } });
+
+describe("keys", () => {
+  it("the reader key opens GET /v1/exercises and no other path", async () => {
+    await save(snap());
+    expect((await read()).status).toBe(200);
+    const others: [string, string, unknown?][] = [
+      ["/v1/export", "GET"], ["/v1/sync", "POST", { deviceId: "device-aaaa", cursor: 0, changes: [] }], ["/v1/pinterest-board?board=a/b", "GET"],
+      ["/v1/inbox/key", "GET"], ["/v1/inbox/status", "GET"], ["/v1/inbox/drop", "POST", {}], ["/v1/inbox/keys", "POST", {}],
+      ["/v1/inbox/pending", "GET"], ["/v1/inbox/report", "POST", {}],
+      ["/v1/exercise-backup", "POST", snap()], ["/v1/exercise-backup/state", "GET"], ["/v1/exercise-backup/switch", "POST", { on: false }],
+    ];
+    for (const [i, [path, method, body]] of others.entries()) {
+      expect([path, (await call(path, { method, body, token: reader(), ip: `198.51.100.${i + 1}` })).status]).toEqual([path, 401]);
+    }
+    expect((await read()).status).toBe(200); // the refused switch changed nothing
+  });
+
+  it("no key, a wrong key, the sync token and the inbox token don't open it; it can't be written to", async () => {
+    await save(snap());
+    for (const [i, token] of [null, "f".repeat(64), env.TEST_TOKEN, env.TEST_INBOX_TOKEN].entries()) {
+      expect((await call("/v1/exercises", { token, ip: `198.51.100.${i + 1}` })).status).toBe(401);
+    }
+    expect((await read("", { method: "POST", body: {} })).status).toBe(405);
+  });
+
+  it("wrong reader keys never lock the same address out of sync; unset: 503", async () => {
+    const ip = "203.0.113.77";
+    for (let i = 0; i < 8; i++) await call("/v1/exercises", { token: "f".repeat(64), ip });
+    expect((await read("", { ip })).status).toBe(429);
+    expect((await call("/v1/export", { ip })).status).toBe(200);
+    const off = await read("", { envOverride: { EXERCISE_READER_HASH: undefined } });
+    expect([off.status, await errorOf(off)]).toEqual([503, "reader_not_configured"]);
+  });
+});
+
+describe("what it holds", () => {
+  it("the last save, whole, with when; a later one replaces it, leaving nothing of the old", async () => {
+    const before = await read();
+    expect([before.status, await errorOf(before)]).toEqual([404, "no_backup_yet"]);
+    const saved = (await (await save(snap())).json()) as { hash: string };
+    expect(saved.hash).toBe(await sha256Hex(JSON.stringify(snap())));
+    expect(await (await read("", { now: T0 + 9e9 })).json()).toEqual({ savedAt: new Date(T0).toISOString(), olderLeftOut: false, days: [day()] });
+    expect(await (await call("/v1/exercise-backup/state")).json()).toEqual({ on: true, hash: saved.hash, savedAt: T0, days: 1 });
+    await save(snap([day({ words: "private", exercises: [{ kind: "workbook", title: "Pretend card", answers: [] }] })]), T0 + 1);
+    expect(JSON.stringify(await env.DB.prepare("SELECT * FROM exercise_backup").all())).not.toContain("Pretend answer");
+  });
+
+  it("as plain text", async () => {
+    await save(snap([day(), day({ date: "2026-12-29", words: "private", exercises: [{ kind: "freeform", title: "Freeform work", answers: [] }] })]));
+    const text = await (await read("?format=text")).text();
+    expect(text).toContain("== 2026-12-30 ==\n\nPretend card\n\nPretend question?\nPretend answer");
+    expect(text).toContain("== 2026-12-29 (answers kept private) ==\n\nFreeform work");
+  });
+
+  it("anything but the named format refuses the whole save, and the last copy stays", async () => {
+    await save(snap());
+    const ex = { kind: "workbook", title: "Pretend card", answers: [] };
+    const bad: unknown[] = [
+      null, [], {}, snap([day()], { v: 2 }), snap([day()], { checkins: [] }), snap([day({ checkin: "x" })]), snap([day({ exercises: [] })]),
+      ...["trigger", "therapy", "checkin", "review", "learned", "highlight", "morning", "__proto__", ""].map((kind) => snap([day(), day({ date: "2026-12-29", exercises: [{ ...ex, kind }] })])),
+      snap([day({ exercises: [{ ...ex, notes: "x" }] })]),
+      snap([day({ exercises: [{ ...ex, answers: [{ question: "q", answer: "a", mood: 1 }] }] })]),
+      snap([day({ words: "private" })]), snap([day({ words: "waiting" })]),
+      snap([day({ words: "private", exercises: [{ kind: "freeform", title: "Pretend own title", answers: [] }] })]),
+      snap([day({ words: "maybe" })]), snap([day({ date: "2026-02-30" })]), snap([day(), day()]),
+    ];
+    for (const b of bad) {
+      const r = await save(b, T0 + 5);
+      expect([JSON.stringify(b), r.status, await errorOf(r)]).toEqual([JSON.stringify(b), 400, "bad_backup"]);
+    }
+    expect(((await (await read()).json()) as { savedAt: string }).savedAt).toBe(new Date(T0).toISOString());
+  });
+
+  it("too large is refused", async () => {
+    expect((await save(snap([day({ exercises: [{ kind: "freeform", title: "t", answers: [{ question: "", answer: "x".repeat(MAX_BACKUP_BYTES) }] }] })]))).status).toBe(413);
+  });
+});
+
+describe("the switch", () => {
+  it("off deletes the copy and refuses saves; on starts again empty", async () => {
+    await save(snap());
+    expect(await (await turn(false)).json()).toEqual({ on: false, hash: null, savedAt: null, days: 0 });
+    expect(JSON.stringify(await env.DB.prepare("SELECT * FROM exercise_backup").all())).not.toContain("Pretend");
+    const r = await save(snap());
+    expect([r.status, await errorOf(r)]).toEqual([409, "backup_off"]);
+    expect(await errorOf(await read())).toBe("backup_off");
+    await turn(true);
+    expect(await errorOf(await read())).toBe("no_backup_yet");
+    expect((await save(snap())).status).toBe(200);
+    expect((await turn("no")).status).toBe(400);
+  });
+});

@@ -14,4 +14,9 @@ export interface Env {
    * the inbox's Claude side answers 503 inbox_not_configured.
    */
   INBOX_TOKEN_HASH?: string;
+  /**
+   * Exercise backup (exerciseBackup.ts): hex(SHA-256(her partner's reader key)), set with `wrangler
+   * secret put EXERCISE_READER_HASH`. The key opens GET /v1/exercises only. Unset: that path is 503.
+   */
+  EXERCISE_READER_HASH?: string;
 }

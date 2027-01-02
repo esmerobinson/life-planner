@@ -43,7 +43,12 @@ export type ErrorCode =
   | "unknown_key"
   | "no_inbox_key"
   | "bad_key"
-  | "bad_report";
+  | "bad_report"
+  // Exercise backup (exerciseBackup.ts)
+  | "bad_backup"
+  | "backup_off"
+  | "no_backup_yet"
+  | "reader_not_configured";
 
 /** Thrown by request parsing/validation; turned into `{ "error": code }` by the router. */
 export class HttpError extends Error {

@@ -8,6 +8,8 @@ declare global {
       TEST_TOKEN: string;
       INBOX_TOKEN_HASH: string;
       TEST_INBOX_TOKEN: string;
+      EXERCISE_READER_HASH: string;
+      TEST_READER_KEY: string;
       TEST_MIGRATIONS: D1Migration[];
     }
   }

@@ -36,4 +36,6 @@
   // Due's address is a secret too, so a local `wrangler dev` never reaches the real Due.
   // INBOX_TOKEN_HASH (wrangler secret put …): the Claude inbox's token hash (src/inbox.ts); unset,
   // Claude's side of the inbox answers 503.
+  // EXERCISE_READER_HASH (wrangler secret put …): the exercise backup's reader key's hash
+  // (src/exerciseBackup.ts); unset, GET /v1/exercises answers 503.
 }

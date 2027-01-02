@@ -9,6 +9,7 @@ import { runDueAfterSync, runDueReminders, isDueConfigured, type DueDeps } from 
 import type { Env } from "./env";
 import { exportResponse } from "./export";
 import { addDrop, dropStatus, inboxKey, pendingDrops, registerKey, reportDrops } from "./inbox";
+import { backupState, readExercises, saveBackup, switchBackup } from "./exerciseBackup";
 import { errorResponse, HttpError, json, jsonText, MAX_BODY_BYTES, readJsonBody } from "./http";
 import { PINTEREST_TIMEOUT_MS, pinterestBoardResponse } from "./pinterest";
 import { checkBucket, clientBucket, recordFailure } from "./ratelimit";
@@ -55,6 +56,12 @@ const ROUTES = new Map<string, "GET" | "POST">([
   ["/v1/inbox/keys", "POST"],
   ["/v1/inbox/pending", "GET"],
   ["/v1/inbox/report", "POST"],
+  // Exercise backup (exerciseBackup.ts). Her devices: the sync token only.
+  ["/v1/exercise-backup", "POST"],
+  ["/v1/exercise-backup/state", "GET"],
+  ["/v1/exercise-backup/switch", "POST"],
+  // Her partner: the reader key only, and the only path it opens.
+  ["/v1/exercises", "GET"],
 ]);
 
 /** The paths only the inbox token opens (and the sync token never does). */
@@ -94,13 +101,24 @@ async function route(path: string, request: Request, env: Env, deps: Deps): Prom
   if (INBOX_TOKEN_PATHS.has(path)) {
     const hash = configuredHash(env.INBOX_TOKEN_HASH);
     if (!hash) throw new HttpError(503, "inbox_not_configured");
-    await authenticate(request, env, deps.now(), hash);
+    await authenticate(request, env, deps.now(), { hash, bucket: "inbox" });
     if (path === "/v1/inbox/key") return inboxKey(env.DB);
     if (path === "/v1/inbox/drop") return addDrop(env.DB, request, deps.now());
     return dropStatus(env.DB);
   }
 
+  if (path === "/v1/exercises") {
+    const hash = configuredHash(env.EXERCISE_READER_HASH);
+    if (!hash) throw new HttpError(503, "reader_not_configured");
+    await authenticate(request, env, deps.now(), { hash, bucket: "reader" });
+    return readExercises(env.DB, new URL(request.url));
+  }
+
   await authenticate(request, env, deps.now());
+
+  if (path === "/v1/exercise-backup") return saveBackup(env.DB, request, deps.now());
+  if (path === "/v1/exercise-backup/state") return backupState(env.DB);
+  if (path === "/v1/exercise-backup/switch") return switchBackup(env.DB, request);
 
   if (path === "/v1/inbox/keys") return registerKey(env.DB, request, deps.now());
   if (path === "/v1/inbox/pending") return pendingDrops(env.DB);
@@ -129,18 +147,18 @@ async function route(path: string, request: Request, env: Env, deps: Deps): Prom
 }
 
 /**
- * `inboxHash`: the Claude inbox's paths check the inbox token instead of the sync token.
+ * `other`: the Claude inbox's and the exercise reader's paths check their own token instead of the sync token.
  * Correct token: 429 if the caller's bucket is at its limit (even then: no oracle), else pass.
  * Wrong or missing token: one atomic conditional insert records it while the bucket is under
  * its limit; 429 if it was not recorded or the global cap was already reached, else 401.
  */
-async function authenticate(request: Request, env: Env, now: number, inboxHash?: string): Promise<void> {
-  const expected = inboxHash ?? configuredHash(env.SYNC_TOKEN_HASH);
+async function authenticate(request: Request, env: Env, now: number, other?: { hash: string; bucket: string }): Promise<void> {
+  const expected = other?.hash ?? configuredHash(env.SYNC_TOKEN_HASH);
   if (!expected) throw new HttpError(500, "server_misconfigured");
 
-  // The inbox's failures count in their own bucket, so a misconfigured Claude script can't lock
-  // her devices' sync out (the global cap still counts both).
-  const bucket = inboxHash ? `inbox:${clientBucket(request)}` : clientBucket(request);
+  // Another token's failures count in their own bucket, so a misconfigured script can't lock her
+  // devices' sync out (the global cap still counts them all).
+  const bucket = other ? `${other.bucket}:${clientBucket(request)}` : clientBucket(request);
   const valid = await presentsValidToken(request, expected);
   const limit = valid ? await checkBucket(env.DB, bucket, now) : await recordFailure(env.DB, bucket, now);
   if (limit.limited) throw new HttpError(429, "rate_limited", { "Retry-After": String(limit.retryAfter) });
