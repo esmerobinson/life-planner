@@ -15,7 +15,7 @@ const TOKEN = "5ec7".padEnd(64, "a");
 
 function server() {
   const s = {
-    on: true, behind: false, body: null as string | null, savedAt: null as number | null, now: NOW, old: false, offline: false,
+    on: true, behind: false, stale: false, body: null as string | null, savedAt: null as number | null, now: NOW, old: false, offline: false,
     seen: [] as { path: string; method: string; auth: string | null; body: string; cursor: string | null }[],
     fetch: (async (input: RequestInfo | URL, init: RequestInit = {}) => {
       if (s.offline) throw new TypeError("offline");
@@ -33,8 +33,9 @@ function server() {
         if (s.behind) return reply(409, { error: "backup_behind" });
         s.body = body;
         s.savedAt = s.now;
+        s.stale = false;
       }
-      return reply(200, { on: s.on, hash: s.body === null ? null : createHash("sha256").update(s.body).digest("hex"), savedAt: s.savedAt, days: 1 });
+      return reply(200, { on: s.on, hash: s.body === null ? null : createHash("sha256").update(s.body).digest("hex"), savedAt: s.savedAt, days: 1, stale: s.stale });
     }) as typeof fetch,
   };
   return s;
@@ -66,6 +67,17 @@ it("saves; unchanged, not again until an hour has passed; a change saves at once
   await sent();
   expect(await run(s)).toEqual({ kind: "ok", saved: true });
   expect(s.body).not.toContain("Pretend exercise answer");
+});
+
+it("a copy hiding its answers is saved again at once, even when nothing in it changed", async () => {
+  const s = server();
+  await journalDay(DAY, { exercise: true });
+  await sent();
+  await run(s);
+  expect(await run(s)).toEqual({ kind: "ok", saved: false });
+  s.stale = true;
+  expect(await run(s)).toEqual({ kind: "ok", saved: true });
+  expect(await run(s)).toEqual({ kind: "ok", saved: false });
 });
 
 it("an exercise the server refuses doesn't hold up a private tick", async () => {

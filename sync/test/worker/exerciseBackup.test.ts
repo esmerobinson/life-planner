@@ -39,22 +39,31 @@ describe("a device that is behind", () => {
     }
   });
 
-  it("from the moment a private tick is here, no answer shows on any day, until a copy made with it is saved", async () => {
-    const seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
-    const own = day({ date: "2026-12-29", exercises: [{ kind: "freeform", title: "Pretend own title", answers: [{ question: "", answer: "Pretend own words" }] }] });
-    await save(snap([day(), own]), T0, seen);
-    const tick = (id: string) => change(id, T0, { id, kind: "share", date: "2026-12-30", fp: "0".repeat(16), iv: "A".repeat(16), ct: "pretend", updatedAt: T0 }, "journal");
-    await syncOk(DEVICE_A, seen, [tick("share:2026-12-30:checkin")]); // the check-in's tick: nothing to do with it
-    expect(await (await read()).text()).toContain("Pretend own words");
-    const now = (await syncOk(DEVICE_A, seen, [tick("share:2026-12-30:exercise")])).cursor;
-    for (const q of ["", "?format=text"]) {
-      const text = await (await read(q)).text();
-      expect(text).not.toMatch(/Pretend (answer|question|own)/);
-      expect(text).toContain("Pretend card");
-    }
-    await save(snap([day({ words: "private", exercises: [{ kind: "workbook", title: "Pretend card", answers: [] }] }), own]), T0, now);
-    expect(await (await read()).text()).toContain("Pretend own words");
-  });
+  it.each(["share:2026-12-30:exercise", "exercise-entry:2026-12-30:abc:device-aaaa", "exercise-entry:2026-12-30:abc:device-aaaa-x1", "exercise:2026-12-30:device-aaaa"])(
+    "from the moment %s is here, no answer shows on any day, until a copy made with it is saved",
+    async (id) => {
+      const stale = async () => ((await (await call("/v1/exercise-backup/state")).json()) as { stale: boolean }).stale;
+      let seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
+      const own = day({ date: "2026-12-29", exercises: [{ kind: "freeform", title: "Pretend own title", answers: [{ question: "", answer: "Pretend own words" }] }] });
+      const copy = snap([day(), own]);
+      await save(copy, T0, seen);
+      // Anything that isn't a tick or an exercise: nothing to do with it.
+      seen = (await syncOk(DEVICE_A, seen, [change("t2", T0)])).cursor;
+      expect(await stale()).toBe(false);
+      expect(await (await read()).text()).toContain("Pretend own words");
+      const row = { id, kind: id.split(":")[0], date: "2026-12-30", fp: "0".repeat(16), iv: "A".repeat(16), ct: "pretend", updatedAt: T0 };
+      const now = (await syncOk(DEVICE_A, seen, [change(id, T0, row, "journal")])).cursor;
+      expect(await stale()).toBe(true);
+      for (const q of ["", "?format=text"]) {
+        const text = await (await read(q)).text();
+        expect(text).not.toMatch(/Pretend (answer|question|own)/);
+        expect(text).toContain("Pretend card");
+      }
+      await save(copy, T0, now); // even an unchanged copy, once it is known to be current
+      expect(await stale()).toBe(false);
+      expect(await (await read()).text()).toContain("Pretend own words");
+    },
+  );
 
   it("anything else it hasn't pulled doesn't matter; a cursor from another database, or none, is refused", async () => {
     const seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
@@ -106,7 +115,7 @@ describe("what it holds", () => {
     const saved = (await (await save(snap())).json()) as { hash: string };
     expect(saved.hash).toBe(await sha256Hex(JSON.stringify(snap())));
     expect(await (await read("", { now: T0 + 9e9 })).json()).toEqual({ savedAt: new Date(T0).toISOString(), olderLeftOut: false, days: [day()] });
-    expect(await (await call("/v1/exercise-backup/state")).json()).toEqual({ on: true, hash: saved.hash, savedAt: T0, days: 1 });
+    expect(await (await call("/v1/exercise-backup/state")).json()).toEqual({ on: true, hash: saved.hash, savedAt: T0, days: 1, stale: false });
     await save(snap([day({ words: "private", exercises: [{ kind: "workbook", title: "Pretend card", answers: [] }] })]), T0 + 1);
     expect(JSON.stringify(await env.DB.prepare("SELECT * FROM exercise_backup").all())).not.toContain("Pretend answer");
   });
@@ -145,7 +154,7 @@ describe("what it holds", () => {
 describe("the switch", () => {
   it("off deletes the copy and refuses saves; on starts again empty", async () => {
     await save(snap());
-    expect(await (await turn(false)).json()).toEqual({ on: false, hash: null, savedAt: null, days: 0 });
+    expect(await (await turn(false)).json()).toEqual({ on: false, hash: null, savedAt: null, days: 0, stale: false });
     expect(JSON.stringify(await env.DB.prepare("SELECT * FROM exercise_backup").all())).not.toContain("Pretend");
     const r = await save(snap());
     expect([r.status, await errorOf(r)]).toEqual([409, "backup_off"]);

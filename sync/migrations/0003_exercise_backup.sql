@@ -8,7 +8,7 @@ CREATE TABLE exercise_backup (
   hash     TEXT,
   days     INTEGER NOT NULL DEFAULT 0,
   saved_at INTEGER,
-  -- The sync cursor the copy was built at: a private tick newer than it hides every answer (exerciseBackup.ts).
+  -- The sync cursor the copy was built at: a private tick or exercise change newer than it hides every answer (exerciseBackup.ts).
   built_at INTEGER NOT NULL DEFAULT 0
 );
 INSERT INTO exercise_backup (id) VALUES (1);

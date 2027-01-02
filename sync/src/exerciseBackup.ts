@@ -16,18 +16,21 @@ interface Row {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
+/** A private tick or exercise change here that came after `seq`. (A journal row's kind is in clear in its id.) */
+const changedSince = (seq: string) => `EXISTS (
+    SELECT 1 FROM rows
+    WHERE seq > ${seq} AND tbl = 'journal' AND (id LIKE 'share:%' OR id LIKE 'exercise:%' OR id LIKE 'exercise-entry:%')
+  )`;
+
 // Off, or the device that built it hasn't pulled every private tick and exercise change the server
 // has: nothing is written. Decided in the same statement as the write, so neither an out-of-date
 // device nor a save that was slow to arrive can ever bring back words since made private, edited
-// or deleted, or a copy since switched off. (A journal row's kind is in clear in its id.)
+// or deleted, or a copy since switched off.
 const SAVE_SQL = `
 UPDATE exercise_backup SET body = ?1, hash = ?2, days = ?3, saved_at = ?4, built_at = ?5
 WHERE id = 1 AND is_on = 1
   AND ?5 <= (SELECT value FROM meta WHERE key = 'seq')
-  AND NOT EXISTS (
-    SELECT 1 FROM rows
-    WHERE seq > ?5 AND tbl = 'journal' AND (id LIKE 'share:%' OR id LIKE 'exercise:%' OR id LIKE 'exercise-entry:%')
-  )
+  AND NOT ${changedSince("?5")}
 RETURNING id`;
 
 /** POST /v1/exercise-backup?cursor=N: replaces the whole copy. N: the sync cursor it was built at. */
@@ -47,11 +50,13 @@ export async function saveBackup(db: D1Database, request: Request, url: URL, now
   return json(200, { hash, savedAt: now });
 }
 
-/** GET /v1/exercise-backup/state: for her devices, never any words. */
+/** GET /v1/exercise-backup/state: for her devices, never any words. `stale`: answers are hidden until a new save. */
 export async function backupState(db: D1Database): Promise<Response> {
-  const row = await db.prepare("SELECT is_on, hash, days, saved_at FROM exercise_backup WHERE id = 1").first<Omit<Row, "body">>();
+  const row = await db
+    .prepare(`SELECT is_on, hash, days, saved_at, ${changedSince("built_at")} AS stale FROM exercise_backup WHERE id = 1`)
+    .first<Omit<Row, "body"> & { stale: number }>();
   if (!row) throw new HttpError(500, "internal");
-  return json(200, { on: row.is_on === 1, hash: row.hash, savedAt: row.saved_at, days: row.days });
+  return json(200, { on: row.is_on === 1, hash: row.hash, savedAt: row.saved_at, days: row.days, stale: row.stale === 1 });
 }
 
 /** POST /v1/exercise-backup/switch {on}: off deletes the copy in the same statement. */
@@ -87,8 +92,8 @@ function asText(backup: ExerciseBackup, savedAt: number): string {
 
 /**
  * The copy with no answers and no Freeform titles on any day: what shows from the moment a private
- * tick reaches the server until a device saves a copy made with it (she may close the app between
- * the two). Every day, since a tracker card can carry an earlier day's words.
+ * tick, or an exercise added, edited or deleted, reaches the server until a device saves a copy made
+ * with it (she may close the app between the two). Every day, since a tracker card can carry an earlier day's words.
  */
 const withoutWords = (b: ExerciseBackup): ExerciseBackup => ({
   ...b,
@@ -103,17 +108,15 @@ const withoutWords = (b: ExerciseBackup): ExerciseBackup => ({
 export async function readExercises(db: D1Database, url: URL): Promise<Response> {
   const row = await db
     .prepare(
-      `SELECT is_on, body, saved_at,
-         EXISTS (SELECT 1 FROM rows WHERE seq > built_at AND tbl = 'journal' AND id LIKE 'share:%:exercise') AS newer_tick
-       FROM exercise_backup WHERE id = 1`,
+      `SELECT is_on, body, saved_at, ${changedSince("built_at")} AS stale FROM exercise_backup WHERE id = 1`,
     )
-    .first<Pick<Row, "is_on" | "body" | "saved_at"> & { newer_tick: number }>();
+    .first<Pick<Row, "is_on" | "body" | "saved_at"> & { stale: number }>();
   if (!row || row.is_on !== 1) throw new HttpError(404, "backup_off");
   if (row.body === null || row.saved_at === null) throw new HttpError(404, "no_backup_yet");
   // Checked once more on the way out: only this format ever leaves.
   const stored = readBackup(JSON.parse(row.body));
   if (!stored) throw new HttpError(500, "internal");
-  const backup = row.newer_tick ? withoutWords(stored) : stored;
+  const backup = row.stale ? withoutWords(stored) : stored;
   if (url.searchParams.get("format") === "text") {
     return new Response(asText(backup, row.saved_at), { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
