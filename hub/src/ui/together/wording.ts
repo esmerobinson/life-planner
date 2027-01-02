@@ -132,3 +132,16 @@ export const TOGETHER_WORDS = {
   learnedRemoveYes: "Remove them",
   learnedRemoveNo: "Keep them",
 };
+
+/** The exercise backup's box (ExerciseBackupBox.tsx). PROVISIONAL wording too. */
+export const EXERCISE_BACKUP_WORDS = {
+  heading: "Exercise backup for Oliver",
+  what: "Oliver can look at the last saved copy of your finished Mental health exercises, with your answers, even when your devices are closed. It saves by itself after each sync, without Send now. Only workbook exercises and Freeform work go, nothing else from your journal.",
+  privacy: "A day you tick private shows only which exercises you did. Today's answers wait until the day ends at 3am. The copy on the server isn't locked like your journal.",
+  lastSaved: (when: string) => `Last saved ${when}`,
+  notSaved: "Nothing saved yet.",
+  off: "Off. There is no copy.",
+  turnOff: "Turn off and delete the copy",
+  turnOn: "Turn on",
+  problem: "That didn't reach the server, so nothing changed. Try again when you're online.",
+};

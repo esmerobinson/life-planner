@@ -1,0 +1,154 @@
+import { readFileSync } from "node:fs";
+import { db } from "../data/db";
+import {
+  addFreeform, addMorningPhoto, cardRef, deleteFreeform, finishMorningPage, newTriggerId, saveExerciseDraft, saveLearned, saveMonthReflection,
+  saveMorningDraft, saveNote, saveSharePrivate, saveTherapySession, saveTrigger, saveWeeklyReview, saveWeekReview, shareId, submitExerciseEntry,
+} from "../data/repo";
+import { journalId } from "../data/validate";
+import { exerciseCardIdKey, journalAad, sealJson } from "../journal/crypto";
+import { EMPTY_WEEK_REVIEW } from "../journal/routine";
+import { newItem } from "../journal/therapy";
+import { newTrigger } from "../journal/triggers";
+import { EMPTY_WEEKLY_REVIEW } from "../journal/weeklyReview";
+import { keyFor } from "../test/journalKey";
+import { DEVICE, emptyDb, highlightOn, journalDay } from "../together/testKit";
+import { readBackup } from "./format";
+import { buildBackup } from "./snapshot";
+
+// The exercise backup holds finished workbook exercises and Freeform work, and nothing else she
+// writes, however it is filed. Made-up words only; every forbidden one holds "Zorrel".
+
+const DAY = "2026-11-28";
+const LATER = "2026-11-30";
+beforeEach(emptyDb);
+
+it("the day she did both: the card and the Freeform work, and not a word of anything else from that day", async () => {
+  const { jk, set } = await journalDay(DAY, { exercise: true, checkin: true });
+  await addFreeform(jk, DAY, DEVICE, "Pretend skills notes", "Pretend line one\nPretend line two");
+  // Everything else the journal and the app hold, on the same day.
+  await saveLearned(jk, DAY, DEVICE, "Zorrel learned");
+  await highlightOn(DAY, "Zorrel highlight", "Zorrel highlight note");
+  await saveTrigger(jk, DEVICE, { tid: newTriggerId(DAY), seen: [], settled: [] }, { ...newTrigger(new Date(`${DAY}T12:00:00`).getTime()), trigger: "Zorrel trigger", fight: "yes", happened: "Zorrel fight", skills: "Zorrel skill" });
+  await saveTherapySession(jk, DEVICE, { items: [{ ...newItem(), title: "Zorrel homework", details: "Zorrel details", note: "Zorrel note", done: DAY }] }, { date: DAY, seen: [], submittedAt: null });
+  await saveWeekReview(jk, DEVICE, { ...EMPTY_WEEK_REVIEW, well: "Zorrel review" }, { date: DAY, seen: [], submittedAt: Date.now() }, true);
+  await saveNote(jk, DAY, DEVICE, { prompt: null, thought: "Zorrel thought", steady: "Zorrel steady", memory: "Zorrel memory", skill: "Zorrel skill" });
+  await finishMorningPage(jk, DAY, DEVICE, "Zorrel morning");
+  await saveMorningDraft(jk, DAY, DEVICE, "Zorrel morning draft");
+  await addMorningPhoto(jk, DAY, { mime: "image/jpeg", data: btoa("Zorrel photo"), width: 4, height: 3 });
+  await saveExerciseDraft(jk, DAY, DEVICE, cardRef(set.cards.find((c) => c.id === "b-002")!), "Zorrel unsent draft");
+  await db.items.put({ id: "zorrel", kind: "task", title: "Zorrel to-do", notes: "Zorrel", links: [], areaId: "mind", priority: 2, status: "done", completedAt: DAY, createdAt: DAY, touchedAt: DAY });
+  const kinds = new Set((await db.journal.toArray()).map((r) => r.kind));
+  expect([...kinds]).toEqual(expect.arrayContaining(["trigger", "therapy", "week-review", "learned", "highlight", "note", "page", "draft", "photo", "answer", "exercise-entry"]));
+
+  const b = (await buildBackup(jk, LATER))!;
+  expect(b).toEqual({
+    v: 1, olderLeftOut: false,
+    days: [{
+      date: DAY, words: "shared",
+      exercises: [
+        { kind: "workbook", title: "Pretend first workbook · Day 1 · Pretend first-book one", answers: [{ question: "", answer: "Pretend exercise answer" }] },
+        { kind: "freeform", title: "Pretend skills notes", answers: [{ question: "", answer: "Pretend line one\nPretend line two" }] },
+      ],
+    }],
+  });
+  expect(JSON.stringify(b)).not.toMatch(/Zorrel|check-in/i);
+  expect(readBackup(b)).toEqual(b);
+});
+
+it("a day with everything except an exercise isn't there at all, not even its date", async () => {
+  const { jk } = await journalDay(DAY, { checkin: true, learned: "Zorrel learned" });
+  await saveTrigger(jk, DEVICE, { tid: newTriggerId(DAY), seen: [], settled: [] }, { ...newTrigger(new Date(`${DAY}T12:00:00`).getTime()), trigger: "Zorrel trigger" });
+  await saveTherapySession(jk, DEVICE, { items: [{ ...newItem(), title: "Zorrel homework", done: DAY }] }, { date: DAY, seen: [], submittedAt: null });
+  await saveWeekReview(jk, DEVICE, { ...EMPTY_WEEK_REVIEW, well: "Zorrel" }, { date: DAY, seen: [], submittedAt: Date.now() }, true);
+  await finishMorningPage(jk, DAY, DEVICE, "Zorrel morning");
+  expect((await buildBackup(jk, LATER))!.days).toEqual([]);
+});
+
+it("private: names only, never an answer, a question or her own Freeform title; unticked, they're back", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  await addFreeform(jk, DAY, DEVICE, "Zorrel own title", "Zorrel own words");
+  await saveSharePrivate(jk, DAY, "exercise", true);
+  const day = (await buildBackup(jk, LATER))!.days[0]!;
+  expect(day.words).toBe("private");
+  expect(day.exercises).toEqual([
+    { kind: "workbook", title: "Pretend first workbook · Day 1 · Pretend first-book one", answers: [] },
+    { kind: "freeform", title: "Freeform work", answers: [] },
+  ]);
+  await saveSharePrivate(jk, DAY, "exercise", false);
+  expect(JSON.stringify(await buildBackup(jk, LATER))).toContain("Zorrel own words");
+});
+
+it("today: names only until her day ends at 3am; a day after today isn't there", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  await addFreeform(jk, DAY, DEVICE, "Zorrel title", "Zorrel words");
+  const b = (await buildBackup(jk, DAY))!;
+  expect(b.days[0]!.words).toBe("waiting");
+  expect(JSON.stringify(b)).not.toMatch(/Zorrel|Pretend exercise answer/);
+  expect((await buildBackup(jk, "2026-11-27"))!.days).toEqual([]);
+});
+
+it("a private tick that won't open, or is held for a newer version, counts as private", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  const other = await keyFor("fake-journal-someone-else");
+  const id = shareId(DAY, "exercise");
+  const sealed = { id, kind: "share" as const, date: DAY, fp: other.fp, ...(await sealJson(other.key, { v: 1, private: false, at: 1 }, journalAad(id))) };
+  await db.journal.put(sealed);
+  expect((await buildBackup(jk, LATER))!.days[0]!.words).toBe("private");
+  await db.journal.delete(id);
+  expect((await buildBackup(jk, LATER))!.days[0]!.words).toBe("shared");
+  await db.quarantine.put({ table: "journal", id, updatedAt: 1, data: sealed, reason: "pretend", cursor: 1 });
+  expect((await buildBackup(jk, LATER))!.days[0]!.words).toBe("private");
+});
+
+it("a day with an exercise row that won't open, or is held, is left out; the others stay", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  await addFreeform(jk, "2026-11-27", DEVICE, "Pretend other day", "Pretend words");
+  const dates = async () => (await buildBackup(jk, LATER))!.days.map((d) => d.date);
+  expect(await dates()).toEqual([DAY, "2026-11-27"]);
+  const other = await keyFor("fake-journal-someone-else");
+  const id = journalId("exercise-entry", DAY, `${await exerciseCardIdKey(other, "freeform:pretend")}:device-pretend-phone-1`);
+  const row = { id, kind: "exercise-entry" as const, date: DAY, fp: other.fp, ...(await sealJson(other.key, { v: 1 }, journalAad(id))) };
+  await db.journal.put(row);
+  expect(await dates()).toEqual(["2026-11-27"]);
+  await db.journal.delete(id);
+  await db.quarantine.put({ table: "journal", id, updatedAt: 1, data: row, reason: "pretend", cursor: 1 });
+  expect(await dates()).toEqual(["2026-11-27"]);
+});
+
+it("deleted Freeform work and edited answers leave nothing old behind; n/a is left out", async () => {
+  const { jk, card } = await journalDay(DAY, { exercise: true });
+  const id = await addFreeform(jk, DAY, DEVICE, "Zorrel title", "Zorrel words");
+  await deleteFreeform(jk, DAY, DEVICE, id, "Zorrel title");
+  await submitExerciseEntry(jk, DAY, DEVICE, cardRef(card), "N/A");
+  const b = (await buildBackup(jk, LATER))!;
+  expect(b.days[0]!.exercises).toEqual([{ kind: "workbook", title: expect.any(String), answers: [] }]);
+});
+
+it("too big: the newest days stay, older ones are left out and it says so", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  for (const d of ["2026-11-25", "2026-11-26", "2026-11-27"]) await addFreeform(jk, d, DEVICE, "Pretend long", "é".repeat(500));
+  const b = (await buildBackup(jk, LATER, 2600))!;
+  expect(b.olderLeftOut).toBe(true);
+  expect(b.days.map((d) => d.date)).toEqual([DAY, "2026-11-27", "2026-11-26"]);
+  expect(new TextEncoder().encode(JSON.stringify(b)).byteLength).toBeLessThanOrEqual(2600);
+});
+
+it("month reflections and the newer weekly review never go", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  await saveMonthReflection(jk, DEVICE, { text: "Zorrel reflection" }, { date: "2026-11-01", seen: [], submittedAt: null }, true);
+  await saveWeeklyReview(jk, DEVICE, { ...EMPTY_WEEKLY_REVIEW, proud: "Zorrel proud" }, { date: "2026-11-23", seen: [], submittedAt: null }, true);
+  expect((await db.journal.toArray()).map((r) => r.kind)).toEqual(expect.arrayContaining(["month-reflection", "weekly-review"]));
+  const b = (await buildBackup(jk, "2099-01-01"))!;
+  expect(b.days.map((d) => d.date)).toEqual([DAY]);
+  expect(JSON.stringify(b)).not.toMatch(/Zorrel|review/i);
+});
+
+it("the reader imports only the exercise readers, and the format is the server's own", () => {
+  const src = readFileSync("src/backup/snapshot.ts", "utf8");
+  const from = (m: string) => new RegExp(`import \\{([^}]*)\\} from "${m}"`).exec(src)?.[1]!.split(",").map((s) => s.trim()).filter(Boolean);
+  expect(from("../data/journalRepo")).toEqual(["listExerciseEntries", "readExerciseCards", "readExerciseProgress", "readSharePrivate", "shareId", "unreadableExerciseDates"]);
+  expect(from("../together/journalNotes")).toEqual(["cardQAs", "isNA"]);
+  expect(src).not.toMatch(/db\.(journal|items|goals|prefs|files|meetings|content)\b/);
+  const copy = readFileSync("src/backup/format.ts", "utf8");
+  expect(copy.slice(copy.indexOf("\n") + 1)).toBe(readFileSync("../sync/shared/exerciseBackup.ts", "utf8"));
+});

@@ -13,6 +13,8 @@ import { fileURLToPath } from "node:url";
 
 /** Obviously fake; used only against this throwaway local server. */
 export const E2E_PASSPHRASE = "e2e-fake-passphrase-not-real-0000";
+/** The exercise backup's reader key: obviously fake too. */
+export const E2E_READER_KEY = "e2e-fake-reader-key-not-real-0000";
 export const E2E_SYNC_PORT = Number(process.env.E2E_SYNC_PORT ?? 8790);
 
 const syncDir = fileURLToPath(new URL("../../sync/", import.meta.url));
@@ -25,7 +27,7 @@ if (isMain) {
   const hash = createHash("sha256").update(token).digest("hex");
   const work = mkdtempSync(join(tmpdir(), "esmeworld-e2e-sync-"));
   const vars = join(work, ".dev.vars");
-  writeFileSync(vars, `SYNC_TOKEN_HASH=${hash}\n`, { mode: 0o600 });
+  writeFileSync(vars, `SYNC_TOKEN_HASH=${hash}\nEXERCISE_READER_HASH=${createHash("sha256").update(E2E_READER_KEY).digest("hex")}\n`, { mode: 0o600 });
   const state = join(work, "state");
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
 

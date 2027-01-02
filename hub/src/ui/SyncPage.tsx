@@ -12,6 +12,7 @@ import { confirmDeviceOwner, windowFocused } from "../pairing/deviceOwner";
 import { pairingCodeForDevice } from "../pairing/devicePairing";
 import { MAX_PAIRING_PASSPHRASE, pairingText, type PairingPayload } from "../pairing/pairingText";
 import { CODE_FAILED, PairingCode, ScanPairingCode, SYNC_ONLY_NOTE, TOO_LONG } from "./Pairing";
+import { ExerciseBackupBox } from "./together/ExerciseBackupBox";
 import { TogetherBox } from "./together/TogetherBox";
 import { OldPassphrasePrompt } from "./journal/OldPassphrasePrompt";
 import { useUpdateHold } from "../native/updateHolds";
@@ -1124,6 +1125,7 @@ export function SyncPage({
       </details>
 
       <TogetherBox />
+      <ExerciseBackupBox />
     </section>
   );
 }

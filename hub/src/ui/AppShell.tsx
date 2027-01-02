@@ -29,6 +29,7 @@ import { useHubData } from "./useHubData";
 import { syncController } from "../sync";
 import { togetherRunner } from "../together/runner";
 import { inboxRunner } from "../inbox/runner";
+import { backupRunner } from "../backup/runner";
 import { FarmProvider } from "../farm/FarmContext";
 import { ErrorGuard } from "./ErrorGuard";
 import { useReminderScheduler } from "../reminders/scheduler";
@@ -151,6 +152,8 @@ export function AppShell() {
   useEffect(() => togetherRunner.start(syncController), []);
   // The Claude inbox: entries Claude dropped are filed after each finished sync run (inbox/runner.ts).
   useEffect(() => inboxRunner.start(syncController), []);
+  // The exercise backup: her finished exercises, saved after each finished sync run (backup/saver.ts).
+  useEffect(() => backupRunner.start(syncController), []);
   // Apple Calendar in and out, on the Mac only (Meetings Phase 2): on launch, coming back, every
   // 15 minutes, a change in Calendar; the Esmeworld calendar soon after a meeting changes.
   useEffect(() => calendarRunner.start(syncController), []);
