@@ -235,8 +235,8 @@ export function TogetherBox({ runner = togetherRunner, fetchFn = browserFetch }:
   );
 }
 
-/** A day's two private ticks (any day: today's are on the Journal page too). */
-function PrivateDays() {
+/** A day's private ticks (any day: today's are on the Journal page too); `exerciseOnly` for the exercise backup's box. */
+export function PrivateDays({ exerciseOnly = false }: { exerciseOnly?: boolean }) {
   const key = useJournalKey();
   const [date, setDate] = useState(() => todayISO());
   return (
@@ -251,7 +251,7 @@ function PrivateDays() {
             <input type="date" value={date} onChange={(e) => isValidISODate(e.target.value) && setDate(e.target.value)} />
           </label>
           <PrivateDayTick jk={key.jk} date={date} part="exercise" label={W.privateExercise} />
-          <PrivateDayTick jk={key.jk} date={date} part="checkin" label={W.privateCheckin} />
+          {!exerciseOnly && <PrivateDayTick jk={key.jk} date={date} part="checkin" label={W.privateCheckin} />}
         </>
       )}
     </fieldset>

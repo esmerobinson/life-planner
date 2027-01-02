@@ -24,7 +24,7 @@ export class BackupRunner {
     let seen = sync.getState().lastSyncedAt;
     return sync.subscribe(() => {
       const s = sync.getState();
-      if (s.status === "syncing" || s.lastSyncedAt === null || s.lastSyncedAt === seen) return;
+      if (s.status !== "idle" || s.lastSyncedAt === null || s.lastSyncedAt === seen) return;
       seen = s.lastSyncedAt;
       void this.run();
     });

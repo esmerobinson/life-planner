@@ -1,11 +1,11 @@
 // Saves the exercise backup to the sync server (docs/superpowers/specs/2027-01-01-exercise-backup-design.md).
 // One way: it only reads her journal. Saves when the server's copy differs from this device's, or
-// is an hour old (so "last saved" shows that it is still working). Never makes up for a device
-// that hasn't pulled everything: it could miss a private tick made on another one.
+// is an hour old (so "last saved" shows that it is still working). Each save says how far this
+// device had synced when the copy was built: the server refuses it if a private tick or exercise
+// change this device hasn't pulled is there (sync/src/exerciseBackup.ts), however late it arrives.
 
 import { db } from "../data/db";
 import { withSyncLock } from "../data/syncGate";
-import { todayISO } from "../domain/dates";
 import { loadJournalKey } from "../journal/keyStore";
 import { getMeta } from "../sync/engine";
 import { readBackup } from "./format";
@@ -24,7 +24,7 @@ export interface BackupState {
 export type BackupOutcome =
   /** No sync on this device. */
   | { kind: "no-sync" }
-  /** The journal is locked here, or something isn't here yet. */
+  /** The journal is locked here, or this device and the server don't have all of each other's changes yet: after the next sync. */
   | { kind: "waiting" }
   /** The server couldn't be reached, is an older one, or didn't take it. */
   | { kind: "unavailable" }
@@ -78,14 +78,22 @@ export async function runBackup(env: BackupEnv): Promise<BackupOutcome> {
   // Read under the sync lock, so nothing is read halfway through a sync run.
   const built = await withSyncLock(db, async () => {
     const jk = await loadJournalKey(db);
-    return jk ? buildBackup(jk, todayISO(new Date(now))) : null;
+    const cursor = await getMeta<number>(db, "cursor");
+    if (!jk || typeof cursor !== "number") return null;
+    // A tick or exercise of hers still to be sent from here: after the sync that sends it.
+    const unsent = await db.pending.where("[table+id]").between(["journal", "exercise"], ["journal", "sharf"]).toArray();
+    if (unsent.some((p) => /^(share|exercise|exercise-entry):/.test(p.id))) return null;
+    return { backup: await buildBackup(jk, now), cursor };
   });
   if (!built) return { kind: "waiting" };
-  const checked = readBackup(built);
+  const checked = readBackup(built.backup);
   if (!checked) return { kind: "unavailable" };
   const body = JSON.stringify(checked);
   if (state.hash === (await sha256Hex(body)) && state.savedAt !== null && now - state.savedAt < RESAVE_MS) return { kind: "ok", saved: false };
-  const res = await call(env, "/v1/exercise-backup", body);
-  if (res?.status === 409) return { kind: "switched-off" };
+  const res = await call(env, `/v1/exercise-backup?cursor=${built.cursor}`, body);
+  if (res?.status === 409) {
+    const e = (await res.json().catch(() => null)) as { error?: string } | null;
+    return { kind: e?.error === "backup_off" ? "switched-off" : "waiting" };
+  }
   return res?.ok ? { kind: "ok", saved: true } : { kind: "unavailable" };
 }

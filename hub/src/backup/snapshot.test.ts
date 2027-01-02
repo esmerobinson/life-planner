@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { db } from "../data/db";
 import {
-  addFreeform, addMorningPhoto, cardRef, deleteFreeform, finishMorningPage, newTriggerId, saveExerciseDraft, saveLearned, saveMonthReflection,
+  addFreeform, addMorningPhoto, cardRef, deleteFreeform, finishMorningPage, importExerciseCards, logExerciseEntry, newTriggerId, readExerciseCards, saveExerciseDraft, saveLearned, saveMonthReflection,
   saveMorningDraft, saveNote, saveSharePrivate, saveTherapySession, saveTrigger, saveWeeklyReview, saveWeekReview, shareId, submitExerciseEntry,
 } from "../data/repo";
 import { journalId } from "../data/validate";
@@ -10,17 +10,26 @@ import { EMPTY_WEEK_REVIEW } from "../journal/routine";
 import { newItem } from "../journal/therapy";
 import { newTrigger } from "../journal/triggers";
 import { EMPTY_WEEKLY_REVIEW } from "../journal/weeklyReview";
+import { parseCardFile } from "../journal/exercise";
+import { FAKE_CARD_FILE_KINDS } from "../test/exerciseCards";
 import { keyFor } from "../test/journalKey";
-import { DEVICE, emptyDb, highlightOn, journalDay } from "../together/testKit";
+import { clock, DEVICE, emptyDb, highlightOn, journalDay, type Clock } from "../together/testKit";
 import { readBackup } from "./format";
-import { buildBackup } from "./snapshot";
+import { buildBackup, wordsFrom } from "./snapshot";
 
 // The exercise backup holds finished workbook exercises and Freeform work, and nothing else she
 // writes, however it is filed. Made-up words only; every forbidden one holds "Zorrel".
 
 const DAY = "2026-11-28";
-const LATER = "2026-11-30";
-beforeEach(emptyDb);
+const LATER = new Date("2026-11-30T20:00:00Z").getTime();
+/** Local time, as her device's clock. */
+const at = (s: string) => new Date(s).getTime();
+// Everything is written at midday on DAY unless a test moves the clock (testKit: Date.now too).
+let c: Clock;
+beforeEach(async () => {
+  await emptyDb();
+  c = clock(`${DAY}T12:00:00`);
+});
 
 it("the day she did both: the card and the Freeform work, and not a word of anything else from that day", async () => {
   const { jk, set } = await journalDay(DAY, { exercise: true, checkin: true });
@@ -78,13 +87,13 @@ it("private: names only, never an answer, a question or her own Freeform title; 
   expect(JSON.stringify(await buildBackup(jk, LATER))).toContain("Zorrel own words");
 });
 
-it("today: names only until her day ends at 3am; a day after today isn't there", async () => {
+it("today: names only; a day after today isn't there", async () => {
   const { jk } = await journalDay(DAY, { exercise: true });
   await addFreeform(jk, DAY, DEVICE, "Zorrel title", "Zorrel words");
-  const b = (await buildBackup(jk, DAY))!;
+  const b = (await buildBackup(jk, at(`${DAY}T22:00:00`)))!;
   expect(b.days[0]!.words).toBe("waiting");
   expect(JSON.stringify(b)).not.toMatch(/Zorrel|Pretend exercise answer/);
-  expect((await buildBackup(jk, "2026-11-27"))!.days).toEqual([]);
+  expect((await buildBackup(jk, at("2026-11-27T12:00:00")))!.days).toEqual([]);
 });
 
 it("a private tick that won't open, or is held for a newer version, counts as private", async () => {
@@ -138,9 +147,49 @@ it("month reflections and the newer weekly review never go", async () => {
   await saveMonthReflection(jk, DEVICE, { text: "Zorrel reflection" }, { date: "2026-11-01", seen: [], submittedAt: null }, true);
   await saveWeeklyReview(jk, DEVICE, { ...EMPTY_WEEKLY_REVIEW, proud: "Zorrel proud" }, { date: "2026-11-23", seen: [], submittedAt: null }, true);
   expect((await db.journal.toArray()).map((r) => r.kind)).toEqual(expect.arrayContaining(["month-reflection", "weekly-review"]));
-  const b = (await buildBackup(jk, "2099-01-01"))!;
+  const b = (await buildBackup(jk, at("2099-01-01T12:00:00")))!;
   expect(b.days.map((d) => d.date)).toEqual([DAY]);
   expect(JSON.stringify(b)).not.toMatch(/Zorrel|review/i);
+});
+
+it("words wait until her day is over in every time zone (a device left in another country)", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  expect(new Date(wordsFrom(DAY)).toISOString()).toBe("2026-11-29T15:00:00.000Z"); // 3am on the 29th, 12 hours behind UTC
+  expect((await buildBackup(jk, wordsFrom(DAY) - 1)).days[0]!.words).toBe("waiting");
+  expect((await buildBackup(jk, wordsFrom(DAY))).days[0]!.words).toBe("shared");
+});
+
+it("work filed late for an earlier day waits from when it was written, so she can tick it private first", async () => {
+  const { jk } = await journalDay("2026-11-22", { exercise: true });
+  c.set(`${DAY}T12:00:00`);
+  await addFreeform(jk, "2026-11-22", DEVICE, "Zorrel late", "Zorrel late words");
+  const soon = await buildBackup(jk, at(`${DAY}T13:00:00`));
+  expect(soon.days[0]!.words).toBe("waiting");
+  expect(JSON.stringify(soon)).not.toContain("Zorrel");
+  expect(JSON.stringify(await buildBackup(jk, LATER))).toContain("Zorrel late words");
+});
+
+it("a tracker card finished on an open day never brings out the day of it she logged and ticked private", async () => {
+  const { jk } = await journalDay("2026-11-20", { checkin: true });
+  await importExerciseCards(jk, parseCardFile(JSON.stringify(FAKE_CARD_FILE_KINDS))!, "2026-11-20");
+  const cards = await readExerciseCards(jk);
+  if (cards.state !== "ok") throw new Error("no cards");
+  const ref = cardRef(cards.set.cards.find((x) => x.id === "kinds-tracker")!);
+  const days = (n: number) => [{ prompt: "Pretend sleep log", kind: "tracker", answer: [["8", "Zorrel first"], ["7", "Pretend second"], ["6", "Pretend third"]].map((r, i) => (i < n ? r : ["", ""])) }] as never;
+  await logExerciseEntry(jk, "2026-11-25", DEVICE, ref, days(1));
+  await submitExerciseEntry(jk, "2026-11-27", DEVICE, ref, days(3));
+  expect(JSON.stringify(await buildBackup(jk, LATER))).toContain("Zorrel first"); // nothing private: it goes
+  await saveSharePrivate(jk, "2026-11-25", "exercise", true);
+  const b = await buildBackup(jk, LATER);
+  expect(b.days.map((d) => [d.date, d.words, d.exercises[0]!.answers])).toEqual([["2026-11-27", "shared", []]]);
+});
+
+it("a card file that won't open here still gives a copy (so a private tick always gets through)", async () => {
+  const { jk } = await journalDay(DAY, { exercise: true });
+  await db.journal.update("cards", { ct: "AAAA" });
+  expect((await readExerciseCards(jk)).state).toBe("unreadable");
+  await saveSharePrivate(jk, DAY, "exercise", true);
+  expect((await buildBackup(jk, LATER)).days).toEqual([{ date: DAY, words: "private", exercises: [{ kind: "workbook", title: expect.any(String), answers: [] }] }]);
 });
 
 it("the reader imports only the exercise readers, and the format is the server's own", () => {

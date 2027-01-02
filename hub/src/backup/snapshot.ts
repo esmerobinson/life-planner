@@ -7,7 +7,7 @@
 
 import { db } from "../data/db";
 import { listExerciseEntries, readExerciseCards, readExerciseProgress, readSharePrivate, shareId, unreadableExerciseDates } from "../data/journalRepo";
-import { addDays } from "../domain/dates";
+import { addDays, todayISO } from "../domain/dates";
 import type { ISODate } from "../domain/types";
 import type { JournalKey } from "../journal/crypto";
 import { trackTitle } from "../journal/exercise";
@@ -33,10 +33,21 @@ async function heldDays(): Promise<{ exercise: Set<string>; share: Set<string> }
   return { exercise, share };
 }
 
-/** The snapshot as of `today` (her day, 3am to 3am), or null when the card file can't be read here yet. */
-export async function buildBackup(jk: JournalKey, today: ISODate, maxBytes = MAX_BACKUP_BYTES): Promise<ExerciseBackup | null> {
+/**
+ * When words written for `date` may go: once that day (3am to 3am) is over in every time zone, so a
+ * device left in another country never sends them before HER day has ended (15:00 UTC the next day:
+ * 10am in New York, 3pm in London).
+ */
+export function wordsFrom(date: ISODate): number {
+  const [y, m, d] = date.split("-").map(Number);
+  return Date.UTC(y!, m! - 1, d! + 1, 15);
+}
+
+/** The snapshot as of `now`. */
+export async function buildBackup(jk: JournalKey, now: number, maxBytes = MAX_BACKUP_BYTES): Promise<ExerciseBackup> {
+  const today = todayISO(new Date(now));
   const cards = await readExerciseCards(jk);
-  if (cards.state !== "ok" && cards.state !== "none") return null;
+  // A card file that isn't readable here (yet): plainer titles, never an old copy left standing.
   const set = cards.state === "ok" ? cards.set : null;
   const { marks } = await readExerciseProgress(jk);
   const { entries } = await listExerciseEntries(jk, addDays(today, 1));
@@ -53,14 +64,30 @@ export async function buildBackup(jk: JournalKey, today: ISODate, maxBytes = MAX
     return i < 0 ? Number.MAX_SAFE_INTEGER : i;
   };
 
+  const ticked = new Map<ISODate, boolean>();
+  const isPrivate = async (date: ISODate): Promise<boolean> => {
+    const have = ticked.get(date);
+    if (have !== undefined) return have;
+    const p = held.share.has(date) || (await readSharePrivate(jk, date)).exercise;
+    ticked.set(date, p);
+    return p;
+  };
+  /** A tracker card carries the days logged before it: those of a private day must not come out here. */
+  const carriesPrivate = async (id: string, date: ISODate): Promise<boolean> => {
+    const before = new Set([...unreadable, ...held.exercise].filter((d) => d < date));
+    for (const x of [...marks, ...entries]) if (x.id === id && x.date < date) before.add(x.date);
+    for (const d of before) if (await isPrivate(d)) return true;
+    return false;
+  };
+
   const out: ExerciseBackup = { v: 1, olderLeftOut: false, days: [] };
   let size = bytes(out) + 1;
   for (const date of [...ids.keys()].sort().reverse()) {
-    const isPrivate = held.share.has(date) || (await readSharePrivate(jk, date)).exercise;
-    const words: BackupDay["words"] = isPrivate ? "private" : date === today ? "waiting" : "shared";
-    const exercises: BackupExercise[] = [...ids.get(date)!]
-      .sort((a, b) => place(a) - place(b) || a.localeCompare(b))
-      .map((id) => {
+    // Work filed or edited later than its day waits from when it was written, so she can still tick it private.
+    const written = entries.filter((e) => e.date === date).map((e) => wordsFrom(todayISO(new Date(e.at))));
+    const words: BackupDay["words"] = (await isPrivate(date)) ? "private" : now < Math.max(wordsFrom(date), ...written) ? "waiting" : "shared";
+    const exercises: BackupExercise[] = [];
+    for (const id of [...ids.get(date)!].sort((a, b) => place(a) - place(b) || a.localeCompare(b))) {
         const card = set?.cards.find((c) => c.id === id);
         // Only what she submitted: a draft never goes.
         const entry = entries.find((e) => e.date === date && e.id === id && e.saved && e.submitted);
@@ -68,11 +95,11 @@ export async function buildBackup(jk: JournalKey, today: ISODate, maxBytes = MAX
         const own = card ? cardTitle(card, (set && trackTitle(set, card)) || undefined, true) : entry ? cardTitle(entry, undefined, false) : "";
         const title = freeform && (words !== "shared" || !own.trim()) ? FREEFORM_NAME : own.replace(/\s*[\r\n]+\s*/g, " ").trim().slice(0, MAX_TITLE) || UNNAMED_CARD;
         const answers =
-          words === "shared" && entry
+          words === "shared" && entry && !(entry.parts?.some((p) => p.kind === "tracker") && (await carriesPrivate(id, date)))
             ? cardQAs(entry, card?.parts).filter((x) => x.a.trim() !== "" && !isNA(x.a)).map((x) => ({ question: x.q.trim(), answer: x.a.trim() }))
             : [];
-        return { kind: freeform ? "freeform" : "workbook", title, answers };
-      });
+        exercises.push({ kind: freeform ? "freeform" : "workbook", title, answers });
+    }
     const day: BackupDay = { date, words, exercises };
     size += bytes(day) + 1;
     if (size > maxBytes) {

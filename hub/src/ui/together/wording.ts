@@ -136,10 +136,11 @@ export const TOGETHER_WORDS = {
 /** The exercise backup's box (ExerciseBackupBox.tsx). PROVISIONAL wording too. */
 export const EXERCISE_BACKUP_WORDS = {
   heading: "Exercise backup for Oliver",
-  what: "Oliver can look at the last saved copy of your finished Mental health exercises, with your answers, even when your devices are closed. It saves by itself after each sync, without Send now. Only workbook exercises and Freeform work go, nothing else from your journal.",
-  privacy: "A day you tick private shows only which exercises you did. Today's answers wait until the day ends at 3am. The copy on the server isn't locked like your journal.",
+  what: "While this is on, Oliver can look at the last saved copy of your finished Mental health exercises, with your answers, even when your devices are closed. It saves by itself after each sync, without Send now. Only workbook exercises and Freeform work go, nothing else from your journal.",
+  privacy: "A day you tick private shows only which exercises you did, after the next sync. Answers wait until the next morning, so you can tick a day private first. The copy on the server isn't locked like your journal.",
+  before: "Turning it on shares every past day's answers, except days you've ticked private. Tick those first, below.",
   lastSaved: (when: string) => `Last saved ${when}`,
-  notSaved: "Nothing saved yet.",
+  notSaved: "On. Nothing saved yet: it saves after the next sync.",
   off: "Off. There is no copy.",
   turnOff: "Turn off and delete the copy",
   turnOn: "Turn on",

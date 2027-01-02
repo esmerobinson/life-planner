@@ -24,7 +24,7 @@ export interface BackupExercise {
 
 export interface BackupDay {
   date: string;
-  /** "shared": with her answers. "private": she ticked it private. "waiting": the day isn't over yet. */
+  /** "shared": with her answers. "private": she ticked it private. "waiting": too soon after she wrote it. */
   words: "shared" | "private" | "waiting";
   exercises: BackupExercise[];
 }

@@ -47,6 +47,7 @@ export type ErrorCode =
   // Exercise backup (exerciseBackup.ts)
   | "bad_backup"
   | "backup_off"
+  | "backup_behind"
   | "no_backup_yet"
   | "reader_not_configured";
 

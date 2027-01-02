@@ -22,8 +22,14 @@ homework, reviews, learned notes, highlights, morning pages, notes, goals, to-do
   cannot judge words (a Freeform entry is whatever she wrote in it).
 - **Private tick:** that day shows names only, no questions or answers; a Freeform title (her own words)
   shows as "Freeform work". An unreadable tick, or one held in quarantine, counts as private.
-- **Today** shows names only (`waiting`), by the same rule, until her day ends at 3am, so she can still tick it
-  private. A day with an unreadable exercise row is left out.
+- **Answers wait** (`waiting`, names only by the same rule) until the day is over at 3am in every time zone
+  (15:00 UTC next day); work filed or edited later waits the same from when it was written. So she can always
+  tick it private first. A tracker card keeps its answers out if a day it was logged on is private. A day with an
+  unreadable exercise row is left out.
+- **Never from a device that is behind.** A save carries the sync cursor it was built at. In the same statement as the
+  write, the server refuses it (`409 backup_behind`) if a private tick or exercise row newer than that exists, so a stale
+  device or a save that arrives late can't bring private words back. Unsent ticks or exercises here also wait.
+- **Starts off.** Turning it on shares past days too, so the box has a private tick for any day first.
 - **Off** (Sync page): deletes the copy and stops every device saving, until On.
 - The save replaces everything, so an edit, deletion or private tick leaves nothing old behind. (Cloudflare's own
   short-term database recovery history still exists.) At most 1 MB: the oldest days are left out first.
@@ -32,7 +38,7 @@ homework, reviews, learned notes, highlights, morning pages, notes, goals, to-do
 | Path | Key | |
 |---|---|---|
 | `GET /v1/exercises` (`?format=text`) | reader | the last copy, with `savedAt` |
-| `POST /v1/exercise-backup` | sync | save a snapshot; `409 backup_off` when off |
+| `POST /v1/exercise-backup` | sync | save a snapshot (`?cursor=N`); `409 backup_off` or `backup_behind` |
 | `GET /v1/exercise-backup/state` | sync | `{on, hash, savedAt, days}` |
 | `POST /v1/exercise-backup/switch` | sync | `{on}`; off deletes the copy |
 
@@ -44,6 +50,7 @@ The reader key opens only `GET /v1/exercises`; its wrong tries count in their ow
 2. Make a random key; put its SHA-256 in with `wrangler secret put EXERCISE_READER_HASH`. Give her partner the key
    privately, never in the group chat or the repo.
 3. Deploy the Worker, then the app. An app in front of an older Worker just waits (404).
+4. She ticks any older day private, then turns it on: Sync page, "Exercise backup for Oliver".
 
 ## Plan
 1. Server: format, storage, routes, tests. 2. App: snapshot reader and privacy tests. 3. App: saver and runner.

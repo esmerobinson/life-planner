@@ -16,19 +16,34 @@ interface Row {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** POST /v1/exercise-backup: replaces the whole copy, unless it is switched off. */
-export async function saveBackup(db: D1Database, request: Request, now: number): Promise<Response> {
+// Off, or the device that built it hasn't pulled every private tick and exercise change the server
+// has: nothing is written. Decided in the same statement as the write, so neither an out-of-date
+// device nor a save that was slow to arrive can ever bring back words since made private, edited
+// or deleted, or a copy since switched off. (A journal row's kind is in clear in its id.)
+const SAVE_SQL = `
+UPDATE exercise_backup SET body = ?1, hash = ?2, days = ?3, saved_at = ?4
+WHERE id = 1 AND is_on = 1
+  AND ?5 <= (SELECT value FROM meta WHERE key = 'seq')
+  AND NOT EXISTS (
+    SELECT 1 FROM rows
+    WHERE seq > ?5 AND tbl = 'journal' AND (id LIKE 'share:%' OR id LIKE 'exercise:%' OR id LIKE 'exercise-entry:%')
+  )
+RETURNING id`;
+
+/** POST /v1/exercise-backup?cursor=N: replaces the whole copy. N: the sync cursor it was built at. */
+export async function saveBackup(db: D1Database, request: Request, url: URL, now: number): Promise<Response> {
+  const given = url.searchParams.get("cursor") ?? "";
+  if (!/^\d{1,15}$/.test(given)) throw new HttpError(400, "bad_cursor");
   const backup = readBackup(await readJsonBody(request, MAX_BACKUP_BYTES));
   if (!backup) throw new HttpError(400, "bad_backup");
   const body = JSON.stringify(backup);
   if (utf8Length(body) > MAX_BACKUP_BYTES) throw new HttpError(413, "payload_too_large");
   const hash = await sha256Hex(body);
-  // One statement, so a save already on its way can never bring a switched-off copy back.
-  const saved = await db
-    .prepare("UPDATE exercise_backup SET body = ?1, hash = ?2, days = ?3, saved_at = ?4 WHERE id = 1 AND is_on = 1 RETURNING id")
-    .bind(body, hash, backup.days.length, now)
-    .all();
-  if (saved.results.length === 0) throw new HttpError(409, "backup_off");
+  const saved = await db.prepare(SAVE_SQL).bind(body, hash, backup.days.length, now, Number(given)).all();
+  if (saved.results.length === 0) {
+    const row = await db.prepare("SELECT is_on FROM exercise_backup WHERE id = 1").first<Pick<Row, "is_on">>();
+    throw new HttpError(409, row?.is_on === 1 ? "backup_behind" : "backup_off");
+  }
   return json(200, { hash, savedAt: now });
 }
 
@@ -56,7 +71,7 @@ export async function switchBackup(db: D1Database, request: Request): Promise<Re
 const WORDS_NOTE = {
   shared: "",
   private: " (answers kept private)",
-  waiting: " (answers follow once the day is over)",
+  waiting: " (answers follow the next morning)",
 } as const;
 
 function asText(backup: ExerciseBackup, savedAt: number): string {

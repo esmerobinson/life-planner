@@ -1,8 +1,8 @@
 import { env } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { MAX_BACKUP_BYTES } from "../../shared/exerciseBackup";
 import { sha256Hex } from "../../src/auth";
-import { call, errorOf, T0 } from "./helpers";
+import { call, change, DEVICE_A, errorOf, syncOk, T0 } from "./helpers";
 
 // The exercise backup (src/exerciseBackup.ts): the reader key opens one path; only the named
 // format is ever stored; off deletes it. Made-up words only.
@@ -13,9 +13,40 @@ const day = (over: Record<string, unknown> = {}) => ({
   exercises: [{ kind: "workbook", title: "Pretend card", answers: [{ question: "Pretend question?", answer: "Pretend answer" }] }], ...over,
 });
 const snap = (days: unknown[] = [day()], over: Record<string, unknown> = {}) => ({ v: 1, olderLeftOut: false, days, ...over });
-const save = (body: unknown, now = T0) => call("/v1/exercise-backup", { method: "POST", body, now });
+const save = (body: unknown, now = T0, cursor: unknown = 0) => call(`/v1/exercise-backup?cursor=${cursor}`, { method: "POST", body, now });
 const read = (query = "", opts = {}) => call(`/v1/exercises${query}`, { token: reader(), ...opts });
 const turn = (on: unknown) => call("/v1/exercise-backup/switch", { method: "POST", body: { on } });
+
+beforeEach(async () => void (await turn(true)));
+
+it("starts off: nothing is taken or shown until she turns it on", async () => {
+  await env.DB.batch([env.DB.prepare("DELETE FROM exercise_backup"), env.DB.prepare("INSERT INTO exercise_backup (id) VALUES (1)")]);
+  expect(await errorOf(await save(snap()))).toBe("backup_off");
+  expect(await errorOf(await read())).toBe("backup_off");
+});
+
+describe("a device that is behind", () => {
+  it("can't save once a private tick or an exercise change it hasn't pulled is here, however late it arrives", async () => {
+    let seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
+    expect((await save(snap(), T0, seen)).status).toBe(200);
+    for (const id of ["share:2026-12-30:exercise", "exercise-entry:2026-12-30:abc:device-aaaa", "exercise:2026-12-30:device-aaaa"]) {
+      const row = { id, kind: id.split(":")[0], date: "2026-12-30", fp: "0".repeat(16), iv: "A".repeat(16), ct: "pretend", updatedAt: T0 };
+      const now = (await syncOk(DEVICE_A, seen, [change(id, T0, row, "journal")])).cursor;
+      const late = await save(snap(), T0 + 9, seen);
+      expect([id, late.status, await errorOf(late)]).toEqual([id, 409, "backup_behind"]);
+      expect((await save(snap(), T0 + 9, now)).status).toBe(200);
+      seen = now;
+    }
+  });
+
+  it("anything else it hasn't pulled doesn't matter; a cursor from another database, or none, is refused", async () => {
+    const seen = (await syncOk(DEVICE_A, 0, [change("t1", T0)])).cursor;
+    await syncOk(DEVICE_A, seen, [change("t2", T0)]);
+    expect((await save(snap(), T0, seen)).status).toBe(200);
+    expect(await errorOf(await save(snap(), T0, 999))).toBe("backup_behind");
+    for (const bad of ["", "-1", "1.5", "x"]) expect(await errorOf(await save(snap(), T0, bad))).toBe("bad_cursor");
+  });
+});
 
 describe("keys", () => {
   it("the reader key opens GET /v1/exercises and no other path", async () => {

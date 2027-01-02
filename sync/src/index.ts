@@ -116,7 +116,7 @@ async function route(path: string, request: Request, env: Env, deps: Deps): Prom
 
   await authenticate(request, env, deps.now());
 
-  if (path === "/v1/exercise-backup") return saveBackup(env.DB, request, deps.now());
+  if (path === "/v1/exercise-backup") return saveBackup(env.DB, request, new URL(request.url), deps.now());
   if (path === "/v1/exercise-backup/state") return backupState(env.DB);
   if (path === "/v1/exercise-backup/switch") return switchBackup(env.DB, request);
 
